@@ -174,9 +174,42 @@ export default function PrivacyPage() {
               </GlassCardContent>
             </GlassCard>
 
+            <GlassCard className="mb-6">
+              <GlassCardHeader>
+                <GlassCardTitle className="text-lg">9. Local Data &amp; Honest Limits</GlassCardTitle>
+              </GlassCardHeader>
+              <GlassCardContent className="space-y-3 text-sm text-muted-foreground">
+                <p>
+                  Your favorites, recently used tools, and preferences are stored only in
+                  this browser (localStorage). They are never synced or sent to us. You can
+                  clear them at any time from{" "}
+                  <a href="/recent" className="text-primary underline">Recently Used</a>{" "}
+                  or by clearing site data in your browser.
+                </p>
+                <p>
+                  Most tools process files entirely in your browser via JavaScript, Canvas,
+                  Web Workers and Web Crypto — no upload, no account, no watermark. A small
+                  subset of image tools use server-side processing; those pages say so
+                  explicitly in the tool header.
+                </p>
+                <p className="font-medium text-foreground">Honest limits:</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Browsers limit memory per tab — very large files may fail; the tool will tell you.</li>
+                  <li>Some formats (HEIC, encrypted PDFs) depend on what your browser can decode.</li>
+                  <li>Offline OCR is not available; scanned PDFs cannot be turned into text.</li>
+                  <li>Audio editing exports 16-bit WAV; speed changes also change pitch, and loudness normalization is approximate dBFS, not certified LUFS.</li>
+                  <li>PDF redaction flattens the page to an image and verifies no text remains; signatures are visual stamps, not certified digital signatures. Password-protected PDFs are rejected and the workbench cannot add or remove PDF encryption. Form filling only works on interactive AcroForm fields.</li>
+                  <li>Video editing needs WebCodecs (modern browsers) and large files may exhaust browser memory; extracted frame thumbnails are reduced-resolution JPEGs.</li>
+                  <li>File Toolbox holds files in browser memory, cannot rename files in place (it creates copies), supports no ZIP64 or ZIP password decryption, and its AES-256 encryption has no password recovery.</li>
+                  <li>The Dev Playground code preview runs in a sandboxed iframe with no access to this site; it still executes code in your browser, so only paste code you trust. Batch image processing is sequential and limited by browser memory.</li>
+                  <li>The Universal Drop identifies file types and suggests tools — it does not automatically load the file into every tool.</li>
+                </ul>
+              </GlassCardContent>
+            </GlassCard>
+
             <GlassCard>
               <GlassCardHeader>
-                <GlassCardTitle className="text-lg">9. Contact</GlassCardTitle>
+                <GlassCardTitle className="text-lg">10. Contact</GlassCardTitle>
               </GlassCardHeader>
               <GlassCardContent className="space-y-2 text-sm text-muted-foreground">
                 <p>

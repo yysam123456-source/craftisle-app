@@ -3,24 +3,27 @@
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Heart, Share2, Maximize2, Minimize2 } from "lucide-react";
+import { useFavorites } from "@/hooks/use-favorites";
+import { useRecentlyUsed } from "@/hooks/use-recently-used";
 
 interface ToolActionBarProps {
   toolId: string;
 }
 
 export function ToolActionBar({ toolId }: ToolActionBarProps) {
-  const [isFav, setIsFav] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // 🔴 2026-12-07：此前这里用 localStorage key `craftisle-favorites`，
+  // 而工具列表 StarButton / /favorites 页走 `craftisle-tool-favorites`。
+  // 两套 key 互不连通 ⇒ 在列表里点收藏，进工具页心形是空的；反之亦然。
+  // 统一走 useFavorites 单一真源（key = craftisle-tool-favorites）。
+  const { isFavorited, toggle } = useFavorites();
+  const { record } = useRecentlyUsed();
+  const isFav = isFavorited(toolId);
 
-  // Load favorite state from localStorage
+  // 记录最近使用（供 /recent 页和 Tools 的 Recently used 排序使用）
   useEffect(() => {
-    try {
-      const favs = JSON.parse(localStorage.getItem("craftisle-favorites") || "[]");
-      setIsFav(favs.includes(toolId));
-    } catch {
-      setIsFav(false);
-    }
-  }, [toolId]);
+    record(toolId);
+  }, [toolId, record]);
 
   // Listen for fullscreen changes
   useEffect(() => {
@@ -32,20 +35,8 @@ export function ToolActionBar({ toolId }: ToolActionBarProps) {
   }, []);
 
   const toggleFav = useCallback(() => {
-    try {
-      const favs = new Set(JSON.parse(localStorage.getItem("craftisle-favorites") || "[]"));
-      if (favs.has(toolId)) {
-        favs.delete(toolId);
-        setIsFav(false);
-      } else {
-        favs.add(toolId);
-        setIsFav(true);
-      }
-      localStorage.setItem("craftisle-favorites", JSON.stringify([...favs]));
-    } catch {
-      // ignore
-    }
-  }, [toolId]);
+    toggle(toolId);
+  }, [toggle, toolId]);
 
   const handleShare = useCallback(async () => {
     const url = window.location.href;

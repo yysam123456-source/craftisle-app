@@ -2734,6 +2734,47 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["image-color-adjust", "image-crop", "ai-watermark-remover", "id-photo"],
   },
 
+  // ==================== P0-5 Video Studio (local, WebCodecs) ====================
+  "video-studio": {
+    title: "Video Studio",
+    desc: "Trim, rotate, crop, resize, mute, convert and extract frames locally",
+    icon: "🎞️",
+    badge: "Studio",
+    category: CATEGORIES.converter,
+    seoTitle: "Video Studio Free — Trim, Rotate, Crop & Convert Video Online",
+    seoDesc: "Free video studio in your browser. Trim, rotate, flip, crop, resize, change frame rate, mute, convert MP4/WebM and extract frames. No upload, no sign-up, no watermark.",
+    seoKeywords: [
+      "video editor online free no upload",
+      "trim video online browser free",
+      "rotate video online free local",
+      "crop video online no upload",
+      "remove audio from video free online",
+      "change video frame rate online free",
+      "extract frames from video online free",
+      "convert mp4 to webm browser free",
+    ],
+    description: "A local video workbench powered by WebCodecs. Trim a clip, rotate or flip it, crop to a region, resize, change frame rate, remove audio, convert between MP4 and WebM, or extract a grid of thumbnails. Preview the result before downloading. Everything is processed in your browser — no upload, no account.",
+    howToUse: [
+      { heading: "Load a video", text: "Choose or drop an MP4, MOV, WebM, MKV or AVI file. Its dimensions and duration are read locally." },
+      { heading: "Pick an operation", text: "Use the tabs for Trim, Rotate, Flip, Crop, Resize, Frame rate, Mute or Convert, then choose the output format." },
+      { heading: "Apply and preview", text: "Processing happens in your browser via WebCodecs. The result appears in the preview player." },
+      { heading: "Extract frames or download", text: "Grab 4/8/12 evenly spaced thumbnail frames, or download the processed video." },
+    ],
+    useCases: [
+      { title: "Quick edits", text: "Cut the start/end off a clip, fix a sideways recording, or crop out borders without installing software." },
+      { title: "Platform prep", text: "Resize or re-encode a video to MP4/WebM for upload, and strip audio when it is not needed." },
+      { title: "Frame grabbing", text: "Extract a contact sheet of frames to preview a clip or pick a thumbnail." },
+    ],
+    faq: [
+      { q: "Is my video uploaded?", a: "No. Decoding, editing and encoding all happen in your browser with WebCodecs. Nothing is uploaded." },
+      { q: "Which browsers work?", a: "Chrome/Edge 94+, Safari 16.4+ and Firefox 130+ support the required WebCodecs APIs. The tool tells you clearly if your browser cannot run it." },
+      { q: "What is the output format?", a: "You can choose MP4 or WebM. Audio is re-encoded unless you pick Mute, which discards it entirely." },
+      { q: "Are frame thumbnails full resolution?", a: "No. Frames are extracted at reduced resolution so a grid can be shown quickly. Downloaded thumbnails are JPEGs at that reduced size." },
+      { q: "Is there a file size limit?", a: "No server limit, but very large files can exhaust your browser's memory. Files above 500 MB get a warning." },
+    ],
+    relatedTools: ["video-compress", "create-gif", "audio-studio", "pdf-workbench"],
+  },
+
   "video-compress": {
     title: "Video Compressor",
     desc: "Shrink MP4, MOV, WebM and MKV videos in the browser",
@@ -4134,6 +4175,47 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["image-info", "image-compress", "image-strip-metadata"],
   },
 
+  // ==================== P0-6 File Toolbox (local, zero dependency) ====================
+  "file-toolbox": {
+    title: "File Toolbox",
+    desc: "Inspect, ZIP, dedupe, batch rename, hex view and AES-encrypt files locally",
+    icon: "🗃️",
+    badge: "Studio",
+    category: CATEGORIES.dev,
+    seoTitle: "File Toolbox Free — ZIP, Duplicate Finder, Hex View & Encrypt Files",
+    seoDesc: "Free local file toolbox. Sniff real file types by magic bytes, create and browse ZIP archives, find duplicate files by SHA-256, batch rename, view hex and AES-256 encrypt files. No upload, no sign-up.",
+    seoKeywords: [
+      "file type detector online free",
+      "create zip file browser free",
+      "open zip online no upload",
+      "find duplicate files free online",
+      "batch rename files online free",
+      "hex viewer online free",
+      "encrypt file with password online free",
+      "aes 256 encrypt file browser",
+    ],
+    description: "A local file workbench in one page. Detect a file's real type from its magic bytes (even when the extension lies), pack files into a ZIP with native compression, browse and extract an existing ZIP, find byte-identical duplicates with SHA-256, generate a batch-rename plan, read raw hex, and encrypt or decrypt files with AES-256-GCM. Everything runs in your browser — no upload, no account.",
+    howToUse: [
+      { heading: "Add files", text: "Choose files or a whole folder, or drag them onto the page. Types are sniffed from magic bytes, not just the extension." },
+      { heading: "Pick a tool", text: "Inspect shows real type and size. ZIP packs or opens archives. Duplicates hashes every file." },
+      { heading: "Rename or inspect bytes", text: "Rename builds a preview with tokens like {name}-{n}. Hex view pages through the first megabyte." },
+      { heading: "Encrypt if needed", text: "Set a password and encrypt a file into a .ctf container, or decrypt one back." },
+    ],
+    useCases: [
+      { title: "Clean up a folder", text: "Find byte-identical duplicates and see how much space keeping one copy would reclaim." },
+      { title: "Share a bundle", text: "Pack a set of files (or renamed copies) into a ZIP without uploading anything." },
+      { title: "Protect a file", text: "Encrypt a sensitive document with a password before sending it through another channel." },
+    ],
+    faq: [
+      { q: "Are my files uploaded?", a: "No. Reading, hashing, zipping, hex viewing and encryption all happen in your browser. There is no server for this tool." },
+      { q: "Can it rename files in place?", a: "No — browsers are not allowed to rename files on disk. It generates renamed copies, which you can download individually or as a ZIP." },
+      { q: "Does it open password-protected ZIPs?", a: "No. Encrypted ZIP entries are detected and labelled; ZIP password decryption is not supported. Use the Encrypt tab for AES-256-GCM instead." },
+      { q: "What encryption is used?", a: "AES-256-GCM with a PBKDF2-SHA256 key (210,000 iterations) and a random salt and IV. The output is a .ctf file with no password recovery." },
+      { q: "Is there a size limit?", a: "No server limit, but files are held in browser memory. Very large folders or multi-gigabyte files can hit memory limits, and ZIP64 is not supported (4 GB / 65535 entries)." },
+    ],
+    relatedTools: ["hash", "find-duplicates", "file-viewer", "image-strip-metadata"],
+  },
+
   "file-viewer": {
     title: "File Viewer",
     desc: "Preview 135+ file formats — PDF, Word, Excel, CAD, 3D, images & more",
@@ -4886,7 +4968,256 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["remove-duplicate-lines", "sort-lines", "shuffle-lines"],
   },
 
+  // ==================== P1/P2 aggregate workbenches ====================
+  "content-studio": {
+    title: "Content Studio",
+    desc: "Extract text, regex, Markdown TOC, dates, SQL inserts, social copy and HTTP codes",
+    icon: "📝",
+    badge: "Studio",
+    category: CATEGORIES.text,
+    seoTitle: "Content Studio Free — Regex, Text Extract, Markdown, Dates & SQL Online",
+    seoDesc: "Free content workbench. Extract emails/phones/URLs, regex test and replace, Markdown TOC and links, date tools, CSV/JSON to SQL INSERT, social post splitting and HTTP codes. All local, no upload.",
+    seoKeywords: ["regex tester online free", "extract email from text online", "markdown toc generator free", "csv to sql insert online", "count characters social media free", "working days calculator online", "http status code reference", "mask pii in text free"],
+    description: "An eight-tool text workbench: extract or mask emails, phones, URLs and more; test regular expressions with a pattern library; generate a Markdown table of contents and list links; format dates, add business days and show a world clock; convert CSV or JSON into SQL INSERT statements; check social character limits and split threads; look up HTTP status codes; and generate .gitignore files and Base32. Everything runs in your browser.",
+    howToUse: [
+      { heading: "Paste text", text: "Enter your text once at the top — every tool operates on the same input." },
+      { heading: "Choose a tool", text: "Switch between Extract, Regex, Markdown, Dates, SQL, Social, HTTP and Encode." },
+      { heading: "Copy the result", text: "Copy matches, masked text, TOC, SQL or thread parts directly to the clipboard." },
+    ],
+    useCases: [
+      { title: "Privacy cleanup", text: "Find and mask personal data in pasted text before sharing it." },
+      { title: "Developer text work", text: "Test regexes, convert data to SQL INSERTs and check HTTP codes in one place." },
+      { title: "Content planning", text: "Build a Markdown TOC, count reading time and split long posts into threads." },
+    ],
+    faq: [
+      { q: "Is my text uploaded?", a: "No. Every operation is a local function in your browser. Nothing is sent anywhere." },
+      { q: "Is text masked permanently?", a: "Only in the output you copy. The original text in the textarea is unchanged until you replace it." },
+      { q: "How accurate is PII detection?", a: "It uses pattern matching, so it can miss unusual formats and flag false positives. Always review the result before sharing." },
+    ],
+    relatedTools: ["regex", "text-formatter", "string-statistic", "word-counter"],
+  },
+
+  "calculators": {
+    title: "Business & Finance Calculators",
+    desc: "Mortgage, CAGR, SIP, inflation, margins, break-even, VAT, BMI and more",
+    icon: "🧮",
+    badge: "Studio",
+    category: CATEGORIES.utility,
+    seoTitle: "Business & Finance Calculators Free — Mortgage, CAGR, ROI, VAT & More",
+    seoDesc: "Free calculator collection in your browser. Compound interest, mortgage, EMI, SIP, CAGR, inflation, ROI, gross margin, break-even, runway, VAT, BMI and tip split. No sign-up, no tracking.",
+    seoKeywords: ["mortgage calculator free online", "cagr calculator online", "sip calculator free", "gross margin calculator", "break even calculator online", "vat calculator free online", "compound interest calculator browser", "bmi calculator no signup"],
+    description: "One page with three calculator groups: financial (compound interest, CAGR, mortgage, SIP, inflation, EMI, ROI), business (gross margin, break-even, runway, hourly rate, VAT and discount) and life/practical (BMI, BMR/TDEE, body fat, tip split, fuel cost). Values update as you type and everything runs locally.",
+    howToUse: [
+      { heading: "Pick a group", text: "Choose Financial, Business or Life & practical." },
+      { heading: "Pick a calculator", text: "Select the specific formula from the left-hand list." },
+      { heading: "Enter values", text: "Fill the number fields. Results update instantly." },
+    ],
+    useCases: [
+      { title: "Loan planning", text: "Compare monthly payments and total interest for a mortgage or EMI." },
+      { title: "Pricing decisions", text: "Find gross margin, break-even units and contribution per unit." },
+      { title: "Quick everyday math", text: "Split a bill, estimate fuel cost or check BMI." },
+    ],
+    faq: [
+      { q: "Is this financial or tax advice?", a: "No. These are arithmetic tools for planning. Verify assumptions and consult a professional for real decisions." },
+      { q: "Which currency is used?", a: "None — values are unitless numbers. Apply your own currency consistently." },
+      { q: "Are my inputs stored?", a: "No. Everything stays in this tab and resets on reload." },
+    ],
+    relatedTools: ["percentage-calculator", "unit-converter", "byte-converter"],
+  },
+
+  "invoice-studio": {
+    title: "Invoice & Document Studio",
+    desc: "Create invoices, receipts, quotes, purchase orders and 5 more as PDF",
+    icon: "🧾",
+    badge: "Studio",
+    category: CATEGORIES.generator,
+    seoTitle: "Invoice Generator Free — 9 Business Document Templates to PDF",
+    seoDesc: "Free invoice generator online. Create invoices, receipts, quotes, purchase orders, credit notes, pro forma invoices, expense reports, packing slips and bills. Clean A4 PDF, no upload, no watermark, no sign-up.",
+    seoKeywords: ["free invoice generator online", "invoice maker no signup", "receipt generator pdf free", "quotation template online free", "purchase order generator free", "credit note maker online", "proforma invoice generator free", "expense report template pdf"],
+    description: "Nine business document templates — invoice, receipt, quote, purchase order, credit note, pro forma invoice, expense report, packing slip and bill. Fill in parties, line items, tax and notes, then download a clean A4 PDF generated entirely in your browser. No account, no watermark, no upload.",
+    howToUse: [
+      { heading: "Pick a document type", text: "Choose from nine templates at the top of the page." },
+      { heading: "Fill the details", text: "Enter your company, client, line items, tax rate and notes." },
+      { heading: "Download", text: "Click Download PDF. The file is assembled locally and handed straight to you." },
+    ],
+    useCases: [
+      { title: "Freelancers", text: "Send a professional invoice or quote without paying for accounting software." },
+      { title: "Small businesses", text: "Produce receipts, purchase orders and packing slips on the fly." },
+      { title: "Expense tracking", text: "Summarize team expenses into a shareable PDF report." },
+    ],
+    faq: [
+      { q: "Is my data uploaded?", a: "No. The PDF is assembled in your browser with pdf-lib. Nothing is sent to a server." },
+      { q: "Is this accounting software?", a: "No. It is a document template generator. Check tax and invoicing rules for your jurisdiction." },
+      { q: "Can I add a company logo?", a: "Not in this version. Text-based parties, items and notes are supported." },
+    ],
+    relatedTools: ["pdf-workbench", "signature-maker", "fake-data-generator"],
+  },
+
+  "design-studio": {
+    title: "Design Studio",
+    desc: "CSS generators, palettes, social sizes, mockup frames and SVG icons",
+    icon: "🎨",
+    badge: "Studio",
+    category: CATEGORIES.generator,
+    seoTitle: "Design Studio Free — CSS Generator, Color Palette, Mockup & SVG Icons",
+    seoDesc: "Free design workbench. Generate gradients, box shadows, clip-paths and border radius, build harmonized color palettes with WCAG contrast check, get social image size presets, mockup frames and downloadable SVG icons. No upload.",
+    seoKeywords: ["css gradient generator free", "box shadow generator online", "color palette generator free", "wcag contrast checker online", "social media image size chart", "screenshot mockup generator free", "svg icon generator online", "clip path generator css"],
+    description: "A design utility workbench: generate CSS gradients, box shadows, border radii and clip-paths; build analogous/complementary/triadic/tetradic palettes from a base hue with a WCAG contrast check; look up social and app icon size presets; wrap a screenshot in browser/phone/tablet mockup frames; and generate simple SVG icons for download. Everything is local.",
+    howToUse: [
+      { heading: "Pick a tab", text: "Choose CSS, Palette, Sizes, Mockup or SVG." },
+      { heading: "Adjust values", text: "Use pickers and sliders — the preview and output update live." },
+      { heading: "Copy or download", text: "Copy the CSS/HTML, or download a generated SVG." },
+    ],
+    useCases: [
+      { title: "Front-end styling", text: "Produce CSS snippets without memorizing gradient/shadow syntax." },
+      { title: "Brand exploration", text: "Try harmonized palettes and check text contrast immediately." },
+      { title: "Asset prep", text: "Look up exact platform sizes and generate placeholder app icons." },
+    ],
+    faq: [
+      { q: "Is my data uploaded?", a: "No. Every generator is a local function; nothing leaves your browser." },
+      { q: "Is the contrast check certification?", a: "No. It computes the WCAG ratio for the two colors you enter. Check all your color pairs and contexts." },
+      { q: "Can the mockup embed a local image?", a: "Use an image URL, or paste a data URL. The tool does not upload your file." },
+    ],
+    relatedTools: ["gradient-generator", "color-contrast", "image-color-palette", "svg-editor"],
+  },
+
+  "batch-image": {
+    title: "Batch Image Processor",
+    desc: "Resize, convert, compress, filter or generate app-icon sets from many images",
+    icon: "🖼️",
+    badge: "Studio",
+    category: CATEGORIES.image,
+    seoTitle: "Batch Image Processor Free — Resize, Convert & Compress Many Images",
+    seoDesc: "Free batch image editor in your browser. Resize, convert PNG/JPEG/WebP, compress with quality control, apply filters or generate 8-size app icon sets. Download everything as one ZIP. No upload, no watermark.",
+    seoKeywords: ["batch image resize online free", "convert many images to webp", "batch compress images browser", "app icon size generator free", "bulk image filter online", "resize multiple images no upload", "batch image to zip free"],
+    description: "Add multiple images and process them all in one pass: resize to a width/height, convert between PNG/JPEG/WebP, compress with a quality setting, apply a simple filter, or generate an app-icon size set (16 to 1024px). Results are packed into a ZIP and downloaded. Everything runs locally in your browser.",
+    howToUse: [
+      { heading: "Add images", text: "Choose or drag in multiple PNG/JPEG/WebP/GIF images." },
+      { heading: "Choose an operation", text: "Resize, Format, Compress, Iconset or Filter, then set the options." },
+      { heading: "Download the ZIP", text: "Processed images are packed with new names and downloaded in one file." },
+    ],
+    useCases: [
+      { title: "Web assets", text: "Convert a folder of screenshots to WebP at a consistent width." },
+      { title: "App submission", text: "Generate all eight icon sizes from one source image." },
+      { title: "Email attachments", text: "Compress a batch of photos with a chosen quality setting." },
+    ],
+    faq: [
+      { q: "Are my images uploaded?", a: "No. Canvas does the transforms and the ZIP is built locally. Nothing is sent to a server." },
+      { q: "Does resizing preserve transparency?", a: "PNG and WebP preserve alpha. Converting transparent PNG to JPEG fills with black because JPEG has no alpha." },
+      { q: "How many images can I process?", a: "There is no fixed cap, but all images are held in browser memory. Very large batches may be slow or hit memory limits." },
+    ],
+    relatedTools: ["image-resize", "image-convert", "image-compress", "file-toolbox"],
+  },
+
+  "dev-playground": {
+    title: "Dev Playground",
+    desc: "CIDR calculator, sandboxed HTML preview, mock data and image conversion",
+    icon: "🛠️",
+    badge: "Studio",
+    category: CATEGORIES.dev,
+    seoTitle: "Dev Playground Free — IP Calculator, HTML Sandbox & Mock Data Generator",
+    seoDesc: "Free developer playground. Calculate IPv4 CIDR ranges and usable hosts, preview HTML/CSS/JS in a sandboxed iframe, generate mock JSON/CSV/SQL data and convert images between formats. All local, no upload.",
+    seoKeywords: ["cidr calculator online free", "ip subnet calculator browser", "html sandbox preview online", "mock data generator json csv free", "fake data generator sql online", "image format converter browser free", "network subnet calculator no signup"],
+    description: "A small developer workbench: compute IPv4 subnet details (network, mask, first/last usable, broadcast, host count), preview HTML/CSS/JS inside a sandboxed iframe, generate mock JSON/CSV/SQL rows from selectable fields, and convert a single image between PNG/JPEG/WebP. Everything is local.",
+    howToUse: [
+      { heading: "Pick a tool", text: "IP, Playground, Mock or Imgconvert." },
+      { heading: "Enter values", text: "An IP and prefix, HTML code, mock fields and row count, or an image." },
+      { heading: "Use the output", text: "Copy the data, run the preview or download the converted image." },
+    ],
+    useCases: [
+      { title: "Network planning", text: "Work out the usable host range for a subnet before configuring it." },
+      { title: "Quick prototypes", text: "Try an HTML/CSS snippet in a sandboxed frame without setting up a project." },
+      { title: "Test fixtures", text: "Generate mock JSON, CSV or SQL INSERT rows for development." },
+    ],
+    faq: [
+      { q: "Is the preview safe?", a: "It runs in an iframe with sandbox=\"allow-scripts\" — no same-origin access, cookies or parent frame. Still, only paste code you trust: it runs in your browser." },
+      { q: "Is my data uploaded?", a: "No. All tools are local functions and the image conversion uses Canvas." },
+      { q: "Does the IP tool support IPv6?", a: "No — IPv4 CIDR only." },
+    ],
+    relatedTools: ["ip-calc", "ip-radix", "fake-data-generator", "html-visual-editor"],
+  },
+
+  // ==================== Audio Tools ====================
+  "audio-studio": {
+    title: "Audio Studio",
+    desc: "Trim, normalize, remove silence and convert audio locally",
+    icon: "🎧",
+    badge: "Studio",
+    category: CATEGORIES.utility,
+    seoTitle: "Audio Studio Free — Trim, Normalize & Clean Audio Online",
+    seoDesc: "Free audio studio in your browser. Trim, change volume, fade, reverse, change speed, remove silence, convert stereo to mono and normalize loudness. Podcast and voiceover presets. No upload, no sign-up.",
+    seoKeywords: [
+      "audio editor online free",
+      "remove silence from audio free",
+      "audio normalize online no upload",
+      "trim mp3 online browser",
+      "podcast audio cleaner free",
+      "change audio speed online",
+      "stereo to mono converter free",
+      "local audio waveform editor",
+    ],
+    description: "A complete in-browser audio workbench. Load an MP3, WAV, M4A or OGG file and stack operations: trim, volume, fade in/out, reverse, speed, silence removal, stereo-to-mono and level normalization. One-click podcast and voiceover presets clean long silences and normalize level. Everything is decoded and processed locally — no file is uploaded.",
+    howToUse: [
+      { heading: "Load audio", text: "Choose or drop an audio file. It is decoded locally and the waveform appears instantly." },
+      { heading: "Pick a preset or build a stack", text: "Apply a podcast/voiceover preset, or add operations one by one and edit their values." },
+      { heading: "Preview", text: "Compare the source and result waveforms, duration, peak and RMS levels." },
+      { heading: "Export", text: "Download the processed audio as a 16-bit PCM WAV file." },
+    ],
+    useCases: [
+      { title: "Podcast cleanup", text: "Cut long silences and normalize loudness before publishing an episode." },
+      { title: "Voiceover prep", text: "Remove dead air, boost level and add micro fades in one pass." },
+      { title: "Quick edits", text: "Trim a clip, reverse a sample, slow down audio or mix stereo to mono without installing software." },
+    ],
+    faq: [
+      { q: "Is my audio uploaded?", a: "No. Decoding and every edit happen in your browser. The file never leaves your device." },
+      { q: "What is the output format?", a: "Output is always 16-bit PCM WAV, which is universally supported. Input formats depend on what your browser can decode (usually MP3, WAV, M4A, OGG).", },
+      { q: "Is loudness normalization broadcast-grade LUFS?", a: "No. It targets an approximate dBFS level (RMS or peak), not a certified LUFS measurement. Use a dedicated loudness meter for strict delivery specs." },
+      { q: "Does changing speed preserve pitch?", a: "No. Speed is implemented by resampling, so pitch changes with it. There is no time-stretch / phase vocoder." },
+      { q: "Is it really free?", a: "Yes. No account, no watermark, no limits beyond your browser's memory for large files." },
+    ],
+    relatedTools: ["tts", "video-compress", "create-gif"],
+  },
+
   // ==================== CSV Tools ====================
+  "csv-studio": {
+    title: "CSV Studio",
+    desc: "Profile, clean, chart and export CSV files locally",
+    icon: "📊",
+    badge: "Studio",
+    category: CATEGORIES.converter,
+    seoTitle: "CSV Studio Free — Analyze, Clean & Chart CSV Online",
+    seoDesc: "Free CSV studio online. Profile columns, detect types and PII, find duplicates and missing values, clean data and export. 100% in your browser, no upload.",
+    seoKeywords: [
+      "csv analyzer online free",
+      "csv cleaner no upload",
+      "csv profiler browser",
+      "detect PII in csv free",
+      "csv duplicate rows finder",
+      "csv chart generator online",
+      "clean csv data free tool",
+    ],
+    description: "Upload or paste a CSV file to see column types, statistics, missing values, duplicate rows and possible personal data. Apply cleanup operations (trim, dedupe, drop empty rows, normalize headers) and export the result. Everything runs locally in your browser — no file is uploaded.",
+    howToUse: [
+      { heading: "Load a CSV", text: "Choose a CSV/TSV file or paste CSV text. The delimiter is detected automatically." },
+      { heading: "Review the profile", text: "See inferred column types, filled/missing counts, unique values, samples and any PII warnings." },
+      { heading: "Clean", text: "Toggle cleanup operations and preview the resulting row count." },
+      { heading: "Export", text: "Download the cleaned CSV or copy it to the clipboard." },
+    ],
+    useCases: [
+      { title: "Data QA", text: "Spot missing values and duplicates before importing a CSV into another system." },
+      { title: "Privacy review", text: "Detect email, phone, IP, SSN or card-number columns before sharing a dataset." },
+      { title: "Spreadsheet cleanup", text: "Trim whitespace, normalize headers and drop empty rows in one pass." },
+    ],
+    faq: [
+      { q: "Is my CSV uploaded to a server?", a: "No. Parsing, profiling and cleaning all happen in your browser. Nothing is uploaded." },
+      { q: "Which delimiters are supported?", a: "Comma, semicolon, tab and pipe. The delimiter is detected from the first row automatically." },
+      { q: "What is PII detection?", a: "The tool flags columns that look like email addresses, phone numbers, IP addresses, US SSNs or card numbers so you can mask them before sharing." },
+      { q: "Is it really free?", a: "Yes. No account, no watermark, no daily limits. The only limit is your browser's memory for very large files." },
+      { q: "Does it work offline?", a: "Yes, after the first visit the app code is cached and the tool keeps working without a network connection." },
+    ],
+    relatedTools: ["csv-to-json", "json-to-csv", "csv-to-tsv", "change-csv-separator", "find-incomplete-csv"],
+  },
+
   "csv-to-json": {
     title: "CSV to JSON Converter",
     desc: "Convert CSV data to JSON format",
@@ -4917,6 +5248,45 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== JSON Tools ====================
+  "json-studio": {
+    title: "JSON Studio",
+    desc: "Format, validate, explore and convert JSON locally",
+    icon: "🧩",
+    badge: "Studio",
+    category: CATEGORIES.json,
+    seoTitle: "JSON Studio Free — Format, Validate, Explore & Convert JSON",
+    seoDesc: "Free JSON studio online. Format, validate, tree view, infer schema, generate TypeScript interfaces, run JSONPath queries and diff JSON. 100% browser-based, no upload.",
+    seoKeywords: [
+      "json studio online free",
+      "json tree viewer no upload",
+      "json schema generator free",
+      "json to typescript online",
+      "jsonpath tester browser",
+      "json diff tool free",
+      "json validator formatter studio",
+    ],
+    description: "A complete JSON workbench: format and validate JSON, explore it as a collapsible tree, infer a JSON Schema, generate TypeScript interfaces, run JSONPath queries and compare two documents. Everything happens locally in your browser — nothing is uploaded.",
+    howToUse: [
+      { heading: "Paste JSON", text: "Enter or paste JSON. Validity is checked instantly." },
+      { heading: "Explore", text: "Switch between Format, Tree, Schema & TS, JSONPath and Diff tabs." },
+      { heading: "Query or compare", text: "Use JSONPath like $.items[*].name, or paste a second JSON in the Diff tab." },
+      { heading: "Copy results", text: "Copy formatted JSON, schema output or TypeScript interfaces." },
+    ],
+    useCases: [
+      { title: "API development", text: "Inspect a response, infer its shape and generate TypeScript types." },
+      { title: "Data extraction", text: "Pull specific fields out of large JSON with JSONPath queries." },
+      { title: "Config review", text: "Diff two config files to see exactly what changed." },
+    ],
+    faq: [
+      { q: "Is my JSON uploaded?", a: "No. All parsing, schema inference, queries and diffs run in your browser." },
+      { q: "What JSONPath syntax is supported?", a: "A practical subset: dot notation ($.a.b), array indexes ($[0]), wildcards ($[*]) and combinations such as $.items[*].name." },
+      { q: "Does it generate real TypeScript interfaces?", a: "Yes, it infers an interface from your JSON sample, including optional fields when a field is missing in some objects." },
+      { q: "Is it really free?", a: "Yes. No account, no watermark, no daily limits." },
+      { q: "Does it work offline?", a: "Yes, after the first visit the app is cached and works without a connection." },
+    ],
+    relatedTools: ["json-formatter", "json-validator", "json-comparison", "sort-json", "json-to-csv"],
+  },
+
   "json-to-csv": {
     title: "JSON to CSV Converter",
     desc: "Convert JSON data to CSV format",
@@ -6066,6 +6436,49 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== PDF Tools (external) ====================
+  // ==================== P0-3 PDF Workbench (local, full-featured) ====================
+  "pdf-workbench": {
+    title: "PDF Workbench",
+    desc: "Rearrange pages, merge, Bates-number, fill forms, sign and truly redact PDFs locally",
+    icon: "🗂️",
+    badge: "Studio",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF Workbench Free — Edit, Merge, Redact & Sign PDF Online",
+    seoDesc: "Free PDF workbench in your browser. Reorder, rotate, delete and extract pages, merge PDFs, add Bates numbers, stamp a signature and permanently redact text with verification. No upload, no sign-up.",
+    seoKeywords: [
+      "pdf editor online free no upload",
+      "reorder pdf pages online free",
+      "merge pdf files browser local",
+      "bates numbering pdf free online",
+      "redact pdf text permanently free",
+      "add signature to pdf online free",
+      "extract pdf pages tool free",
+      "rotate delete pdf pages online",
+    ],
+    description: "A complete local PDF workbench. Rearrange, rotate, delete or extract pages with a thumbnail grid; merge multiple documents; add sequential Bates numbers; fill interactive AcroForm fields and flatten them; stamp a signature image; and permanently redact sensitive text with post-redaction verification that no text remains. Everything runs in your browser — your PDF is never uploaded.",
+    howToUse: [
+      { heading: "Load a PDF", text: "Choose or drop a PDF. Page thumbnails are rendered locally so you can see every page." },
+      { heading: "Pick a tool", text: "Use the tabs: Pages (reorder/rotate/delete/extract), Merge, Bates number, Sign/stamp, Form fill or Redact." },
+      { heading: "Redact with confidence", text: "In the Redact tab, drag over text to mark it. The tool flattens the page and re-extracts text to prove it is gone." },
+      { heading: "Download", text: "Download the current PDF at any time. No account, no watermark." },
+    ],
+    useCases: [
+      { title: "Legal document production", text: "Apply Bates numbers and permanently redact privileged text before sharing." },
+      { title: "Document assembly", text: "Reorder, rotate and merge scanned or digital pages into one clean PDF." },
+      { title: "Privacy cleanup", text: "Remove names, IDs or numbers from a PDF with verified redaction instead of a black box that leaves text underneath." },
+    ],
+    faq: [
+      { q: "Is my PDF uploaded?", a: "No. Parsing, rendering, editing and redaction all happen in your browser. Nothing leaves your device." },
+      { q: "Is redaction real or just a black box?", a: "It is real. The page is flattened to an image so the underlying text objects no longer exist, then the tool re-extracts text to verify nothing survived. Redacted pages lose selectable text and get larger." },
+      { q: "Does the signature have legal force?", a: "No. It is a visual image stamp, not a certified digital signature. Use a qualified e-signature service for legally binding signing." },
+      { q: "Can you open password-protected PDFs?", a: "No. Remove the password first; the tool will tell you clearly rather than producing a blank result. For at-rest protection use File Toolbox, which encrypts a whole file with AES-256." },
+      { q: "Can it fill PDF forms?", a: "Yes, for interactive AcroForm fields (text, checkbox, dropdown, radio). Scanned or flat PDFs have no fields to fill. Flattening writes the values into the page permanently." },
+      { q: "Can it remove a PDF password?", a: "No. This workbench has no PDF encryption or decryption — it only reads documents that are already unlocked. Encrypting the file itself is available in File Toolbox." },
+      { q: "What about scanned PDFs?", a: "Scanned pages have no text layer, so there is nothing to select as text — they are already images. Redaction still draws over them visually." },
+    ],
+    relatedTools: ["pdf-tools", "signature-maker", "image-to-pdf", "pdf-merge"],
+  },
+
   "pdf-tools": {
     description: "Merge, split and compress PDF files without uploading them anywhere. Combine several documents into one, break a document into separate files, or reduce the size of a file — all processed locally in the browser with PDF.js. The full toolset lives on the dedicated PDF subdomain, which this page links to.",
     howToUse: [{heading: "Pick the operation",text: "Choose Merge, Split or Compress from the tabs on the PDF tools page."},{heading: "Select your files",text: "Pick the PDF files you want to work with from your computer."},{heading: "Run it",text: "The page processes the files locally and hands you the result to download."}],

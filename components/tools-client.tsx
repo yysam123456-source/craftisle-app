@@ -42,7 +42,7 @@ import {
   // Other
   FileDiff, CheckSquare, ArrowDownUp, ArrowUpCircle, ArrowDownCircle,
   ArrowRightCircle, ArrowLeftCircle, ListChecks, SortAsc, Filter,
-  FileSpreadsheet, Table, FileOutput, Play, Pencil, Database,
+  FileSpreadsheet, Table, FileOutput, Play, Pencil, Database, Film, FolderOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toolMeta, CATEGORY_LIST } from "@/lib/tools";
@@ -50,12 +50,25 @@ import { imageToolIds } from "@/lib/image-tools/ids";
 import type { ToolMeta } from "@/lib/tools";
 import { useFavorites } from "@/hooks/use-favorites";
 import { StarButton } from "@/components/star-button";
+import { getInputTypes, INPUT_TYPES, type InputType } from "@/lib/tool-input-types";
+import { useRecentlyUsed } from "@/hooks/use-recently-used";
 
-export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
+type SortMode = "Recommended" | "Popular" | "Recently used" | "A–Z";
+
+export function ToolsClient({
+  toolDirs,
+  initialCategory = null,
+}: {
+  toolDirs: string[];
+  initialCategory?: string | null;
+}) {
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string | null>(initialCategory);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [activeInputType, setActiveInputType] = useState<InputType | null>(null);
+  const [sortMode, setSortMode] = useState<SortMode>("Recommended");
   const { favorites, toggle, isFavorited } = useFavorites();
+  const { recent } = useRecentlyUsed();
 
   // ── 每个工具独立的图标 + 渐变色映射 ──
   const TOOL_STYLE_MAP: Record<string, { from: string; to: string; icon: React.FC<any> }> = {
@@ -67,6 +80,7 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
 
     // === Formatters ===
     "json-formatter":  { from: "#f59e0b", to: "#eab308", icon: FileJson },
+    "json-studio":     { from: "#8b5cf6", to: "#6366f1", icon: Braces },
     "json-minify":     { from: "#f59e0b", to: "#d97706", icon: Braces },
     "json-comparison": { from: "#f59e0b", to: "#eab308", icon: GitCompare },
     "html-formatter":  { from: "#f97316", to: "#ea580c", icon: CodeXml },
@@ -80,6 +94,14 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
     "base58":         { from: "#22c55e", to: "#15803d", icon: Hash },
     "radix-converter":{ from: "#22c55e", to: "#10b981", icon: Binary },
     "csv-json":       { from: "#22c55e", to: "#10b981", icon: FileSpreadsheet },
+    "csv-studio":     { from: "#0ea5e9", to: "#2563eb", icon: BarChart3 },
+    "audio-studio":   { from: "#f43f5e", to: "#e11d48", icon: Volume2 },
+    "content-studio": { from: "#0ea5e9", to: "#0284c7", icon: FileText },
+    "calculators":    { from: "#f59e0b", to: "#d97706", icon: Calculator },
+    "invoice-studio": { from: "#10b981", to: "#059669", icon: FileSpreadsheet },
+    "design-studio":  { from: "#8b5cf6", to: "#7c3aed", icon: Palette },
+    "batch-image":    { from: "#ec4899", to: "#db2777", icon: Image },
+    "dev-playground": { from: "#64748b", to: "#475569", icon: Code },
     "url-encode":     { from: "#22c55e", to: "#10b981", icon: Globe },
     "image-base64":   { from: "#3b82f6", to: "#8b5cf6", icon: ImageIcon },
     "png-to-svg":     { from: "#3b82f6", to: "#06b6d4", icon: PenTool },
@@ -157,7 +179,9 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
     "image-beautify-screenshots":{from:"#3b82f6",to:"#06b6d4",icon:Wand2},
     "find-duplicates":         { from: "#3b82f6", to: "#8b5cf6", icon: Grid3X3 },
     "file-viewer":             { from: "#6366f1", to: "#8b5cf6", icon: FileText },
+    "file-toolbox":            { from: "#475569", to: "#1e293b", icon: FolderOpen },
     "create-gif":              { from: "#ec4899", to: "#a855f7", icon: Play },
+    "video-studio":            { from: "#a855f7", to: "#7c3aed", icon: Film },
     "handwriting-animation":   { from: "#ec4899", to: "#a855f7", icon: Pencil },
     "html-visual-editor":      { from: "#f97316", to: "#ea580c", icon: CodeXml },
 
@@ -222,6 +246,7 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
 
     // PDF
     "pdf-tools":           { from: "#ef4444", to: "#f97316", icon: FileText },
+    "pdf-workbench":       { from: "#dc2626", to: "#ea580c", icon: FileText },
   };
 
   function getToolStyle(toolId: string) {
@@ -246,7 +271,11 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
 
         const matchesFavorite = !showFavoritesOnly || isFavorited(dirName);
 
-        return matchesSearch && matchesCategory && matchesFavorite;
+        const matchesInputType =
+          !activeInputType ||
+          getInputTypes(dirName, meta.category).includes(activeInputType);
+
+        return matchesSearch && matchesCategory && matchesFavorite && matchesInputType;
       })
       .sort((a, b) => {
         // Favorited items always on top
@@ -255,6 +284,21 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
         if (aFav && !bFav) return -1;
         if (!aFav && bFav) return 1;
 
+        if (sortMode === "A–Z") return a.localeCompare(b);
+        if (sortMode === "Recently used") {
+          const ai = recent.indexOf(a);
+          const bi = recent.indexOf(b);
+          if (ai !== -1 && bi !== -1) return ai - bi;
+          if (ai !== -1) return -1;
+          if (bi !== -1) return 1;
+        }
+        if (sortMode === "Popular") {
+          const am = toolMeta[a]?.stars || 0;
+          const bm = toolMeta[b]?.stars || 0;
+          if (am !== bm) return bm - am;
+        }
+
+        // Recommended: 保留原 pinned 顺序
         const aIdx = pinned.indexOf(a);
         const bIdx = pinned.indexOf(b);
         if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
@@ -262,14 +306,18 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
         if (bIdx !== -1) return 1;
         return a.localeCompare(b);
       });
-  }, [toolDirs, search, activeCategory, showFavoritesOnly, isFavorited]);
+  }, [toolDirs, search, activeCategory, showFavoritesOnly, activeInputType, isFavorited, sortMode, recent]);
 
   const categoryCounts: Record<string, number> = {};
+  const inputTypeCounts: Partial<Record<InputType, number>> = {};
   for (const dirName of toolDirs) {
     const meta = toolMeta[dirName];
     if (meta) {
       categoryCounts[meta.category] =
         (categoryCounts[meta.category] || 0) + 1;
+      getInputTypes(dirName, meta.category).forEach((type) => {
+        inputTypeCounts[type] = (inputTypeCounts[type] || 0) + 1;
+      });
     }
   }
 
@@ -371,6 +419,54 @@ export function ToolsClient({ toolDirs }: { toolDirs: string[] }) {
                   </Button>
                 );
               })}
+            </div>
+
+            {/* Works-with chips — 按输入类型跨分类筛选（JellyKit 核心 IA） */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Works with:
+              </span>
+              <Button
+                variant={activeInputType === null ? "default" : "outline"}
+                size="sm"
+                onClick={() => setActiveInputType(null)}
+                className="rounded-full"
+              >
+                All
+              </Button>
+              {INPUT_TYPES.map((type) => {
+                const count = inputTypeCounts[type] || 0;
+                if (count === 0) return null;
+                return (
+                  <Button
+                    key={type}
+                    variant={activeInputType === type ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setActiveInputType(activeInputType === type ? null : type)}
+                    className="rounded-full"
+                  >
+                    {type} ({count})
+                  </Button>
+                );
+              })}
+            </div>
+
+            {/* Sort 四档（对齐 JellyKit：Recommended / Popular / Recently used / A–Z） */}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Sort:
+              </span>
+              {(["Recommended", "Popular", "Recently used", "A–Z"] as SortMode[]).map((mode) => (
+                <Button
+                  key={mode}
+                  variant={sortMode === mode ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSortMode(mode)}
+                  className="rounded-full"
+                >
+                  {mode}
+                </Button>
+              ))}
             </div>
           </div>
         </div>

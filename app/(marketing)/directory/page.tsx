@@ -10,6 +10,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/utils";
 import { getAllCategories, getStats, getAllResources } from "@/lib/fmhy-data";
+import { getToolMatches } from "@/lib/software-tool-map";
 import { TopCategories } from "@/components/directory/home/top-categories";
 import { SocialProof } from "@/components/directory/home/social-proof";
 import { DynamicHomeBlocks } from "@/components/directory/home/dynamic-blocks";
@@ -296,6 +297,40 @@ export default async function ResourcesPage() {
           </div>
         </div>
       </section>
+      {/* ===== 软件 → Craftisle 在线工具映射（P0-7，目录页可见入口） ===== */}
+      <section className="py-12 border-t">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl font-bold tracking-tight">Using paid software? Try the browser version.</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              These popular tools have free, no-signup alternatives you can use right now — files stay on your device.
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[["Photoshop", "image editing"], ["Canva", "design"], ["Adobe Acrobat", "PDF"], ["Excel", "spreadsheets"], ["Postman", "API testing"], ["Smallpdf", "PDF"]].map(([name, use]) => {
+                const matches = getToolMatches(name);
+                if (matches.length === 0) return null;
+                return (
+                  <div key={name} className="rounded-xl border bg-card p-4">
+                    <p className="text-sm font-semibold">{name} <span className="font-normal text-muted-foreground">→ {use}</span></p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {matches.map((m) => (
+                        <Link
+                          key={m.slug}
+                          href={`/tools/${m.slug}`}
+                          className="rounded-full border px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
+                        >
+                          {m.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== 8. FAQ Section (SEO optimization) ===== */}
       <DirectoryFAQ />
 

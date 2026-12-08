@@ -22,6 +22,15 @@ type ComponentLoader = () => Promise<{ default: React.ComponentType<any> }>;
 
 const componentLoaders: Record<string, ComponentLoader> = {
   "aes-des": () => import("@/components/tools/AesDesTool"),
+  "audio-studio": () => import("@/components/tools/AudioStudioTool"),
+  "file-toolbox": () => import("@/components/tools/FileToolboxTool"),
+  // ==================== P1/P2 aggregate workbenches ====================
+  "content-studio": () => import("@/components/tools/ContentStudioTool"),
+  "calculators": () => import("@/components/tools/CalculatorsTool"),
+  "invoice-studio": () => import("@/components/tools/InvoiceStudioTool"),
+  "design-studio": () => import("@/components/tools/DesignStudioTool"),
+  "batch-image": () => import("@/components/tools/BatchImageTool"),
+  "dev-playground": () => import("@/components/tools/DevPlaygroundTool"),
   "base32": () => import("@/components/tools/Base32Tool"),
   "base36": () => import("@/components/tools/Base36Tool"),
   "base58": () => import("@/components/tools/Base58Tool"),
@@ -32,6 +41,7 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "countdown": () => import("@/components/tools/CountdownTool"),
   "counter": () => import("@/components/tools/CounterTool"),
   "cron": () => import("@/components/tools/CronTool"),
+  "csv-studio": () => import("@/components/tools/CsvStudioTool"),
   "csv-json": () => import("@/components/tools/CsvJsonTool"),
   "diff": () => import("@/components/tools/DiffTool"),
   "file-viewer": () => import("@/components/tools/FileViewerTool"),
@@ -45,6 +55,7 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "ai-image-editor": () => import("@/components/tools/AIImageEditorTool"),
   // ==================== Video ====================
   "video-compress": () => import("@/components/tools/VideoCompressTool"),
+  "video-studio": () => import("@/components/tools/VideoStudioTool"),
   // ==================== 2026-09-22 补挂：组件早已存在但从未注册 ====================
   // json-validator / csv-to-tsv / change-csv-separator 本来就在本表里，
   // 缺的是 toolMeta 条目（已在 lib/tools.ts 补齐）；下面 4 个两处都缺。
@@ -58,6 +69,7 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "image-split": () => import("@/components/tools/SplitImageTool"),
   "ip-calc": () => import("@/components/tools/IpCalcTool"),
   "ip-radix": () => import("@/components/tools/IpRadixTool"),
+  "json-studio": () => import("@/components/tools/JsonStudioTool"),
   "json-formatter": () => import("@/components/tools/JsonFormatterTool"),
   "jwt": () => import("@/components/tools/JwtDecoderTool"),
   "keyboard": () => import("@/components/tools/KeyboardTool"),
@@ -235,6 +247,7 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "image-watermark": () => import("@/components/tools/ImageWatermarkTool"),
   "check-leap-years": () => import("@/components/tools/CheckLeapYearTool"),
   "pdf-tools": () => import("@/components/tools/PdfToolsTool"),
+  "pdf-workbench": () => import("@/components/tools/PdfWorkbenchTool"),
   "regex-vis": () => import("@/components/tools/RegexVisTool"),
   // ==================== 2026-09-23 批次：剩余 14 个高价值纯前端缺口 ====================
   "curl-to-code": () => import("@/components/tools/CurlToCodeTool"),

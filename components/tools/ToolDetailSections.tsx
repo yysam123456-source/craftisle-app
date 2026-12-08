@@ -5,6 +5,20 @@ import { toolMeta } from "@/lib/tools";
 import type { ToolMeta } from "@/lib/tools";
 import { mergeRelatedTools } from "@/lib/related-tools";
 
+/** 把 meta 里已有的关键词字段拼成 JellyKit 式「Also useful for」同义词串。 */
+function collectSynonyms(meta: ToolMeta): string[] {
+  const out = new Set<string>();
+  (meta.seoKeywords || []).forEach((k) => out.add(k.toLowerCase().trim()));
+  // 标题/描述中出现的核心词也纳入（去掉停用词）
+  const stop = new Set(["free", "online", "tool", "the", "and", "for", "with", "your", "no", "in", "of", "to"]);
+  `${meta.title} ${meta.desc}`
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length > 2 && !stop.has(w))
+    .forEach((w) => out.add(w));
+  return [...out].slice(0, 12);
+}
+
 export default function ToolDetailSections({ toolId }: { toolId: string }) {
   const meta = toolMeta[toolId] as ToolMeta | undefined;
 
@@ -16,6 +30,8 @@ export default function ToolDetailSections({ toolId }: { toolId: string }) {
     );
   }
 
+  const synonyms = collectSynonyms(meta);
+
   // 互链 = meta.relatedTools（精选，优先）∪ RELATED_TOOLS/同分类兜底（补位）。
   // 🔴 2026-10-16：原先这里只读 meta.relatedTools，导致 lib/related-tools.ts 的
   // getRelatedTools() 兜底从未被任何组件调用（同分类 slice 一条内链都没产生），
@@ -25,6 +41,23 @@ export default function ToolDetailSections({ toolId }: { toolId: string }) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10 pb-10 mt-10">
+      {/* === Also useful for（同义词串，对齐 JellyKit 工具页模板） === */}
+      {synonyms.length > 0 && (
+        <section className="flex flex-wrap items-center gap-2 rounded-xl border bg-muted/30 p-4">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Also useful for:
+          </span>
+          {synonyms.map((word) => (
+            <span
+              key={word}
+              className="rounded-full bg-background px-2.5 py-1 text-xs text-muted-foreground"
+            >
+              {word}
+            </span>
+          ))}
+        </section>
+      )}
+
       {/* === Description Section === */}
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">About {meta.title} — Free Online Tool</h2>
@@ -87,6 +120,30 @@ export default function ToolDetailSections({ toolId }: { toolId: string }) {
         ) : (
           <p className="text-sm text-muted-foreground italic">FAQ coming soon.</p>
         )}
+      </section>
+
+      {/* === 反向：工具 → 软件目录（JellyKit 无目录，Craftisle 独有） === */}
+      <section className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
+        Looking for desktop software that does the same thing?{" "}
+        <Link
+          href={`/directory/search?q=${encodeURIComponent(meta.title)}`}
+          className="font-medium text-primary underline underline-offset-2 hover:opacity-80"
+        >
+          Browse free alternatives in our software directory
+        </Link>
+        .
+      </section>
+
+      {/* === Feedback 闭环（对齐 JellyKit：每页可反馈缺失功能/bug） === */}
+      <section className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
+        Missing a feature or found a bug in {meta.title}?{" "}
+        <a
+          href={`mailto:hello@craftisle.com?subject=${encodeURIComponent(`Craftisle: ${meta.title}`)}`}
+          className="font-medium text-primary underline underline-offset-2 hover:opacity-80"
+        >
+          Tell us by email
+        </a>
+        . No account needed — we read every message.
       </section>
 
       {/* === Related Tools === */}

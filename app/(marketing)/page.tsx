@@ -26,6 +26,7 @@ import { RandomRecommendations } from "@/components/home/random-recommendations"
 import { FeaturedTools } from "@/components/home/featured-tools";
 import { FeaturedSites } from "@/components/home/featured-sites";
 import { getResolvedMetaAsync } from "@/lib/seo/page-meta";
+import { UniversalDrop } from "@/components/tools/UniversalDrop";
 
 // ── 静态数据（build 时读取）────────────────────────────
 interface CategoryInfo {
@@ -335,6 +336,11 @@ export default function IndexPage() {
                   </Link>
                 ))}
               </div>
+            </div>
+
+            {/* Universal Drop — 拖文件直接找工具（JellyKit 核心交互对齐） */}
+            <div className="mx-auto mt-10 max-w-2xl">
+              <UniversalDrop />
             </div>
 
             {/* 快速入口标签 */}

@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Wrench } from "lucide-react";
 import { ToolsClient } from "@/components/tools-client";
-import { toolMeta } from "@/lib/tools";
+import { toolMeta, CATEGORIES } from "@/lib/tools";
 import { imageToolIds } from "@/lib/image-tools";
 import { constructMetadata } from "@/lib/utils";
 import { AdSlot } from "@/components/ads/AdSlot";
@@ -28,7 +28,15 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function ToolsPage() {
+export default async function ToolsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category } = await searchParams;
+  const validCategories: string[] = Object.values(CATEGORIES);
+  const initialCategory = category && validCategories.includes(category) ? category : null;
+
   // All tool keys from toolMeta + image tools
   const toolDirs = [
     ...Object.keys(toolMeta),
@@ -69,6 +77,26 @@ export default function ToolsPage() {
 
   return (
     <>
+      {/* 分类浏览页入口（Featured/Popular/All 三层组织，对齐 JellyKit 分类页） */}
+      <section className="border-b bg-muted/20 py-6">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Categories:
+            </span>
+            {Object.entries(CATEGORIES).map(([key, label]) => (
+              <Link
+                key={key}
+                href={`/categories/${key}`}
+                className="rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground transition hover:border-primary hover:text-primary"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -78,7 +106,7 @@ export default function ToolsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
-      <ToolsClient toolDirs={toolDirs} />
+      <ToolsClient toolDirs={toolDirs} initialCategory={initialCategory} />
 
       {/* 分类聚合页入口：/l/ 落地页此前在站内零入链（孤儿页），
           此处从高权重的工具索引页给出上下文相关的分类入口，传递权重并加速发现 */}

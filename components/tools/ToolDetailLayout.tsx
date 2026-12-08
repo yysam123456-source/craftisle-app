@@ -127,6 +127,18 @@ export function ToolDetailLayout({
         )}
       </div>
 
+      {/* === 输入区信任提示（对齐 JellyKit：文件不离开设备 + 三种输入方式） === */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-dashed bg-muted/20 px-4 py-2 text-xs text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          {uploadsToServer
+            ? "Files are processed on our servers and not stored"
+            : "Your files stay on this device"}
+        </span>
+        <span>Free, no sign-up, no watermark</span>
+        <span>Drop / choose file or paste Ctrl+V</span>
+      </div>
+
       {/* === Content (children) === */}
       <div>{children}</div>
     </div>

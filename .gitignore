@@ -72,3 +72,9 @@ entities.json
 
 # 脚本运行产生的临时缓存（gcache-lt 分片等）
 .workbuddy/
+
+# local build/test artifacts (never commit)
+.next_stale_*/
+build_*.log
+server_*.log
+_selftest_*.mjs

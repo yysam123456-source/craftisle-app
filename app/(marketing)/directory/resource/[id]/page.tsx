@@ -3,6 +3,7 @@ import Link from "next/link";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { generatedContentMap } from "@/lib/generated-content-map";
+import { getToolMatches } from "@/lib/software-tool-map";
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 
@@ -885,6 +886,39 @@ export default async function ResourceDetailPage({
               <div className="my-8 flex justify-center">
                 <AdSlot slot="in-content-resource" format="rectangle" />
               </div>
+
+              {/* Craftisle 在线替代工具 —— 软件目录 ↔ 自有工具打通（P0-7） */}
+              {(() => {
+                const matches = getToolMatches(resource.name || "");
+                if (matches.length === 0) return null;
+                return (
+                  <div className="mt-8 rounded-xl border border-blue-200 bg-blue-50/40 p-5 dark:bg-blue-950/20">
+                    <h3 className="text-lg font-semibold mb-1 flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-blue-500" />
+                      Online alternatives on Craftisle
+                    </h3>
+                    <p className="text-xs text-muted-foreground mb-3">
+                      Use these browser-based tools right now — no download, no signup.
+                    </p>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {matches.map((m) => (
+                        <Link
+                          key={m.slug}
+                          href={`/tools/${m.slug}`}
+                          className="flex items-center gap-3 rounded-lg border bg-card p-3 text-sm hover:shadow-sm"
+                        >
+                          <span className="text-xl">{m.icon}</span>
+                          <span className="min-w-0">
+                            <span className="block font-medium hover:underline">{m.title}</span>
+                            <span className="block truncate text-xs text-muted-foreground">{m.desc}</span>
+                          </span>
+                          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Auto-Generated Content Section (scripts + APIs, no AI) */}
               {(() => {

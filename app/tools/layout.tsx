@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { getToolMeta, CATEGORY_LIST } from "@/lib/tools";
 import type { ToolMeta } from "@/lib/tools";
 import { ToolActionBar } from "@/components/tools/ToolActionBar";
+import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { NavBar } from "@/components/layout/navbar";
 import { NavMobile } from "@/components/layout/mobile-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -54,16 +55,20 @@ export default function ToolsLayout({
 
   // Only show breadcrumb on individual tool pages, not on /tools list
   const match = pathname?.match(/^\/tools\/([^/]+)$/);
-  const toolId = match?.[1] || null;
+  // /tools/settings 是静态页，不是工具详情 —— 不能显示「工具面包屑」
+  const toolId = match?.[1] && match[1] !== "settings" ? match[1] : null;
 
   return (
     <div className="flex min-h-screen flex-col">
       <NavMobile />
       <NavBar scroll={true} />
-      <main className="flex-1">
-        {toolId && <ToolBreadcrumb toolId={toolId} />}
-        {children}
-      </main>
+      <div className="flex flex-1">
+        <ToolsSidebar />
+        <main className="min-w-0 flex-1">
+          {toolId && <ToolBreadcrumb toolId={toolId} />}
+          {children}
+        </main>
+      </div>
       <SiteFooter />
       {toolId && <ToolActionBar toolId={toolId} />}
     </div>

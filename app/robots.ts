@@ -43,6 +43,11 @@ const DISALLOW = [
   "/login",
   "/register",
   "/private/",
+  // 2026-12-07：个人化本地功能区，与 JellyKit 口径一致（robots 全 UA 屏蔽），
+  // 避免搜索引擎收录「空状态」页面稀释工具页权重。
+  "/favorites",
+  "/recent",
+  "/tools/settings",
 ];
 
 // 🔴 SEO-audit crawler block (2026-11-27, invalid-traffic governance).

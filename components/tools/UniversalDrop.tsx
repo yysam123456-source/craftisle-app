@@ -1,0 +1,160 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import Link from "next/link";
+import { UploadCloud, FileText, X, ArrowRight } from "lucide-react";
+import {
+  detectInputType,
+  RECOMMENDED_BY_TYPE,
+  type InputType,
+} from "@/lib/tool-input-types";
+import { toolMeta } from "@/lib/tools";
+
+interface Detected {
+  name: string;
+  size: string;
+  type: InputType | null;
+  tools: string[];
+}
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+/**
+ * Universal Drop — 首页通用文件入口。
+ *
+ * JellyKit 的核心交互创新：用户拖入任意文件 → 自动识别类型 → 推荐可用工具。
+ * 这是「先选工具再传文件」和「拖进来直接给结果」的体验代差。
+ *
+ * 局限（诚实写明）：现有 176 个工具组件没有统一的 initialFile prop，
+ * 因此本组件不承诺「自动载入文件到工具」，而是识别后给出精准工具直达链接，
+ * 并记住文件名供用户在工具页确认。完整自动载入需要逐个工具组件改造，
+ * 属于 L3 工作，不在此组件范围。
+ */
+export function UniversalDrop() {
+  const [dragging, setDragging] = useState(false);
+  const [detected, setDetected] = useState<Detected | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const handleFile = useCallback(async (file?: File) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const type = await detectInputType(file);
+      const slugs = type ? RECOMMENDED_BY_TYPE[type] : [];
+      // 只保留真实存在的工具
+      const tools = slugs.filter((s) => Boolean(toolMeta[s])).slice(0, 5);
+      setDetected({
+        name: file.name,
+        size: formatSize(file.size),
+        type,
+        tools,
+      });
+      // 记住文件名，工具页可提示用户确认
+      try {
+        sessionStorage.setItem("craftisle-drop-file", file.name);
+      } catch {
+        // ignore
+      }
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          void handleFile(e.dataTransfer.files?.[0]);
+        }}
+        className={`relative rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
+          dragging
+            ? "border-blue-500 bg-blue-50/60"
+            : "border-slate-300 bg-white/60 hover:border-blue-400"
+        }`}
+      >
+        <input
+          type="file"
+          id="universal-drop-input"
+          className="sr-only"
+          onChange={(e) => void handleFile(e.target.files?.[0])}
+        />
+        <label
+          htmlFor="universal-drop-input"
+          className="cursor-pointer flex flex-col items-center gap-2"
+        >
+          <UploadCloud className="h-9 w-9 text-blue-500" />
+          <span className="text-base font-semibold text-slate-800">
+            {busy ? "Detecting..." : "Drop any file here — we'll find the right tool"}
+          </span>
+          <span className="text-sm text-slate-500">
+            Images, PDF, CSV, JSON, text — or click to choose
+          </span>
+        </label>
+      </div>
+
+      {detected && (
+        <div className="mt-4 rounded-xl border bg-white p-4 shadow-sm">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <FileText className="h-4 w-4 shrink-0 text-slate-400" />
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-slate-800">
+                  {detected.name}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {detected.size}
+                  {detected.type ? ` · ${detected.type} detected` : " · type not detected"}
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => setDetected(null)}
+              className="rounded p-1 text-slate-400 hover:bg-slate-100"
+              aria-label="Dismiss"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          {detected.tools.length > 0 ? (
+            <div className="mt-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Suggested tools
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {detected.tools.map((slug) => (
+                  <Link
+                    key={slug}
+                    href={`/tools/${slug}`}
+                    className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100"
+                  >
+                    {toolMeta[slug]?.title || slug}
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-slate-400">
+                Files stay on your device. Select this file inside the tool to continue.
+              </p>
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-slate-500">
+              No matching tool found. Try the full tool directory.
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
