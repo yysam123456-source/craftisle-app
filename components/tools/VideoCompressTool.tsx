@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -124,6 +125,9 @@ export default function VideoCompressTool() {
     },
     [resetResult]
   );
+
+  // 接住拖放/上一工具交出的视频
+  useIncomingFile((file) => handleFileSelect(fileAsChangeEvent(file)));
 
   const handleCompress = useCallback(async () => {
     if (!file) return;

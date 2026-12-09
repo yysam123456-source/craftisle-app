@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +18,9 @@ export default function PdfToolsTool() {
       setFile(uploadedFile);
     }
   };
+
+  // 接住拖放/上一工具交出的 PDF
+  useIncomingFile((file) => handleFileUpload(fileAsChangeEvent(file)));
 
   const handleProcess = () => {
     if (!file) return;

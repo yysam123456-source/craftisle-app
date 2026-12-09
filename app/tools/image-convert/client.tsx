@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -39,6 +40,16 @@ export default function ImageConvertClient() {
     reader.onload = (ev) => setPreview(ev.target?.result as string);
     reader.readAsDataURL(f);
   };
+
+  // 接住拖放/上一工具交出的图片
+  const loadIncoming = useCallback((f: File) => {
+    setFile(f);
+    setConverted("");
+    const reader = new FileReader();
+    reader.onload = (ev) => setPreview(ev.target?.result as string);
+    reader.readAsDataURL(f);
+  }, []);
+  useIncomingFile(loadIncoming);
 
   const convertImage = () => {
     if (!preview) return;

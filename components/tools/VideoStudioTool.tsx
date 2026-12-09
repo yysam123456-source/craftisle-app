@@ -10,6 +10,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import {
   Upload, Download, RotateCw, FlipHorizontal2, VolumeX, Scissors, Film,
   Image as ImageIcon, Loader2, AlertTriangle, Info,
@@ -113,6 +114,9 @@ export default function VideoStudioTool() {
       setError((e as Error)?.message || "Could not read this video");
     }
   }, [track]);
+
+  // 接住拖放/上一工具交出的视频
+  useIncomingFile(loadFile);
 
   /** Extract N evenly spaced frames to JPEG data URLs via <video> + Canvas. */
   const extractFrames = useCallback(async (count: number) => {

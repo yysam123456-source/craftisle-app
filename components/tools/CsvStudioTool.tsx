@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { Upload, Trash2, Download, Copy, Sparkles, AlertTriangle, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -70,6 +71,9 @@ export default function CsvStudioTool() {
     },
     [parse],
   );
+
+  // 接住拖放/上一工具交出的 CSV —— 用户不需要重新选择
+  useIncomingFile(handleFile);
 
   const profiles = useMemo(() => (data ? profileColumns(data) : []), [data]);
   const dupes = useMemo(() => (data ? countDuplicateRows(data.rows) : 0), [data]);

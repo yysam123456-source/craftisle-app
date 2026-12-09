@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -60,6 +61,9 @@ export default function ImageToPixelTool() {
       };
     }
   }, [imageSrc, pixelSize]);
+
+  // 接住拖放/上一工具交出的图片
+  useIncomingFile((file) => handleImageUpload(fileAsChangeEvent(file)));
 
   const handleDownload = () => {
     if (canvasRef.current) {

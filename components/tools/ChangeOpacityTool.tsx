@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { Card, Button, Textarea } from "@/components/ui";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -142,6 +143,9 @@ export default function ChangeOpacityTool() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
+
+  // 接住拖放/上一工具交出的文件
+  useIncomingFile((file) => handleFileChange(fileAsChangeEvent(file)));
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

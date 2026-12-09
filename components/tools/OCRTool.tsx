@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
@@ -64,6 +65,9 @@ export default function OCRTool() {
     },
     []
   );
+
+  // 接住拖放/上一工具交出的图片
+  useIncomingFile((file) => handleFileSelect(fileAsChangeEvent(file)));
 
   // ── OCR processing ──
   const handleProcess = useCallback(async () => {

@@ -7,6 +7,7 @@
  */
 
 import { useCallback, useMemo, useRef, useState } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -79,6 +80,14 @@ export default function BatchImageTool() {
       setBusy(false);
     }
   }, []);
+
+  // 接住拖放/上一工具交出的图片
+  const incomingLoader = useCallback((file: File) => {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    return addFiles(dt.files);
+  }, [addFiles]);
+  useIncomingFile(incomingLoader);
 
   const extFor = (f: OutFormat) => f === "image/jpeg" ? "jpg" : f === "image/webp" ? "webp" : "png";
 

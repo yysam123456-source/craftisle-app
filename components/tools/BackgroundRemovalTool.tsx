@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import {
   removeBackgroundML,
   preloadModel,
@@ -71,6 +72,9 @@ export default function BackgroundRemovalTool() {
     },
     []
   );
+
+  // 接住拖放/上一工具交出的图片
+  useIncomingFile((file) => handleFileSelect(fileAsChangeEvent(file)));
 
   // Process image
   const handleProcess = useCallback(async () => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState, useEffect } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { Upload, Download, RotateCcw, Trash2, Sparkles, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -172,6 +173,9 @@ export default function AudioStudioTool() {
       setBusy(false);
     }
   }, []);
+
+  // 接住拖放/上一工具交出的音频
+  useIncomingFile(handleFile);
 
   const duration = useMemo(() => (data ? durationOf(data) : 0), [data]);
   const result = useMemo(() => (data ? applyOps(data, ops) : null), [data, ops]);

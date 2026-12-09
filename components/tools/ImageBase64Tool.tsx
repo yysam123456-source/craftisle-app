@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { ImagePlus, Copy, Trash2, Download, Upload, FileImage } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -54,6 +55,9 @@ export default function ImageBase64Tool() {
     link.download = "downloaded_image";
     link.click();
   };
+
+  // 接住拖放/上一工具交出的文件
+  useIncomingFile((file) => handleFileChange(fileAsChangeEvent(file)));
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">

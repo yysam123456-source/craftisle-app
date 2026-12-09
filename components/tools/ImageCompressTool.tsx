@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -51,6 +52,16 @@ export default function ImageCompressTool() {
     },
     [reset]
   );
+
+  // 接住拖放/上一工具交出的图片
+  const loadIncoming = useCallback((f: File) => {
+    reset();
+    setFile(f);
+    const reader = new FileReader();
+    reader.onload = () => setPreviewUrl(reader.result as string);
+    reader.readAsDataURL(f);
+  }, [reset]);
+  useIncomingFile(loadIncoming);
 
   const run = useCallback(async () => {
     if (!file || !previewUrl) return;

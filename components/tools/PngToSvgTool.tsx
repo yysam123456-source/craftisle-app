@@ -1,4 +1,5 @@
 import { useMemo, useState, type ChangeEvent } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,6 +44,9 @@ export default function PngToSvgTool() {
     };
     reader.readAsDataURL(file);
   };
+
+  // 接住拖放/上一工具交出的 PNG
+  useIncomingFile((file) => handleFileChange(fileAsChangeEvent(file)));
 
   const copySvg = async () => {
     if (!svgMarkup) return;

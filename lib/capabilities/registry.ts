@@ -154,7 +154,7 @@ export const EDGES: CapabilityEdge[] = [
     limits: {
       downloadBytes: 253_000_000, // 242MB unpacked
       browsers: ["Chrome", "Edge", "Firefox"],
-      qualityNote: "First load downloads ~240MB of WASM. Requires COOP/COEP headers (SharedArrayBuffer). CJK fonts need a separate bundle.",
+      qualityNote: "First load downloads ~240MB of WASM. Requires COOP/COEP headers. CJK fonts are not bundled — Chinese/Japanese/Korean text may be missing.",
     },
   },
   {

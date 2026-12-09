@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import { getResolvedMetaAsync } from "@/lib/seo/page-meta";
 import { CATEGORY_LANDING_SLUGS, LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
+import { UniversalDrop } from "@/components/tools/UniversalDrop";
 
 // 🔴 DEBT-25：原先是 `export const metadata = constructMetadata({ title: PAGE_META["/tools"].title })`。
 // 那是**构建期常量** —— build 时就把值烤进静态 HTML，运行时 DB 覆盖层写了也不会变。
@@ -94,6 +95,19 @@ export default async function ToolsPage({
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 🔒 Universal Drop —— 从目录页也能用「拖文件找工具」任务流 */}
+      <section className="border-b bg-gradient-to-b from-blue-50/40 to-white py-8 dark:from-blue-950/20 dark:to-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-4 text-center">
+            <h2 className="text-lg font-semibold">Have a file? Drop it — we&apos;ll find the right tool</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Files stay in your browser. You&apos;ll land in a tool with the file already loaded.
+            </p>
+          </div>
+          <UniversalDrop />
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { QrCode, Camera, CameraOff, Upload, Copy, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -106,6 +107,9 @@ export default function QrScannerTool() {
       toast.error("Could not read that image");
     }
   };
+
+  // 接住拖放/上一工具交出的图片（BarcodeDetector 在 useEffect 中才就绪，这里直接调用）
+  useIncomingFile(scanImage);
 
   const copy = async (text: string) => {
     try {

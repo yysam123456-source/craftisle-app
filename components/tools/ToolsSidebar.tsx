@@ -12,6 +12,7 @@ import {
   Settings,
   ShieldCheck,
   Wrench,
+  Sparkles,
 } from "lucide-react";
 import { CATEGORY_LIST } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,7 @@ export function ToolsSidebar() {
 
   const navItems = [
     { href: "/tools", label: "All tools", icon: LayoutGrid },
+    { href: "/presets", label: "Presets", icon: Sparkles },
     { href: "/favorites", label: "Favorites", icon: Star },
     { href: "/recent", label: "Recently used", icon: Clock },
     { href: "/tools/settings", label: "Settings", icon: Settings },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import {
   removeBackgroundML,
 } from "@/lib/idphoto/inference";
@@ -368,6 +369,9 @@ export function AIImageEditorTool() {
   }, [resultUrl]);
 
   // ── UI ──────────────────────────────────────────────────────────
+
+  // 接住拖放/上一工具交出的文件
+  useIncomingFile((file) => handleFileSelect(fileAsChangeEvent(file)));
 
   return (
     <div className="space-y-8">

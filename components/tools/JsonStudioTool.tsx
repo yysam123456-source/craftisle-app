@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { Copy, Trash2, Check, X, GitCompare, Braces, Search, Code2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -80,6 +81,17 @@ export default function JsonStudioTool() {
   const [diffText, setDiffText] = useState("");
   const [path, setPath] = useState("$");
   const [tab, setTab] = useState<Tab>("format");
+
+  // JSON Studio 是文本粘贴工具 —— 拖入 .json 文件时读取文本填入输入框
+  const loadIncomingText = useCallback(async (file: File) => {
+    try {
+      const text = await file.text();
+      setInput(text);
+    } catch {
+      // 二进制文件忽略
+    }
+  }, []);
+  useIncomingFile(loadIncomingText);
 
   const parsed = useMemo(() => {
     if (!input.trim()) return { ok: false as const, value: undefined, error: "" };

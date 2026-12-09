@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { UploadCloud, FileCode, Loader2, Download, RefreshCw, AlertCircle } from "lucide-react";
@@ -222,6 +223,9 @@ export default function HtmlVisualEditorTool() {
       type: "idle",
     });
   }, []);
+
+  // 接住拖放/上一工具交出的文件
+  useIncomingFile(handleFile);
 
   return (
     <div className="space-y-6">

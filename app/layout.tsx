@@ -14,6 +14,7 @@ import { ServiceWorkerRegistration } from "@/components/sw-registration";
 import { AdLoader } from "@/components/AdLoader";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
 import { FileStoreProvider } from "@/lib/file-store/context";
+import { GlobalPasteHandler } from "@/lib/file-store/global-paste";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -111,6 +112,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             disableTransitionOnChange
           >
             <FileStoreProvider>
+              <GlobalPasteHandler />
               <ModalProvider>{children}</ModalProvider>
             </FileStoreProvider>
             <Analytics />

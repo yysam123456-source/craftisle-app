@@ -9,6 +9,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import {
   Upload, Trash2, RotateCw, ArrowUp, ArrowDown, Download, Check, AlertTriangle,
   FilePlus2, Hash, PenLine, ShieldCheck, Loader2, X, CheckSquare,
@@ -126,6 +127,9 @@ export default function PdfWorkbenchTool() {
       setBusy(false);
     }
   }, []);
+
+  // 接住 UniversalDrop / 上一工具交出的 PDF —— 用户不需要重新选择
+  useIncomingFile(loadDocument);
 
   /** Run a state-changing PDF op, then reload the result as the working doc. */
   const commit = useCallback(async (fn: () => Promise<Uint8Array>, name: string) => {

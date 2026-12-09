@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { useIncomingFile, fileAsChangeEvent } from "@/lib/file-store/use-incoming-file";
 import { Card, Button, Input } from "@/components/ui";
 import { Label } from "@/components/ui/label";
 
@@ -118,6 +119,9 @@ export default function SplitImageTool() {
       URL.revokeObjectURL(url);
     });
   };
+
+  // 接住拖放/上一工具交出的文件
+  useIncomingFile((file) => handleFileChange(fileAsChangeEvent(file)));
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

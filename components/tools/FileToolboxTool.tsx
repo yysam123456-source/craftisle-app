@@ -10,6 +10,7 @@
  */
 
 import { useCallback, useMemo, useRef, useState } from "react";
+import { useIncomingFile } from "@/lib/file-store/use-incoming-file";
 import {
   Upload, Download, FolderOpen, Trash2, FileArchive, Copy, Fingerprint,
   Type, Binary, Lock, Unlock, Loader2, AlertTriangle, Info, Package,
@@ -83,6 +84,15 @@ export default function FileToolboxTool() {
       setBusy(false);
     }
   }, []);
+
+  // addFiles 接受 FileList，包装成 DataTransfer 以复用同一路径
+  const incomingLoader = useCallback((file: File) => {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    return addFiles(dt.files);
+  }, [addFiles]);
+  // 接住拖放/上一工具交出的文件
+  useIncomingFile(incomingLoader);
 
   const totalSize = useMemo(() => files.reduce((n, f) => n + f.file.size, 0), [files]);
 

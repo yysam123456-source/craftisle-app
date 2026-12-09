@@ -39,6 +39,16 @@
       "form_factor": "narrow"
     }
   ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        { "name": "file", "accept": ["image/*", "video/*", "audio/*", "application/pdf", ".docx", ".xlsx", ".pptx", ".csv", ".json", ".txt"] }
+      ]
+    }
+  },
   "categories": ["utilities", "productivity", "developer-tools"],
   "lang": "en",
   "dir": "ltr"

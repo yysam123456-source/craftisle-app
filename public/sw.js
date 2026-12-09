@@ -98,3 +98,53 @@ self.addEventListener("message", (event) => {
     self.skipWaiting();
   }
 });
+
+// ── Web Share Target ──────────────────────────────────────────────
+// 手机「分享到 Craftisle」时，浏览器 POST multipart 到 /share。
+// 我们在 SW 内接收并存到独立 Cache（文件不上传到服务器），
+// 然后 303 重定向到转换器页；客户端从 /__shared_file 取回。
+const SHARE_CACHE = "craftisle-shared-files";
+
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+
+  if (url.pathname === "/share" && event.request.method === "POST") {
+    event.respondWith((async () => {
+      try {
+        const form = await event.request.formData();
+        const files = [...form.values()].filter((v) => v instanceof File);
+        if (files.length) {
+          const cache = await caches.open(SHARE_CACHE);
+          const payload = files.map((f) => ({
+            name: f.name,
+            type: f.type,
+            size: f.size,
+            bytes: Array.from(new Uint8Array(await f.arrayBuffer())),
+          }));
+          await cache.put(
+            "/__shared_file",
+            new Response(JSON.stringify(payload), {
+              headers: { "Content-Type": "application/json" },
+            }),
+          );
+        }
+      } catch {
+        // 分享内容不是文件 —— 忽略
+      }
+      return Response.redirect("/tools/universal-converter?shared=1", 303);
+    })());
+    return;
+  }
+
+  // 客户端取回分享的文件（一次性读取后删除）
+  if (url.pathname === "/__shared_file" && event.request.method === "GET") {
+    event.respondWith((async () => {
+      const cache = await caches.open(SHARE_CACHE);
+      const res = await cache.match("/__shared_file");
+      if (!res) return new Response("[]", { headers: { "Content-Type": "application/json" } });
+      const body = await res.text();
+      await cache.delete("/__shared_file"); // 一次性
+      return new Response(body, { headers: { "Content-Type": "application/json" } });
+    })());
+  }
+});

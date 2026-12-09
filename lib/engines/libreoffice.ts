@@ -108,9 +108,32 @@ export async function libreofficeConvert({ file, toMime, onProgress }: DocConver
   const result = await converter.convert(bytes, { outputFormat: format }, file.name);
 
   const mime = result.mimeType || toMime;
+
+  // 🔴 诚实边界：LibreOffice WASM 内置字体库不含完整 CJK 字形。
+  // 上游 README 提到 fonts-cjk.zip（~250MB），但其 GitHub Releases 的 assets
+  // 全部为空（已核实 v1.13 ~ v2.7.2）——该字体包当前不可用。
+  // 因此含中文/日文/韩文的文档转换后可能出现缺字，必须在 UI 明说。
+  const cjkDetected = /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Hangul}/u.test(file.name) ||
+    (bytes.length > 0 && hasLikelyCjkBytes(bytes));
+
   return {
     blob: new Blob([result.data as BlobPart], { type: mime }),
     filename: `${file.name.replace(/\.[^.]+$/, "")}.${extFromMime(toMime)}`,
-    note: "Rendered locally with LibreOffice WASM. Complex layouts may differ from Microsoft Office.",
+    note: cjkDetected
+      ? "Rendered locally with LibreOffice WASM. CJK fonts are NOT bundled — Chinese/Japanese/Korean text may appear missing or substituted. Try an English-only document for best fidelity."
+      : "Rendered locally with LibreOffice WASM. Complex layouts may differ from Microsoft Office.",
   };
+}
+
+/** 粗略检测 UTF-8 / UTF-16 字节流中是否含 CJK 字符（用于诚实提示） */
+function hasLikelyCjkBytes(bytes: Uint8Array): boolean {
+  // UTF-8 CJK: 0xE4-0xE9 后跟两个 0x80-0xBF
+  const sample = bytes.subarray(0, Math.min(bytes.length, 65536));
+  for (let i = 0; i + 2 < sample.length; i++) {
+    const b = sample[i];
+    if (b >= 0xe4 && b <= 0xe9 && sample[i + 1] >= 0x80 && sample[i + 1] <= 0xbf && sample[i + 2] >= 0x80 && sample[i + 2] <= 0xbf) {
+      return true;
+    }
+  }
+  return false;
 }

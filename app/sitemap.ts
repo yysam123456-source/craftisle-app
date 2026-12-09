@@ -59,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { url: `${baseUrl}/`, priority: 1.0, changeFreq: "daily" as const },
     { url: `${baseUrl}/tools`, priority: 0.8, changeFreq: "weekly" as const },
+    { url: `${baseUrl}/presets`, priority: 0.7, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-image-tools`, priority: 0.8, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-dev-tools`, priority: 0.8, changeFreq: "weekly" as const },
     // 注：/tools/ai-image-editor、/tools/image-upscale、/tools/ocr-text 曾因
