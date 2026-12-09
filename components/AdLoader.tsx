@@ -15,6 +15,8 @@ export function AdLoader() {
   }, []);
 
   useEffect(() => {
+    // COOP/COEP 隔离页：跨域广告脚本会被 COEP 拦截
+    if (typeof window !== 'undefined' && window.location.pathname === '/tools/universal-converter') return;
     if (enabled && typeof window !== 'undefined' && !document.getElementById('monetag-vignette')) {
       const script = document.createElement('script');
       script.id = 'monetag-vignette';

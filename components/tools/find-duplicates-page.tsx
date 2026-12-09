@@ -62,23 +62,29 @@ export function FindDuplicatesPage() {
     setError(null);
 
     try {
-      const formData = new FormData();
-      validSlots.forEach((s, i) => {
-        formData.append(`file${i + 1}`, s.file!);
-      });
-
-      const res = await fetch("/api/tools/find-duplicates", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || `Server error (${res.status})`);
+      // 🔒 纯本地 aHash —— 文件不上传，与原 sharp 实现数学等价
+      const { imageHash, hamming } = await import("@/lib/engines/canvas");
+      const hashed = await Promise.all(
+        validSlots.map(async (s) => ({
+          name: s.file!.name,
+          ...(await imageHash(s.file!)),
+        })),
+      );
+      const pairs: PairResult[] = [];
+      for (let i = 0; i < hashed.length; i++) {
+        for (let j = i + 1; j < hashed.length; j++) {
+          const dist = hamming(hashed[i].hash, hashed[j].hash);
+          const similarity = 1 - dist / hashed[i].hash.length;
+          pairs.push({
+            file1: hashed[i].name,
+            file2: hashed[j].name,
+            similarity: Math.round(similarity * 10000) / 10000,
+            hammingDistance: dist,
+            verdict: similarity >= 0.95 ? "duplicate" : similarity >= 0.80 ? "similar" : "different",
+          });
+        }
       }
-
-      const data = await res.json();
-      setResults(data.pairs);
+      setResults(pairs);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Comparison failed");
     } finally {

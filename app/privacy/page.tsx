@@ -187,10 +187,10 @@ export default function PrivacyPage() {
                   or by clearing site data in your browser.
                 </p>
                 <p>
-                  Most tools process files entirely in your browser via JavaScript, Canvas,
-                  Web Workers and Web Crypto — no upload, no account, no watermark. A small
-                  subset of image tools use server-side processing; those pages say so
-                  explicitly in the tool header.
+                  All tools process files entirely in your browser via JavaScript, Canvas,
+                  Web Workers and Web Crypto — no upload, no account, no watermark. As of
+                  December 2026, the previously server-side image tools were migrated to
+                  browser-local Canvas processing and the upload endpoints were removed.
                 </p>
                 <p className="font-medium text-foreground">Honest limits:</p>
                 <ul className="list-disc pl-5 space-y-1">

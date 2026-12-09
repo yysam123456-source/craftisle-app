@@ -6875,6 +6875,35 @@ export const toolMeta: Record<string, ToolMeta> = {
     ],
     relatedTools: ["qrcode", "barcode", "image-info"],
   },
+
+  // ==================== Universal Converter (2026-12-09) ====================
+  "universal-converter": {
+    title: "Universal File Converter",
+    desc: "Convert documents, images, audio and video locally in your browser. 100+ formats via WebCodecs and WASM engines.",
+    icon: "🔄",
+    category: CATEGORIES.converter,
+    badge: "Local",
+    description:
+      "<p>Convert between 100+ file formats without uploading anything. Craftisle runs the conversion engines directly in your browser — WebCodecs for common audio/video, ffmpeg.wasm for the long tail, and LibreOffice WASM for Office documents.</p>" +
+      "<p><strong>Privacy:</strong> your file never leaves your device. No account, no server, no watermark.</p>",
+    howToUse: [
+      { heading: "Choose a file", text: "Drop any document, image, audio or video file — or click to browse." },
+      { heading: "Pick a target format", text: "Only formats this file can actually become are shown." },
+      { heading: "Convert and download", text: "The engine loads on demand and shows progress. Larger engines are downloaded once and cached by your browser." },
+    ],
+    useCases: [
+      { title: "Office to PDF", text: "DOCX, XLSX, PPTX → PDF without Microsoft Office installed." },
+      { title: "Video long tail", text: "AVI, FLV, WMV, MOV → MP4 in the browser." },
+      { title: "Privacy-sensitive files", text: "Convert without sending the file to a server." },
+    ],
+    faq: [
+      { q: "Is my file uploaded?", a: "No. All conversion runs locally in your browser via WebCodecs and WebAssembly. The file is never transmitted." },
+      { q: "Why is the first document conversion slow?", a: "LibreOffice WASM is ~237MB and takes around 80 seconds to initialize the first time. Your browser caches it, so later conversions are fast." },
+      { q: "Can PDF become DOCX?", a: "No. LibreOffice imports PDF as a Draw document, so PDF→Office formats are not supported. PDF→PNG/JPG/SVG/HTML/TXT works." },
+      { q: "Which formats are supported?", a: "Documents: DOC/DOCX/XLS/XLSX/PPT/PPTX/ODT/ODS/ODP/RTF/TXT/HTML/CSV/EPUB/PDF. Media: MP4/WebM/MKV/AVI/MOV/FLV/WMV/MP3/WAV/FLAC/OGG/AAC/WMA/AIFF/OPUS and more." },
+    ],
+    relatedTools: ["pdf-workbench", "video-studio", "audio-studio", "file-toolbox"],
+  },
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

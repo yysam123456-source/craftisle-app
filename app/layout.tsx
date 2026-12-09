@@ -13,6 +13,7 @@ import ModalProvider from "@/components/modals/providers";
 import { ServiceWorkerRegistration } from "@/components/sw-registration";
 import { AdLoader } from "@/components/AdLoader";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
+import { FileStoreProvider } from "@/lib/file-store/context";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -109,7 +110,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
             enableSystem={false}
             disableTransitionOnChange
           >
-            <ModalProvider>{children}</ModalProvider>
+            <FileStoreProvider>
+              <ModalProvider>{children}</ModalProvider>
+            </FileStoreProvider>
             <Analytics />
             <Toaster richColors closeButton />
             {/* Dynamic ad loading via centralized config */}

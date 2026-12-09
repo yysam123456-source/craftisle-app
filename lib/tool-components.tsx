@@ -24,6 +24,7 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "aes-des": () => import("@/components/tools/AesDesTool"),
   "audio-studio": () => import("@/components/tools/AudioStudioTool"),
   "file-toolbox": () => import("@/components/tools/FileToolboxTool"),
+  "universal-converter": () => import("@/components/tools/UniversalConverterTool"),
   // ==================== P1/P2 aggregate workbenches ====================
   "content-studio": () => import("@/components/tools/ContentStudioTool"),
   "calculators": () => import("@/components/tools/CalculatorsTool"),

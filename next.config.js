@@ -178,6 +178,28 @@ const nextConfig = {
     GHOST_URL: process.env.GHOST_URL || "",
     GHOST_CONTENT_API_KEY: process.env.GHOST_CONTENT_API_KEY || "",
   },
+
+  // 🔴 COOP/COEP 只作用于文档转换页（2026-12-09）
+  //
+  // LibreOffice WASM 需要 SharedArrayBuffer ⇒ 必须 crossOriginIsolated。
+  // 全站开启会拦截 AdSense(pagead2.googlesyndication.com) 与 Monetag(n6wxm.com)，
+  // 所以严格限定到 /tools/universal-converter 单页；该页不渲染广告组件。
+  async headers() {
+    return [
+      {
+        source: "/tools/universal-converter",
+        headers: [
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
+        ],
+      },
+      // wasm / data 资产必须有 CORP 头，否则 COEP 页面无法加载（即使同源）
+      {
+        source: "/wasm/:path*",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }],
+      },
+    ];
+  },
 };
 
 // Only enable bundle analyzer if ANALYZE env var is set

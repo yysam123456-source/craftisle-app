@@ -55,7 +55,8 @@ export function CreateGifPage() {
 
   const validSlots = slots.filter((s) => s.file);
   const totalSize = validSlots.reduce((sum, s) => sum + (s.file?.size ?? 0), 0);
-  const isOverLimit = totalSize > BODY_LIMIT_MB * 1024 * 1024;
+  // 🔒 本地处理无 4.5MB 上传限制；唯一上限是浏览器内存，由引擎检测
+  const isOverLimit = false;
 
   const handleCreate = useCallback(async () => {
     if (validSlots.length < 2) {
@@ -71,21 +72,9 @@ export function CreateGifPage() {
     setError(null);
 
     try {
-      const formData = new FormData();
-      validSlots.forEach((s, i) => formData.append(`frame${i + 1}`, s.file!));
-      formData.append("frameDelay", String(frameDelay));
-
-      const res = await fetch("/api/tools/create-gif", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || `Server error (${res.status})`);
-      }
-
-      const blob = await res.blob();
+      // 🔒 纯本地 GIF 合成 —— gif-encoder-2 是纯 JS，文件不上传
+      const { makeGif } = await import("@/lib/engines/canvas");
+      const blob = await makeGif(validSlots.map((s) => s.file!), frameDelay);
       const url = URL.createObjectURL(blob);
       setResultUrl(url);
       setResultMeta({
@@ -111,28 +100,26 @@ export function CreateGifPage() {
           </Badge>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Create animated GIFs from multiple image frames. All processing is
-          server-side via Sharp + gif-encoder-2.
+          <span className="font-medium text-emerald-700">🔒 Local — file never leaves your device.</span>{" "}
+          Create animated GIFs from multiple image frames. Encoded locally with gif-encoder-2 — no upload, no size limit.
         </p>
       </div>
 
-      {/* ⚠️ Vercel Limit Warning — explicit per user requirement */}
-      <div className="rounded-xl border-2 border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950">
+      {/* 🔒 本地处理提示 —— 4.5MB 上传限制已取消 */}
+      <div className="rounded-xl border-2 border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950">
         <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600" />
+          <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-600" />
           <div className="text-sm">
-            <p className="font-semibold text-amber-800 dark:text-amber-200">
-              Vercel Free Tier Size Limit: {BODY_LIMIT_MB} MB
+            <p className="font-semibold text-emerald-800 dark:text-emerald-200">
+              No upload limit — all frames stay on your device
             </p>
-            <p className="mt-1 text-amber-700 dark:text-amber-300">
-              The total size of ALL uploaded frames combined must be under{" "}
-              {BODY_LIMIT_MB} MB. For best results:
+            <p className="mt-1 text-emerald-700 dark:text-emerald-300">
+              GIF frames are auto-scaled to ≤480px (the GIF format limit). For best results:
             </p>
-            <ul className="mt-2 list-disc pl-5 space-y-1 text-amber-700 dark:text-amber-300">
-              <li>Keep each frame under 400×400px (auto-resized if larger)</li>
-              <li>Use ≤{RECOMMENDED_FRAMES} frames for reliable uploads</li>
-              <li>PNG frames ~300KB each → max ~12 frames</li>
-              <li>JPEG frames ~150KB each → max ~25 frames</li>
+            <ul className="mt-2 list-disc pl-5 space-y-1 text-emerald-700 dark:text-emerald-300">
+              <li>Use ≤{RECOMMENDED_FRAMES} frames for a smooth result</li>
+              <li>Similar-sized frames produce cleaner output</li>
+              <li>Large frame sets may be limited by browser memory, not an upload cap</li>
             </ul>
           </div>
         </div>

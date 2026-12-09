@@ -9,12 +9,16 @@ import {
   type InputType,
 } from "@/lib/tool-input-types";
 import { toolMeta } from "@/lib/tools";
+import { useFileStore } from "@/lib/file-store/context";
+import { nextSteps } from "@/lib/capabilities/planner";
 
 interface Detected {
   name: string;
   size: string;
   type: InputType | null;
+  mime: string;
   tools: string[];
+  targets: { mime: string; tools: string[] }[];
 }
 
 function formatSize(bytes: number): string {
@@ -35,6 +39,7 @@ function formatSize(bytes: number): string {
  * 属于 L3 工作，不在此组件范围。
  */
 export function UniversalDrop() {
+  const { add } = useFileStore();
   const [dragging, setDragging] = useState(false);
   const [detected, setDetected] = useState<Detected | null>(null);
   const [busy, setBusy] = useState(false);
@@ -44,21 +49,27 @@ export function UniversalDrop() {
     setBusy(true);
     try {
       const type = await detectInputType(file);
-      const slugs = type ? RECOMMENDED_BY_TYPE[type] : [];
-      // 只保留真实存在的工具
-      const tools = slugs.filter((s) => Boolean(toolMeta[s])).slice(0, 5);
+      const mime = file.type || "";
+
+      // 🔒 真交出文件 —— 存进跨路由的 FileStore，工具页可直接接住
+      add(file);
+
+      // 能力图驱动：只显示这个文件真实能做的下一步（Filee 甜甜圈的信息架构）
+      const steps = nextSteps(mime);
+      const tools = steps.flatMap((s) => s.tools).filter((s) => Boolean(toolMeta[s]));
+      const uniqueTools = [...new Set(tools)].slice(0, 6);
+      // 兜底：能力图没覆盖时用旧的类型表
+      const fallback = type ? RECOMMENDED_BY_TYPE[type].filter((s) => Boolean(toolMeta[s])) : [];
+      const finalTools = uniqueTools.length ? uniqueTools : fallback.slice(0, 5);
+
       setDetected({
         name: file.name,
         size: formatSize(file.size),
         type,
-        tools,
+        mime,
+        tools: finalTools,
+        targets: steps.slice(0, 8).map((s) => ({ mime: s.mime, tools: s.tools })),
       });
-      // 记住文件名，工具页可提示用户确认
-      try {
-        sessionStorage.setItem("craftisle-drop-file", file.name);
-      } catch {
-        // ignore
-      }
     } finally {
       setBusy(false);
     }
@@ -144,8 +155,22 @@ export function UniversalDrop() {
                   </Link>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-slate-400">
-                Files stay on your device. Select this file inside the tool to continue.
+              {detected.targets.length > 0 && (
+                <div className="mt-3">
+                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Convert this file to
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {detected.targets.map((t) => (
+                      <span key={t.mime} className="rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] text-slate-600">
+                        {t.mime.split("/")[1]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <p className="mt-3 text-xs text-emerald-700">
+                🔒 File is held in your browser — it will be waiting for you in the tool. No upload.
               </p>
             </div>
           ) : (

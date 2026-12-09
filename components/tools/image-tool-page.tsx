@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Zap } from "lucide-react";
@@ -11,15 +12,45 @@ import {
   settingsComponents,
   OneClickSettings,
 } from "./settings";
+import { processImage } from "@/lib/engines/canvas";
+import { toolParamsToOp } from "@/lib/engines/tool-op";
+import { FileBar } from "./FileBar";
+import { NextStepsPanel } from "./NextStepsPanel";
+import { useFileStoreSafe } from "@/lib/file-store/context";
 
 interface ImageToolPageProps {
   toolId: string;
   definition: ToolClientMeta;
 }
 
+/** URL 预设：从 searchParams 读取参数（?w=900&h=383&fit=cover&q=82） */
+function presetFromUrl(sp: URLSearchParams): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  const keyMap: Record<string, string> = {
+    w: "width", h: "height", q: "quality", fmt: "format",
+    x: "x", y: "y", angle: "angle", size: "size", color: "color",
+    brightness: "brightness", saturation: "saturation", contrast: "contrast",
+    preset: "preset", count: "count", text: "text",
+  };
+  sp.forEach((value, key) => {
+    const mapped = keyMap[key] || key;
+    if (["width", "height", "x", "y", "angle", "size", "quality", "count", "brightness", "saturation", "contrast", "hue", "opacity", "fontSize", "padding"].includes(mapped)) {
+      const num = Number(value);
+      if (!Number.isNaN(num)) out[mapped] = num;
+    } else {
+      out[mapped] = value;
+    }
+  });
+  return out;
+}
+
 export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
+  // 从 window.location 读取（而非 useSearchParams）—— 避免 SSR 阶段的 Suspense 要求，
+  // 工具页是静态预渲染的，URL 预设只在客户端生效即可。
   const [file, setFile] = useState<File | null>(null);
-  const [params, setParams] = useState<Record<string, unknown>>({});
+  const [params, setParams] = useState<Record<string, unknown>>(() =>
+    typeof window !== "undefined" ? presetFromUrl(new URLSearchParams(window.location.search)) : {},
+  );
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,6 +62,7 @@ export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
   const [originalPreview, setOriginalPreview] = useState<string | null>(null);
 
   const SettingsComponent = settingsComponents[toolId] || OneClickSettings;
+  const store = useFileStoreSafe();
 
   const handleUpload = useCallback(
     (f: File) => {
@@ -48,6 +80,14 @@ export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
     [],
   );
 
+  // 接住 UniversalDrop / 上一个工具交出的文件 —— 用户不需要重新选择
+  useEffect(() => {
+    if (store?.incoming && !file) {
+      handleUpload(store.incoming);
+      store.consume();
+    }
+  }, [store, file, handleUpload]);
+
   const handleClear = useCallback(() => {
     setFile(null);
     setOriginalPreview(null);
@@ -64,73 +104,36 @@ export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
     setError(null);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("params", JSON.stringify(params));
+      // 🔒 全部本地处理 —— 文件不离开浏览器，无 4MB 限制，无上传前预压缩
+      const op = toolParamsToOp(toolId, params);
+      const result = await processImage(file, op);
 
-      // Pre-compress large files before upload
-      let fileToUpload = file;
-      if (file.size > definition.maxFileSize * 0.9) {
-        try {
-          const imageCompression = (
-            await import("browser-image-compression")
-          ).default;
-          fileToUpload = await imageCompression(file, {
-            maxSizeMB: definition.maxFileSize / 1024 / 1024 - 0.5,
-            maxWidthOrHeight: 4096,
-            useWebWorker: true,
-          });
-        } catch {
-          // Fall through — let server reject if still too large
-        }
-      }
-
-      const uploadForm = new FormData();
-      uploadForm.append("file", fileToUpload);
-      uploadForm.append("params", JSON.stringify(params));
-
-      const res = await fetch(`/api/tools/${toolId}`, {
-        method: "POST",
-        body: uploadForm,
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || `Server error (${res.status})`);
-      }
-
-      const contentType = res.headers.get("content-type") || "";
-
-      if (contentType.includes("application/json")) {
-        // metadata-only tools (info)
-        const json = await res.json();
-        setResultMetadata(json);
+      if (result.mimeType === "application/json") {
+        // metadata-only tools (info, color-palette)
+        setResultMetadata(result.metadata ?? {});
         setResultUrl(null);
         setResultFilename(null);
         setResultSize(null);
-      } else {
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
+      } else if (result.blob) {
+        const url = URL.createObjectURL(result.blob);
         setResultUrl(url);
-        setResultSize(blob.size);
-
-        const disposition = res.headers.get("content-disposition") || "";
-        const filenameMatch = disposition.match(/filename="?(.+?)"?$/);
-        setResultFilename(filenameMatch?.[1] || "processed");
-        setResultMetadata(null);
+        setResultSize(result.blob.size);
+        setResultFilename(result.filename);
+        setResultMetadata(result.metadata ?? null);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Processing failed");
     } finally {
       setProcessing(false);
     }
-  }, [file, params, toolId, definition.maxFileSize]);
+  }, [file, params, toolId]);
 
   // Check if this is a metadata-only tool
   const isMetadataOnly = !resultUrl && resultMetadata;
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 py-8">
+      <FileBar />
       {/* Tool Header */}
       <div>
         <div className="flex items-center gap-2">
@@ -140,8 +143,8 @@ export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
           </Badge>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Upload an image and process it. All processing happens server-side via
-          Sharp. Your file is not stored.
+          <span className="font-medium text-emerald-700">🔒 Local — file never leaves your device.</span>{" "}
+          Processing runs entirely in your browser with Canvas. No upload, no size limit, no account.
         </p>
       </div>
 
@@ -158,7 +161,28 @@ export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
       {/* Settings */}
       {file && (
         <div className="rounded-xl border bg-card p-6">
-          <h3 className="mb-4 text-sm font-semibold">Settings</h3>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h3 className="text-sm font-semibold">Settings</h3>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                const qs = new URLSearchParams();
+                const rev: Record<string, string> = {
+                  width: "w", height: "h", quality: "q", format: "fmt",
+                };
+                Object.entries(params).forEach(([k, v]) => {
+                  if (v !== undefined && v !== "") qs.set(rev[k] || k, String(v));
+                });
+                const url = `${window.location.origin}${window.location.pathname}?${qs.toString()}`;
+                void navigator.clipboard?.writeText(url);
+              }}
+              className="text-xs"
+            >
+              <Link2 className="mr-1 h-3.5 w-3.5" />
+              Copy preset link
+            </Button>
+          </div>
           <SettingsComponent params={params} onChange={setParams} />
 
           <Button
@@ -206,6 +230,14 @@ export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
           resultFilename={resultFilename}
           resultSize={resultSize}
           metadata={resultMetadata}
+        />
+      )}
+
+      {/* 结果页「继续处理这个文件」—— Filee 甜甜圈的 Web 版 */}
+      {file && (
+        <NextStepsPanel
+          mime={file.type || "image/png"}
+          filename={file.name}
         />
       )}
     </div>

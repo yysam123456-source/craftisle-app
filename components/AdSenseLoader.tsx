@@ -17,6 +17,8 @@ export function AdSenseLoader() {
   }, []);
 
   useEffect(() => {
+    // COOP/COEP 隔离页：跨域广告脚本会被 COEP 拦截，且他本身也不该出现在工具操作页
+    if (typeof window !== 'undefined' && window.location.pathname === '/tools/universal-converter') return;
     if (enabled && typeof window !== 'undefined' && !document.querySelector('script[src*="adsbygoogle"]')) {
       const script = document.createElement('script');
       script.async = true;

@@ -26,8 +26,6 @@ export function ImageUpload({
   const [preview, setPreview] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const maxMB = (maxFileSize / 1024 / 1024).toFixed(0);
-
   const validateAndAccept = useCallback(
     (f: File) => {
       setError(null);
@@ -37,10 +35,8 @@ export function ImageUpload({
         return;
       }
 
-      if (f.size > maxFileSize) {
-        setError(`File too large (${(f.size / 1024 / 1024).toFixed(1)} MB). Maximum: ${maxMB} MB.`);
-        return;
-      }
+      // 🔒 2026-12-09：移除 4MB 硬限 —— 文件不上传，只在浏览器 Canvas 内处理。
+      // 唯一上限是浏览器内存（268 MP / 16384px 每边），由引擎主动检测报错。
 
       // Generate preview
       const reader = new FileReader();
@@ -49,7 +45,7 @@ export function ImageUpload({
 
       onUpload(f);
     },
-    [acceptTypes, maxFileSize, maxMB, onUpload],
+    [acceptTypes, onUpload],
   );
 
   const handleDrop = useCallback(
@@ -107,7 +103,7 @@ export function ImageUpload({
             Drop image here or click to browse
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Max {maxMB} MB &bull; {acceptTypes.map((t) => t.split("/")[1].toUpperCase()).join(", ")}
+            No size limit &bull; processed locally in your browser &bull; {acceptTypes.map((t) => t.split("/")[1].toUpperCase()).join(", ")}
           </p>
         </div>
       ) : (
