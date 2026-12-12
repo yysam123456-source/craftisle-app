@@ -1,12 +1,12 @@
 {
   "generatedAt": "2026-09-22T08:13:00.805Z",
-  "totalResources": 16528,
+  "totalResources": 16529,
   "categories": {
     "Artificial-Intelligence": {
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 324,
+      "count": 325,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3381,6 +3381,16 @@
           "url": "https://www.vals.ai/",
           "description": "Coding AI Leaderboard / Benchmarks",
           "dateAdded": "2026-09-22"
+        },
+        {
+          "id": "artificial-intelligence-00325",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "📦",
+          "name": "Unlimited SVG",
+          "url": "https://github.com/baidu/Unlimited-SVG",
+          "description": "Baidu open-source model that redraws images as layered, editable SVG with MIT license",
+          "dateAdded": "2026-12-12"
         }
       ]
     },
