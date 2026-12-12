@@ -266,6 +266,7 @@ interface GeneratedContent {
   cons?: string[];
   alternatives?: { name: string; reason: string }[];
   quickStart?: string;
+  contentHtml?: string;
   source?: string;
   generatedAt?: string;
 }
@@ -1212,7 +1213,7 @@ export default async function ResourceDetailPage({
 
 // ── Review Section Component ────────────────────────────
 function GeneratedContentSection({ content }: { content: GeneratedContent }) {
-  const { introduction, features, useCases, pros, cons, pricing, quickStart, source, generatedAt, alternatives } = content;
+  const { introduction, features, useCases, pros, cons, pricing, quickStart, contentHtml, source, generatedAt, alternatives } = content;
 
   return (
     <div className="mt-10 border-t pt-8 animate-fade-in">
@@ -1243,6 +1244,21 @@ function GeneratedContentSection({ content }: { content: GeneratedContent }) {
             <h3 className="text-lg font-semibold mb-2">About this tool</h3>
             <p className="text-muted-foreground leading-relaxed">{introduction}</p>
           </div>
+        )}
+
+        {/* Long-form original content — authored in generated-content/*.json,
+            bundled at build time via generated-content-map.ts. Trusted static HTML. */}
+        {contentHtml && (
+          <div
+            className="handwritten-content space-y-4 text-sm leading-relaxed text-muted-foreground
+              [&>h2]:text-lg [&>h2]:font-semibold [&>h2]:text-foreground [&>h2]:pt-2
+              [&>h3]:text-base [&>h3]:font-semibold [&>h3]:text-foreground
+              [&>p]:leading-relaxed [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-1
+              [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:space-y-1
+              [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-xs
+              [&_a]:text-primary [&_a]:underline"
+            dangerouslySetInnerHTML={{ __html: contentHtml }}
+          />
         )}
 
         {/* Features */}
