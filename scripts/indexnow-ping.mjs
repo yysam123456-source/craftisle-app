@@ -17,7 +17,7 @@
  * 时间源：data/content-lastmod.json（由 sync-content-lastmod.mjs 从台账生成），
  * 与 sitemap 的 lastModified 同一份真实日期，避免「全站同时提交」的噪声。
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 const KEY = "1288c88560eae6cf8ee09a65102986e2";
@@ -26,6 +26,21 @@ const ENDPOINT = "https://api.indexnow.org/indexnow";
 const APPLY = process.argv.includes("--apply");
 const DAYS = Number(process.env.INDEXNOW_DAYS ?? 7);
 const DATA = resolve(process.cwd(), "data", "content-lastmod.json");
+// 🔴 2026-12-16（工单 T5）：每次真实提交追加一行，供监控侧做收录延迟归因。
+const LOG = resolve(process.cwd(), "data", "indexnow_log.json");
+
+function appendLog(status, count) {
+  let entries = [];
+  try { if (existsSync(LOG)) entries = JSON.parse(readFileSync(LOG, "utf-8")); }
+  catch { entries = []; }
+  for (const url of urlList) {
+    entries.push({ url, submitted_at: new Date().toISOString(), status });
+  }
+  // 保留最近 2000 条，避免无限增长
+  if (entries.length > 2000) entries = entries.slice(-2000);
+  writeFileSync(LOG, JSON.stringify(entries, null, 2));
+  console.log(`[indexnow] logged ${count} submissions to data/indexnow_log.json`);
+}
 
 function collectUrls() {
   const explicit = process.env.INDEXNOW_URLS;
@@ -75,9 +90,11 @@ try {
   const ok = res.status === 200 || res.status === 202;
   console.log(`[indexnow] HTTP ${res.status} ${ok ? "(已接收；不代表索引)" : "(失败)"}`);
   if (!ok) console.log((await res.text()).slice(0, 500));
+  appendLog(res.status, urlList.length); // 工单 T5：成功/失败都记，状态码取响应
   if (!ok) process.exitCode = 1;
 } catch (e) {
   // 静默 catch 会把「通知没发出」伪装成成功：必须显式报错
   console.error(`[indexnow] 请求失败：${e instanceof Error ? e.message : String(e)}`);
+  appendLog(0, urlList.length); // 网络失败记 status 0，不伪造成功
   process.exitCode = 1;
 }
