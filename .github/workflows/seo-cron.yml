@@ -36,6 +36,10 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # 🔴 2026-12-16：仅此 job 需回写 data/indexnow_log.json（IndexNow 提交记录）。
+    #    全局 permissions: {} 无写权限，故在此显式授予最小 contents: write。
+    permissions:
+      contents: write
 
     env:
       HOSTS: "craftisle-app.vercel.app craftisle-app-yysam123456-7242s-projects.vercel.app craftisle.com"
@@ -170,6 +174,39 @@ jobs:
             echo "::error::content-lastmod.json 与 growth-ledger.json 不同步 —— 跑 npm run sync:lastmod 并提交映射文件"
             exit 1
           fi
+
+      # ── IndexNow 提交（2026-12-16 接入）────────────────────────
+      # 此前 scripts/indexnow-ping.mjs 与 package.json 的 seo:indexnow 都在，
+      # 但没有任何 workflow 调用 ⇒ 从未真正提交过。这里在「内容时间源一致性」
+      # 阻断门禁之后执行，确保 lastmod 数据可信才提交。
+      # 边界（脚本内已注明）：Google 不参与 IndexNow；只通知，不承诺索引/排名。
+      # 因此不设为阻断门 —— 辅助发现通道不该把数据管道弄红。
+      - name: IndexNow 提交近期真实改动
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          echo "── seo:indexnow --apply ──"
+          npm run seo:indexnow -- --apply || echo "::warning::IndexNow 提交失败（辅助通道，不阻断）"
+
+      # 提交记录回写仓库，供监控侧读 data/indexnow_log.json 做收录延迟归因。
+      # 仅在文件有变化时提交；与 daily sync 并发推送用 pull --rebase 兜底。
+      - name: 回写 IndexNow 提交记录
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          if git diff --quiet -- data/indexnow_log.json; then
+            echo "无新增提交记录，跳过"
+            exit 0
+          fi
+          git config user.name "craftisle-bot"
+          git config user.email "bot@craftisle.com"
+          git add data/indexnow_log.json
+          git commit -m "chore(seo): indexnow submission log ($(date +'%Y-%m-%d'))"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            echo "push 冲突，重试 $i"
+            sleep 5
+          done
 
       # 🔴 2026-11-04：跨站 robots 分组一致性（**不阻断，仅告警**）。
       #   读的是线上 robots，部署前跑必然还是旧配置 ⇒ 不能当阻断门，

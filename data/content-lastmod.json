@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-27",
-  "source": "growth-ledger.json (actions[].date + actions[].target)",
-  "ledgerSource": "canonical",
+  "generatedAt": "2026-12-16",
+  "source": "data/ledger-snapshot.json (CI mirror of actions[].date + actions[].target)",
+  "ledgerSource": "ci-mirror",
   "note": "真实内容改动日期，禁止用构建时刻 now 覆盖；复合 target 已保守跳过",
   "skippedCompositeTargets": 61,
   "urls": {
@@ -44,6 +44,30 @@
     "https://craftisle.com/directory/alternatives/google-workspace": "2026-11-09",
     "https://craftisle.com/directory/alternatives/clip-studio-paint": "2026-11-11",
     "https://craftisle.com/directory/alternatives/affinity-publisher": "2026-11-11",
-    "https://craftisle.com/blog/tools/hash-algorithms": "2026-11-27"
+    "https://craftisle.com/blog/tools/hash-algorithms": "2026-11-27",
+    "https://craftisle.com/blog/review/changedetection-io": "2026-12-16",
+    "https://craftisle.com/blog/review/cloudflare": "2026-12-16",
+    "https://craftisle.com/blog/review/fly-io": "2026-12-16",
+    "https://craftisle.com/blog/review/ghost": "2026-12-16",
+    "https://craftisle.com/blog/review/github": "2026-12-16",
+    "https://craftisle.com/blog/review/gitlab": "2026-12-16",
+    "https://craftisle.com/blog/review/home-assistant": "2026-12-16",
+    "https://craftisle.com/blog/review/jsonplaceholder": "2026-12-16",
+    "https://craftisle.com/blog/review/n8n": "2026-12-16",
+    "https://craftisle.com/blog/review/neon": "2026-12-16",
+    "https://craftisle.com/blog/review/netlify": "2026-12-16",
+    "https://craftisle.com/blog/review/nextcloud": "2026-12-16",
+    "https://craftisle.com/blog/review/openweathermap": "2026-12-16",
+    "https://craftisle.com/blog/review/pi-hole": "2026-12-16",
+    "https://craftisle.com/blog/review/plausible-analytics": "2026-12-16",
+    "https://craftisle.com/blog/review/pok-api": "2026-12-16",
+    "https://craftisle.com/blog/review/railway": "2026-12-16",
+    "https://craftisle.com/blog/review/render": "2026-12-16",
+    "https://craftisle.com/blog/review/rest-countries": "2026-12-16",
+    "https://craftisle.com/blog/review/stirling-pdf": "2026-12-16",
+    "https://craftisle.com/blog/review/supabase": "2026-12-16",
+    "https://craftisle.com/blog/review/unsplash": "2026-12-16",
+    "https://craftisle.com/blog/review/uptime-kuma": "2026-12-16",
+    "https://craftisle.com/blog/review/vercel": "2026-12-16"
   }
 }
