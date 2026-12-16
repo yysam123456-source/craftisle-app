@@ -206,8 +206,13 @@ jobs:
           git config user.email "bot@craftisle.com"
           git add data/indexnow_log.json
           git commit -m "chore(seo): indexnow submission log ($(date +'%Y-%m-%d'))"
+          # 🔴 前面的门禁自愈步骤会在工作区留下未暂存改动（如 word-count 基线），
+          #    裸 git pull --rebase 会报 "cannot pull with rebase: You have
+          #    unstaged changes" ⇒ commit 成功但 push 不出去（实测 run 49834114153
+          #    生成 eca71c1 却没推上去）。autoStash 让 rebase 自动暂存再恢复。
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin main && break
+            git -c rebase.autoStash=true pull --rebase origin main \
+              && git push origin main && break
             echo "push 冲突，重试 $i"
             sleep 5
           done
