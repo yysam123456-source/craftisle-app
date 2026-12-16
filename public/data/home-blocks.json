@@ -1,17 +1,30 @@
 {
-  "lastUpdated": "2026-08-16T18:12:36.101Z",
-  "totalResources": 19071,
+  "lastUpdated": "2026-12-16T13:49:31.966Z",
+  "totalResources": 19084,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (8/16/2026)",
+      "subtitle": "Top tools by GitHub stars (12/16/2026)",
       "type": "resource-list",
       "resources": [
         {
+          "id": "artificial-intelligence-00325",
+          "name": "Unlimited SVG",
+          "description": "Baidu open-source model that redraws images as layered, editable SVG with MIT license",
+          "url": "https://github.com/baidu/Unlimited-SVG",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "artificial-intelligence-00002",
           "name": "Qwen Studio",
-          "description": "Qwen3.8 Max (Thinking) / Qwen3.7 Plus / Sign-Up",
+          "description": "Qwen3.8 Max / Qwen3.7 Plus / Sign-Up",
           "url": "https://chat.qwen.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -24,7 +37,7 @@
         {
           "id": "artificial-intelligence-00003",
           "name": "DeepSeek",
-          "description": "DeepSeek V4 Pro 0813 (DeepThink) / DeepSeek V4 Flash (Unlimited) / Sign-Up",
+          "description": "DeepSeek-V4.1-Flash / Sign-Up / Unlimited",
           "url": "https://chat.deepseek.com/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -37,7 +50,7 @@
         {
           "id": "artificial-intelligence-00004",
           "name": "⁠Z.ai",
-          "description": "GLM 5.2 (Deep Think Max) / GLM 5 Turbo / Slides / Sign-Up",
+          "description": "GLM 5.3 / GLM 5.3 Flash / Agent / Slides / Sign-Up",
           "url": "https://chat.z.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -50,7 +63,7 @@
         {
           "id": "artificial-intelligence-00005",
           "name": "Google AI Studio",
-          "description": "Gemini 3.1 Pro Preview / 3.6 Flash / Gemini 3.5 Flash-Lite / Google Sign-Up",
+          "description": "Gemini 3.8 Flash / Gemini 3.1 Pro Preview / Gemini 3.5 Flash-Lite / Google Sign-Up",
           "url": "https://aistudio.google.com/app/prompts/new_chat",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -63,7 +76,7 @@
         {
           "id": "artificial-intelligence-00006",
           "name": "Gemini",
-          "description": "Gemini 3.1 Pro Preview / 3.6 Flash / Gemini 3.5 Flash-Lite",
+          "description": "Gemini 3.6 Flash / Gemini 3.1 Pro Preview / Gemini 3.5 Flash-Lite",
           "url": "https://gemini.google.com/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -76,7 +89,7 @@
         {
           "id": "artificial-intelligence-00007",
           "name": "Meta AI",
-          "description": "Muse Spark 1.2 (Thinking) / Meta Sign-Up / Unlimited",
+          "description": "Muse Spark 1.2 / Muse Glimmer 30B / Meta Sign-Up / Unlimited",
           "url": "https://www.meta.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -89,21 +102,8 @@
         {
           "id": "artificial-intelligence-00008",
           "name": "Kimi",
-          "description": "Kimi K3 (Max) / Kimi K2.6 / Slides / Google Login or Phone # Required",
-          "url": "https://www.kimi.com/",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "artificial-intelligence-00009",
-          "name": "ChatGPT",
-          "description": "GPT-5.6 Luna / Unlimited",
-          "url": "https://chatgpt.com/",
+          "description": ", [2](https://www.kimi.com/) - Kimi K3 / Slides / Google Login or Phone # Required",
+          "url": "https://www.kimi.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -134,6 +134,17 @@
           "isOpenSource": false
         },
         {
+          "id": "Microsoft 365-vs-LibreOffice",
+          "name": "Microsoft 365 vs LibreOffice",
+          "description": "Compare Microsoft 365 with free alternatives",
+          "url": "/directory/compare/Microsoft%20365/LibreOffice",
+          "category": "comparison",
+          "categoryName": "Comparisons",
+          "githubStars": 0,
+          "isFree": true,
+          "isOpenSource": false
+        },
+        {
           "id": "QuickBooks-vs-GnuCash",
           "name": "QuickBooks vs GnuCash",
           "description": "Compare QuickBooks with free alternatives",
@@ -149,17 +160,6 @@
           "name": "Grammarly vs LanguageTool",
           "description": "Compare Grammarly with free alternatives",
           "url": "/directory/compare/Grammarly/LanguageTool",
-          "category": "comparison",
-          "categoryName": "Comparisons",
-          "githubStars": 0,
-          "isFree": true,
-          "isOpenSource": false
-        },
-        {
-          "id": "Microsoft 365-vs-LibreOffice",
-          "name": "Microsoft 365 vs LibreOffice",
-          "description": "Compare Microsoft 365 with free alternatives",
-          "url": "/directory/compare/Microsoft%20365/LibreOffice",
           "category": "comparison",
           "categoryName": "Comparisons",
           "githubStars": 0,
@@ -216,47 +216,47 @@
           "paidTool": "Zoom",
           "freeAlternativeId": "artificial-intelligence-00005",
           "freeAlternativeName": "Google Meet",
-          "count": 12
+          "count": 14
+        },
+        {
+          "paidTool": "Microsoft 365",
+          "freeAlternativeId": "mobile-00927",
+          "freeAlternativeName": "LibreOffice",
+          "count": 11
         },
         {
           "paidTool": "QuickBooks",
-          "freeAlternativeId": "artificial-intelligence-00182",
+          "freeAlternativeId": "artificial-intelligence-00180",
           "freeAlternativeName": "GnuCash",
           "count": 9
         },
         {
           "paidTool": "Grammarly",
-          "freeAlternativeId": "artificial-intelligence-00182",
+          "freeAlternativeId": "artificial-intelligence-00180",
           "freeAlternativeName": "LanguageTool",
           "count": 9
         },
         {
-          "paidTool": "Microsoft 365",
-          "freeAlternativeId": "mobile-00950",
-          "freeAlternativeName": "LibreOffice",
-          "count": 9
-        },
-        {
           "paidTool": "NordVPN",
-          "freeAlternativeId": "adblock-00556",
+          "freeAlternativeId": "adblock-00536",
           "freeAlternativeName": "ProtonVPN",
           "count": 9
         },
         {
           "paidTool": "1Password",
-          "freeAlternativeId": "artificial-intelligence-00182",
+          "freeAlternativeId": "artificial-intelligence-00180",
           "freeAlternativeName": "Bitwarden",
           "count": 9
         },
         {
           "paidTool": "AutoCAD",
-          "freeAlternativeId": "artificial-intelligence-00182",
+          "freeAlternativeId": "artificial-intelligence-00180",
           "freeAlternativeName": "FreeCAD",
           "count": 8
         },
         {
           "paidTool": "SolidWorks",
-          "freeAlternativeId": "artificial-intelligence-00182",
+          "freeAlternativeId": "artificial-intelligence-00180",
           "freeAlternativeName": "FreeCAD",
           "count": 8
         }
@@ -271,7 +271,7 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "misc-02918",
+          "id": "misc-02915",
           "name": "3D Models / Modeling Tools",
           "description": "**",
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/image-tools#wiki_.25B7_3d_models",
@@ -284,7 +284,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00182",
+          "id": "artificial-intelligence-00180",
           "name": "A Traveler's Guide to the Latent Space",
           "description": "AI Art Guide",
           "url": "https://sweet-hall-e72.notion.site/A-Traveler-s-Guide-to-the-Latent-Space-85efba7e5e6a40e5bd3cae980f30235f",
@@ -299,7 +299,7 @@
         {
           "id": "artificial-intelligence-00034",
           "name": "AI Assistant",
-          "description": "Mistral Medium / gpt-oss-120b / Multiple Models / No Sign-Up",
+          "description": "GLM 4.7 / gpt-oss-120b / No Sign-Up",
           "url": "https://aiassistantbot.pages.dev/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -323,7 +323,7 @@
           "tags": []
         },
         {
-          "id": "misc-09717",
+          "id": "misc-09740",
           "name": "Be My Eyes",
           "description": "Assist the Visually Impaired",
           "url": "https://www.bemyeyes.com/",
@@ -336,7 +336,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00443",
+          "id": "adblock-00423",
           "name": "Big Ass Data Broker Opt-Out List",
           "description": ", [⁠Serus](https://www.serus.ai/) or [⁠Data Broker Watch](https://databrokerswatch.org/) - Data Broker Removal & Opt-Out Methods",
           "url": "https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List",
@@ -349,10 +349,10 @@
           "tags": []
         },
         {
-          "id": "misc-07899",
+          "id": "misc-07900",
           "name": "BlenderKit",
           "description": "3D Model Library Integrated into Blender",
-          "url": "https://www.blenderkit.com/",
+          "url": "https://www.blendkit.com/",
           "category": "Misc",
           "categoryName": "Misc",
           "githubStars": 0,
@@ -362,7 +362,7 @@
           "tags": []
         },
         {
-          "id": "mobile-01586",
+          "id": "mobile-01572",
           "name": "BlobSaver",
           "description": "GUI for Saving SHSH Blobs",
           "url": "https://github.com/airsquared/blobsaver",
@@ -385,9 +385,9 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "misc-02875",
+          "id": "misc-02874",
           "name": "{JSON} Placeholder",
-          "description": ", [jsoning](https://jsoning.com/api/) or [WireMmock Cloud](https://www.wiremock.io/) - Mock APIs",
+          "description": ", [jsoning](https://jsoning.com/api/) or [WireMock Cloud](https://www.wiremock.io/) - Mock APIs",
           "url": "https://jsonplaceholder.typicode.com/",
           "category": "Misc",
           "categoryName": "Misc",
@@ -398,7 +398,7 @@
           "tags": []
         },
         {
-          "id": "gaming-05844",
+          "id": "gaming-05810",
           "name": "/codmeta/",
           "description": "Call of Duty Loadouts / Meta",
           "url": "https://rentry.co/codmeta",
@@ -411,7 +411,7 @@
           "tags": []
         },
         {
-          "id": "misc-09775",
+          "id": "misc-09800",
           "name": "/coffee/",
           "description": "** or [Coffee Time General](https://pastebin.com/UEzwuyLz) - Coffee Brewing Masterlists / Guides",
           "url": "https://rentry.co/coffeeguide",
@@ -424,7 +424,7 @@
           "tags": []
         },
         {
-          "id": "reading-04545",
+          "id": "reading-04522",
           "name": "/m/Chess",
           "description": "** or [r/Chess](https://reddit.com/r/chess) - Chess Subreddits",
           "url": "https://www.reddit.com/user/korfor/m/chess/",
@@ -437,7 +437,7 @@
           "tags": []
         },
         {
-          "id": "reading-03983",
+          "id": "reading-03945",
           "name": "/m/engineering",
           "description": "Engineering Multireddit",
           "url": "https://www.reddit.com/user/nbatman/m/engineering/",
@@ -450,7 +450,7 @@
           "tags": []
         },
         {
-          "id": "misc-09725",
+          "id": "misc-09748",
           "name": "/m/food",
           "description": "Food Multireddit",
           "url": "https://www.reddit.com/user/Siryonkee/m/food/",
@@ -463,7 +463,7 @@
           "tags": []
         },
         {
-          "id": "misc-10180",
+          "id": "misc-10210",
           "name": "/mental health/",
           "description": "Mental Help Tips",
           "url": "https://rentry.co/mentalhealthy",
@@ -476,7 +476,7 @@
           "tags": []
         },
         {
-          "id": "misc-02334",
+          "id": "misc-02320",
           "name": "/music discovery/",
           "description": "Music Discovery Guide",
           "url": "https://rentry.co/musicdiscovery",
@@ -499,10 +499,23 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "artificial-intelligence-00013",
-          "name": "Microsoft Copilot",
-          "description": "GPT-5.1 (Think Deeper) / Unlimited",
-          "url": "https://copilot.microsoft.com",
+          "id": "artificial-intelligence-00009",
+          "name": "ChatGPT",
+          "description": "GPT-5.6 Luna / Unlimited",
+          "url": "https://chatgpt.com/",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "artificial-intelligence-00011",
+          "name": "Tencent AI Studio",
+          "description": "⁠Hy3 / Unlimited / Sign-Up",
+          "url": "https://aistudio.tencent.com/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -513,8 +526,21 @@
         },
         {
           "id": "artificial-intelligence-00014",
+          "name": "Microsoft Copilot",
+          "description": "GPT-5.1 (Think Deeper) / Sign-Up / Unlimited",
+          "url": "https://copilot.microsoft.com",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "artificial-intelligence-00015",
           "name": "Claude",
-          "description": "Claude Sonnet 5 / Claude Sonnet 4.6 / Requires Sign-Up + Phone # , [2](https://github.com/BehiSecc/awesome-claude-skills)",
+          "description": "Claude Sonnet 5 / Requires Sign-Up + Sometimes Phone # , [2](https://github.com/BehiSecc/awesome-claude-skills)",
           "url": "https://claude.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -525,9 +551,9 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00016",
+          "id": "artificial-intelligence-00017",
           "name": "MiniMax AI",
-          "description": "MiniMax M3 (Thinking) / Sign-Up",
+          "description": "MiniMax M3 / Agent / Sign-Up",
           "url": "https://agent.minimax.io/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -538,7 +564,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00018",
+          "id": "artificial-intelligence-00019",
           "name": "⁠Ai2 Playground",
           "description": "Olmo 3.1 32B Think / No Sign-Up / Unlimited",
           "url": "https://playground.allenai.org/",
@@ -551,7 +577,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00021",
+          "id": "artificial-intelligence-00022",
           "name": "ArceeAI",
           "description": "Trinity Large Thinking / Unlimited",
           "url": "https://chat.arcee.ai/chat",
@@ -564,36 +590,10 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00023",
+          "id": "artificial-intelligence-00024",
           "name": "⁠Poolside AI",
           "description": "Laguna S 2.1 / Laguna XS 2.1",
           "url": "https://chat.poolside.ai/",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "artificial-intelligence-00027",
-          "name": "⁠Together.ai",
-          "description": "GLM 5.2 / Kimi K3 / DeepSeek V4 Pro / MiniMax-M3 / Multiple Models / Up To 110 Daily",
-          "url": "https://chat.together.ai/",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "artificial-intelligence-00029",
-          "name": "⁠Indic LLM Arena",
-          "description": "GPT-5.5 / Gemini 3.6 Flash / (Battle Mode) / Multiple Models / Unlimited",
-          "url": "https://arena.ai4bharat.org/#/chat",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -613,7 +613,7 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "misc-07687",
+          "id": "misc-07683",
           "name": "Figma",
           "description": "Design Collab App / Web",
           "url": "https://www.figma.com/",
@@ -626,7 +626,7 @@
           "tags": []
         },
         {
-          "id": "misc-07563",
+          "id": "misc-07562",
           "name": "Fotosketcher",
           "description": "Turn Photos into Artwork / Windows",
           "url": "https://fotosketcher.com/",
@@ -639,7 +639,7 @@
           "tags": []
         },
         {
-          "id": "misc-07581",
+          "id": "misc-07577",
           "name": "Inkscape",
           "description": "Drawing / Sketching / Windows, macOS, Linux",
           "url": "https://inkscape.org/",
@@ -652,7 +652,7 @@
           "tags": []
         },
         {
-          "id": "misc-07498",
+          "id": "misc-07503",
           "name": "GIMP",
           "description": "** / Windows, macOS, Linux",
           "url": "https://www.gimp.org/",
@@ -665,7 +665,7 @@
           "tags": []
         },
         {
-          "id": "misc-07574",
+          "id": "misc-07571",
           "name": "Krita",
           "description": "Painting App / Windows, macOS, Linux, Android",
           "url": "https://krita.org/en/",
@@ -678,7 +678,7 @@
           "tags": []
         },
         {
-          "id": "misc-07907",
+          "id": "misc-07908",
           "name": "Blender",
           "description": "FOSS 3D Modeling App",
           "url": "https://www.blender.org/",
@@ -691,7 +691,7 @@
           "tags": []
         },
         {
-          "id": "misc-07692",
+          "id": "misc-07688",
           "name": "Penpot",
           "description": "Design App & Prototyping Platform",
           "url": "https://penpot.app/",
@@ -704,7 +704,7 @@
           "tags": []
         },
         {
-          "id": "misc-01920",
+          "id": "misc-01906",
           "name": "CanvasCycle",
           "description": "8-bit Scenes with Ambient Sounds",
           "url": "http://www.effectgames.com/demos/canvascycle/",
@@ -740,7 +740,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00313",
+          "id": "artificial-intelligence-00308",
           "name": "Wolfram LLM Benchmarking Project",
           "description": "Chatbot Leaderboards / Benchmarks",
           "url": "https://www.wolfram.com/llm-benchmarking-project/",
@@ -753,22 +753,9 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00338",
-          "name": "Markdown Web Browser",
-          "description": "Webpage > Markdown Converter",
-          "url": "https://github.com/Dicklesworthstone/markdown_web_browser",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "adblock-00447",
+          "id": "adblock-00427",
           "name": "PrivNote",
-          "description": ", [PrivateBin](https://privatebin.net/), [One Time Secrets](https://ots.fyi/) , [SafeNote](https://safenote.co/) , [Burn.Link](https://burn.link/), [ThisLinkWillSelfDestruct](https://thislinkwillselfdestruct.com/), [s.cr](https://s.cr/), [Yopass](https://yopass.se/) , [Hemmelig](https://hemmelig.app/) , [Burn My Note](https://www.burnmynote.link/) or [OneTimeSecret](https://onetimesecret.com/) - Self-Destructing Messages / Private Notes",
+          "description": ", [PrivateBin](https://privatebin.net/), [One Time Secrets](https://ots.fyi/) , [SafeNote](https://safenote.co/) , [Burn.Link](https://burn.link/), [s.cr](https://s.cr/), [Yopass](https://yopass.se/) , [Hemmelig](https://hemmelig.app/) , [Burn My Note](https://www.burnmynote.link/) or [OneTimeSecret](https://onetimesecret.com/) - Self-Destructing Messages / Private Notes",
           "url": "https://privnote.com/",
           "category": "Adblock",
           "categoryName": "Adblock",
@@ -779,7 +766,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00464",
+          "id": "adblock-00444",
           "name": "Consumer Rights Wiki",
           "description": "Documents Practices That Impact Consumer Rights",
           "url": "https://consumerrights.wiki/",
@@ -792,7 +779,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00468",
+          "id": "adblock-00448",
           "name": "⁠Whonix Wiki",
           "description": "Educational Guide",
           "url": "https://www.whonix.org/wiki",
@@ -805,7 +792,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00469",
+          "id": "adblock-00449",
           "name": "⁠Kicksecure Wiki",
           "description": "Educational Guide",
           "url": "https://www.kicksecure.com/wiki",
@@ -818,10 +805,23 @@
           "tags": []
         },
         {
-          "id": "adblock-00471",
-          "name": "paranoiaprivacy.wiki",
-          "description": "Educational Guide",
-          "url": "https://paranoiaprivacy.wiki/",
+          "id": "adblock-00622",
+          "name": "Project X",
+          "description": "Xray Proxy Core , [2](https://t.me/projectVless)",
+          "url": "https://github.com/XTLS/Xray-core",
+          "category": "Adblock",
+          "categoryName": "Adblock",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "adblock-00648",
+          "name": "⁠Project Atlas",
+          "description": "Censorship Bypass Guide",
+          "url": "https://project-atlas-dbb.pages.dev/",
           "category": "Adblock",
           "categoryName": "Adblock",
           "githubStars": 0,
@@ -854,7 +854,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00268",
+          "id": "artificial-intelligence-00263",
           "name": "AI API Tools",
           "description": "**",
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/dev-tools/#wiki_.25B7_api_tools",
@@ -867,7 +867,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00414",
+          "id": "adblock-00394",
           "name": "CLI",
           "description": "/ [Uploader](https://github.com/SamuelTulach/VirusTotalUploader) / [Lite Version](https://www.virust",
           "url": "https://github.com/VirusTotal/vt-cli",
@@ -880,7 +880,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00523",
+          "id": "adblock-00503",
           "name": "OTPClient",
           "description": "2FA / Linux",
           "url": "https://github.com/paolostivanin/OTPClient",
@@ -893,7 +893,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00531",
+          "id": "adblock-00511",
           "name": "steamguard-cli",
           "description": "Generate Steam 2FA Codes",
           "url": "https://github.com/dyc3/steamguard-cli",
@@ -906,7 +906,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00533",
+          "id": "adblock-00513",
           "name": "Matrix Clients",
           "description": "** , [2](https://tatsumoto.neocities.org/blog/list-of-matrix-servers.html), [3](https://gitlab.com/famedly/conduit), [4](https://joinmatrix.org/servers/), [5](https://archive.md/4xZE4), [6](https://wiki.asra.gr/en:public_servers)",
           "url": "https://matrix.org/ecosystem/clients/",
@@ -919,7 +919,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00562",
+          "id": "adblock-00542",
           "name": "SecLists",
           "description": "Security Mailing List Archive",
           "url": "https://seclists.org/",
@@ -932,7 +932,7 @@
           "tags": []
         },
         {
-          "id": "mobile-00795",
+          "id": "mobile-00772",
           "name": "ReVanced CLI",
           "description": "CLI Patcher",
           "url": "https://github.com/ReVanced/revanced-cli",
@@ -955,9 +955,9 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "storage-14188",
+          "id": "storage-14136",
           "name": "discudemy",
-          "description": ", [BARONIP COUPONS](https://baronip-coupons.blogspot.com/), [freebiesglobal](https://freebiesglobal.com/), [onlinecourses](https://www.onlinecourses.ooo/), [UdemyKing](https://t.me/udemyking1), [CourseArray](https://t.me/udemycoursesfree), [Udemy 24](https://coursesbag.com/), [UdemyFreeCourses](https://udemyfreecourses.org/), [Study Bullet](https://studybullet.com/) , [r/udemyfreebies](https://reddit.com/r/udemyfreebies), [Online Courses Tracker](https://comidoc.com/), [Real.Discount](https://www.real.discount/), [OnlineTutorials](https://www.onlinetutorials.org/), [Scroll Coupons](https://scrollcoupons.com/) , [UdemyXpert](https://udemyxpert.com/) , [⁠Forasm Free Courses](https://m.forasm.com/courses/), [FreeCourseSites](https://freecoursesites.com/)",
+          "description": ", [BARONIP COUPONS](https://baronip-coupons.blogspot.com/), [freebiesglobal](https://freebiesglobal.com/), [onlinecourses](https://www.onlinecourses.ooo/), [UdemyKing](https://t.me/udemyking1), [CourseArray](https://t.me/udemycoursesfree), [Udemy 24](https://coursesbag.com/), [UdemyFreeCourses](https://udemyfreecourses.org/), [Study Bullet](https://studybullet.com/) , [r/udemyfreebies](https://reddit.com/r/udemyfreebies), [Online Courses Tracker](https://comidoc.com/), [Real.Discount](https://www.real.discount/), [OnlineTutorials](https://www.onlinetutorials.org/), [Scroll Coupons](https://scrollcoupons.com/) , [UdemyXpert](https://udemyxpert.com/) , [FreeCourseSites](https://fcsnew.net/)",
           "url": "https://www.discudemy.com/",
           "category": "Storage",
           "categoryName": "Storage",
@@ -968,7 +968,7 @@
           "tags": []
         },
         {
-          "id": "storage-14187",
+          "id": "storage-14135",
           "name": "Udemy Download Guide",
           "description": "/ [Discord](https://discord.gg/tMzrSxQ)",
           "url": "https://docs.google.com/document/d/1W91OS9rj7h9DBp5UwR68lA2zMEtqNmxdGaNVmBktIaw/",
@@ -981,7 +981,7 @@
           "tags": []
         },
         {
-          "id": "storage-14186",
+          "id": "storage-14134",
           "name": "udemy-downloader",
           "description": "Udemy Downloader",
           "url": "https://github.com/Puyodead1/udemy-downloader",
@@ -994,7 +994,7 @@
           "tags": []
         },
         {
-          "id": "storage-14185",
+          "id": "storage-14133",
           "name": "UdemyPy",
           "description": "Udemy Course Bots",
           "url": "https://github.com/dylannalex/UdemyPy",
@@ -1007,7 +1007,7 @@
           "tags": []
         },
         {
-          "id": "storage-14184",
+          "id": "storage-14132",
           "name": "Udemy-Course-Enroller",
           "description": "Auto Course Enrollment",
           "url": "https://github.com/techtanic/Discounted-Udemy-Course-Enroller",
@@ -1020,7 +1020,7 @@
           "tags": []
         },
         {
-          "id": "storage-14183",
+          "id": "storage-14131",
           "name": "Udemy FREE",
           "description": ", [UdemyRip](https://t.me/udemyrip) or [CGPERS](https://t.me/CGPERS) - Udemy TG Channels",
           "url": "https://t.me/udemyforu",
@@ -1033,7 +1033,7 @@
           "tags": []
         },
         {
-          "id": "storage-14182",
+          "id": "storage-14130",
           "name": "CouponScorpion",
           "description": "**",
           "url": "https://couponscorpion.com/",
@@ -1046,7 +1046,7 @@
           "tags": []
         },
         {
-          "id": "storage-14181",
+          "id": "storage-14129",
           "name": "Coursevania",
           "description": "** / [Telegram](https://t.me/Coursevania)",
           "url": "https://coursevania.com/",

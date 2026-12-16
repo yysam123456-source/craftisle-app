@@ -130,29 +130,39 @@
     "ProWritingAid",
     "Writefull"
   ],
-  "Microsoft 365": [
-    "LibreOffice",
-    "OnlyOffice",
-    "Google Workspace",
-    "WPS Office"
-  ],
   "Google Workspace": [
     "Zoho Workplace",
     "Nextcloud Hub",
-    "Microsoft 365 Business",
-    "Fastmail"
+    "Proton Suite",
+    "Microsoft 365 Business Basic",
+    "ONLYOFFICE Workspace",
+    "LibreOffice",
+    "Fastmail",
+    "Trello"
+  ],
+  "Microsoft 365": [
+    "LibreOffice",
+    "ONLYOFFICE",
+    "Google Workspace",
+    "WPS Office",
+    "Apache OpenOffice",
+    "Microsoft Office 2021 one-time purchase"
   ],
   "Spotify Premium": [
-    "YouTube Music",
-    "Tidal",
     "Bandcamp",
-    "SoundCloud Go"
+    "Tidal",
+    "YouTube Music",
+    "Apple Music",
+    "SoundCloud Go+",
+    "Deezer"
   ],
   "Netflix": [
     "Tubi",
     "Plex",
     "Kodi",
-    "Disney+"
+    "Disney+",
+    "Kanopy",
+    "YouTube"
   ],
   "YouTube Premium": [
     "YouTube Free (with ads)",
@@ -407,13 +417,6 @@
     "Onshape",
     "Solid Edge Community Edition",
     "Blender (for conceptual modeling)"
-  ],
-  "Microsoft Project": [
-    "GanttProject",
-    "ProjectLibre",
-    "Asana",
-    "Trello",
-    "Monday.com"
   ],
   "MATLAB": [
     "Python (NumPy, SciPy, Matplotlib)",
@@ -784,6 +787,13 @@
     "Buffer",
     "Later",
     "Publer"
+  ],
+  "Plausible Analytics": [
+    "Umami",
+    "Cloudflare Web Analytics",
+    "Fathom Analytics",
+    "Matomo",
+    "Microsoft Clarity"
   ],
   "Sublime Text": [
     "VS Code",

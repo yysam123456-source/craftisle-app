@@ -12,56 +12,56 @@
       "name": "Adblock",
       "description": "Adblock resources",
       "icon": "📦",
-      "count": 346
+      "count": 329
     },
     {
       "id": "Mobile",
       "name": "Mobile",
       "description": "Mobile resources",
       "icon": "📦",
-      "count": 1089
+      "count": 1154
     },
     {
       "id": "Misc",
       "name": "Misc",
       "description": "Misc resources",
       "icon": "📦",
-      "count": 9155
+      "count": 9357
     },
     {
       "id": "Downloading",
       "name": "Downloading",
       "description": "Downloading resources",
       "icon": "📦",
-      "count": 244
+      "count": 242
     },
     {
       "id": "Reading",
       "name": "Reading",
       "description": "Reading resources",
       "icon": "📦",
-      "count": 2376
+      "count": 2504
     },
     {
       "id": "Gaming",
       "name": "Gaming",
       "description": "Gaming resources",
       "icon": "📦",
-      "count": 1857
+      "count": 1978
     },
     {
       "id": "Linux",
       "name": "Linux",
       "description": "Linux resources",
       "icon": "📦",
-      "count": 705
+      "count": 717
     },
     {
       "id": "Storage",
       "name": "Storage",
       "description": "Storage resources",
       "icon": "📦",
-      "count": 194
+      "count": 167
     }
   ]
 }
