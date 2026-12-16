@@ -70,6 +70,19 @@ async function fetchStars(repo, retryCount = 0) {
       return null; // repo not found, skip permanently
     }
     
+    // ⭐ 2026-12-16: 503 是 GitHub 侧瞬时故障，必须指数退避而非直接放弃。
+    //    此前 503 直接 return null ⇒ 大量 repo 被永久标记 githubStars=0，
+    //    且 30min 内反复跑同一批仍失败 ⇒ workflow 连续 5 天超时。
+    if (resp.status === 503 || resp.status === 502 || resp.status === 504) {
+      if (retryCount < 3) {
+        const waitMs = 1000 * Math.pow(2, retryCount); // 1s → 2s → 4s
+        await new Promise((r) => setTimeout(r, waitMs));
+        return fetchStars(repo, retryCount + 1);
+      }
+      console.warn(`  ⚠️ Server error ${resp.status} for ${repo} after 3 retries, skipping`);
+      return null;
+    }
+
     if (!resp.ok) {
       console.warn(`  ⚠️ Error fetching ${repo}: ${resp.status}`);
       return null;
@@ -140,18 +153,23 @@ async function main() {
   
   // Load checkpoint
   const checkpoint = loadCheckpoint();
-  
-  // ⭐ 如果总资源数变了（新增了资源），从头开始
+
+  // ⭐ 2026-12-16: 旧逻辑用「总数相等」判断续跑，数据源一有增删（哪怕只是在
+  //    末尾追加）就从头跑 ⇒ 3996 个 repo 永远跑不完，30min 超时。
+  //    改用 repo 集合的「前缀签名」：签名一致 ⇒ 前 N 个顺序未变，可安全续跑。
+  const signature = resourcesToUpdate.slice(0, 20).map((x) => x.repo).join("|");
   let startIndex = 0;
-  if (checkpoint.totalWithGitHubUrl === resourcesToUpdate.length) {
+  if (checkpoint.repoSignature === signature) {
     startIndex = checkpoint.currentIndex || 0;
-    console.log(`  📍 Resuming from index ${startIndex} (checkpoint)\n`);
+    if (startIndex >= resourcesToUpdate.length) startIndex = 0; // 越界保护
+    console.log(`  📍 Resuming from index ${startIndex} (checkpoint signature matched)\n`);
   } else {
-    console.log(`  🔄 Total count changed, starting from beginning\n`);
+    console.log(`  🔄 Repo set changed (signature mismatch), starting from beginning\n`);
     checkpoint.updated = 0;
     checkpoint.total = 0;
     checkpoint.currentIndex = 0;
   }
+  checkpoint.repoSignature = signature;
   
   let updated = checkpoint.updated || 0;
   let processed = startIndex;
@@ -186,7 +204,8 @@ async function main() {
       errors++;
     }
     
-    // Save checkpoint every 100 resources
+    // ⭐ 2026-12-16: checkpoint 每 100 个写一次 6MB 主文件是超时主因之一
+    //    （40 次 × stringify 6MB）。改为只写轻量 checkpoint，主文件批次末尾写一次。
     if (processed % 100 === 0) {
       saveCheckpoint({ 
         ...checkpoint, 
@@ -195,10 +214,8 @@ async function main() {
         currentIndex: processed,
         lastUpdate: new Date().toISOString(),
         totalWithGitHubUrl: resourcesToUpdate.length,
+        repoSignature: signature,
       });
-      
-      // Also save progress to main file
-      writeFileSync(RESOURCES_FILE, JSON.stringify(data, null, 2));
       console.log(`  💾 Checkpoint saved at index ${processed}/${resourcesToUpdate.length}`);
     }
     
@@ -215,6 +232,7 @@ async function main() {
     currentIndex: processed,
     lastUpdate: new Date().toISOString(),
     totalWithGitHubUrl: resourcesToUpdate.length,
+    repoSignature: signature,
     completed: isComplete,
   });
   

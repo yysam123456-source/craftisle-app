@@ -77,12 +77,15 @@ jobs:
         with:
           node-version: 22
 
+      # 🔴 2026-12-16: BATCH_SIZE 2000 × 700ms 延迟 + 每100个写6MB文件 ⇒ 连续5天跑满
+      #    30min 超时。降到 800（约 10min），503 已在脚本内加指数退避，checkpoint
+      #    改用 repo 签名续跑（数据源增删不再从头跑）。
       - name: Update GitHub Stars（增量分批）
         run: node scripts/update-github-stars.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BATCH_SIZE: "2000"
-        timeout-minutes: 30
+          BATCH_SIZE: "800"
+        timeout-minutes: 25
 
       - id: commit
         name: Check & stage stars changes
