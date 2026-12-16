@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T13:49:23.577Z",
-  "count": 1204,
+  "updatedAt": "2026-12-16T14:19:56.779Z",
+  "count": 1208,
   "resources": [
     {
       "name": "ANALOG",
@@ -108,7 +108,8 @@
       "name": "Plausible Analytics",
       "url": "https://plausible.io/",
       "description": "Simple, lightweight (< 1 KB) and privacy-friendly web analytics. ([Source Code](https://github.com/plausible/analytics/)) `AGPL-3.0` `Elixir`",
-      "category": "Analytics"
+      "category": "Analytics",
+      "id": "awesome-selfhosted--plausible-analytics"
     },
     {
       "name": "PostHog",
@@ -150,7 +151,8 @@
       "name": "Umami",
       "url": "https://umami.is/",
       "description": "Simple, fast, privacy-focused (alternative to Google Analytics). ([Demo](https://cloud.umami.is/share/LGazGOecbDtaIwDr), [Source Code](https://github.com/umami-software/umami)) `MIT` `Nodejs/Docker`",
-      "category": "Analytics"
+      "category": "Analytics",
+      "id": "awesome-selfhosted--umami"
     },
     {
       "name": "ArchiveBox",
@@ -252,7 +254,8 @@
       "name": "changedetection.io",
       "url": "https://changedetection.io/",
       "description": "Stay up-to-date with web-site content changes. ([Source Code](https://github.com/dgtlmoon/changedetection.io)) `Apache-2.0` `Python/Docker`",
-      "category": "Automation"
+      "category": "Automation",
+      "id": "awesome-selfhosted--changedetection-io"
     },
     {
       "name": "ChiefOnboarding",
@@ -408,7 +411,8 @@
       "name": "Ghost",
       "url": "https://ghost.org/",
       "description": "Just a blogging platform. ([Source Code](https://github.com/TryGhost/Ghost)) `MIT` `Nodejs`",
-      "category": "Blogging Platforms"
+      "category": "Blogging Platforms",
+      "id": "awesome-selfhosted--ghost"
     },
     {
       "name": "Haven",
@@ -2076,7 +2080,8 @@
       "name": "AdGuard Home",
       "url": "https://adguard.com/en/adguard-home/overview.html",
       "description": "User-friendly ads & trackers blocking DNS server. ([Source Code](https://github.com/AdguardTeam/AdGuardHome)) `GPL-3.0` `Docker`",
-      "category": "DNS"
+      "category": "DNS",
+      "id": "awesome-selfhosted--adguard-home"
     },
     {
       "name": "blocky",
@@ -2100,7 +2105,8 @@
       "name": "Pi-hole",
       "url": "https://pi-hole.net/",
       "description": "Blackhole for Internet advertisements with a GUI for management and monitoring. ([Source Code](https://github.com/pi-hole/pi-hole)) `EUPL-1.2` `Shell/PHP/Docker`",
-      "category": "DNS"
+      "category": "DNS",
+      "id": "awesome-selfhosted--pi-hole"
     },
     {
       "name": "Technitium DNS Server",
@@ -2160,7 +2166,8 @@
       "name": "Paperless-ngx",
       "url": "https://docs.paperless-ngx.com/",
       "description": "Scan, index, and archive all of your paper documents with an improved interface (fork of Paperless). ([Demo](https://demo.paperless-ngx.com/), [Source Code](https://github.com/paperless-ngx/paperless-ngx)) `GPL-3.0` `Python/Docker`",
-      "category": "Document Management"
+      "category": "Document Management",
+      "id": "awesome-selfhosted--paperless-ngx"
     },
     {
       "name": "Papermerge",
@@ -2208,7 +2215,8 @@
       "name": "Stirling-PDF",
       "url": "https://github.com/Stirling-Tools/Stirling-PDF",
       "description": "Local hosted web application that allows you to perform various operations on PDF files, such as merging, splitting, file conversions and OCR. `Apache-2.0` `Docker/Java`",
-      "category": "Document Management"
+      "category": "Document Management",
+      "id": "awesome-selfhosted--stirling-pdf"
     },
     {
       "name": "Atsumeru",
@@ -2484,7 +2492,8 @@
       "name": "FreshRSS",
       "url": "https://freshrss.org/",
       "description": "Self-hostable RSS feed aggregator. ([Demo](https://demo.freshrss.org/i/), [Source Code](https://github.com/FreshRSS/FreshRSS)) `AGPL-3.0` `PHP/Docker`",
-      "category": "Feed Readers"
+      "category": "Feed Readers",
+      "id": "awesome-selfhosted--freshrss"
     },
     {
       "name": "Fusion",
@@ -2520,7 +2529,8 @@
       "name": "Miniflux",
       "url": "https://miniflux.app/",
       "description": "Minimalist news reader. ([Source Code](https://github.com/miniflux/v2)) `Apache-2.0` `Go/deb/Docker`",
-      "category": "Feed Readers"
+      "category": "Feed Readers",
+      "id": "awesome-selfhosted--miniflux"
     },
     {
       "name": "NewsBlur",
@@ -2628,7 +2638,8 @@
       "name": "Nextcloud",
       "url": "https://nextcloud.com/",
       "description": "Access and share your files, calendars, contacts, mail and more from any device, on your terms. ([Demo](https://try.nextcloud.com/), [Source Code](https://github.com/nextcloud/server), [Clients](https://apps.nextcloud.com)) `AGPL-3.0` `PHP/deb`",
-      "category": "File Transfer & Synchronization"
+      "category": "File Transfer & Synchronization",
+      "id": "awesome-selfhosted--nextcloud"
     },
     {
       "name": "OpenCloud",
@@ -2688,7 +2699,8 @@
       "name": "Syncthing",
       "url": "https://syncthing.net/",
       "description": "Peer-to-peer file synchronisation tool. ([Source Code](https://github.com/syncthing/syncthing)) `MPL-2.0` `Go/Docker/deb`",
-      "category": "File Transfer & Synchronization"
+      "category": "File Transfer & Synchronization",
+      "id": "awesome-selfhosted--syncthing"
     },
     {
       "name": "Unison",
@@ -3534,7 +3546,8 @@
       "name": "Home Assistant",
       "url": "https://home-assistant.io/",
       "description": "Home automation platform. ([Demo](https://home-assistant.io/demo/), [Source Code](https://github.com/home-assistant/core)) `Apache-2.0` `Python/Docker`",
-      "category": "Internet of Things (IoT)"
+      "category": "Internet of Things (IoT)",
+      "id": "awesome-selfhosted--home-assistant"
     },
     {
       "name": "ioBroker",
@@ -3552,7 +3565,8 @@
       "name": "Node RED",
       "url": "https://nodered.org/",
       "description": "Browser-based flow editor that helps you wiring hardware devices, APIs and online services to create IoT solutions. ([Source Code](https://github.com/node-red/node-red)) `Apache-2.0` `Nodejs/Docker`",
-      "category": "Internet of Things (IoT)"
+      "category": "Internet of Things (IoT)",
+      "id": "awesome-selfhosted--node-red"
     },
     {
       "name": "Onloc",
@@ -4212,7 +4226,8 @@
       "name": "Jellyfin",
       "url": "https://jellyfin.org",
       "description": "Media server for audio, video, books, comics, and photos with a sleek interface and robust transcoding capabilities. Almost all modern platforms have clients, including Roku, Android TV, iOS, and Kodi. ([Demo](https://demo.jellyfin.org/stable), [Source Code](https://github.com/jellyfin/jellyfin), [Clients](https://github.com/awesome-jellyfin/awesome-jellyfin)) `GPL-2.0` `C#/deb/Docker`",
-      "category": "Media Streaming - Multimedia Streaming"
+      "category": "Media Streaming - Multimedia Streaming",
+      "id": "awesome-selfhosted--jellyfin"
     },
     {
       "name": "Karaoke Eternal",
@@ -4764,7 +4779,8 @@
       "name": "Actual",
       "url": "https://actualbudget.org",
       "description": "Local-first personal finance tool based on zero-sum budgeting, supporting synchronization across devices, custom rules, manual transaction importing (from QIF, OFX, and QFX files), and optional automatic synchronization with many banks. ([Source Code](https://github.com/actualbudget/actual)) `MIT` `Nodejs/Docker`",
-      "category": "Money, Budgeting & Management"
+      "category": "Money, Budgeting & Management",
+      "id": "awesome-selfhosted--actual"
     },
     {
       "name": "Bigcapital",
@@ -5226,7 +5242,8 @@
       "name": "Vaultwarden",
       "url": "https://github.com/dani-garcia/vaultwarden",
       "description": "Lightweight Bitwarden server API implementation written in Rust. `GPL-3.0` `Rust/Docker`",
-      "category": "Password Managers"
+      "category": "Password Managers",
+      "id": "awesome-selfhosted--vaultwarden"
     },
     {
       "name": "1time",
@@ -5394,7 +5411,8 @@
       "name": "Homepage by gethomepage",
       "url": "https://github.com/gethomepage/homepage",
       "description": "Highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations. `GPL-3.0` `Docker/Nodejs`",
-      "category": "Personal Dashboards"
+      "category": "Personal Dashboards",
+      "id": "awesome-selfhosted--homepage-by-gethomepage"
     },
     {
       "name": "Homepage by tomershvueli",
@@ -5502,7 +5520,8 @@
       "name": "Immich",
       "url": "https://immich.app/",
       "description": "Photo and video backup solution directly from your mobile phone (alternative to Google Photos). ([Demo](https://github.com/immich-app/immich#demo), [Source Code](https://github.com/immich-app/immich)) `AGPL-3.0` `Docker`",
-      "category": "Photo Galleries"
+      "category": "Photo Galleries",
+      "id": "awesome-selfhosted--immich"
     },
     {
       "name": "LibrePhotos",
@@ -6390,7 +6409,8 @@
       "name": "Gitea",
       "url": "https://gitea.com",
       "description": "Git with a cup of tea! Painless all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD. ([Demo](https://gitea.com/explore/repos), [Source Code](https://github.com/go-gitea/gitea)) `MIT` `Go/Docker/K8S`",
-      "category": "Software Development - Project Management"
+      "category": "Software Development - Project Management",
+      "id": "awesome-selfhosted--gitea"
     },
     {
       "name": "GitLab",
@@ -7020,7 +7040,8 @@
       "name": "NGINX",
       "url": "https://nginx.org/en/",
       "description": "HTTP and reverse proxy server, mail proxy server, and generic TCP/UDP proxy server. ([Source Code](https://github.com/nginx/nginx)) `BSD-2-Clause` `C/deb/Docker`",
-      "category": "Web Servers"
+      "category": "Web Servers",
+      "id": "awesome-selfhosted--nginx"
     },
     {
       "name": "Pangolin",
@@ -7056,7 +7077,8 @@
       "name": "Traefik",
       "url": "https://traefik.io/",
       "description": "HTTP reverse proxy and load balancer that makes deploying microservices easy. ([Source Code](https://github.com/traefik/traefik)) `MIT` `Go/Docker`",
-      "category": "Web Servers"
+      "category": "Web Servers",
+      "id": "awesome-selfhosted--traefik"
     },
     {
       "name": "UUSEC WAF",
@@ -7225,6 +7247,34 @@
       "url": "https://theme-park.dev/",
       "description": "A collection of themes/skins for 50 selfhosted apps! ([Source Code](https://github.com/GilbN/theme.park/)) `MIT` `CSS`",
       "category": "External Links"
+    },
+    {
+      "id": "awesome-selfhosted--bitwarden",
+      "name": "Bitwarden",
+      "url": "https://bitwarden.com/",
+      "description": "Bitwarden is the official self-hosted password manager server from the team behind the Bitwarden cloud service. The clients (desktop, browser extensio",
+      "category": "Software"
+    },
+    {
+      "id": "awesome-selfhosted--affine-community-edition",
+      "name": "AFFiNE Community Edition",
+      "url": "https://affine.pro/",
+      "description": "AFFiNE is an open-source workspace that combines docs, whiteboards, and databases in a single page. Think Notion meets Miro — you can write structured",
+      "category": "Software"
+    },
+    {
+      "id": "awesome-selfhosted--uptime-kuma",
+      "name": "Uptime Kuma",
+      "url": "https://github.com/louislam/uptime-kuma",
+      "description": "Uptime Kuma is a self-hosted status page and monitoring tool that watches your websites and services and alerts you when they go down. It's the open-s",
+      "category": "Software"
+    },
+    {
+      "id": "awesome-selfhosted--n8n",
+      "name": "n8n",
+      "url": "https://n8n.io",
+      "description": "n8n is a self-hosted workflow automation platform that lets you connect APIs, services, and databases through a visual node-based editor. It is the op",
+      "category": "Software"
     }
   ]
 }
