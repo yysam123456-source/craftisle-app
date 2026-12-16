@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { toolMeta } from "@/lib/tools";
 import { getAllCategories, getAllResources, getHandwrittenResourceIds, isHandwrittenResource } from "@/lib/fmhy-data";
-import { getAllAlternativeSlugs } from "@/lib/alternatives";
+import { getAllAlternativeSlugs, getCombinedMap, toSlug, type AlternativeEntry } from "@/lib/alternatives";
 import { DOMAINS } from "@/lib/unified-categories";
 import { BLOG_CATEGORIES } from "@/config/blog";
 import { allPosts, allGuides } from "contentlayer/generated";
@@ -118,6 +118,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
+
+  // 🔴 2026-12-16: 对比页（/directory/compare/[a]/[b]）此前完全不在 sitemap。
+  //    generateStaticParams 生成 ~600 个真实对比页，GSC 实测 11 页有曝光（125 imp），
+  //    其中 google gemini vs chatgpt / google meet cost vs zoom 等是「有曝光零点击」
+  //    高意图词 —— 页面存在、有内容，但搜索引擎无法从 sitemap 发现/更新。
+  //    与 generateStaticParams 用完全相同的 getCombinedMap + toSlug 保证 URL 一致。
+  const compareMap = getCombinedMap();
+  const comparePages: MetadataRoute.Sitemap = [];
+  for (const entry of Object.values(compareMap) as AlternativeEntry[]) {
+    for (const alt of entry.alternatives || []) {
+      comparePages.push({
+        url: `${baseUrl}/directory/compare/${toSlug(entry.paidTool)}/${toSlug(alt.name)}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      });
+    }
+  }
+  console.log(`[sitemap] compare pages: ${comparePages.length}`);
 
   // ★ 新增：MDX 博客文章
   const mdxBlogPages = allPosts.map((post) => ({
@@ -245,6 +263,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...resourceDetailPages,
     ...multiLangPages,
     ...alternativePages,
+    ...comparePages,
     ...mdxBlogPages,
     ...blogCategoryPages,
     ...guidePages,
