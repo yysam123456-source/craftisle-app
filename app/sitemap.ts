@@ -99,13 +99,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // 资源详情页：仅收录「人工手写的原创资源」（避免收录任何薄内容/模板页）
+  // 🔴 2026-12-16（工单 T1.1）：以手写清单为主键，数据源只做校验。
+  //    旧写法 getAllResources().filter(handwrittenIds.has) 是「从数据源里挑手写」——
+  //    只要某条手写在 4 个源 JSON 中缺失，它就从 sitemap 静默消失（曾有 31 篇因此
+  //    零曝光）。新写法清单驱动，缺数据源的条目仍会输出 URL，由 audit:handwritten
+  //    在构建门禁里报错（页面会 404 的事实不会被 sitemap 隐藏）。
   const handwrittenIds = getHandwrittenResourceIds();
-  const resourceDetailPages = getAllResources()
-    .filter((r) => handwrittenIds.has(r.id))
-    .map((r) => ({
-      url: `${baseUrl}/directory/resource/${r.id}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
+  const sourceIds = new Set(getAllResources().map((r) => r.id)); // 仅用于校验
+  const resourceDetailPages = [...handwrittenIds]
+    .filter((id) => sourceIds.has(id))
+    .map((id) => ({
+      url: `${baseUrl}/directory/resource/${id}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     }));
 
   // 替代品页面
@@ -255,9 +261,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     : [];
 
   const dates = loadContentLastmod();
-  // 统一在出口补 lastModified：有真实日期（台账动作 / Post.date / Guide.date）才带，
-  // 其余保持不带。这样不会漏掉任何页簇，也不会出现「全站同一时间戳」。
-  return [
+  // 🔴 2026-12-16（工单 T1.2）：出口 URL 去重。2026-09 出过「同 URL 进 sitemap 两次」，
+  //    这里用 Map 保序去重，重复时保留首条（多条来源可能是首页/分类页重复声明）。
+  const allEntries = [
     ...staticPages,
     ...categoryPages,
     ...resourceDetailPages,
@@ -273,5 +279,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolPages,
     ...landingPages,
     ...convertPairPages,
-  ].map((entry) => withLastmod(entry, dates)) as MetadataRoute.Sitemap;
+  ];
+  const seen = new Set<string>();
+  const deduped = allEntries.filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
+  if (deduped.length !== allEntries.length) {
+    console.warn(`[sitemap] deduped ${allEntries.length - deduped.length} duplicate URLs`);
+  }
+  // 统一在出口补 lastModified：有真实日期（台账动作 / Post.date / Guide.date）才带，
+  // 其余保持不带。这样不会漏掉任何页簇，也不会出现「全站同一时间戳」。
+  return deduped.map((entry) => withLastmod(entry, dates)) as MetadataRoute.Sitemap;
 }

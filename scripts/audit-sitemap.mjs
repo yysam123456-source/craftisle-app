@@ -497,6 +497,19 @@ if (forcedDynamicTools.length) {
 // ── 输出 ────────────────────────────────────────────────────────────────
 const line = "─".repeat(64);
 console.log(line);
+// 🔴 2026-12-16（工单 T1.2）：sitemap 产物 loc 重复守卫。
+//    2026-09 出过「同 URL 进 sitemap 两次」。app/sitemap.ts 出口已做去重，
+//    这里对构建产物再断言一次；无产物时跳过（CI 门禁在 build 之前跑）。
+const SITEMAP_PRODUCT = path.join(ROOT, ".next/server/app/sitemap.xml.body");
+if (fs.existsSync(SITEMAP_PRODUCT)) {
+  const body = fs.readFileSync(SITEMAP_PRODUCT, "utf-8");
+  const locs = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const dupes = locs.filter((u, i) => locs.indexOf(u) !== i);
+  if (dupes.length) {
+    P0.push(`sitemap 产物含 ${dupes.length} 条重复 loc（如 ${dupes[0]}）—— app/sitemap.ts 出口去重失效`);
+  }
+}
+
 console.log("audit:sitemap — sitemap / hreflang / robots 404 护栏");
 console.log(line);
 console.log(`已索引静态路由：${staticRoutes.size} 条`);

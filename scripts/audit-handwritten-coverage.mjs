@@ -36,8 +36,13 @@ const SOURCE_FILES = [
 ].map((f) => path.join(ROOT, "public/data", f));
 const SITEMAP_PRODUCT = path.join(ROOT, ".next/server/app/sitemap.xml.body");
 
+const JSON_MODE = process.argv.includes("--json");
 let failed = false;
 
+// 🔴 2026-12-16（工单 T1.3）：--json 模式下日志走 stderr，stdout 只输出 JSON，
+//    供监控侧 `node ... --json | jq -c .ids` 直接对账。
+function log(...args) { if (!JSON_MODE) console.log(...args); }
+function warn(...args) { if (!JSON_MODE) console.warn(...args); }
 function fail(msg) {
   failed = true;
   console.error(`  ✗ ${msg}`);
@@ -45,13 +50,13 @@ function fail(msg) {
 
 // ── 1. 读手写清单 ────────────────────────────────────
 const handwritten = JSON.parse(fs.readFileSync(HW_FILE, "utf-8")).ids || [];
-console.log(`手写清单: ${handwritten.length} 篇`);
+log(`手写清单: ${handwritten.length} 篇`);
 
 // ── 2. 收集所有数据源 id（判据 1：页面存在性）──────────
 const sourceIds = new Set();
 for (const f of SOURCE_FILES) {
   if (!fs.existsSync(f)) {
-    console.warn(`  ! 数据源缺失: ${path.basename(f)}`);
+    warn(`  ! 数据源缺失: ${path.basename(f)}`);
     continue;
   }
   const data = JSON.parse(fs.readFileSync(f, "utf-8"));
@@ -64,31 +69,45 @@ for (const f of SOURCE_FILES) {
     if (r.id) sourceIds.add(r.id);
   }
 }
-console.log(`数据源 id 总数: ${sourceIds.size}`);
+log(`数据源 id 总数: ${sourceIds.size}`);
 
 const noSource = handwritten.filter((id) => !sourceIds.has(id));
 if (noSource.length) {
   fail(`${noSource.length} 篇手写页在数据源中无条目（页面必然 404）:`);
   noSource.forEach((id) => console.error(`      ${id}`));
 } else {
-  console.log("  ✓ 全部手写页在数据源中有条目");
+  log("  ✓ 全部手写页在数据源中有条目");
 }
 
 // ── 3. 检查 sitemap 产物（判据 2：可索引性）───────────
+const inSitemap = new Set();
 if (fs.existsSync(SITEMAP_PRODUCT)) {
   const sm = fs.readFileSync(SITEMAP_PRODUCT, "utf-8");
-  const notInSitemap = handwritten.filter(
-    (id) => !sm.includes(`/directory/resource/${id}<`),
-  );
+  // 精确抽取 /directory/resource/<id>< 的 id，避免子串误判
+  for (const m of sm.matchAll(/\/directory\/resource\/([^<"]+)</g)) {
+    inSitemap.add(m[1]);
+  }
+  const notInSitemap = handwritten.filter((id) => !inSitemap.has(id));
   if (notInSitemap.length) {
     fail(`${notInSitemap.length} 篇手写页不在 sitemap 产物中:`);
     notInSitemap.forEach((id) => console.error(`      ${id}`));
   } else {
-    console.log("  ✓ 全部手写页已进入 sitemap 产物");
+    log("  ✓ 全部手写页已进入 sitemap 产物");
   }
 } else {
-  console.warn("  ! 无 sitemap 产物（未跑 next build），跳过判据 2");
-  console.warn("    提示: 先 npx next build --webpack 再跑本门禁");
+  warn("  ! 无 sitemap 产物（未跑 next build），跳过判据 2");
+  warn("    提示: 先 npx next build --webpack 再跑本门禁");
+}
+
+// ── 4. --json 出口（工单 T1.3）：stdout 仅 JSON ────────
+if (JSON_MODE) {
+  process.stdout.write(JSON.stringify({
+    ids: handwritten,
+    missing_in_sitemap: handwritten.filter((id) => !inSitemap.has(id)),
+    total: handwritten.length,
+    sitemap_total: inSitemap.size,
+  }) + "\n");
+  process.exit(failed ? 1 : 0);
 }
 
 if (failed) {
