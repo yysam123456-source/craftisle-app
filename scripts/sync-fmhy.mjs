@@ -13,7 +13,7 @@
  * 4. Reports whether changes were detected
  */
 
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { readJsonSafe, writeJsonAtomic } from "./lib/data-io.mjs";
@@ -327,6 +327,32 @@ async function main() {
 
     totalResources += resources.length;
     console.log(`  ✅ ${page}: ${resources.length} resources`);
+  }
+
+  // 🔴 2026-12-16：手写新增资源白名单合并（与 awesome 白名单同一类问题）。
+  //    sync-fmhy 从 wiki 全量重建 categoriesData，本地手工新增、有原创评测的资源
+  //    不在 wiki 源里 ⇒ 每次日更被冲掉 ⇒ 页面 404 且 audit:handwritten 红。
+  //    实测：2026-12-16 15:04 的 daily sync(8955126d) 删掉了
+  //    artificial-intelligence-00325 (Unlimited SVG)。
+  //    这里在写文件前把白名单条目按 category 合回，幂等（按 id 判断）。
+  const HW_FILE = join(DATA_DIR, "_handwritten-fmhy.json");
+  if (existsSync(HW_FILE)) {
+    const hw = JSON.parse(readFileSync(HW_FILE, "utf-8"));
+    let added = 0;
+    for (const entry of hw) {
+      const cat = categoriesData[entry.category];
+      if (!cat) {
+        console.warn(`  ⚠️  白名单分类不存在：${entry.category}，跳过 ${entry.id}`);
+        continue;
+      }
+      if (!Array.isArray(cat.resources)) cat.resources = [];
+      if (cat.resources.some((r) => r.id === entry.id)) continue;
+      cat.resources.push(entry);
+      cat.count = cat.resources.length;
+      totalResources++;
+      added++;
+    }
+    console.log(`  ✓ 手写白名单：保留/补回 ${added} 条`);
   }
 
   // Build output data
