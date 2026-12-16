@@ -25,7 +25,19 @@ const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 // ⭐ 每次只处理这么多资源（防止 GitHub Actions 超时）
 // GitHub Actions timeout-minutes: 30，按 500ms/个 算，约能处理 3600 个
 // 保守一点，每次处理 2000 个
-const BATCH_SIZE = process.env.BATCH_SIZE ? parseInt(process.env.BATCH_SIZE) : 2000;
+const BATCH_SIZE = process.env.BATCH_SIZE ? parseInt(process.env.BATCH_SIZE) : 400;
+
+// 🔴 2026-12-16（工单 T2.1）：总时间预算，到点存盘正常退出（exit 0，部分完成也算成功）。
+//    此前无预算：GitHub 403 等待 x-ratelimit-reset（最长 1 小时）或连续 503 会让
+//    脚本跑满 job timeout 被 SIGKILL —— 连 checkpoint 都来不及写，白跑一轮。
+//    workflow timeout 35min，留 ~7min 给 checkout/commit，预算 18min 保守。
+const BUDGET_MS = (process.env.STAR_TIME_BUDGET_MIN
+  ? parseInt(process.env.STAR_TIME_BUDGET_MIN)
+  : 18) * 60 * 1000;
+const STARTED_AT = Date.now();
+function budgetExhausted() {
+  return Date.now() - STARTED_AT >= BUDGET_MS;
+}
 
 // Authenticated: 5000 req/hour → ~1.4 req/s → 700ms delay safe
 // Unauthenticated: 60 req/hour → ~0.017 req/s → 60000ms delay
@@ -52,18 +64,24 @@ async function fetchStars(repo, retryCount = 0) {
   try {
     const resp = await fetch(url, { headers: HEADERS });
     
-    // Rate limited — wait and retry
+    // Rate limited — 403 与 503 分开处理（工单 T2.1）
     if (resp.status === 403) {
-      if (retryCount < 5) {
-        const resetTime = parseInt(resp.headers.get("x-ratelimit-reset") || "0") * 1000;
-        const waitMs = Math.max(resetTime - Date.now(), 60000); // at least 60s
-        console.warn(`  ⚠️ Rate limited for ${repo}, waiting ${Math.round(waitMs/1000)}s...`);
+      const remaining = resp.headers.get("x-ratelimit-remaining");
+      const resetMs = parseInt(resp.headers.get("x-ratelimit-reset") || "0") * 1000;
+      const neededMs = resetMs - Date.now();
+      // 只有确属配额耗尽（remaining=0）且重置时间在上限内才等待；否则立即跳过，
+      // 避免把预算浪费在一次最长 1 小时的 sleep 上。
+      const MAX_RATE_WAIT_MS = 15 * 60 * 1000;
+      const timeLeftMs = BUDGET_MS - (Date.now() - STARTED_AT);
+      const waitMs = Math.min(neededMs > 0 ? neededMs : 0, MAX_RATE_WAIT_MS, timeLeftMs);
+      if (remaining === "0" && waitMs > 0 && retryCount < 5) {
+        console.warn(`  ⚠️ Rate limited for ${repo}, waiting ${Math.round(waitMs/1000)}s (budget-aware)`);
         await new Promise((r) => setTimeout(r, waitMs));
+        if (budgetExhausted()) return null; // 预算到点，交给主循环存盘退出
         return fetchStars(repo, retryCount + 1);
-      } else {
-        console.warn(`  ⚠️ Rate limit exceeded for ${repo}, skipping...`);
-        return null;
       }
+      console.warn(`  ⚠️ Rate limit (403) for ${repo}, skipping (reset in ${Math.round(Math.max(neededMs,0)/1000)}s, remaining=${remaining ?? "?"})`);
+      return null;
     }
     
     if (resp.status === 404) {
@@ -75,8 +93,10 @@ async function fetchStars(repo, retryCount = 0) {
     //    且 30min 内反复跑同一批仍失败 ⇒ workflow 连续 5 天超时。
     if (resp.status === 503 || resp.status === 502 || resp.status === 504) {
       if (retryCount < 3) {
-        const waitMs = 1000 * Math.pow(2, retryCount); // 1s → 2s → 4s
+        const waitMs = Math.min(1000 * Math.pow(2, retryCount), BUDGET_MS - (Date.now() - STARTED_AT));
+        if (waitMs <= 0) return null;
         await new Promise((r) => setTimeout(r, waitMs));
+        if (budgetExhausted()) return null;
         return fetchStars(repo, retryCount + 1);
       }
       console.warn(`  ⚠️ Server error ${resp.status} for ${repo} after 3 retries, skipping`);
@@ -182,6 +202,11 @@ async function main() {
   console.log(`  🔨 Processing indices ${startIndex} ~ ${endIndex - 1} (of ${resourcesToUpdate.length} total)...\n`);
   
   for (let i = startIndex; i < endIndex; i++) {
+    // 🔴 预算到点：正常存盘退出（exit 0），靠 checkpoint 下次续跑；不被 job SIGKILL。
+    if (budgetExhausted()) {
+      console.log("  ⏱️ time budget hit, partial ok — saving progress and exiting cleanly");
+      break;
+    }
     const { resource, repo } = resourcesToUpdate[i];
     processed = i + 1;
     

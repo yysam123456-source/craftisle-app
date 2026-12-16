@@ -77,15 +77,18 @@ jobs:
         with:
           node-version: 22
 
-      # 🔴 2026-12-16: BATCH_SIZE 2000 × 700ms 延迟 + 每100个写6MB文件 ⇒ 连续5天跑满
-      #    30min 超时。降到 800（约 10min），503 已在脚本内加指数退避，checkpoint
-      #    改用 repo 签名续跑（数据源增删不再从头跑）。
+      # 🔴 2026-12-16（工单 T2.1）: BATCH_SIZE 2000 → 400，脚本内加 18min 总预算
+      #    （到点存盘 exit 0，不被 job SIGKILL）；403 配额等待按预算封顶 15min、
+      #    503 指数退避；checkpoint 用 repo 签名续跑（数据源增删不再从头跑）。
+      #    workflow timeout 35min 是外层兜底，正常路径 18min 内主动退出。
       - name: Update GitHub Stars（增量分批）
         run: node scripts/update-github-stars.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BATCH_SIZE: "800"
-        timeout-minutes: 25
+          BATCH_SIZE: "400"
+          # 脚本内 18min 预算到点会存盘 exit 0，35min 是外层兜底
+          STAR_TIME_BUDGET_MIN: "18"
+        timeout-minutes: 35
 
       - id: commit
         name: Check & stage stars changes
