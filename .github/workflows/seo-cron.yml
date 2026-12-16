@@ -105,10 +105,15 @@ jobs:
       #   同属纯本地静态检查（读源码 + public/data 的批次 JSON）⇒ 同样可做阻断门。
       #   它守的是「页面该有的 schema 有没有」：此前 audit:sitemap 查的是
       #   「sitemap 里的 URL 会不会 404」，方向相反，谁都没管 schema 缺失。
-      - name: 结构门禁（sitemap / relatedTools / 覆盖层读侧 / schema）
+      #
+      # 🔴 2026-12-16：新增 audit:handwritten —— 手写资源页覆盖门禁。
+      #   事故：31 篇写了原创评测的页面因数据源无条目而 404 且漏进 sitemap，
+      #   线上 sitemap 资源页只有 55/86 篇，零曝光。本门禁断言「手写清单 ⊆
+      #   数据源 id」，并在有 build 产物时追加「手写清单 ⊆ sitemap <loc>」。
+      - name: 结构门禁（sitemap / relatedTools / 覆盖层读侧 / schema / 手写覆盖）
         run: |
           set -uo pipefail
-          for s in audit:sitemap audit:related audit:overrides audit:schema; do
+          for s in audit:sitemap audit:related audit:overrides audit:schema audit:handwritten; do
             echo ""
             echo "── $s ──"
             if npm run "$s"; then
