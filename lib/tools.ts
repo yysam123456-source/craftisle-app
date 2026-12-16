@@ -1439,7 +1439,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "\u{1F4AB}",
     category: CATEGORIES.text,
     seoTitle: "Free Online Text Translator — 30+ Languages",
-    seoDesc: "Translate text instantly between 30+ languages. Free online translator with auto-detect, real-time translation, text-to-speech, and copy. No signup required. Supports English, Chinese, Japanese, Korean, French, German, Spanish and more.",
+    seoDesc: "Translate text between 30+ languages with auto-detect, real-time results, text-to-speech and copy. Free, no signup, no upload.",
     seoKeywords: ['free online translator', 'text translator online', 'translate english chinese', 'auto language detection', 'text to speech translation', 'Craftisle translator'],
     description: "Translate text instantly between 30+ languages including English, Chinese (Simplified & Traditional), Japanese, Korean, French, German, Spanish, Portuguese, Russian, Arabic, Thai, Vietnamese, Italian, Dutch, Polish, Turkish, Hindi, Indonesian and more. Features auto-detection of the source language, real-time translation as you type, browser-based text-to-speech for pronunciation, and one-click copy. All translation is powered by MyMemory API with no data stored on our servers.",
     howToUse: [
@@ -2742,7 +2742,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.converter,
     seoTitle: "Video Studio Free — Trim, Rotate, Crop & Convert Video Online",
-    seoDesc: "Free video studio in your browser. Trim, rotate, flip, crop, resize, change frame rate, mute, convert MP4/WebM and extract frames. No upload, no sign-up, no watermark.",
+    seoDesc: "Free video studio in your browser. Trim, rotate, flip, crop, resize, mute, convert MP4/WebM and extract frames. No upload or watermark.",
     seoKeywords: [
       "video editor online free no upload",
       "trim video online browser free",
@@ -3192,7 +3192,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     // 🔴 不要写 "Supports JPG, PNG, WebP"：client.tsx:343 输出固定为
     // toDataURL("image/png")，可accept 的是任意 image/*，但**导出只有 PNG**。
     // 对用户可见的格式承诺必须与实现一致。
-    seoDesc: "Free AI watermark remover online. Remove visible watermarks from Gemini, Doubao, Jimeng and Tongyi AI images. Reverse alpha blending, 100% client-side, no upload, no signup required. Exports PNG.",
+    seoDesc: "Remove visible watermarks from Gemini, Doubao, Jimeng and Tongyi AI images. Reverse alpha blending, 100% client-side, exports PNG. Free.",
     seoKeywords: [
       // Gemini core
       "remove Gemini watermark free",
@@ -3274,7 +3274,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.image,
     stars: 4,
     seoTitle: "Free Media Downloader — Download Videos from Bilibili, Douyin, TikTok, Instagram",
-    seoDesc: "Free online media downloader. Download videos from Bilibili, Douyin, TikTok, Instagram, Xiaohongshu, WeChat, Weibo and more. No signup required. Supports watermark-free downloads.",
+    seoDesc: "Free media downloader for Bilibili, Douyin, TikTok, Instagram, Xiaohongshu, WeChat and Weibo. Watermark-free, no signup required.",
     seoKeywords: [
       // Core keywords
       "free media downloader",
@@ -4183,7 +4183,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.dev,
     seoTitle: "File Toolbox Free — ZIP, Duplicate Finder, Hex View & Encrypt Files",
-    seoDesc: "Free local file toolbox. Sniff real file types by magic bytes, create and browse ZIP archives, find duplicate files by SHA-256, batch rename, view hex and AES-256 encrypt files. No upload, no sign-up.",
+    seoDesc: "Free local file toolbox: detect file types, create ZIP archives, find duplicates by SHA-256, batch rename, view hex and AES-256 encrypt. No upload.",
     seoKeywords: [
       "file type detector online free",
       "create zip file browser free",
@@ -4976,7 +4976,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.text,
     seoTitle: "Content Studio Free — Regex, Text Extract, Markdown, Dates & SQL Online",
-    seoDesc: "Free content workbench. Extract emails/phones/URLs, regex test and replace, Markdown TOC and links, date tools, CSV/JSON to SQL INSERT, social post splitting and HTTP codes. All local, no upload.",
+    seoDesc: "Free content workbench: extract emails/phones/URLs, regex test, Markdown TOC, date tools, CSV/JSON to SQL, post splitting and HTTP codes. All local.",
     seoKeywords: ["regex tester online free", "extract email from text online", "markdown toc generator free", "csv to sql insert online", "count characters social media free", "working days calculator online", "http status code reference", "mask pii in text free"],
     description: "An eight-tool text workbench: extract or mask emails, phones, URLs and more; test regular expressions with a pattern library; generate a Markdown table of contents and list links; format dates, add business days and show a world clock; convert CSV or JSON into SQL INSERT statements; check social character limits and split threads; look up HTTP status codes; and generate .gitignore files and Base32. Everything runs in your browser.",
     howToUse: [
@@ -4994,7 +4994,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is text masked permanently?", a: "Only in the output you copy. The original text in the textarea is unchanged until you replace it." },
       { q: "How accurate is PII detection?", a: "It uses pattern matching, so it can miss unusual formats and flag false positives. Always review the result before sharing." },
     ],
-    relatedTools: ["regex", "text-formatter", "string-statistic", "word-counter"],
+    relatedTools: ["regex", "text-formatter", "string-statistic", "counter"],
   },
 
   "calculators": {
@@ -5004,7 +5004,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.utility,
     seoTitle: "Business & Finance Calculators Free — Mortgage, CAGR, ROI, VAT & More",
-    seoDesc: "Free calculator collection in your browser. Compound interest, mortgage, EMI, SIP, CAGR, inflation, ROI, gross margin, break-even, runway, VAT, BMI and tip split. No sign-up, no tracking.",
+    seoDesc: "Free calculators: compound interest, mortgage, EMI, SIP, CAGR, inflation, ROI, margin, break-even, runway, VAT, BMI and tip split. No tracking.",
     seoKeywords: ["mortgage calculator free online", "cagr calculator online", "sip calculator free", "gross margin calculator", "break even calculator online", "vat calculator free online", "compound interest calculator browser", "bmi calculator no signup"],
     description: "One page with three calculator groups: financial (compound interest, CAGR, mortgage, SIP, inflation, EMI, ROI), business (gross margin, break-even, runway, hourly rate, VAT and discount) and life/practical (BMI, BMR/TDEE, body fat, tip split, fuel cost). Values update as you type and everything runs locally.",
     howToUse: [
@@ -5032,7 +5032,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.generator,
     seoTitle: "Invoice Generator Free — 9 Business Document Templates to PDF",
-    seoDesc: "Free invoice generator online. Create invoices, receipts, quotes, purchase orders, credit notes, pro forma invoices, expense reports, packing slips and bills. Clean A4 PDF, no upload, no watermark, no sign-up.",
+    seoDesc: "Free invoice generator: invoices, receipts, quotes, purchase orders, credit notes, expense reports and packing slips. Clean A4 PDF, no watermark.",
     seoKeywords: ["free invoice generator online", "invoice maker no signup", "receipt generator pdf free", "quotation template online free", "purchase order generator free", "credit note maker online", "proforma invoice generator free", "expense report template pdf"],
     description: "Nine business document templates — invoice, receipt, quote, purchase order, credit note, pro forma invoice, expense report, packing slip and bill. Fill in parties, line items, tax and notes, then download a clean A4 PDF generated entirely in your browser. No account, no watermark, no upload.",
     howToUse: [
@@ -5060,7 +5060,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.generator,
     seoTitle: "Design Studio Free — CSS Generator, Color Palette, Mockup & SVG Icons",
-    seoDesc: "Free design workbench. Generate gradients, box shadows, clip-paths and border radius, build harmonized color palettes with WCAG contrast check, get social image size presets, mockup frames and downloadable SVG icons. No upload.",
+    seoDesc: "Free design workbench: gradients, box shadows, clip-paths, border radius, WCAG color palettes, social image presets, mockup frames and SVG icons.",
     seoKeywords: ["css gradient generator free", "box shadow generator online", "color palette generator free", "wcag contrast checker online", "social media image size chart", "screenshot mockup generator free", "svg icon generator online", "clip path generator css"],
     description: "A design utility workbench: generate CSS gradients, box shadows, border radii and clip-paths; build analogous/complementary/triadic/tetradic palettes from a base hue with a WCAG contrast check; look up social and app icon size presets; wrap a screenshot in browser/phone/tablet mockup frames; and generate simple SVG icons for download. Everything is local.",
     howToUse: [
@@ -5088,7 +5088,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.image,
     seoTitle: "Batch Image Processor Free — Resize, Convert & Compress Many Images",
-    seoDesc: "Free batch image editor in your browser. Resize, convert PNG/JPEG/WebP, compress with quality control, apply filters or generate 8-size app icon sets. Download everything as one ZIP. No upload, no watermark.",
+    seoDesc: "Free batch image editor: resize, convert PNG/JPEG/WebP, compress, apply filters and generate app icon sets. Download all as one ZIP. No upload.",
     seoKeywords: ["batch image resize online free", "convert many images to webp", "batch compress images browser", "app icon size generator free", "bulk image filter online", "resize multiple images no upload", "batch image to zip free"],
     description: "Add multiple images and process them all in one pass: resize to a width/height, convert between PNG/JPEG/WebP, compress with a quality setting, apply a simple filter, or generate an app-icon size set (16 to 1024px). Results are packed into a ZIP and downloaded. Everything runs locally in your browser.",
     howToUse: [
@@ -5116,7 +5116,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.dev,
     seoTitle: "Dev Playground Free — IP Calculator, HTML Sandbox & Mock Data Generator",
-    seoDesc: "Free developer playground. Calculate IPv4 CIDR ranges and usable hosts, preview HTML/CSS/JS in a sandboxed iframe, generate mock JSON/CSV/SQL data and convert images between formats. All local, no upload.",
+    seoDesc: "Free developer playground: IPv4 CIDR calculator, HTML/CSS/JS preview, mock JSON/CSV/SQL data and image format conversion. All local, no upload.",
     seoKeywords: ["cidr calculator online free", "ip subnet calculator browser", "html sandbox preview online", "mock data generator json csv free", "fake data generator sql online", "image format converter browser free", "network subnet calculator no signup"],
     description: "A small developer workbench: compute IPv4 subnet details (network, mask, first/last usable, broadcast, host count), preview HTML/CSS/JS inside a sandboxed iframe, generate mock JSON/CSV/SQL rows from selectable fields, and convert a single image between PNG/JPEG/WebP. Everything is local.",
     howToUse: [
@@ -5145,7 +5145,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.utility,
     seoTitle: "Audio Studio Free — Trim, Normalize & Clean Audio Online",
-    seoDesc: "Free audio studio in your browser. Trim, change volume, fade, reverse, change speed, remove silence, convert stereo to mono and normalize loudness. Podcast and voiceover presets. No upload, no sign-up.",
+    seoDesc: "Free audio studio: trim, volume, fade, reverse, speed, silence removal, stereo-to-mono and loudness normalization. Podcast presets. No upload.",
     seoKeywords: [
       "audio editor online free",
       "remove silence from audio free",
@@ -5255,7 +5255,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.json,
     seoTitle: "JSON Studio Free — Format, Validate, Explore & Convert JSON",
-    seoDesc: "Free JSON studio online. Format, validate, tree view, infer schema, generate TypeScript interfaces, run JSONPath queries and diff JSON. 100% browser-based, no upload.",
+    seoDesc: "Free JSON studio: format, validate, tree view, infer schema, generate TypeScript interfaces, run JSONPath queries and diff JSON. Browser-based.",
     seoKeywords: [
       "json studio online free",
       "json tree viewer no upload",
@@ -6444,7 +6444,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.converter,
     seoTitle: "PDF Workbench Free — Edit, Merge, Redact & Sign PDF Online",
-    seoDesc: "Free PDF workbench in your browser. Reorder, rotate, delete and extract pages, merge PDFs, add Bates numbers, stamp a signature and permanently redact text with verification. No upload, no sign-up.",
+    seoDesc: "Free PDF workbench: reorder, rotate, delete and extract pages, merge PDFs, add Bates numbers, stamp a signature and redact text. No upload.",
     seoKeywords: [
       "pdf editor online free no upload",
       "reorder pdf pages online free",
@@ -6476,7 +6476,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can it remove a PDF password?", a: "No. This workbench has no PDF encryption or decryption — it only reads documents that are already unlocked. Encrypting the file itself is available in File Toolbox." },
       { q: "What about scanned PDFs?", a: "Scanned pages have no text layer, so there is nothing to select as text — they are already images. Redaction still draws over them visually." },
     ],
-    relatedTools: ["pdf-tools", "signature-maker", "image-to-pdf", "pdf-merge"],
+    relatedTools: ["pdf-tools", "signature-maker", "pdf-workbench", "image-convert"],
   },
 
   "pdf-tools": {

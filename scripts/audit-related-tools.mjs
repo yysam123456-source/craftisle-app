@@ -103,7 +103,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 不做断言，于是地基变了、报告照旧打印「孤儿页 0」，属于典型的静默失准。
 // （与 seo-optimizer 的 audit:sitemap 同类问题：断言写太宽松 ⇒ 永远绿。）
 // 基线可通过 AUDIT_RELATED_BASELINE 覆盖；确属预期的增删时，请连同本文件一起更新。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 176);
+// 2026-12-16: 176 → 189。13 个新增 slug 来自工具站扩容（均为真实工具页，
+// 已在 toolMeta 注册），属预期增长；旧基线让 SEO Cron 连续 5 天阻断。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 189);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
