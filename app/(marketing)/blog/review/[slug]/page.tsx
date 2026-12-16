@@ -83,6 +83,27 @@ function formatDate(isoDate: string): string {
   });
 }
 
+/**
+ * 🔴 2026-12-16（工单 T3.1）：meta description 句子边界截断。
+ * 旧写法 overview.slice(0, 155) + "..." 会把句子截成半句（实测 plausible-analytics
+ * 以 "The script weighs unde..." 结尾），SERP 摘要难读、可信度低。
+ * 策略：在 max 字符内找最后一个句末标点（. ! ?）；找不到则退到词边界；
+ * 都不行才硬截。不追加 "..." 当句子本就完整时。
+ */
+function metaDescription(text: string, max = 158): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const window = clean.slice(0, max);
+  const sentenceEnd = Math.max(
+    window.lastIndexOf(". "), window.lastIndexOf("! "), window.lastIndexOf("? "),
+  );
+  if (sentenceEnd >= 60) {
+    return clean.slice(0, sentenceEnd + 1); // 保留标点，无省略号
+  }
+  const wordEnd = window.lastIndexOf(" ");
+  return (wordEnd > 60 ? window.slice(0, wordEnd) : window).trimEnd() + "…";
+}
+
 // ── generateStaticParams ───────────────────────────
 export async function generateStaticParams() {
   const entries = loadAllReviewSlugs();
@@ -100,7 +121,7 @@ export async function generateMetadata({
   if (!review) return { title: "Review Not Found" };
 
   const title = `${review.resourceName} Review 2026 — Pros, Cons & Best Alternatives`;
-  const description = review.content.overview.slice(0, 155) + "...";
+  const description = metaDescription(review.content.overview);
 
   return {
     title,
@@ -141,7 +162,7 @@ export default async function ReviewArticlePage({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${review.resourceName} Review 2026 — Full Analysis`,
-    description: content.overview.slice(0, 160),
+    description: metaDescription(content.overview),
     datePublished: review.generatedAt,
     dateModified: review.generatedAt,
     author: {
