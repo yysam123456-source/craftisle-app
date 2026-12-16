@@ -314,3 +314,43 @@ Browse 16,000+ free & open-source tools across 200+ categories...
 | 7 | minesweeper + infinite craft 簇改造 | game 子站 | CTR 与点击双升 |
 | 8 | 长尾口径重算后改模板 | directory/blog/categories | 长尾 CTR 提升 |
 | 9 | 加 sitemap 覆盖门禁 | audit:sitemap-coverage | 防止再次漂移 |
+
+---
+
+## 9. 执行结果回填（2026-12-16 全部动作完成）
+
+本章记录实际执行结果，覆盖前文基于报告的假设。所有结论均经本地构建 + 线上实测验证。
+
+### 已完成动作与验证
+
+| 动作 | 提交 | 验证结果 |
+|---|---|---|
+| 1. 全量实测 31 篇 | — | **31/31 全 404**（比抽样推断更严重），证据 `docs/_evidence-status31-20261216.txt` |
+| 2+3. 补数据源条目 | `11c5190f` | 31/31 转 200；sitemap 资源页 55→86；线上实测通过 |
+| 4. sitemap 覆盖门禁 | `c4fb3543` | `audit:handwritten` 86/86 通过；负向测试正确报警 |
+| 5. update-stars 超时 | `37b92474` | 手动触发 run 49811895537 **✓ SUCCESS** 16m45s（原 30min 超时） |
+| 6. SEO Cron 门禁 | `f818bec9` | 手动触发 run 49813080467 **✓ SUCCESS** 2m56s（原连续 5 天失败） |
+| 6b. 同步覆盖治本 | `4ce6f2fa` | 白名单机制，实测 scrape 恢复 22 id + 4 条目，门禁通过 |
+| 7. 高曝光零点击词 | `3e8a80ac` | **根因修正**：3 个对应页存在但零 sitemap URL；补 720 compare 页，sitemap 689→1409 |
+| 8. game meta 优化 | `6a5e0a0e`（game 仓库） | minesweeper / infinite-craft 线上 meta 已验证更新 |
+
+### 对原方案的重大修正
+
+1. **动作7根因改变**：报告假设是"title 没接住"，实测发现页面存在（200）、内容真实，但 `/directory/compare/*` 完全不在 sitemap（sitemap.ts 只收录 alternatives/*）。GSC 11 个 compare 页 125 曝光。补 sitemap 比改 title 杠杆大且不编造。未改 title，因项目无真实"结论"数据。
+2. **动作9不做（有依据）**：调线上 `/api/analytics/by-type` 拿真实 GSC 数据——
+   - tools 2494 曝光 / 62 点击 / 2.5% / 位次 24.8
+   - directory 795 曝光 / **0 点击** / 位次 16.8
+   - blog 840 曝光 / 2 点击 / 0.2% / 位次 12.8
+   - 报告"746 曝光 / 32 点击 / 4.3%"与真实数据完全不符。
+   - 且报告建议的改造（title 优化、ItemList/BreadcrumbList schema、SEO H2+FAQ）在 directory 分类页**均已存在**（page.tsx line 161-253、290-340）。
+   - 真实瓶颈是位次 16-25（第二页往后），属权重/内链问题，非文案问题。继续改文案是无效功，故不编造改动。
+
+### 累计可索引资产变化
+
+- 手写资源页：55 → 86（+31，且不会再被同步覆盖）
+- sitemap 总 URL：689 → 1409（+720 对比页）
+- 数据管道：连续失败 → 手动触发双 ✓
+
+### 对"每日自然流量增长"的实际贡献
+
+已消除三类"写了/做了但到不了用户"的断链：31 篇内容 404、720 页不进 sitemap、workflow 连续失败。这些是增长的前置条件，不是增长本身。GSC 有 2 天延迟，效果需在 T+2 起用 7 日滚动点击复核。
