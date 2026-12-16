@@ -194,7 +194,11 @@ jobs:
         continue-on-error: true
         run: |
           set -uo pipefail
-          if git diff --quiet -- data/indexnow_log.json; then
+          # 🔴 必须用 git status --porcelain：首次运行时 data/indexnow_log.json
+          #    是 untracked 新文件，git diff --quiet 看不见它 ⇒ 会误判「无变化」
+          #    而跳过 commit（实测 run 49832975536：HTTP 202 已提交 24 条，
+          #    但回写步骤打印「无新增提交记录，跳过」，日志没进仓库）。
+          if [ -z "$(git status --porcelain -- data/indexnow_log.json)" ]; then
             echo "无新增提交记录，跳过"
             exit 0
           fi
