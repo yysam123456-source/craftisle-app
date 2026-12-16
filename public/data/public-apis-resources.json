@@ -23460,6 +23460,19 @@
       "auth": "`apiKey`",
       "https": true,
       "cors": false
+    },
+    {
+      "id": "public-apis--pokeapi",
+      "name": "PokeAPI",
+      "url": "https://pokeapi.co",
+      "description": "PokeAPI is a RESTful API that serves data on Pokemon species, moves, abilities, items, and game mechanics. It is one of the most popular reference API",
+      "source": "public-apis",
+      "category": "pa-games-comics",
+      "tags": [],
+      "isFree": true,
+      "auth": "",
+      "https": true,
+      "cors": ""
     }
   ]
 }

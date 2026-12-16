@@ -13936,6 +13936,50 @@
       "tags": [],
       "isFree": true,
       "freeTier": ""
+    },
+    {
+      "id": "free-for-dev--fly-io",
+      "name": "Fly.io",
+      "url": "https://fly.io",
+      "description": "Fly.io is a deployment platform that runs your application on edge servers in dozens of cities worldwide. Instead of deploying to a single region, you",
+      "source": "free-for-dev",
+      "category": "ffd-web-hosting",
+      "tags": [],
+      "isFree": true,
+      "freeTier": ""
+    },
+    {
+      "id": "free-for-dev--gitlab",
+      "name": "GitLab",
+      "url": "https://about.gitlab.com/",
+      "description": "GitLab is a DevOps platform that combines source code management, CI/CD, issue tracking, and container registry in a single application. Unlike GitHub",
+      "source": "free-for-dev",
+      "category": "ffd-source-code-repos",
+      "tags": [],
+      "isFree": true,
+      "freeTier": ""
+    },
+    {
+      "id": "free-for-dev--railway",
+      "name": "Railway",
+      "url": "https://railway.app",
+      "description": "Railway is a deployment platform that tries to remove the gap between 'it works on my machine' and 'it's live on the internet.' You connect a GitHub r",
+      "source": "free-for-dev",
+      "category": "ffd-web-hosting",
+      "tags": [],
+      "isFree": true,
+      "freeTier": ""
+    },
+    {
+      "id": "free-for-dev--render",
+      "name": "Render",
+      "url": "https://render.com",
+      "description": "Render is a cloud platform for hosting web services, static sites, background workers, and databases. It positions itself as the successor to Heroku's",
+      "source": "free-for-dev",
+      "category": "ffd-web-hosting",
+      "tags": [],
+      "isFree": true,
+      "freeTier": ""
     }
   ]
 }
