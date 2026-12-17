@@ -119,7 +119,15 @@ const compDir = path.join(ROOT, "components", "tools");
 const allComps = fs.readdirSync(compDir).filter((f) => f.endsWith(".tsx"));
 // loader 里的路径取末段（去掉目录前缀）后再比对文件名
 const loadedComps = new Set(loaderIds.map((l) => l.comp.split("/").pop()));
-const NON_TOOL = /^(Tool|TextToolLayout|image-tool-page|image-upload|create-gif-page|find-duplicates-page|MermaidClient|MonacoEditorDynamic|TitleSetter)/;
+// 🔴 2026-12-17（v2）：加 FreeAiApiFinderStaticIndex —— 它根本不是「工具组件」，
+//   而是自由页 /api-finder 用的 SSR 名录块（server component，无交互）。
+//   白名单化的原因：本段的引用扫描只认 app/tools/<slug>/page.tsx 静态页，
+//   /api-finder 页面在 app/(marketing)/ 下、不在扫描范围内 ⇒ 2026-12-17 把
+//   [tool]/page.tsx 里那行条件 import 删掉后，它从「被引用」变成假孤儿。
+//   ⚠️ 不要改成「扫描 app/**/page.tsx」来推广引用范围 —— 那会把下面十几个
+//   既有孤儿（CreatedGifTool / FileBar / NextStepsPanel…）一并扫出引用关系，
+//   等于顺手改掉孤儿基线。要动基线请单独提工单。
+const NON_TOOL = /^(Tool|TextToolLayout|image-tool-page|image-upload|create-gif-page|find-duplicates-page|MermaidClient|MonacoEditorDynamic|TitleSetter|FreeAiApiFinderStaticIndex)/;
 const orphans = allComps
   .map((f) => f.replace(/\.tsx$/, ""))
   .filter((n) => !loadedComps.has(n) && !NON_TOOL.test(n))

@@ -1,8 +1,8 @@
 // Data: Awesome Free AI APIs by @RitOnchain — CC BY 4.0 (data) / MIT (code)
 //
 // Server component (NO "use client"): renders the full provider directory into
-// the SSR HTML so `/tools/free-ai-api-finder` ships all 89 provider names even
-// though the interactive finder is mounted client-side via ToolLoader.
+// the SSR HTML so `/api-finder` ships all 89 provider names on the first frame,
+// while the interactive finder (FreeAiApiFinderTool) is a separate client island.
 
 import providersJson from "@/public/data/free-ai-apis/providers.json";
 import metaJson from "@/public/data/free-ai-apis/meta.json";
