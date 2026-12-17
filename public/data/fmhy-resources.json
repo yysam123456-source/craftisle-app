@@ -6,7 +6,7 @@
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 345,
+      "count": 346,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3606,6 +3606,17 @@
           "name": "G-MOS",
           "url": "https://www.producthunt.com/r/MXFWOO4UVRHBAY?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "description": "Create self-updating ad creatives from your product feed",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1348048",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "LayerPx",
+          "url": "https://www.producthunt.com/r/ZFMCYY5JED54E4?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "From messy ideas to a plan tree for solo or team work",
           "dateAdded": "2026-12-17",
           "source": "producthunt"
         }
