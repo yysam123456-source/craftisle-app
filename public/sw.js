@@ -145,7 +145,12 @@ self.addEventListener("fetch", (event) => {
       } catch {
         // 分享内容不是文件 —— 忽略
       }
-      return Response.redirect("/tools/universal-converter?shared=1", 303);
+      // Response.redirect() requires an ABSOLUTE URL — a relative path throws
+      // TypeError, which rejects respondWith and breaks "share to Craftisle".
+      return Response.redirect(
+        new URL("/tools/universal-converter?shared=1", self.location.origin).href,
+        303
+      );
     })());
     return;
   }
