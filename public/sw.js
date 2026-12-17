@@ -5,20 +5,29 @@
  * Usage: Place in /public/sw.js (auto-registered by Next.js PWA)
  */
 
-const CACHE_NAME = "craftisle-v1";
+const CACHE_NAME = "craftisle-v2";
 const CRITICAL_URLS = [
   "/",
   "/directory",
   "/manifest.json",
-  "/fonts/inter.woff2",
 ];
 
-// Install: cache critical assets
+// Install: cache critical assets.
+// Use add() per-URL with allSettled so one missing/404 asset can never
+// reject the whole install (addAll is atomic — a single 404 disabled the SW).
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
+    caches.open(CACHE_NAME).then(async (cache) => {
       console.log("📦 Service Worker: caching critical assets");
-      return cache.addAll(CRITICAL_URLS);
+      const results = await Promise.allSettled(
+        CRITICAL_URLS.map((url) => cache.add(url))
+      );
+      const failed = results
+        .map((r, i) => (r.status === "rejected" ? CRITICAL_URLS[i] : null))
+        .filter(Boolean);
+      if (failed.length) {
+        console.warn("⚠️ Service Worker: skipped uncached URLs:", failed);
+      }
     })
   );
 });
