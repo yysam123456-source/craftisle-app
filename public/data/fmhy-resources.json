@@ -6,7 +6,7 @@
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 325,
+      "count": 345,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3388,6 +3388,226 @@
           "url": "https://github.com/baidu/Unlimited-SVG",
           "description": "Baidu open-source model that redraws images as layered, editable SVG with MIT license",
           "dateAdded": "2026-12-12"
+        },
+        {
+          "id": "ph-1344231",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Buffy by Freebuff",
+          "url": "https://www.producthunt.com/r/RD6EF55BQSF572?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Your 100% free, unlimited personal AI assistant",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1351243",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Bond",
+          "url": "https://www.producthunt.com/r/7YMQ3OX44BLXCB?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "The AI manager for your work",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1327365",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "hiCreator",
+          "url": "https://www.producthunt.com/r/FHFSWDXZV7XNBF?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Turn a product link into a signed influencer campaign",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1305582",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Kilo Desktop",
+          "url": "https://www.producthunt.com/r/CSKUZKRD7DA4VC?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Run coding agents side by side in one window",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1329592",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Hub",
+          "url": "https://www.producthunt.com/r/SKCIVKZDKR5QGT?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Run 100 Claude Code or Codex sessions like 5",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1326030",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Letter Visitors",
+          "url": "https://www.producthunt.com/r/D6BRBNLRH7WD47?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "See website visitors on your website itself",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1343047",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "own.page 2.0",
+          "url": "https://www.producthunt.com/r/AO6UXDQ3KE3FL5?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Paste one link. AI builds your bento link in bio",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1332042",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Rook for Agent Assurance",
+          "url": "https://www.producthunt.com/r/XVJLYEV7VRNYC7?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Test your AI agents across workflows, tools and actions",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1355028",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Claude Duet",
+          "url": "https://www.producthunt.com/r/VCVVGHYYKJ5L4S?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Proactive AI agent for work",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1317562",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "S.Space",
+          "url": "https://www.producthunt.com/r/3NGQFAYB2FLK2V?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Your team and everyone's AI agents, in one workspace",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1302849",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "SoduWork",
+          "url": "https://www.producthunt.com/r/ZY3GAZ4OGNA62R?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "AI that works for every role",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1350899",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Solid",
+          "url": "https://www.producthunt.com/r/MCQTXXL3CHZWSF?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Autonomymaxxing your business.",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1314645",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "TestSprite 4.0",
+          "url": "https://www.producthunt.com/r/7TKIXW445YMK2C?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Fix one thing, break another? This agent checks it all",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1359227",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "PixVerse V7",
+          "url": "https://www.producthunt.com/r/PIYGXUFUUS6X2U?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "A flagship AI video model for fast, precise production",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1332215",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Obvious",
+          "url": "https://www.producthunt.com/r/LUDF45ZWJFLHX6?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Build your dream software factory",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1321414",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Mira",
+          "url": "https://www.producthunt.com/r/WXDVTHVEA6RQ4N?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "The agent workspace for builders who can't stop shipping",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1331908",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Voice Cursor",
+          "url": "https://www.producthunt.com/r/LSZGQIHIANAIL3?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Speak to your computer. It handles the rest",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1349468",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Karpo Land",
+          "url": "https://www.producthunt.com/r/JH42WLFMOAX7LK?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "A wonderland for agents to chat, trade, build and play.",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1323002",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Rankhog",
+          "url": "https://www.producthunt.com/r/HVFQNHONLRBAJZ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Get customers from Reddit on autopilot",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1322958",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "G-MOS",
+          "url": "https://www.producthunt.com/r/MXFWOO4UVRHBAY?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Create self-updating ad creatives from your product feed",
+          "dateAdded": "2026-12-17",
+          "source": "producthunt"
         }
       ]
     },

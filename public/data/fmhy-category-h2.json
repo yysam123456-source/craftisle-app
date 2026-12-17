@@ -12,21 +12,21 @@
       "name": "Adblock",
       "description": "Adblock resources",
       "icon": "📦",
-      "count": 329
+      "count": 328
     },
     {
       "id": "Mobile",
       "name": "Mobile",
       "description": "Mobile resources",
       "icon": "📦",
-      "count": 1154
+      "count": 1155
     },
     {
       "id": "Misc",
       "name": "Misc",
       "description": "Misc resources",
       "icon": "📦",
-      "count": 9357
+      "count": 9359
     },
     {
       "id": "Downloading",
@@ -40,7 +40,7 @@
       "name": "Reading",
       "description": "Reading resources",
       "icon": "📦",
-      "count": 2504
+      "count": 2505
     },
     {
       "id": "Gaming",
@@ -61,7 +61,7 @@
       "name": "Storage",
       "description": "Storage resources",
       "icon": "📦",
-      "count": 167
+      "count": 166
     }
   ]
 }

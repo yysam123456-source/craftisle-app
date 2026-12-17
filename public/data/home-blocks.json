@@ -1,18 +1,18 @@
 {
-  "lastUpdated": "2026-12-16T14:55:40.697Z",
-  "totalResources": 19103,
+  "lastUpdated": "2026-12-17T13:55:58.245Z",
+  "totalResources": 19566,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/16/2026)",
+      "subtitle": "Top tools by GitHub stars (12/17/2026)",
       "type": "resource-list",
       "resources": [
         {
-          "id": "ph-1344231",
-          "name": "Buffy by Freebuff",
-          "description": "Your 100% free, unlimited personal AI assistant",
-          "url": "https://www.producthunt.com/r/RD6EF55BQSF572?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00002",
+          "name": "Google AI Mode",
+          "description": "Gemini 4 Hydrogen (No Sign-Up)",
+          "url": "https://google.com/aimode",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -22,10 +22,10 @@
           "tags": []
         },
         {
-          "id": "ph-1351243",
-          "name": "Bond",
-          "description": "The AI manager for your work",
-          "url": "https://www.producthunt.com/r/7YMQ3OX44BLXCB?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00003",
+          "name": "Google AI Studio",
+          "description": "Gemini 4 Hydrogen / Google Sign-Up",
+          "url": "https://aistudio.google.com/app/prompts/new_chat",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -35,10 +35,10 @@
           "tags": []
         },
         {
-          "id": "ph-1327365",
-          "name": "hiCreator",
-          "description": "Turn a product link into a signed influencer campaign",
-          "url": "https://www.producthunt.com/r/FHFSWDXZV7XNBF?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00004",
+          "name": "Gemini",
+          "description": "Gemini 4 Hydrogen / Google Sign-Up",
+          "url": "https://gemini.google.com/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -48,10 +48,10 @@
           "tags": []
         },
         {
-          "id": "ph-1316291",
-          "name": "RankSpot",
-          "description": "Pay-as-you-go SEO and AI Search execution layer for agents",
-          "url": "https://www.producthunt.com/r/ZXC3TLTUHNL3JP?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00005",
+          "name": "Meta AI",
+          "description": "Muse Spark 1.3 / Muse Glimmer 30B / May Require Meta Account / Unlimited",
+          "url": "https://www.meta.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -61,10 +61,10 @@
           "tags": []
         },
         {
-          "id": "ph-1305582",
-          "name": "Kilo Desktop",
-          "description": "Run coding agents side by side in one window",
-          "url": "https://www.producthunt.com/r/CSKUZKRD7DA4VC?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00006",
+          "name": "DeepSeek",
+          "description": "DeepSeek 4.1-Flash-1214 / Sign-Up",
+          "url": "https://chat.deepseek.com/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -74,10 +74,10 @@
           "tags": []
         },
         {
-          "id": "ph-1329592",
-          "name": "Hub",
-          "description": "Run 100 Claude Code or Codex sessions like 5",
-          "url": "https://www.producthunt.com/r/SKCIVKZDKR5QGT?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00007",
+          "name": "Qwen Studio",
+          "description": "Qwen4 Max / Qwen3.8-Max / Agent / Sign-Up",
+          "url": "https://chat.qwen.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -87,10 +87,10 @@
           "tags": []
         },
         {
-          "id": "ph-1257199",
-          "name": "TheBold",
-          "description": "Turn execution into meetings with investors",
-          "url": "https://www.producthunt.com/r/C7KPFSSB5AHOYX?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00008",
+          "name": "Tencent AI Studio",
+          "description": "Hy4 / Unlimited / Sign-Up",
+          "url": "https://aistudio.tencent.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -100,10 +100,10 @@
           "tags": []
         },
         {
-          "id": "ph-1326030",
-          "name": "Letter Visitors",
-          "description": "See website visitors on your website itself",
-          "url": "https://www.producthunt.com/r/D6BRBNLRH7WD47?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "artificial-intelligence-00009",
+          "name": "⁠Ask Brave",
+          "description": "Brave Leo",
+          "url": "https://search.brave.com/ask",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -214,49 +214,49 @@
       "comparisons": [
         {
           "paidTool": "Zoom",
-          "freeAlternativeId": "artificial-intelligence-00005",
+          "freeAlternativeId": "artificial-intelligence-00002",
           "freeAlternativeName": "Google Meet",
           "count": 14
         },
         {
           "paidTool": "Microsoft 365",
-          "freeAlternativeId": "mobile-00927",
+          "freeAlternativeId": "mobile-00912",
           "freeAlternativeName": "LibreOffice",
           "count": 11
         },
         {
           "paidTool": "QuickBooks",
-          "freeAlternativeId": "artificial-intelligence-00180",
+          "freeAlternativeId": "artificial-intelligence-00172",
           "freeAlternativeName": "GnuCash",
           "count": 9
         },
         {
           "paidTool": "Grammarly",
-          "freeAlternativeId": "artificial-intelligence-00180",
+          "freeAlternativeId": "artificial-intelligence-00172",
           "freeAlternativeName": "LanguageTool",
           "count": 9
         },
         {
           "paidTool": "NordVPN",
-          "freeAlternativeId": "adblock-00536",
+          "freeAlternativeId": "adblock-00521",
           "freeAlternativeName": "ProtonVPN",
           "count": 9
         },
         {
           "paidTool": "1Password",
-          "freeAlternativeId": "artificial-intelligence-00180",
+          "freeAlternativeId": "artificial-intelligence-00172",
           "freeAlternativeName": "Bitwarden",
           "count": 9
         },
         {
           "paidTool": "AutoCAD",
-          "freeAlternativeId": "artificial-intelligence-00180",
+          "freeAlternativeId": "artificial-intelligence-00172",
           "freeAlternativeName": "FreeCAD",
           "count": 8
         },
         {
           "paidTool": "SolidWorks",
-          "freeAlternativeId": "artificial-intelligence-00180",
+          "freeAlternativeId": "artificial-intelligence-00172",
           "freeAlternativeName": "FreeCAD",
           "count": 8
         }
@@ -271,7 +271,7 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "misc-02915",
+          "id": "misc-03035",
           "name": "3D Models / Modeling Tools",
           "description": "**",
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/image-tools#wiki_.25B7_3d_models",
@@ -284,7 +284,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00180",
+          "id": "artificial-intelligence-00172",
           "name": "A Traveler's Guide to the Latent Space",
           "description": "AI Art Guide",
           "url": "https://sweet-hall-e72.notion.site/A-Traveler-s-Guide-to-the-Latent-Space-85efba7e5e6a40e5bd3cae980f30235f",
@@ -297,7 +297,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00034",
+          "id": "artificial-intelligence-00033",
           "name": "AI Assistant",
           "description": "GLM 4.7 / gpt-oss-120b / No Sign-Up",
           "url": "https://aiassistantbot.pages.dev/",
@@ -310,7 +310,20 @@
           "tags": []
         },
         {
-          "id": "misc-09740",
+          "id": "artificial-intelligence-00025",
+          "name": "Awesome AI Web Search",
+          "description": ", [2](https://huggingface.co/spaces/Felladrin/awesome-ai-web-search)** - AI Search Engine Index",
+          "url": "https://github.com/felladrin/awesome-ai-web-search",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "misc-10178",
           "name": "Be My Eyes",
           "description": "Assist the Visually Impaired",
           "url": "https://www.bemyeyes.com/",
@@ -323,9 +336,9 @@
           "tags": []
         },
         {
-          "id": "adblock-00423",
+          "id": "adblock-00412",
           "name": "Big Ass Data Broker Opt-Out List",
-          "description": ", [⁠Serus](https://www.serus.ai/) or [⁠Data Broker Watch](https://databrokerswatch.org/) - Data Broker Removal & Opt-Out Methods",
+          "description": ", [⁠f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers), [⁠Serus](https://www.serus.ai/) or [⁠Data Broker Watch](https://databrokerswatch.org/) - Data Broker Removal & Opt-Out Methods",
           "url": "https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List",
           "category": "Adblock",
           "categoryName": "Adblock",
@@ -336,7 +349,7 @@
           "tags": []
         },
         {
-          "id": "misc-07900",
+          "id": "misc-08308",
           "name": "BlenderKit",
           "description": "3D Model Library Integrated into Blender",
           "url": "https://www.blendkit.com/",
@@ -349,23 +362,10 @@
           "tags": []
         },
         {
-          "id": "mobile-01572",
+          "id": "mobile-01599",
           "name": "BlobSaver",
           "description": "GUI for Saving SHSH Blobs",
           "url": "https://github.com/airsquared/blobsaver",
-          "category": "Mobile",
-          "categoryName": "Mobile",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "mobile-01340",
-          "name": "BloomeeTunes",
-          "description": "YouTube Music Player",
-          "url": "https://github.com/HemantKArya/BloomeeTunes",
           "category": "Mobile",
           "categoryName": "Mobile",
           "githubStars": 0,
@@ -385,7 +385,7 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "misc-02874",
+          "id": "misc-02990",
           "name": "{JSON} Placeholder",
           "description": ", [jsoning](https://jsoning.com/api/) or [WireMock Cloud](https://www.wiremock.io/) - Mock APIs",
           "url": "https://jsonplaceholder.typicode.com/",
@@ -398,7 +398,7 @@
           "tags": []
         },
         {
-          "id": "gaming-05810",
+          "id": "gaming-06341",
           "name": "/codmeta/",
           "description": "Call of Duty Loadouts / Meta",
           "url": "https://rentry.co/codmeta",
@@ -411,7 +411,7 @@
           "tags": []
         },
         {
-          "id": "misc-09800",
+          "id": "misc-10239",
           "name": "/coffee/",
           "description": "** or [Coffee Time General](https://pastebin.com/UEzwuyLz) - Coffee Brewing Masterlists / Guides",
           "url": "https://rentry.co/coffeeguide",
@@ -424,7 +424,7 @@
           "tags": []
         },
         {
-          "id": "reading-04522",
+          "id": "reading-04752",
           "name": "/m/Chess",
           "description": "** or [r/Chess](https://reddit.com/r/chess) - Chess Subreddits",
           "url": "https://www.reddit.com/user/korfor/m/chess/",
@@ -437,7 +437,7 @@
           "tags": []
         },
         {
-          "id": "reading-03945",
+          "id": "reading-04127",
           "name": "/m/engineering",
           "description": "Engineering Multireddit",
           "url": "https://www.reddit.com/user/nbatman/m/engineering/",
@@ -450,7 +450,7 @@
           "tags": []
         },
         {
-          "id": "misc-09748",
+          "id": "misc-10186",
           "name": "/m/food",
           "description": "Food Multireddit",
           "url": "https://www.reddit.com/user/Siryonkee/m/food/",
@@ -463,7 +463,7 @@
           "tags": []
         },
         {
-          "id": "misc-10210",
+          "id": "misc-10665",
           "name": "/mental health/",
           "description": "Mental Help Tips",
           "url": "https://rentry.co/mentalhealthy",
@@ -476,7 +476,7 @@
           "tags": []
         },
         {
-          "id": "misc-02320",
+          "id": "misc-02405",
           "name": "/music discovery/",
           "description": "Music Discovery Guide",
           "url": "https://rentry.co/musicdiscovery",
@@ -499,9 +499,9 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "artificial-intelligence-00004",
+          "id": "artificial-intelligence-00010",
           "name": "⁠Z.ai",
-          "description": "GLM 5.3 / GLM 5.3 Flash / Agent / Slides / Sign-Up",
+          "description": "GLM 5.3 Flash / Agent / Slides / Sign-Up",
           "url": "https://chat.z.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -512,35 +512,9 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00005",
-          "name": "Google AI Studio",
-          "description": "Gemini 3.8 Flash / Gemini 3.1 Pro Preview / Gemini 3.5 Flash-Lite / Google Sign-Up",
-          "url": "https://aistudio.google.com/app/prompts/new_chat",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "artificial-intelligence-00007",
-          "name": "Meta AI",
-          "description": "Muse Spark 1.2 / Muse Glimmer 30B / Meta Sign-Up / Unlimited",
-          "url": "https://www.meta.ai/",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "artificial-intelligence-00009",
+          "id": "artificial-intelligence-00011",
           "name": "ChatGPT",
-          "description": "GPT-5.6 Luna / Unlimited",
+          "description": "GPT-5.6 Luna",
           "url": "https://chatgpt.com/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -551,10 +525,10 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00011",
-          "name": "Tencent AI Studio",
-          "description": "⁠Hy3 / Unlimited / Sign-Up",
-          "url": "https://aistudio.tencent.com/",
+          "id": "artificial-intelligence-00015",
+          "name": "MiniMax AI",
+          "description": "MiniMax M3.1 Flash / Agent / Sign-Up",
+          "url": "https://agent.minimax.io/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -564,9 +538,9 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00014",
+          "id": "artificial-intelligence-00018",
           "name": "Microsoft Copilot",
-          "description": "GPT-5.1 (Think Deeper) / Sign-Up / Unlimited",
+          "description": "MAI / Sign-Up",
           "url": "https://copilot.microsoft.com",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -577,9 +551,9 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00015",
+          "id": "artificial-intelligence-00021",
           "name": "Claude",
-          "description": "Claude Sonnet 5 / Requires Sign-Up + Sometimes Phone # , [2](https://github.com/BehiSecc/awesome-claude-skills)",
+          "description": "Claude Sonnet 5.5 / Claude Haiku 5.5 / Requires Sign-Up + Sometimes Phone # , [2](https://github.com/BehiSecc/awesome-claude-skills)",
           "url": "https://claude.ai/",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
@@ -590,10 +564,36 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00017",
-          "name": "MiniMax AI",
-          "description": "MiniMax M3 / Agent / Sign-Up",
-          "url": "https://agent.minimax.io/",
+          "id": "artificial-intelligence-00022",
+          "name": "⁠Ai2 Playground",
+          "description": "Olmo 3.1 32B Think / No Sign-Up / Unlimited",
+          "url": "https://playground.allenai.org/",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "artificial-intelligence-00026",
+          "name": "⁠Together.ai",
+          "description": "DeepSeek V4.1 Flash 1017 / Kimi K3.1 Pro / GLM 5.3 / Sign-Up / Up To 110 Daily",
+          "url": "https://chat.together.ai/",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "artificial-intelligence-00032",
+          "name": "⁠Ecosia AI",
+          "description": "Mistral Small 4 / Mistral Small 3.2 / Unlimited",
+          "url": "https://www.ecosia.org/ai-chat",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -613,7 +613,7 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "misc-07683",
+          "id": "misc-08088",
           "name": "Figma",
           "description": "Design Collab App / Web",
           "url": "https://www.figma.com/",
@@ -626,7 +626,7 @@
           "tags": []
         },
         {
-          "id": "misc-07562",
+          "id": "misc-07963",
           "name": "Fotosketcher",
           "description": "Turn Photos into Artwork / Windows",
           "url": "https://fotosketcher.com/",
@@ -639,7 +639,7 @@
           "tags": []
         },
         {
-          "id": "misc-07577",
+          "id": "misc-07976",
           "name": "Inkscape",
           "description": "Drawing / Sketching / Windows, macOS, Linux",
           "url": "https://inkscape.org/",
@@ -652,7 +652,7 @@
           "tags": []
         },
         {
-          "id": "misc-07503",
+          "id": "misc-07895",
           "name": "GIMP",
           "description": "** / Windows, macOS, Linux",
           "url": "https://www.gimp.org/",
@@ -665,7 +665,7 @@
           "tags": []
         },
         {
-          "id": "misc-07571",
+          "id": "misc-07975",
           "name": "Krita",
           "description": "Painting App / Windows, macOS, Linux, Android",
           "url": "https://krita.org/en/",
@@ -678,7 +678,7 @@
           "tags": []
         },
         {
-          "id": "misc-07908",
+          "id": "misc-08316",
           "name": "Blender",
           "description": "FOSS 3D Modeling App",
           "url": "https://www.blender.org/",
@@ -691,7 +691,7 @@
           "tags": []
         },
         {
-          "id": "misc-07688",
+          "id": "misc-08094",
           "name": "Penpot",
           "description": "Design App & Prototyping Platform",
           "url": "https://penpot.app/",
@@ -704,10 +704,10 @@
           "tags": []
         },
         {
-          "id": "misc-01906",
+          "id": "misc-01980",
           "name": "CanvasCycle",
           "description": "8-bit Scenes with Ambient Sounds",
-          "url": "http://www.effectgames.com/demos/canvascycle/",
+          "url": "https://www.effectgames.com/demos/canvascycle/",
           "category": "Misc",
           "categoryName": "Misc",
           "githubStars": 0,
@@ -727,7 +727,7 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "artificial-intelligence-00037",
+          "id": "artificial-intelligence-00047",
           "name": "Gemini Notebook",
           "description": "Document Chatbot / Note-Taking / Slides",
           "url": "https://notebooklm.google.com/",
@@ -753,9 +753,9 @@
           "tags": []
         },
         {
-          "id": "adblock-00427",
+          "id": "adblock-00416",
           "name": "PrivNote",
-          "description": ", [PrivateBin](https://privatebin.net/), [One Time Secrets](https://ots.fyi/) , [SafeNote](https://safenote.co/) , [Burn.Link](https://burn.link/), [s.cr](https://s.cr/), [Yopass](https://yopass.se/) , [Hemmelig](https://hemmelig.app/) , [Burn My Note](https://www.burnmynote.link/) or [OneTimeSecret](https://onetimesecret.com/) - Self-Destructing Messages / Private Notes",
+          "description": ", [PrivateBin](https://privatebin.net/), [⁠Ente Paste](https://paste.ente.com/), [Online Clipboard](https://online-clipboard.io/), [One Time Secrets](https://ots.fyi/) , [SafeNote](https://safenote.co/) , [Burn.Link](https://burn.link/), [s.cr](https://s.cr/), [Yopass](https://yopass.se/) , [Nyanbin](https://nyan.ist/) , [Burn My Note](https://www.burnmynote.link/) or [OneTimeSecret](https://onetimesecret.com/) - Self-Destructing Messages / Private Notes",
           "url": "https://privnote.com/",
           "category": "Adblock",
           "categoryName": "Adblock",
@@ -766,7 +766,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00444",
+          "id": "adblock-00433",
           "name": "Consumer Rights Wiki",
           "description": "Documents Practices That Impact Consumer Rights",
           "url": "https://consumerrights.wiki/",
@@ -779,7 +779,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00448",
+          "id": "adblock-00437",
           "name": "⁠Whonix Wiki",
           "description": "Educational Guide",
           "url": "https://www.whonix.org/wiki",
@@ -792,7 +792,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00449",
+          "id": "adblock-00438",
           "name": "⁠Kicksecure Wiki",
           "description": "Educational Guide",
           "url": "https://www.kicksecure.com/wiki",
@@ -805,7 +805,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00622",
+          "id": "adblock-00606",
           "name": "Project X",
           "description": "Xray Proxy Core , [2](https://t.me/projectVless)",
           "url": "https://github.com/XTLS/Xray-core",
@@ -818,7 +818,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00648",
+          "id": "adblock-00632",
           "name": "⁠Project Atlas",
           "description": "Censorship Bypass Guide",
           "url": "https://project-atlas-dbb.pages.dev/",
@@ -841,7 +841,7 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "artificial-intelligence-00089",
+          "id": "artificial-intelligence-00085",
           "name": "LLM-API-Key-Proxy",
           "description": "LLM API Key Proxy",
           "url": "https://github.com/Mirrowel/LLM-API-Key-Proxy",
@@ -854,7 +854,7 @@
           "tags": []
         },
         {
-          "id": "artificial-intelligence-00263",
+          "id": "artificial-intelligence-00260",
           "name": "AI API Tools",
           "description": "**",
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/dev-tools/#wiki_.25B7_api_tools",
@@ -867,20 +867,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00394",
-          "name": "CLI",
-          "description": "/ [Uploader](https://github.com/SamuelTulach/VirusTotalUploader) / [Lite Version](https://www.virust",
-          "url": "https://github.com/VirusTotal/vt-cli",
-          "category": "Adblock",
-          "categoryName": "Adblock",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "adblock-00503",
+          "id": "adblock-00488",
           "name": "OTPClient",
           "description": "2FA / Linux",
           "url": "https://github.com/paolostivanin/OTPClient",
@@ -893,7 +880,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00511",
+          "id": "adblock-00496",
           "name": "steamguard-cli",
           "description": "Generate Steam 2FA Codes",
           "url": "https://github.com/dyc3/steamguard-cli",
@@ -906,7 +893,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00513",
+          "id": "adblock-00498",
           "name": "Matrix Clients",
           "description": "** , [2](https://tatsumoto.neocities.org/blog/list-of-matrix-servers.html), [3](https://gitlab.com/famedly/conduit), [4](https://joinmatrix.org/servers/), [5](https://archive.md/4xZE4), [6](https://wiki.asra.gr/en:public_servers)",
           "url": "https://matrix.org/ecosystem/clients/",
@@ -919,7 +906,7 @@
           "tags": []
         },
         {
-          "id": "adblock-00542",
+          "id": "adblock-00526",
           "name": "SecLists",
           "description": "Security Mailing List Archive",
           "url": "https://seclists.org/",
@@ -932,10 +919,23 @@
           "tags": []
         },
         {
-          "id": "mobile-00772",
-          "name": "ReVanced CLI",
-          "description": "CLI Patcher",
-          "url": "https://github.com/ReVanced/revanced-cli",
+          "id": "mobile-00757",
+          "name": "/reddit clients/",
+          "description": "** - Reddit Client Comparisons / Make Sure to Follow the [Guide](https://rentry.co/FMHYB64#rguide)",
+          "url": "https://dan.valeena.dev/guides/reddit-clients",
+          "category": "Mobile",
+          "categoryName": "Mobile",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "mobile-00782",
+          "name": "InstaEclipse",
+          "description": "Modded Instagram Client",
+          "url": "https://t.me/Eclipse_mods_a",
           "category": "Mobile",
           "categoryName": "Mobile",
           "githubStars": 0,
@@ -955,12 +955,12 @@
       "type": "resource-list",
       "resources": [
         {
-          "id": "ph-1359227",
-          "name": "PixVerse V7",
-          "description": "A flagship AI video model for fast, precise production",
-          "url": "https://www.producthunt.com/r/PIYGXUFUUS6X2U?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14603",
+          "name": "discudemy",
+          "description": ", [BARONIP COUPONS](https://baronip-coupons.blogspot.com/), [freebiesglobal](https://freebiesglobal.com/), [onlinecourses](https://www.onlinecourses.ooo/), [UdemyKing](https://t.me/udemyking1), [CourseArray](https://t.me/udemycoursesfree), [Udemy 24](https://coursesbag.com/), [UdemyFreeCourses](https://udemyfreecourses.org/), [Study Bullet](https://studybullet.com/) , [r/udemyfreebies](https://reddit.com/r/udemyfreebies), [Online Courses Tracker](https://comidoc.com/), [Real.Discount](https://www.real.discount/), [OnlineTutorials](https://www.onlinetutorials.org/), [Scroll Coupons](https://scrollcoupons.com/) , [UdemyXpert](https://udemyxpert.com/)",
+          "url": "https://www.discudemy.com/",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
@@ -968,12 +968,12 @@
           "tags": []
         },
         {
-          "id": "ph-1355028",
-          "name": "Claude Duet",
-          "description": "Proactive AI agent for work",
-          "url": "https://www.producthunt.com/r/VCVVGHYYKJ5L4S?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14602",
+          "name": "Udemy Download Guide",
+          "description": "/ [Discord](https://discord.gg/tMzrSxQ)",
+          "url": "https://docs.google.com/document/d/1W91OS9rj7h9DBp5UwR68lA2zMEtqNmxdGaNVmBktIaw/",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
@@ -981,12 +981,12 @@
           "tags": []
         },
         {
-          "id": "ph-1350899",
-          "name": "Solid",
-          "description": "Autonomymaxxing your business.",
-          "url": "https://www.producthunt.com/r/MCQTXXL3CHZWSF?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14601",
+          "name": "udemy-downloader",
+          "description": "Udemy Downloader",
+          "url": "https://github.com/Puyodead1/udemy-downloader",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
@@ -994,12 +994,12 @@
           "tags": []
         },
         {
-          "id": "ph-1343047",
-          "name": "own.page 2.0",
-          "description": "Paste one link. AI builds your bento link in bio",
-          "url": "https://www.producthunt.com/r/AO6UXDQ3KE3FL5?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14600",
+          "name": "UdemyPy",
+          "description": "Udemy Course Bots",
+          "url": "https://github.com/dylannalex/UdemyPy",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
@@ -1007,12 +1007,12 @@
           "tags": []
         },
         {
-          "id": "ph-1332215",
-          "name": "Obvious",
-          "description": "Build your dream software factory",
-          "url": "https://www.producthunt.com/r/LUDF45ZWJFLHX6?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14599",
+          "name": "Udemy-Course-Enroller",
+          "description": "Auto Course Enrollment",
+          "url": "https://github.com/techtanic/Discounted-Udemy-Course-Enroller",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
@@ -1020,12 +1020,12 @@
           "tags": []
         },
         {
-          "id": "ph-1332042",
-          "name": "Rook for Agent Assurance",
-          "description": "Test your AI agents across workflows, tools and actions",
-          "url": "https://www.producthunt.com/r/XVJLYEV7VRNYC7?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14598",
+          "name": "Udemy FREE",
+          "description": ", [UdemyRip](https://t.me/udemyrip) or [CGPERS](https://t.me/CGPERS) - Udemy TG Channels",
+          "url": "https://t.me/udemyforu",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
@@ -1033,12 +1033,12 @@
           "tags": []
         },
         {
-          "id": "ph-1331908",
-          "name": "Voice Cursor",
-          "description": "Speak to your computer. It handles the rest",
-          "url": "https://www.producthunt.com/r/LSZGQIHIANAIL3?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14597",
+          "name": "CouponScorpion",
+          "description": "**",
+          "url": "https://couponscorpion.com/",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
@@ -1046,12 +1046,12 @@
           "tags": []
         },
         {
-          "id": "ph-1321414",
-          "name": "Mira",
-          "description": "The agent workspace for builders who can't stop shipping",
-          "url": "https://www.producthunt.com/r/WXDVTHVEA6RQ4N?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
+          "id": "storage-14596",
+          "name": "Coursevania",
+          "description": "** / [Telegram](https://t.me/Coursevania)",
+          "url": "https://coursevania.com/",
+          "category": "Storage",
+          "categoryName": "Storage",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
