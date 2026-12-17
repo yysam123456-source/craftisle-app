@@ -5,11 +5,13 @@
 // Interactive Free AI API Finder. Pure client-side filtering over a build-time
 // imported snapshot — zero runtime requests to the upstream repository.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -61,6 +63,7 @@ import {
   buildOpenAiPython,
   filterModels,
   filterProviders,
+  formatContext,
   groupModelsByFamily,
   parseFinderState,
   staleDays,
@@ -122,9 +125,11 @@ function baseUrlOf(p: Provider): string {
 
 function badgeForFlag(flag: string): ReactNode {
   const info = FLAG_META[flag] ?? { label: flag.replace(/-/g, " "), tone: "info" as const };
+  // 语义 token（见 styles/globals.css 的 --warning-* / --info-*）：不再硬编码调色板色阶
+  //（旧写法把浅色与暗色各写一份 Tailwind 固定色阶），浅深色由 token 自己反转。
   const className = info.tone === "warn"
-    ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200"
-    : "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200";
+    ? "border-warning-border bg-warning-surface text-warning"
+    : "border-info-border bg-info-surface text-info";
   return (
     <Badge key={flag} variant="outline" className={className} title={FLAG_HELP[flag] ?? info.label}>
       {info.label}
@@ -143,6 +148,25 @@ function ToggleChip({ active, onClick, children }: { active: boolean; onClick: (
     >
       {children}
     </Button>
+  );
+}
+
+/**
+ * 布尔筛选项。用 Switch（role="switch"）而不是 aria-pressed 按钮：
+ * 这四个是「开/关某一约束」，读屏应播报「开关，已开启」，而不是「按钮，已按下」。
+ * tier / protocol 保持 ToggleChip —— 它们的语义本来就是 toggle button。
+ */
+function SwitchFilter({ checked, onChange, children }: {
+  checked: boolean;
+  onChange: (value: boolean) => void;
+  children: string;
+}) {
+  const id = useId();
+  return (
+    <div className="flex items-center gap-2 rounded-lg border bg-muted/30 px-3 py-1.5">
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+      <label htmlFor={id} className="cursor-pointer select-none text-sm">{children}</label>
+    </div>
   );
 }
 
@@ -191,7 +215,7 @@ function SnapshotBar() {
       {stale ? (
         <div
           role="status"
-          className="flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200"
+          className="flex items-start gap-2 rounded-xl border border-warning-border bg-warning-surface p-3 text-sm text-warning"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Data snapshot is older than 90 days — verify at the provider</span>
@@ -235,7 +259,7 @@ function FilterBar({ state, update, onClear }: {
 
         <CollapsibleContent forceMount className="data-[state=closed]:hidden md:!block">
           <div className="mt-4 space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Free type">
               <span className="w-24 shrink-0 text-xs text-muted-foreground">Free type</span>
               <ToggleChip active={state.tier === "all"} onClick={() => update({ tier: "all" })}>All</ToggleChip>
               {TIER_ORDER.map((tier) => (
@@ -249,12 +273,12 @@ function FilterBar({ state, update, onClear }: {
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="w-24 shrink-0 text-xs text-muted-foreground">Signup</span>
-              <ToggleChip active={state.noCard} onClick={() => update({ noCard: !state.noCard })}>No card</ToggleChip>
-              <ToggleChip active={state.noPhone} onClick={() => update({ noPhone: !state.noPhone })}>No phone</ToggleChip>
-              <ToggleChip active={state.noAccount} onClick={() => update({ noAccount: !state.noAccount })}>No account</ToggleChip>
+              <SwitchFilter checked={state.noCard} onChange={(value) => update({ noCard: value })}>No card</SwitchFilter>
+              <SwitchFilter checked={state.noPhone} onChange={(value) => update({ noPhone: value })}>No phone</SwitchFilter>
+              <SwitchFilter checked={state.noAccount} onChange={(value) => update({ noAccount: value })}>No account</SwitchFilter>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Protocol">
               <span className="w-24 shrink-0 text-xs text-muted-foreground">Protocol</span>
               <ToggleChip active={state.protocol === "openai"} onClick={() => update({ protocol: state.protocol === "openai" ? "all" : "openai" })}>
                 OpenAI-compatible
@@ -280,9 +304,9 @@ function FilterBar({ state, update, onClear }: {
                 </SelectContent>
               </Select>
 
-              <ToggleChip active={state.visionOnly} onClick={() => update({ visionOnly: !state.visionOnly })}>
+              <SwitchFilter checked={state.visionOnly} onChange={(value) => update({ visionOnly: value })}>
                 Vision only
-              </ToggleChip>
+              </SwitchFilter>
 
               <Select
                 value={String(state.minContext)}
@@ -301,17 +325,29 @@ function FilterBar({ state, update, onClear }: {
 
             <Separator />
 
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-24 shrink-0 text-xs text-muted-foreground">Search</span>
-              <div className="relative min-w-[220px] flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-                <Input
-                  aria-label="Search providers or models"
-                  value={state.q}
-                  onChange={(event) => update({ q: event.target.value })}
-                  placeholder="Provider, model or family name…"
-                  className="pl-9"
-                />
+            <div className="flex flex-wrap items-start gap-2">
+              <span className="w-24 shrink-0 pt-2 text-xs text-muted-foreground">Search</span>
+              <div className="min-w-[220px] flex-1">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                  <Input
+                    aria-label={state.tab === "providers" ? "Search providers" : "Search models and families"}
+                    value={state.q}
+                    onChange={(event) => update({ q: event.target.value })}
+                    placeholder={state.tab === "providers"
+                      ? "Provider name, id or website…"
+                      : "Model, family or id…"}
+                    className="pl-9"
+                  />
+                </div>
+                {/* 为什么给提示而不是把 provider 搜索扩到模型名：filterProviders 是
+                    provider 维度的过滤，扩到模型名会让 Providers / Models 两个结果数
+                    互相污染。提示成本最低且语义正确。 */}
+                {state.tab === "providers" ? (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Providers search covers provider name, id and website. Model names are searchable on the Models tab.
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>
@@ -402,7 +438,7 @@ function FamilyRow({ group, onOpen }: { group: FamilyGroup; onOpen: (id: string)
         <div className="flex flex-wrap items-center justify-end gap-1.5">
           <Badge variant="secondary">{group.providerCount} #free providers</Badge>
           <Badge variant="outline">
-            {group.maxContext !== null ? `${(group.maxContext / 1000).toLocaleString()}K ctx` : "— ctx"}
+            {formatContext(group.maxContext)} ctx
           </Badge>
           {group.vision ? <Badge variant="outline">Vision</Badge> : null}
           {group.types.map((type) => (
@@ -442,7 +478,7 @@ function FamilyRow({ group, onOpen }: { group: FamilyGroup; onOpen: (id: string)
                     ) : (
                       <span>{model.provider}</span>
                     )}
-                    <span>{model.context !== null ? `${(model.context / 1000).toLocaleString()}K` : "—"}</span>
+                    <span>{formatContext(model.context)}</span>
                     {model.vision ? <Badge variant="outline">Vision</Badge> : null}
                   </span>
                 </li>
@@ -649,6 +685,32 @@ function ComplianceFooter() {
   );
 }
 
+/**
+ * 首帧骨架。SSR 输出它（而不是 89 张卡），hydration 后换成真实筛选区。
+ *
+ * 为什么需要：过滤器状态来自 `?proto=anthropic` 这类 URL 参数，只有挂载后才能
+ * 读到。此前直接 SSR 全部 89 张卡，深链进入时会先闪一屏全量再塌成 10 张
+ * （旧 ToolLoader 用一句空洞的 "Loading..." 掩盖了这个跳动）。
+ * `role="status"` + sr-only 文案让读屏也知道「正在加载」。
+ */
+function FinderSkeleton() {
+  return (
+    <div role="status" aria-live="polite" className="space-y-6">
+      <span className="sr-only">Loading the finder…</span>
+      <Skeleton className="h-24 w-full rounded-xl" />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Skeleton className="h-10 w-56 rounded-lg" />
+        <Skeleton className="h-4 w-40" />
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <Skeleton key={index} className="h-56 w-full rounded-xl" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Main component
 // ---------------------------------------------------------------------------
@@ -705,69 +767,78 @@ export default function FreeAiApiFinderTool() {
   return (
     <TooltipProvider delayDuration={250}>
       <div className="space-y-6">
+        {/* 纯静态 meta ⇒ SSR 直接输出，首帧就有「数据快照」说明 */}
         <SnapshotBar />
 
-        <FilterBar state={state} update={update} onClear={clearAll} />
+        {/* 交互区依赖 URL 查询参数（只有挂载后能读到）⇒ 首帧只上骨架 */}
+        {hydrated ? (
+          <>
+            <FilterBar state={state} update={update} onClear={clearAll} />
 
-        <Tabs
-          value={state.tab}
-          onValueChange={(value) => update({ tab: value as FinderState["tab"] })}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <TabsList>
-              <TabsTrigger value="providers">Providers · {providers.length}</TabsTrigger>
-              <TabsTrigger value="models">Models · {models.length}</TabsTrigger>
-            </TabsList>
-            <p className="text-sm text-muted-foreground" aria-live="polite">
-              Showing{" "}
-              {state.tab === "providers" ? visibleProviders.length : visibleModels.length} of{" "}
-              {state.tab === "providers" ? providers.length : models.length}{" "}
-              {state.tab === "providers" ? "providers" : "models"}
-            </p>
-          </div>
+            <Tabs
+              value={state.tab}
+              onValueChange={(value) => update({ tab: value as FinderState["tab"] })}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <TabsList>
+                  <TabsTrigger value="providers">Providers · {providers.length}</TabsTrigger>
+                  <TabsTrigger value="models">Models · {models.length}</TabsTrigger>
+                </TabsList>
+                <p className="text-sm text-muted-foreground" aria-live="polite">
+                  Showing{" "}
+                  {state.tab === "providers" ? visibleProviders.length : visibleModels.length} of{" "}
+                  {state.tab === "providers" ? providers.length : models.length}{" "}
+                  {state.tab === "providers" ? "providers" : "models"}
+                </p>
+              </div>
 
-          <TabsContent value="providers" className="mt-4">
-            {visibleProviders.length > 0 ? (
-              <div className="grid gap-4 md:grid-cols-2">
-                {visibleProviders.map((provider) => (
-                  <ProviderCard
-                    key={provider.id}
-                    provider={provider}
-                    onOpen={(id) => update({ providerId: id })}
-                    onCopy={(text) => void copy(text)}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-xl border border-dashed p-10 text-center">
-                <p className="text-sm font-medium">No providers match these filters</p>
-                <p className="mt-1 text-xs text-muted-foreground">Try relaxing a constraint or clearing all filters.</p>
-                <Button size="sm" variant="outline" className="mt-4" onClick={clearAll}>Clear all filters</Button>
-              </div>
-            )}
-          </TabsContent>
+              <TabsContent value="providers" className="mt-4">
+                {visibleProviders.length > 0 ? (
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {visibleProviders.map((provider) => (
+                      <ProviderCard
+                        key={provider.id}
+                        provider={provider}
+                        onOpen={(id) => update({ providerId: id })}
+                        onCopy={(text) => void copy(text)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-dashed p-10 text-center">
+                    <p className="text-sm font-medium">No providers match these filters</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Try relaxing a constraint or clearing all filters.</p>
+                    <Button size="sm" variant="outline" className="mt-4" onClick={clearAll}>Clear all filters</Button>
+                  </div>
+                )}
+              </TabsContent>
 
-          <TabsContent value="models" className="mt-4">
-            {families.length > 0 ? (
-              <div className="space-y-3">
-                {families.map((group) => (
-                  <FamilyRow
-                    key={group.family}
-                    group={group}
-                    onOpen={(id) => update({ providerId: id })}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-xl border border-dashed p-10 text-center">
-                <p className="text-sm font-medium">No models match these filters</p>
-                <p className="mt-1 text-xs text-muted-foreground">Local runtimes are grouped separately and never count as free providers.</p>
-                <Button size="sm" variant="outline" className="mt-4" onClick={clearAll}>Clear all filters</Button>
-              </div>
-            )}
-          </TabsContent>
-        </Tabs>
+              <TabsContent value="models" className="mt-4">
+                {families.length > 0 ? (
+                  <div className="space-y-3">
+                    {families.map((group) => (
+                      <FamilyRow
+                        key={group.family}
+                        group={group}
+                        onOpen={(id) => update({ providerId: id })}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-dashed p-10 text-center">
+                    <p className="text-sm font-medium">No models match these filters</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Local runtimes are grouped separately and never count as free providers.</p>
+                    <Button size="sm" variant="outline" className="mt-4" onClick={clearAll}>Clear all filters</Button>
+                  </div>
+                )}
+              </TabsContent>
+            </Tabs>
+          </>
+        ) : (
+          <FinderSkeleton />
+        )}
 
+        {/* 纯静态 ⇒ SSR 也输出，合规文本（CC BY 4.0 / 免责）必进 HTML */}
         <ComplianceFooter />
       </div>
 

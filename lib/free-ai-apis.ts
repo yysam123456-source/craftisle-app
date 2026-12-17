@@ -146,6 +146,25 @@ export function isHosted(m: Model, providers: Provider[]): boolean {
   return providers.some((p) => p.id === m.provider);
 }
 
+/** 2 位小数并去掉无意义尾零：1.00 → "1"，1.05 → "1.05"，0.10 → "0.1"。 */
+const trimZeros = (n: number): string => n.toFixed(2).replace(/\.?0+$/, "");
+
+/**
+ * Context window 的紧凑显示（1000 → "1K"；128000 → "128K"；1000000 → "1M"；
+ * 1050000 → "1.05M"；null / 非法 / ≤0 → "—"）。
+ *
+ * 为什么不用 `(n/1000).toLocaleString() + "K"`（v1 写法）：
+ *   1,050,000 会渲染成 `1,050K` —— 四位数加逗号读起来像 1050 万，且超过 1M 之后
+ *   继续用 K 表达会让读者做心算。改用 M 缩写且不四舍五入丢信息（1.05M 而非 1M）。
+ * 空值行为与 v1 逐字一致（"—"），调用方拼后缀的方式不变。
+ */
+export function formatContext(context: number | null | undefined): string {
+  if (context == null || !Number.isFinite(context) || context <= 0) return "—";
+  if (context >= 1_000_000) return `${trimZeros(context / 1_000_000)}M`;
+  if (context >= 1_000) return `${trimZeros(context / 1_000)}K`;
+  return String(context);
+}
+
 function hasText(value: string | null | undefined): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }

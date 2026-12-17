@@ -26,6 +26,16 @@
     --accent-foreground: 211 64% 23%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
+
+    /* ★ 2026-12-17（v2）：语义状态色，替代组件里硬编码的 amber/sky 色阶。
+       两套色都在这里定义 ⇒ 换主题/调对比度只改一处，且浅深色自动跟随。 */
+    --warning: 32 95% 34%;              /* 深琥珀文字，浅底对比度 ≥ 4.5:1 */
+    --warning-surface: 45 93% 94%;
+    --warning-border: 40 90% 72%;
+    --info: 205 88% 32%;                /* 深天蓝文字 */
+    --info-surface: 205 92% 96%;
+    --info-border: 205 85% 74%;
+
     --border: 210 20% 89.8%;           /* #E2E8F0 */
     --input: 210 20% 89.8%;
     --ring: 168 100% 39%;               /* 聚焦环用青绿 */
@@ -64,6 +74,15 @@
     --accent-foreground: 168 100% 75%; /* 青绿文字 */
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
+
+    /* ★ 2026-12-17（v2）：warning / info 在暗色下的同义反转 */
+    --warning: 43 96% 68%;
+    --warning-surface: 32 60% 14%;
+    --warning-border: 35 55% 32%;
+    --info: 205 90% 76%;
+    --info-surface: 205 55% 14%;
+    --info-border: 205 50% 34%;
+
     --border: 215 25% 14%;              /* #1E293B 暗边框 */
     --input: 215 25% 14%;
     --ring: 168 100% 39%;                /* 聚焦环用青绿 */
