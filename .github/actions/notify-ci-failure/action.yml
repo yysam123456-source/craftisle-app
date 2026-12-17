@@ -1,0 +1,99 @@
+name: "Notify CI failure"
+description: >-
+  Open a GitHub Issue when the calling workflow fails, or append a comment to the
+  already-open issue for the same workflow (dedup by workflow file name).
+  Requires `issues: write`, plus `contents: read` because this composite action
+  itself has to be checked out.
+
+inputs:
+  workflow-file:
+    description: "Workflow file name, e.g. sync-data.yml"
+    required: true
+  needs-json:
+    description: "Pass ${{ toJSON(needs) }} from the calling job so failed jobs can be listed"
+    required: false
+    default: "{}"
+  hint:
+    description: "Workflow-specific triage hint appended to the issue body"
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Upsert ci-failure issue
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        WORKFLOW_NAME: ${{ github.workflow }}
+        WORKFLOW_FILE: ${{ inputs.workflow-file }}
+        NEEDS_JSON: ${{ inputs.needs-json }}
+        HINT: ${{ inputs.hint }}
+        RUN_ID: ${{ github.run_id }}
+        RUN_ATTEMPT: ${{ github.run_attempt }}
+        EVENT_NAME: ${{ github.event_name }}
+        EVENT_SCHEDULE: ${{ github.event.schedule }}
+        ACTOR: ${{ github.actor }}
+        SERVER_URL: ${{ github.server_url }}
+        REF_NAME: ${{ github.ref_name }}
+      run: |
+        set -euo pipefail
+        RUN_URL="${SERVER_URL}/${REPO}/actions/runs/${RUN_ID}"
+        NOW="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+
+        TRIGGER="${EVENT_NAME}"
+        if [ -n "${EVENT_SCHEDULE:-}" ]; then TRIGGER="${EVENT_NAME} (cron ${EVENT_SCHEDULE})"; fi
+
+        # ① label 必须先建：label 不存在时 `gh issue list --label ci-failure` 会直接报错，
+        #    配 `set -e` 会让整条通知静默死掉。`--force` 幂等（存在则更新颜色/描述）。
+        gh label create ci-failure --repo "$REPO" --color B60205 \
+          --description "Automated CI failure report — close after fixing" --force \
+          >/dev/null 2>&1 || echo "::warning::无法创建/更新 label ci-failure（继续）"
+
+        # ② 非 success 的 job 清单（failed / skipped 都列，skipped 通常是被上游拖累）
+        JOBS="$(printf '%s' "$NEEDS_JSON" | jq -r '
+          to_entries
+          | map(select(.value.result != null and .value.result != "success"))
+          | if length == 0 then "- (needs 中无 failed/skipped job，请直接看 run 日志)"
+            else (.[] | "- `\(.key)` → **\(.value.result)**") end' 2>/dev/null \
+          || echo '- (needs 解析失败，请直接看 run 日志)')"
+
+        # ③ 正文（用 printf 拼，避免 heredoc 在 YAML 块标量里的缩进坑）
+        BODY="$(printf '%s\n' \
+          '## CI failure' \
+          '' \
+          '| 字段 | 值 |' \
+          '| --- | --- |' \
+          "| Workflow | \`${WORKFLOW_NAME}\` · \`${WORKFLOW_FILE}\` |" \
+          "| Run | [#${RUN_ID}](${RUN_URL}) · attempt ${RUN_ATTEMPT} |" \
+          "| Trigger | ${TRIGGER} |" \
+          "| Actor / Ref | \`${ACTOR}\` · \`${REF_NAME}\` |" \
+          "| 报告生成时间 (UTC) | ${NOW} |" \
+          '' \
+          '### 未成功的 job（failed / skipped）' \
+          "${JOBS}" \
+          '' \
+          '### 排查入口' \
+          "- Run 日志与重跑：${RUN_URL}" \
+          '- 这类 job 的失败通常是**故意的**：脚本一律 `exit 1` 且**零写入**，旧数据仍在线上，页面不会白屏，只是当日不更新。' \
+          "${HINT}" \
+          '' \
+          '---' \
+          '<sub>由 `.github/actions/notify-ci-failure` 自动生成。修好后请关闭本 issue；下一次失败会重新开一条新 issue。</sub>')"
+
+        # ④ 防重复：按 workflow 文件名在既有 open issue 里找同一管道
+        TITLE="[ci-failure] ${WORKFLOW_NAME} (${WORKFLOW_FILE}) failed — run ${RUN_ID}"
+        SEARCH="${WORKFLOW_FILE}"
+
+        EXISTING="$(gh issue list --repo "$REPO" --state open --label ci-failure \
+          --search "${SEARCH} in:title" --limit 5 --json number \
+          --jq '.[0].number // empty')"
+
+        if [ -n "$EXISTING" ]; then
+          gh issue comment "$EXISTING" --repo "$REPO" --body "$BODY"
+          echo "✅ 已追加到既有 ci-failure issue #${EXISTING}（同一 workflow 已有未关闭工单）"
+        else
+          gh issue create --repo "$REPO" --title "$TITLE" --body "$BODY" --label ci-failure
+          echo "✅ 已新建 ci-failure issue：${TITLE}"
+        fi

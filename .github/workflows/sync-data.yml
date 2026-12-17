@@ -460,3 +460,38 @@ jobs:
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ── Job 9: 失败告警（2026-12-17 新增）──────────────────────────────
+  # 覆盖：任一上游 job 失败（含 sync-free-ai-apis 的骤降硬闸）。
+  # 为什么不用 Actions 默认邮件：schedule 触发的失败只发给「最后修改该 workflow 的人」，
+  # 团队其他人零信息、无历史痕迹；Issue 有 label / 有 open-close 语义 / 可搜索可订阅。
+  # 为什么不接 generate-content.yml：那边是 job 级 continue-on-error: true，
+  # 失败不会让 run 变红 ⇒ if: failure() 永不触发（接上去是死代码）。
+  notify-failure:
+    runs-on: ubuntu-latest
+    needs:
+      - sync-fmhy
+      - update-stars
+      - build-home-blocks
+      - update-alternatives
+      - update-awesome
+      - sync-free-ai-apis
+      - update-producthunt
+      - push-all
+    if: failure()
+    permissions:
+      issues: write     # 开 / 评论 issue
+      contents: read    # 仅用于 checkout 仓库内的 composite action
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      - uses: ./.github/actions/notify-ci-failure
+        with:
+          workflow-file: sync-data.yml
+          needs-json: ${{ toJSON(needs) }}
+          hint: |
+            - `sync-free-ai-apis` 失败时先在日志里搜关键词：`sudden drop` = 骤降硬闸；`ERROR:` = 上游不可达 / 校验硬失败。
+            - 骤降意味着上游可能真的删库：先去 https://github.com/RitOnchain/awesome-free-ai-apis 核对，
+              再决定「接受新基线」还是「临时下调 `FREE_API_DROP_GUARD`」。**不要**改脚本绕过闸门。

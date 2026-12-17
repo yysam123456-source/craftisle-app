@@ -326,3 +326,27 @@ jobs:
       - name: GEO 就绪度日审（不阻断）
         continue-on-error: true
         run: npm run seo:geo
+
+  # ── 失败告警（2026-12-17 新增）────────────────────────────────────
+  # 本管道历史上静默断过 4 天（DEBT-27）与 5 周（DEBT-24）—— 6 个阻断门禁挂掉时
+  # 没有任何人收到信号。用 Issue 通道留痕（label ci-failure + open-close 修复语义）。
+  notify-failure:
+    runs-on: ubuntu-latest
+    needs: [ping]
+    if: failure()
+    permissions:
+      issues: write
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      - uses: ./.github/actions/notify-ci-failure
+        with:
+          workflow-file: seo-cron.yml
+          needs-json: ${{ toJSON(needs) }}
+          hint: |
+            - `ping` 的阻断步骤：`validate:data` / `audit:pages` / `audit:sitemap|related|overrides|schema|handwritten` /
+              `audit:word-count` / `audit:types` / `check:lastmod` / 触发 `pull-gsc-data`·`pull-trends`。
+            - 本管道曾静默断过 4 天与 5 周（DEBT-24 / DEBT-27）——看到这条 issue 请当天处理。
