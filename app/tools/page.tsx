@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import { getResolvedMetaAsync } from "@/lib/seo/page-meta";
 import { CATEGORY_LANDING_SLUGS, LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
+import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { UniversalDrop } from "@/components/tools/UniversalDrop";
 
 // 🔴 DEBT-25：原先是 `export const metadata = constructMetadata({ title: PAGE_META["/tools"].title })`。
@@ -39,9 +40,24 @@ export default async function ToolsPage({
   const initialCategory = category && validCategories.includes(category) ? category : null;
 
   // All tool keys from toolMeta + image tools
+  //
+  // 🔴 2026-12-17（v2 收口）：列表里**不展示**已升为顶层独立页的工具
+  //    （lib/tool-seo.ts 的 STANDALONE_TOOL_PATHS，即 free-ai-api-finder →
+  //    /api-finder）。用户口径是「不要挂在 tool 里」：卡片还出现在 /tools 列表
+  //    就等于它仍然是工具库的一员，只是点进去被 308 送到别处。
+  //
+  //    只过滤「列表型入口」，**不动 toolMeta**：
+  //      · /tools/free-ai-api-finder 的 308 由 next.config.js 处理；
+  //      · 其它工具页的 relatedTools 内链仍指 /tools/<id>（会被 308 带走）；
+  //      · audit:related 的 190 基线与 audit:pages 的 loader/meta 对齐都依赖该条目。
+  //    列表口径（卡片、`All (N)`、`N+ free online tools`、ItemList.numberOfItems）
+  //    全部从 toolDirs 派生 ⇒ 这里过滤一次即可全部对齐。
+  const hiddenFromToolList = new Set(Object.keys(STANDALONE_TOOL_PATHS));
   const toolDirs = [
-    ...Object.keys(toolMeta),
-    ...imageToolIds.filter(id => !Object.keys(toolMeta).includes(id)),
+    ...Object.keys(toolMeta).filter((id) => !hiddenFromToolList.has(id)),
+    ...imageToolIds.filter(
+      (id) => !hiddenFromToolList.has(id) && !Object.keys(toolMeta).includes(id),
+    ),
   ];
 
   const baseUrl = "https://craftisle.com";

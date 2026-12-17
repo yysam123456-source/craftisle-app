@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Star } from "lucide-react";
 import { CATEGORIES, CATEGORY_LIST, toolMeta, type ToolMeta } from "@/lib/tools";
 import { getFeatured } from "@/lib/tool-featured";
+import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { constructMetadata } from "@/lib/utils";
 
 interface PageProps {
@@ -32,7 +33,14 @@ export default async function CategoryPage({ params }: PageProps) {
   if (!label) notFound();
 
   // 该类目下全部工具（tools.ts 中 category 可能是 CATEGORIES.x 常量或硬编码 label）
+  //
+  // 🔴 2026-12-17（v2 收口）：排除已升为顶层独立页的工具（free-ai-api-finder →
+  //    /api-finder），否则 /categories/dev 的 Featured / Popular / All 三张榜和
+  //    「N tools」文案仍把它当一个 Developer Tool 展示。与 app/tools/page.tsx
+  //    共用同一事实源（lib/tool-seo.ts 的 STANDALONE_TOOL_PATHS），不另立名单。
+  const standaloneToolIds = new Set(Object.keys(STANDALONE_TOOL_PATHS));
   const ids = Object.keys(toolMeta).filter((id) => {
+    if (standaloneToolIds.has(id)) return false;
     const c = toolMeta[id].category;
     return c === label || c === key;
   });
