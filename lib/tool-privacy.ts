@@ -20,12 +20,16 @@
  * Wording used in UI: "Runs locally". Never render a stronger promise here.
  */
 
-/** Tools whose core transform needs a network round-trip. Verified by source. */
+/**
+ * Tools whose core transform sends user data to a remote service.
+ * Verified by source — NOT merely "makes any network call":
+ *   html-visual-editor DOES fetch its editor script at load, but that is code,
+ *   not user data; its toolMeta states "no file is uploaded to a server", so it
+ *   stays INCLUDED (a false exclusion would contradict its own page claim).
+ */
 const NETWORK_TOOLS = new Set<string>([
   // FAQ explicitly says: "requires an internet connection to call the translation API"
   "translate",
-  // HtmlVisualEditorTool.tsx: fetch(EDITOR_JS_PATH + "?t=" + Date.now())
-  "html-visual-editor",
 ]);
 
 /**
