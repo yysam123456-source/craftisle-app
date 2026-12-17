@@ -37,8 +37,15 @@ const BASE = "https://craftisle.com";
 const outIdx = process.argv.indexOf("--out");
 const OUT = outIdx >= 0 ? resolve(process.argv[outIdx + 1]) : DEFAULT_OUT;
 
-/** 只接受站内单一路径。保守白名单：主战场 + 允许的静态段。 */
-const PATH_RE = /^\/(tools|l|directory\/alternatives|c|blog|guides|about|compare)(\/[a-z0-9._~%-]+)*\/?$/i;
+/**
+ * 只接受站内单一路径。保守白名单：主战场 + 允许的静态段。
+ *
+ * 🔴 2026-12-17：加 `api-finder` —— Free AI API Finder 升为顶层独立路由后，
+ *    台账 target 写的是 `/api-finder`（不再有 /tools 前缀）。不在白名单里会被
+ *    下方「复合/歧义 target」分支保守跳过 ⇒ 新 URL 永远拿不到 lastmod
+ *    （不会报错，但丢掉 sitemap 的 freshness 信号）。
+ */
+const PATH_RE = /^\/(api-finder|tools|l|directory\/alternatives|c|blog|guides|about|compare)(\/[a-z0-9._~%-]+)*\/?$/i;
 
 /**
  * 把 target 解析成 0..N 个站内 URL。

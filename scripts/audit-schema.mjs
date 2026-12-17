@@ -104,6 +104,22 @@ const EXPECTED = [
       extraFiles: ["lib/breadcrumb-schema.ts"],
     }],
   },
+  {
+    // 🔴 2026-12-17：Free AI API Finder 升为顶层独立路由 /api-finder，不再走
+    //    app/tools/[tool]/page.tsx 模板 ⇒ 上面那条 [tool] 护栏覆盖不到它。
+    //    保守配置：required 只放一项（SoftwareApplication）。本页 JSON-LD 由
+    //    buildAppJsonLd() 生成，若日后改名，BreadcrumbList/FAQPage/HowTo 缺失
+    //    只会记 P1，不会阻断发布。
+    label: "独立页 /api-finder",
+    file: "app/(marketing)/api-finder/page.tsx",
+    required: ["SoftwareApplication"],
+    recommended: ["BreadcrumbList", "FAQPage", "HowTo"],
+    typeHelpers: [{
+      call: "buildAppJsonLd",
+      file: "lib/tool-seo.ts",
+      extraFiles: ["lib/breadcrumb-schema.ts"],
+    }],
+  },
 ];
 
 // ── 1. 源码层：每类页面实际写了哪些 @type ───────────────────────────────
