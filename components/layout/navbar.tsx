@@ -61,6 +61,11 @@ export function NavBar({ scroll = false }: NavBarProps) {
                   key={index}
                   href={item.disabled ? "#" : item.href}
                   prefetch={true}
+                  // 🔴 2026-12-17：仅补 a11y 语义（读屏/键盘可感知「当前页」），
+                  //   **不动**下面 startsWith 的视觉高亮判定 —— 那套公式已被
+                  //   190 个工具页依赖，/api-finder 上也天然命中（selectedLayout
+                  //   === "api-finder" ⇒ 只有 API Finder 一项匹配）。
+                  aria-current={item.href === `/${selectedLayout}` ? "page" : undefined}
                   className={cn(
                     "relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 group",
                     item.href.startsWith(`/${selectedLayout}`)

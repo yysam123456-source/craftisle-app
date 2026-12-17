@@ -65,7 +65,12 @@ export function NavMobile() {
               <Link
                 href={href}
                 onClick={() => setOpen(false)}
-                className="flex w-full font-medium capitalize"
+                // 🔴 2026-12-17：该文件此前完全没有「当前项」指示，顺手补 a11y 缺口。
+                aria-current={href === `/${selectedLayout}` ? "page" : undefined}
+                className={cn(
+                  "flex w-full font-medium capitalize",
+                  href === `/${selectedLayout}` && "text-primary",
+                )}
               >
                 {title}
               </Link>

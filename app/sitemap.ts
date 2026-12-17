@@ -7,6 +7,7 @@ import { BLOG_CATEGORIES } from "@/config/blog";
 import { allPosts, allGuides } from "contentlayer/generated";
 import { LANDING_PAGE_SLUGS } from "@/lib/seo/landing-pages";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
+import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
 
@@ -205,11 +206,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const toolPages = Object.keys(toolMeta).map((id) => ({
-    url: `${baseUrl}/tools/${id}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
+  // ★ 2026-12-17：独立顶层路由的工具（见 lib/tool-seo.ts STANDALONE_TOOL_PATHS）。
+  //   它们的 /tools/<id> 在 next.config.js 里被 308 到独立路由 ⇒ **不能**进 sitemap：
+  //   GSC 会把「sitemap 里的 308 源 URL」判成 Page with redirect，纯浪费抓取预算。
+  const standaloneIds = new Set(Object.keys(STANDALONE_TOOL_PATHS));
+  const standaloneToolPages = Object.entries(STANDALONE_TOOL_PATHS).map(([, path]) => ({
+    url: `${baseUrl}${path}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
   }));
+
+  const toolPages = Object.keys(toolMeta)
+    .filter((id) => !standaloneIds.has(id))
+    .map((id) => ({
+      url: `${baseUrl}/tools/${id}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
 
   // ★ 新增：T1 主题权威落地页（18 个零曝光种子：craftisle 9 + pdf 9）
   const landingPages = LANDING_PAGE_SLUGS.map((slug) => ({
@@ -277,6 +290,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolBlogPages,
     ...otherPages,
     ...toolPages,
+    ...standaloneToolPages,
     ...landingPages,
     ...convertPairPages,
   ];

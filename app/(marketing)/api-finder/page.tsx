@@ -1,0 +1,124 @@
+/**
+ * /api-finder — Free AI API Finder 的顶层独立路由（2026-12-17，v2）。
+ *
+ * 为什么独立成页而不是继续挂在 /tools/free-ai-api-finder：
+ *   1. 产品要求「上方导航栏单独一项」，不挂在 tool 路由下；
+ *   2. ToolDetailLayout 会给所有走模板的工具硬拼一句
+ *      「Free online tool, no registration required, 100% client-side processing —
+ *       your files never leave your device.」+「Drop / choose file or paste Ctrl+V」
+ *      信任条 —— 对「目录页」是**事实错误**（本工具不处理文件、也不托管服务）；
+ *   3. 放在 (marketing) 路由组下 ⇒ 自动获得 NavBar + NavMobile + SiteFooter，
+ *      且**不会**继承 app/tools/layout.tsx 的 ToolsSidebar 与工具面包屑。
+ *
+ * 旧 URL 由 next.config.js 的 redirects() 308 收口（`permanent: true` ⇒ 308，
+ * Next.js 的 redirects() 不支持输出 301，308 与 301 在搜索语义上等价）。
+ *
+ * ⚠️ 本文件是 server component，**不要**加 "use client" —— 交互区由
+ *    <FreeAiApiFinderTool/>（client）与 <FreeAiApiFinderStaticIndex/>（server，
+ *    把 89 个 provider 名写进 HTML）分别负责。
+ * ⚠️ app/sitemap.ts 的 STANDALONE_TOOL_PATHS 与本页 PATH 必须同源（都读 lib/tool-seo.ts）。
+ */
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+
+import { toolMeta } from "@/lib/tools";
+import { constructMetadata } from "@/lib/utils";
+import {
+  STANDALONE_TOOL_PATHS,
+  buildAppJsonLd,
+  standaloneToolUrl,
+} from "@/lib/tool-seo";
+import { Badge } from "@/components/ui/badge";
+import FreeAiApiFinderTool from "@/components/tools/FreeAiApiFinderTool";
+import FreeAiApiFinderStaticIndex from "@/components/tools/FreeAiApiFinderStaticIndex";
+import ToolDetailSections from "@/components/tools/ToolDetailSections";
+
+const TOOL_ID = "free-ai-api-finder";
+/** 站内路径，来自 lib/tool-seo.ts 的单一事实源（= "/api-finder"）。 */
+const PATH = STANDALONE_TOOL_PATHS[TOOL_ID];
+const meta = toolMeta[TOOL_ID];
+
+export const metadata: Metadata = constructMetadata({
+  title: meta.seoTitle || meta.title,
+  description: meta.seoDesc || meta.desc,
+  keywords: meta.seoKeywords,
+  // canonical 必须显式传：constructMetadata 里 alternates 只在传入 canonical 时才有值，
+  // 不传既没有 canonical 标签，openGraph.url 还会回退到站点根。
+  // 也不能用 toolUrl() —— 那可是被 308 走的旧 URL。
+  canonical: standaloneToolUrl(TOOL_ID),
+});
+
+export default function ApiFinderPage() {
+  const jsonLd = buildAppJsonLd({
+    url: standaloneToolUrl(TOOL_ID),
+    meta,
+    // 2 级面包屑（Home → API Finder），与下方可见面包屑严格一致。
+    breadcrumb: [
+      { name: "Home", path: "/" },
+      { name: "API Finder", path: PATH },
+    ],
+  });
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+      {/* JSON-LD 只输出这一处（本页不走 ToolDetailLayout，故不会出现双份 FAQPage） */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-1 text-sm text-muted-foreground"
+      >
+        <Link href="/" className="hover:text-foreground">
+          Home
+        </Link>
+        <ChevronRight className="h-3 w-3" aria-hidden="true" />
+        <span className="font-medium text-foreground">API Finder</span>
+      </nav>
+
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-2xl" aria-hidden="true">
+            {meta.icon}
+          </span>
+          <h1 className="text-2xl font-bold">{meta.title}</h1>
+          {meta.badge ? (
+            <Badge variant="secondary" className="text-xs">
+              {meta.badge}
+            </Badge>
+          ) : null}
+        </div>
+
+        {/* Quick Answer（GEO 区块）—— 取代 ToolDetailLayout 的同位区块：
+            它给所有工具硬拼「your files never leave your device」，对目录页是错的。 */}
+        <div className="rounded-r-lg border-l-4 border-primary/40 bg-muted/40 p-4">
+          <h2 className="mb-1 text-base font-semibold">
+            What is {meta.title}? (Quick Answer)
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            A filterable directory of free-tier AI API providers and their published
+            models. Filter by card / phone / account requirements, OpenAI or Anthropic
+            compatibility, model type, vision support and context window, then copy a
+            starter snippet. Free, no sign-up, runs entirely in your browser — this is an
+            index, not a service provider.
+          </p>
+        </div>
+
+        <p className="max-w-2xl text-muted-foreground">{meta.desc}</p>
+        <p className="text-sm text-muted-foreground">By Craftisle Team</p>
+      </header>
+
+      {/* 交互区：直接 import（client 组件，SSR 出壳 + 首帧 Skeleton） */}
+      <FreeAiApiFinderTool />
+
+      {/* SSR 名录块：89 个 provider 名进 HTML（server 组件，勿加 "use client"） */}
+      <FreeAiApiFinderStaticIndex />
+
+      {/* 正文：description / howToUse / useCases / FAQ / relatedTools —— 复用，勿复制文案 */}
+      <ToolDetailSections toolId={TOOL_ID} />
+    </div>
+  );
+}

@@ -140,6 +140,16 @@ const nextConfig = {
     // 真实「去背景」能力已并入 /tools/ai-image-editor（lib/tools.ts:2675），故 301 收口。
     { source: "/tools/background-remover", destination: "/tools/ai-image-editor", permanent: true },
     { source: "/tools/batch-background-remover", destination: "/tools/ai-image-editor", permanent: true },
+
+    // ★ 2026-12-17：Free AI API Finder 升为顶层独立页 /api-finder（上方导航栏独立一项）。
+    //   旧 URL 用 308 收口，避免已索引 / GSC 已抓路径 404。
+    //   `permanent: true` 在 Next.js 里输出的是 308（不支持 301）——与上面 18 条一致，
+    //   308 与 301 在搜索语义上等价（永久、可传递权重）。请勿「顺手改成 301」。
+    //   ⚠️ 不要删 toolMeta["free-ai-api-finder"]：它仍在库里供 /tools 列表、relatedTools
+    //   入链与 audit:pages 四方对齐使用；这里只是把「对外 URL」搬走。
+    //   ⚠️ 与 lib/tool-seo.ts 的 STANDALONE_TOOL_PATHS 是一对（CJS 无法 import 该模块），
+    //   改一处要同步改另一处。
+    { source: "/tools/free-ai-api-finder", destination: "/api-finder", permanent: true },
     ];
   },
   // Disable source maps in production to reduce bundle size
