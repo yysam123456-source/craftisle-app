@@ -10,7 +10,12 @@ inputs:
     description: "Workflow file name, e.g. sync-data.yml"
     required: true
   needs-json:
-    description: "Pass ${{ toJSON(needs) }} from the calling job so failed jobs can be listed"
+    # ⚠️ 这里绝不能写 GitHub 表达式：action 元数据层（name / description /
+    #    inputs.*.description）在**加载 action 时**就会求值，而元数据上下文里没有
+    #    needs、inputs 等任何 GitHub 上下文 ⇒ 直接 TemplateValidationException
+    #    「Unrecognized named-value: 'needs'」，整个 action 加载失败、job 起不来。
+    #    表达式只能写在下面 runs.steps[].env / .run 里（那里 contexts 合法）。
+    description: "JSON of the calling job's needs context — pass it from the caller with toJSON(needs), so failed jobs can be listed"
     required: false
     default: "{}"
   hint:
