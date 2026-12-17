@@ -51,6 +51,7 @@ import type { ToolMeta } from "@/lib/tools";
 import { useFavorites } from "@/hooks/use-favorites";
 import { StarButton } from "@/components/star-button";
 import { getInputTypes, INPUT_TYPES, type InputType } from "@/lib/tool-input-types";
+import { isLocalTool } from "@/lib/tool-privacy";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
 
 type SortMode = "Recommended" | "Popular" | "Recently used" | "A–Z";
@@ -66,6 +67,7 @@ export function ToolsClient({
   const [activeCategory, setActiveCategory] = useState<string | null>(initialCategory);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [activeInputType, setActiveInputType] = useState<InputType | null>(null);
+  const [localOnly, setLocalOnly] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>("Recommended");
   const { favorites, toggle, isFavorited } = useFavorites();
   const { recent } = useRecentlyUsed();
@@ -275,7 +277,9 @@ export function ToolsClient({
           !activeInputType ||
           getInputTypes(dirName, meta.category).includes(activeInputType);
 
-        return matchesSearch && matchesCategory && matchesFavorite && matchesInputType;
+        const matchesLocal = !localOnly || isLocalTool(dirName, meta.external);
+
+        return matchesSearch && matchesCategory && matchesFavorite && matchesInputType && matchesLocal;
       })
       .sort((a, b) => {
         // Favorited items always on top
@@ -306,10 +310,11 @@ export function ToolsClient({
         if (bIdx !== -1) return 1;
         return a.localeCompare(b);
       });
-  }, [toolDirs, search, activeCategory, showFavoritesOnly, activeInputType, isFavorited, sortMode, recent]);
+  }, [toolDirs, search, activeCategory, showFavoritesOnly, activeInputType, localOnly, isFavorited, sortMode, recent]);
 
   const categoryCounts: Record<string, number> = {};
   const inputTypeCounts: Partial<Record<InputType, number>> = {};
+  let localToolsCount = 0;
   for (const dirName of toolDirs) {
     const meta = toolMeta[dirName];
     if (meta) {
@@ -318,6 +323,7 @@ export function ToolsClient({
       getInputTypes(dirName, meta.category).forEach((type) => {
         inputTypeCounts[type] = (inputTypeCounts[type] || 0) + 1;
       });
+      if (isLocalTool(dirName, meta.external)) localToolsCount += 1;
     }
   }
 
@@ -449,6 +455,25 @@ export function ToolsClient({
                   </Button>
                 );
               })}
+            </div>
+
+            {/* Privacy chip — "Runs locally" filter (local-first trust signal).
+                Wording is deliberately factual: the transform runs in your browser.
+                Does NOT claim offline cold-start (only pdf subsite has a real SW). */}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Privacy:
+              </span>
+              <Button
+                variant={localOnly ? "default" : "outline"}
+                size="sm"
+                onClick={() => setLocalOnly(!localOnly)}
+                className="rounded-full"
+                title="Tools whose transform runs in your browser — your file is not uploaded to a Craftisle server"
+              >
+                <Shield className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                Runs locally ({localToolsCount})
+              </Button>
             </div>
 
             {/* Sort 四档（对齐 JellyKit：Recommended / Popular / Recently used / A–Z） */}
