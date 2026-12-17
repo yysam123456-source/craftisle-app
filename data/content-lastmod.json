@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "source": "data/ledger-snapshot.json (CI mirror of actions[].date + actions[].target)",
   "ledgerSource": "ci-mirror",
   "note": "真实内容改动日期，禁止用构建时刻 now 覆盖；复合 target 已保守跳过",
@@ -68,6 +68,7 @@
     "https://craftisle.com/blog/review/supabase": "2026-12-16",
     "https://craftisle.com/blog/review/unsplash": "2026-12-16",
     "https://craftisle.com/blog/review/uptime-kuma": "2026-12-16",
-    "https://craftisle.com/blog/review/vercel": "2026-12-16"
+    "https://craftisle.com/blog/review/vercel": "2026-12-16",
+    "https://craftisle.com/tools/free-ai-api-finder": "2026-12-17"
   }
 }

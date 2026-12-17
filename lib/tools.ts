@@ -958,6 +958,47 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["regex", "json-formatter", "color-picker"],
   },
 
+  "free-ai-api-finder": {
+    title: "Free AI API Finder",
+    desc: "Filter 89 free AI API providers by card, phone, protocol and model type",
+    icon: "🧭",
+    badge: "Directory",
+    category: CATEGORIES.dev,
+    stars: 4,
+    seoTitle: "Free AI API Finder — 89 Free LLM APIs by Card, Protocol & Model",
+    seoDesc: "Filter 89 free AI API providers by card, phone, protocol and model type. See real rate limits, quotas, risk flags and verified dates.",
+    seoKeywords: [
+      "free ai api",
+      "free llm api",
+      "free ai api no credit card",
+      "free anthropic compatible api",
+      "openai compatible free api",
+      "free ai api directory",
+      "compare free llm apis",
+      "free vision model api",
+    ],
+    description: "<p>Find and compare free AI API providers without guessing which ones still work. This directory indexes 89 providers and 504 models from the Awesome Free AI APIs dataset, so you can filter by credit-card requirements, phone verification, signup type, OpenAI or Anthropic compatibility, model type, vision support and context window. Each result shows the published rate limit, quota, verification date and risk flags, helping you judge whether a free tier fits your project before you sign up.</p><p>Data snapshot: 2026-12-10 · 89 providers · 504 models. The dataset is maintained by RitOnchain and licensed CC BY 4.0: Awesome Free AI APIs by @RitOnchain - https://github.com/RitOnchain/awesome-free-ai-apis. Free tiers change without notice; this page is an index and navigation aid, not a service provider. We do not issue keys, proxy requests or guarantee any quota.</p>",
+    howToUse: [
+      { heading: "Choose your constraints", text: "Set free type, no-card / no-phone / no-account signup, protocol, model type, vision and minimum context. The URL updates as you go, so you can share the exact view." },
+      { heading: "Compare the results", text: "Read rate limits, quotas, verification dates and risk badges, then open Details for notes, published URLs and a starter snippet." },
+      { heading: "Copy a starter snippet", text: "Copy a cURL, Python or Claude Code template built from the provider's published base URL. Templates contain placeholders only — you supply your own key." },
+    ],
+    useCases: [
+      { title: "Zero-cost prototyping", text: "Find no-card, no-phone free tiers and compare their published quotas before committing to a provider for a side project." },
+      { title: "Claude Code configuration", text: "Filter the ten Anthropic-compatible entries, check whether an anthropic_url is published, and copy the environment template." },
+      { title: "Model selection", text: "Search the models index by type, vision support and context window to see how many free providers host a given family." },
+    ],
+    faq: [
+      { q: "Are these APIs really free?", a: "Each entry records a published free tier: permanent, renewable credits or a one-time trial. Terms change often, so check the provider's own page and the risk badges before relying on a quota." },
+      { q: "How fresh is the data?", a: "The page shows a snapshot verification date and counts. The source is checked daily, but files are only rewritten when content actually changes. A banner appears if the verification date is more than 90 days old." },
+      { q: "How do I configure Claude Code with an Anthropic-compatible provider?", a: "Turn on the Anthropic API filter, open a provider's Details, and copy the Claude Code template. When no anthropic_url is published the template falls back to base_url — confirm compatibility with the provider." },
+      { q: "What do the flag badges mean?", a: "Limited time and Logs prompts are warnings; Amount unpublished, Models unconfirmed, Base URL unconfirmed, Terms unpublished and Not chat are informational. All flags are shown, never hidden." },
+      { q: "Do you provide a free API or issue keys?", a: "No. This is a directory and navigation aid only. We do not operate an API, issue keys, proxy requests or guarantee any provider's quota." },
+      { q: "Why do some entries show no quota or context size?", a: "The upstream dataset leaves those fields unpublished or null. They are shown as a dash, and a null context window never matches a minimum-context filter." },
+    ],
+    relatedTools: ["dev-playground", "json-studio", "curl-to-code", "http-status"],
+  },
+
   "regex": {
     title: "Regex Tester",
     desc: "Test regular expressions online",
@@ -5134,7 +5175,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is my data uploaded?", a: "No. All tools are local functions and the image conversion uses Canvas." },
       { q: "Does the IP tool support IPv6?", a: "No — IPv4 CIDR only." },
     ],
-    relatedTools: ["ip-calc", "ip-radix", "fake-data-generator", "html-visual-editor"],
+    relatedTools: ["ip-calc", "ip-radix", "fake-data-generator", "html-visual-editor", "free-ai-api-finder"],
   },
 
   // ==================== Audio Tools ====================
@@ -6522,7 +6563,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is my command uploaded?", a: "No. Parsing and code generation happen entirely in your browser, so any tokens in the command stay local." },
       { q: "Does it handle Basic auth?", a: "Yes. A -u user:pass pair is turned into an Authorization: Basic header." },
     ],
-    relatedTools: ["http-status", "json-formatter", "user-agent"],
+    relatedTools: ["http-status", "json-formatter", "user-agent", "free-ai-api-finder"],
   },
 
   "gitignore-generator": {

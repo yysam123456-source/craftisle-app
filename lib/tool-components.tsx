@@ -71,6 +71,7 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "ip-calc": () => import("@/components/tools/IpCalcTool"),
   "ip-radix": () => import("@/components/tools/IpRadixTool"),
   "json-studio": () => import("@/components/tools/JsonStudioTool"),
+  "free-ai-api-finder": () => import("@/components/tools/FreeAiApiFinderTool"),
   "json-formatter": () => import("@/components/tools/JsonFormatterTool"),
   "jwt": () => import("@/components/tools/JwtDecoderTool"),
   "keyboard": () => import("@/components/tools/KeyboardTool"),

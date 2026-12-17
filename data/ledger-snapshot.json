@@ -1,8 +1,8 @@
 {
   "note": "growth-ledger.json 的仓库内镜像，只含 id/date/target，供 CI 的 check:lastmod 重算期望映射。由本地 npm run sync:lastmod 生成，勿手改。",
   "source": "growth-ledger.json (mirrored)",
-  "generatedAt": "2026-12-16",
-  "actionCount": 127,
+  "generatedAt": "2026-12-17",
+  "actionCount": 128,
   "actions": [
     {
       "id": "2026-10-09-01",
@@ -638,6 +638,11 @@
       "id": "2026-12-16-024",
       "date": "2026-12-16",
       "target": "/blog/review/vercel"
+    },
+    {
+      "id": "2026-12-17-free-ai-api-finder",
+      "date": "2026-12-17",
+      "target": "/tools/free-ai-api-finder"
     }
   ]
 }

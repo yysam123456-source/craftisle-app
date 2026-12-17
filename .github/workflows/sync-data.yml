@@ -16,6 +16,9 @@ concurrency:
   group: daily-data-sync
   cancel-in-progress: false
 
+# 2026-12-17: sync-free-ai-apis 每日检查上游目录；diff 驱动写入（无真实变化不 commit、
+# 零 Vercel 部署），且数量骤降 <0.8× 时直接 fail 阻断 push，保护已上线快照不被上游事故清空。
+
 jobs:
   # ── Job 1: 同步 FMHY 数据 ──────────────────────────
   sync-fmhy:
@@ -266,7 +269,52 @@ jobs:
           path: public/data/awesome-*.json
           retention-days: 1
 
-  # ── Job 6: 抓取 ProductHunt 热门产品 ──────────────────
+  # ── Job 6: 同步 Free AI API 目录快照 ───────────────────
+  # 每日检查上游 awesome-free-ai-apis；无内容变化不写盘、不 commit。
+  # 任一源失败 / schema 硬失败 / 数量骤降 → 脚本 exit 1 → push-all 被 skip，旧数据保留。
+  sync-free-ai-apis:
+    runs-on: ubuntu-latest
+    outputs:
+      has_changes: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync Free AI APIs snapshot
+        run: node scripts/sync-free-ai-apis.mjs
+        timeout-minutes: 10
+
+      - id: commit
+        name: Check & stage Free AI APIs changes
+        run: |
+          git config user.name "craftisle-bot"
+          git config user.email "bot@craftisle.com"
+          git add public/data/free-ai-apis/*.json || true
+          if git diff --staged --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "No Free AI APIs changes detected"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            git commit -m "chore(data): sync free AI APIs ($(date +'%Y-%m-%d'))"
+            echo "Free AI APIs changes committed"
+          fi
+
+      - name: Upload Free AI APIs artifact
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: free-ai-apis-data
+          path: public/data/free-ai-apis/*.json
+          retention-days: 1
+
+  # ── Job 7: 抓取 ProductHunt 热门产品 ──────────────────
   update-producthunt:
     runs-on: ubuntu-latest
     outputs:
@@ -316,7 +364,7 @@ jobs:
   # ═══════════════════════════════════════════════════════
   push-all:
     runs-on: ubuntu-latest
-    needs: [sync-fmhy, update-stars, build-home-blocks, update-alternatives, update-awesome, update-producthunt]
+    needs: [sync-fmhy, update-stars, build-home-blocks, update-alternatives, update-awesome, sync-free-ai-apis, update-producthunt]
     # 至少有一个 job 有变更时才执行 push
     if: |
       needs.sync-fmhy.outputs.has_changes == 'true' ||
@@ -324,6 +372,7 @@ jobs:
       needs.build-home-blocks.outputs.has_changes == 'true' ||
       needs.update-alternatives.outputs.has_changes == 'true' ||
       needs.update-awesome.outputs.has_changes == 'true' ||
+      needs.sync-free-ai-apis.outputs.has_changes == 'true' ||
       needs.update-producthunt.outputs.has_changes == 'true'
     steps:
       - uses: actions/checkout@v4

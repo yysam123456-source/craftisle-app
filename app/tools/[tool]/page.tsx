@@ -3,6 +3,7 @@ import { getToolDefinition } from "@/lib/image-tools/registry";
 import { ImageToolPage } from "@/components/tools/image-tool-page";
 import { ToolDetailLayout } from "@/components/tools/ToolDetailLayout";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import FreeAiApiFinderStaticIndex from "@/components/tools/FreeAiApiFinderStaticIndex";
 import { ToolLoader } from "@/lib/tool-components";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -109,6 +110,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   return (
     <ToolDetailLayout toolId={tool} categorySlug={categorySlug} meta={meta} jsonLd={jsonLd} externalUrl={meta.url} author="Craftisle Team">
       <ToolLoader toolId={tool} />
+      {tool === "free-ai-api-finder" ? <FreeAiApiFinderStaticIndex /> : null}
       <ToolDetailSections toolId={tool} />
     </ToolDetailLayout>
   );
