@@ -385,22 +385,47 @@ jobs:
         with:
           node-version: 22
 
-      - name: Download all artifacts
+      # 🔴 2026-12-17：不再用 merge-multiple。fmhy-data / stars-data /
+      #    producthunt-data 三个 artifact 都含 6MB 的 fmhy-resources.json，
+      #    v4 无序并发合并会产生「原文档 + 残片」的坏 JSON（连续两次 run
+      #    50065394939 / 50067091708 在 validate guard 处 exit 1）。
+      #    改为按依赖链顺序下载、逐个覆盖：sync-fmhy 产出 → update-stars
+      #    注入 stars → update-producthunt 注入 PH，最后落盘最完整版本。
+      - name: Download FMHY-lineage artifacts separately (dependency order)
         uses: actions/download-artifact@v4
         with:
-          path: artifacts
-          pattern: '*-data'
-          merge-multiple: true
+          path: artifacts/fmhy
+          pattern: '{fmhy,stars,producthunt}-data'
+          merge-multiple: false
 
-      - name: Move artifacts to public/data
+      - name: Download independent artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts/independent
+          pattern: '{home-blocks,alternatives,awesome,free-ai-apis}-data'
+          merge-multiple: false
+
+      - name: Move artifacts to public/data (ordered overwrite)
         run: |
-          set -x
-          if [ -d "artifacts" ]; then
-            cp -rfv artifacts/* public/data/ 2>/dev/null || true
-            ls -la artifacts/ 2>/dev/null || echo "No artifacts directory"
-          else
-            echo "No artifacts to deploy"
+          set -euo pipefail
+          # 独立产物先落（互不重叠）
+          if [ -d artifacts/independent ]; then
+            for d in artifacts/independent/*/; do
+              [ -d "$d" ] || continue
+              cp -rf "$d"* public/data/ 2>/dev/null || true
+            done
           fi
+          # fmhy 血缘链按依赖顺序覆盖：fmhy → stars → producthunt
+          # 后者含前者的全部数据 + 新增字段，必须最后落盘
+          for name in fmhy-data stars-data producthunt-data; do
+            d="artifacts/fmhy/$name"
+            if [ -d "$d" ]; then
+              echo "applying $d"
+              cp -rf "$d"/* public/data/ 2>/dev/null || true
+            fi
+          done
+          ls -la public/data/fmhy-resources.json
+          node -e "JSON.parse(require('fs').readFileSync('public/data/fmhy-resources.json','utf8')); console.log('fmhy-resources.json OK')"
 
       - name: Validate all public/data JSON (guard)
         # 🔴 事故护栏：2026-09 曾有损坏的 fmhy-resources.json 静默上线，
