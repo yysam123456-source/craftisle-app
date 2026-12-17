@@ -124,12 +124,17 @@ self.addEventListener("fetch", (event) => {
         const files = [...form.values()].filter((v) => v instanceof File);
         if (files.length) {
           const cache = await caches.open(SHARE_CACHE);
-          const payload = files.map((f) => ({
-            name: f.name,
-            type: f.type,
-            size: f.size,
-            bytes: Array.from(new Uint8Array(await f.arrayBuffer())),
-          }));
+          // f.arrayBuffer() is async: the map callback must be async too,
+          // otherwise `await` here is a SyntaxError and the whole SW fails
+          // to parse (which silently disabled offline for the entire site).
+          const payload = await Promise.all(
+            files.map(async (f) => ({
+              name: f.name,
+              type: f.type,
+              size: f.size,
+              bytes: Array.from(new Uint8Array(await f.arrayBuffer())),
+            }))
+          );
           await cache.put(
             "/__shared_file",
             new Response(JSON.stringify(payload), {
