@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const provider = (loadProviders().data ?? []).find((entry) => entry.id === id);
   if (!provider) return { title: "Provider not found" };
   return constructMetadata({
-    title: `${provider.name} — Free AI API Provider Deep Dive | Craftisle`,
+    title: `${provider.name} — Free AI API Provider Deep Dive`,
     description: (provider.notes || "").slice(0, 155),
     path: CONTENT_ROUTES.provider(id),
   });

@@ -16,7 +16,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb-schema";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Provider Deep Dives — Free AI API Finder | Craftisle",
+  title: "Provider Deep Dives — Free AI API Finder",
   description:
     "Human-reviewed deep dives for free AI API providers that pass both the data-quality and editorial thresholds.",
   path: CONTENT_ROUTES.providerHub,
