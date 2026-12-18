@@ -1,0 +1,10 @@
+{
+  "note": "audit:content-seo 的既有薄页基线。新增薄页或退化 ⇒ P0；修好自动移出。默认只读，需 --update 才写。",
+  "generatedAt": "2026-12-18T00:00:00.000Z",
+  "thresholds": {
+    "guide": 800,
+    "provider": 600,
+    "translation": 12
+  },
+  "thin": {}
+}

@@ -8,6 +8,7 @@
   "scripts": {
     "ai:generate-content": "node scripts/ai-generate-content.mjs --mock --limit 5",
     "ai:translate-content": "echo \"Translation script coming soon. Use --mock mode.\"",
+    "audit:content-seo": "node scripts/audit-content-seo.mjs",
     "audit:overrides": "node scripts/audit-meta-overrides.mjs",
     "audit:pages": "node scripts/audit-page-matrix.mjs",
     "audit:related": "node scripts/audit-related-tools.mjs",
