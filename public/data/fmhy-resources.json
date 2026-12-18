@@ -6,7 +6,7 @@
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 346,
+      "count": 347,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3618,6 +3618,17 @@
           "url": "https://www.producthunt.com/r/ZFMCYY5JED54E4?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "description": "From messy ideas to a plan tree for solo or team work",
           "dateAdded": "2026-12-17",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1363308",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Ateve",
+          "url": "https://www.producthunt.com/r/FB3QWCCWGF7LAO?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Search built for AI Agents for a fraction of the cost of Exa",
+          "dateAdded": "2026-12-18",
           "source": "producthunt"
         }
       ]

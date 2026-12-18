@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-17T21:36:24.268Z",
-  "totalResources": 19586,
+  "lastUpdated": "2026-12-18T21:24:29.291Z",
+  "totalResources": 19587,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/17/2026)",
+      "subtitle": "Top tools by GitHub stars (12/18/2026)",
       "type": "resource-list",
       "resources": [
         {
@@ -1007,6 +1007,19 @@
           "tags": []
         },
         {
+          "id": "ph-1348048",
+          "name": "LayerPx",
+          "description": "From messy ideas to a plan tree for solo or team work",
+          "url": "https://www.producthunt.com/r/ZFMCYY5JED54E4?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "ph-1332215",
           "name": "Obvious",
           "description": "Build your dream software factory",
@@ -1037,19 +1050,6 @@
           "name": "Rankhog",
           "description": "Get customers from Reddit on autopilot",
           "url": "https://www.producthunt.com/r/HVFQNHONLRBAJZ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "ph-1322958",
-          "name": "G-MOS",
-          "description": "Create self-updating ad creatives from your product feed",
-          "url": "https://www.producthunt.com/r/MXFWOO4UVRHBAY?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,

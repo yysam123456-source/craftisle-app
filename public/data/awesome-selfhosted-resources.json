@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T21:36:26.792Z",
-  "count": 1209,
+  "updatedAt": "2026-12-18T21:24:24.897Z",
+  "count": 1211,
   "resources": [
     {
       "name": "ANALOG",
@@ -1324,6 +1324,12 @@
       "name": "Discourse",
       "url": "https://www.discourse.org/",
       "description": "Advanced forum / community solution based on Ruby and JS. ([Demo](https://try.discourse.org/), [Source Code](https://github.com/discourse/discourse)) `GPL-2.0` `Docker`",
+      "category": "Communication - Social Networks and Forums"
+    },
+    {
+      "name": "Discuss",
+      "url": "https://karthikeyankc.github.io/discuss/",
+      "description": "Ultra-lightweight, fast, and flexible SQLite commenting system with a customizable widget, headless mode, full moderation dashboard, spam controls, multi-site support, import/export, and plugins (alternative to Disqus, giscus, Isso, Remark42). ([Demo](https://karthikeyankc.github.io/discuss/#live), [Source Code](https://github.com/karthikeyankc/discuss)) `AGPL-3.0/MIT` `Nodejs`",
       "category": "Communication - Social Networks and Forums"
     },
     {
@@ -5230,6 +5236,12 @@
       "name": "PassIt",
       "url": "https://passit.io/",
       "description": "Simple password manage with sharing features by group and user, but no administration interface. ([Demo](https://app.passit.io/), [Source Code](https://gitlab.com/passit)) `AGPL-3.0` `Docker/Python`",
+      "category": "Password Managers"
+    },
+    {
+      "name": "Passky",
+      "url": "https://passky.org",
+      "description": "Password manager with encrypted vaults, passkeys, autofill, sharing, and apps for desktop, Android and browsers. ([Source Code](https://github.com/Rabbit-Company/Passky-Server), [Clients](https://passky.org/download)) `EUPL-1.2` `Docker/Bun`",
       "category": "Password Managers"
     },
     {
