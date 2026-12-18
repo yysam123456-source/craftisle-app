@@ -16,6 +16,16 @@ interface ToolBlogContent {
   readTime: number;
   tags: string[];
   keyTakeaways?: string[];
+  /** 新增：可审计的证据块。legacy 指南没有该字段，不参与内容 SEO 门禁。 */
+  evidence?: {
+    status: "measured" | "measured-nearby" | "hypothesis";
+    queries: string[];
+    source: "gsc-top-queries" | "tool-capability" | "prd-p1";
+    snapshots: string[];
+    note?: string;
+  };
+  /** 新增：内链到 /api-finder 与 provider hub。 */
+  relatedIds?: string[];
   content: {
     intro: string;
     sections: { heading: string; body: string }[];
@@ -215,6 +225,43 @@ export default async function ToolBlogPage({ params }: PageProps) {
                   {blog.content.conclusion}
                 </p>
               </div>
+
+              {/* 内容 SEO 内链区块：只加可见正文与链接，metadata / JSON-LD 一律不动 */}
+              {(blog.relatedIds?.length || blog.evidence) && (
+                <section className="mt-12 border-t pt-8">
+                  <h2 className="text-xl font-semibold mb-3">Related guides</h2>
+                  <ul className="space-y-2">
+                    {(blog.relatedIds ?? []).map((id) => (
+                      <li key={id}>
+                        <Link href={id} className="text-sm text-primary hover:underline">
+                          {id === "/api-finder"
+                            ? "API Finder directory"
+                            : id === "/api-finder/provider"
+                              ? "Provider deep dives"
+                              : id}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm">
+                    <Link href="/api-finder" className="text-primary hover:underline">
+                      Back to API Finder →
+                    </Link>
+                  </p>
+                  {blog.evidence && (
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      Evidence basis: {blog.evidence.status === "hypothesis"
+                        ? "topic registered as a hypothesis; no verified search demand is claimed"
+                        : blog.evidence.status === "measured-nearby"
+                          ? "adjacent query has measured impressions; this page topic itself remains a hypothesis"
+                          : "query has measured impressions"}
+                      {blog.evidence.snapshots.length > 0
+                        ? ` · snapshots ${blog.evidence.snapshots.join(", ")}`
+                        : ""}
+                    </p>
+                  )}
+                </section>
+              )}
 
               {/* CTA */}
               <div className="mt-12 text-center">

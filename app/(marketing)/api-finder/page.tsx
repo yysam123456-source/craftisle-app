@@ -24,6 +24,7 @@ import { ChevronRight } from "lucide-react";
 
 import { toolMeta } from "@/lib/tools";
 import { constructMetadata } from "@/lib/utils";
+import { CONTENT_ROUTES } from "@/lib/content-seo/config";
 import {
   STANDALONE_TOOL_PATHS,
   buildAppJsonLd,
@@ -119,6 +120,36 @@ export default function ApiFinderPage() {
 
       {/* 正文：description / howToUse / useCases / FAQ / relatedTools —— 复用，勿复制文案 */}
       <ToolDetailSections toolId={TOOL_ID} />
+
+      {/*
+        内容层 Deep-dive 区块（T3）：只新增可见内链。
+        🔴 这里的 metadata / canonical / JSON-LD 一个字都不动 —— 上方 export const metadata
+        与 const jsonLd 必须与改动前逐字节相同（audit:schema 与 T3 验收点）。
+      */}
+      <section className="rounded-xl border bg-muted/30 p-6">
+        {/* 用段落而不是 h2：/api-finder 的 H1/H2/H3 结构属于已上线基线，不得增减标题。 */}
+        <p className="mb-2 text-lg font-semibold">Deep-dive guides</p>
+        <p className="mb-4 text-sm text-muted-foreground">
+          Long-form selection guides built from the same published provider and model data as this directory.
+        </p>
+        <ul className="space-y-2 text-sm">
+          <li>
+            <Link href={CONTENT_ROUTES.guide("gemini-vs-chatgpt-free-api")} className="text-primary hover:underline">
+              Gemini vs ChatGPT for Free API Projects: A Practical Selection Guide
+            </Link>
+          </li>
+          <li>
+            <Link href={CONTENT_ROUTES.guide("openai-vs-anthropic-compatible-apis")} className="text-primary hover:underline">
+              OpenAI-Compatible vs Anthropic-Compatible Free APIs: A Selection Guide
+            </Link>
+          </li>
+          <li>
+            <Link href={CONTENT_ROUTES.providerHub} className="text-primary hover:underline">
+              Provider deep dives (editorial-reviewed entries only)
+            </Link>
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }

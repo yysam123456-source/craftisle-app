@@ -6616,7 +6616,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is this a live API?", a: "No. It is a static reference that runs entirely in your browser." },
       { q: "What does a 418 mean?", a: "It is an April Fools' joke code (RFC 2324), still listed here for completeness." },
     ],
-    relatedTools: ["user-agent", "curl-to-code", "ip-calc"],
+    relatedTools: ["user-agent", "curl-to-code", "ip-calc", "free-ai-api-finder"],
   },
 
   "unit-converter": {

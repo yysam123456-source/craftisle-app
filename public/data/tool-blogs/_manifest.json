@@ -208,5 +208,41 @@
       "writing tools",
       "seo"
     ]
+  },
+  {
+    "slug": "gemini-vs-chatgpt-free-api",
+    "title": "Gemini vs ChatGPT for Free API Projects: A Practical Selection Guide",
+    "toolName": "Free AI API Finder",
+    "toolUrl": "/api-finder",
+    "category": "AI APIs",
+    "excerpt": "How to choose between Gemini-backed and ChatGPT-style free API access using the published provider and model data, without assuming any quota you have not verified.",
+    "date": "2026-12-18",
+    "readTime": 9,
+    "tags": ["gemini vs chatgpt", "free llm api", "model selection", "google ai studio", "api comparison"],
+    "evidence": {
+      "status": "measured-nearby",
+      "queries": ["google gemini vs chatgpt"],
+      "source": "gsc-top-queries",
+      "snapshots": ["2026-11-23", "2026-11-30", "2026-12-07", "2026-12-14"]
+    },
+    "relatedIds": ["/api-finder", "/api-finder/provider"]
+  },
+  {
+    "slug": "openai-vs-anthropic-compatible-apis",
+    "title": "OpenAI-Compatible vs Anthropic-Compatible Free APIs: A Selection Guide",
+    "toolName": "Free AI API Finder",
+    "toolUrl": "/api-finder",
+    "category": "AI APIs",
+    "excerpt": "A practical way to choose between the two compatibility surfaces in the free AI API index, based on published fields rather than assumed demand or unverified quotas.",
+    "date": "2026-12-18",
+    "readTime": 9,
+    "tags": ["openai compatible", "anthropic compatible", "free llm api", "api protocol", "provider selection"],
+    "evidence": {
+      "status": "hypothesis",
+      "queries": ["openai compatible vs anthropic compatible selection"],
+      "source": "prd-p1",
+      "snapshots": []
+    },
+    "relatedIds": ["/api-finder", "/api-finder/provider"]
   }
 ]

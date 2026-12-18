@@ -1,0 +1,64 @@
+{
+  "slug": "openai-vs-anthropic-compatible-apis",
+  "title": "OpenAI-Compatible vs Anthropic-Compatible Free APIs: A Selection Guide",
+  "toolName": "Free AI API Finder",
+  "toolUrl": "/api-finder",
+  "category": "AI APIs",
+  "date": "2026-12-18",
+  "readTime": 9,
+  "tags": ["openai compatible", "anthropic compatible", "free llm api", "api protocol", "provider selection"],
+  "excerpt": "A practical way to choose between the two compatibility surfaces in the free AI API index, based on published fields rather than assumed demand or unverified quotas.",
+  "evidence": {
+    "status": "hypothesis",
+    "queries": ["openai compatible vs anthropic compatible selection"],
+    "source": "prd-p1",
+    "snapshots": [],
+    "note": "Topic proposed in the product brief. No GSC exposure supports this exact phrasing; treat as a hypothesis and do not claim verified search demand."
+  },
+  "relatedIds": ["/api-finder", "/api-finder/provider"],
+  "content": {
+    "intro": "A compatibility label is the fastest way to reuse code when moving between free AI API providers, but it is also the easiest thing to over-trust. The current index marks 84 of 89 providers as OpenAI-compatible and ten as Anthropic-compatible, with all ten of the latter also appearing in the OpenAI-compatible set. That overlap is useful: it means a project can often start on one surface and add a second fallback without changing every line of client code. It also means the labels alone do not tell you which models are served, how long a free tier lasts, or whether every endpoint behaves identically. This guide explains what each label means in the dataset, where the two surfaces differ in practice, and how to run a short evaluation that produces evidence you can keep.",
+    "sections": [
+      {
+        "heading": "What the compatibility fields record",
+        "body": "The dataset has two provider-level booleans and two URL fields. The OpenAI-compatible flag says the provider publishes a base URL that follows the chat-completions convention; the base_url field carries that URL. The Anthropic flag and anthropic_url field do the same for the Anthropic-style surface. A URL can be empty even when a provider is interesting for other reasons, and an OpenAI-compatible base URL does not imply an Anthropic URL exists. Ten providers publish both, which is why a compatibility filter can return a much larger set than the number of distinct hosts you would actually shortlist. Read the flags as routing information: they tell you which client can be pointed at the host, not which host you should choose."
+      },
+      {
+        "heading": "Why the overlap matters for prototypes",
+        "body": "For a small project, the main cost is integration time. If you already have a working client that sends a chat-completions request, an OpenAI-compatible provider can be evaluated by changing a base URL and a key. A provider that only exposes an Anthropic-style surface may require an SDK change, a different message shape, or a different tool-calling implementation. The ten dual-surface providers are attractive because they let you compare the two protocols against the same host before deciding whether the extra integration work is worth it. Even then, do not assume the two surfaces expose identical models or limits. Test each one and record the response you got, including the model id echoed back by the endpoint."
+      },
+      {
+        "heading": "The Anthropic-compatible subset in practice",
+        "body": "Ten providers are recorded as Anthropic-compatible. A smaller compatibility pool means a smaller set of URLs to test, which can be a genuine advantage when a project needs the Anthropic request shape for prompt caching, tool use, or a specific client library. The Finder also exposes a Claude Code environment template built from the published anthropic_url, falling back to base_url when the former is absent. That fallback is a convenience, not a certification: when no Anthropic URL is published, confirm with the provider before relying on the template. Some of these hosts are aggregators that expose many models behind one endpoint; others are direct providers with a narrower model list. Read the notes field for the distinction, and remember that a compatibility flag never substitutes for a live request against your own account."
+      },
+      {
+        "heading": "The OpenAI-compatible majority",
+        "body": "The larger compatible pool is useful for breadth. Across the index there are 504 model rows, including many open model families, and more than a hundred rows with context windows of one million tokens or larger. An OpenAI-compatible URL lets a generic client reach that breadth with little rework. The trade-off is heterogeneity: rate limits, quotas, signup requirements, and verification dates vary widely. Some providers publish a clear per-minute limit; others leave the amount unpublished. Filtering by tier and card requirements first, then by protocol, produces a far more useful shortlist than filtering by protocol alone. When two hosts look equally attractive, prefer the one with a published verification date and fewer informational flags, then confirm the terms yourself."
+      },
+      {
+        "heading": "What a smoke test should cover",
+        "body": "A useful smoke test is small but specific. Send one plain chat request and check that the response shape matches what your parser expects. Send one streaming request if your interface relies on tokens arriving progressively. Send one request with the output format your application needs, whether that is plain text, structured JSON, or a tool call. Record latency, the exact model id returned, and any header that reports remaining allowance. If the provider supports both protocol surfaces, repeat the same test on each. Keep the results in a project note with the date. Five minutes of testing beats a long deliberation about which compatibility label sounds more robust, because the labels describe an intention while the responses describe reality."
+      },
+      {
+        "heading": "Designing a fallback between the two surfaces",
+        "body": "A fallback is only useful if it fails over for the right reasons. Rate limiting and temporary unavailability are good reasons; a malformed request is not, because retrying it elsewhere hides a bug. Build your client so the request payload is generated once from a provider-agnostic structure and serialized into the target format in a thin adapter. Keep the adapter small enough that you can test it against both surfaces. Put local budget counters in front of both adapters so a retry storm cannot exhaust two free tiers at once. When a provider publishes a verification date that is getting old, treat that as a prompt to re-check rather than a reason to automatically switch. A fallback path should reduce downtime, not disguise drift in the underlying data."
+      },
+      {
+        "heading": "Risk flags worth reading twice",
+        "body": "The index attaches flags to entries where the upstream data is incomplete or time-sensitive. Two are particularly relevant to selection: models-unconfirmed and base-url-unconfirmed. If a provider has one of these flags, you should not build a client around its published model ids or base URL until you have confirmed them with the provider. Other flags describe whether an allowance is limited in time, whether prompts may be logged, or whether terms are unpublished. Prompt logging matters if you plan to send anything sensitive even during testing. Terms being unpublished is not the same as terms being absent; it means you need to ask before relying on a quota. Reading flags takes seconds and prevents most of the avoidable failures in free-tier prototyping."
+      },
+      {
+        "heading": "Keeping the decision honest",
+        "body": "It is tempting to turn a compatibility comparison into a claim about which ecosystem is better. The indexed fields cannot support that claim. They describe published endpoints, model rows, tier labels, signup constraints, verification dates, and flags. They do not measure output quality for your task, and they do not guarantee that a free tier will persist. Keep your decision tied to those fields and to your own smoke-test results. If you later collect search or usage data that shows a specific topic has real demand, record it with its source and snapshot dates before expanding content or committing to a provider. Until then, this page is a selection method, not a verdict about either protocol family."
+      }
+    ],
+    "conclusion": "Use OpenAI-compatible access when breadth and client reuse matter, and Anthropic-style access when your tooling already speaks that shape; the ten overlapping providers show the two are not mutually exclusive. In both cases, the published fields are a shortlist, not a promise. Confirm the endpoint, run a small smoke test, read the flags, and keep a local budget. The Finder makes the initial comparison fast, while the final decision stays with the provider's own terms.",
+    "keyTakeaways": [
+      "84 of 89 indexed providers are OpenAI-compatible; 10 are Anthropic-compatible and all 10 overlap.",
+      "A compatibility label describes a request shape, not guaranteed feature parity or model identity.",
+      "Filter by card, phone, tier, and verification before comparing protocol surfaces.",
+      "Smoke-test streaming, output format, and returned model id on each surface you plan to use.",
+      "Treat unpublished quotas and unconfirmed base URLs as open questions, not green lights."
+    ]
+  }
+}
