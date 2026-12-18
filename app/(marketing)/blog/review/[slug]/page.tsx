@@ -18,6 +18,10 @@ import { getResourceById } from "@/lib/fmhy-data";
 
 const baseUrl = "https://craftisle.com";
 
+// GSC 2026-12-18：plausible review 页被 374 个无关长尾拼词污染，
+// 用 resourceId 精确锚定（仅这一页），不影响其余 review。
+const PLAUSIBLE_REVIEW_ID = "awesome-selfhosted--plausible-analytics";
+
 // ── Types ──────────────────────────────────────────
 interface ReviewData {
   resourceId: string;
@@ -120,8 +124,20 @@ export async function generateMetadata({
   const review = loadReviewBySlug(slug);
   if (!review) return { title: "Review Not Found" };
 
-  const title = `${review.resourceName} Review 2026 — Pros, Cons & Best Alternatives`;
-  const description = metaDescription(review.content.overview);
+  // 🔴 2026-12-18（GSC 实测）：plausible-analytics 页单周 564 曝光 / 0 点击，
+  //   拆开是 374 个 query（plausible attendance review / plausible mail review /
+  //   plausible payment review…），最大单查询仅 8 imp —— Google 把 "plausible"
+  //   当普通形容词做长尾自动拼词，需求与页面主题无关。
+  //   在 title/description 里加领域限定词（web analytics / privacy-friendly），
+  //   让页面主题锚定到真实意图，减少无关长尾匹配。
+  //   仅对该 review 覆写，不影响其余 24 篇。
+  const isPlausible = review.resourceId === PLAUSIBLE_REVIEW_ID;
+  const title = isPlausible
+    ? "Plausible Analytics Review 2026 — Privacy-First Web Analytics, Pricing & Alternatives"
+    : `${review.resourceName} Review 2026 — Pros, Cons & Best Alternatives`;
+  const description = isPlausible
+    ? "Plausible Analytics is a privacy-first web analytics platform: lightweight (<1KB script), GDPR/CCPA compliant, and a free Google Analytics alternative. See pricing, self-hosting, and real limits."
+    : metaDescription(review.content.overview);
 
   return {
     title,
@@ -156,6 +172,7 @@ export default async function ReviewArticlePage({
 
   const resource = getResourceById(review.resourceId);
   const { content } = review;
+  const isPlausible = review.resourceId === PLAUSIBLE_REVIEW_ID;
 
   // JSON-LD: Article
   const jsonLd = {
@@ -252,6 +269,11 @@ export default async function ReviewArticlePage({
               {/* Overview */}
               <section className="mb-10">
                 <h2 className="text-xl font-bold mb-4">Overview</h2>
+                {isPlausible && (
+                  <p className="mb-3 text-sm font-medium text-foreground">
+                    This review covers Plausible Analytics — the privacy-first web analytics platform and Google Analytics alternative. It is not about attendance tracking, mail, payment processing, or other products that share the word "plausible".
+                  </p>
+                )}
                 <p className="text-muted-foreground leading-relaxed text-[15px]">
                   {content.overview}
                 </p>
