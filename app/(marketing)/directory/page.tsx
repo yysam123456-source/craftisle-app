@@ -17,6 +17,7 @@ import { DynamicHomeBlocks } from "@/components/directory/home/dynamic-blocks";
 import { FeaturedWithTabs } from "@/components/directory/home/featured-with-tabs";
 import { ScenarioGlassCards } from "@/components/directory/home/scenario-cards";
 import { ByUseCase } from "@/components/directory/home/by-use-case";
+import { FreeGiveaways } from "@/components/directory/home/free-giveaways";
 import { DirectoryFAQ } from "@/components/directory/DirectoryFAQ";
 import { readFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
@@ -209,6 +210,9 @@ export default async function ResourcesPage() {
 
       {/* ===== 5. Featured This Week（Editor's Picks + Rankings + Alternatives）===== */}
       <FeaturedWithTabs />
+
+      {/* ===== 5b. Free Software Giveaways（限时英文限免，TTL 数据，过期自动剔除；0 条时组件不渲染）===== */}
+      <FreeGiveaways />
 
       {/* ===== 6. By Use Case（任务导向浏览）===== */}
       <ByUseCase />

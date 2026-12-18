@@ -299,19 +299,27 @@ jobs:
           node scripts/sync-ai-intel.mjs --check
         timeout-minutes: 10
 
+      # 2026-12-18: /directory 首页 "Free Software Giveaways" block（3 个英文限免 RSS，
+      # 按到期日/保守窗口剔除过期条目）。失败 exit 1 不写盘；随后 --check 兜底校验。
+      - name: Sync directory giveaways block
+        run: |
+          node scripts/sync-giveaways.mjs
+          node scripts/sync-giveaways.mjs --check
+        timeout-minutes: 10
+
       - id: commit
-        name: Check & stage Free AI APIs changes
+        name: Check & stage Free AI APIs + giveaways changes
         run: |
           git config user.name "craftisle-bot"
           git config user.email "bot@craftisle.com"
-          git add public/data/free-ai-apis/*.json || true
+          git add public/data/free-ai-apis/*.json public/data/radar/*.json || true
           if git diff --staged --quiet; then
             echo "changed=false" >> $GITHUB_OUTPUT
-            echo "No Free AI APIs changes detected"
+            echo "No Free AI APIs / giveaways changes detected"
           else
             echo "changed=true" >> $GITHUB_OUTPUT
-            git commit -m "chore(data): sync free AI APIs ($(date +'%Y-%m-%d'))"
-            echo "Free AI APIs changes committed"
+            git commit -m "chore(data): sync free AI APIs + giveaways ($(date +'%Y-%m-%d'))"
+            echo "Free AI APIs / giveaways changes committed"
           fi
 
       - name: Upload Free AI APIs artifact
@@ -320,6 +328,14 @@ jobs:
         with:
           name: free-ai-apis-data
           path: public/data/free-ai-apis/*.json
+          retention-days: 1
+
+      - name: Upload giveaways artifact
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-data
+          path: public/data/radar/*.json
           retention-days: 1
 
   # ── Job 7: 抓取 ProductHunt 热门产品 ──────────────────
@@ -410,18 +426,24 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts/independent
-          pattern: '{home-blocks,alternatives,awesome,free-ai-apis}-data'
+          pattern: '{home-blocks,alternatives,awesome,free-ai-apis,radar}-data'
           merge-multiple: false
 
       - name: Move artifacts to public/data (ordered overwrite)
         run: |
           set -euo pipefail
-          # 独立产物先落（互不重叠）
+          # 独立产物先落（互不重叠）；radar-data 单独处理（要落到 public/data/radar/）
           if [ -d artifacts/independent ]; then
             for d in artifacts/independent/*/; do
               [ -d "$d" ] || continue
+              [ "$(basename "$d")" = "radar-data" ] && continue
               cp -rf "$d"* public/data/ 2>/dev/null || true
             done
+            if [ -d artifacts/independent/radar-data ]; then
+              mkdir -p public/data/radar
+              cp -rf artifacts/independent/radar-data/* public/data/radar/ 2>/dev/null || true
+              ls -la public/data/radar/
+            fi
           fi
           # fmhy 血缘链按依赖顺序覆盖：fmhy → stars → producthunt
           # 后者含前者的全部数据 + 新增字段，必须最后落盘

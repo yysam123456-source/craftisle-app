@@ -24,6 +24,7 @@ import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeJsonAtomic } from "./lib/data-io.mjs";
+import { parseRssItems } from "./lib/rss.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "public", "data", "free-ai-apis");
@@ -92,46 +93,6 @@ async function fetchText(url) {
   });
   if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
   return res.text();
-}
-
-/** 解码 RSS/XML 文本里的实体（含数字实体 &#8211;）。 */
-function decodeEntities(s) {
-  return s
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;|&#39;/g, "'")
-    .replace(/&nbsp;/g, " ");
-}
-
-function stripTags(s) {
-  return decodeEntities(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function extractTag(block, tag) {
-  const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
-  return m ? m[1] : null;
-}
-
-/** 极简 RSS 解析：只要 title / link / pubDate / category。 */
-function parseRssItems(xml) {
-  const out = [];
-  for (const m of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)) {
-    const block = m[0];
-    const title = stripTags(extractTag(block, "title") ?? "");
-    const link = stripTags(extractTag(block, "link") ?? "");
-    const pubRaw = stripTags(extractTag(block, "pubDate") ?? "");
-    const category = stripTags(extractTag(block, "category") ?? "");
-    if (!title || !link) continue;
-    const d = new Date(pubRaw);
-    const publishedAt = Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
-    out.push({ title, link, publishedAt, category });
-  }
-  return out;
 }
 
 /** 把 feed 标题里的 "[Vendor] " 前缀去掉（UI 会单独显示 provider 名）。 */
