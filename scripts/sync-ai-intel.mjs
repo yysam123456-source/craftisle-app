@@ -237,6 +237,7 @@ function validateIntelShape(data) {
   if (!data || typeof data !== "object") return ["intel.json is not an object"];
   if (!Array.isArray(data.items)) return ["intel.json: items is not an array"];
   const types = new Set(["new_free_model", "quota_change", "new_provider", "vendor_news"]);
+  const ids = new Set();
   data.items.forEach((it, i) => {
     const at = `items[${i}]`;
     if (!it || typeof it !== "object") { errors.push(`${at}: not an object`); return; }
@@ -244,6 +245,11 @@ function validateIntelShape(data) {
       if (!it[k] || typeof it[k] !== "string") errors.push(`${at}: missing ${k}`);
     }
     if (it.type && !types.has(it.type)) errors.push(`${at}: unknown type ${it.type}`);
+    if (it.url && !/^https?:\/\//.test(it.url)) errors.push(`${at}: url must be absolute http(s)`);
+    if (it.id) {
+      if (ids.has(it.id)) errors.push(`${at}: duplicate id ${it.id}`);
+      ids.add(it.id);
+    }
   });
   return errors;
 }
