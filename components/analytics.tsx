@@ -55,6 +55,11 @@ export function Analytics() {
           />
         </>
       )}
+      <Script
+        id="craftisle-first-party"
+        strategy="afterInteractive"
+        src="https://mw.craftisle.com/t.js"
+      />
       <VercelAnalytics />
     </>
   )
