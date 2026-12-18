@@ -32,6 +32,11 @@ export function activeGiveaways(
   return typeof options.limit === "number" ? active.slice(0, options.limit) : active;
 }
 
+/** True when `date` is in a different calendar year than `reference` (for year-aware labels). */
+export function needsYear(date: string, reference: string): boolean {
+  return date.slice(0, 4) !== reference.slice(0, 4);
+}
+
 /** Deterministic English date: "Dec 18" by default, "Dec 18, 2026" with `{ year: true }`. */
 export function formatGiveawayDate(date: string, options: { year?: boolean } = {}): string {
   const parsed = new Date(`${date}T00:00:00Z`);

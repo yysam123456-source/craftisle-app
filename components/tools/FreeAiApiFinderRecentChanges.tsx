@@ -7,7 +7,7 @@
 //    gives the fold-out its accessible name without adding a heading level.
 // ⚠️ Renders nothing when intel.json has zero items (no empty block).
 
-import { ExternalLink } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import intelJson from "@/public/data/free-ai-apis/intel.json";
@@ -30,6 +30,10 @@ export default function FreeAiApiFinderRecentChanges() {
     <section className="rounded-xl border bg-card p-4 sm:p-5" aria-label="Recent changes">
       <details className="group">
         <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-foreground transition hover:text-primary">
+          <ChevronRight
+            className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
+            aria-hidden="true"
+          />
           <span>
             Recent changes · {items.length}
           </span>

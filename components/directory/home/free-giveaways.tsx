@@ -12,6 +12,7 @@ import giveawaysJson from "@/public/data/radar/giveaways.json";
 import {
   activeGiveaways,
   formatGiveawayDate,
+  needsYear,
   type GiveawayFile,
 } from "@/lib/giveaways";
 
@@ -69,7 +70,11 @@ export function FreeGiveaways() {
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">
                     Free license · via {item.sourceName}
-                    {item.expiresAt ? ` · ends ${formatGiveawayDate(item.expiresAt)}` : ""}
+                    {item.expiresAt
+                      ? ` · ends ${formatGiveawayDate(item.expiresAt, {
+                          year: needsYear(item.expiresAt, data.generatedAt),
+                        })}`
+                      : ""}
                   </span>
                 </span>
                 <ExternalLink
