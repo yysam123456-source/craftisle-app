@@ -1,0 +1,39 @@
+{
+  "id": "google-ai-studio",
+  "words": 885,
+  "reviewer": "Craftisle Editorial (human-reviewed)",
+  "reviewedAt": "2026-12-18",
+  "status": "published",
+  "sections": [
+    {
+      "heading": "How to read this provider",
+      "body": "This entry is a Google-operated prototyping console and API surface for Gemini models. The directory classifies it as a permanent free tier, which is the strongest label in our tier vocabulary: it describes an arrangement that is expected to keep existing rather than a one-time credit or a countdown. That label is a classification of the published arrangement, not a promise about any individual account. When you evaluate a hosted model service, separate three questions that are often blurred together: whether you can create a key without a payment method, which model families are actually reachable from that key, and how the service behaves when demand is high. This editorial covers the reasoning you should apply to those questions and the terms you should re-check yourself. The structured fields beside this text carry the snapshot values; they are deliberately not repeated here, because a daily data sync can change them while this review stays stable.",
+      "citations": ["https://aistudio.google.com/"]
+    },
+    {
+      "heading": "Why the model list matters more than the brand",
+      "body": "A well-known model name does not tell you which member of that family is free. In this snapshot the host exposes several Flash-family rows plus Gemma rows, spanning very different context windows and capabilities. Some entries support image input and some do not; one row has no published context size at all. If your application needs a million-token window or vision, filter the model index first and then check which provider actually hosts the row you chose. Do not infer capability from the family name alone, because a preview label, a lite variant, and a full variant can have different availability rules. A practical method is to write down your two hard requirements, search the model rows, and only then look at provider-level terms. This ordering prevents the common mistake of signing up for a host whose flagship model is not part of the free arrangement.",
+      "citations": ["https://github.com/RitOnchain/awesome-free-ai-apis"]
+    },
+    {
+      "heading": "Where the published information stops",
+      "body": "Free-tier limits for this host are shown inside the console rather than in a stable public table. That is an important distinction for a directory: it means an aggregate index can tell you the tier category and the reachable models, but it cannot safely quote a per-model allowance that might differ by account or change without a documentation revision. Treat any number you see in a third-party comparison as a hint to verify, not as a quota you can design around. The same caution applies to model retirement. Newer generations arrive, older ones are kept for existing projects, and guidance about which variant to choose for a new project evolves. Build a small configuration layer in your application so the model id is a setting you can replace without touching business logic. That single design choice absorbs most of the churn in fast-moving model catalogs.",
+      "citations": ["https://aistudio.google.com/"]
+    },
+    {
+      "heading": "Data handling and prompt reuse",
+      "body": "One detail in the source notes deserves special attention: prompts submitted under the free arrangement may be used to improve the provider's products. Whether that is acceptable depends entirely on what you send. Public benchmark snippets and synthetic test data are usually fine; customer messages, internal documents, and anything covered by a confidentiality obligation are not. Before connecting a free endpoint to a real workflow, write a one-line data policy for the project and enforce it in code, for example by routing sensitive requests to a different endpoint and keeping the free tier for synthetic evaluation. Also remember that a compatibility layer does not change data handling. Sending a request through an OpenAI-style URL does not make it a different service. Read the provider's own terms at the time you rely on them, and revisit the decision if the terms change.",
+      "citations": ["https://aistudio.google.com/"]
+    },
+    {
+      "heading": "A short evaluation plan",
+      "body": "Start with a non-streaming text request that checks the exact response shape your parser expects. Add one streaming request if your interface shows tokens progressively, and one image input request if you selected a vision-capable model. Record the returned model id, not just the id you requested, because a host may resolve aliases differently. Next, check how the service behaves under a modest burst: a few parallel requests are enough to see whether you receive structured rate-limit responses or opaque failures. Keep a local counter so a bug in your retry loop cannot multiply traffic. Finally, store the date of your observations next to the configuration you tested. When a model row changes in a later sync, you will be able to tell whether the change is new or whether you simply forgot to re-run the check. This plan takes a small amount of time and avoids most integration surprises.",
+      "citations": ["https://github.com/RitOnchain/awesome-free-ai-apis"]
+    },
+    {
+      "heading": "Glossary and decision summary",
+      "body": "A permanent tier is a category of free arrangement that is expected to continue; it is not a contract with your specific workload. A preview model is a row that may change or disappear; a lite variant is usually optimized for cost and latency rather than maximum capability. Compatibility describes a request and response shape, not a guarantee that every parameter is supported. A verification date tells you when the snapshot was checked, not that the terms were validated for your account. For this host, the sensible use case is a prototype or evaluation that needs current Gemini-family models, accepts the possibility of prompt reuse under free terms, and keeps model ids configurable. If your workload is long-lived, confidential, or dependent on a fixed model version, plan a migration path before you build. Use the snapshot fields for the current facts and this guide for the decision method.",
+      "citations": ["https://aistudio.google.com/"]
+    }
+  ]
+}

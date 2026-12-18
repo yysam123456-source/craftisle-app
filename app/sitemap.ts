@@ -8,6 +8,8 @@ import { allPosts, allGuides } from "contentlayer/generated";
 import { LANDING_PAGE_SLUGS } from "@/lib/seo/landing-pages";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
+import { eligibleIds } from "@/lib/content-seo/eligibility";
+import { CONTENT_ROUTES } from "@/lib/content-seo/config";
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
 
@@ -273,6 +275,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })
     : [];
 
+  // ★ 2026-12-18：provider 深度页只收双门槛 id（数据层 41 家中当前 3 家有人工稿）。
+  //   与 generateStaticParams 共用 eligibleIds()，保证「索引集合 = 路由集合」。
+  //   刻意不输出 lastModified：provider.verified 是数据快照日期，不是页面内容更新时间，
+  //   且未登记到 content-lastmod.json；无真实日期就不输出，绝不用 now。
+  const providerHubPage = {
+    url: `${baseUrl}${CONTENT_ROUTES.providerHub}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  };
+  const providerDetailPages = eligibleIds().map((id) => ({
+    url: `${baseUrl}${CONTENT_ROUTES.provider(id)}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
   const dates = loadContentLastmod();
   // 🔴 2026-12-16（工单 T1.2）：出口 URL 去重。2026-09 出过「同 URL 进 sitemap 两次」，
   //    这里用 Map 保序去重，重复时保留首条（多条来源可能是首页/分类页重复声明）。
@@ -288,6 +305,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guidePages,
     ...reviewPages,
     ...toolBlogPages,
+    providerHubPage,
+    ...providerDetailPages,
     ...otherPages,
     ...toolPages,
     ...standaloneToolPages,

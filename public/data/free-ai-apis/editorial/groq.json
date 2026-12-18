@@ -1,0 +1,39 @@
+{
+  "id": "groq",
+  "words": 852,
+  "reviewer": "Craftisle Editorial (human-reviewed)",
+  "reviewedAt": "2026-12-18",
+  "status": "published",
+  "sections": [
+    {
+      "heading": "How to read this provider",
+      "body": "This entry is a hosted inference service built around specialized hardware for low-latency generation. The directory classifies the arrangement as permanent and records that no card is required, which makes it a common choice for prototypes that need predictable responses without a payment step. Those two facts are the beginning of an evaluation, not the end. A free developer arrangement can still carry request-rate limits, daily ceilings, and a retention policy for older models. This editorial explains how to interpret those dimensions and how to decide whether the host fits a given workload. The structured fields displayed next to this text are the authoritative snapshot values and are refreshed by the daily sync; none of them are copied into this review. If a number here ever appears to disagree with the fields, trust the fields and re-check the provider's own documentation.",
+      "citations": ["https://console.groq.com/"]
+    },
+    {
+      "heading": "The model list is deliberately narrow",
+      "body": "The indexed model rows for this host center on open-weight chat models and a pair of speech-to-text entries, rather than a broad marketplace of every popular family. That narrowness is a feature if your goal is fast, repeatable text generation or transcription, and a limitation if you need a specific closed model or image understanding. In the current snapshot, the chat rows publish context windows in the low hundreds of thousands of tokens and none of them are marked as vision-capable. The transcription rows do not publish a context size, which is normal for that model type and should not be read as a data error. Before integrating, decide which of these rows your application truly needs. A smaller shortlist makes it easier to build a fallback: if one chat row is retired, you can move to the other without changing your client code.",
+      "citations": ["https://github.com/RitOnchain/awesome-free-ai-apis"]
+    },
+    {
+      "heading": "Retirements are part of the deal",
+      "body": "The source notes record that older model families were retired during the previous year. That is a useful reminder that open-weight endpoints on a fast-moving platform have a lifecycle. A model row in a directory is a snapshot of availability, not a permanent catalog entry. When you design around a free host, keep the model identifier in configuration, log the identifier you actually used for every request, and avoid hard-coding assumptions about response wording or tokenization into downstream code. If your application stores generated text for later comparison, include the model id in that record; otherwise your own history becomes hard to interpret after a switch. These habits cost little and turn a model retirement from an outage into a routine configuration change. They also make it much easier to evaluate a replacement without guessing which behaviors changed.",
+      "citations": ["https://github.com/RitOnchain/awesome-free-ai-apis"]
+    },
+    {
+      "heading": "Latency is not the same as throughput",
+      "body": "Specialized inference hardware is often chosen for how quickly a response begins to arrive. That is valuable for interactive tools, but it does not remove the need to manage rate limits. A burst of parallel requests can still hit a ceiling even when each individual response is fast. Treat the published per-minute and per-day allowances as boundaries to design within, and keep your own counters so you know how close you are. When you exceed a boundary, prefer a bounded backoff over an immediate retry; repeated retries are the most common reason a prototype loses access to a free tier. If you need more headroom than the arrangement provides, decide in advance whether to queue work locally or move to a different host. Doing that decision during an incident usually produces a worse outcome than doing it while the system is calm.",
+      "citations": ["https://console.groq.com/"]
+    },
+    {
+      "heading": "A short evaluation plan",
+      "body": "Begin with one non-streaming request against each chat row you are considering and confirm that the response matches your parser. Repeat with streaming enabled if your interface depends on progressive output. For a speech-to-text workflow, use a short audio clip you control and check both the transcript and the error response for a malformed file. Record latency and the model id returned by the endpoint, not only the id you requested. Next, run a small parallel batch to observe how the service signals rate limiting, then implement that signal in your client. Keep synthetic inputs only; free endpoints are not the place to test with confidential material until you have read the terms. Finally, note the date of the test in your project documentation so a later data refresh can be compared against something concrete rather than a vague memory.",
+      "citations": ["https://github.com/RitOnchain/awesome-free-ai-apis"]
+    },
+    {
+      "heading": "Glossary and decision summary",
+      "body": "A permanent tier is a category of free arrangement expected to persist; it does not guarantee a specific allowance for your account. An open-weight model is one whose parameters are published by its authors, which makes it easier for multiple hosts to serve; it does not mean every host serves it under the same terms. Transcription models convert audio to text and normally do not publish a context window. A rate limit constrains how often you may call an endpoint; a quota constrains how much you may use in a period. For this host, the sensible use case is interactive text generation or transcription where low latency matters and the available model rows meet your capability needs. If you require vision, a very large context window, or a specific closed model, look elsewhere. Use the snapshot fields for current facts and this guide for the evaluation method.",
+      "citations": ["https://console.groq.com/"]
+    }
+  ]
+}

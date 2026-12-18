@@ -1,0 +1,39 @@
+{
+  "id": "openrouter",
+  "words": 836,
+  "reviewer": "Craftisle Editorial (human-reviewed)",
+  "reviewedAt": "2026-12-18",
+  "status": "published",
+  "sections": [
+    {
+      "heading": "How to read this provider",
+      "body": "This entry is an aggregator: one compatible endpoint sits in front of many models from different authors. The directory classifies the arrangement as renewable credits and records that no card is required. In practice that means the useful unit of evaluation is not the provider as a whole but the individual model row you intend to call. A single host can expose a long-lived open model, a preview model with a short lifespan, and a promotional entry with a published end date at the same time. This editorial sets out a method for choosing among them without over-trusting a free label. Structured fields beside this text carry the snapshot values and are rewritten only by the daily sync. This review intentionally discusses method and risk rather than quoting values that can change, so it remains useful between data refreshes.",
+      "citations": ["https://openrouter.ai/"]
+    },
+    {
+      "heading": "The free suffix is a moving target",
+      "body": "Rows in the index for this host typically carry a free suffix in the model identifier. That suffix is a pricing signal for a specific route, not a property of the underlying model family. A model that is free today may move to a paid-only listing, acquire a retirement date, or be replaced by a newer variant. The source notes explicitly mention rotating free lists and announced end dates. For a project, the consequence is straightforward: never assume the route you tested will be the route you call next month. Keep model identifiers in configuration, expose them in your logs, and set a periodic check that confirms the route still exists. If your application has a user-facing feature that depends on one model, add a graceful degradation path so a retired route produces a clear message rather than a blank screen.",
+      "citations": ["https://github.com/RitOnchain/awesome-free-ai-apis"]
+    },
+    {
+      "heading": "Breadth creates a selection problem",
+      "body": "Aggregation is attractive because a single base URL can reach many families, including very large context windows and vision-capable variants. The current snapshot includes rows with context sizes beyond a million tokens alongside small, efficient models intended for simple tasks. More choice is only valuable if you have a rule for narrowing it. Start with capability: do you need vision, a long context window, or a particular output format? Then look at cost classification and retirement risk. Finally, check the response quality on a small prompt set of your own. A bigger context window is not automatically better for a short task, and a flagship model is not automatically the most reliable choice for structured output. Write the rule down so another person can repeat the decision later, and keep your prompt set small enough that it is practical to re-run after a model change.",
+      "citations": ["https://openrouter.ai/"]
+    },
+    {
+      "heading": "Two protocol surfaces, one account",
+      "body": "The snapshot records both OpenAI-style and Anthropic-style compatibility for this host. That is convenient when one part of a project uses a chat-completions client and another uses an Anthropic-style tool chain, because credentials and model selection can be managed in one place. It is not a guarantee that both surfaces expose the same route list or that they produce identical responses for the same prompt. Test each surface separately with the same smoke request and compare the returned model id, streaming behavior, and error shape. Choose one surface as the default for your application and treat the other as a migration option rather than a free source of redundancy. If you do build failover across them, put a single adapter layer in front so the rest of your code does not need to know which surface is active.",
+      "citations": ["https://openrouter.ai/"]
+    },
+    {
+      "heading": "A short evaluation plan",
+      "body": "Pick two candidate rows: one that meets your capability requirement and one small fallback. Send a non-streaming request to each and record the response shape, model id, and any headers that describe remaining allowance. Repeat with streaming if your interface needs it, and with a structured-output prompt if your downstream parser is strict. Confirm how a retired or unavailable route is reported, then make sure your client treats that signal differently from a malformed request. Keep a local budget counter; an aggregator makes it easy to spend several small allowances in one afternoon without noticing. Note the observation date beside your configuration. Because the free list rotates, a dated note is the only reliable way to distinguish a route change from a bug you introduced. Re-run the same small test when you rotate a model.",
+      "citations": ["https://github.com/RitOnchain/awesome-free-ai-apis"]
+    },
+    {
+      "heading": "Glossary and decision summary",
+      "body": "An aggregator is a service that forwards requests to models hosted elsewhere. A route is the combination of a host, a model identifier, and the terms attached to that identifier. Renewable credits are an allowance that refreshes on a schedule rather than a one-time allocation. An announced end date means the provider has said a route will stop being available; it is a planning signal, not a guarantee of exact timing. Compatibility describes the shape of a request and response, not a promise of identical features across surfaces. For this host, the sensible use case is exploration across many models with a low-cost entry point, provided you accept route churn. It is a poor fit for a workload that requires a fixed model forever. Use the snapshot fields for current facts and this guide for the selection method.",
+      "citations": ["https://openrouter.ai/"]
+    }
+  ]
+}
