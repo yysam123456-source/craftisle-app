@@ -35,6 +35,8 @@
     "seo:geo": "npx tsx scripts/geo-audit.ts",
     "seo:harvest": "npx tsx scripts/trend-harvest.ts",
     "seo:indexnow": "node scripts/indexnow-ping.mjs",
+    "seo:keyword-evidence": "node scripts/seo/keyword-evidence.mjs",
+    "seo:keyword-evidence:check": "node scripts/seo/keyword-evidence.mjs --check",
     "seo:longtail": "npx tsx scripts/longtail-gap.ts",
     "seo:pull-gsc": "npx tsx app/api/cron/pull-gsc-data/route.ts",
     "seo:pull-trends": "npx tsx app/api/cron/pull-trends/route.ts",

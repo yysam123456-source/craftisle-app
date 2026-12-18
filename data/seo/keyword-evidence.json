@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "source": "gsc-top-queries",
+    "origin": "https://craftisle-n48c6plzr-yysam123456-7242s-projects.vercel.app",
+    "discovery": "vercel-api-latest-production",
+    "endpoint": "/api/analytics/top-queries?days=28&limit=1000",
+    "fetchedAt": "2026-12-18T06:58:03.510Z",
+    "windowDays": 28,
+    "snapshots": [
+      "2026-11-23T00:00:00.000Z",
+      "2026-11-30T00:00:00.000Z",
+      "2026-12-07T00:00:00.000Z",
+      "2026-12-14T00:00:00.000Z"
+    ],
+    "totalQueries": 603,
+    "aiRelatedRows": 18,
+    "note": "实测 = 源站返回的行；假设 = 无曝光支撑的主题词。本台账不证明任何假设词有搜索需求。"
+  },
+  "queries": [
+    {
+      "query": "google gemini vs chatgpt",
+      "impressions": 31,
+      "clicks": 0,
+      "position": 10,
+      "weeks": 1,
+      "type": "blog",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "ai/ml api alternatives",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 15.5,
+      "weeks": 1,
+      "type": "other",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "claude vs chatgpt",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 13,
+      "weeks": 1,
+      "type": "blog",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "ai sites",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 36,
+      "weeks": 1,
+      "type": "other",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "all ai prompt hub",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 45,
+      "weeks": 1,
+      "type": "other",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "api pokemon",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "weeks": 1,
+      "type": "other",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "best free chatgpt",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 39,
+      "weeks": 1,
+      "type": "tools",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "best generative ai forums",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 57,
+      "weeks": 1,
+      "type": "directory",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "capterra github copilot windsurf tabnine reviews december 2026",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "weeks": 1,
+      "type": "other",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "chat gpt mistral",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 27,
+      "weeks": 1,
+      "type": "other",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "chatgpt free alternative",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 64,
+      "weeks": 1,
+      "type": "tools",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "chatgpt ou mistral",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 15,
+      "weeks": 1,
+      "type": "other",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "chatgpt vs mistral",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 29,
+      "weeks": 1,
+      "type": "blog",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "chatgpt vs mistral le chat for coding",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "weeks": 1,
+      "type": "blog",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "claude or chatgpt which is best",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "weeks": 1,
+      "type": "directory",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "copilot free alternative",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 30,
+      "weeks": 1,
+      "type": "tools",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "github copilot free alternative",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 33,
+      "weeks": 1,
+      "type": "tools",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    },
+    {
+      "query": "hacker news api free",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "weeks": 1,
+      "type": "tools",
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "measured"
+    }
+  ],
+  "zeroImpressionChecks": [
+    {
+      "query": "claude code",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "no card",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "no credit card",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "free api",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "api key",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "gemini api",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "free gemini",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "claude api",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    },
+    {
+      "query": "anthropic",
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "snapshots": [
+        "2026-11-23T00:00:00.000Z",
+        "2026-11-30T00:00:00.000Z",
+        "2026-12-07T00:00:00.000Z",
+        "2026-12-14T00:00:00.000Z"
+      ],
+      "status": "hypothesis",
+      "exactMatchInTopRows": false
+    }
+  ],
+  "topics": [
+    {
+      "topic": "Gemini vs ChatGPT for free API model selection",
+      "status": "measured-nearby",
+      "basisQuery": "google gemini vs chatgpt",
+      "impressions": 31,
+      "clicks": 0,
+      "position": 10,
+      "note": "邻近查询有真实曝光，但本页标题/主题本身无直接曝光数据；按假设试点，不宣称该主题有已验证搜索需求。",
+      "targetPage": "/blog/tools/gemini-vs-chatgpt-free-api",
+      "unlock": "≥2 连续快照 ∧ 累计 ≥20 imp ∧ 位次 <20（含主题词本身的精确曝光）"
+    },
+    {
+      "topic": "OpenAI-compatible vs Anthropic-compatible provider selection",
+      "status": "hypothesis",
+      "basisQuery": null,
+      "impressions": 0,
+      "clicks": 0,
+      "position": 0,
+      "note": "来自 PRD P1 的选题，GSC 零曝光；不得声称该词有已验证搜索需求。",
+      "targetPage": "/blog/tools/openai-vs-anthropic-compatible-apis",
+      "unlock": "≥2 连续快照 ∧ 累计 ≥20 imp ∧ 位次 <20（当前 0 imp，保持试点）"
+    }
+  ],
+  "unlockRule": {
+    "minSnapshots": 2,
+    "minImpressions": 20,
+    "maxPosition": 20
+  },
+  "integrity": {
+    "algorithm": "sha256(canonical-json)",
+    "sha256": "d61a726fd83b0f198238ded59bcfe58af44df3aefa291997a5627c780b2be9f7"
+  }
+}
