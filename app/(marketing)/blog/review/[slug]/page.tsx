@@ -24,6 +24,8 @@ const PLAUSIBLE_REVIEW_ID = "awesome-selfhosted--plausible-analytics";
 // GSC 2026-12-18：pokeapi 单查询 224 imp / pos7.3 / 0 clk —— 搜索者要 API 文档，
 // 页面标题却是 "Review ... Pros, Cons & Alternatives"，意图错配。
 const POKEAPI_REVIEW_ID = "public-apis--pokeapi";
+// GSC 2026-12-18：gitlab review 被 X vs gitlab ci 自动拼词污染（svelte/vitest/jest/bootstrap…），25 imp/pos1.3/0 clk
+const GITLAB_REVIEW_ID = "free-for-dev--gitlab";
 
 // ── Types ──────────────────────────────────────────
 interface ReviewData {
@@ -136,16 +138,21 @@ export async function generateMetadata({
   //   仅对该 review 覆写，不影响其余 24 篇。
   const isPlausible = review.resourceId === PLAUSIBLE_REVIEW_ID;
   const isPokeapi = review.resourceId === POKEAPI_REVIEW_ID;
+  const isGitlab = review.resourceId === GITLAB_REVIEW_ID;
   const title = isPlausible
     ? "Plausible Analytics Review 2026 — Privacy-First Web Analytics, Pricing & Alternatives"
     : isPokeapi
       ? "PokéAPI — Free Pokémon REST API, No Auth Required (REST + GraphQL)"
-      : `${review.resourceName} Review 2026 — Pros, Cons & Best Alternatives`;
+      : isGitlab
+        ? "GitLab Free Tier 2026 — DevOps Platform, CI/CD & Pricing Explained"
+        : `${review.resourceName} Review 2026 — Pros, Cons & Best Alternatives`;
   const description = isPlausible
     ? "Plausible Analytics is a privacy-first web analytics platform: lightweight (<1KB script), GDPR/CCPA compliant, and a free Google Analytics alternative. See pricing, self-hosting, and real limits."
     : isPokeapi
       ? "PokéAPI is a free RESTful Pokémon API with no authentication required — every Pokémon, move, ability, item and location across all generations. REST and GraphQL endpoints, fully documented."
-      : metaDescription(review.content.overview);
+      : isGitlab
+        ? "GitLab is a complete DevOps platform with a free tier: unlimited repos, CI/CD pipelines, issue tracking and more. See what's free, what's paid, and how it compares to GitHub."
+        : metaDescription(review.content.overview);
 
   return {
     title,
@@ -182,6 +189,7 @@ export default async function ReviewArticlePage({
   const { content } = review;
   const isPlausible = review.resourceId === PLAUSIBLE_REVIEW_ID;
   const isPokeapi = review.resourceId === POKEAPI_REVIEW_ID;
+  const isGitlab = review.resourceId === GITLAB_REVIEW_ID;
 
   // JSON-LD: Article
   const jsonLd = {
@@ -286,6 +294,11 @@ export default async function ReviewArticlePage({
                 {isPokeapi && (
                   <p className="mb-3 text-sm font-medium text-foreground">
                     PokéAPI is a free, no-auth REST and GraphQL API for Pokémon data — covering every Pokémon, move, ability, item and game location. This page is a practical guide to using the API, not a product review.
+                  </p>
+                )}
+                {isGitlab && (
+                  <p className="mb-3 text-sm font-medium text-foreground">
+                    This page covers GitLab — the DevOps platform and CI/CD service. It is not a comparison of frontend frameworks or testing libraries such as Svelte, Vitest or Jest.
                   </p>
                 )}
                 <p className="text-muted-foreground leading-relaxed text-[15px]">
