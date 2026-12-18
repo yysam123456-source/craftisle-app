@@ -291,6 +291,14 @@ jobs:
         run: node scripts/sync-free-ai-apis.mjs
         timeout-minutes: 10
 
+      # 2026-12-18: /api-finder "Recent changes" 情报（OpenRouter :free 模型 + 英文厂商博客
+      # + 本次 providers.json diff）。失败即 exit 1，不覆盖旧 intel.json；随后 --check 兜底校验。
+      - name: Sync AI intel (api-finder Recent changes)
+        run: |
+          node scripts/sync-ai-intel.mjs
+          node scripts/sync-ai-intel.mjs --check
+        timeout-minutes: 10
+
       - id: commit
         name: Check & stage Free AI APIs changes
         run: |

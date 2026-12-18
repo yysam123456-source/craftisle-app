@@ -32,6 +32,7 @@ import {
 } from "@/lib/tool-seo";
 import { Badge } from "@/components/ui/badge";
 import FreeAiApiFinderTool from "@/components/tools/FreeAiApiFinderTool";
+import FreeAiApiFinderRecentChanges from "@/components/tools/FreeAiApiFinderRecentChanges";
 import FreeAiApiFinderStaticIndex from "@/components/tools/FreeAiApiFinderStaticIndex";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
 
@@ -116,8 +117,12 @@ export default function ApiFinderPage() {
         <p className="text-sm text-muted-foreground">By Craftisle Team</p>
       </header>
 
-      {/* 交互区：直接 import（client 组件，SSR 出壳 + 首帧 Skeleton） */}
-      <FreeAiApiFinderTool />
+      {/* 交互区：直接 import（client 组件，SSR 出壳 + 首帧 Skeleton）。
+          Recent changes 是 server 组件，通过 children 插到 SnapshotBar 与筛选条之间：
+          折叠条内容直接进 SSR HTML，同时不把 intel 数据带进客户端组件体。 */}
+      <FreeAiApiFinderTool>
+        <FreeAiApiFinderRecentChanges />
+      </FreeAiApiFinderTool>
 
       {/* SSR 名录块：89 个 provider 名进 HTML（server 组件，勿加 "use client"） */}
       <FreeAiApiFinderStaticIndex />

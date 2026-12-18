@@ -53,9 +53,11 @@ import {
 import providersJson from "@/public/data/free-ai-apis/providers.json";
 import modelsJson from "@/public/data/free-ai-apis/models.json";
 import metaJson from "@/public/data/free-ai-apis/meta.json";
+import intelJson from "@/public/data/free-ai-apis/intel.json";
 import {
   DEFAULT_FINDER_STATE,
   FLAG_META,
+  INTEL_TYPE_LABELS,
   STALE_AFTER_DAYS,
   TIER_LABELS,
   buildAnthropicEnv,
@@ -64,13 +66,16 @@ import {
   filterModels,
   filterProviders,
   formatContext,
+  formatIntelDate,
   groupModelsByFamily,
+  intelForProvider,
   parseFinderState,
   staleDays,
   toQueryString,
   type ApiMeta,
   type FamilyGroup,
   type FinderState,
+  type IntelFile,
   type Model,
   type ModelType,
   type Provider,
@@ -80,6 +85,7 @@ import {
 const providers = providersJson as Provider[];
 const models = modelsJson as Model[];
 const meta = metaJson as ApiMeta;
+const intel = intelJson as IntelFile;
 
 const TIER_ORDER: Tier[] = ["permanent", "renewable", "trial"];
 const MODEL_TYPES: ModelType[] = ["chat", "embedding", "speech", "image", "video", "ocr", "moderation", "rerank"];
@@ -562,6 +568,8 @@ function ProviderDrawer({ provider, onClose, onCopy }: {
   const modelId = provider
     ? models.find((m) => m.provider === provider.id && m.type === "chat" && hasValue(m.id))?.id ?? "<model-id>"
     : "<model-id>";
+  // Same intel.json as the SSR "Recent changes" fold-out — newest 3 items for this provider.
+  const recentUpdates = provider ? intelForProvider(intel.items ?? [], provider.id, 3) : [];
 
   return (
     <Sheet open={provider !== null} onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -645,6 +653,35 @@ function ProviderDrawer({ provider, onClose, onCopy }: {
               </div>
             ) : null}
 
+            {recentUpdates.length > 0 ? (
+              <>
+                <Separator />
+                <div>
+                  <h3 className="mb-2 text-sm font-semibold">Recent updates</h3>
+                  <ul className="space-y-2">
+                    {recentUpdates.map((item) => (
+                      <li key={item.id} className="rounded-lg bg-muted/30 p-3 text-sm">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="outline">{INTEL_TYPE_LABELS[item.type] ?? item.type}</Badge>
+                          <time dateTime={item.publishedAt} className="text-xs text-muted-foreground">
+                            {formatIntelDate(item.publishedAt)}
+                          </time>
+                        </div>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 block break-words text-foreground underline-offset-4 transition hover:text-primary hover:underline"
+                        >
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : null}
+
             <Separator />
 
             <div>
@@ -715,8 +752,13 @@ function FinderSkeleton() {
 // Main component
 // ---------------------------------------------------------------------------
 
-/** Free AI API Finder — interactive, client-only filtering over a static snapshot. */
-export default function FreeAiApiFinderTool() {
+/**
+ * Free AI API Finder — interactive, client-only filtering over a static snapshot.
+ * `children` is a server-rendered slot (the "Recent changes" fold-out) placed
+ * between the snapshot bar and the filter bar; passing it as children keeps the
+ * intel component a server component (no intel JSON in this client bundle twice).
+ */
+export default function FreeAiApiFinderTool({ children }: { children?: ReactNode }) {
   const [state, setState] = useState<FinderState>(DEFAULT_FINDER_STATE);
   const [hydrated, setHydrated] = useState(false);
   const lastCopyRef = useRef<{ text: string; at: number } | null>(null);
@@ -769,6 +811,9 @@ export default function FreeAiApiFinderTool() {
       <div className="space-y-6">
         {/* 纯静态 meta ⇒ SSR 直接输出，首帧就有「数据快照」说明 */}
         <SnapshotBar />
+
+        {/* server slot：Recent changes 折叠条（无更新时组件自身返回 null） */}
+        {children}
 
         {/* 交互区依赖 URL 查询参数（只有挂载后能读到）⇒ 首帧只上骨架 */}
         {hydrated ? (
