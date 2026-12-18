@@ -21,6 +21,8 @@ export function constructMetadata({
   publisher: customPublisher,
   canonical,
   path,
+  languages,
+  locale,
 }: {
   title?: string;
   description?: string;
@@ -33,6 +35,13 @@ export function constructMetadata({
   canonical?: string;
   /** Relative route path (e.g. "/tools"). When `canonical` is omitted, a self-canonical is derived from it. Prevents the previous bug where pages without an explicit canonical emitted NO canonical tag and an og:url pointing to the homepage. */
   path?: string;
+  /**
+   * hreflang alternates, keyed by BCP47 code (see lib/content-seo/config.ts LOCALE_MAP).
+   * 🔴 不传时输出与历史版本逐字节一致：只在传入时给 alternates 加 languages 字段。
+   */
+  languages?: Record<string, string>;
+  /** OpenGraph locale override (e.g. "zh_CN"). Not passed ⇒ keeps the historical "en_US". */
+  locale?: string;
 } = {}): Metadata {
   const defaultKeywords = [
     "free online games",
@@ -65,10 +74,15 @@ export function constructMetadata({
     creator: customPublisher || "Craftisle",
     publisher: customPublisher || "Craftisle",
     metadataBase: new URL(siteConfig.url),
-    alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
+    alternates: canonicalUrl
+      ? {
+          canonical: canonicalUrl,
+          ...(languages && Object.keys(languages).length > 0 ? { languages } : {}),
+        }
+      : undefined,
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: locale ?? "en_US",
       url: canonicalUrl ?? siteConfig.url,
       title,
       description,

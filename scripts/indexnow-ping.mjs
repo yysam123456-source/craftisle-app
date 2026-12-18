@@ -17,13 +17,17 @@
  * 时间源：data/content-lastmod.json（由 sync-content-lastmod.mjs 从台账生成），
  * 与 sitemap 的 lastModified 同一份真实日期，避免「全站同时提交」的噪声。
  */
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { resolve, join } from "node:path";
 
 const KEY = "1288c88560eae6cf8ee09a65102986e2";
 const HOST = "craftisle.com";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const APPLY = process.argv.includes("--apply");
+// 🔴 2026-12-18（T5）：只提交本轮内容 SEO 页面，避免为了 5 篇新页 ping 全站。
+//   默认行为（不带该 flag）完全不变，仍按 content-lastmod 的真实改动日期筛选。
+const ONLY_CONTENT_SEO = process.argv.includes("--only-content-seo");
+const ROOT = process.cwd();
 const DAYS = Number(process.env.INDEXNOW_DAYS ?? 7);
 const DATA = resolve(process.cwd(), "data", "content-lastmod.json");
 // 🔴 2026-12-16（工单 T5）：每次真实提交追加一行，供监控侧做收录延迟归因。
@@ -42,7 +46,49 @@ function appendLog(status, count) {
   console.log(`[indexnow] logged ${count} submissions to data/indexnow_log.json`);
 }
 
+/** 读一个 JSON；缺文件按空处理（内容 SEO 页面可能尚未落地）。 */
+function readJsonSafe(file) {
+  try {
+    return JSON.parse(readFileSync(file, "utf-8"));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 只收集本轮内容 SEO 纳管页：hub + 有 evidence 的指南 + published 编辑层 provider
+ * + 已审校翻译页。不按日期猜、不把全站 URL 拉进来；默认通道不受影响。
+ */
+function collectContentSeoUrls() {
+  const urls = [`https://${HOST}/api-finder/provider`];
+
+  const blogManifest = readJsonSafe(join(ROOT, "public/data/tool-blogs/_manifest.json"));
+  if (Array.isArray(blogManifest)) {
+    for (const entry of blogManifest) {
+      if (entry?.evidence && entry?.slug) urls.push(`https://${HOST}/blog/tools/${entry.slug}`);
+    }
+  }
+
+  const editorialManifest = readJsonSafe(join(ROOT, "public/data/free-ai-apis/editorial/_manifest.json"));
+  if (Array.isArray(editorialManifest)) {
+    for (const entry of editorialManifest) {
+      if (entry?.status === "published" && entry?.id) {
+        urls.push(`https://${HOST}/api-finder/provider/${entry.id}`);
+      }
+    }
+  }
+
+  const i18nDir = join(ROOT, "public/data/i18n/api-finder");
+  if (existsSync(i18nDir)) {
+    for (const file of readdirSync(i18nDir)) {
+      if (file.endsWith(".json")) urls.push(`https://${HOST}/api-finder/l/${file.replace(/\.json$/, "")}`);
+    }
+  }
+  return urls;
+}
+
 function collectUrls() {
+  if (ONLY_CONTENT_SEO) return collectContentSeoUrls();
   const explicit = process.env.INDEXNOW_URLS;
   if (explicit) {
     return explicit.split(",").map((s) => s.trim()).filter((s) => s.startsWith(`https://${HOST}/`));
@@ -59,7 +105,8 @@ function collectUrls() {
 }
 
 const urlList = [...new Set(collectUrls())].sort();
-console.log(`[indexnow] ${APPLY ? "APPLY" : "dryRun"} · 最近 ${DAYS} 天真实改动 ${urlList.length} 条 URL`);
+const scope = ONLY_CONTENT_SEO ? "内容 SEO 纳管页" : `最近 ${DAYS} 天真实改动`;
+console.log(`[indexnow] ${APPLY ? "APPLY" : "dryRun"} · ${scope} ${urlList.length} 条 URL`);
 for (const u of urlList.slice(0, 10)) console.log(`  ${u}`);
 if (urlList.length > 10) console.log(`  … 其余 ${urlList.length - 10} 条`);
 

@@ -39,6 +39,8 @@ const TOOL_ID = "free-ai-api-finder";
 /** 站内路径，来自 lib/tool-seo.ts 的单一事实源（= "/api-finder"）。 */
 const PATH = STANDALONE_TOOL_PATHS[TOOL_ID];
 const meta = toolMeta[TOOL_ID];
+/** zh-CN 试点页的绝对 URL；en 自指由 canonical 承担，不放进 languages。 */
+const ZH_CN_URL = `https://craftisle.com${CONTENT_ROUTES.translated("zh-CN")}`;
 
 export const metadata: Metadata = constructMetadata({
   title: meta.seoTitle || meta.title,
@@ -48,6 +50,8 @@ export const metadata: Metadata = constructMetadata({
   // 不传既没有 canonical 标签，openGraph.url 还会回退到站点根。
   // 也不能用 toolUrl() —— 那可是被 308 走的旧 URL。
   canonical: standaloneToolUrl(TOOL_ID),
+  // T5：英文页回指 zh-CN 试点；除 alternates.languages 外其余 metadata 字段保持不变。
+  languages: { en: standaloneToolUrl(TOOL_ID), "zh-CN": ZH_CN_URL },
 });
 
 export default function ApiFinderPage() {

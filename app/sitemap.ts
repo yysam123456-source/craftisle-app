@@ -10,6 +10,7 @@ import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { eligibleIds } from "@/lib/content-seo/eligibility";
 import { CONTENT_ROUTES } from "@/lib/content-seo/config";
+import { listTranslationLangs } from "@/lib/content-seo/loaders";
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
 
@@ -290,6 +291,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  // ★ 2026-12-18（T5）：多语言试点页，只枚举磁盘上真实存在的人工审校文件。
+  //   self-canonical + en/zh-CN alternates；无真实 lastmod 源，故不输出 lastModified。
+  const translatedFinderPages = listTranslationLangs().map((lang) => {
+    const selfUrl = `${baseUrl}${CONTENT_ROUTES.translated(lang)}`;
+    return {
+      url: selfUrl,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+      alternates: {
+        canonical: selfUrl,
+        languages: {
+          en: `${baseUrl}${CONTENT_ROUTES.finder}`,
+          [lang]: selfUrl,
+        },
+      },
+    };
+  });
+
   const dates = loadContentLastmod();
   // 🔴 2026-12-16（工单 T1.2）：出口 URL 去重。2026-09 出过「同 URL 进 sitemap 两次」，
   //    这里用 Map 保序去重，重复时保留首条（多条来源可能是首页/分类页重复声明）。
@@ -307,6 +326,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolBlogPages,
     providerHubPage,
     ...providerDetailPages,
+    ...translatedFinderPages,
     ...otherPages,
     ...toolPages,
     ...standaloneToolPages,

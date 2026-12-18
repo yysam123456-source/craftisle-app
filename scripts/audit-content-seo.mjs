@@ -228,7 +228,11 @@ console.log(`  纳管指南 ${guideResults.length} 篇：${guideResults.map((r) 
 console.log(`  provider 编辑层 ${providerResults.length} 家：${providerResults.map((r) => `${r.id} ${r.words}/${r.min}`).join("；") || "无"}`);
 console.log(`  翻译试点 ${translationResults.length} 页：${translationResults.map((r) => `${r.id} ${r.fields}/${r.min} 字段`).join("；") || "无"}`);
 console.log(`  新增薄页/退化 ${Object.keys(currentThin).filter((id) => !(id in baseline.thin) || currentThin[id] < baseline.thin[id]).length} 个；既有债务 ${P1.length} 条；已修复 ${fixed.length} 条`);
-console.log("  0 个新页面" + (guideResults.length + providerResults.length + translationResults.length === 0 ? "（尚未落地纳管页面）" : ""));
+console.log(
+  `  0 个新页面（相对基线的新增薄页/退化；纳管页共 ${
+    guideResults.length + providerResults.length + translationResults.length
+  } 个）`
+);
 if (P0.length) {
   console.log(`\n🔴 P0（阻断）：${P0.length}`);
   P0.forEach((m, i) => console.log(`  ${i + 1}. ${m}`));
