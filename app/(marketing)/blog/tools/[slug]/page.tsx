@@ -67,6 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!blog) return { title: "Guide Not Found" };
 
   return constructMetadata({
+    canonical: `https://craftisle.com/blog/tools/${slug}`,
     title: blog.title,
     description: blog.content.intro.substring(0, 160),
     keywords: blog.tags,

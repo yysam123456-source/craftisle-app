@@ -166,6 +166,7 @@ export async function generateMetadata({
         : `Best Free ${displayName} Resources ${year} (No Signup)`,
     ),
     description,
+    canonical: `https://craftisle.com/directory/${encodeURIComponent(category)}`,
     keywords: longTailKeywords[category] || [
       `best free ${displayName.toLowerCase()} tools ${year}`,
       `free ${displayName.toLowerCase()} resources no signup`,

@@ -37,6 +37,7 @@ export async function generateMetadata({
   return constructMetadata({
     title: clipTitleSubject(`${post.title}`),
     description: post.description,
+    canonical: `https://craftisle.com/blog/${slug}`,
     image: post.image ? `https://craftisle.com${post.image}` : undefined,
   });
 }

@@ -22,7 +22,8 @@ export async function generateMetadata({
 }: DomainPageProps): Promise<Metadata> {
   const { slug } = await params;
   const domain = DOMAINS.find((d) => d.id === slug);
-  if (!domain) return constructMetadata({ title: "Domain Not Found" });
+  if (!domain) return constructMetadata({
+    canonical: `https://craftisle.com/directory/domain/${slug}`, title: "Domain Not Found" });
 
   const allCats = getAllCategories();
   const domainCats = allCats.filter((c) => getDomainForCategoryId(c.id) === slug);
@@ -108,6 +109,7 @@ export async function generateMetadata({
   };
 
   return constructMetadata({
+    canonical: `https://craftisle.com/directory/domain/${slug}`,
     title: `Best Free ${domain.name} Tools & Resources 2026`,
     description: `Browse ${totalResources}+ free ${domain.name.toLowerCase()} tools, APIs, and software. Free to use, no signup. Best alternative to paid ${domain.name} tools.`,
     image: `/og/domain-${slug}.png`,
