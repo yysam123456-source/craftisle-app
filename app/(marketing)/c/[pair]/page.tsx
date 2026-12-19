@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,11 +29,11 @@ export async function generateMetadata({
   if (!pair) return {};
 
   return {
-    title: pair.title,
+    title: clipTitleSubject(pair.title),
     description: pair.description,
     alternates: { canonical: `${baseUrl}/c/${pair.slug}` },
     openGraph: {
-      title: pair.title,
+      title: clipTitleSubject(pair.title),
       description: pair.description,
       url: `${baseUrl}/c/${pair.slug}`,
     },

@@ -10,6 +10,7 @@ export const dynamicParams = true;
  * 2. alternatives 数据中的分类（Design, Productivity 等）
  * 3. home-blocks.json 中的 block ID（weekly-hottest, rising-stars 等）
  */
+import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getAllResources, getAllCategories, type Resource, type Category } from "@/lib/fmhy-data";
 import { getEnhancedDescription } from "@/lib/tool-descriptions";
@@ -279,7 +280,7 @@ export async function generateMetadata(props: BestPageProps): Promise<Metadata> 
   // 先检查是不是 block ID
   const block = findBlock(slug);
   if (block) {
-    const title = `${block.title}`;
+    const title = clipTitleSubject(`${block.title}`);
     const description = block.subtitle || `Discover the best ${block.title} tools.`;
     return constructMetadata({
       title,
@@ -291,7 +292,7 @@ export async function generateMetadata(props: BestPageProps): Promise<Metadata> 
   const category = findCategory(slug);
   if (!category) return {};
 
-  const title = `Best ${category.name} Tools — Free & Open Source`;
+  const title = clipTitleSubject(`Best ${category.name} Tools — Free & Open Source`);
   const description = `Discover the best free and open-source ${category.name.toLowerCase()} tools. Curated list with alternatives and reviews.`;
 
   return constructMetadata({

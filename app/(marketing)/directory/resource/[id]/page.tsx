@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { readFileSync } from "fs";
@@ -159,8 +160,10 @@ export async function generateMetadata({
   // AdSense / search engines only ever see substantive, human-written content.
   const isLowQuality = !isHandwrittenResource(resource.id);
 
+  const seoTitle = clipTitleSubject(title);
+
   return {
-    title,
+    title: seoTitle,
     description,
     keywords,
     ...(isLowQuality ? { robots: { index: false, follow: true } } : {}),
@@ -175,13 +178,13 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url: canonicalUrl,
-      title: generatedContent ? `${resource.name} — In-Depth Review` : title,
+      title: clipTitleSubject(generatedContent ? `${resource.name} — In-Depth Review` : title),
       description,
       siteName: "Craftisle",
     },
     twitter: {
       card: "summary",
-      title: generatedContent ? `${resource.name} Review` : title,
+      title: clipTitleSubject(generatedContent ? `${resource.name} Review` : title),
       description,
     },
   };

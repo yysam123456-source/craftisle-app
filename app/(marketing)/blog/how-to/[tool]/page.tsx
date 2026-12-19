@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { getToolMeta, toolMeta, CATEGORIES, type ToolMeta } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = `https://craftisle.com/blog/how-to/${tool}`;
   return {
-    title: `How to Use ${meta.title} — Free Online Tool Guide`,
+    title: clipTitleSubject(`How to Use ${meta.title} — Free Online Tool Guide`),
     description: `Learn how to use ${meta.title} free online. Step-by-step guide, use cases, FAQ. No signup required — 100% browser-based.`,
     keywords: [
       `how to use ${meta.title.toLowerCase()}`,
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...(meta.seoKeywords?.slice(0, 3) || []),
     ],
     openGraph: {
-      title: `How to Use ${meta.title} — Free Online Tool Guide`,
+      title: clipTitleSubject(`How to Use ${meta.title} — Free Online Tool Guide`),
       description: `Step-by-step guide to using ${meta.title} online for free.`,
       url,
       type: "article",

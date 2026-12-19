@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { readFileSync, existsSync } from "fs";

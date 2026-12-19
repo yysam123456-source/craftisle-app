@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { toolMeta } from "@/lib/tools";
 import { getToolDefinition } from "@/lib/image-tools/registry";
 import { ImageToolPage } from "@/components/tools/image-tool-page";
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   // 覆盖层不存在时回退静态 toolMeta，行为不变。
   const route = `/tools/${tool}`;
   const ov = await getOverrideAsync(route);
-  const title = ov?.title ?? String(meta.seoTitle || `${meta.title}`);
+  const title = clipTitleSubject(ov?.title ?? String(meta.seoTitle || `${meta.title}`));
   const description = ov?.description ?? String(meta.seoDesc || meta.desc || "Free online tool");
 
   const md = constructMetadata({

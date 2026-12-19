@@ -19,6 +19,7 @@ import {
 import { Metadata } from "next";
 import Link from "next/link";
 import { buildBreadcrumbJsonLd, directoryCrumbs } from "@/lib/breadcrumb-schema";
+import { clipTitleSubject } from "@/lib/seo/title";
 import {
   GlassCard,
   GlassCardContent,
@@ -938,9 +939,10 @@ export async function generateMetadata(props: ComparePageProps): Promise<Metadat
     "roam-research/logseq": "Roam Research vs Logseq: Which Wins in 2026?",
     "obsidian-premium/obsidian-free": "Obsidian Premium vs Free: Which Is Better?",
   };
-  const title =
+  const title = clipTitleSubject(
     compareTitleOverrides[`${slugA}/${slugB}`] ??
-    `${paidTool.name} vs ${alt.name}: Which is Better in 2026?`;
+      `${paidTool.name} vs ${alt.name}: Which is Better in 2026?`,
+  );
 
   return {
     title,
@@ -949,7 +951,7 @@ export async function generateMetadata(props: ComparePageProps): Promise<Metadat
       canonical: `https://craftisle.com/directory/compare/${slugA}/${slugB}`,
     },
     openGraph: {
-      title: `${paidTool.name} vs ${alt.name} (2026)`,
+      title: clipTitleSubject(`${paidTool.name} vs ${alt.name} (2026)`),
       description: `Which is better: ${paidTool.name} or ${alt.name}? Detailed comparison of features, pricing, and more.`,
       url: `https://craftisle.com/directory/compare/${slugA}/${slugB}`,
     },

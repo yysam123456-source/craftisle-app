@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { getOverrideAsync } from "@/lib/seo/page-meta-db";
 import type { Metadata } from "next";
 import MediaDownloaderClient from "./client";
@@ -30,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // keywords 与 openGraph 仍保留本页专属值（与 toolMeta 通用值不同，属有意为之）。
   // 优先级：DB 覆盖层 > toolMeta
   const title =
-    ov?.title ?? String(meta?.seoTitle || meta?.title || "Media Downloader");
+    clipTitleSubject(ov?.title ?? String(meta?.seoTitle || meta?.title || "Media Downloader"));
   const description =
     ov?.description ??
     String(meta?.seoDesc || meta?.desc || "Download videos from popular platforms free.");
@@ -38,34 +39,62 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     // 保留原有的 keywords / canonical / openGraph 等设置
-  keywords: [  
-      "free media downloader",  
-      "download bilibili video",  
-      "download douyin video",  
-      "download tiktok video",  
-      "download instagram video",  
-      "download xiaohongshu",  
-      "download wechat video",  
-      "download weibo video",  
-      "video downloader online",  
-      "free video downloader no signup",  
-      "bilibili downloader",  
-      "douyin downloader",  
-      "tiktok downloader",  
-      "no watermark video download",  
-      "social media video downloader",  
-      "download from multiple platforms",  
-    ],  
-    openGraph: {  
-      title: "Free Media Downloader — Bilibili, Douyin, TikTok, Instagram",  
-      description:  
-        "Download videos from 20+ platforms free. Bilibili, Douyin, TikTok, Instagram, Xiaohongshu, WeChat, Weibo and more. No signup, no watermark.",  
-      type: "website",  
-      url: toolUrl("media-downloader"),  
-    },  
-    alternates: {  
-      canonical: toolUrl("media-downloader"),  
-    },  
+  keywords: [
+  
+      "free media downloader",
+  
+      "download bilibili video",
+  
+      "download douyin video",
+  
+      "download tiktok video",
+  
+      "download instagram video",
+  
+      "download xiaohongshu",
+  
+      "download wechat video",
+  
+      "download weibo video",
+  
+      "video downloader online",
+  
+      "free video downloader no signup",
+  
+      "bilibili downloader",
+  
+      "douyin downloader",
+  
+      "tiktok downloader",
+  
+      "no watermark video download",
+  
+      "social media video downloader",
+  
+      "download from multiple platforms",
+  
+    ],
+  
+    openGraph: {
+  
+      title: clipTitleSubject("Free Media Downloader — Bilibili, Douyin, TikTok, Instagram"),
+  
+      description:
+  
+        "Download videos from 20+ platforms free. Bilibili, Douyin, TikTok, Instagram, Xiaohongshu, WeChat, Weibo and more. No signup, no watermark.",
+  
+      type: "website",
+  
+      url: toolUrl("media-downloader"),
+  
+    },
+  
+    alternates: {
+  
+      canonical: toolUrl("media-downloader"),
+  
+    },
+  
   };
 }
 

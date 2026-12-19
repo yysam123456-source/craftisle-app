@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { Metadata } from "next";
 import { clsx, type ClassValue } from "clsx";
 import ms from "ms";
@@ -62,8 +63,10 @@ export function constructMetadata({
   const canonicalUrl =
     canonical ?? (path ? `${siteConfig.url.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}` : undefined);
 
+  const seoTitle = clipTitleSubject(title);
+
   return {
-    title,
+    title: seoTitle,
     description,
     keywords: customKeywords || defaultKeywords,
     authors: customAuthors || [
@@ -84,14 +87,14 @@ export function constructMetadata({
       type: "website",
       locale: locale ?? "en_US",
       url: canonicalUrl ?? siteConfig.url,
-      title,
+      title: seoTitle,
       description,
       siteName: siteConfig.name,
       images: [image],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: seoTitle,
       description,
       images: [image],
       creator: "@craftisle",

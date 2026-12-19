@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { allPosts } from "contentlayer/generated";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export async function generateMetadata({
   }
 
   return constructMetadata({
-    title: `${post.title}`,
+    title: clipTitleSubject(`${post.title}`),
     description: post.description,
     image: post.image ? `https://craftisle.com${post.image}` : undefined,
   });

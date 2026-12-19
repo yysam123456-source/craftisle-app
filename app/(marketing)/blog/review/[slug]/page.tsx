@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { readFileSync, readdirSync } from "fs";
@@ -160,14 +161,16 @@ export async function generateMetadata({
         ? "GitLab is a complete DevOps platform with a free tier: unlimited repos, CI/CD pipelines, issue tracking and more. See what's free, what's paid, and how it compares to GitHub."
         : metaDescription(review.content.overview);
 
+  const seoTitle = clipTitleSubject(title);
+
   return {
-    title,
+    title: seoTitle,
     description,
     alternates: { canonical: `${baseUrl}/blog/review/${slug}` },
     openGraph: {
       type: "article",
       url: `${baseUrl}/blog/review/${slug}`,
-      title,
+      title: seoTitle,
       description,
       siteName: "Craftisle",
     },

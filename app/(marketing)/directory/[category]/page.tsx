@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { ResourcesClient } from "@/components/resources/resources-client";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
@@ -159,10 +160,11 @@ export async function generateMetadata({
     : `Looking for the best free ${displayName.toLowerCase()} tools? Browse ${count}+ hand-picked free & open-source ${displayName.toLowerCase()} tools and resources — no signup, no ads. The best paid alternative, for free.`;
 
   return constructMetadata({
-    title:
+    title: clipTitleSubject(
       count > 0
         ? `Best Free ${displayName} Resources ${year} — ${count}+ Listed (No Signup)`
         : `Best Free ${displayName} Resources ${year} (No Signup)`,
+    ),
     description,
     keywords: longTailKeywords[category] || [
       `best free ${displayName.toLowerCase()} tools ${year}`,

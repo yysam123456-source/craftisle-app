@@ -1,3 +1,4 @@
+import { clipTitleSubject } from "@/lib/seo/title";
 import { toolMeta, CATEGORIES, type ToolMeta } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = `https://craftisle.com/compare/${competitor}`;
   return {
-    title: `${data.name} Alternative — Free Online Tools`,
+    title: clipTitleSubject(`${data.name} Alternative — Free Online Tools`),
     description: `Looking for a ${data.name} alternative? Craftisle offers 60+ free online tools — no signup required, no artificial file size limits, browser-based.`,
     keywords: [
       `${data.name} alternative`,
@@ -73,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "Craftisle alternative",
     ],
     openGraph: {
-      title: `${data.name} Alternative — Free Online Tools`,
+      title: clipTitleSubject(`${data.name} Alternative — Free Online Tools`),
       description: `Free ${data.name} alternative. No signup required.`,
       url,
       type: "website",
