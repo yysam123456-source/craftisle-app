@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Star, GitFork, ExternalLink } from "lucide-react";
+import { TrackedOutboundLink } from "@/components/directory/home/tracked-outbound-link";
 import { getAllResources, getAllCategories } from "@/lib/fmhy-data";
 
 /**
@@ -75,16 +75,15 @@ export function SocialProof() {
 
         {/* GitHub Star CTA */}
         <div className="text-center mt-8">
-          <Link
+          <TrackedOutboundLink
             href="https://github.com/yysam123456-source/craftisle-app"
-            target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border bg-card hover:border-primary/40 hover:shadow-md transition-all"
           >
             <Star className="h-5 w-5 text-yellow-500" />
             <span className="font-semibold">Star on GitHub</span>
             <ExternalLink className="h-4 w-4 text-muted-foreground" />
-          </Link>
+          </TrackedOutboundLink>
         </div>
       </div>
     </section>

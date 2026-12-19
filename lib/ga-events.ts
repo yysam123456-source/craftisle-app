@@ -100,7 +100,11 @@ export function trackCopyResult(toolSlug: string, pageType: GAPageType = "tool")
   trackEvent("copy_result", { tool_slug: toolSlug, page_type: pageType });
 }
 
-/** An outbound link was clicked — fire once per external navigation. */
-export function trackOutboundClick(url: string, sourcePage: string, pageType: GAPageType = "directory") {
-  trackEvent("outbound_click", { tool_slug: sourcePage, page_type: pageType, url });
+/**
+ * An outbound link was clicked — fire once per external navigation.
+ * `toolSlug` is the custom dimension: fill it only when the link belongs to a
+ * specific tool/resource, otherwise leave it empty.
+ */
+export function trackOutboundClick(url: string, toolSlug: string = "", pageType: GAPageType = "directory") {
+  trackEvent("outbound_click", { tool_slug: toolSlug, page_type: pageType, url });
 }

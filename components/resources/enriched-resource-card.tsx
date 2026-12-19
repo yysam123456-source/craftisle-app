@@ -10,7 +10,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Globe, Zap, Shield, Clock, Users, Code, Sparkles, CheckCircle, HelpCircle } from "lucide-react";
 import { StarButtonWrapper } from "@/components/resources/star-button-wrapper";
-import { trackOutboundClick } from "@/lib/ga-events";
 import type { Resource } from "@/lib/fmhy-data";
 
 interface EnrichedResourceCardProps {
@@ -264,10 +263,7 @@ export function EnrichedResourceCard({ resource, showCategory = true, variant = 
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors opacity-0 group-hover:opacity-100"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    trackOutboundClick(resource.url, `/directory/resource/${resource.id}`);
-                  }}
+                  onClick={(e) => e.stopPropagation()}
                 >
                   <ExternalLink className={`${isLarge ? "h-4 w-4" : "h-3.5 w-3.5"}`} />
                 </a>

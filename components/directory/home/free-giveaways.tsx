@@ -8,6 +8,7 @@
 
 import { ExternalLink, Gift } from "lucide-react";
 
+import { TrackedOutboundLink } from "@/components/directory/home/tracked-outbound-link";
 import giveawaysJson from "@/public/data/radar/giveaways.json";
 import {
   activeGiveaways,
@@ -58,9 +59,8 @@ export function FreeGiveaways() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {items.map((item) => (
             <li key={item.id} className="rounded-xl border bg-card transition hover:shadow-md">
-              <a
+              <TrackedOutboundLink
                 href={item.url}
-                target="_blank"
                 rel="nofollow noopener noreferrer"
                 className="group flex items-start justify-between gap-3 p-4"
               >
@@ -81,7 +81,7 @@ export function FreeGiveaways() {
                   className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition group-hover:text-primary"
                   aria-hidden="true"
                 />
-              </a>
+              </TrackedOutboundLink>
             </li>
           ))}
         </ul>
