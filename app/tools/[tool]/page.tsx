@@ -3,6 +3,7 @@ import { getToolDefinition } from "@/lib/image-tools/registry";
 import { ImageToolPage } from "@/components/tools/image-tool-page";
 import { ToolDetailLayout } from "@/components/tools/ToolDetailLayout";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolLoader } from "@/lib/tool-components";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -101,6 +102,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       <ToolDetailLayout toolId={tool} categorySlug={categorySlug} meta={meta} jsonLd={jsonLd} externalUrl={meta.url} author="Craftisle Team">
         <ImageToolPage toolId={tool} definition={clientDef} />
         <ToolDetailSections toolId={tool} />
+        <ToolAlternativeLinks toolId={tool} />
       </ToolDetailLayout>
     );
   }
@@ -110,6 +112,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     <ToolDetailLayout toolId={tool} categorySlug={categorySlug} meta={meta} jsonLd={jsonLd} externalUrl={meta.url} author="Craftisle Team">
       <ToolLoader toolId={tool} />
       <ToolDetailSections toolId={tool} />
+        <ToolAlternativeLinks toolId={tool} />
     </ToolDetailLayout>
   );
 }

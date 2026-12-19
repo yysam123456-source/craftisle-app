@@ -61,6 +61,37 @@ export function AlternativesAzIndex() {
                 </div>
               </div>
             ))}
+            <div className="pt-6 border-t mt-6">
+              <h3 className="text-lg font-semibold mb-3">Browse Comparisons A–Z</h3>
+              <div className="space-y-3">
+                {letters.map((letter) => {
+                  const list = byLetter.get(letter);
+                  if (!list?.length) return null;
+                  return (
+                    <div key={`cmp-${letter}`} className="flex gap-4">
+                      <span className="flex-shrink-0 w-8 text-lg font-bold text-primary">{letter}</span>
+                      <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                        {list.map((item) => {
+                          const firstAlt = getCombinedMap()[item.name]?.alternatives?.[0]?.name
+                            ?? Object.values(getCombinedMap()).find((e) => toSlug(e.paidTool) === item.slug)?.alternatives?.[0]?.name;
+                          if (!firstAlt) return null;
+                          return (
+                            <li key={`cmp-${item.slug}`}>
+                              <Link
+                                href={`/directory/compare/${encodeURIComponent(item.slug)}/${encodeURIComponent(toSlug(firstAlt))}`}
+                                className="text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-2"
+                              >
+                                {item.name} vs {firstAlt}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
             <div className="pt-3 text-center">
               <Link href="/directory/compare" className="text-sm font-medium text-primary hover:underline">
                 Or browse all side-by-side comparisons →

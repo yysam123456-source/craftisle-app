@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ImageCompressClient from "./client";
 import { constructMetadata } from "@/lib/utils";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
 import { toolUrl } from "@/lib/tool-seo";
@@ -58,6 +59,7 @@ export default function ImageCompressPage() {
         </p>
       </div>
       <ImageCompressClient />
+      <ToolAlternativeLinks toolId="image-compress" />
       <ToolDetailSections toolId="image-compress" />
     </main>
   );

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ToolDetailLayout } from "@/components/tools/ToolDetailLayout";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { getToolMeta, toolMeta } from "@/lib/tools";
 import { toolUrl } from "@/lib/tool-seo";
 import RegexVisClient from "./client";
@@ -81,6 +82,7 @@ export default function RegexVisPage() {
       <Suspense fallback={<div className="flex items-center justify-center h-64"><p>Loading Regex Visualizer...</p></div>}>
         <RegexVisClient />
       </Suspense>
+      <ToolAlternativeLinks toolId="regex-vis" />
       <ToolDetailSections toolId="regex-vis" />
     </ToolDetailLayout>
   );

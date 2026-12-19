@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ImageConvertClient from "./client";
 import { constructMetadata } from "@/lib/utils";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
 import { toolUrl } from "@/lib/tool-seo";
@@ -117,6 +118,7 @@ export default function ImageConvertPage() {
         </p>
       </div>
       <ImageConvertClient />
+      <ToolAlternativeLinks toolId="image-convert" />
       <ToolDetailSections toolId="image-convert" />
     </main>
   );
