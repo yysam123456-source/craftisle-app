@@ -208,6 +208,25 @@ const nextConfig = {
         source: "/wasm/:path*",
         headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }],
       },
+      // A-03 (2026-12-19): only the four static, personalization-free page types
+      // get shared cache. /directory home (favorites/search) and any route with
+      // cookies/headers/useSearchParams are deliberately excluded.
+      {
+        source: "/directory/compare/:slug*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        source: "/directory/alternatives/:slug*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        source: "/tools/:slug*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        source: "/blog/:slug*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=86400, stale-while-revalidate=604800" }],
+      },
     ];
   },
 };
