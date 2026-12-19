@@ -10,6 +10,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/utils";
 import { getAllCategories, getStats, getAllResources } from "@/lib/fmhy-data";
+import giveawaysJson from "@/public/data/radar/giveaways.json";
+import { activeGiveaways, type GiveawayFile } from "@/lib/giveaways";
 import { getToolMatches } from "@/lib/software-tool-map";
 import { TopCategories } from "@/components/directory/home/top-categories";
 import { SocialProof } from "@/components/directory/home/social-proof";
@@ -92,6 +94,42 @@ export default async function ResourcesPage() {
     },
   };
 
+  // 2026-12-19: Giveaways block SEO — a second, independent ItemList.
+  // Kept separate from the CollectionPage above so the evergreen taxonomy payload
+  // is untouched; omitted entirely when no giveaway is active (matches the UI).
+  const today = new Date().toISOString().slice(0, 10);
+  const giveawayItems = activeGiveaways(
+    Array.isArray((giveawaysJson as GiveawayFile).items) ? (giveawaysJson as GiveawayFile).items : [],
+    { today, limit: 6 },
+  );
+  const giveawayJsonLd = giveawayItems.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Free Software Giveaways",
+        description: "Currently active free software license giveaways, updated daily.",
+        url: "https://craftisle.com/directory#free-giveaways",
+        numberOfItems: giveawayItems.length,
+        itemListElement: giveawayItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: item.title,
+            url: item.url,
+            description: `Free license giveaway via ${item.sourceName}.`,
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+              availability: "https://schema.org/InStock",
+              ...(item.expiresAt ? { validThrough: `${item.expiresAt}T23:59:59Z` } : {}),
+            },
+          },
+        })),
+      }
+    : null;
+
   return (
     <>
       {/* JSON-LD Structured Data */}
@@ -99,6 +137,13 @@ export default async function ResourcesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
+      {giveawayJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(giveawayJsonLd) }}
+        />
+      ) : null}
 
       {/* ===== 1. Hero Section ===== */}
       <section className="relative overflow-hidden border-b bg-gradient-to-b from-background via-background to-muted/20 py-24 md:py-32">
