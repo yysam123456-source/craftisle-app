@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T21:24:24.897Z",
+  "updatedAt": "2026-12-19T20:40:45.443Z",
   "count": 1211,
   "resources": [
     {
@@ -1569,7 +1569,7 @@
     {
       "name": "plugNmeet",
       "url": "https://www.plugnmeet.org/",
-      "description": "Scalable and high performance web conferencing system. ([Demo](https://demo.plugnmeet.com/login.html), [Source Code](https://github.com/mynaparrot/plugNmeet-server)) `MIT` `Docker/Go`",
+      "description": "Scalable and high performance web conferencing system. ([Demo](https://demo.plugnmeet.com/login.html), [Source Code](https://github.com/mynaparrot/plugNmeet)) `MIT` `Docker/Go`",
       "category": "Communication - Video Conferencing"
     },
     {

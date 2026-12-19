@@ -1,0 +1,205 @@
+{
+  "generatedAt": "2026-12-19",
+  "items": [
+    {
+      "id": "new_free_model:prime-intellect/intellect-4:free",
+      "type": "new_free_model",
+      "providerId": "openrouter",
+      "providerName": "OpenRouter",
+      "title": "New free model: Prime Intellect: INTELLECT-4 (free)",
+      "url": "https://openrouter.ai/prime-intellect/intellect-4:free",
+      "publishedAt": "2026-12-19",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:fireworks-ai:306d4036fe09",
+      "type": "vendor_news",
+      "providerId": "fireworks-ai",
+      "providerName": "Fireworks AI",
+      "title": "Data Retention Controls & Inference and Dedicated Training L…",
+      "url": "https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/",
+      "publishedAt": "2026-12-18",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:cohere:258113e6d1c6",
+      "type": "vendor_news",
+      "providerId": "cohere",
+      "providerName": "Cohere",
+      "title": "Video interview: Why AMD partners with Cohere",
+      "url": "https://cohere.com/blog/video-interview-amd-cohere",
+      "publishedAt": "2026-12-17",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:cohere:7fb1018d2444",
+      "type": "vendor_news",
+      "providerId": "cohere",
+      "providerName": "Cohere",
+      "title": "Introducing North Code: The sovereign AI coding platform, bu…",
+      "url": "https://cohere.com/blog/introducing-north-code",
+      "publishedAt": "2026-12-17",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:cohere:934a65c3ab73",
+      "type": "vendor_news",
+      "providerId": "cohere",
+      "providerName": "Cohere",
+      "title": "How AI amplifies what makes us unique",
+      "url": "https://cohere.com/blog/how-ai-amplifies-what-makes-us-unique",
+      "publishedAt": "2026-12-17",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:cohere:7e836c26e525",
+      "type": "vendor_news",
+      "providerId": "cohere",
+      "providerName": "Cohere",
+      "title": "Air-gapped AI: How it works, security benefits, and limitati…",
+      "url": "https://cohere.com/blog/air-gapped-ai",
+      "publishedAt": "2026-12-16",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:cohere:c8d7392533f6",
+      "type": "vendor_news",
+      "providerId": "cohere",
+      "providerName": "Cohere",
+      "title": "Parse 5.1 — faster, smarter enterprise parsing in 80 languag…",
+      "url": "https://cohere.com/blog/parse-5-1",
+      "publishedAt": "2026-12-16",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:cohere:ef00d2c2eb7a",
+      "type": "vendor_news",
+      "providerId": "cohere",
+      "providerName": "Cohere",
+      "title": "Improving AI productivity: How exceptions reveal opportuniti…",
+      "url": "https://cohere.com/blog/ai-workflow-exceptions",
+      "publishedAt": "2026-12-16",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:fireworks-ai:4e79fbe57e9a",
+      "type": "vendor_news",
+      "providerId": "fireworks-ai",
+      "providerName": "Fireworks AI",
+      "title": "MiniMax M4 brings strong price-performance for professional…",
+      "url": "https://fireworks.ai/blog/minimax-m4-fireworks/",
+      "publishedAt": "2026-12-16",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:fireworks-ai:d3d8f4230022",
+      "type": "vendor_news",
+      "providerId": "fireworks-ai",
+      "providerName": "Fireworks AI",
+      "title": "Stronger protection for API access: IP Allowlist and Workloa…",
+      "url": "https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/",
+      "publishedAt": "2026-12-15",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:jina-ai:00ca98b5c895",
+      "type": "vendor_news",
+      "providerId": "jina-ai",
+      "providerName": "Jina AI (Embeddings / Reader API)",
+      "title": "jina-decision-v1: A General Decision Model That Leads on Sec…",
+      "url": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/",
+      "publishedAt": "2026-12-15",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:openrouter:d0adb4633735",
+      "type": "vendor_news",
+      "providerId": "openrouter",
+      "providerName": "OpenRouter",
+      "title": "Decisions API v1: Decisions and Extractions, one endpoint",
+      "url": "https://openrouter.ai/blog/announcements/decisions-api-v1/",
+      "publishedAt": "2026-12-15",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:openrouter:13efcc78fd5d",
+      "type": "vendor_news",
+      "providerId": "openrouter",
+      "providerName": "OpenRouter",
+      "title": "How to Build an AI 2D Game Generator with Nano Banana 3 and…",
+      "url": "https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/",
+      "publishedAt": "2026-12-14",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:fireworks-ai:df111aa0b6cd",
+      "type": "vendor_news",
+      "providerId": "fireworks-ai",
+      "providerName": "Fireworks AI",
+      "title": "What Zero Data Retention means at Fireworks",
+      "url": "https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks",
+      "publishedAt": "2026-12-11",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:fireworks-ai:0e8bf29cb476",
+      "type": "vendor_news",
+      "providerId": "fireworks-ai",
+      "providerName": "Fireworks AI",
+      "title": "Inkling 2 Small: what to target in post-training",
+      "url": "https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training/",
+      "publishedAt": "2026-12-10",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:fireworks-ai:57a443fbd24b",
+      "type": "vendor_news",
+      "providerId": "fireworks-ai",
+      "providerName": "Fireworks AI",
+      "title": "Hardening our codebase with Forge-cyber-1, a specialized mod…",
+      "url": "https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair/",
+      "publishedAt": "2026-12-10",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:fireworks-ai:c658a7f0f11e",
+      "type": "vendor_news",
+      "providerId": "fireworks-ai",
+      "providerName": "Fireworks AI",
+      "title": "Hy4 flash keeps pace with closed models on well-specified ag…",
+      "url": "https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/",
+      "publishedAt": "2026-12-10",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:openrouter:16cabed439da",
+      "type": "vendor_news",
+      "providerId": "openrouter",
+      "providerName": "OpenRouter",
+      "title": "Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 f…",
+      "url": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/",
+      "publishedAt": "2026-12-10",
+      "observedAt": "2026-12-19"
+    },
+    {
+      "id": "vendor_news:openrouter:1489983b5e6e",
+      "type": "vendor_news",
+      "providerId": "openrouter",
+      "providerName": "OpenRouter",
+      "title": "Subagents: How They Work and When They Save Money",
+      "url": "https://openrouter.ai/blog/tutorials/subagents/",
+      "publishedAt": "2026-12-09",
+      "observedAt": "2026-12-18"
+    },
+    {
+      "id": "vendor_news:openrouter:28e2a19b28e1",
+      "type": "vendor_news",
+      "providerId": "openrouter",
+      "providerName": "OpenRouter",
+      "title": "What Are Claude Skills, and How Do They Work?",
+      "url": "https://openrouter.ai/blog/insights/what-are-claude-skills/",
+      "publishedAt": "2026-12-09",
+      "observedAt": "2026-12-18"
+    }
+  ]
+}

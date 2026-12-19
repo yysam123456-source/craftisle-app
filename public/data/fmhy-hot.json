@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:24:47.504Z",
+  "generatedAt": "2026-12-19T20:40:43.876Z",
   "resources": [
     {
       "id": "artificial-intelligence-00001",
@@ -9,28 +9,28 @@
       "name": "◄◄ Back to Wiki Index",
       "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/index",
       "description": "**",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00002",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Google AI Mode",
-      "url": "https://google.com/aimode",
-      "description": "** - Gemini 4 Hydrogen (No Sign-Up)",
-      "dateAdded": "2026-12-18"
+      "name": "Google AI Studio",
+      "url": "https://aistudio.google.com/app/prompts/new_chat",
+      "description": "** - Gemini 4 Hydrogen / Unlimited / No Sign-Up / [Add Features](https://github.com/Nagi-ovo/voyager) / [Subreddit](https://www.reddit.com/r/Bard/) / [Discord](https://discord.com/invite/gemini)",
+      "dateAdded": "2026-12-19",
+      "githubUrl": "https://github.com/Nagi-ovo/voyager"
     },
     {
       "id": "artificial-intelligence-00003",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Google AI Studio",
-      "url": "https://aistudio.google.com/app/prompts/new_chat",
-      "description": "** - Gemini 4 Hydrogen / Google Sign-Up / [Add Features](https://github.com/Nagi-ovo/voyager) / [Subreddit](https://www.reddit.com/r/Bard/) / [Discord](https://discord.com/invite/gemini)",
-      "dateAdded": "2026-12-18",
-      "githubUrl": "https://github.com/Nagi-ovo/voyager"
+      "name": "Google AI Mode",
+      "url": "https://google.com/aimode",
+      "description": "** - Gemini 4 Hydrogen / Unlimited / No Sign-Up",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00004",
@@ -39,8 +39,8 @@
       "categoryIcon": "📦",
       "name": "Gemini",
       "url": "https://gemini.google.com/",
-      "description": "** - Gemini 4 Hydrogen / Google Sign-Up / [Add Features](https://github.com/Nagi-ovo/voyager) / [Limits](https://support.google.com/gemini/answer/16275805) / [Subreddit](https://www.reddit.com/r/Bard/) / [Discord](https://discord.com/invite/gemini)",
-      "dateAdded": "2026-12-18",
+      "description": "** - Gemini Helium / Gemini Flash / Google Sign-Up / [Add Features](https://github.com/Nagi-ovo/voyager) / [Limits](https://support.google.com/gemini/answer/16275805) / [Subreddit](https://www.reddit.com/r/Bard/) / [Discord](https://discord.com/invite/gemini)",
+      "dateAdded": "2026-12-19",
       "githubUrl": "https://github.com/Nagi-ovo/voyager"
     },
     {
@@ -50,48 +50,48 @@
       "categoryIcon": "📦",
       "name": "Meta AI",
       "url": "https://www.meta.ai/",
-      "description": "** - Muse Spark 1.3 / Muse Glimmer 30B / May Require Meta Account / Unlimited",
-      "dateAdded": "2026-12-18"
+      "description": "** - Muse Spark 1.3 / Muse Glimmer 30B / Meta Sign-Up / Unlimited",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00006",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "DeepSeek",
-      "url": "https://chat.deepseek.com/",
-      "description": "** - DeepSeek 4.1-Flash-1214 / Sign-Up / [Subreddit](https://www.reddit.com/r/DeepSeek/) / [Discord](https://discord.com/invite/Tc7c45Zzu5) / [GitHub](https://github.com/deepseek-ai)",
-      "dateAdded": "2026-12-18"
+      "name": "Qwen Studio",
+      "url": "https://chat.qwen.ai/",
+      "description": "** - Qwen4 Max / Qwen3.8-Max / Agent / Sign-Up / [Subreddit](https://www.reddit.com/r/Qwen_AI/) / [Discord](https://discord.com/invite/CV4E9rpNSD) / [GitHub](https://github.com/QwenLM)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00007",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Qwen Studio",
-      "url": "https://chat.qwen.ai/",
-      "description": "** - Qwen4 Max / Qwen3.8-Max / Agent / Sign-Up / [Subreddit](https://www.reddit.com/r/Qwen_AI/) / [Discord](https://discord.com/invite/CV4E9rpNSD) / [GitHub](https://github.com/QwenLM)",
-      "dateAdded": "2026-12-18"
+      "name": "DeepSeek",
+      "url": "https://chat.deepseek.com/",
+      "description": "** - DeepSeek 4.1-Flash-1214 / Sign-Up / [Subreddit](https://www.reddit.com/r/DeepSeek/) / [Discord](https://discord.com/invite/Tc7c45Zzu5) / [GitHub](https://github.com/deepseek-ai)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00008",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Tencent AI Studio",
-      "url": "https://aistudio.tencent.ai/",
-      "description": "** - Hy4 / Unlimited / Sign-Up",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Ask Brave",
+      "url": "https://search.brave.com/ask",
+      "description": "** - Brave Ask Ai / DeepResearch / No Sign-Up / Unlimited",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00009",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Ask Brave",
-      "url": "https://search.brave.com/ask",
-      "description": "** - Brave Leo",
-      "dateAdded": "2026-12-18"
+      "name": "Tencent AI Studio",
+      "url": "https://aistudio.tencent.ai/",
+      "description": "** - Hy4 / Sign-Up",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00010",
@@ -101,7 +101,7 @@
       "name": "⁠Z.ai",
       "url": "https://chat.z.ai/",
       "description": "GLM 5.3 Flash / Agent / Slides / Sign-Up / [Discord](https://discord.gg/QR7SARHRxK) / [GitHub](https://github.com/zai-org)",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00011",
@@ -111,7 +111,7 @@
       "name": "ChatGPT",
       "url": "https://chatgpt.com/",
       "description": "GPT-5.6 Luna / [Unlimited](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq#how-do-rate-limits-work-on-the-free-tier) / [Add Features](https://github.com/Nagi-ovo/voyager) / [r/OpenAI](https://www.reddit.com/r/OpenAI/) / [r/ChatGPT](https://www.reddit.com/r/ChatGPT/) / [Discord](https://discord.com/invite/openai)",
-      "dateAdded": "2026-12-18",
+      "dateAdded": "2026-12-19",
       "githubUrl": "https://github.com/Nagi-ovo/voyager"
     },
     {
@@ -122,7 +122,7 @@
       "name": "Kimi",
       "url": "https://www.kimi.ai/",
       "description": ", [2](https://www.kimi.com/) - Kimi K2.6 / Slides / Google Login or Phone # Required / [Subreddit](https://www.reddit.com/r/kimi/) / [Discord](https://discord.gg/TYU2fdJykW) / [GitHub](https://github.com/MoonshotAI)",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00013",
@@ -132,7 +132,7 @@
       "name": "⁠LongCat",
       "url": "https://longcat.ai/chat/",
       "description": "LongCat 2.5 / Sign-Up / Unlimited / [X](https://x.com/Meituan_LongCat)",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00014",
@@ -142,7 +142,7 @@
       "name": "⁠MiMo Studio",
       "url": "https://aistudio.xiaomimimo.com/",
       "description": "MiMo-V2.6-Pro / MiMo-V2.6-Flash / Sign-Up",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00015",
@@ -152,7 +152,7 @@
       "name": "MiniMax AI",
       "url": "https://agent.minimax.io/",
       "description": "MiniMax M3.1 Flash / Agent / Sign-Up / [GitHub](https://github.com/MiniMax-AI/)",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00016",
@@ -162,47 +162,47 @@
       "name": "Grok",
       "url": "https://grok.com/",
       "description": "Grok 4.5 / Agent / Traffic-Based / [Rate Display](https://greasyfork.org/en/scripts/558017), [2](https://chromewebstore.google.com/detail/grok-rate-limit-display/fcoijmefliggikpeofhojmkpoooocifk) / [Subreddit](https://www.reddit.com/r/grok/) / [Discord](https://discord.com/invite/kqCc86jM55)",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00017",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Chat Motif",
-      "url": "https://chat.motiftech.io/chat",
-      "description": "Motif 3 / Unlimited",
-      "dateAdded": "2026-12-18"
+      "name": "Microsoft Copilot",
+      "url": "https://copilot.microsoft.com",
+      "description": "MAI / Sign-Up / [Limits](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00018",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Microsoft Copilot",
-      "url": "https://copilot.microsoft.com",
-      "description": "MAI / Sign-Up / [Limits](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas)",
-      "dateAdded": "2026-12-18"
+      "name": "⁠StepFun",
+      "url": "https://studio.stepfun.ai/",
+      "description": "Step 5 / Sign-Up",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00019",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Mistral",
-      "url": "https://chat.mistral.ai",
-      "description": "or [Mistral Studio](https://console.mistral.ai/home) - Mistral Medium 3.5 / [Subreddit](https://www.reddit.com/r/MistralAI/) / [Discord](https://discord.gg/mistralai)",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Inception",
+      "url": "https://chat.inceptionlabs.ai/",
+      "description": "Mercury 3 / No Sign-Up / Unlimited",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00020",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠StepFun",
-      "url": "https://studio.stepfun.ai/",
-      "description": "Step 5",
-      "dateAdded": "2026-12-18"
+      "name": "Mistral",
+      "url": "https://chat.mistral.ai",
+      "description": "or [Mistral Studio](https://console.mistral.ai/home) - Mistral Medium 3.5 / [Subreddit](https://www.reddit.com/r/MistralAI/) / [Discord](https://discord.gg/mistralai)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00021",
@@ -212,7 +212,7 @@
       "name": "Claude",
       "url": "https://claude.ai/",
       "description": "Claude Sonnet 5.5 / Claude Haiku 5.5 / Requires Sign-Up + Sometimes Phone # / [Add Features](https://github.com/Nagi-ovo/voyager) / [Resources](https://awesomeclaude.ai/) / [Learning](https://github.com/ComposioHQ/awesome-claude-skills), [2](https://github.com/BehiSecc/awesome-claude-skills) / [Usage Tracker](https://github.com/lugia19/Claude-Usage-Extension) / [Subreddit](https://www.reddit.com/r/ClaudeAI/) / [Discord](https://discord.com/invite/6PPFFzqPDZ)",
-      "dateAdded": "2026-12-18",
+      "dateAdded": "2026-12-19",
       "githubUrl": "https://github.com/Nagi-ovo/voyager"
     },
     {
@@ -220,30 +220,30 @@
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Ai2 Playground",
-      "url": "https://playground.allenai.org/",
-      "description": "Olmo 3.1 32B Think / No Sign-Up / Unlimited / [Discord](https://discord.gg/NE5xPufNwu)",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Solar",
+      "url": "https://solar-chat.upstage.ai/",
+      "description": ", [2](https://console.upstage.ai/playground/chat) - Solar Pro 4 / No Sign-Up / [Discord](https://discord.com/invite/Cge9FYjV4h)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00023",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Solar",
-      "url": "https://solar-chat.upstage.ai/",
-      "description": ", [2](https://console.upstage.ai/playground/chat) - Solar Pro 4 / No Sign-Up / [Discord](https://discord.com/invite/Cge9FYjV4h)",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Chat Motif",
+      "url": "https://chat.motiftech.io/chat",
+      "description": "Motif 3 / No Sign-Up / Unlimited",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00024",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Inception",
-      "url": "https://chat.inceptionlabs.ai/",
-      "description": "Mercury 3 / Unlimited",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Ai2 Playground",
+      "url": "https://playground.allenai.org/",
+      "description": "Olmo 3.1 32B Think / No Sign-Up / Unlimited / [Discord](https://discord.gg/NE5xPufNwu)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00025",
@@ -253,7 +253,7 @@
       "name": "Awesome AI Web Search",
       "url": "https://github.com/felladrin/awesome-ai-web-search",
       "description": ", [2](https://huggingface.co/spaces/Felladrin/awesome-ai-web-search)** - AI Search Engine Index",
-      "dateAdded": "2026-12-18",
+      "dateAdded": "2026-12-19",
       "githubUrl": "https://github.com/felladrin/awesome-ai-web-search"
     },
     {
@@ -263,8 +263,8 @@
       "categoryIcon": "📦",
       "name": "⁠Together.ai",
       "url": "https://chat.together.ai/",
-      "description": "** - DeepSeek V4.1 Flash 1017 / Kimi K3.1 Pro / GLM 5.3 / Sign-Up / Up To 110 Daily / [Discord](https://discord.gg/9Rk6sSeWEG)",
-      "dateAdded": "2026-12-18"
+      "description": "** - DeepSeek V4.1 Flash 1214/ Kimi K3.1 Pro / GLM 5.3 / Sign-Up / Up To 110 Daily / [Discord](https://discord.gg/9Rk6sSeWEG)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00027",
@@ -274,7 +274,7 @@
       "name": "NVIDIA NIM",
       "url": "https://build.nvidia.com/models",
       "description": "Kimi K3.1 Pro / DeepSeek V4.1 Flash 1017 / Unlimited / No Sign-Up",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00028",
@@ -282,9 +282,9 @@
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
       "name": "Sarvam",
-      "url": "https://dashboard.sarvam.ai/chat",
-      "description": "GLM 5.3 / DeepSeek V4.1 Flash 1017 / Sign-Up",
-      "dateAdded": "2026-12-18"
+      "url": "https://indus.sarvam.ai/token-factory/models",
+      "description": "GLM 5.3 / DeepSeek V4.1 Flash 1214 / Sign-Up",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00029",
@@ -294,7 +294,7 @@
       "name": "⁠Lumo",
       "url": "https://lumo.proton.me/",
       "description": "GLM 5.3 Flash (20 Daily) / Apertus 1.5 70B / Sign-Up / [Reasoning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/better-reasoning.md)",
-      "dateAdded": "2026-12-18",
+      "dateAdded": "2026-12-19",
       "githubUrl": "https://github.com/fmhy/edit"
     },
     {
@@ -305,7 +305,7 @@
       "name": "⁠ISH",
       "url": "https://ish.chat/",
       "description": "DeepSeek V4 Flash 0731 / GLM 5.3 Flash / 50K Tokens Daily / [Subreddit](https://www.reddit.com/r/Ishchat/) / [Discord](https://discord.gg/cwDTVKyKJz)",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00031",
@@ -314,203 +314,202 @@
       "categoryIcon": "📦",
       "name": "Arena",
       "url": "https://arena.ai/text/direct",
-      "description": "Multiple Models / Agent / Sign-Up / [Limits](https://help.arena.ai/articles/5476762589-credit-sytem) / [X](https://x.com/arena) / [Discord](https://discord.com/invite/lmarena)",
-      "dateAdded": "2026-12-18"
+      "description": "/ [Web Seach](https://arena.ai/search/direct) - Multiple Models / Agent / Sign-Up / [Limits](https://help.arena.ai/articles/5476762589-credit-sytem) / [X](https://x.com/arena) / [Discord](https://discord.com/invite/lmarena)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00032",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Ecosia AI",
-      "url": "https://www.ecosia.org/ai-chat",
-      "description": "Mistral Small 4 / Mistral Small 3.2 / Unlimited",
-      "dateAdded": "2026-12-18"
+      "name": "Perplexity",
+      "url": "https://www.perplexity.ai/",
+      "description": "Multiple Models / [Enhancements](https://www.cplx.app/) / [Discord](https://discord.com/invite/perplexity-ai)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00033",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "AI Assistant",
-      "url": "https://aiassistantbot.pages.dev/",
-      "description": "GLM 4.7 / gpt-oss-120b / No Sign-Up",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Ecosia AI",
+      "url": "https://www.ecosia.org/ai-chat",
+      "description": "Mistral Small 4 / Mistral Small 3.2 / Unlimited",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00034",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Apertus",
-      "url": "https://publicai.co/chat",
-      "description": ", [2](https://chat.publicai.co/) - Apertus 1.5 8B (No Sign-Up) / Apertus 1.5 70B (Sign-Up)",
-      "dateAdded": "2026-12-18"
+      "name": "AI Assistant",
+      "url": "https://aiassistantbot.pages.dev/",
+      "description": "GLM 4.7 / gpt-oss-120b / No Sign-Up",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00035",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Sakana Chat",
-      "url": "https://chat.sakana.ai/",
-      "description": "Multiple Models",
-      "dateAdded": "2026-12-18"
+      "name": "Apertus",
+      "url": "https://publicai.co/chat",
+      "description": ", [2](https://chat.publicai.co/) - Apertus 1.5 8B (No Sign-Up) / Apertus 1.5 70B (Sign-Up)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00036",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Perplexity",
-      "url": "https://www.perplexity.ai/",
-      "description": "Multiple Models / [Enhancements](https://www.cplx.app/) / [Discord](https://discord.com/invite/perplexity-ai)",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Sakana Chat",
+      "url": "https://chat.sakana.ai/",
+      "description": "Multiple Models /Namazu (No Sign-Up) and Fugu Max 1.0 (Sign-Up)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00037",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Exa",
-      "url": "https://exa.ai/search",
-      "description": "Multiple Models",
-      "dateAdded": "2026-12-18"
+      "name": "TextFX",
+      "url": "https://textfx.withgoogle.com/",
+      "description": "** / [GitHub](https://github.com/google/generative-ai-docs/tree/main/demos/palm/web/textfx), [NeverWrite](https://neverwrite.app/) / [GitHub](https://github.com/jsgrrchg/NeverWrite), [ToolBaz](https://toolbaz.com/) or [Rytr](https://rytr.me/) - AI Creative Writing Tools",
+      "dateAdded": "2026-12-19",
+      "githubUrl": "https://github.com/google/generative-ai-docs"
     },
     {
       "id": "artificial-intelligence-00038",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Vane",
-      "url": "https://github.com/ItzCrazyKns/Vane",
-      "description": "Multiple Models / Self-Hosted / [Discord](https://discord.gg/26aArMy8tT)",
-      "dateAdded": "2026-12-18",
-      "githubUrl": "https://github.com/ItzCrazyKns/Vane"
+      "name": "Learn About",
+      "url": "https://learning.google.com/experiments/learn-about",
+      "description": "or [Learning Coach](https://gemini.google.com/gem/learning-coach) - Google's Educational Search AIs",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00039",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "TextFX",
-      "url": "https://textfx.withgoogle.com/",
-      "description": "** / [GitHub](https://github.com/google/generative-ai-docs/tree/main/demos/palm/web/textfx), [NeverWrite](https://neverwrite.app/) / [GitHub](https://github.com/jsgrrchg/NeverWrite), [ToolBaz](https://toolbaz.com/) or [Rytr](https://rytr.me/) - AI Creative Writing Tools",
-      "dateAdded": "2026-12-18",
-      "githubUrl": "https://github.com/google/generative-ai-docs"
+      "name": "⁠Sci-Bot",
+      "url": "https://sci-bot.ru/",
+      "description": "Sci-Hub Research Chatbot",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00040",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Learn About",
-      "url": "https://learning.google.com/experiments/learn-about",
-      "description": "or [Learning Coach](https://gemini.google.com/gem/learning-coach) - Google's Educational Search AIs",
-      "dateAdded": "2026-12-18"
+      "name": "Alphaxiv",
+      "url": "https://www.alphaxiv.org/",
+      "description": "Research Chatbot",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00041",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Sci-Bot",
-      "url": "https://sci-bot.ru/",
-      "description": "Sci-Hub Research Chatbot",
-      "dateAdded": "2026-12-18"
+      "name": "⁠Exa",
+      "url": "https://exa.ai/search",
+      "description": "Research Chatbot",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00042",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Alphaxiv",
-      "url": "https://www.alphaxiv.org/",
+      "name": "⁠Bohrium",
+      "url": "https://www.bohrium.com/",
       "description": "Research Chatbot",
-      "dateAdded": "2026-12-18"
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00043",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "⁠Bohrium",
-      "url": "https://www.bohrium.com/",
-      "description": "Research Chatbot",
-      "dateAdded": "2026-12-18"
+      "name": "SciSpace",
+      "url": "https://scispace.com/",
+      "description": "Research Chatbot / [Discord](https://discord.com/invite/cR3r8wP92C)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00044",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "SciSpace",
-      "url": "https://scispace.com/",
-      "description": "Research Chatbot / [Discord](https://discord.com/invite/cR3r8wP92C)",
-      "dateAdded": "2026-12-18"
+      "name": "Scinito",
+      "url": "https://ekb.scinito.ai/ai/chat",
+      "description": "Research Chatbot",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00045",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Scinito",
-      "url": "https://ekb.scinito.ai/ai/chat",
-      "description": "Research Chatbot",
-      "dateAdded": "2026-12-18"
+      "name": "Elicit",
+      "url": "https://elicit.com/",
+      "description": "Research Chatbot / [GitHub](https://github.com/elicit)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00046",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Elicit",
-      "url": "https://elicit.com/",
-      "description": "Research Chatbot / [GitHub](https://github.com/elicit)",
-      "dateAdded": "2026-12-18"
+      "name": "Gemini Notebook",
+      "url": "https://notebooklm.google.com/",
+      "description": "Document Chatbot / Note-Taking / Slides / [Anki Export](https://chromewebstore.google.com/detail/ankinlm/ecoealfdeebafjpmhjdlbdgpgegjeaem) / [Subreddit](https://www.reddit.com/r/notebooklm/) / [Discord](https://discord.gg/gemininotebook)",
+      "dateAdded": "2026-12-19"
     },
     {
       "id": "artificial-intelligence-00047",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Gemini Notebook",
-      "url": "https://notebooklm.google.com/",
-      "description": "Document Chatbot / Note-Taking / Slides / [Anki Export](https://chromewebstore.google.com/detail/ankinlm/ecoealfdeebafjpmhjdlbdgpgegjeaem) / [Subreddit](https://www.reddit.com/r/notebooklm/) / [Discord](https://discord.gg/gemininotebook)",
-      "dateAdded": "2026-12-18"
+      "name": "PrivateGPT",
+      "url": "https://privategpt.dev/",
+      "description": "Document Chatbot / Note-Taking / [Discord](https://discord.com/invite/bK6mRVpErU) / [GitHub](https://github.com/zylon-ai/private-gpt)",
+      "dateAdded": "2026-12-19",
+      "githubUrl": "https://github.com/zylon-ai/private-gpt"
     },
     {
       "id": "artificial-intelligence-00048",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "PrivateGPT",
-      "url": "https://privategpt.dev/",
-      "description": "Document Chatbot / Note-Taking / [Discord](https://discord.com/invite/bK6mRVpErU) / [GitHub](https://github.com/zylon-ai/private-gpt)",
-      "dateAdded": "2026-12-18",
-      "githubUrl": "https://github.com/zylon-ai/private-gpt"
+      "name": "Onyx",
+      "url": "https://www.onyx.app/",
+      "description": "Document Chatbot / Note-Taking / [Discord](https://discord.com/invite/jDnRGhWhg4) / [GitHub](https://github.com/onyx-dot-app/onyx)",
+      "dateAdded": "2026-12-19",
+      "githubUrl": "https://github.com/onyx-dot-app/onyx"
     },
     {
       "id": "artificial-intelligence-00049",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "Onyx",
-      "url": "https://www.onyx.app/",
-      "description": "Document Chatbot / Note-Taking / [Discord](https://discord.com/invite/jDnRGhWhg4) / [GitHub](https://github.com/onyx-dot-app/onyx)",
-      "dateAdded": "2026-12-18",
-      "githubUrl": "https://github.com/onyx-dot-app/onyx"
+      "name": "DocsGPT",
+      "url": "https://www.docsgpt.cloud/",
+      "description": "Document Chatbot / Note-Taking / [Discord](https://discord.com/invite/n5BX8dh8rU) / [GitHub](https://github.com/arc53/DocsGPT)",
+      "dateAdded": "2026-12-19",
+      "githubUrl": "https://github.com/arc53/DocsGPT"
     },
     {
       "id": "artificial-intelligence-00050",
       "category": "Artificial-Intelligence",
       "categoryName": "Artificial Intelligence",
       "categoryIcon": "📦",
-      "name": "DocsGPT",
-      "url": "https://www.docsgpt.cloud/",
-      "description": "Document Chatbot / Note-Taking / [Discord](https://discord.com/invite/n5BX8dh8rU) / [GitHub](https://github.com/arc53/DocsGPT)",
-      "dateAdded": "2026-12-18",
-      "githubUrl": "https://github.com/arc53/DocsGPT"
+      "name": "⁠Anara",
+      "url": "https://anara.com/",
+      "description": "Document Chatbot",
+      "dateAdded": "2026-12-19"
     }
   ]
 }

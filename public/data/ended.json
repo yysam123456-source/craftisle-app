@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Hetzner Inference API",
+    "ended": "2026-12-08",
+    "details": "Hetzner announced that its free Inference Experiment ends on 8 December 2026.",
+    "description": "Hetzner (a major EU cloud/hosting company) runs an experimental, OpenAI-compatible inference API launched in July 2026. It is free of charge while experimental and serves Qwen3.6 35B A3B and Qwen3.8 27B (262K context, text and image) on EU servers. You sign in with a regular Hetzner account, which needs full billing details; several users report that a credit card was requested at account creation (Hetzner may ask for a card or ID to verify new accounts), although inference itself is not billed. Limits: 10 requests and 4M input / 100K output tokens per minute per key. No SLA.",
+    "website": "https://experiments.hetzner.com/inference"
+  },
+  {
+    "name": "Arli AI",
+    "ended": "2026-11-28",
+    "details": "The pricing page now starts at $15/month with no free plan.",
+    "description": "An OpenAI-compatible inference service for open models and their fine-tunes, on flat monthly plans. The $0 Free plan gives access only to Qwen3.5-27B-Derestricted, one request at a time, with at most 12K context tokens. (Details partly based on third-party sources; check the provider's own page before relying on it.)",
+    "website": "https://www.arliai.com/pricing"
+  },
+  {
+    "name": "Inferaft",
+    "ended": "2026-11-26",
+    "details": "The launch grant of 3M free GLM 5.3 Flash tokens has ended; the official pricing page now says there is no free tier and every model needs a plan.",
+    "description": "",
+    "website": ""
+  },
+  {
+    "name": "IteraCompute",
+    "ended": "2026-11-25",
+    "details": "The free promotion has ended: the official page now says so, and Qwen3.8-27B has been retired.",
+    "description": "IteraCompute is an OpenAI-compatible inference API (tool calling, streaming) running a self-hosted Qwen3.8 27B. As a promotion it gives up to 30M tokens per month per account, 8,192 output tokens per request and 160K tokens per minute, with no credit card (email or Google sign-in). The promotion ends at 00:00 Pacific Time on November 24, 2026, and the company says future free access for users who have not recharged is not guaranteed, so treat it as a time-limited trial. Shared capacity may queue and has no SLA; the rest of its catalog is paid.",
+    "website": "https://iteracompute.com/free/"
+  },
+  {
+    "name": "Ollama Cloud",
+    "ended": "2026-11-21",
+    "details": "",
+    "description": "Ollama's hosted API for running large open models without a GPU, using the same Ollama CLI and API. Since early November 2026 the plans are pay-as-you-go ($0 subscription, billed per token), Pro ($20/month) and Max ($100/month); the only cloud model labelled free is Reflection's Beam (beam:cloud, 1M context).",
+    "website": "https://ollama.com/cloud"
+  },
+  {
+    "name": "Mistral (La Plateforme)",
+    "ended": "2026-11-21",
+    "details": "",
+    "description": "Mistral Experiment plan. Requires opting into data training and phone verification.",
+    "website": "https://console.mistral.ai/"
+  },
+  {
+    "name": "LLM7.io",
+    "ended": "2026-11-21",
+    "details": "",
+    "description": "Zero-friction free text-generation API — usable with no signup at all at a base rate, or get a free email-based token for a much higher limit. OpenAI-compatible endpoint with a wide model selection including DeepSeek-R1, Qwen, and Llama.",
+    "website": "https://llm7.io"
+  },
+  {
+    "name": "Onomeo",
+    "ended": "2026-11-04",
+    "details": "Onomeo's model catalog (onomeo.com/models, Nov 4, 2026) lists only paid models and shows the free-chat, free-code and free-vision models as removed. Earned rewards now only apply in its web chat. 15 models moved to 'no longer free'.",
+    "description": "Onomeo is an OpenAI-compatible API gateway and web chat with one key for about 17 models. Until late October 2026 it offered free API models (free-chat, free-code, free-vision) with 30 calls every 5 hours; in early November they were removed and every API model is now paid. Earned rewards still apply to selected models in its web chat only. Kept listed for reference in case free models come back.",
+    "website": "https://onomeo.com"
+  },
+  {
+    "name": "Nebius (Token Factory)",
+    "ended": "2026-11-04",
+    "details": "Nebius Token Factory now requires a bank card to finish onboarding and its billing documentation no longer mentions a sign-up trial credit (only promo codes and the Nebius Builder Program, by application). Reported by a visitor on Oct 15, 2026.",
+    "description": "Efficient AI inference studio. Access a wide range of open-source models with low latency and cost-effective pricing.",
+    "website": "https://tokenfactory.nebius.com/"
+  },
+  {
+    "name": "AI21 Labs",
+    "ended": "2026-11-04",
+    "details": "AI21 officially sunset the Jamba API, AI21 Maestro API and File Library on August 9, 2026 (docs.ai21.com/august-deprecation-notice). The $10 trial credit no longer gives API access to Jamba.",
+    "description": "Creators of the Jamba model family, the world's first production-grade Mamba-based LLMs. Offers massive context windows with high throughput. $10 free credits for new users.",
+    "website": "https://docs.ai21.com/"
+  },
+  {
+    "name": "Yi AI",
+    "ended": "2026-10-21",
+    "details": "01.AI ended its self-serve API on Sep 3, 2026; the API now returns model_service_closed (checked Oct 21 2026).",
+    "description": "01.AI's Yi models (Yi-Large and others) were offered through the 01.AI / Lingyiwanwu API platform. 01.AI shut the self-serve API down: sign-ups and top-ups stopped on August 3, 2026, API calls ended on September 3, 2026, and refunds are open until December 3, 2026. The API now answers \"Model service has been discontinued\". Yi open weights remain on Hugging Face for local use.",
+    "website": "https://www.01.ai/"
+  },
+  {
+    "name": "Venice.ai",
+    "ended": "2026-10-13",
+    "details": "Venice's Free plan only includes 'API access (pay with credits)'; API credits come from purchases, DIEM staking or the Pro upgrade. Source: venice.ai/pricing, docs.venice.ai/overview/pricing (Oct 2026).",
+    "description": "Privacy-first AI inference. Venice guarantees 100% privacy with no data logging, running open weights models on decentralized GPU nodes.",
+    "website": "https://venice.ai/"
+  },
+  {
+    "name": "Together.AI",
+    "ended": "2026-10-13",
+    "details": "Together AI requires a minimum $15 credit purchase before any API use (even for $0 models) and states it 'does not currently offer free trials'. Source: docs.together.ai/docs/billing (Oct 2026).",
+    "description": "Together AI provides free access (once you add a $5 min deposit) to select research models plus paid access to Llama 4, DeepSeek, and 100+ open models. The platform specializes in high-performance inference and fine-tuning.",
+    "website": "https://together.ai/"
+  },
+  {
+    "name": "SambaNova Cloud",
+    "ended": "2026-10-13",
+    "details": "SambaNova Cloud's Free plan now says 'Add a payment method and purchase credits to run your first requests' — no more $5 sign-up credit. Source: cloud.sambanova.ai/plans (Oct 2026).",
+    "description": "SambaNova Cloud delivers the world's fastest inference for open-source models like Llama 3.1 405B and Qwen 2.5, powered by the purpose-built SN40L Reconfigurable Dataflow Unit (RDU). It offers lightning-fast speed and a generous free credit for new users.",
+    "website": "https://cloud.sambanova.ai/"
+  },
+  {
+    "name": "Inference.net",
+    "ended": "2026-10-13",
+    "details": "Inference.net is now pay-as-you-go only (billed per token); no free credits or free models on the official pricing page (Oct 2026). Previously listed models are no longer in its catalog.",
+    "description": "Decentralized GPU network offering free inference for open-source models. Built on distributed compute, providing reliable access to Llama, DeepSeek, and other models at no cost.",
+    "website": "https://inference.net/"
+  },
+  {
+    "name": "Hugging Face Inference",
+    "ended": "2026-10-13",
+    "details": "Free accounts no longer include Inference Providers credits: official pricing table lists 'Free Users | Monthly credits: None | credits purchase required'. PRO ($2/month credit) or prepaid credits needed. Source: huggingface.co/docs/inference-providers/pricing (Oct 2026).",
+    "description": "The Hugging Face Serverless Inference API allows you to access over 100,000 publicly available machine learning models. It is designed for prototyping and testing, allowing you to run inference on models without managing infrastructure. While not for heavy production, it offers a generous free tier for experimentation.",
+    "website": "https://huggingface.co/inference-api/serverless"
+  },
+  {
+    "name": "Grok (xAI)",
+    "ended": "2026-10-13",
+    "details": "xAI's API docs and model pages list per-token pricing only; the old $25/month beta credit is gone and the quickstart says to load credits before use. Source: docs.x.ai (Oct 2026).",
+    "description": "xAI's Grok models with a generous free API tier: $25/month in free credits that renew monthly. Access Grok-2 and Grok-2 Mini through an OpenAI-compatible API. Strong reasoning and real-time knowledge.",
+    "website": "https://console.x.ai/"
+  },
+  {
+    "name": "DeepSeek",
+    "ended": "2026-10-13",
+    "details": "DeepSeek's official pricing page lists pay-as-you-go prices only, with no sign-up token grant; legacy model names deepseek-chat / deepseek-reasoner were discontinued on 2026-07-24. Source: api-docs.deepseek.com (Oct 2026).",
+    "description": "Creators of DeepSeek-V3 and DeepSeek-R1, breakthrough open-source reasoning models. New users receive 10M free tokens. API is OpenAI-compatible with extremely competitive pricing after credits.",
+    "website": "https://platform.deepseek.com/"
+  },
+  {
+    "name": "DeepInfra",
+    "ended": "2026-10-13",
+    "details": "DeepInfra: 'You have to add a card or pre-pay or you won't be able to use our services.' No sign-up credit is offered on the official pricing page (Oct 2026).",
+    "description": "Cost-effective inference platform with $5 free credits on signup. Hosts 40+ open-source models with OpenAI-compatible API. Known for reliable uptime and competitive pricing after credits.",
+    "website": "https://deepinfra.com/"
+  },
+  {
+    "name": "Glhf.chat",
+    "ended": "2026-08-19",
+    "details": "Rebranded to Synthetic (synthetic.new) in June 2026, which has no free tier. The legacy glhf.chat domain now returns a persistent Cloudflare 522 error.",
+    "description": "DISCONTINUED: Glhf.chat rebranded to Synthetic (synthetic.new) on 2026-06-07. Synthetic's current pricing has no free tier ($30/month subscription or usage-based only). The legacy glhf.chat domain itself now returns a persistent Cloudflare 522 (origin unreachable). Original listing: free serverless inference for open-source models via an OpenAI-compatible API.",
+    "website": "https://glhf.chat/"
+  },
+  {
+    "name": "Nscale",
+    "ended": "Before Aug 2026 / date n/a",
+    "details": "",
+    "description": "Nscale is a GPU cloud with a serverless, pay-per-token inference API. Getting started now means adding at least $5 of credit by card; Nscale only says early users may be eligible for free credits. There is no general free tier.",
+    "website": "https://www.nscale.com/product/inference"
+  },
+  {
+    "name": "Lepton AI",
+    "ended": "Before Aug 2026 / date n/a",
+    "details": "",
+    "description": "DISCONTINUED: Lepton AI was acquired by NVIDIA in 2025 and absorbed into NVIDIA DGX Cloud Lepton, a GPU marketplace, not the same developer API product described below anymore. The API endpoint no longer resolves. Kept here for reference; consider NVIDIA NIM instead. Original listing: A developer-centric platform for building AI apps. Run simple, standard APIs for open source models like Llama, Mistral, and Stable Diffusion with auto-scaling.",
+    "website": "https://www.lepton.ai/"
+  },
+  {
+    "name": "Kluster.ai",
+    "ended": "Before Aug 2026 / date n/a",
+    "details": "",
+    "description": "DISCONTINUED: kluster.ai shut down its API in 2026 and the team moved into AI video creation under a new company, MITO. The kluster.ai website now just shows a farewell notice. The API endpoint no longer resolves. Kept here for reference only. Original listing: Free batch inference API for LLMs. Optimized for high-throughput batch processing with support for Llama, Mistral, DeepSeek and more. Perfect for bulk text processing at zero cost.",
+    "website": "https://kluster.ai/"
+  },
+  {
+    "name": "GitHub Models",
+    "ended": "Before Aug 2026 / date n/a",
+    "details": "",
+    "description": "Free access to GPT-4o, Llama, Mistral and more through GitHub's model marketplace. Requires a GitHub account. Limits vary by Copilot tier.",
+    "website": "https://github.com/marketplace/models"
+  },
+  {
+    "name": "Coze",
+    "ended": "Before Aug 2026 / date n/a",
+    "details": "",
+    "description": "ByteDance's platform for building AI bots and agents, with an API to call the bots you build. Its pricing and model pages could not be verified in November 2026, so the listed models (GPT-4o, Gemini 1.5 Pro) are probably out of date. Check coze.com before relying on it.",
+    "website": "https://www.coze.com/"
+  },
+  {
+    "name": "Chutes.ai",
+    "ended": "Before Aug 2026 / date n/a",
+    "details": "",
+    "description": "Free GPU-powered inference for open-source models. Chutes runs models on donated and idle GPU capacity, offering truly free access to models like Llama 3.1, DeepSeek, and more.",
+    "website": "https://chutes.ai/"
+  }
+]

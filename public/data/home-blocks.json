@@ -1,13 +1,26 @@
 {
-  "lastUpdated": "2026-12-18T21:24:29.291Z",
-  "totalResources": 19587,
+  "lastUpdated": "2026-12-19T20:40:55.802Z",
+  "totalResources": 19588,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/18/2026)",
+      "subtitle": "Top tools by GitHub stars (12/19/2026)",
       "type": "resource-list",
       "resources": [
+        {
+          "id": "ph-1363308",
+          "name": "Ateve",
+          "description": "Search built for AI Agents for a fraction of the cost of Exa",
+          "url": "https://www.producthunt.com/r/FB3QWCCWGF7LAO?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
         {
           "id": "ph-1344231",
           "name": "Buffy by Freebuff",
@@ -91,19 +104,6 @@
           "name": "own.page 2.0",
           "description": "Paste one link. AI builds your bento link in bio",
           "url": "https://www.producthunt.com/r/AO6UXDQ3KE3FL5?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "ph-1332042",
-          "name": "Rook for Agent Assurance",
-          "description": "Test your AI agents across workflows, tools and actions",
-          "url": "https://www.producthunt.com/r/XVJLYEV7VRNYC7?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -1033,10 +1033,10 @@
           "tags": []
         },
         {
-          "id": "ph-1331908",
-          "name": "Voice Cursor",
-          "description": "Speak to your computer. It handles the rest",
-          "url": "https://www.producthunt.com/r/LSZGQIHIANAIL3?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "ph-1332042",
+          "name": "Rook for Agent Assurance",
+          "description": "Test your AI agents across workflows, tools and actions",
+          "url": "https://www.producthunt.com/r/XVJLYEV7VRNYC7?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -1046,10 +1046,10 @@
           "tags": []
         },
         {
-          "id": "ph-1323002",
-          "name": "Rankhog",
-          "description": "Get customers from Reddit on autopilot",
-          "url": "https://www.producthunt.com/r/HVFQNHONLRBAJZ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "id": "ph-1331908",
+          "name": "Voice Cursor",
+          "description": "Speak to your computer. It handles the rest",
+          "url": "https://www.producthunt.com/r/LSZGQIHIANAIL3?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,

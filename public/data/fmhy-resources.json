@@ -6,7 +6,7 @@
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 347,
+      "count": 349,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3629,6 +3629,28 @@
           "url": "https://www.producthunt.com/r/FB3QWCCWGF7LAO?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "description": "Search built for AI Agents for a fraction of the cost of Exa",
           "dateAdded": "2026-12-18",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1355591",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Agentcall",
+          "url": "https://www.producthunt.com/r/W36JT3JUS2R5LE?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Your AI agents join meetings and speak 90+ languages",
+          "dateAdded": "2026-12-19",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1368533",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Revolte 2.0",
+          "url": "https://www.producthunt.com/r/JRWSE26L5I6KEJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Your always-on software factory. You approve what ships.",
+          "dateAdded": "2026-12-19",
           "source": "producthunt"
         }
       ]

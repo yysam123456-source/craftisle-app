@@ -1,0 +1,25 @@
+{
+  "fetchedAt": "2026-12-17T00:00:00.000Z",
+  "lastVerified": "2026-12-10",
+  "sourceUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+  "sources": {
+    "providers": "https://raw.githubusercontent.com/RitOnchain/awesome-free-ai-apis/main/data/providers.json",
+    "models": "https://raw.githubusercontent.com/RitOnchain/awesome-free-ai-apis/main/data/models.json",
+    "ended": "https://raw.githubusercontent.com/RitOnchain/awesome-free-ai-apis/main/data/ended.json"
+  },
+  "license": {
+    "code": "MIT",
+    "data": "CC BY 4.0",
+    "attribution": "Awesome Free AI APIs by @RitOnchain - https://github.com/RitOnchain/awesome-free-ai-apis"
+  },
+  "counts": {
+    "providers": 89,
+    "models": 504,
+    "ended": 26
+  },
+  "graveyard": {
+    "count": 26,
+    "latestEnded": "2026-12-08"
+  },
+  "_generated": "scripts/sync-free-ai-apis.mjs — do not edit by hand"
+}
