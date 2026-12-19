@@ -8,6 +8,7 @@ import { ThemeProvider } from "next-themes";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@/components/analytics";
+import { WebVitalsReporter } from "@/components/analytics/web-vitals-reporter";
 import CookieConsent from "@/components/cookie-consent";
 import ModalProvider from "@/components/modals/providers";
 import { ServiceWorkerRegistration } from "@/components/sw-registration";
@@ -116,6 +117,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
               <ModalProvider>{children}</ModalProvider>
             </FileStoreProvider>
             <Analytics />
+            <WebVitalsReporter />
             <Toaster richColors closeButton />
             {/* Dynamic ad loading via centralized config */}
             <AdLoader />

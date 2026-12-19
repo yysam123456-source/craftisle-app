@@ -75,3 +75,32 @@ export function trackBlogView(slug: string, title: string) {
     title,
   });
 }
+
+/**
+ * GA4 key events (2026-12-19). Each fires exactly once per user action from a
+ * real UI handler. All carry the two custom dimensions registered in GA4:
+ * `page_type` (directory/tool/blog/game/pdf) and `tool_slug`.
+ * trackEvent is consent-gated: gtag() only exists after cookie consent, so
+ * these are safe no-ops until consent is granted.
+ */
+export type GAPageType = "directory" | "tool" | "blog" | "game" | "pdf";
+
+/** A tool produced/downloaded a result — fire once per successful generation. */
+export function trackToolUse(toolSlug: string, pageType: GAPageType = "tool") {
+  trackEvent("tool_use", { tool_slug: toolSlug, page_type: pageType });
+}
+
+/** A game was started — fire once when the user presses START/PLAY. */
+export function trackGameStart(gameSlug: string) {
+  trackEvent("game_start", { tool_slug: gameSlug, page_type: "game" });
+}
+
+/** A result was copied to clipboard — fire once per explicit copy action. */
+export function trackCopyResult(toolSlug: string, pageType: GAPageType = "tool") {
+  trackEvent("copy_result", { tool_slug: toolSlug, page_type: pageType });
+}
+
+/** An outbound link was clicked — fire once per external navigation. */
+export function trackOutboundClick(url: string, sourcePage: string, pageType: GAPageType = "directory") {
+  trackEvent("outbound_click", { tool_slug: sourcePage, page_type: pageType, url });
+}

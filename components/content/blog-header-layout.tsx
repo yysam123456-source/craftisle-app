@@ -15,6 +15,15 @@ export function BlogHeaderLayout() {
   const { slug } = useParams() as { slug?: string };
   const data = BLOG_CATEGORIES.find((category) => category.slug === slug);
 
+  // SEO 2026-12-19: this layout wraps every /blog/* route. Only the category
+  // pages (/blog/category/[slug]) render NO heading of their own, so the header
+  // heading must stay an <h1> there. Every other route (blog index, review/tool/
+  // how-to lists and their [slug] detail pages) renders its own <h1>; keeping a
+  // layout <h1> produced two H1s per page. Render a <div> for those routes so
+  // each page has exactly one H1, while category pages keep theirs.
+  const isCategoryPage = Boolean(data);
+  const HeadingTag = isCategoryPage ? "h1" : "div";
+
   const closeDrawer = () => {
     setOpen(false);
   };
@@ -23,9 +32,9 @@ export function BlogHeaderLayout() {
     <>
       <MaxWidthWrapper className="py-6 md:pb-8 md:pt-10">
         <div className="max-w-screen-sm">
-          <h1 className="font-heading text-3xl md:text-4xl">
+          <HeadingTag className="font-heading text-3xl md:text-4xl">
             {data?.title || "Blog"}
-          </h1>
+          </HeadingTag>
           <p className="mt-3.5 text-base text-muted-foreground md:text-lg">
             {data?.description ||
               "Latest news and updates from Next SaaS Starter."}

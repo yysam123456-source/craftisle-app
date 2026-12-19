@@ -19,6 +19,7 @@ import { ScenarioGlassCards } from "@/components/directory/home/scenario-cards";
 import { ByUseCase } from "@/components/directory/home/by-use-case";
 import { FreeGiveaways } from "@/components/directory/home/free-giveaways";
 import { DirectoryFAQ } from "@/components/directory/DirectoryFAQ";
+import { AlternativesAzIndex } from "@/components/directory/home/alternatives-az-index";
 import { readFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -334,6 +335,9 @@ export default async function ResourcesPage() {
           </div>
         </div>
       </section>
+
+      {/* ===== A–Z internal-link hub (SEO 2026-12-19, A-02) ===== */}
+      <AlternativesAzIndex />
 
       {/* ===== 8. FAQ Section (SEO optimization) ===== */}
       <DirectoryFAQ />

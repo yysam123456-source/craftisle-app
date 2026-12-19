@@ -931,8 +931,19 @@ export async function generateMetadata(props: ComparePageProps): Promise<Metadat
 
   const { paidTool, alt } = data;
 
+  // SEO 2026-12-19: title≤60. Generic template puts these two over 60 chars
+  // once the root " | Craftisle" suffix is added. Pin shorter titles by slug
+  // pair (verified zero-click pages), leaving all other comparisons untouched.
+  const compareTitleOverrides: Record<string, string> = {
+    "roam-research/logseq": "Roam Research vs Logseq: Which Wins in 2026?",
+    "obsidian-premium/obsidian-free": "Obsidian Premium vs Free: Which Is Better?",
+  };
+  const title =
+    compareTitleOverrides[`${slugA}/${slugB}`] ??
+    `${paidTool.name} vs ${alt.name}: Which is Better in 2026?`;
+
   return {
-    title: `${paidTool.name} vs ${alt.name}: Which is Better in 2026?`,
+    title,
     description: `Compare ${paidTool.name} and ${alt.name}. ${(alt.reason || "").slice(0, 150)}`,
     alternates: {
       canonical: `https://craftisle.com/directory/compare/${slugA}/${slugB}`,

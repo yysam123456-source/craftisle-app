@@ -26,6 +26,8 @@ const PLAUSIBLE_REVIEW_ID = "awesome-selfhosted--plausible-analytics";
 const POKEAPI_REVIEW_ID = "public-apis--pokeapi";
 // GSC 2026-12-18：gitlab review 被 X vs gitlab ci 自动拼词污染（svelte/vitest/jest/bootstrap…），25 imp/pos1.3/0 clk
 const GITLAB_REVIEW_ID = "free-for-dev--gitlab";
+// GSC 2026-12-19：netlify review title 64 字符（>60 会被 SERP 截断），压到 ≤48 主体。
+const NETLIFY_REVIEW_ID = "free-for-dev--netlify";
 
 // ── Types ──────────────────────────────────────────
 interface ReviewData {
@@ -139,13 +141,17 @@ export async function generateMetadata({
   const isPlausible = review.resourceId === PLAUSIBLE_REVIEW_ID;
   const isPokeapi = review.resourceId === POKEAPI_REVIEW_ID;
   const isGitlab = review.resourceId === GITLAB_REVIEW_ID;
+  // SEO 2026-12-19 (title≤60): root template appends " | Craftisle" (12 chars),
+  // so each body must stay ≤48 chars. Kept primary keywords; trimmed filler.
   const title = isPlausible
-    ? "Plausible Analytics Review 2026 — Privacy-First Web Analytics, Pricing & Alternatives"
+    ? "Plausible Analytics Review: Pricing & Privacy"
     : isPokeapi
-      ? "PokéAPI — Free Pokémon REST API, No Auth Required (REST + GraphQL)"
+      ? "PokéAPI Review 2026 — Free Pokémon REST API"
       : isGitlab
-        ? "GitLab Free Tier 2026 — DevOps Platform, CI/CD & Pricing Explained"
-        : `${review.resourceName} Review 2026 — Pros, Cons & Best Alternatives`;
+        ? "GitLab Free Tier 2026 — CI/CD, Pricing & Limits"
+        : review.resourceId === NETLIFY_REVIEW_ID
+          ? "Netlify Review 2026 — Pros, Cons & Alternatives"
+          : `${review.resourceName} Review 2026 — Pros, Cons & Best Alternatives`;
   const description = isPlausible
     ? "Plausible Analytics is a privacy-first web analytics platform: lightweight (<1KB script), GDPR/CCPA compliant, and a free Google Analytics alternative. See pricing, self-hosting, and real limits."
     : isPokeapi
@@ -259,7 +265,9 @@ export default async function ReviewArticlePage({
                 {review.resourceName} Review
               </h1>
               <p className="mt-3 text-lg text-muted-foreground">
-                Complete analysis — features, pros & cons, best use cases, and top alternatives
+                {isPlausible
+                  ? "A lightweight, privacy-friendly Google Analytics alternative: sub-1KB script, GDPR/CCPA compliant by default, with a free tier and self-hosting."
+                  : "Complete analysis — features, pros & cons, best use cases, and top alternatives"}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">

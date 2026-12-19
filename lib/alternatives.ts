@@ -2379,7 +2379,7 @@ export const ALTERNATIVES_MAP: Record<string, AlternativeEntry> = {
     // free ms project alternative P21.1、ms project alternative P23.6、
     // microsoft project alternative P24.5、alternative ms project P28.1。
     // 标题一次覆盖 free / ms project / microsoft project 三种变体。
-    seoTitleOverride: "Free MS Project Alternatives — Best Microsoft Project Replacements",
+    seoTitleOverride: "Free Microsoft Project Alternatives 2026",
     // 默认拼接会产生 "Microsoft Project Alternatives — ms project alternative"
     // 这类语义重复、像机器堆砌的 H1，此处覆盖为自然标题。
     h1Override: "Best Free MS Project Alternatives in 2026",

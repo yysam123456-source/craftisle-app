@@ -3229,7 +3229,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🧹",
     category: CATEGORIES.image,
     stars: 4,
-    seoTitle: "AI Watermark Remover Free — Remove Gemini/Doubao/Jimeng Watermark Online",
+    seoTitle: "AI Watermark Remover — Remove Gemini/Jimeng Free",
     // 🔴 不要写 "Supports JPG, PNG, WebP"：client.tsx:343 输出固定为
     // toDataURL("image/png")，可accept 的是任意 image/*，但**导出只有 PNG**。
     // 对用户可见的格式承诺必须与实现一致。
@@ -4354,7 +4354,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "New",
     category: CATEGORIES.generator,
     stars: 5,
-    seoTitle: "Handwriting Animation Generator Free — Create Animated Text Online",
+    seoTitle: "Handwriting Animation Generator — Free Online",
     seoDesc: "Free handwriting animation generator. Turn any text into handwriting animations with 8 fonts, custom speed, loop mode and SVG export. No signup.",
     seoKeywords: [
       // Core

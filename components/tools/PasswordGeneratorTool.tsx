@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { PASSPHRASE_WORDS } from "@/lib/wordlist";
+import { trackToolUse, trackCopyResult } from "@/lib/ga-events";
 
 type Mode = "characters" | "passphrase";
 
@@ -105,10 +106,12 @@ export default function PasswordGeneratorTool() {
       passwords.push(mode === "characters" ? generateRandomChars() : generatePassphrase());
     }
     setOutput(passwords.filter(Boolean).join("\n"));
+    trackToolUse("password-generator");
   };
 
   const handleCopy = () => {
     navigator.clipboard.writeText(output);
+    trackCopyResult("password-generator");
     toast.success("Copied!");
   };
 

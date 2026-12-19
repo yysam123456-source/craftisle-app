@@ -63,7 +63,7 @@ export const PAGE_META_BASE: Record<string, PageMeta> = {
   },
   "/": {
     route: "/",
-    title: "Craftisle — 16,000+ Free Tools & Open-Source Software Directory",
+    title: "Craftisle — 16,000+ Free Tools & Open Source",
     description:
       "Browse 16,000+ free & open-source tools across 200+ categories. Find the best free alternatives to paid software, compare options, and use 100+ online tools — no signup, ever.",
     provenance: "verified",
