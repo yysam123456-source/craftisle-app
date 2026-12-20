@@ -1455,7 +1455,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can I control the color palette?", a: "Yes. You can limit to 8, 16, 32, or 64 colors. Fewer colors = more authentic retro look." },
       { q: "Is my image data private?", a: "Yes. All processing happens in your browser using Canvas API." },
     ],
-    relatedTools: ["image-color-palette", "ascii-art", "qrcode"],
+    relatedTools: ["image-color-palette", "ascii-art", "qrcode", "image-to-ascii-art"],
   },
 
   // ==================== Text Tools ====================
@@ -10989,6 +10989,236 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is my image uploaded?", a: "No. The matrix is applied on a canvas in your browser." },
     ],
     relatedTools: ["color-converter", "color-contrast", "image-color-adjust", "image-color-replacer", "color-picker"],
+  },
+
+  "image-redactor": {
+    title: "Image Redactor",
+    desc: "Blur, pixelate or cover parts of a screenshot and save a copy.",
+    icon: "⬛",
+    category: CATEGORIES.image,
+    seoTitle: "Image Redactor — Free Online Blur Tool",
+    seoDesc: "Cover, blur or pixelate parts of a screenshot and save a copy. Solid fill is the only safe redaction, and the page says so. No upload, in your browser.",
+    seoKeywords: [
+      "redact image online free",
+      "blur part of a screenshot",
+      "pixelate text in image",
+      "hide information in screenshot",
+      "censor image online",
+      "black out text in picture",
+      "redaction tool browser",
+      "cover sensitive data screenshot",
+      "blur license plate photo",
+      "free image redactor no signup",
+      "redact screenshot before sharing",
+      "image censor tool free",
+    ],
+    description:
+      "<p>Load a screenshot or photo and drag over anything that should not be shared. Each box can be covered with a solid fill, pixelated, or blurred, and every box can be undone one at a time before you export a copy.</p>" +
+      "<p>The important distinction is stated in the tool, not hidden in a README: only a <strong>solid fill</strong> is a real redaction. A blur or a pixelation is a visual obfuscation that has been reversed in published attacks, so for a password, a card number or a face that must not be recovered, use the solid fill.</p>" +
+      "<p>There is no automatic face or text detection — this is a manual tool. The screenshot is read into a canvas in your browser, the boxes are applied there, and the exported PNG never leaves the device.</p>",
+    howToUse: [
+      { heading: "Load the screenshot", text: "One image. It becomes the canvas you draw on." },
+      { heading: "Pick how to hide", text: "Solid fill for real redaction; pixelate or blur only when the data is not sensitive." },
+      { heading: "Drag over what to hide", text: "Each drag adds a box. Undo removes the last one; Clear all removes every box." },
+      { heading: "Export the PNG", text: "The exported copy has the redaction baked into the pixels — the original behind it is gone." },
+    ],
+    useCases: [
+      { title: "Bug reports", text: "Hide a customer's email and token before pasting a screenshot into an issue." },
+      { title: "Tutorials", text: "Cover an account name in a step-by-step guide." },
+      { title: "Support tickets", text: "Share an error screen without leaking internal hostnames." },
+    ],
+    faq: [
+      { q: "Is blur enough to hide something?", a: "Not for anything that matters. Published attacks recover text from blurred and pixelated screenshots. Use the solid fill for passwords, card numbers, faces and personal data." },
+      { q: "Is the data really gone from the exported file?", a: "Yes for a solid fill: those pixels are overwritten before the PNG is encoded, so the original values are not in the file. Blur and pixelate also overwrite, but the information survives in a recoverable form." },
+      { q: "Does it find faces or text automatically?", a: "No. Every box is drawn by hand, which is why the automatic-redaction tool stays on the deferred list rather than being half-built." },
+      { q: "Can I undo after exporting?", a: "Within the tool, yes — Undo removes the last box. Once you export, the redacted pixels are what is in the file." },
+      { q: "Is my screenshot uploaded?", a: "No. Everything happens on a canvas in your browser." },
+    ],
+    relatedTools: ["image-perspective-corrector", "screenshot-stitcher", "image-watermark", "image-strip-metadata", "ai-watermark-remover", "image-compress"],
+  },
+
+  "screenshot-stitcher": {
+    title: "Screenshot Stitcher",
+    desc: "Join overlapping screenshots into one long vertical image.",
+    icon: "🧵",
+    category: CATEGORIES.image,
+    seoTitle: "Screenshot Stitcher — Free Long Image Tool",
+    seoDesc: "Join overlapping screenshots into one long vertical image, with automatic overlap detection and a manual override. Runs in your browser, no upload needed.",
+    seoKeywords: [
+      "screenshot stitcher online",
+      "join screenshots into one image",
+      "combine scrolling screenshots",
+      "stitch long screenshot free",
+      "merge screenshots vertically",
+      "long screenshot maker",
+      "screenshot overlap joiner",
+      "seamless scrolling capture",
+      "combine multiple screenshots",
+      "free screenshot stitcher",
+      "long page screenshot maker",
+      "screenshot merger browser",
+    ],
+    description:
+      "<p>Drop a set of overlapping screenshots taken while scrolling and get one long image back. The tool compares rows from the bottom of each screenshot with rows at the top of the next one and removes the repeated band, so the result reads as a single continuous page.</p>" +
+      "<p>The overlap detection is a heuristic — row hashes compared from the bottom up with a tolerance you can adjust. A sticky header, a scrollbar or a video that moved between captures can fool it, which is exactly why the page also offers a manual overlap field that overrides the estimate for every join.</p>" +
+      "<p>All screenshots must have the same width; anything else is skipped with a reason rather than squeezed. The whole stitch happens on a canvas in your browser, nothing is uploaded, and a result taller than 16000 px is refused because the browser cannot allocate that canvas.</p>",
+    howToUse: [
+      { heading: "Add your screenshots", text: "Two or more of the same width, in scroll order. Up to 12 at once." },
+      { heading: "Check the estimate", text: "The message reports the overlap it found at each join, in pixels." },
+      { heading: "Override it if needed", text: "Type a row count and apply it to every join when a sticky header confused the detector." },
+      { heading: "Export the PNG", text: "Download the stitched image at 1× or 2×. The 2× export is useful for text-heavy pages." },
+    ],
+    useCases: [
+      { title: "Long web pages", text: "Capture a page in three screenshots and stitch it into one review image." },
+      { title: "Chat transcripts", text: "Join scrolling chat captures into a single readable strip." },
+      { title: "Bug reports", text: "Show a whole multi-screen flow in one image instead of ten attachments." },
+    ],
+    faq: [
+      { q: "How does it detect the overlap?", a: "Each row gets a 32-bit hash from sampled pixel values. From the bottom up, it looks for the largest number of rows where the top image's tail matches the next image's head within the tolerance." },
+      { q: "My join came out wrong — what do I do?", a: "Use the manual overlap field. Sticky navigation bars, fixed footers and animated content break the heuristic, and a known row count fixes all of them." },
+      { q: "Can I stitch screenshots of different widths?", a: "No. They are skipped with a message. Resize them to a common width first." },
+      { q: "Is there a size limit?", a: "The result must stay under 16000 px tall, the browser canvas ceiling. The tool refuses the stitch rather than producing a blank image." },
+      { q: "Is anything uploaded?", a: "No. The stitch happens on a canvas in your browser." },
+    ],
+    relatedTools: ["image-combiner", "image-redactor", "image-split", "image-crop", "image-beautify-screenshots"],
+  },
+
+  "similar-photo-finder": {
+    title: "Similar Photo Finder",
+    desc: "Group near-duplicate photos by perceptual hash, fully offline.",
+    icon: "🔍",
+    category: CATEGORIES.image,
+    seoTitle: "Similar Photo Finder — Free Duplicate Hunt",
+    seoDesc: "Group near-duplicate photos by 64-bit perceptual hash, over the files you pick. Nothing is uploaded and nothing is deleted — it all runs in your browser.",
+    seoKeywords: [
+      "similar photo finder",
+      "find duplicate photos free",
+      "perceptual hash image compare",
+      "near duplicate image detector",
+      "photo dedupe tool offline",
+      "find repeated images browser",
+      "image similarity check free",
+      "dhash comparison online",
+      "duplicate picture finder",
+      "free photo dedupe tool",
+      "find same image different size",
+      "near duplicate photo grouper",
+    ],
+    description:
+      "<p>Drop a batch of photos and the tool groups the ones that look alike. Each image is reduced to a 64-bit perceptual hash — a small greyscale thumbnail compared row by row — and anything within a Hamming distance of your threshold is grouped together.</p>" +
+      "<p>That means a resized or re-compressed copy of the same photo lands in the same group as the original, which byte comparison would never catch. Set the threshold to 0 for identical hashes only and raise it to find looser matches; the default of 8 is a good balance.</p>" +
+      "<p>Two honest limits. It only compares the files you chose — there is no index, no cloud, no file system scan. And perceptual hashing is fooled by flat colours and smooth gradients, which all hash alike, and does not survive cropping or rotation. Nothing is deleted: the browser cannot delete your files, and the list is there for you to decide.</p>",
+    howToUse: [
+      { heading: "Drop up to 200 photos", text: "They are decoded to a small thumbnail and hashed on this device." },
+      { heading: "Set the threshold", text: "Hamming distance 0–20. 0 is exact-hash only; 8 is the default; above 12 unrelated photos start grouping." },
+      { heading: "Press Analyse", text: "Progress is shown per photo; failures are listed with a reason." },
+      { heading: "Review the groups", text: "Each group lists the files with their hashes and sizes so you can decide what to keep." },
+    ],
+    useCases: [
+      { title: "Phone photo dumps", text: "Find the duplicates left behind after several resizes and re-saves." },
+      { title: "Design assets", text: "Spot the same icon exported at three different sizes." },
+      { title: "Before archiving", text: "Review a folder's repeats without uploading personal photos anywhere." },
+    ],
+    faq: [
+      { q: "What is a perceptual hash?", a: "A 64-bit fingerprint computed by shrinking the image to 9 × 8 greyscale and recording whether each pixel is brighter than its right-hand neighbour. Similar images produce similar bits." },
+      { q: "Does it find exact duplicates too?", a: "Usually yes, but its strength is near-duplicates. For byte-identical files use the Find Duplicates tool, which compares content." },
+      { q: "Why did two flat-colour images group together?", a: "Because a plain colour or a smooth gradient produces the same hash as any other — there is no detail for the comparison to distinguish. That is a known limitation of perceptual hashing." },
+      { q: "Will it work if I cropped or rotated one copy?", a: "No. Cropping shifts every pixel comparison and rotation changes the row order, so the hashes diverge. It is designed for resized or re-compressed copies." },
+      { q: "Does anything get deleted?", a: "No. A browser page cannot delete your files. The tool only reports groups; you decide what to remove." },
+    ],
+    relatedTools: ["find-duplicates", "batch-image", "batch-image-converter", "image-compress", "image-info", "image-resize"],
+  },
+
+  "image-to-ascii-art": {
+    title: "Image to ASCII Art",
+    desc: "Turn a photo into ASCII art you can copy as text.",
+    icon: "🔤",
+    category: CATEGORIES.generator,
+    seoTitle: "Image to ASCII Art — Free ASCII Converter",
+    seoDesc: "Turn a photo into ASCII art: choose width, character set and inversion, then copy the text. Runs in your browser — no upload, no sign-up required at all.",
+    seoKeywords: [
+      "image to ascii art converter",
+      "photo to ascii generator",
+      "ascii art from picture free",
+      "convert image to text art",
+      "ascii art maker online",
+      "picture to ascii characters",
+      "turn photo into ascii",
+      "ascii converter browser",
+      "free ascii art generator",
+      "text art from image online",
+      "ascii art no signup",
+      "image to ascii copy paste",
+    ],
+    description:
+      "<p>Turn an image into ASCII art: pick a width in characters, choose a character set and whether to invert it, and copy the result as plain text. Three ramps are offered — a 10-level ramp for a classic look, a 70-level ramp for detail, and a block-character ramp for a denser result.</p>" +
+      "<p>Each output character is chosen from the pixel's luminance, so the art preserves light and dark rather than colour. There are no ANSI colour codes: the output is plain text that pastes anywhere, which is also why it only lines up in a monospace font.</p>" +
+      "<p>The whole conversion happens on a canvas in your browser, downsampled to the character grid you asked for. Very small images are sampled up rather than tiled, and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Drop an image", text: "One photo or graphic. It is sampled to the character grid you choose." },
+      { heading: "Set the width", text: "40 to 200 characters. The height follows the aspect ratio, halved for the taller-than-wide character cell." },
+      { heading: "Pick a ramp and invert", text: "10 levels, 70 levels or blocks; invert for light art on a dark terminal." },
+      { heading: "Copy or download", text: "Take the text to the clipboard or save it as a .txt file." },
+    ],
+    useCases: [
+      { title: "Terminal banners", text: "Make a text-only logo for a README or a CLI splash." },
+      { title: "Chat art", text: "Paste a recognisable picture into a text-only channel." },
+      { title: "Print art", text: "Save the .txt and set it in a monospace font." },
+    ],
+    faq: [
+      { q: "Is the output in colour?", a: "No. It is a luminance mapping to characters only. Colour ANSI escape codes would not survive copy-paste in most places." },
+      { q: "Why does it look slanted in my editor?", a: "The grid only lines up in a monospace font. A proportional font makes each column a different width and the picture warps." },
+      { q: "Which character set should I use?", a: "10 levels reads cleanly at small sizes; 70 levels gives more shading but needs a good monospace font; blocks look dense and work well for photos." },
+      { q: "Can I convert a whole folder?", a: "No, one image at a time. Convert the ones you need and save each as .txt." },
+      { q: "Is my image uploaded?", a: "No. Sampling and mapping run in your browser." },
+    ],
+    relatedTools: ["ascii-art", "image-to-pixel", "image-resize", "png-to-svg", "image-convert"],
+  },
+
+  "aspect-ratio-calculator": {
+    title: "Aspect Ratio Calculator",
+    desc: "Find a ratio from pixels and calculate the missing side.",
+    icon: "📏",
+    category: CATEGORIES.image,
+    seoTitle: "Aspect Ratio Calculator — Free Online Tool",
+    seoDesc: "Find the simplest aspect ratio from a pixel size, or solve for the missing side from a chosen ratio. Runs in your browser — no upload, no sign-up needed.",
+    seoKeywords: [
+      "aspect ratio calculator",
+      "pixel ratio calculator free",
+      "16:9 ratio calculator",
+      "image aspect ratio finder",
+      "screen resolution ratio tool",
+      "calculate width from aspect ratio",
+      "4:3 aspect ratio calculator",
+      "simplify ratio to 16:9",
+      "video aspect ratio calculator",
+      "free aspect ratio tool",
+      "aspect ratio converter online",
+      "missing dimension from ratio",
+    ],
+    description:
+      "<p>Two jobs in one small tool. Enter a width and a height to get the simplest whole-number ratio — 1920 × 1080 becomes 16 : 9 — plus the decimal ratio, the nearest common standard, the orientation and the megapixel count. Or enter one dimension and pick a ratio to solve for the other.</p>" +
+      "<p>The simplification divides both numbers by their greatest common divisor, so the answer is always the smallest whole-number form rather than a rounded guess. If you want a 4 : 3 crop at 1200 px wide, that is one field and one dropdown.</p>" +
+      "<p>It works on pixel aspect ratio only: non-square pixels and anamorphic video are not modelled, and no unit conversion happens. Everything is arithmetic in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Enter both dimensions", text: "Width and height in pixels to read the ratio." },
+      { heading: "Or leave one empty", text: "Pick a ratio from the dropdown and the missing side is solved for you." },
+      { heading: "Check the nearest standard", text: "The tool names the closest common ratio and how far off it is." },
+      { heading: "Read the extras", text: "Orientation, megapixels and the 2× resolution are shown alongside." },
+    ],
+    useCases: [
+      { title: "Resizing for a platform", text: "Work out the height that matches a 16 : 9 slot at a given width." },
+      { title: "Checking a screenshot", text: "Confirm what ratio a screenshot actually is before cropping." },
+      { title: "Design specs", text: "Get the simplest ratio form for a spec document." },
+    ],
+    faq: [
+      { q: "How is the ratio simplified?", a: "Both numbers are divided by their greatest common divisor, so 1920 × 1080 reduces to 16 : 9 and stays a whole-number pair." },
+      { q: "Does it handle non-square pixels?", a: "No. Pixel aspect ratio (PAR) and anamorphic video are out of scope — the numbers are treated as square pixels." },
+      { q: "Can I enter decimal dimensions?", a: "Not for the ratio calculation — pixel dimensions must be whole numbers. The solved side can be fractional, and both the exact and rounded values are shown." },
+      { q: "What is the nearest common ratio based on?", a: "It compares the decimal ratio against 16:9, 16:10, 4:3, 3:2, 1:1, 21:9, 9:16 and 2:3 and reports the closest with its difference." },
+      { q: "Is anything uploaded?", a: "No. The calculation is a few lines of arithmetic in your browser." },
+    ],
+    relatedTools: ["image-resize", "image-crop", "image-info", "image-convert", "unit-converter", "percentage-calculator"],
   },
 
 };

@@ -357,6 +357,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "image-sharpener": () => import("@/components/tools/ImageSharpenerTool"),
   "image-perspective-corrector": () => import("@/components/tools/ImagePerspectiveCorrectorTool"),
   "color-blindness-simulator": () => import("@/components/tools/ColorBlindnessSimulatorTool"),
+  "image-redactor": () => import("@/components/tools/ImageRedactorTool"),
+  "screenshot-stitcher": () => import("@/components/tools/ScreenshotStitcherTool"),
+  "similar-photo-finder": () => import("@/components/tools/SimilarPhotoFinderTool"),
+  "image-to-ascii-art": () => import("@/components/tools/ImageToAsciiArtTool"),
+  "aspect-ratio-calculator": () => import("@/components/tools/AspectRatioCalculatorTool"),
 };
 
 // ---------------------------------------------------------------------------

@@ -124,7 +124,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-20: 265 → 271. B3 T13：SVG 4 条 + batch-image-converter + camera。
 // 2026-12-20: 271 → 278. B3 T14：Canvas A 7 条（combiner / circle crop / quote / colour replacer /
 // colour blindness / sharpener / perspective）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 278);
+// 2026-12-20: 278 → 283. B3 T15：Canvas B 5 条（redactor / stitcher / similar finder / ascii / aspect
+// ratio）+ image-to-pixel 入站 —— B3 图像 28 条收口。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 283);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
