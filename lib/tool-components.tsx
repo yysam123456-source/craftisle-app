@@ -350,6 +350,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "svg-to-react-converter": () => import("@/components/tools/SvgToReactConverterTool"),
   "batch-image-converter": () => import("@/components/tools/BatchImageConverterTool"),
   "camera": () => import("@/components/tools/CameraTool"),
+  "image-combiner": () => import("@/components/tools/ImageCombinerTool"),
+  "circle-image-cropper": () => import("@/components/tools/CircleImageCropperTool"),
+  "quote-image-maker": () => import("@/components/tools/QuoteImageMakerTool"),
+  "image-color-replacer": () => import("@/components/tools/ImageColorReplacerTool"),
+  "image-sharpener": () => import("@/components/tools/ImageSharpenerTool"),
+  "image-perspective-corrector": () => import("@/components/tools/ImagePerspectiveCorrectorTool"),
+  "color-blindness-simulator": () => import("@/components/tools/ColorBlindnessSimulatorTool"),
 };
 
 // ---------------------------------------------------------------------------

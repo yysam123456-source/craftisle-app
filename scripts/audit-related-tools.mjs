@@ -122,7 +122,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-20: 249 → 255. B2 T10：图表 / 几何生成 6 条 —— B2 数学 45 条收口。
 // 2026-12-20: 255 → 265. B3 T12：动画 10 条（APNG 5 + ffmpeg 动画 WebP 5）。
 // 2026-12-20: 265 → 271. B3 T13：SVG 4 条 + batch-image-converter + camera。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 271);
+// 2026-12-20: 271 → 278. B3 T14：Canvas A 7 条（combiner / circle crop / quote / colour replacer /
+// colour blindness / sharpener / perspective）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 278);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

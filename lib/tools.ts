@@ -10669,6 +10669,328 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["webcam-test", "screen-recorder", "circle-image-cropper", "image-crop", "image-resize", "id-photo", "quote-image-maker"],
   },
 
+  "image-combiner": {
+    title: "Image Combiner",
+    desc: "Join images side by side, stacked or in a grid, then download.",
+    icon: "🧷",
+    category: CATEGORIES.image,
+    seoTitle: "Image Combiner — Free Online Image Joiner",
+    seoDesc: "Join up to 12 images side by side, stacked or in a grid, with spacing and a background colour. Runs in your browser — no upload, and no sign-up needed.",
+    seoKeywords: [
+      "image combiner online free",
+      "join images side by side",
+      "combine two photos into one",
+      "merge images vertically",
+      "image joiner free",
+      "put photos in a grid online",
+      "combine images no signup",
+      "side by side photo maker",
+      "image collage combiner",
+      "join screenshots together",
+      "free image merger browser",
+      "stack images online",
+    ],
+    description:
+      "<p>Drop up to twelve images and join them side by side, stacked vertically, or in a grid with a column count you choose. Spacing and background colour are adjustable, and the result downloads as a PNG at 1× or 2× resolution.</p>" +
+      "<p>Each image is cropped to fill its cell the way <code>object-fit: cover</code> does, so proportions are kept and the cell is always filled. That is a deliberate trade: it gives a tidy result without any manual positioning, and it can crop the edges of a photo that does not match the cell shape.</p>" +
+      "<p>Everything happens on a canvas in your browser — the images never leave the device, and there is no account. A layout that would exceed 16000 px on a side is refused, because browsers will not allocate a canvas that large.</p>",
+    howToUse: [
+      { heading: "Add your images", text: "Up to 12 files, in any common format. They fill the cells in the order listed." },
+      { heading: "Choose a direction", text: "Side by side, stacked, or a grid with 1 to 6 columns." },
+      { heading: "Adjust spacing and background", text: "The gap slider and background colour show immediately in the preview." },
+      { heading: "Export the PNG", text: "Press Export PNG at 1× or 2× and the file downloads from your browser." },
+    ],
+    useCases: [
+      { title: "Before and after", text: "Put two versions of a photo side by side with a clean gutter." },
+      { title: "Screenshot comparisons", text: "Stack two captures vertically to show a change." },
+      { title: "Simple mood boards", text: "Arrange a handful of images in a fixed grid for a quick review." },
+    ],
+    faq: [
+      { q: "Why are the edges of my photos cut off?", a: "Each image is cropped to fill its cell (cover) rather than stretched, so a photo with a different aspect ratio loses the overflow. Choose a layout that matches your images to avoid it." },
+      { q: "Can I drag images to arbitrary positions?", a: "No. This is a grid combiner, not a free-form editor. For arbitrary placement use the Photo Collage Maker, which has the same grid maths." },
+      { q: "What is the size limit?", a: "16000 px on either side, which is the browser canvas ceiling. The tool refuses the layout with an explanation instead of silently producing a blank image." },
+      { q: "Are my images uploaded?", a: "No. Every image is decoded into the tab and drawn on a canvas here." },
+      { q: "Can I combine more than 12 images?", a: "Not in one go. Combine in groups and then combine the resulting files." },
+    ],
+    relatedTools: ["photo-collage-maker", "image-split", "screenshot-stitcher", "batch-image", "image-resize", "image-border"],
+  },
+
+  "circle-image-cropper": {
+    title: "Circle Image Cropper",
+    desc: "Crop any photo into a clean circle with a transparent PNG.",
+    icon: "⭕",
+    category: CATEGORIES.image,
+    seoTitle: "Circle Image Cropper — Free Circle Crop",
+    seoDesc: "Crop any photo into a circle with a transparent PNG background, at 64 to 1024 pixels. Runs in your browser — no upload, no newsletter form, no sign-up.",
+    seoKeywords: [
+      "circle crop image online",
+      "crop photo to circle free",
+      "circular profile picture maker",
+      "round image crop transparent png",
+      "circle avatar generator",
+      "crop image into circle no signup",
+      "round photo maker online",
+      "circle mask png export",
+      "profile picture circle crop",
+      "free circle cropper browser",
+      "make image round online",
+      "transparent circle cutout",
+    ],
+    description:
+      "<p>Crop a photo into a clean circle and download it as a transparent PNG. Zoom and nudge the image with sliders until the subject sits where you want, then export at 64, 128, 256, 512 or 1024 pixels.</p>" +
+      "<p>The circular edge is anti-aliased by pixel coverage rather than a hard cut, so the rim does not stair-step on a photo without a matching colour behind it. Everything outside the circle is fully transparent, which is what makes the PNG drop cleanly onto any background.</p>" +
+      "<p>It produces a circle and only a circle — no ellipse, no rounded rectangle — and PNG only, because JPEG would throw the transparency away. The crop runs on a canvas in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Load a photo", text: "One image. It is scaled to cover the square canvas to start with." },
+      { heading: "Zoom and shift", text: "The zoom slider plus the X and Y sliders move the subject inside the circle." },
+      { heading: "Pick a size", text: "64 to 1024 pixels square. 512 is a good default for avatars." },
+      { heading: "Export the PNG", text: "Download at 1× or 2×. Corners are transparent, so it layers on any background." },
+    ],
+    useCases: [
+      { title: "Profile pictures", text: "Many sites round the avatar themselves; feeding them a circular PNG is safer." },
+      { title: "Team pages", text: "Make a consistent set of round headshots at the same size." },
+      { title: "Icon bases", text: "Use a circular cutout as the base for a badge or favicon." },
+    ],
+    faq: [
+      { q: "Can I make an oval or a rounded rectangle?", a: "No. The tool produces a true circle only — that keeps the output predictable and the maths trivial to explain." },
+      { q: "Why can I not export a JPEG?", a: "Because JPEG has no transparency, so the area outside the circle would have to be filled with a colour. Exporting PNG keeps it transparent, which is what a circular crop is for." },
+      { q: "How small can the output be?", a: "64 × 64. Below that the anti-aliased rim is most of the image and the result looks soft." },
+      { q: "Is the edge jagged?", a: "No. Each edge pixel's alpha is computed from how much of it the circle covers, so the rim is smooth at any zoom." },
+      { q: "Is my photo uploaded?", a: "No. The crop and mask happen on a canvas in your browser." },
+    ],
+    relatedTools: ["image-crop", "image-create-transparent", "image-resize", "image-favicon", "id-photo", "remove-bg"],
+  },
+
+  "quote-image-maker": {
+    title: "Quote Image Maker",
+    desc: "Turn text into a shareable quote image you can download.",
+    icon: "❝",
+    category: CATEGORIES.image,
+    seoTitle: "Quote Image Maker — Free Quote Generator",
+    seoDesc: "Turn text into a shareable quote image with your own colours, size and alignment. Runs in your browser — no upload, no account needed, no watermark added.",
+    seoKeywords: [
+      "quote image maker",
+      "quote generator from text",
+      "text to image online free",
+      "quote card maker free",
+      "convert text to picture online",
+      "inspirational quote image generator",
+      "social quote graphic maker",
+      "text on image generator free",
+      "quote picture creator browser",
+      "free quote card generator",
+      "make quote image no signup",
+      "shareable quote image maker",
+    ],
+    description:
+      "<p>Type a quote, add an attribution, pick a background and a text colour, and get a shareable image at 1080 × 1080, 1200 × 630 or 1600 × 900. Alignment, text size and margin are adjustable and the text wraps to fit automatically.</p>" +
+      "<p>The typeface is whatever the system provides — no webfont is downloaded at any point. That keeps the page fast and offline-friendly, but it also means the exact glyphs depend on the device that renders the image, which the page says plainly.</p>" +
+      "<p>It is deliberately a simple typographic tool: one block of text with one colour, plus an attribution line. There is no rich text, no per-word styling and no background photograph. Everything is drawn on a canvas in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Type the quote", text: "Line breaks are respected; long lines wrap automatically inside the margin." },
+      { heading: "Add an attribution", text: "Optional — it is drawn smaller underneath in the same colour." },
+      { heading: "Pick colours and size", text: "Choosing a dark background flips the ink to light automatically; you can override it." },
+      { heading: "Export the PNG", text: "Download at 1× or 2×. There is no watermark on the output." },
+    ],
+    useCases: [
+      { title: "Social posts", text: "Make a 1080 × 1080 quote card for a feed or a story." },
+      { title: "Link cards", text: "1200 × 630 matches the standard Open Graph size." },
+      { title: "Slide fillers", text: "Drop a short quotation into a deck at a matching colour." },
+    ],
+    faq: [
+      { q: "Why does the text look different on my phone?", a: "Because only system fonts are used — nothing is downloaded. The same settings rendered on two devices can use two different typefaces." },
+      { q: "Can I use my own font?", a: "Not on this page. Loading a font file would mean either a network request or asking you to upload one, and the tool is built to do neither." },
+      { q: "Are emoji supported?", a: "Whatever the system font can draw will appear. Monochrome and colour emoji render differently across platforms." },
+      { q: "Does it add a watermark?", a: "No. The exported PNG is exactly the quote and the background you set." },
+      { q: "Can I use a photo as the background?", a: "No. This maker is colour-background only — use the Photo Collage Maker or Image Combiner if you need photos in the output." },
+    ],
+    relatedTools: ["image-generate-memes", "photo-collage-maker", "image-watermark", "image-border", "camera", "signature-maker"],
+  },
+
+  "image-color-replacer": {
+    title: "Image Color Replacer",
+    desc: "Swap one colour for another, or make it transparent, with tolerance.",
+    icon: "🎯",
+    category: CATEGORIES.image,
+    seoTitle: "Image Color Replacer — Free Online Tool",
+    seoDesc: "Click a pixel to pick a colour, set a tolerance and replace it globally — or make it transparent. Runs in your browser — no upload, no sign-up at all.",
+    seoKeywords: [
+      "replace colour in image online",
+      "color replacer photo free",
+      "swap background colour image",
+      "make a colour transparent in png",
+      "image colour swap tool",
+      "replace white background online",
+      "click to pick colour replace",
+      "color replace with tolerance",
+      "free image recolour browser",
+      "change background colour photo",
+      "replace black with white image",
+      "image colour changer free",
+    ],
+    description:
+      "<p>Load an image, click the colour you want to change, then choose what replaces it — another colour, or transparency — with a tolerance slider that decides how close a pixel has to be to count as a match.</p>" +
+      "<p>The match is <em>global</em>, not a connected-region wand: every pixel within the tolerance changes, wherever it sits in the image. That is what makes it fast for a flat background, and also what to watch out for — the same colour elsewhere will change too, and a high tolerance starts catching neighbours.</p>" +
+      "<p>Anti-aliased edges are the honest limitation: a soft edge between two colours is a gradient, so a single tolerance always leaves a fringe of in-between pixels. Everything runs on a canvas in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Load the image", text: "One photo or graphic. Click anywhere on it to sample the colour you want to change." },
+      { heading: "Set the tolerance", text: "0 replaces one exact colour; 40 catches near-neighbours; higher values get aggressive fast." },
+      { heading: "Pick the replacement", text: "A colour from the picker, or tick the box to make the match transparent." },
+      { heading: "Export the PNG", text: "Download at 1× or 2×. Transparency survives only as PNG." },
+    ],
+    useCases: [
+      { title: "Flat backgrounds", text: "Turn a solid white background transparent for a logo." },
+      { title: "Colour variants", text: "Swap a brand colour for a second palette without a graphics editor." },
+      { title: "Diagram fixes", text: "Change one highlight colour across a whole screenshot." },
+    ],
+    faq: [
+      { q: "Does it only change the area I clicked?", a: "No. Every pixel within the tolerance changes, anywhere in the image. That is a global replace, not a wizard/wand selection." },
+      { q: "Why are there still coloured edges?", a: "Because anti-aliased edges are a blend of the two colours. Pixels in the middle of that gradient are outside your tolerance; raising the tolerance starts recolouring more but also catches unrelated colours." },
+      { q: "Can I make a colour transparent?", a: "Yes — tick the box and matched pixels become fully transparent. Export as PNG, since JPEG would fill them in." },
+      { q: "How do I pick an exact colour?", a: "Click the pixel on the canvas. The sampled value is shown as a hex code next to the swatch, so you can confirm it before replacing." },
+      { q: "Is my image uploaded?", a: "No. Sampling and replacement happen in your browser." },
+    ],
+    relatedTools: ["color-picker", "color-converter", "image-color-palette", "image-color-adjust", "image-create-transparent", "color-blindness-simulator"],
+  },
+
+  "image-sharpener": {
+    title: "Image Sharpener",
+    desc: "Increase edge contrast to sharpen a soft photo or scan.",
+    icon: "🔪",
+    category: CATEGORIES.image,
+    seoTitle: "Image Sharpener — Free Online Sharpening",
+    seoDesc: "Sharpen a soft photo or scan with a strength slider and an A/B switch, then export a PNG. Runs in your browser — no upload, no sign-up, pixels stay local.",
+    seoKeywords: [
+      "image sharpener online free",
+      "sharpen photo online",
+      "unsharp mask tool",
+      "make image sharper free",
+      "sharpen blurry scan",
+      "photo sharpening browser",
+      "increase edge contrast image",
+      "sharpen image no upload",
+      "free sharpening tool",
+      "sharpen text in screenshot",
+      "convolution sharpening online",
+      "image clarity enhancer",
+    ],
+    description:
+      "<p>A strength slider and an A/B switch: sharpen a soft photo or a scanned page with a 3×3 convolution, then flip back to the original to see how much of the improvement is real.</p>" +
+      "<p>Be clear about what kind of sharpening this is. It is a classic unsharp convolution — the centre pixel is boosted and its four neighbours subtracted — not an AI model and not a deconvolution. It cannot recover detail that was never captured; it raises edge contrast, which also raises noise and JPEG artefacts.</p>" +
+      "<p>At 0% strength the output is a byte-identical copy of the input, which is a useful way to confirm that nothing else is touching the pixels. The tool works at the original resolution — it does not upscale — and runs entirely in your browser with nothing uploaded.</p>",
+    howToUse: [
+      { heading: "Load the image", text: "A photo, screenshot or scan up to 2400 px on the long side." },
+      { heading: "Raise the strength", text: "Start around 40–80%. Beyond 120% the noise usually becomes worse than the gain." },
+      { heading: "Compare with A/B", text: "The checkbox shows the untouched original at the same size." },
+      { heading: "Export the PNG", text: "Download at 1× or 2×. PNG keeps the result lossless." },
+    ],
+    useCases: [
+      { title: "Scanned text", text: "Make the letter edges crisper before printing a page scan." },
+      { title: "Slightly soft photos", text: "Recover perceived crispness after a downscale or a cheap lens." },
+      { title: "Screenshot legibility", text: "Sharpen a screenshot before putting it in documentation." },
+    ],
+    faq: [
+      { q: "Will this unblur a motion-blurred photo?", a: "No. Motion blur destroys information; a 3×3 convolution only raises local contrast. Real deblurring needs deconvolution and knowledge of the blur kernel." },
+      { q: "Why did the noise get worse?", a: "Because sharpening amplifies every local difference, including sensor noise and JPEG blocks. Lower the strength, or apply it after noise reduction." },
+      { q: "Does it increase resolution?", a: "No. The output has the same number of pixels. If you need more pixels, that is upscaling — a different operation." },
+      { q: "What does 0% do?", a: "Nothing at all: the output is byte-identical to the input. It is there so you can confirm the pipeline is clean." },
+      { q: "Is anything uploaded?", a: "No. The convolution runs on a canvas in your browser." },
+    ],
+    relatedTools: ["image-upscale", "image-color-adjust", "image-perspective-corrector", "image-compress", "image-rotate"],
+  },
+
+  "image-perspective-corrector": {
+    title: "Image Perspective Corrector",
+    desc: "Straighten a photo of a document by dragging its four corners.",
+    icon: "📐",
+    category: CATEGORIES.image,
+    seoTitle: "Image Perspective — Free Deskew Tool",
+    seoDesc: "Straighten a photographed document by dragging its four corners and get a flat rectangle back. Local perspective warp — no upload, no sign-up, no OCR.",
+    seoKeywords: [
+      "perspective corrector image",
+      "deskew photo online free",
+      "straighten scanned document photo",
+      "keystone correction image",
+      "fix perspective of a photo",
+      "document scanner crop corners",
+      "rectify image perspective tool",
+      "unwarp photo corners",
+      "homography image tool",
+      "scan document from photo free",
+      "perspective rectify no signup",
+      "correct skewed photo online",
+    ],
+    description:
+      "<p>Photograph a page at an angle, drag the four corners of the page onto its actual edges, and get a flat rectangle back. The transform is a proper homography — a real perspective correction, not a four-corner stretch — so converging lines become parallel again.</p>" +
+      "<p>Every output pixel is reverse-sampled from the source with bilinear interpolation, which is why there are no holes in the result. You can set the output size yourself or let the tool estimate it from the image, and the longest side is capped at 4000 px.</p>" +
+      "<p>The corners are always manual: there is no automatic edge detection, no shadow or glare removal and no binarisation. What this tool does is geometry, and it does it locally in your browser — the photo is never uploaded.</p>",
+    howToUse: [
+      { heading: "Load the photo", text: "A picture of a document taken at an angle. At least 64 px on a side." },
+      { heading: "Drag the four corners", text: "Pull each handle onto a corner of the page. The numeric fields beside them are equivalent and keyboard-usable." },
+      { heading: "Check the result", text: "The rectified rectangle updates live. Adjust the corners until the text is level." },
+      { heading: "Set the size and export", text: "Estimate the size automatically or type one, then export the PNG." },
+    ],
+    useCases: [
+      { title: "Scanned documents", text: "Turn an angled phone photo of a receipt into a flat, readable image." },
+      { title: "Whiteboard photos", text: "Rectify a whiteboard shot taken from one side of the room." },
+      { title: "Signage", text: "Flatten a photo of a poster or a sign for a design mockup." },
+    ],
+    faq: [
+      { q: "Does it find the document edges automatically?", a: "No. All four corners are placed by hand, which is why the tool also offers numeric corner fields — a wrong automatic guess is harder to fix than a handle you simply drag." },
+      { q: "Will it remove shadows or glare?", a: "No. This is a geometric transform only. Lighting correction and binarisation are out of scope." },
+      { q: "Why is the output capped at 4000 px?", a: "Beyond that the canvas allocation becomes unreliable in browsers. The cap applies to the longest side." },
+      { q: "What happens if the corners cross?", a: "The homography has no valid solution and you get a message asking you to move the corners apart, rather than a garbled image." },
+      { q: "Is my photo uploaded?", a: "No. The warp runs on a canvas in your browser." },
+    ],
+    relatedTools: ["image-sharpener", "image-crop", "image-rotate", "image-beautify-screenshots", "image-combiner"],
+  },
+
+  "color-blindness-simulator": {
+    title: "Color Blindness Simulator",
+    desc: "Preview a photo as protan, deutan or tritan colour vision.",
+    icon: "👓",
+    category: CATEGORIES.image,
+    seoTitle: "Color Blindness Simulator — Free Online",
+    seoDesc: "Preview an image as protan, deutan or tritan colour vision with a severity slider and A/B switch. Runs in your browser — no upload, no sign-up needed.",
+    seoKeywords: [
+      "color blindness simulator",
+      "deuteranopia simulator online",
+      "protanopia preview tool",
+      "tritanopia simulator free",
+      "colour blind filter image",
+      "colour vision deficiency preview",
+      "accessibility colour check",
+      "simulate colour blindness online",
+      "cvd simulator browser",
+      "design accessibility colour tool",
+      "free colour blind filter",
+      "machado matrix simulator",
+    ],
+    description:
+      "<p>Load an image and see it as protan, deutan or tritan colour vision, with a severity slider from 0% to 100% and an A/B switch to flip back to the original. Useful for checking whether a chart, a map or a status badge still reads when colour is unreliable.</p>" +
+      "<p>The simulation uses the Machado, Oliveira and Fernandes (2009) matrices, interpolated linearly between identity and the full matrix — so 0% is exactly the original and 100% is the published matrix. Only those three types are modelled; total colour blindness, monochromacy and blue-cone monochromacy are not.</p>" +
+      "<p>This is an approximation for design review, not a diagnosis. If you are checking your own vision, see an optometrist. The simulation runs on a canvas in your browser and the image is never uploaded.</p>",
+    howToUse: [
+      { heading: "Load an image", text: "A screenshot, a chart or a photo — anything whose colour you rely on." },
+      { heading: "Pick a type", text: "Protan (red cone), deutan (green cone) or tritan (blue cone)." },
+      { heading: "Slide the severity", text: "0% is the untouched image, 100% is the full simulation. Real deficiency varies continuously." },
+      { heading: "Check with A/B", text: "Toggle the checkbox to compare against the original, then export the simulated PNG." },
+    ],
+    useCases: [
+      { title: "Chart accessibility", text: "Check whether a red/green chart is readable for a deutan viewer." },
+      { title: "UI status colours", text: "See whether error and success states stay distinguishable without hue." },
+      { title: "Map design", text: "Confirm that a colour scale still shows its ordering under simulation." },
+    ],
+    faq: [
+      { q: "Is this a medical test?", a: "No. It is a mathematical approximation used for design review. It cannot diagnose anything — if you have concerns about your colour vision, see an optometrist." },
+      { q: "Which matrices are used?", a: "The Machado, Oliveira & Fernandes (2009) matrices for protan, deutan and tritan at severity 1.0, interpolated with the identity by the severity slider." },
+      { q: "Why does 0% return the original exactly?", a: "Because severity 0 is handled as an identity matrix rather than an interpolated approximation — 0.367322 must not become 0.3673219999999999." },
+      { q: "Does it cover all types of colour blindness?", a: "No. Only protan, deutan and tritan are modelled. Total colour blindness, monochromacy and blue-cone monochromacy are out of scope." },
+      { q: "Is my image uploaded?", a: "No. The matrix is applied on a canvas in your browser." },
+    ],
+    relatedTools: ["color-converter", "color-contrast", "image-color-adjust", "image-color-replacer", "color-picker"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {
