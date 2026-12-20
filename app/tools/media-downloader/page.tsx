@@ -3,9 +3,11 @@ import { getOverrideAsync } from "@/lib/seo/page-meta-db";
 import type { Metadata } from "next";
 import MediaDownloaderClient from "./client";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
-import { toolUrl } from "@/lib/tool-seo";
+import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -102,6 +104,12 @@ export default function MediaDownloaderPage() {
   // 本页是静态段，优先于 app/tools/[tool]/ 动态段 ⇒ 不经过模板，
   // 此前完全没有结构化数据，也没有模板提供的 FAQ/How-to/Use Cases/RelatedTools 区块。
   return (
+    <>
+      <ToolBreadcrumb
+        title={toolMeta["media-downloader"].title}
+        categoryLabel={toolMeta["media-downloader"].category}
+        categorySlug={getToolCategorySlug(toolMeta["media-downloader"].category)}
+      />
     <main className="container mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <ToolJsonLd toolId="media-downloader" />
       <div className="mb-8">
@@ -255,7 +263,9 @@ export default function MediaDownloaderPage() {
       </div>
 
       {/* 补齐模板提供的正文区块：About / How-to / Use Cases / FAQ / Related Tools */}
-      <ToolDetailSections toolId="media-downloader" />
+      <ToolDetailSections toolId="media-downloader" meta={toolMeta["media-downloader"]} related={relatedToolCards("media-downloader")} />
     </main>
+
+    </>
   );
 }

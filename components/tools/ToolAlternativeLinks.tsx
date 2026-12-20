@@ -7,7 +7,8 @@
 import Link from "next/link";
 
 import { getCombinedMap, toSlug } from "@/lib/alternatives";
-import { toolMeta, CATEGORIES } from "@/lib/tools";
+import { CATEGORIES } from "@/lib/tool-categories";
+import type { ToolMeta } from "@/lib/tools";
 
 const MAX_LINKS = 3;
 
@@ -27,8 +28,7 @@ const CATEGORY_HINTS: Record<string, string[]> = {
   other: ["notion", "evernote", "asana"],
 };
 
-export function ToolAlternativeLinks({ toolId }: { toolId: string }) {
-  const meta = toolMeta[toolId];
+export function ToolAlternativeLinks({ toolId, meta }: { toolId: string; meta: ToolMeta }) {
   if (!meta) return null;
 
   const haystack = `${meta.title} ${meta.desc} ${(meta.seoKeywords ?? []).join(" ")}`.toLowerCase();

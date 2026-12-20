@@ -4,15 +4,16 @@ import Link from "next/link";
 import { Star, Clock, ArrowRight, Trash2 } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
-import { toolMeta } from "@/lib/tools";
 import { Button } from "@/components/ui/button";
 
 interface SavedToolsListProps {
   mode: "favorites" | "recent";
+  /** `{ slug: {title, desc, icon} }` built on the server (see §2.9). */
+  toolIndex?: Record<string, { title: string; desc: string; icon: string }>;
 }
 
 /** /favorites 和 /recent 共用：本地存储的工具列表，无账号、无上传。 */
-export function SavedToolsList({ mode }: SavedToolsListProps) {
+export function SavedToolsList({ mode, toolIndex = {} }: SavedToolsListProps) {
   const { favorites, toggle, isReady: favReady } = useFavorites();
   const { recent, clear, isReady: recentReady } = useRecentlyUsed();
   const isReady = mode === "favorites" ? favReady : recentReady;
@@ -61,7 +62,7 @@ export function SavedToolsList({ mode }: SavedToolsListProps) {
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ids.map((id) => {
-          const meta = toolMeta[id];
+          const meta = toolIndex[id];
           if (!meta) return null;
           return (
             <div

@@ -131,9 +131,7 @@ export function DualTextShell({
       </div>
 
       {options ? (
-        <div className="flex flex-wrap items-end gap-4 rounded-xl border bg-muted/20 p-3">
-          {options}
-        </div>
+        <div className="space-y-3 rounded-xl border bg-muted/20 p-3">{options}</div>
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">

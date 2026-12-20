@@ -106,7 +106,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-16: 176 → 189。13 个新增 slug 来自工具站扩容（均为真实工具页，
 // 已在 toolMeta 注册），属预期增长；旧基线让 SEO Cron 连续 5 天阻断。
 // 2026-12-17: 189 → 190。新增 free-ai-api-finder（真实工具页，已注册 toolMeta + loader）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 190);
+// 2026-12-20: 190 → 195. B1 波次 1 前 5 条（InBrowser 整合批次 1：date-age-calculator /
+// scientific-calculator / subtitle-converter / json-schema-validator / json-to-typescript-zod）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 195);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

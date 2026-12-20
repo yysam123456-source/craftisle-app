@@ -21,6 +21,9 @@ import { useFileStoreSafe } from "@/lib/file-store/context";
 interface ImageToolPageProps {
   toolId: string;
   definition: ToolClientMeta;
+  /** `{ slug: title }` map built on the server — NextStepsPanel only needs
+   *  titles, and importing toolMeta here would ship every tool's FAQ text. */
+  toolTitles?: Record<string, string>;
 }
 
 /** URL 预设：从 searchParams 读取参数（?w=900&h=383&fit=cover&q=82） */
@@ -44,7 +47,7 @@ function presetFromUrl(sp: URLSearchParams): Record<string, unknown> {
   return out;
 }
 
-export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
+export function ImageToolPage({ toolId, definition, toolTitles = {} }: ImageToolPageProps) {
   // 从 window.location 读取（而非 useSearchParams）—— 避免 SSR 阶段的 Suspense 要求，
   // 工具页是静态预渲染的，URL 预设只在客户端生效即可。
   const [file, setFile] = useState<File | null>(null);
@@ -238,6 +241,7 @@ export function ImageToolPage({ toolId, definition }: ImageToolPageProps) {
         <NextStepsPanel
           mime={file.type || "image/png"}
           filename={file.name}
+          toolTitles={toolTitles}
         />
       )}
     </div>

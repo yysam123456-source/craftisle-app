@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import TextTranslatorClient from "./client";
 import { constructMetadata } from "@/lib/utils";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
-import { toolUrl } from "@/lib/tool-seo";
+import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -46,6 +48,12 @@ export async function generateMetadata(): Promise<Metadata> {
 // —— 否则 ToolLoader 找不到组件，交互功能会消失。
 export default function TextTranslatorPage() {
   return (
+    <>
+      <ToolBreadcrumb
+        title={toolMeta["text-translator"].title}
+        categoryLabel={toolMeta["text-translator"].category}
+        categorySlug={getToolCategorySlug(toolMeta["text-translator"].category)}
+      />
     <main className="container mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <ToolJsonLd toolId="text-translator" />
       {/* Page heading - minimal since client has its own toolbar */}
@@ -60,7 +68,9 @@ export default function TextTranslatorPage() {
       </div>
 
       <TextTranslatorClient />
-      <ToolDetailSections toolId="text-translator" />
+      <ToolDetailSections toolId="text-translator" meta={toolMeta["text-translator"]} related={relatedToolCards("text-translator")} />
     </main>
+
+    </>
   );
 }

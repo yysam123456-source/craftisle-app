@@ -35,6 +35,7 @@ import FreeAiApiFinderTool from "@/components/tools/FreeAiApiFinderTool";
 import FreeAiApiFinderRecentChanges from "@/components/tools/FreeAiApiFinderRecentChanges";
 import FreeAiApiFinderStaticIndex from "@/components/tools/FreeAiApiFinderStaticIndex";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { relatedToolCards } from "@/lib/tool-slim";
 
 const TOOL_ID = "free-ai-api-finder";
 /** 站内路径，来自 lib/tool-seo.ts 的单一事实源（= "/api-finder"）。 */
@@ -128,7 +129,7 @@ export default function ApiFinderPage() {
       <FreeAiApiFinderStaticIndex />
 
       {/* 正文：description / howToUse / useCases / FAQ / relatedTools —— 复用，勿复制文案 */}
-      <ToolDetailSections toolId={TOOL_ID} />
+      <ToolDetailSections toolId={TOOL_ID} meta={meta} related={relatedToolCards(TOOL_ID)} />
 
       {/*
         内容层 Deep-dive 区块（T3）：只新增可见内链。

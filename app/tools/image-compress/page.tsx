@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import ImageCompressClient from "./client";
 import { constructMetadata } from "@/lib/utils";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
-import { toolUrl } from "@/lib/tool-seo";
+import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -47,6 +49,12 @@ export async function generateMetadata(): Promise<Metadata> {
 // 此前只有 h1 + 一段话 + 交互组件，而它承接的是 "compress image online" 这类高竞争词。
 export default function ImageCompressPage() {
   return (
+    <>
+      <ToolBreadcrumb
+        title={toolMeta["image-compress"].title}
+        categoryLabel={toolMeta["image-compress"].category}
+        categorySlug={getToolCategorySlug(toolMeta["image-compress"].category)}
+      />
     <main className="container mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <ToolJsonLd toolId="image-compress" />
       <div className="mb-8">
@@ -59,8 +67,10 @@ export default function ImageCompressPage() {
         </p>
       </div>
       <ImageCompressClient />
-      <ToolAlternativeLinks toolId="image-compress" />
-      <ToolDetailSections toolId="image-compress" />
+      <ToolAlternativeLinks toolId="image-compress" meta={toolMeta["image-compress"]} />
+      <ToolDetailSections toolId="image-compress" meta={toolMeta["image-compress"]} related={relatedToolCards("image-compress")} />
     </main>
+
+    </>
   );
 }

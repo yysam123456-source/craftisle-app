@@ -2,10 +2,12 @@ import { getOverrideAsync } from "@/lib/seo/page-meta-db";
 import type { Metadata } from "next";
 import WatermarkRemoverClient from "./client";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { constructMetadata } from "@/lib/utils";
 import { toolMeta } from "@/lib/tools";
-import { toolUrl } from "@/lib/tool-seo";
+import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -89,6 +91,11 @@ export default function AIWatermarkRemoverPage() {
   // 一次产出 SoftwareApplication + FAQPage + HowTo，与 app/tools/[tool]/ 模板同源。
   return (
     <>
+      <ToolBreadcrumb
+        title={toolMeta["ai-watermark-remover"].title}
+        categoryLabel={toolMeta["ai-watermark-remover"].category}
+        categorySlug={getToolCategorySlug(toolMeta["ai-watermark-remover"].category)}
+      />
       <ToolJsonLd toolId="ai-watermark-remover" />
       <main className="container mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8">
@@ -336,7 +343,7 @@ export default function AIWatermarkRemoverPage() {
         </div>
 
         {/* 补齐模板提供的正文区块：About / How-to / Use Cases / FAQ / Related Tools */}
-        <ToolDetailSections toolId="ai-watermark-remover" />
+        <ToolDetailSections toolId="ai-watermark-remover" meta={toolMeta["ai-watermark-remover"]} related={relatedToolCards("ai-watermark-remover")} />
       </main>
     </>
   );

@@ -1,6 +1,8 @@
 import { getToolMeta } from "@/lib/tools";
 import { ToolDetailLayout } from "@/components/tools/ToolDetailLayout";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import type { Metadata } from "next";
 import HandwritingAnimationTool from "@/components/tools/handwriting-animation";
 import { buildToolJsonLd, getToolCategorySlug, toolUrl } from "@/lib/tool-seo";
@@ -52,6 +54,8 @@ export default function ToolPage() {
   // 注：原手写 HowTo 的步骤文案更细（点名了 8 个字体），如需保留应回填进
   // lib/tools.ts 的 howToUse，而不是在这一页单独硬编码。
   return (
+    <>
+      <ToolBreadcrumb title={meta.title} categoryLabel={meta.category} categorySlug={getToolCategorySlug(meta.category)} />
     <ToolDetailLayout
       toolId="handwriting-animation"
       categorySlug={getToolCategorySlug(meta.category)}
@@ -59,7 +63,9 @@ export default function ToolPage() {
       jsonLd={buildToolJsonLd("handwriting-animation", meta)}
     >
       <HandwritingAnimationTool />
-      <ToolDetailSections toolId="handwriting-animation" />
+      <ToolDetailSections toolId="handwriting-animation" meta={meta} related={relatedToolCards("handwriting-animation")} />
     </ToolDetailLayout>
+
+    </>
   );
 }

@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { toolMeta } from "@/lib/tools";
 import type { ToolMeta } from "@/lib/tools";
-import { mergeRelatedTools } from "@/lib/related-tools";
+import type { RelatedToolCard } from "@/lib/tool-slim";
 
 /** 把 meta 里已有的关键词字段拼成 JellyKit 式「Also useful for」同义词串。 */
 function collectSynonyms(meta: ToolMeta): string[] {
@@ -19,9 +18,19 @@ function collectSynonyms(meta: ToolMeta): string[] {
   return [...out].slice(0, 12);
 }
 
-export default function ToolDetailSections({ toolId }: { toolId: string }) {
-  const meta = toolMeta[toolId] as ToolMeta | undefined;
-
+export default function ToolDetailSections({
+  toolId,
+  meta,
+  related,
+}: {
+  toolId: string;
+  /** Supplied by the server page. This component deliberately does NOT import
+   *  toolMeta: doing so shipped every tool's FAQ text to every tool page
+   *  (485 KB shared chunk, see architecture doc §2.9). */
+  meta: ToolMeta;
+  /** Related-tool cards resolved on the server by `relatedToolCards()`. */
+  related: RelatedToolCard[];
+}) {
   if (!meta) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
@@ -37,7 +46,9 @@ export default function ToolDetailSections({ toolId }: { toolId: string }) {
   // getRelatedTools() 兜底从未被任何组件调用（同分类 slice 一条内链都没产生），
   // 而那份配置里还藏着 25 条指向不存在 slug 的死链。现在统一走 mergeRelatedTools：
   // 它会去重、剔除自身、过滤掉 toolMeta 里不存在的 slug，并补足到 8 个。
-  const relatedIds = mergeRelatedTools(toolId, meta.relatedTools, 8);
+  // 🔴 2026-12-20：合并改在服务端做（lib/tool-slim.ts 的 relatedToolCards），
+  // 因为 mergeRelatedTools 依赖 toolMeta —— 在客户端调用会把整包文案重新拖进 chunk。
+  const relatedIds = related;
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10 pb-10 mt-10">
@@ -151,13 +162,12 @@ export default function ToolDetailSections({ toolId }: { toolId: string }) {
         <h2 className="text-xl font-semibold">Related Free Online Tools</h2>
         {relatedIds.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-3">
-            {relatedIds.map((id) => {
-              const tool = toolMeta[id];
+            {relatedIds.map((tool) => {
               if (!tool) return null;
               return (
                 <Link
-                  key={id}
-                  href={`/tools/${id}`}
+                  key={tool.id}
+                  href={`/tools/${tool.id}`}
                   className="block rounded-xl border bg-card p-4 hover:shadow-md transition"
                 >
                   <div className="text-lg">{tool.icon}</div>

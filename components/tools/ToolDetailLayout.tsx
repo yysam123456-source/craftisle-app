@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import type { ToolMeta } from "@/lib/tools";
-import { toolMeta } from "@/lib/tools";
 
 interface ToolDetailLayoutProps {
   toolId: string;

@@ -8,7 +8,6 @@ import {
   RECOMMENDED_BY_TYPE,
   type InputType,
 } from "@/lib/tool-input-types";
-import { toolMeta } from "@/lib/tools";
 import { useFileStore } from "@/lib/file-store/context";
 import { nextSteps } from "@/lib/capabilities/planner";
 
@@ -38,7 +37,13 @@ function formatSize(bytes: number): string {
  * 并记住文件名供用户在工具页确认。完整自动载入需要逐个工具组件改造，
  * 属于 L3 工作，不在此组件范围。
  */
-export function UniversalDrop() {
+export function UniversalDrop({
+  /** `{ slug: title }` built on the server. Presence in this map is what makes
+   *  a slug "known" — the component never imports lib/tools (see §2.9). */
+  toolTitles = {},
+}: {
+  toolTitles?: Record<string, string>;
+}) {
   const { add } = useFileStore();
   const [dragging, setDragging] = useState(false);
   const [detected, setDetected] = useState<Detected | null>(null);
@@ -56,10 +61,10 @@ export function UniversalDrop() {
 
       // 能力图驱动：只显示这个文件真实能做的下一步（Filee 甜甜圈的信息架构）
       const steps = nextSteps(mime);
-      const tools = steps.flatMap((s) => s.tools).filter((s) => Boolean(toolMeta[s]));
+      const tools = steps.flatMap((s) => s.tools).filter((s) => Boolean(toolTitles[s]));
       const uniqueTools = [...new Set(tools)].slice(0, 6);
       // 兜底：能力图没覆盖时用旧的类型表
-      const fallback = type ? RECOMMENDED_BY_TYPE[type].filter((s) => Boolean(toolMeta[s])) : [];
+      const fallback = type ? RECOMMENDED_BY_TYPE[type].filter((s) => Boolean(toolTitles[s])) : [];
       const finalTools = uniqueTools.length ? uniqueTools : fallback.slice(0, 5);
 
       setDetected({
@@ -150,7 +155,7 @@ export function UniversalDrop() {
                     href={`/tools/${slug}`}
                     className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100"
                   >
-                    {toolMeta[slug]?.title || slug}
+                    {toolTitles[slug] || slug}
                     <ArrowRight className="h-3 w-3" />
                   </Link>
                 ))}

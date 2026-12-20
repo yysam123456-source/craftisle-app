@@ -1,6 +1,8 @@
 import { getToolMeta } from "@/lib/tools";
 import { ToolDetailLayout } from "@/components/tools/ToolDetailLayout";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import type { Metadata } from "next";
 import HtmlVisualEditorTool from "@/components/tools/HtmlVisualEditorTool";
 import { buildToolJsonLd, getToolCategorySlug, toolUrl } from "@/lib/tool-seo";
@@ -44,6 +46,8 @@ export default function ToolPage() {
   // 缺 HowTo(tutorial)、url、author、publisher、inLanguage、isAccessibleForFree。
   // 改用共享构建器后与 app/tools/[tool]/ 模板完全一致。
   return (
+    <>
+      <ToolBreadcrumb title={meta.title} categoryLabel={meta.category} categorySlug={getToolCategorySlug(meta.category)} />
     <ToolDetailLayout
       toolId="html-visual-editor"
       categorySlug={getToolCategorySlug(meta.category)}
@@ -51,7 +55,9 @@ export default function ToolPage() {
       jsonLd={buildToolJsonLd("html-visual-editor", meta)}
     >
       <HtmlVisualEditorTool />
-      <ToolDetailSections toolId="html-visual-editor" />
+      <ToolDetailSections toolId="html-visual-editor" meta={meta} related={relatedToolCards("html-visual-editor")} />
     </ToolDetailLayout>
+
+    </>
   );
 }

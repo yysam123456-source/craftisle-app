@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SavedToolsList } from "@/components/tools/SavedToolsList";
 import { constructMetadata } from "@/lib/utils";
+import { toolMeta } from "@/lib/tools";
 
 export const metadata: Metadata = constructMetadata({
   title: "Recently Used Tools",
@@ -8,6 +9,11 @@ export const metadata: Metadata = constructMetadata({
   canonical: "https://craftisle.com/recent",
   noIndex: true,
 });
+
+/** Server-side projection of toolMeta for the local bookmark list (see §2.9). */
+const savedToolIndex = Object.fromEntries(
+  Object.entries(toolMeta).map(([id, m]) => [id, { title: m.title, desc: m.desc, icon: m.icon }]),
+);
 
 export default function RecentPage() {
   return (
@@ -24,7 +30,7 @@ export default function RecentPage() {
       </section>
       <section className="py-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SavedToolsList mode="recent" />
+          <SavedToolsList mode="recent" toolIndex={savedToolIndex} />
         </div>
       </section>
     </div>

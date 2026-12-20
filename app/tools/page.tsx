@@ -13,6 +13,7 @@ import { CATEGORY_LANDING_SLUGS, LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { UniversalDrop } from "@/components/tools/UniversalDrop";
+import { buildSlimTools, buildToolTitles } from "@/lib/tool-slim";
 
 // 🔴 DEBT-25：原先是 `export const metadata = constructMetadata({ title: PAGE_META["/tools"].title })`。
 // 那是**构建期常量** —— build 时就把值烤进静态 HTML，运行时 DB 覆盖层写了也不会变。
@@ -123,7 +124,7 @@ export default async function ToolsPage({
               Files stay in your browser. You&apos;ll land in a tool with the file already loaded.
             </p>
           </div>
-          <UniversalDrop />
+          <UniversalDrop toolTitles={buildToolTitles(toolDirs)} />
         </div>
       </section>
 
@@ -136,7 +137,11 @@ export default async function ToolsPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
-      <ToolsClient toolDirs={toolDirs} initialCategory={initialCategory} />
+      <ToolsClient
+        toolDirs={toolDirs}
+        initialCategory={initialCategory}
+        slimTools={buildSlimTools(toolDirs)}
+      />
 
       {/* 分类聚合页入口：/l/ 落地页此前在站内零入链（孤儿页），
           此处从高权重的工具索引页给出上下文相关的分类入口，传递权重并加速发现 */}

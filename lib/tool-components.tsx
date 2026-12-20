@@ -266,6 +266,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "otp-generator": () => import("@/components/tools/OtpGeneratorTool"),
   "placeholder-generator": () => import("@/components/tools/PlaceholderGeneratorTool"),
   "qr-scanner": () => import("@/components/tools/QrScannerTool"),
+  // ==================== InBrowser B1 (2026-12) ====================
+  "date-age-calculator": () => import("@/components/tools/DateAgeCalculatorTool"),
+  "scientific-calculator": () => import("@/components/tools/ScientificCalculatorTool"),
+  "subtitle-converter": () => import("@/components/tools/SubtitleConverterTool"),
+  "json-schema-validator": () => import("@/components/tools/JsonSchemaValidatorTool"),
+  "json-to-typescript-zod": () => import("@/components/tools/JsonToTypescriptZodTool"),
 };
 
 // ---------------------------------------------------------------------------

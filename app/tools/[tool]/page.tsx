@@ -3,9 +3,11 @@ import { toolMeta } from "@/lib/tools";
 import { getToolDefinition } from "@/lib/image-tools/registry";
 import { ImageToolPage } from "@/components/tools/image-tool-page";
 import { ToolDetailLayout } from "@/components/tools/ToolDetailLayout";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
 import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolLoader } from "@/lib/tool-components";
+import { relatedToolCards, buildToolTitles } from "@/lib/tool-slim";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/utils";
@@ -88,9 +90,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   const jsonLd = buildToolJsonLd(tool, meta);
   const categorySlug = getToolCategorySlug(meta.category);
-  // 互链不再在这里算：ToolDetailLayout 的 relatedTools prop 从未被使用（死代码），
-  // 真正渲染互链的是 ToolDetailSections，它自己走 mergeRelatedTools() 合并
-  // meta.relatedTools 与 RELATED_TOOLS 兜底。详见 lib/related-tools.ts 顶部说明。
+  // 互链在服务端解析（lib/tool-slim.ts 的 relatedToolCards）：客户端组件只吃
+  // 已经算好的卡片数组，避免把 500 KB 的 toolMeta 拖回客户端 chunk（§2.9）。
+  const related = relatedToolCards(tool, 8);
 
   // Image tools: use ImageToolPage
   if (definition) {
@@ -100,20 +102,26 @@ export default async function ToolPage({ params }: ToolPageProps) {
       maxFileSize: definition.maxFileSize,
     };
     return (
-      <ToolDetailLayout toolId={tool} categorySlug={categorySlug} meta={meta} jsonLd={jsonLd} externalUrl={meta.url} author="Craftisle Team">
-        <ImageToolPage toolId={tool} definition={clientDef} />
-        <ToolDetailSections toolId={tool} />
-        <ToolAlternativeLinks toolId={tool} />
-      </ToolDetailLayout>
+      <>
+        <ToolBreadcrumb title={meta.title} categoryLabel={meta.category} categorySlug={categorySlug} />
+        <ToolDetailLayout toolId={tool} categorySlug={categorySlug} meta={meta} jsonLd={jsonLd} externalUrl={meta.url} author="Craftisle Team">
+          <ImageToolPage toolId={tool} definition={clientDef} toolTitles={buildToolTitles(Object.keys(toolMeta))} />
+          <ToolDetailSections toolId={tool} meta={meta} related={related} />
+          <ToolAlternativeLinks toolId={tool} meta={meta} />
+        </ToolDetailLayout>
+      </>
     );
   }
 
   // Non-image tools: try ToolLoader first, fallback to ToolDetailSections
   return (
-    <ToolDetailLayout toolId={tool} categorySlug={categorySlug} meta={meta} jsonLd={jsonLd} externalUrl={meta.url} author="Craftisle Team">
-      <ToolLoader toolId={tool} />
-      <ToolDetailSections toolId={tool} />
-        <ToolAlternativeLinks toolId={tool} />
-    </ToolDetailLayout>
+    <>
+      <ToolBreadcrumb title={meta.title} categoryLabel={meta.category} categorySlug={categorySlug} />
+      <ToolDetailLayout toolId={tool} categorySlug={categorySlug} meta={meta} jsonLd={jsonLd} externalUrl={meta.url} author="Craftisle Team">
+        <ToolLoader toolId={tool} />
+        <ToolDetailSections toolId={tool} meta={meta} related={related} />
+        <ToolAlternativeLinks toolId={tool} meta={meta} />
+      </ToolDetailLayout>
+    </>
   );
 }

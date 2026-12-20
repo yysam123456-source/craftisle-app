@@ -45,9 +45,9 @@ import {
   FileSpreadsheet, Table, FileOutput, Play, Pencil, Database, Film, FolderOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { toolMeta, CATEGORY_LIST } from "@/lib/tools";
+import { CATEGORY_LIST } from "@/lib/tool-categories";
 import { imageToolIds } from "@/lib/image-tools/ids";
-import type { ToolMeta } from "@/lib/tools";
+import type { SlimTool } from "@/lib/tool-slim";
 import { useFavorites } from "@/hooks/use-favorites";
 import { StarButton } from "@/components/star-button";
 import { getInputTypes, INPUT_TYPES, type InputType } from "@/lib/tool-input-types";
@@ -59,9 +59,17 @@ type SortMode = "Recommended" | "Popular" | "Recently used" | "A–Z";
 export function ToolsClient({
   toolDirs,
   initialCategory = null,
+  slimTools = {},
 }: {
   toolDirs: string[];
   initialCategory?: string | null;
+  /**
+   * `{ slug: {title, desc, icon, badge, category, stars, external} }`.
+   * Built on the server from toolMeta (architecture doc §2.9) — this component
+   * must never import `@/lib/tools`, otherwise the whole ~500 KB record of FAQ
+   * and prose copy lands in the shared client chunk of every /tools page.
+   */
+  slimTools?: Record<string, SlimTool>;
 }) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(initialCategory);
@@ -259,7 +267,7 @@ export function ToolsClient({
     const pinned = ["pdf-tools", "file-viewer", ...imageToolIds];
     return toolDirs
       .filter((dirName) => {
-        const meta = toolMeta[dirName];
+        const meta = slimTools[dirName];
         if (!meta) return false;
 
         const matchesSearch =
@@ -297,8 +305,8 @@ export function ToolsClient({
           if (bi !== -1) return 1;
         }
         if (sortMode === "Popular") {
-          const am = toolMeta[a]?.stars || 0;
-          const bm = toolMeta[b]?.stars || 0;
+          const am = slimTools[a]?.stars || 0;
+          const bm = slimTools[b]?.stars || 0;
           if (am !== bm) return bm - am;
         }
 
@@ -316,7 +324,7 @@ export function ToolsClient({
   const inputTypeCounts: Partial<Record<InputType, number>> = {};
   let localToolsCount = 0;
   for (const dirName of toolDirs) {
-    const meta = toolMeta[dirName];
+    const meta = slimTools[dirName];
     if (meta) {
       categoryCounts[meta.category] =
         (categoryCounts[meta.category] || 0) + 1;
@@ -527,7 +535,7 @@ export function ToolsClient({
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((dirName) => {
-                const meta = toolMeta[dirName];
+                const meta = slimTools[dirName];
                 if (!meta) return null;
                 const grad = getToolStyle(dirName);
                 const ToolIcon = grad.icon;

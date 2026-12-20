@@ -10,14 +10,15 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { nextSteps } from "@/lib/capabilities/planner";
-import { toolMeta } from "@/lib/tools";
 
 interface Props {
   mime: string;
   filename?: string;
+  /** `{ slug: title }` built on the server (see architecture doc §2.9). */
+  toolTitles?: Record<string, string>;
 }
 
-export function NextStepsPanel({ mime, filename }: Props) {
+export function NextStepsPanel({ mime, filename, toolTitles = {} }: Props) {
   const steps = nextSteps(mime).filter((s) => s.tools.length > 0).slice(0, 6);
   if (!steps.length) return null;
 
@@ -31,7 +32,7 @@ export function NextStepsPanel({ mime, filename }: Props) {
       <div className="flex flex-wrap gap-2">
         {steps.map((s) => {
           const slug = s.tools[0];
-          const meta = toolMeta[slug];
+          const title = toolTitles[slug];
           return (
             <Link
               key={s.mime}
@@ -39,7 +40,7 @@ export function NextStepsPanel({ mime, filename }: Props) {
               className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300"
               title={`${s.mime}${s.edge.limits?.qualityNote ? ` — ${s.edge.limits.qualityNote}` : ""}`}
             >
-              {meta?.title || s.mime.split("/")[1].toUpperCase()}
+              {title || s.mime.split("/")[1].toUpperCase()}
               <ArrowRight className="h-3 w-3" />
             </Link>
           );

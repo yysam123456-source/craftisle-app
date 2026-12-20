@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import ImageConvertClient from "./client";
 import { constructMetadata } from "@/lib/utils";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
-import { toolUrl } from "@/lib/tool-seo";
+import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -47,6 +49,12 @@ export async function generateMetadata(): Promise<Metadata> {
 // 但 app/tools/image-convert/client.tsx 的 Format 类型是 jpeg|png|webp|gif|bmp —— 已按代码对齐。
 export default function ImageConvertPage() {
   return (
+    <>
+      <ToolBreadcrumb
+        title={toolMeta["image-convert"].title}
+        categoryLabel={toolMeta["image-convert"].category}
+        categorySlug={getToolCategorySlug(toolMeta["image-convert"].category)}
+      />
     <main className="container mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <ToolJsonLd toolId="image-convert" />
       <div className="mb-8">
@@ -118,8 +126,10 @@ export default function ImageConvertPage() {
         </p>
       </div>
       <ImageConvertClient />
-      <ToolAlternativeLinks toolId="image-convert" />
-      <ToolDetailSections toolId="image-convert" />
+      <ToolAlternativeLinks toolId="image-convert" meta={toolMeta["image-convert"]} />
+      <ToolDetailSections toolId="image-convert" meta={toolMeta["image-convert"]} related={relatedToolCards("image-convert")} />
     </main>
+
+    </>
   );
 }

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ToolDetailLayout } from "@/components/tools/ToolDetailLayout";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
+import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
+import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { getToolMeta, toolMeta } from "@/lib/tools";
 import { toolUrl } from "@/lib/tool-seo";
@@ -73,6 +75,8 @@ export default function RegexVisPage() {
   const meta = getToolMeta("regex-vis");
 
   return (
+    <>
+      <ToolBreadcrumb title={meta.title} categoryLabel={meta.category} categorySlug={getToolCategorySlug(meta.category)} />
     <ToolDetailLayout
       toolId="regex-vis"
       categorySlug={getToolCategorySlug(meta.category)}
@@ -82,8 +86,10 @@ export default function RegexVisPage() {
       <Suspense fallback={<div className="flex items-center justify-center h-64"><p>Loading Regex Visualizer...</p></div>}>
         <RegexVisClient />
       </Suspense>
-      <ToolAlternativeLinks toolId="regex-vis" />
-      <ToolDetailSections toolId="regex-vis" />
+      <ToolAlternativeLinks toolId="regex-vis" meta={meta} />
+      <ToolDetailSections toolId="regex-vis" meta={meta} related={relatedToolCards("regex-vis")} />
     </ToolDetailLayout>
+
+    </>
   );
 }

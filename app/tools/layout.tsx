@@ -1,51 +1,22 @@
 "use client";
 
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { getToolMeta, CATEGORY_LIST } from "@/lib/tools";
-import type { ToolMeta } from "@/lib/tools";
 import { ToolActionBar } from "@/components/tools/ToolActionBar";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { NavBar } from "@/components/layout/navbar";
 import { NavMobile } from "@/components/layout/mobile-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 
-function getCategoryHref(categoryLabel: string): string {
-  const entry = CATEGORY_LIST.find((c) => c.label === categoryLabel);
-  const key = entry?.key ?? "utility";
-  // 真实类目落地页 /l/<key>-tools 存在（11 个非 other 类目均有）；other 无落地页，回退查询参数
-  return key === "other" ? `/tools?category=${key}` : `/l/${key}-tools`;
-}
-
-function ToolBreadcrumb({ toolId }: { toolId: string }) {
-  const meta = getToolMeta(toolId);
-  if (!meta) return null;
-
-  const categoryHref = getCategoryHref(meta.category);
-
-  return (
-    <nav className="flex items-center gap-1 text-sm text-muted-foreground px-4 pt-6 max-w-5xl mx-auto">
-      <Link href="/" className="hover:text-foreground">
-        Home
-      </Link>
-      <ChevronRight className="h-3 w-3" />
-      <Link href="/tools" className="hover:text-foreground">
-        Tools
-      </Link>
-      <ChevronRight className="h-3 w-3" />
-      <Link
-        href={categoryHref}
-        className="hover:text-foreground"
-      >
-        {meta.category}
-      </Link>
-      <ChevronRight className="h-3 w-3" />
-      <span className="text-foreground font-medium">{meta.title}</span>
-    </nav>
-  );
-}
-
+/**
+ * Tools layout (client — it needs the pathname for the action bar).
+ *
+ * 🔴 2026-12-20 (architecture doc §2.9): the visible breadcrumb moved from here
+ * to the individual pages (app/tools/[tool]/page.tsx + the 8 static tool pages).
+ * This layout used `getToolMeta(toolId)` + `CATEGORY_LIST`, which pulled the
+ * whole 500 KB toolMeta record into the client bundle of every /tools page.
+ * Those pages already hold `meta` on the server, so they render
+ * `<ToolBreadcrumb title categoryLabel categorySlug />` themselves.
+ */
 export default function ToolsLayout({
   children,
 }: {
@@ -53,9 +24,9 @@ export default function ToolsLayout({
 }) {
   const pathname = usePathname();
 
-  // Only show breadcrumb on individual tool pages, not on /tools list
+  // Only show the action bar on individual tool pages, not on the /tools list.
   const match = pathname?.match(/^\/tools\/([^/]+)$/);
-  // /tools/settings 是静态页，不是工具详情 —— 不能显示「工具面包屑」
+  // /tools/settings 是静态页，不是工具详情
   const toolId = match?.[1] && match[1] !== "settings" ? match[1] : null;
 
   return (
@@ -65,7 +36,6 @@ export default function ToolsLayout({
       <div className="flex flex-1">
         <ToolsSidebar />
         <main className="min-w-0 flex-1">
-          {toolId && <ToolBreadcrumb toolId={toolId} />}
           {children}
         </main>
       </div>

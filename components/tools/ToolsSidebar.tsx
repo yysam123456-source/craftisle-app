@@ -14,7 +14,7 @@ import {
   Wrench,
   Sparkles,
 } from "lucide-react";
-import { CATEGORY_LIST } from "@/lib/tools";
+import { CATEGORY_LIST } from "@/lib/tool-categories";
 import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "craftisle-sidebar-collapsed";

@@ -2798,7 +2798,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Are frame thumbnails full resolution?", a: "No. Frames are extracted at reduced resolution so a grid can be shown quickly. Downloaded thumbnails are JPEGs at that reduced size." },
       { q: "Is there a file size limit?", a: "No server limit, but very large files can exhaust your browser's memory. Files above 500 MB get a warning." },
     ],
-    relatedTools: ["video-compress", "create-gif", "audio-studio", "pdf-workbench"],
+    relatedTools: ["video-compress", "create-gif", "audio-studio", "pdf-workbench", "subtitle-converter"],
   },
 
   "video-compress": {
@@ -4854,7 +4854,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can I calculate negative durations?", a: "The tool always returns a positive duration. If end date is before start date, it swaps them automatically." },
       { q: "What is 'Auto' mode?", a: "Auto mode breaks down the duration into years, months, and days for human-readable output." },
     ],
-    relatedTools: ["unix-to-date", "leap-year"],
+    relatedTools: ["unix-to-date", "leap-year", "date-age-calculator"],
   },
 
   "cron-parser": {
@@ -5310,7 +5310,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is it really free?", a: "Yes. No account, no watermark, no daily limits." },
       { q: "Does it work offline?", a: "Yes, after the first visit the app is cached and works without a connection." },
     ],
-    relatedTools: ["json-formatter", "json-validator", "json-comparison", "sort-json", "json-to-csv"],
+    relatedTools: ["json-formatter", "json-validator", "json-comparison", "sort-json", "json-to-csv", "json-schema-validator", "json-to-typescript-zod"],
   },
 
   "json-to-csv": {
@@ -6683,7 +6683,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Does it round results?", a: "No. Results are shown at full precision so you can round as needed." },
       { q: "Is anything sent to a server?", a: "No. All math runs locally in your browser." },
     ],
-    relatedTools: ["unit-converter", "byte-converter", "sum"],
+    relatedTools: ["unit-converter", "byte-converter", "sum", "scientific-calculator"],
   },
 
   "gradient-generator": {
@@ -6930,6 +6930,242 @@ export const toolMeta: Record<string, ToolMeta> = {
     ],
     relatedTools: ["pdf-workbench", "video-studio", "audio-studio", "file-toolbox"],
   },
+  // ==================== InBrowser B1 (2026-12) ====================
+  "date-age-calculator": {
+    title: "Date & Age Calculator",
+    desc: "Work out age, next birthday and the gap between two dates.",
+    icon: "📅",
+    category: CATEGORIES.time,
+    stars: 5,
+    seoTitle: "Age Calculator — Free Birthday Date Tool",
+    seoDesc: "Free age calculator: get exact age, next birthday countdown and the gap between two dates. Runs in your browser with no upload and no sign-up required.",
+    seoKeywords: [
+      "age calculator by date of birth",
+      "how old am i today",
+      "birthday countdown calculator",
+      "days between two dates calculator",
+      "date difference calculator online",
+      "calculate age from birth date free",
+      "next birthday calculator weekday",
+      "business days between dates",
+      "working days calculator no upload",
+      "calendar month difference calculator",
+      "leap year birthday calculator",
+      "age in months and days",
+    ],
+    description:
+      "<p>The Date &amp; Age Calculator answers three everyday questions at once: how old someone is on a chosen date, when the next birthday falls, and how far apart any two calendar dates are. Results are shown in years, months and days, plus total days, weeks, months and hours so you can lift the number straight into a form.</p>" +
+      "<p>All date arithmetic is done on the device with plain calendar maths. Nothing is submitted, there is no sign-up and no tracking — the two dates you type never leave this browser tab. Because the calculation ignores time zones on purpose, a birth date on the 1st of a month always reads the same regardless of where you are.</p>" +
+      "<p>Business days are counted as Monday to Friday only. Public holidays differ by country and company, so no holiday calendar is assumed — read that figure as the calendar weekday count, not as a payroll promise.</p>",
+    howToUse: [
+      { heading: "Pick a birth or start date", text: "Use the first field to select a birth date, hire date or any starting day. The picker accepts the YYYY-MM-DD form your browser emits." },
+      { heading: "Optionally set a reference date", text: "Leave the second field blank to use today, or choose a specific date to work out an age as of a deadline or an anniversary." },
+      { heading: "Read the result table", text: "Age, next birthday and the gap between the two dates update as you type. The table also lists total weeks, months, hours and Monday-to-Friday days." },
+      { heading: "Copy the numbers", text: "Press Copy to put every row on the clipboard as plain text, or Reset to clear both dates and start again." },
+    ],
+    useCases: [
+      { title: "Filling in forms", text: "Get an exact age in years, months and days for visa, school or insurance paperwork." },
+      { title: "Planning a birthday", text: "See how many days are left and which weekday the next birthday lands on." },
+      { title: "Project timelines", text: "Count the calendar days and weekdays between a start date and a deadline." },
+    ],
+    faq: [
+      { q: "Is my date of birth sent anywhere?", a: "No. The calculation runs entirely in your browser using plain calendar arithmetic. No request is made, so the dates you enter stay on your device." },
+      { q: "Which time zone do you use?", a: "None. Dates are compared as calendar triples (year, month, day) instead of timestamps, which is why the answer does not shift when you travel or when daylight saving changes." },
+      { q: "How is a February 29 birthday handled?", a: "In a non-leap year the birthday is treated as February 28 and the result table adds a note so the assumption is visible instead of hidden." },
+      { q: "Do business days exclude holidays?", a: "No. Business days count Monday to Friday only. Holiday calendars differ by country and employer, so we do not invent one." },
+      { q: "Can I calculate backwards from a future date?", a: "Yes. Set the reference date earlier than the birth date and swap the two fields — the tool tells you when the order is wrong instead of returning a negative age." },
+    ],
+    relatedTools: ["time-between-dates", "unix-to-date", "seconds-to-time", "days-to-hours", "check-leap-years", "countdown", "discord-timestamp", "hours-to-days"],
+  },
+
+  "scientific-calculator": {
+    title: "Scientific Calculator",
+    desc: "Full scientific calculator with trig, logs, powers and memory.",
+    icon: "🧮",
+    category: CATEGORIES.utility,
+    stars: 5,
+    seoTitle: "Scientific Calculator — Free Online Math",
+    seoDesc: "Free online scientific calculator with trig, logs, powers, roots and factorials. Type a full expression and get an answer instantly — no upload, no sign-up.",
+    seoKeywords: [
+      "scientific calculator online free",
+      "calculator with sin cos tan",
+      "expression calculator with parentheses",
+      "factorial calculator online",
+      "log and ln calculator free",
+      "degrees radians calculator online",
+      "scientific calculator no install",
+      "order of operations calculator",
+      "square root and power calculator",
+      "online calculator with pi and e",
+      "math expression evaluator browser",
+      "free calculator for students",
+    ],
+    description:
+      "<p>A scientific calculator you can drive from the keyboard: type a whole expression such as <code>2 * sin(30) + sqrt(16) - 3!</code> and read the answer straight away. It understands operator precedence, parentheses, powers, modulo, postfix factorial, unary minus and implicit multiplication like <code>2(3+4)</code> or <code>3pi</code>.</p>" +
+      "<p>Functions include sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, log, log10, ln, sqrt, cbrt, abs, exp, floor, ceil, round and sign, plus the constants pi, e and tau. A degree/radian switch controls the trigonometric functions only, which is exactly how a physical calculator behaves.</p>" +
+      "<p>The parser is written from scratch and runs entirely in this browser tab, so there is no upload and no third-party maths service. When something is wrong you get the position of the problem — for instance <code>Unexpected ')' at 7</code> — instead of a blank result.</p>",
+    howToUse: [
+      { heading: "Type an expression", text: "Enter the whole formula in one go: numbers, operators, parentheses and function names, for example sqrt(2) * 10 ^ 3." },
+      { heading: "Choose the angle unit", text: "Switch between degrees and radians before evaluating a trigonometric function. The default is degrees." },
+      { heading: "Read the result", text: "The answer, the normalised expression and the active angle unit appear immediately in the result table." },
+      { heading: "Fix or copy", text: "If a bracket is missing the closing one is added for you. Press Copy to take the answer, or Reset to clear the expression." },
+    ],
+    useCases: [
+      { title: "Homework and exams practice", text: "Check order of operations and trig answers without installing a maths package." },
+      { title: "Quick engineering sums", text: "Evaluate a chain of operations in one line instead of keying intermediate values." },
+      { title: "Converting angles", text: "Toggle degrees and radians to see how the same trig expression behaves in each unit." },
+    ],
+    faq: [
+      { q: "Does it follow normal operator precedence?", a: "Yes. Powers bind tightest, then unary minus, multiplication and division, then addition and subtraction. Use parentheses whenever you want to be explicit." },
+      { q: "Why does sin(30) return 0.5?", a: "Because the angle unit defaults to degrees. Switch the selector to radians and the same expression is evaluated as 30 radians." },
+      { q: "What does implicit multiplication do?", a: "Writing 2(3+4) or 3pi is treated as 2 * (3+4) and 3 * pi. This matches how people write maths by hand, and it removes a common syntax error." },
+      { q: "Is there a memory register?", a: "The tool keeps the expression you are editing rather than a separate M register. Copy the result into the next expression, or keep the previous value by pasting it in." },
+      { q: "Why did I get a position error?", a: "Errors report the character that stopped the parser, such as an unclosed bracket, an unknown function name, division by zero or a factorial of a negative number." },
+    ],
+    relatedTools: ["calculators", "percentage-calculator", "unit-converter", "sum", "radix-converter", "byte-converter"],
+  },
+
+  "subtitle-converter": {
+    title: "Subtitle Converter",
+    desc: "Convert SRT, VTT and ASS subtitles and shift the timeline.",
+    icon: "🎞️",
+    category: CATEGORIES.text,
+    stars: 4,
+    seoTitle: "Subtitle Converter — Free SRT VTT ASS Tool",
+    seoDesc: "Convert subtitles between SRT, WebVTT and ASS/SSA and shift the timeline by milliseconds. Paste the file and download the result — no upload, all local.",
+    seoKeywords: [
+      "srt to vtt converter online",
+      "vtt to srt converter free",
+      "ass to srt converter",
+      "srt to ass converter online",
+      "shift subtitle timing online",
+      "subtitle time offset tool",
+      "convert subtitles without upload",
+      "webvtt converter browser",
+      "subtitle format converter free",
+      "fix subtitle sync milliseconds",
+      "ssa to srt converter",
+      "online subtitle converter no signup",
+    ],
+    description:
+      "<p>Paste a subtitle file and convert it between the three formats that cover almost everything: SubRip (SRT), WebVTT (VTT) and Advanced SubStation Alpha (ASS/SSA). You can also shift the whole timeline by a number of milliseconds, optionally starting from a specific cue, which fixes the classic off-by-two-seconds problem without touching a single timestamp by hand.</p>" +
+      "<p>Parsing and writing are hand-written and run entirely inside this browser tab. Your script, dialogue and timing information are never uploaded, and there is no account or watermark. The output is written straight back into the text area so you can copy it or download it as a file.</p>" +
+      "<p>ASS handling is honest about scope: only <code>Dialogue</code> lines inside <code>[Events]</code> are read, and override tags such as <code>{\\an8}</code> plus <code>\\N</code> line breaks are carried through untouched. Typesetting effects, karaoke timing and embedded fonts are not interpreted — this is a converter, not a renderer.</p>",
+    howToUse: [
+      { heading: "Paste the subtitle source", text: "Drop the contents of your .srt, .vtt or .ass file into the left box, or paste a single cue to test the conversion." },
+      { heading: "Pick input and output formats", text: "Choose the format you are pasting and the format you need. SRT, WebVTT and ASS are available in both directions." },
+      { heading: "Shift the timeline if needed", text: "Enter a positive or negative millisecond offset, and optionally the cue number to start from. Negative results clamp at 00:00:00.000." },
+      { heading: "Copy or download", text: "The converted file appears on the right. Copy it to the clipboard or download it with the matching extension." },
+    ],
+    useCases: [
+      { title: "Publishing to the web", text: "Turn an SRT file into WebVTT so the browser video element can load it as a native track." },
+      { title: "Fixing subtitle drift", text: "Apply a uniform millisecond offset to bring a subtitle track back in sync after an intro was added." },
+      { title: "Working with ASS projects", text: "Pull dialogue out of an ASS script into plain SRT for a different player or editor." },
+    ],
+    faq: [
+      { q: "Is my subtitle file uploaded?", a: "No. The converter parses and rewrites the text inside your browser. Nothing is sent to a server, which matters because scripts are unpublished creative work." },
+      { q: "Does it keep WebVTT cue settings?", a: "Yes. Settings such as line:90% or align:start are stored on the cue and written back at the end of the timing line when the output format is WebVTT." },
+      { q: "Are ASS styles and effects preserved?", a: "The style name, actor name, override tags and \\N line breaks are preserved. Decorative effects, karaoke timing and embedded fonts are not interpreted, and ASS output uses a single Default style." },
+      { q: "How do I fix subtitles that are only wrong after a point?", a: "Set the shift-from field to the first cue number that should move. Earlier cues stay exactly as they were while later ones shift by the offset." },
+      { q: "Why is my file reported as unrecognised?", a: "The format is detected from the content, so a file with no timing lines, no WEBVTT header and no [Events] section cannot be read. Pick the format explicitly if the auto-detection guessed wrong." },
+    ],
+    relatedTools: ["video-studio", "video-compress", "text-formatter", "diff", "text-replacer", "wrap-lines", "truncate-lines"],
+  },
+
+  "json-schema-validator": {
+    title: "JSON Schema Validator",
+    desc: "Validate JSON against a schema and see the exact error path.",
+    icon: "✅",
+    category: CATEGORIES.json,
+    stars: 5,
+    seoTitle: "JSON Schema Validator — Free Online Check",
+    seoDesc: "Validate JSON against a JSON Schema and get the exact failing path for every error. Paste, validate, read — runs in your browser with no upload and no sign-up.",
+    seoKeywords: [
+      "json schema validator online",
+      "validate json against schema free",
+      "json schema error path checker",
+      "required properties validator",
+      "json schema draft 7 validator",
+      "check json structure online",
+      "json validation no upload",
+      "json schema additionalProperties check",
+      "validate json array items",
+      "json schema anyOf oneOf validator",
+      "json payload validator browser",
+      "json schema online tool free",
+    ],
+    description:
+      "<p>Paste a JSON document on the left and a JSON Schema on the right, and this validator lists every place where the document breaks the contract. Each problem is printed with the path that failed, for example <code>$.items[3].price: expected number, got string</code>, so you can jump straight to the offending value instead of guessing.</p>" +
+      "<p>The checker supports the keywords people actually write: type (including unions), enum, const, required, properties, additionalProperties, items and tuple items, pattern, minLength, maxLength, minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, minItems, maxItems, uniqueItems, allOf, anyOf, oneOf, not, and local $ref into #/definitions or #/$defs.</p>" +
+      "<p>Everything runs in the browser tab. Schemas and payloads frequently contain internal field names, so keeping the whole check on the device is the point: no upload, no account, no analytics on your data.</p>",
+    howToUse: [
+      { heading: "Paste your JSON document", text: "Put the payload on the left. The box checks syntax first and reports the parse position if the document is malformed." },
+      { heading: "Paste the JSON Schema", text: "Replace the sample schema with your own. It must be a JSON object such as {\"type\":\"object\"}." },
+      { heading: "Validate", text: "The report on the right says Valid with the number of nodes checked, or lists every failing path with the reason." },
+      { heading: "Copy the report", text: "Use Copy or Download to share the failure list with a colleague, then fix the document and validate again." },
+    ],
+    useCases: [
+      { title: "Debugging API payloads", text: "Find out which field broke a request without sending production data to an online validator." },
+      { title: "Reviewing contract changes", text: "Check that a sample response still satisfies the published schema after a backend change." },
+      { title: "Teaching schema rules", text: "Show a class exactly which path fails when required, type or additionalProperties rules are broken." },
+    ],
+    faq: [
+      { q: "Which schema version is supported?", a: "The validator implements a draft-07 style subset: type, enum, const, required, properties, additionalProperties, items, string, number and array constraints, the allOf/anyOf/oneOf/not combinators and local $ref. Modern 2019-09/2020-12 keywords are accepted where they overlap." },
+      { q: "Does it check format values like email or date?", a: "No. Semantic format checks are deliberately out of scope — the tool validates structure and constraints, and tells you when a string only needs to look like a pattern." },
+      { q: "Can I reference a definition elsewhere in the schema?", a: "Yes, but only inside the same document, using #/definitions/name or #/$defs/name. Remote references would require a network request, which this tool never makes." },
+      { q: "Is my schema uploaded?", a: "No. Both the document and the schema are parsed in your browser and discarded when you close the tab. Schemas often reveal internal naming, so nothing is transmitted." },
+      { q: "What happens with a recursive schema?", a: "Recursive $ref chains are followed up to a fixed depth. Beyond that the validator stops and reports that the nesting is too deep instead of hanging the tab." },
+    ],
+    relatedTools: ["json-studio", "json-validator", "json-formatter", "json-minify", "json-to-typescript-zod", "json-comparison"],
+  },
+
+  "json-to-typescript-zod": {
+    title: "JSON to TypeScript & Zod",
+    desc: "Turn JSON into TypeScript interfaces and Zod schemas.",
+    icon: "🧩",
+    category: CATEGORIES.json,
+    stars: 4,
+    seoTitle: "JSON to TypeScript & Zod — Free Generator",
+    seoDesc: "Paste JSON and get TypeScript interfaces plus a matching Zod schema instantly. Choose interface or type, optional fields and strict mode — no upload, free.",
+    seoKeywords: [
+      "json to typescript interface generator",
+      "json to zod schema converter",
+      "generate typescript types from json",
+      "json to ts online free",
+      "zod schema generator from json",
+      "typescript interface from json response",
+      "json to type converter no upload",
+      "infer typescript type from json sample",
+      "zod strict schema generator",
+      "json to types and schema",
+      "convert json to typescript online",
+      "free json code generator",
+    ],
+    description:
+      "<p>Paste a JSON sample and get two things back at once: TypeScript declarations and a matching Zod schema. The inference reuses the same engine as Craftisle JSON Studio, so the shapes you see here agree with what the studio reports for the same document.</p>" +
+      "<p>You control the details that make generated code usable: the root name, whether you want <code>interface</code> or <code>type</code> syntax, whether properties missing from some array samples become optional, whether whole numbers use <code>z.number().int()</code>, whether the root object gets <code>.strict()</code>, and whether an <code>z.infer</code> helper type is emitted.</p>" +
+      "<p>Nested objects are emitted inline so the file always compiles as a single self-contained module. The generator runs entirely in this browser tab — no upload, no sign-up and no code leaves your machine, which matters when the sample is a real API response.</p>",
+    howToUse: [
+      { heading: "Paste a JSON sample", text: "Use a typical response, ideally with the nested objects and arrays your real data has. Arrays influence the optional-field inference." },
+      { heading: "Name the root type", text: "Change the root name from Root to something like User or OrderResponse so the generated identifiers read well." },
+      { heading: "Pick your options", text: "Choose interface or type syntax, toggle optional fields, strict mode, integer detection and the z.infer helper." },
+      { heading: "Copy the output", text: "The right box holds the TypeScript block and the Zod schema. Copy it or download it as a .ts file." },
+    ],
+    useCases: [
+      { title: "Typing an API response", text: "Drop in a sample payload and get interfaces plus runtime validation in one step." },
+      { title: "Bootstrapping validation", text: "Start a Zod schema from real data instead of writing every field by hand." },
+      { title: "Reviewing a contract", text: "Generate types from a sample, then compare them against the documented response shape." },
+    ],
+    faq: [
+      { q: "Is my JSON uploaded?", a: "No. Parsing, inference and code generation all happen inside your browser tab. Real API responses often contain customer data, so nothing is transmitted." },
+      { q: "How are optional fields decided?", a: "When an array holds several objects that do not share the same keys, a property missing from some samples is marked optional in TypeScript and gets .optional() in Zod. Turn the option off to make every field required." },
+      { q: "Why are nested objects inline instead of separate interfaces?", a: "Inline objects always compile, with no hoisting, name collisions or ordering problems. If you prefer named sub-types you can lift them out afterwards." },
+      { q: "Does it handle null and mixed types?", a: "A value that is null infers null, and a property whose samples disagree infers unknown (z.unknown()). That keeps the generated code compiling instead of guessing a union." },
+      { q: "Which Zod version does the output target?", a: "The generated code uses the standard z.object, z.array, z.string, z.number, z.boolean, z.record and z.unknown builders plus .optional(), .int() and .strict(), which are stable across Zod 3 and 4." },
+    ],
+    relatedTools: ["json-studio", "json-schema-validator", "json-formatter", "json-to-csv", "json-to-xml", "yaml-formatter", "json-validator"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {
