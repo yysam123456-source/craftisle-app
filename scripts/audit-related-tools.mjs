@@ -112,7 +112,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // color-converter / px-rem-em-converter / text-encoding-converter）。
 // 2026-12-20: 200 → 205. B1 波次 2 前 5 条（extract-pdf-tables / pdf-to-markdown-converter /
 // merge-csv-files / join-csv-files / json-repair）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 205);
+// 2026-12-20: 205 → 210. B1 波次 2 后 5 条（screen-recorder / webcam-test / email-validator /
+// tip-calculator / photo-collage-maker）—— B1 首批 20 条收口。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 210);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

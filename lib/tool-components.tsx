@@ -282,6 +282,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "merge-csv-files": () => import("@/components/tools/MergeCsvFilesTool"),
   "join-csv-files": () => import("@/components/tools/JoinCsvFilesTool"),
   "json-repair": () => import("@/components/tools/JsonRepairTool"),
+  "screen-recorder": () => import("@/components/tools/ScreenRecorderTool"),
+  "webcam-test": () => import("@/components/tools/WebcamTestTool"),
+  "email-validator": () => import("@/components/tools/EmailValidatorTool"),
+  "tip-calculator": () => import("@/components/tools/TipCalculatorTool"),
+  "photo-collage-maker": () => import("@/components/tools/PhotoCollageMakerTool"),
 };
 
 // ---------------------------------------------------------------------------

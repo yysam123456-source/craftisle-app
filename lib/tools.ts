@@ -1564,7 +1564,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Does it support regex find-and-replace?", a: "Yes. The find-and-replace operation supports regular expressions for power users." },
       { q: "Is my text data private?", a: "Yes. All processing happens in your browser." },
     ],
-    relatedTools: ["case-converter", "regex", "unicode"],
+    relatedTools: ["case-converter", "regex", "unicode", "email-validator"],
   },
 
   "diff": {
@@ -2798,7 +2798,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Are frame thumbnails full resolution?", a: "No. Frames are extracted at reduced resolution so a grid can be shown quickly. Downloaded thumbnails are JPEGs at that reduced size." },
       { q: "Is there a file size limit?", a: "No server limit, but very large files can exhaust your browser's memory. Files above 500 MB get a warning." },
     ],
-    relatedTools: ["video-compress", "create-gif", "audio-studio", "pdf-workbench", "subtitle-converter"],
+    relatedTools: ["video-compress", "create-gif", "audio-studio", "pdf-workbench", "subtitle-converter", "screen-recorder"],
   },
 
   "video-compress": {
@@ -5048,7 +5048,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Which currency is used?", a: "None — values are unitless numbers. Apply your own currency consistently." },
       { q: "Are my inputs stored?", a: "No. Everything stays in this tab and resets on reload." },
     ],
-    relatedTools: ["percentage-calculator", "unit-converter", "byte-converter"],
+    relatedTools: ["percentage-calculator", "unit-converter", "byte-converter", "tip-calculator"],
   },
 
   "invoice-studio": {
@@ -5132,7 +5132,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Does resizing preserve transparency?", a: "PNG and WebP preserve alpha. Converting transparent PNG to JPEG fills with black because JPEG has no alpha." },
       { q: "How many images can I process?", a: "There is no fixed cap, but all images are held in browser memory. Very large batches may be slow or hit memory limits." },
     ],
-    relatedTools: ["image-resize", "image-convert", "image-compress", "file-toolbox"],
+    relatedTools: ["image-resize", "image-convert", "image-compress", "file-toolbox", "photo-collage-maker"],
   },
 
   "dev-playground": {
@@ -7629,6 +7629,236 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Does it handle JSONP?", a: "Yes. A wrapper such as callback({...}); is detected and removed. A Facebook-style while(1); prefix is stripped as well." },
     ],
     relatedTools: ["json-studio", "json-validator", "json-formatter", "json-minify", "json-schema-validator", "json-to-typescript-zod", "json-comparison", "escape-json"],
+  },
+
+  "screen-recorder": {
+    title: "Screen Recorder",
+    desc: "Record your screen or a tab in the browser and save it.",
+    icon: "🎥",
+    category: CATEGORIES.converter,
+    seoTitle: "Screen Recorder — Free Online Recording",
+    seoDesc: "Record your screen, a window or a browser tab and save the clip as MP4 or WebM. No extension, no account, and the whole recording stays on your own device.",
+    seoKeywords: [
+      "screen recorder online free",
+      "record screen in browser",
+      "browser tab recorder no install",
+      "free screen recording no watermark",
+      "record screen and download mp4",
+      "webm screen recorder online",
+      "record a browser tab free",
+      "online screen capture video",
+      "screen recording without extension",
+      "free screen recorder no signup",
+      "record tutorial video online",
+      "browser screen recorder privacy",
+    ],
+    description:
+      "<p>Record your whole screen, a single application window or just one browser tab, straight from the page. There is nothing to install and no extension to trust: the browser's own screen-sharing picker asks you which surface to capture, and MediaRecorder encodes the result.</p>" +
+      "<p>You get pause and resume while recording, a running timer and live size estimate, and a download button the moment you stop. The container is whatever your browser can actually encode — MP4 (H.264) in Safari, WebM (VP9 or VP8) in Chrome and Firefox. The tool probes for a supported type instead of pretending to transcode, because honest output beats a 31 MB encoder download.</p>" +
+      "<p>The clip is assembled in this tab's memory and saved straight to your device. Nothing is uploaded, and every track is stopped when you press Stop so the browser's sharing indicator disappears. A reminder appears after five minutes to stop and save, since a long recording lives in memory until you do.</p>",
+    howToUse: [
+      { heading: "Read the note, then start", text: "Press Choose what to record. Nothing is captured before that click — the browser's sharing picker appears only then." },
+      { heading: "Pick a screen, window or tab", text: "Choose the surface in the browser dialog. You can change your mind from the browser bar at any time, which ends the stream." },
+      { heading: "Record", text: "Press Start recording, and use Pause or Resume as needed. The timer and current file size update while it runs." },
+      { heading: "Stop and download", text: "Press Stop recording, then Download to save the file. Press Stop and release to free the capture device." },
+    ],
+    useCases: [
+      { title: "Bug reports", text: "Record the exact steps that reproduce a problem instead of describing them." },
+      { title: "Short tutorials", text: "Capture a browser tab for a quick walkthrough without installing screen-recording software." },
+      { title: "Privacy-sensitive demos", text: "Record a client's screen without uploading anything to a third-party service." },
+    ],
+    faq: [
+      { q: "Is my recording uploaded?", a: "No. MediaRecorder writes the clip into this tab's memory and the download button saves it directly to your device. Nothing is transmitted." },
+      { q: "Why is my file WebM and not MP4?", a: "Because that is what the browser can encode. Chrome and Firefox record WebM; Safari records MP4. The tool picks the first type the browser reports as supported rather than transcoding afterwards." },
+      { q: "Can I record system audio?", a: "Only if your browser offers it in the sharing picker. Tab audio can be captured when you share a tab; system-wide audio depends on the operating system and is often not available." },
+      { q: "Does the browser indicator light stay on after I stop?", a: "No. Pressing Stop and release calls track.stop() on every track, and unmounting the tool does the same, so the sharing indicator goes away." },
+      { q: "How long can I record?", a: "There is no hard limit, but the clip lives in memory until you download it, so a very long recording can exhaust the tab. After five minutes the tool reminds you to stop and save." },
+    ],
+    relatedTools: ["video-studio", "video-compress", "audio-studio", "webcam-test", "stopwatch", "countdown"],
+  },
+
+  "webcam-test": {
+    title: "Webcam Test",
+    desc: "Check your camera and microphone and switch devices.",
+    icon: "📷",
+    category: CATEGORIES.utility,
+    seoTitle: "Webcam Test — Free Camera & Mic Check",
+    seoDesc: "Test your webcam and microphone in the browser: live preview, real resolution, frame rate, mic level and device switching. No upload, no account needed.",
+    seoKeywords: [
+      "webcam test online free",
+      "test camera in browser",
+      "mic test and camera check",
+      "webcam resolution checker",
+      "online camera test no install",
+      "microphone level meter online",
+      "test my webcam before a call",
+      "camera not working test",
+      "check camera frame rate",
+      "switch camera device browser",
+      "webcam test without flash",
+      "free camera and mic tester",
+    ],
+    description:
+      "<p>Before a call, a recording or an interview, check that the hardware actually works. This page shows a live camera preview, the real capture resolution and frame rate reported by the video track, the cameras and microphones it can see, and a microphone level meter that moves with your voice.</p>" +
+      "<p>You can switch between cameras and microphones from the dropdowns while the preview is running, which makes it easy to find which device is the right one without digging through operating system settings. If a permission was blocked, the page explains what happened and offers a retry, along with where to re-enable it in the browser and in macOS privacy settings.</p>" +
+      "<p>Nothing is recorded, stored or uploaded — the preview lives in this tab only. Pressing Stop and release stops every track, so the camera light goes out.</p>",
+    howToUse: [
+      { heading: "Read the note, then allow access", text: "Press Allow camera and microphone. The browser prompt appears only after that click." },
+      { heading: "Check the preview", text: "A live picture appears with the resolution and frame rate the device actually provides — not the values requested." },
+      { heading: "Switch devices if needed", text: "Use the Camera and Microphone dropdowns to try another input. The preview restarts on the new device." },
+      { heading: "Speak and watch the meter", text: "The microphone level bar should move with your voice. Press Stop and release when you are done." },
+    ],
+    useCases: [
+      { title: "Pre-call checks", text: "Confirm the camera works and the right microphone is selected before joining a meeting." },
+      { title: "Debugging a black preview", text: "See whether the device is missing, blocked or simply the wrong one selected." },
+      { title: "Comparing cameras", text: "Switch between two webcams to decide which looks better in the same lighting." },
+    ],
+    faq: [
+      { q: "Is my camera feed recorded or uploaded?", a: "No. The preview is drawn straight from the local stream into a video element. No frames are uploaded, recorded or saved." },
+      { q: "Why is the permission prompt not appearing?", a: "The prompt is only requested after you click the button, never on page load. If it was blocked earlier, the browser remembers that — reset the permission from the padlock in the address bar and press Try again." },
+      { q: "How do I know the microphone works?", a: "Speak and watch the level meter. If the bar does not move while the audio track exists, the operating system may be sending a muted input — check your sound settings." },
+      { q: "Why does the resolution not match what I asked for?", a: "The readout comes from track.getSettings(), which reports the real capture size. Many webcams negotiate down to 640×480 when the page requests something they do not support." },
+      { q: "Does the camera light go out?", a: "Yes. Pressing Stop and release calls track.stop() on every track, and leaving the page does the same, so the hardware is released." },
+    ],
+    relatedTools: ["screen-recorder", "audio-studio", "image-crop", "image-resize", "stopwatch"],
+  },
+
+  "email-validator": {
+    title: "Email Validator",
+    desc: "Validate email addresses one at a time or in bulk.",
+    icon: "📧",
+    category: CATEGORIES.text,
+    seoTitle: "Email Validator — Free Online Email Check",
+    seoDesc: "Validate email addresses in bulk with typo suggestions for common domains, and export a CSV report. Syntax only, no network requests — no upload needed.",
+    seoKeywords: [
+      "email validator online free",
+      "bulk email checker",
+      "validate email address syntax",
+      "email format checker csv export",
+      "check email list online",
+      "email typo suggester",
+      "invalid email finder free",
+      "email address validation no upload",
+      "clean email list online",
+      "validate emails from csv",
+      "email syntax checker browser",
+      "free email verifier syntax",
+    ],
+    description:
+      "<p>Paste a list of email addresses — separated by newlines, commas or semicolons — and get a per-address verdict. Duplicates are removed case-insensitively and counted, and addresses with a mistyped well-known domain (gmial.com, hotmial.com, 163.con and so on) come back with a suggested correction.</p>" +
+      "<p>The checks follow the practical subset of RFC 5322 that real providers accept: the part before the @ must be at most 64 characters with no leading, trailing or doubled dots and only allowed characters; the domain must use valid LDH labels, at most 253 characters, with a plausible top-level domain or a bracketed IP literal. The report is CSV with the columns email, valid, reason and suggestion, ready for a spreadsheet.</p>" +
+      "<p>Being clear about the limit: this is a syntax check with no network involvement at all. There is no MX lookup, no SMTP probe and no verification email, so a passing address still might not exist. That trade is deliberate — your list never leaves the browser.</p>",
+    howToUse: [
+      { heading: "Paste your addresses", text: "Drop in a column from a spreadsheet or a list from a document — one per line, or separated by commas or semicolons." },
+      { heading: "Read the report", text: "The CSV on the right marks each unique address valid or not, with the exact reason when it fails." },
+      { heading: "Act on the suggestions", text: "Addresses flagged as valid but suspicious carry a correction for the domain, so you can fix an obvious typo before sending." },
+      { heading: "Download the CSV", text: "Export the report to keep a record of which rows were rejected and why." },
+    ],
+    useCases: [
+      { title: "Cleaning a mailing list", text: "Find the entries that will hard-bounce on format alone before an import." },
+      { title: "Form QA", text: "Check sample addresses against the same rules your signup form should enforce." },
+      { title: "Bulk data entry", text: "Validate a pasted column from a spreadsheet without uploading customer data." },
+    ],
+    faq: [
+      { q: "Does this check whether the mailbox exists?", a: "No. There is no MX lookup, no SMTP connection and no verification email, and no network request of any kind is made. A valid result means the syntax is plausible, nothing more." },
+      { q: "Why is my list not uploaded?", a: "Because it does not need to be — the checks run in your browser. Keeping it local also means customer data never touches a third-party email verification service." },
+      { q: "What makes an address invalid?", a: "Missing or repeated @ signs, more than 64 characters before the @, leading or trailing dots, doubled dots, disallowed characters, domain labels that are too long or contain invalid characters, or a top-level domain that is not plausible." },
+      { q: "How does the typo suggestion work?", a: "A small built-in table maps around forty commonly mistyped domains (gmial.com, hotmial.com, 163.con, yaho.com and friends) to the correct spelling. It never guesses beyond that table." },
+      { q: "Can it read a CSV file?", a: "Paste the column in: addresses separated by newlines, commas or semicolons are all accepted, and the tool de-duplicates them case-insensitively before checking." },
+    ],
+    relatedTools: ["text-formatter", "string-statistic", "case-converter", "remove-duplicate-lines", "sort-lines", "diff", "extract-substring"],
+  },
+
+  "tip-calculator": {
+    title: "Tip Calculator",
+    desc: "Split a bill, add a tip and see the per-person total.",
+    icon: "🧾",
+    category: CATEGORIES.utility,
+    seoTitle: "Tip Calculator — Free Bill Split Tool",
+    seoDesc: "Split a bill with tip, see the tip amount, the total and the exact per-person share, with optional rounding up. Free, instant, and runs in your browser only.",
+    seoKeywords: [
+      "tip calculator online free",
+      "split bill with tip",
+      "bill splitter calculator",
+      "how much to tip calculator",
+      "per person tip calculator",
+      "split restaurant bill",
+      "tip percentage calculator free",
+      "group bill splitter online",
+      "round up tip calculator",
+      "tip and total calculator browser",
+      "calculate split bill no signup",
+      "free tip splitting tool",
+    ],
+    description:
+      "<p>Enter the bill, choose a tip percentage and set how many people are splitting it. You get the tip amount, the total with tip, and the exact share per person — plus a count of what you would actually collect if you round the per-person share up to the next whole unit, which is how group bills are settled in practice.</p>" +
+      "<p>Amounts are shown without a currency symbol because the calculator does not know your locale, and everything updates as you type. The arithmetic comes from the same tipSplit helper the Calculators tool uses, so the two pages always agree to the cent.</p>" +
+      "<p>Nothing is sent anywhere: the calculation is three multiplications in your browser. No account, no upload, no tracking.</p>",
+    howToUse: [
+      { heading: "Enter the bill amount", text: "Type the total from the receipt, before tip. Two decimals work fine." },
+      { heading: "Pick a tip percentage", text: "Choose from 0, 10, 15, 18, 20 or 25 percent — or pick no tip if service is already included." },
+      { heading: "Set the head count", text: "Enter how many people are splitting. The per-person share updates immediately." },
+      { heading: "Round up if you want", text: "Switch the rounding option to ceil the per-person share and see the total you would really collect." },
+    ],
+    useCases: [
+      { title: "Restaurant bills", text: "Work out each person's share of a meal without arguing over the arithmetic." },
+      { title: "Group trips", text: "Split a shared expense with a tip included and round to a whole unit per person." },
+      { title: "Checking a receipt", text: "Verify the tip line the till printed by entering the bill and percentage." },
+    ],
+    faq: [
+      { q: "Is my bill amount saved anywhere?", a: "No. The numbers stay in this browser tab and are discarded when you close it. There is no request and no account." },
+      { q: "Why is there no currency symbol?", a: "The calculator does not know your locale, so it shows plain numbers rather than guessing the wrong symbol. Use the same currency as your receipt." },
+      { q: "How does the rounding option work?", a: "It rounds the per-person share up to the next whole unit and shows the total you would collect, so you can decide whether to leave the difference as an extra tip." },
+      { q: "Can I split a bill unevenly?", a: "Not with a single percentage. For uneven splits, calculate the per-person share here and adjust from that starting point." },
+      { q: "Does it handle a service charge already on the bill?", a: "Yes — choose 0% tip to see the plain total, then add only what you want on top." },
+    ],
+    relatedTools: ["calculators", "percentage-calculator", "unit-converter", "counter", "random-number-generator", "sum"],
+  },
+
+  "photo-collage-maker": {
+    title: "Photo Collage Maker",
+    desc: "Combine several photos into one collage layout.",
+    icon: "🖼️",
+    category: CATEGORIES.image,
+    seoTitle: "Photo Collage Maker — Free Online Collage",
+    seoDesc: "Combine up to 12 photos into a grid collage with custom spacing, corner radius and background, then export a PNG. No upload, everything on your device.",
+    seoKeywords: [
+      "photo collage maker online free",
+      "combine photos into one image",
+      "collage maker no watermark",
+      "grid collage generator free",
+      "merge multiple photos online",
+      "photo grid maker browser",
+      "collage png export free",
+      "make a collage without app",
+      "photo combiner no upload",
+      "square collage for social media",
+      "free collage tool no signup",
+      "join photos together online",
+    ],
+    description:
+      "<p>Drop up to twelve photos onto a grid and export the result as a PNG. Presets cover two, three, four, five, six and nine photos, and you can adjust the spacing between cells, the corner radius and the background colour. Output sizes include square 1080 × 1080 for social posts, 3:2 and 16:9.</p>" +
+      "<p>Every photo is cropped to fill its cell the way CSS <code>object-fit: cover</code> does, so images keep their proportions instead of being squashed. Use the little arrows next to each file name to reorder the pictures, and export at 1× or 2× resolution for a sharper file.</p>" +
+      "<p>All decoding and drawing happens on your device with the canvas API — the photos are never uploaded and nothing is copied to a server. The files are read with File.arrayBuffer(), drawn with createImageBitmap when the format is supported, and their memory is released when you reset or leave the page.</p>",
+    howToUse: [
+      { heading: "Add your photos", text: "Pick up to twelve images (30 MB each). They decode locally and the first one fills the grid immediately." },
+      { heading: "Choose a layout and size", text: "Pick a grid preset and an output size — 1200 × 800, a square, 1080 × 1080 or 16:9." },
+      { heading: "Adjust spacing and radius", text: "Use the sliders for the gap between cells and the corner radius, and set the background colour that shows through the gaps." },
+      { heading: "Export the PNG", text: "Choose 1× or 2× and press Export PNG. The file is generated from the canvas on your device." },
+    ],
+    useCases: [
+      { title: "Social media posts", text: "Build a square 1080 × 1080 grid of product photos in a couple of clicks." },
+      { title: "Trip summaries", text: "Combine a handful of holiday photos into a single image for a chat or a card." },
+      { title: "Before and after", text: "Put two versions of the same shot side by side with a clean gutter between them." },
+    ],
+    faq: [
+      { q: "Are my photos uploaded?", a: "No. Every file is decoded into this tab with File.arrayBuffer() and drawn onto a canvas here. Nothing is transmitted." },
+      { q: "What happens to photos that are not the same shape as the cell?", a: "They are cropped to fill the cell while keeping their proportions — the same behaviour as object-fit: cover — so nothing gets stretched." },
+      { q: "What is the resolution of the exported PNG?", a: "The canvas size you chose, or double that if you pick 2× on the export. A 1200 × 800 collage exported at 2× is a 2400 × 1600 PNG." },
+      { q: "Why does a photo fail to load?", a: "Some formats cannot be decoded by the browser at all, and files above 30 MB are rejected before reading. The message next to the file picker tells you which photo was skipped and why." },
+      { q: "Does it remember my photos?", a: "No. The images live in memory only and are released when you press Reset or leave the page. Nothing is written to storage." },
+    ],
+    relatedTools: ["image-resize", "image-crop", "image-split", "image-border", "batch-image", "image-convert", "image-compress", "find-duplicates"],
   },
 
 };
