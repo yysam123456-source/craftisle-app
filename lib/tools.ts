@@ -31,28 +31,13 @@ export interface ToolMeta {
   seoKeywords?: string[];
 }
 
-// Category constants
-export const CATEGORIES = {
-  encryption: "Encryption & Hashing",
-  formatter: "Formatters",
-  converter: "Converters",
-  dev: "Developer Tools",
-  generator: "Generators",
-  text: "Text Tools",
-  json: "JSON Tools",
-  time: "Time Tools",
-  network: "Network Tools",
-  image: "Image",
-  utility: "Utilities",
-  other: "Other",
-} as const;
-
-export type CategoryKey = keyof typeof CATEGORIES;
-
-export const CATEGORY_LIST = Object.entries(CATEGORIES).map(([key, label]) => ({
-  key,
-  label,
-}));
+// Category constants — the data now lives in lib/tool-categories.ts so that
+// client components can import categories without bundling the whole toolMeta
+// record (≈500 KB of prose). Re-exported here so every existing import of
+// `CATEGORIES` / `CATEGORY_LIST` / `CategoryKey` from "@/lib/tools" still works.
+import { CATEGORIES, CATEGORY_LIST } from "./tool-categories";
+export { CATEGORIES, CATEGORY_LIST };
+export type { CategoryKey } from "./tool-categories";
 
 export const toolMeta: Record<string, ToolMeta> = {
   // ==================== Encryption & Hashing ====================
