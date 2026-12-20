@@ -344,6 +344,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "animated-webp-to-apng-converter": () => import("@/components/tools/AnimatedWebpToApngConverterTool"),
   "animated-webp-to-gif-converter": () => import("@/components/tools/AnimatedWebpToGifConverterTool"),
   "gif-to-animated-webp-converter": () => import("@/components/tools/GifToAnimatedWebpConverterTool"),
+  "svg-optimizer": () => import("@/components/tools/SvgOptimizerTool"),
+  "svg-sprite-generator": () => import("@/components/tools/SvgSpriteGeneratorTool"),
+  "svg-to-image-converter": () => import("@/components/tools/SvgToImageConverterTool"),
+  "svg-to-react-converter": () => import("@/components/tools/SvgToReactConverterTool"),
+  "batch-image-converter": () => import("@/components/tools/BatchImageConverterTool"),
+  "camera": () => import("@/components/tools/CameraTool"),
 };
 
 // ---------------------------------------------------------------------------

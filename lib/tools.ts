@@ -10393,6 +10393,282 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["animated-webp-maker", "gif-to-apng-converter", "apng-to-animated-webp-converter", "animated-webp-to-gif-converter", "create-gif"],
   },
 
+  "svg-optimizer": {
+    title: "SVG Optimizer",
+    desc: "Trim, round and clean an SVG file and see the size saved.",
+    icon: "🧽",
+    category: CATEGORIES.dev,
+    seoTitle: "SVG Optimizer — Free Online SVG Cleaner",
+    seoDesc: "Clean up an SVG: strip comments, metadata and the XML declaration, round geometry and see the bytes saved. Runs in your browser — no upload needed at all.",
+    seoKeywords: [
+      "svg optimizer online free",
+      "svg cleaner browser",
+      "reduce svg file size",
+      "minify svg free",
+      "svg trim whitespace tool",
+      "optimise svg icons",
+      "remove svg metadata",
+      "round svg coordinates",
+      "svg file size reducer",
+      "free svg optimiser no signup",
+      "clean svg markup online",
+      "svg compression tool",
+    ],
+    description:
+      "<p>Paste an SVG file and pick which clean-ups to apply: drop comments, strip the XML declaration and DOCTYPE, remove <code>&lt;metadata&gt;</code> blocks, delete attributes with an empty value, collapse insignificant whitespace, and round purely numeric geometry attributes.</p>" +
+      "<p>Be clear about what this is: a self-written subset, not SVGO. It does not rewrite path data (no <code>M10 10</code> to relative coordinates), it does not touch the contents of <code>&lt;style&gt;</code>, and it keeps <code>&lt;title&gt;</code> and <code>&lt;desc&gt;</code> because they are what screen readers announce. Every change it does make is listed so the saving is auditable.</p>" +
+      "<p>The before and after byte counts are shown with the optimised source, which is all done in your browser — nothing is uploaded and no account is needed.</p>",
+    howToUse: [
+      { heading: "Paste the SVG", text: "The whole file, including the <svg> element. Malformed markup is reported, not guessed at." },
+      { heading: "Tick the clean-ups", text: "Comments, declaration, metadata, empty attributes, whitespace, xmlns and numeric rounding." },
+      { heading: "Press Optimise", text: "The optimised source appears with the change list and the byte delta." },
+      { heading: "Copy or download", text: "Take the result as text or as a .svg file." },
+    ],
+    useCases: [
+      { title: "Icon sets", text: "Strip the editor metadata that Illustrator and Figma leave behind." },
+      { title: "Inlining SVGs", text: "Remove the redundant xmlns before pasting an icon into HTML." },
+      { title: "Checking a claim", text: "See why a tool claiming 60% savings could not help your file." },
+    ],
+    faq: [
+      { q: "Is this SVGO?", a: "No. It is a small self-written subset. It will not restructure paths or merge shapes, which is where SVGO's biggest wins come from." },
+      { q: "Why did my file barely shrink?", a: "Because nothing redundant was in it. No comments, no metadata, no spare whitespace and no long decimals means there is nothing for these passes to remove." },
+      { q: "Does rounding coordinates change how it looks?", a: "Slightly, yes. Rounding a path's control points to two decimals is usually invisible, but a large drawing with tight tolerances can shift. Check the preview and lower the rounding if it looks off." },
+      { q: "Are <title> and <style> kept?", a: "Both, deliberately. <title> is what assistive tech reads, and rewriting <style> contents would risk breaking the styles it holds." },
+      { q: "Is my file uploaded?", a: "No. Tokenising and rewriting happen in your browser." },
+    ],
+    relatedTools: ["svg-sprite-generator", "svg-to-image-converter", "svg-to-react-converter", "svg-editor", "png-to-svg"],
+  },
+
+  "svg-sprite-generator": {
+    title: "SVG Sprite Generator",
+    desc: "Combine SVG icons into one sprite with symbol references.",
+    icon: "🧩",
+    category: CATEGORIES.dev,
+    seoTitle: "SVG Sprite Generator — Free Online Tool",
+    seoDesc: "Combine up to 50 SVG icons into one sprite of symbol elements, with a ready-to-paste use snippet for each. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "svg sprite generator",
+      "svg symbol sprite maker",
+      "combine svg icons into sprite",
+      "svg sprite free online",
+      "icon sprite generator browser",
+      "svg use element snippets",
+      "svg icon set combiner",
+      "sprite sheet from svg",
+      "free svg sprite tool",
+      "svg symbol generator",
+      "svg sprite no signup",
+      "combine icons one file",
+    ],
+    description:
+      "<p>Drop a set of SVG icons and get one sprite file back: a hidden root <code>&lt;svg&gt;</code> containing a <code>&lt;symbol&gt;</code> per icon, each with its own id and viewBox, plus a ready-to-paste <code>&lt;use&gt;</code> snippet for every one.</p>" +
+      "<p>Each file needs a viewBox — if it only has a numeric width and height, one is derived from those, and if neither exists the file is skipped with a warning rather than silently producing a broken symbol. Duplicate ids are renamed automatically, and anything that references an external image or URL is flagged because a sprite is inline markup and cannot fetch those assets.</p>" +
+      "<p>Everything runs in your browser: the files are read as text and assembled locally, so nothing is uploaded and there is no account.</p>",
+    howToUse: [
+      { heading: "Drop your icons", text: "Up to 50 .svg files. Each needs a viewBox or a width and height." },
+      { heading: "Review the symbol list", text: "Every icon gets an id, its viewBox and a <use> snippet to copy." },
+      { heading: "Fix any warnings", text: "External references and duplicate ids are reported before you ship the sprite." },
+      { heading: "Download sprite.svg", text: "Include it once in the page and reference icons by id. currentColor passes through." },
+    ],
+    useCases: [
+      { title: "Icon systems", text: "Ship one cached file instead of thirty HTTP requests." },
+      { title: "Colour inheritance", text: "Symbols inherit currentColor, so icons follow the surrounding text colour." },
+      { title: "Design handoff", text: "Hand developers one sprite plus the exact snippets to use." },
+    ],
+    faq: [
+      { q: "What happens if an icon has no viewBox?", a: "It is skipped. A width and height are used to derive a viewBox when both are simple numbers; without either there is no sensible crop, so the file is reported rather than half-used." },
+      { q: "Are duplicate ids a problem?", a: "They would be — two symbols with one id cannot both be referenced. The generator renames the later one (icon-2, icon-3 …) and says so in the warnings." },
+      { q: "Can a sprite include external images or fonts?", a: "No. A sprite is inline markup, so <image href=\"https://…\"> and webfont references cannot resolve. The tool flags any file that contains one." },
+      { q: "How do I colour an icon?", a: "Set fill or stroke to currentColor in the source icon and the use site inherits the text colour. Hard-coded fill values will stay as they are." },
+      { q: "Is anything uploaded?", a: "No. The files are read as text and combined in your browser." },
+    ],
+    relatedTools: ["svg-optimizer", "svg-to-react-converter", "svg-editor", "svg-to-image-converter", "png-to-svg"],
+  },
+
+  "svg-to-image-converter": {
+    title: "SVG to Image Converter",
+    desc: "Render an SVG file to PNG, JPEG or WebP at the size you pick.",
+    icon: "🖼️",
+    category: CATEGORIES.converter,
+    seoTitle: "SVG to PNG — Free Online Image Converter",
+    seoDesc: "Render an SVG to PNG, JPEG or WebP at the size you choose. Runs in your browser — no upload, no sign-up. Inline any external image, font or CSS first.",
+    seoKeywords: [
+      "svg to png converter",
+      "svg to jpg online free",
+      "svg to webp converter",
+      "render svg at custom size",
+      "svg rasterizer browser",
+      "convert svg to image free",
+      "svg to png transparent",
+      "svg to jpeg with white background",
+      "svg export png online",
+      "free svg converter no signup",
+      "svg to bitmap tool",
+      "convert svg at 2x resolution",
+    ],
+    description:
+      "<p>Drop an SVG and get a raster image at the width you choose — PNG with transparency, JPEG on a white matte, or WebP. Vector source means the output stays sharp at any size, so the default 1024 px is only a suggestion.</p>" +
+      "<p>A real limitation to know before you start: an SVG rendered through an image element is an isolated document, so anything it <em>links to</em> — an external image, a webfont, a stylesheet at a URL — is not loaded. If your file references one of those, the tool says so in a notice and you should inline the asset first for an exact result. Scripts inside the SVG never run either.</p>" +
+      "<p>Rendering happens in your browser with the canvas API: nothing is uploaded, and files above 5 MB are refused rather than slowly chewed through.</p>",
+    howToUse: [
+      { heading: "Drop the SVG", text: "One .svg file, up to 5 MB." },
+      { heading: "Choose a width and format", text: "Any width up to 4096 px; the height follows the aspect ratio." },
+      { heading: "Read the notice", text: "If the file references an external asset, the notice tells you it was not loaded." },
+      { heading: "Download", text: "PNG keeps transparency; JPEG is filled with white because the format has no alpha." },
+    ],
+    useCases: [
+      { title: "Social images", text: "Rasterise a logo at the exact size a platform asks for." },
+      { title: "Docs and slides", text: "Some tools only accept bitmaps — export at 2× and it still looks sharp." },
+      { title: "Thumbnails", text: "Generate a small PNG from a vector master." },
+    ],
+    faq: [
+      { q: "Why are my linked images or fonts missing?", a: "A rasterised SVG is isolated: external images, webfonts and remote CSS are not fetched. Inline them into the SVG first — the tool warns you when it spots such a reference." },
+      { q: "Does it keep transparency?", a: "PNG and WebP do. JPEG has no alpha channel, so the background is filled with white." },
+      { q: "How large can the output be?", a: "Up to 4096 px on the longest side. Beyond that browsers refuse to allocate the canvas." },
+      { q: "Do scripts inside the SVG run?", a: "No. Scripts are never executed when an SVG is used as an image, which is also what makes this safe." },
+      { q: "Is my file uploaded?", a: "No. The SVG is rasterised with the canvas API in your browser." },
+    ],
+    relatedTools: ["png-to-svg", "svg-optimizer", "svg-to-react-converter", "image-convert", "svg-editor"],
+  },
+
+  "svg-to-react-converter": {
+    title: "SVG to React Converter",
+    desc: "Turn SVG markup into a JSX or TSX component with props spread.",
+    icon: "⚛️",
+    category: CATEGORIES.dev,
+    seoTitle: "SVG to React — Free JSX Component Maker",
+    seoDesc: "Turn SVG markup into a JSX or TSX component: attribute names mapped, style converted, scripts stripped. Runs in your browser — no upload, and no sign-up.",
+    seoKeywords: [
+      "svg to react component",
+      "svg to jsx converter",
+      "svg to tsx generator",
+      "convert svg to react free",
+      "svg icon react component maker",
+      "svg to react online",
+      "jsx svg attribute mapping",
+      "svg to react no signup",
+      "react icon generator",
+      "svg to component browser",
+      "svg to react memo",
+      "free svg jsx converter",
+    ],
+    description:
+      "<p>Paste SVG markup and get a React component back: attribute names mapped to JSX (class to className, stroke-width to strokeWidth, xlink:href to xlinkHref and so on), a style string turned into an object literal, and the root <code>&lt;svg&gt;</code> receiving <code>{...props}</code> so you can pass className, width and aria attributes.</p>" +
+      "<p>Safety is handled rather than assumed: any <code>&lt;script&gt;</code> element and every <code>on*</code> event attribute is removed, with a warning telling you what went. <code>xmlns</code> declarations are dropped because JSX does not need them.</p>" +
+      "<p>Switch between TypeScript and plain JavaScript, choose the component name, and optionally wrap the result in <code>React.memo</code>. There is no props type inference — a TSX component simply types its props as <code>SVGProps&lt;SVGSVGElement&gt;</code>. All of it happens in your browser with nothing uploaded.</p>",
+    howToUse: [
+      { heading: "Paste the SVG", text: "Whole file or a single <svg> element — the markup only, not a URL." },
+      { heading: "Name the component", text: "Anything that is a valid identifier; anything else falls back to SvgIcon." },
+      { heading: "Pick TSX or JSX", text: "And tick memo if the icon is rendered in a list." },
+      { heading: "Copy or download", text: "Take the code as text or as a .tsx file." },
+    ],
+    useCases: [
+      { title: "Icon components", text: "Move a designer's SVG into a typed component in seconds." },
+      { title: "Inline critical icons", text: "Ship an icon inside the bundle instead of an extra request." },
+      { title: "Cleaning a pasted SVG", text: "Strip the scripts and event handlers that come with an exported file." },
+    ],
+    faq: [
+      { q: "Which attributes get renamed?", a: "A fixed whitelist plus a general kebab-to-camelCase fallback: class to className, for to htmlFor, xlink:href to xlinkHref, and things like stroke-width, fill-rule, clip-path and stop-color." },
+      { q: "What happens to a style string?", a: "Simple name:value pairs become a JSX object literal with camelCased keys. Anything more exotic than that is dropped, so check complex styles by hand." },
+      { q: "Are props typed?", a: "The component takes SVGProps<SVGSVGElement> and spreads it onto the root <svg>. Nothing is inferred per-attribute — that would need an AST." },
+      { q: "Why was my <script> removed?", a: "Because a React component must not execute SVG scripts, and event attributes like onclick would not work as written anyway. The warning lists what was stripped." },
+      { q: "Is anything uploaded?", a: "No. The transform is a string rewrite in your browser." },
+    ],
+    relatedTools: ["svg-optimizer", "svg-sprite-generator", "svg-to-image-converter", "curl-to-code", "html-formatter"],
+  },
+
+  "batch-image-converter": {
+    title: "Batch Image Converter",
+    desc: "Convert HEIC, AVIF, PNG, JPG or WebP in bulk and get a ZIP.",
+    icon: "📦",
+    category: CATEGORIES.image,
+    seoTitle: "Batch Image Converter — Free ZIP Download",
+    seoDesc: "Convert up to 30 images to JPG, PNG or WebP, including HEIC, and download one ZIP. Runs in your browser — nothing is uploaded, no sign-up needed at all.",
+    seoKeywords: [
+      "batch image converter",
+      "convert multiple images to jpg",
+      "heic to jpg batch converter",
+      "bulk image converter free",
+      "png to webp batch online",
+      "convert images zip download",
+      "heic converter no upload",
+      "batch webp converter",
+      "convert 30 images at once",
+      "free bulk image converter",
+      "multiple png to jpg",
+      "heic to png batch",
+    ],
+    description:
+      "<p>Convert up to 30 images in one go to JPEG, PNG or WebP, with a quality slider and an optional cap on the longest side. Pick your files, press convert, and download everything as one ZIP — or read the per-file sizes first.</p>" +
+      "<p>HEIC goes through the existing dynamic decoder module (about 1.3 MB, downloaded the first time it is actually needed), AVIF support depends on whether your browser can decode it, and TIFF is not supported here — that one is pointed at the Universal File Converter rather than silently failing.</p>" +
+      "<p>A failed file never blocks the batch: the rest still convert and the failure list names each problem. Everything runs locally; the only network request in the whole flow is the HEIC module, and your images are never uploaded.</p>",
+    howToUse: [
+      { heading: "Drop your images", text: "Up to 30 files, including HEIC from an iPhone." },
+      { heading: "Choose format and quality", text: "JPEG, PNG or WebP, plus a quality slider and a longest-side cap." },
+      { heading: "Convert", text: "Progress is shown per file. A failure is listed and does not stop the rest." },
+      { heading: "Download the ZIP", text: "One archive with every converted file, or check the size table first." },
+    ],
+    useCases: [
+      { title: "iPhone photos", text: "Turn a folder of HEIC shots into JPEGs a website will accept." },
+      { title: "Site weight", text: "Batch-convert PNGs to WebP and see the size saving per file." },
+      { title: "Resizing for email", text: "Cap the longest side at 1600 px and drop the quality to shrink a batch." },
+    ],
+    faq: [
+      { q: "Does it convert HEIC?", a: "Yes, through a 1.3 MB decoder module that downloads the first time you convert a HEIC file. It is a lossy conversion — the output is a normal JPEG, PNG or WebP, not a lossless copy." },
+      { q: "Why does my TIFF fail?", a: "TIFF is deliberately not supported in this batch tool. The Universal File Converter handles TIFF input; the failure list tells you that rather than leaving a blank gap." },
+      { q: "What about AVIF?", a: "Decoding an AVIF depends on the browser. Recent Chrome, Firefox and Safari can; if yours cannot, the file appears in the failure list with the reason." },
+      { q: "How many files can I convert?", a: "30 per batch and 30 MB each. Each file is decoded and re-encoded in sequence, so a larger batch simply takes longer." },
+      { q: "Is anything uploaded?", a: "No. Decoding and encoding happen in your browser; the ZIP is assembled locally too." },
+    ],
+    relatedTools: ["batch-image", "image-convert", "image-resize", "image-compress", "aspect-ratio-calculator", "similar-photo-finder", "universal-converter"],
+  },
+
+  "camera": {
+    title: "Camera",
+    desc: "Take a photo or short video from your camera and download it.",
+    icon: "📸",
+    category: CATEGORIES.image,
+    seoTitle: "Camera — Free Online Webcam Photo Tool",
+    seoDesc: "Take a photo or a short clip from your webcam and download it as PNG, JPEG, WebM or MP4. Runs in your browser — nothing is uploaded or stored anywhere.",
+    seoKeywords: [
+      "online camera photo tool",
+      "take a photo with webcam",
+      "webcam photo capture browser",
+      "camera online free no signup",
+      "take a picture online now",
+      "record short clip webcam",
+      "webcam capture png jpeg",
+      "online camera download photo",
+      "free webcam camera tool",
+      "browser photo capture",
+      "take a selfie online free",
+      "camera capture no upload",
+    ],
+    description:
+      "<p>Take a photo with your webcam and download it as PNG or JPEG, or record a short clip and save it as WebM or MP4 depending on your browser. The preview is live, and nothing is captured until you press the shutter.</p>" +
+      "<p>You are asked first and given the browser's own permission prompt only after you press the button. If permission is refused you get a readable explanation and a retry, with a note on where to re-enable it; when you press Stop and release the camera is genuinely freed, so the indicator light goes out.</p>" +
+      "<p>Photos are drawn from the video stream straight to a canvas and encoded in the tab. Clips are recorded with MediaRecorder, which means no audio unless the microphone track was granted, and the clip lives in memory until you stop — a reminder appears after a minute. Nothing is uploaded and nothing is stored.</p>",
+    howToUse: [
+      { heading: "Allow the camera", text: "Press Allow camera and confirm the browser prompt. Nothing is captured before that." },
+      { heading: "Take a photo", text: "Pick PNG or JPEG and press the shutter — the file downloads immediately." },
+      { heading: "Or record a clip", text: "Press Record clip, then Stop. The file downloads as WebM or MP4, whichever your browser encodes." },
+      { heading: "Release the camera", text: "Press Stop and release when you are done so the device is free for other apps." },
+    ],
+    useCases: [
+      { title: "Profile pictures", text: "Grab a quick snapshot and crop it with the circle cropper." },
+      { title: "Document a receipt", text: "Photograph a paper slip without granting a photo library app access." },
+      { title: "Quick video note", text: "Record a short clip of yourself to send to a colleague." },
+    ],
+    faq: [
+      { q: "Is my photo or clip uploaded?", a: "No. The capture is drawn to a canvas and encoded in your browser, then downloaded straight to your device." },
+      { q: "Why does the clip have no sound?", a: "A clip is recorded from the camera stream plus the microphone track if it was granted. If you denied the microphone, the clip is silent." },
+      { q: "What format is the video?", a: "Whatever MediaRecorder can encode: WebM in Chrome and Firefox, MP4 in Safari. The current format is shown next to the buttons." },
+      { q: "Does it need HTTPS?", a: "Yes. Browsers only allow camera access on secure origins, so the tool will not work over plain HTTP or from a local file." },
+      { q: "What if the camera is already in use?", a: "You get a message that the device could not be opened, with a suggestion to close whatever else is using it and retry." },
+    ],
+    relatedTools: ["webcam-test", "screen-recorder", "circle-image-cropper", "image-crop", "image-resize", "id-photo", "quote-image-maker"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {
