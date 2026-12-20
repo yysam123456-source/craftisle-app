@@ -114,7 +114,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // merge-csv-files / join-csv-files / json-repair）。
 // 2026-12-20: 205 → 210. B1 波次 2 后 5 条（screen-recorder / webcam-test / email-validator /
 // tip-calculator / photo-collage-maker）—— B1 首批 20 条收口。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 210);
+// 2026-12-20: 210 → 213. B2 T06：共享底座（SvgSheetShell + 9 个 math kit）+ 3 条 SVG 试点
+// （box-plot-maker / histogram-maker / number-line-generator）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 213);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

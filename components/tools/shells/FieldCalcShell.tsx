@@ -29,8 +29,12 @@ export interface FieldCalcShellProps {
   resultLabel?: string;
   /** Optional extra visual rendered above the result table (colour swatch, hint). */
   preview?: (values: Record<string, string>) => ReactNode;
-  /** Optional note rendered under the result table. */
-  footnote?: ReactNode;
+  /**
+   * Optional note rendered under the result table. A function receives the
+   * current field values and result rows, which is how the "steps" tools
+   * (long division, quadratic, …) render their working below the table.
+   */
+  footnote?: ReactNode | ((values: Record<string, string>, rows: ResultRow[]) => ReactNode);
   /** Label of the reset button. */
   resetLabel?: string;
 }
@@ -212,7 +216,9 @@ export function FieldCalcShell({
       </div>
 
       {footnote ? (
-        <div className="text-xs text-muted-foreground">{footnote}</div>
+        <div className="text-xs text-muted-foreground">
+          {typeof footnote === "function" ? footnote(values, rows) : footnote}
+        </div>
       ) : null}
     </div>
   );

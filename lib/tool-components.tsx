@@ -287,6 +287,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "email-validator": () => import("@/components/tools/EmailValidatorTool"),
   "tip-calculator": () => import("@/components/tools/TipCalculatorTool"),
   "photo-collage-maker": () => import("@/components/tools/PhotoCollageMakerTool"),
+  // ==================== InBrowser B2 maths (2026-12) ====================
+  "box-plot-maker": () => import("@/components/tools/BoxPlotMakerTool"),
+  "histogram-maker": () => import("@/components/tools/HistogramMakerTool"),
+  "number-line-generator": () => import("@/components/tools/NumberLineGeneratorTool"),
 };
 
 // ---------------------------------------------------------------------------

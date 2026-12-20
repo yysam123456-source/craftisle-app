@@ -7861,6 +7861,145 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["image-resize", "image-crop", "image-split", "image-border", "batch-image", "image-convert", "image-compress", "find-duplicates"],
   },
 
+  // ==================== InBrowser B2 maths (2026-12) ====================
+  "box-plot-maker": {
+    title: "Box Plot Maker",
+    desc: "Turn a list of numbers into a box-and-whisker plot you can print.",
+    icon: "📦",
+    category: CATEGORIES.generator,
+    seoTitle: "Box Plot Maker — Free Online Box Chart",
+    seoDesc: "Turn a list of numbers into a box-and-whisker plot with quartiles, Tukey whiskers and outliers. Runs in your browser — no upload, no sign-up required.",
+    seoKeywords: [
+      "box plot maker online free",
+      "box and whisker plot generator",
+      "create box plot from data",
+      "quartile calculator with chart",
+      "printable box plot pdf",
+      "five number summary chart",
+      "tukey outlier chart generator",
+      "boxplot maker no excel",
+      "interquartile range chart",
+      "free box plot template",
+      "box plot svg download",
+      "statistics chart maker browser",
+    ],
+    description:
+      "<p>Paste a column of numbers and get a box-and-whisker plot you can download as SVG or send straight to the printer. The chart shows the box from the first to the third quartile, the median as a heavy line, whiskers out to the last point inside the Tukey fences, and a hollow ring for every outlier that falls beyond them.</p>" +
+      "<p>Underneath the chart the five-number summary is printed in full: minimum, Q1, median, Q3, maximum, the interquartile range, both fences, the mean and the standard deviation. Quantiles use linear interpolation between order statistics — the same rule as Excel QUARTILE.INC — so the numbers agree with a spreadsheet you already trust.</p>" +
+      "<p>The whole plot is generated from the data in your browser. Nothing is uploaded, there is no account, and the SVG contains no external font or image, which is why a downloaded file opens correctly in any browser or vector editor.</p>",
+    howToUse: [
+      { heading: "Paste your numbers", text: "Type or paste values separated by commas, spaces or new lines. Twelve or more values give a readable plot; two is the minimum." },
+      { heading: "Read the summary table", text: "Under the chart you get min, Q1, median, Q3, max, IQR, both Tukey fences, mean and standard deviation." },
+      { heading: "Check the outliers", text: "Any value beyond Q1 − 1.5·IQR or Q3 + 1.5·IQR is drawn as a hollow ring and listed in the table." },
+      { heading: "Download or print", text: "Use Download SVG for a scalable file, or Print to send just the chart to the printer without the rest of the page." },
+    ],
+    useCases: [
+      { title: "Homework and exams", text: "Draw a correct box plot for a statistics question and check your quartiles against it." },
+      { title: "Comparing distributions", text: "Print two plots side by side to show how a test score spread changed between two classes." },
+      { title: "Spotting outliers", text: "Find the reading that sits outside the Tukey fence before it skews an average." },
+    ],
+    faq: [
+      { q: "How are the quartiles calculated?", a: "By linear interpolation between order statistics (R type 7), the same rule Excel QUARTILE.INC and NumPy use by default. That is why Q1 of 1–10 is 3.25 rather than 3." },
+      { q: "What exactly is a Tukey whisker?", a: "The whisker ends at the furthest data point still inside the fence — Q1 − 1.5·IQR on the low side, Q3 + 1.5·IQR on the high side. Points beyond the fence are outliers and are drawn as rings." },
+      { q: "Is my data uploaded?", a: "No. The plot is built from your numbers inside this browser tab, and the SVG has no external references. Nothing is sent anywhere." },
+      { q: "Can I use my own quartile rule?", a: "Not on this page. This tool uses the inclusive (linear interpolation) method and says so; if your course uses the exclusive method the quartiles will differ slightly, so quote the rule you used." },
+      { q: "Does it support grouped data?", a: "No. You get one plot per data set. Grouped or frequency-table data must be expanded into individual values first." },
+    ],
+    relatedTools: ["histogram-maker", "standard-deviation-percentile-calculator", "number-line-generator", "coordinate-plane-generator", "linear-regression-calculator"],
+  },
+
+  "histogram-maker": {
+    title: "Histogram Maker",
+    desc: "Group numbers into bins and print a labelled histogram.",
+    icon: "📊",
+    category: CATEGORIES.generator,
+    seoTitle: "Histogram Maker — Free Online Histogram",
+    seoDesc: "Group numbers into bins and print a labelled histogram with counts, bin boundaries and a Sturges default. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "histogram maker online free",
+      "create histogram from data",
+      "frequency histogram generator",
+      "bin width calculator chart",
+      "sturges rule histogram",
+      "printable histogram template",
+      "free histogram svg download",
+      "make histogram without excel",
+      "data distribution chart tool",
+      "frequency distribution graph",
+      "histogram bins calculator",
+      "online chart maker statistics",
+    ],
+    description:
+      "<p>Turn a list of numbers into a histogram with labelled bars and counts. The tool picks the number of bins with Sturges&apos; rule — ceil(log2(n) + 1) — unless you type your own, and it prints the full bin table underneath so the counts can be checked by hand.</p>" +
+      "<p>Bin intervals are half-open, [low, high), except the last one, which includes the maximum. That detail matters: it is the usual reason a manual histogram loses its largest value. The table lists every range with its count, and a single-valued data set is reported as one bin rather than an empty chart.</p>" +
+      "<p>Everything is drawn in your browser from the numbers you paste. The SVG uses only a system font stack and inline colours, so the downloaded file prints correctly anywhere, and nothing is uploaded or stored.</p>",
+    howToUse: [
+      { heading: "Paste the values", text: "Separate numbers with commas, spaces or new lines. A few dozen values is the sweet spot for a readable chart." },
+      { heading: "Leave bins empty or set your own", text: "Empty means Sturges' rule, which is a solid default. Type a number between 1 and 60 to see how the bin count changes the shape." },
+      { heading: "Read the bin table", text: "Each range and its count is listed below the chart, so you can copy the frequencies into a report." },
+      { heading: "Download or print", text: "Download SVG keeps it vector-sharp; Print sends only the chart to the printer." },
+    ],
+    useCases: [
+      { title: "Test scores", text: "See whether a class result is clustered around the mean or spread into two groups." },
+      { title: "Response times", text: "Plot latency samples to show the slow tail that an average would hide." },
+      { title: "Teaching bins", text: "Change the bin count live to show how the same data can look smooth or spiky." },
+    ],
+    faq: [
+      { q: "How many bins should I use?", a: "Leave it empty and Sturges' rule decides: ceil(log2(n) + 1). It is a good default for small samples. With many values you may prefer more bins — the shape changes, so report the count you used." },
+      { q: "Why is the largest value counted?", a: "Intervals are [low, high) except the final one, which is [low, high]. That keeps the maximum in the chart instead of dropping it, which is what happens if every bin is half-open." },
+      { q: "Is my data sent anywhere?", a: "No. Binning and drawing happen in your browser. The SVG contains no external font, image or script reference." },
+      { q: "What happens with identical values?", a: "If every value is the same there is no range to divide, so the tool returns a single bin holding all of them and says so, rather than showing an empty chart." },
+      { q: "Can I get the raw frequencies?", a: "Yes — the bin table under the chart lists each range with its count, and the counts always add up to the number of values you entered." },
+    ],
+    relatedTools: ["box-plot-maker", "standard-deviation-percentile-calculator", "number-line-generator", "coordinate-plane-generator", "linear-regression-calculator"],
+  },
+
+  "number-line-generator": {
+    title: "Number Line Generator",
+    desc: "Print a number line with custom range, ticks and labelled points.",
+    icon: "📏",
+    category: CATEGORIES.generator,
+    seoTitle: "Number Line Generator — Free Printable",
+    seoDesc: "Print a number line with your own range, tick step and labelled points, negatives included. Runs entirely in your browser — no upload, no sign-up needed.",
+    seoKeywords: [
+      "number line generator printable",
+      "printable number line with negatives",
+      "blank number line maker",
+      "number line with ticks free",
+      "maths number line template",
+      "number line to 20 printable",
+      "number line svg download",
+      "fraction number line maker",
+      "number line with labels online",
+      "free classroom number line",
+      "custom number line generator",
+      "number line worksheet maker",
+    ],
+    description:
+      "<p>Make a number line with exactly the range and tick spacing you need, then mark points on it with labels. Negative ranges, decimals and fractions all work, so the same tool covers a reception class line from 0 to 10 and a secondary lesson on −3 to 3 in steps of a quarter.</p>" +
+      "<p>The step must divide the range evenly. If it does not, the last tick would stop short of the maximum, so the tool refuses and tells you the span instead of quietly drawing a wrong axis. Above 120 ticks it also stops, because the labels would overlap and the diagram would be unreadable.</p>" +
+      "<p>The chart is SVG produced in your browser: it prints at any size, downloads as a single self-contained file with no linked font, and nothing you type is uploaded.</p>",
+    howToUse: [
+      { heading: "Set the range", text: "Enter the minimum and maximum, including negative numbers. Keep the span under 500 units." },
+      { heading: "Choose the tick step", text: "Pick a step that divides the range evenly — the tool tells you if it does not." },
+      { heading: "Add points and labels", text: "List point values separated by commas, and their labels in the same order. Points outside the range are skipped." },
+      { heading: "Download or print", text: "Download SVG for reuse, or Print to send the line alone to the printer." },
+    ],
+    useCases: [
+      { title: "Classroom handouts", text: "Print a blank line from 0 to 20 for a lesson on counting and place value." },
+      { title: "Inequalities", text: "Show −3 to 3 in quarter steps and mark the endpoints of an inequality." },
+      { title: "Rounding practice", text: "Mark midpoints between tens so students can see which way a number rounds." },
+    ],
+    faq: [
+      { q: "Why does it say my step does not divide the range?", a: "Because the last tick would not land on the maximum, which makes the axis misleading. Pick a step that fits exactly, for example a step of 0.5 on a range of −2 to 2." },
+      { q: "Can the line include negative numbers?", a: "Yes. Enter a negative minimum and the axis is drawn through zero with the origin marked heavier than the other ticks." },
+      { q: "How many points can I mark?", a: "There is no hard limit, but labels start to collide past about ten. Points outside the range are skipped silently, so widen the range if one is missing." },
+      { q: "Is this file okay to print at A4?", a: "Yes. The SVG has a viewBox and scales to the paper width, and the print view strips the site navigation so only the line goes on the page." },
+      { q: "Is anything uploaded?", a: "No. The line is drawn in your browser and the file contains no external references." },
+    ],
+    relatedTools: ["coordinate-plane-generator", "fraction-calculator", "math-worksheet-generator", "histogram-maker", "box-plot-maker", "unit-circle"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {
