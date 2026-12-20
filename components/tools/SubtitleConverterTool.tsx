@@ -45,7 +45,7 @@ export default function SubtitleConverterTool() {
       inputPlaceholder={"1\n00:00:01,000 --> 00:00:03,500\nHello there"}
       onRun={run}
       runLabel="Convert subtitles"
-      downloadName="subtitles.vtt"
+      downloadName={`subtitles.${to}`}
       options={
         <div className="flex flex-wrap items-end gap-4">
           <div className="space-y-1.5">

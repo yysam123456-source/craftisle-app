@@ -7637,7 +7637,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎥",
     category: CATEGORIES.converter,
     seoTitle: "Screen Recorder — Free Online Recording",
-    seoDesc: "Record your screen, a window or a browser tab and save the clip as MP4 or WebM. No extension, no account, and the whole recording stays on your own device.",
+    seoDesc: "Record your screen, a window or a tab and save the clip as MP4 or WebM. No extension, no account — runs in your browser, file stays on your own device.",
     seoKeywords: [
       "screen recorder online free",
       "record screen in browser",

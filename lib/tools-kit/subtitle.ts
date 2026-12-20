@@ -63,36 +63,48 @@ export function parseTimestamp(raw: string): number | null {
   return hours * 3600000 + minutes * 60000 + seconds * 1000 + fraction;
 }
 
-function formatClock(ms: number, separator: string, fractionDigits: 3 | 2): string {
+/**
+ * `HH:MM:SS<sep>mmm` for SRT and WebVTT.
+ *
+ * Millisecond precision only: `millis` is always 0-999 and never rounded, so
+ * there is no carry to get wrong here. Sub-second rounding lives in
+ * `formatAssTime`, which needs the carry handled explicitly.
+ */
+function formatClock(ms: number, separator: string): string {
   const clamped = Math.max(0, Math.round(ms));
   const hours = Math.floor(clamped / 3600000);
   const minutes = Math.floor((clamped % 3600000) / 60000);
   const seconds = Math.floor((clamped % 60000) / 1000);
-  const millis = clamped % 1000;
-  const fraction =
-    fractionDigits === 3
-      ? pad(millis, 3)
-      : pad(Math.round(millis / 10), 2);
+  const fraction = pad(clamped % 1000, 3);
   return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}${separator}${fraction}`;
 }
 
 /** SRT timestamp: `00:00:01,500`. */
 export function formatSrtTime(ms: number): string {
-  return formatClock(ms, ",", 3);
+  return formatClock(ms, ",");
 }
 
 /** WebVTT timestamp: `00:00:01.500`. */
 export function formatVttTime(ms: number): string {
-  return formatClock(ms, ".", 3);
+  return formatClock(ms, ".");
 }
 
-/** ASS timestamp: `0:00:01.50`. */
+/**
+ * ASS timestamp: `0:00:01.50` (hours not padded, minutes/seconds padded,
+ * centiseconds always two digits).
+ *
+ * 🔴 Round in the centisecond domain, THEN split. The old code did
+ * `Math.round((ms % 1000) / 10)` and padded that on its own, so any value whose
+ * millisecond remainder rounded up to 100 produced a three-digit field with no
+ * carry into the seconds — 59999 ms rendered as `0:00:59.100` instead of
+ * `0:01:00.00`. Rounding to whole centiseconds first makes the carry automatic.
+ */
 export function formatAssTime(ms: number): string {
-  const clamped = Math.max(0, Math.round(ms));
-  const hours = Math.floor(clamped / 3600000);
-  const minutes = Math.floor((clamped % 3600000) / 60000);
-  const seconds = Math.floor((clamped % 60000) / 1000);
-  const centis = Math.round((clamped % 1000) / 10);
+  const centiseconds = Math.round(Math.max(0, ms) / 10);
+  const hours = Math.floor(centiseconds / 360000);
+  const minutes = Math.floor((centiseconds % 360000) / 6000);
+  const seconds = Math.floor((centiseconds % 6000) / 100);
+  const centis = centiseconds % 100;
   return `${hours}:${pad(minutes)}:${pad(seconds)}.${pad(centis, 2)}`;
 }
 

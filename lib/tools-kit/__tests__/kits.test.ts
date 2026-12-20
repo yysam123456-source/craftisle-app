@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { ageOn, calendarDiff, businessDaysBetween, fromDayNumber, nextBirthday, toDayNumber, computeDateAge } from "../date-age";
 import { evaluate, autoCloseParens, formatValue } from "../expr";
-import { convertSubtitles, detectFormat, parseSubtitles } from "../subtitle";
+import { convertSubtitles, detectFormat, formatAssTime, parseSubtitles } from "../subtitle";
 import { validateJsonSchema, issuesToText } from "../json-schema";
 import { generateFromText } from "../json-to-zod";
 import { hexToRgb, rgbToHex, rgbToHsl, hslToRgb, contrastRatio, parseCssColor } from "../color";
@@ -132,6 +132,35 @@ describe("subtitle", () => {
     const result = convertSubtitles(srt, { from: "srt", to: "srt", offsetMs: -5000 });
     expect(result.ok).toBe(true);
     if (result.ok) expect(result.value.firstStartMs).toBe(0);
+  });
+
+  it("rounds ASS centiseconds without losing the carry", () => {
+    // Regression: 59999 ms used to render as "0:00:59.100" (three-digit field,
+    // no carry into the seconds) because the remainder was rounded on its own.
+    expect(formatAssTime(59999)).toBe("0:01:00.00");
+    expect(formatAssTime(1995)).toBe("0:00:02.00");
+    expect(formatAssTime(0)).toBe("0:00:00.00");
+    expect(formatAssTime(61010)).toBe("0:01:01.01");
+    expect(formatAssTime(3600000)).toBe("1:00:00.00");
+  });
+
+  it("keeps SRT → ASS → SRT times stable", () => {
+    const source = "1\n00:00:01,995 --> 00:00:03,995\nCarry\n\n1\n00:00:59,999 --> 00:01:00,000\nEdge\n";
+    const toAss = convertSubtitles(source, { from: "srt", to: "ass" });
+    expect(toAss.ok).toBe(true);
+    if (!toAss.ok) return;
+    expect(toAss.value.text).toContain("0:00:02.00,0:00:04.00");
+    expect(toAss.value.text).toContain("0:01:00.00,0:01:00.00");
+
+    const backToSrt = convertSubtitles(toAss.value.text, { from: "ass", to: "srt" });
+    expect(backToSrt.ok).toBe(true);
+    if (!backToSrt.ok) return;
+    // ASS has centisecond precision, so 1995 ms becomes 2000 ms — but it must
+    // land on 2.000 and never drift backwards to 1.100.
+    expect(backToSrt.value.text).toContain("00:00:02,000 --> 00:00:04,000");
+    const reparsed = parseSubtitles(backToSrt.value.text, "srt");
+    expect(reparsed.ok).toBe(true);
+    if (reparsed.ok) expect(reparsed.value[0].startMs).toBe(2000);
   });
 });
 
