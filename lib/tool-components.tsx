@@ -272,6 +272,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "subtitle-converter": () => import("@/components/tools/SubtitleConverterTool"),
   "json-schema-validator": () => import("@/components/tools/JsonSchemaValidatorTool"),
   "json-to-typescript-zod": () => import("@/components/tools/JsonToTypescriptZodTool"),
+  "json-ld-generator": () => import("@/components/tools/JsonLdGeneratorTool"),
+  "utm-link-builder": () => import("@/components/tools/UtmLinkBuilderTool"),
+  "color-converter": () => import("@/components/tools/ColorConverterTool"),
+  "px-rem-em-converter": () => import("@/components/tools/PxRemEmConverterTool"),
+  "text-encoding-converter": () => import("@/components/tools/TextEncodingConverterTool"),
 };
 
 // ---------------------------------------------------------------------------

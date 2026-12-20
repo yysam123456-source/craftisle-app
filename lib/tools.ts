@@ -469,7 +469,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is my data private?", a: "Yes. All encoding happens in your browser. Files are never uploaded to any server." },
     ],
     guideSlug: "base64-encode",
-    relatedTools: ["image-base64", "url-encode", "csv-json"],
+    relatedTools: ["image-base64", "url-encode", "csv-json", "text-encoding-converter"],
   },
 
   "base32": {
@@ -2981,7 +2981,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is anything sent to a server?", a: "No. The conversion is arithmetic done in your browser, and nothing is stored or transmitted." },
     ],
     guideSlug: "color-picker",
-    relatedTools: ["image-color-palette", "image-color-adjust", "barcode", "qrcode"],
+    relatedTools: ["image-color-palette", "image-color-adjust", "barcode", "qrcode", "color-converter"],
   },
 
   "json-validator": {
@@ -4649,7 +4649,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "How much does minification actually save?", a: "On a hand-written stylesheet with consistent indentation and commented sections, 20–40% is typical. On a file that is already minified, almost nothing — the counters above the output will tell you which case you are in before you bother." },
       { q: "Does it merge duplicate selectors or shorten colours?", a: "No. Both are real size wins, and both change the source in ways that make future edits harder and can interact badly with source maps. This tool deliberately stays out of that business." },
     ],
-    relatedTools: ["html-visual-editor", "json-minify", "markdown"],
+    relatedTools: ["html-visual-editor", "json-minify", "markdown", "px-rem-em-converter"],
   },
 
   "meta-tags-generator": {
@@ -4697,7 +4697,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "What is a canonical tag and when do I need one?", a: "It declares which URL is the real one when the same content is reachable at several. Without it, search engines may split ranking signal across the duplicates, or index the version you did not want. It matters for tracking parameters, http/https variants, and pages reachable with and without a trailing slash." },
       { q: "Why did my link preview show no image?", a: "Almost always og:image. It must be an absolute URL to a real image, at least 200×200 pixels for small cards or 1200×630 for a large one. A relative path or a path behind a hotlink block both fail silently, and this generator will happily emit a tag that points at a file that does not exist." },
     ],
-    relatedTools: ["html-visual-editor", "css-minifier", "markdown"],
+    relatedTools: ["html-visual-editor", "css-minifier", "markdown", "json-ld-generator"],
   },
 
   // ==================== HTML Visual Editor ====================
@@ -7164,6 +7164,241 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Which Zod version does the output target?", a: "The generated code uses the standard z.object, z.array, z.string, z.number, z.boolean, z.record and z.unknown builders plus .optional(), .int() and .strict(), which are stable across Zod 3 and 4." },
     ],
     relatedTools: ["json-studio", "json-schema-validator", "json-formatter", "json-to-csv", "json-to-xml", "yaml-formatter", "json-validator"],
+  },
+
+  "json-ld-generator": {
+    title: "JSON-LD Generator",
+    desc: "Build JSON-LD structured data for articles, products and FAQs.",
+    icon: "🧬",
+    category: CATEGORIES.dev,
+    stars: 4,
+    seoTitle: "JSON-LD Generator — Free Schema Markup Tool",
+    seoDesc: "Build schema.org JSON-LD for articles, products, FAQs, events, recipes and breadcrumbs. Fill the fields, copy the snippet — no upload, no sign-up needed.",
+    seoKeywords: [
+      "json-ld generator online free",
+      "schema.org structured data generator",
+      "faqpage json-ld builder",
+      "product schema markup generator",
+      "article json-ld generator",
+      "breadcrumblist json-ld tool",
+      "recipe schema generator free",
+      "howto schema markup builder",
+      "structured data for google free",
+      "json-ld script tag generator",
+      "event schema generator online",
+      "schema markup without plugin",
+    ],
+    description:
+      "<p>Structured data is what lets a search engine show rich results — the FAQ accordion, the price and star rating, the breadcrumb trail. This generator builds that JSON-LD from a short <code>key: value</code> block instead of asking you to remember every schema.org property name.</p>" +
+      "<p>Ten templates are included: Article / BlogPosting, Product (with Offer and AggregateRating), FAQPage, Organization and LocalBusiness, BreadcrumbList, Event, Recipe, HowTo, Person and VideoObject. Required fields are listed next to the editor, empty keys are dropped from the output, and the result is valid JSON you can paste straight into a <code>&lt;script type=\"application/ld+json\"&gt;</code> block — or copy with the tag already wrapped around it.</p>" +
+      "<p>The builder runs entirely in this browser tab. Nothing is uploaded and no account is needed, which matters when you are preparing markup for a client's unreleased page.</p>",
+    howToUse: [
+      { heading: "Pick a schema type", text: "Choose the type you need from the dropdown. The editor reloads with that template's keys pre-filled." },
+      { heading: "Fill in the fields", text: "Edit the key: value lines. Keys marked with an asterisk are required for a valid rich result; multi-line values can continue on the next line." },
+      { heading: "Read the JSON-LD", text: "The output panel shows the generated document, with the script tag added when the toggle is on." },
+      { heading: "Copy or download", text: "Use Copy to paste it into your page head, or Download to keep the snippet as a .json file." },
+    ],
+    useCases: [
+      { title: "FAQ sections", text: "Turn a list of question and answer pairs into a valid FAQPage block." },
+      { title: "Product pages", text: "Generate name, price, currency, availability and rating markup without a plugin." },
+      { title: "Breadcrumb trails", text: "Produce a BreadcrumbList that matches the visible navigation on a page." },
+    ],
+    faq: [
+      { q: "Is my content sent anywhere?", a: "No. The JSON is assembled in your browser from the text you type. Nothing is uploaded, so unpublished copy stays on your machine." },
+      { q: "Will this guarantee a rich result?", a: "No tool can promise that. Google decides per result. What this gives you is markup that follows the documented required properties for the type you choose." },
+      { q: "How do I write a FAQ or a step list?", a: "Each line becomes one entry in the form `Question? | Answer` for FAQs, or `Step name | Step text` for HowTo steps and `Name | URL` for breadcrumbs." },
+      { q: "What happens to fields I leave empty?", a: "They are omitted from the output instead of being emitted as empty strings, which keeps the JSON-LD valid while you are still filling it in." },
+      { q: "Can I put several blocks on one page?", a: "Yes. Generate one block per type and paste each into its own script tag, or combine them with @graph if you prefer a single block." },
+    ],
+    relatedTools: ["meta-tags-generator", "json-formatter", "json-validator", "utm-link-builder", "qrcode", "slug-generator", "json-minify"],
+  },
+
+  "utm-link-builder": {
+    title: "UTM Link Builder",
+    desc: "Compose UTM campaign URLs and generate them in bulk.",
+    icon: "🔗",
+    category: CATEGORIES.dev,
+    stars: 4,
+    seoTitle: "UTM Link Builder — Free Campaign URL Maker",
+    seoDesc: "Build UTM campaign URLs one at a time or in bulk. Duplicate utm_ parameters are replaced, existing query strings preserved — no upload, runs entirely locally.",
+    seoKeywords: [
+      "utm link builder online free",
+      "campaign url generator",
+      "utm_source utm_medium utm_campaign builder",
+      "bulk utm generator",
+      "google analytics url builder free",
+      "utm parameter generator no signup",
+      "tag marketing links online",
+      "utm content builder",
+      "campaign tracking url maker",
+      "utm url builder csv export",
+      "facebook campaign url builder",
+      "free utm generator without login",
+    ],
+    description:
+      "<p>Tag links for campaign reporting without a spreadsheet. Enter the five UTM parameters once, paste one URL or a whole list of paths (one per line), and get tagged links back — as plain text or as CSV that drops straight into a report or a bulk upload.</p>" +
+      "<p>The details that usually go wrong are handled for you: existing <code>utm_*</code> parameters are replaced rather than duplicated, every other query parameter keeps its original order, relative paths such as <code>/pricing</code> are accepted and returned unchanged in shape, and values are percent-encoded with <code>%20</code> for spaces instead of the form-style plus sign that some analytics tools misread.</p>" +
+      "<p>Optionally append <code>-1</code> … <code>-N</code> to <code>utm_content</code> so a list of links can be attributed individually. Everything runs in your browser — no upload and no sign-in.</p>",
+    howToUse: [
+      { heading: "Paste your links", text: "Put one base URL or path per line in the left box. Absolute URLs keep their origin; relative paths stay relative." },
+      { heading: "Fill the UTM parameters", text: "Enter utm_source, utm_medium and utm_campaign at minimum, plus utm_term or utm_content when you need them." },
+      { heading: "Choose the options", text: "Toggle percent-encoding, numbering of utm_content, and CSV output depending on where the links are going." },
+      { heading: "Copy the tagged links", text: "The right box holds one tagged URL per line, followed by any warnings about lines that were skipped." },
+    ],
+    useCases: [
+      { title: "Newsletter links", text: "Tag every call to action in a mail with a distinct utm_content value." },
+      { title: "Paid campaigns", text: "Build a set of links for one campaign and export them as CSV for the media buyer." },
+      { title: "Social posts", text: "Tag multiple posts at once and keep the source and medium consistent." },
+    ],
+    faq: [
+      { q: "Are my links uploaded?", a: "No. The URLs are parsed and rebuilt in your browser tab. Nothing is transmitted and there is no account." },
+      { q: "What happens if a URL already has utm parameters?", a: "The old utm_* values are removed and replaced with the ones you entered, so the link never ends up with two utm_source values." },
+      { q: "Why are spaces encoded as %20?", a: "Because encodeURIComponent writes %20, while form encoding writes a plus sign. Some analytics and redirect tools do not decode the plus sign the way a browser form does, which silently changes the reported value." },
+      { q: "Can I tag relative paths?", a: "Yes. A path such as /pricing or blog/post is accepted and returned without inventing a host, so you can prepend the domain later." },
+      { q: "Does it shorten or resolve the links?", a: "No. The builder never shortens links and never follows redirects — it only rewrites the query string, so a URL shortener will still see your tagged destination." },
+    ],
+    relatedTools: ["meta-tags-generator", "qrcode", "json-ld-generator", "url-encode", "slug-generator", "http-status", "string-statistic"],
+  },
+
+  "color-converter": {
+    title: "Color Converter",
+    desc: "Convert between HEX, RGB, HSL, HSV and CMYK colour values.",
+    icon: "🎨",
+    category: CATEGORIES.image,
+    stars: 5,
+    seoTitle: "Color Converter — Free HEX RGB HSL Tool",
+    seoDesc: "Convert colors between HEX, RGB, HSL, HSV and CMYK with a live swatch and WCAG contrast readings. Paste any value — no upload, runs entirely in your browser.",
+    seoKeywords: [
+      "hex to rgb converter",
+      "rgb to hex converter online",
+      "hsl to hex converter free",
+      "cmyk to rgb converter",
+      "hsv to rgb converter",
+      "color converter with contrast ratio",
+      "hex to hsl calculator",
+      "rgba converter online",
+      "css color converter free",
+      "wcag contrast checker hex",
+      "color code converter no upload",
+      "convert color values online free",
+    ],
+    description:
+      "<p>Paste any colour value and see every common representation at once: HEX (including the 8-digit alpha form), RGB and RGBA, HSL and HSLA, HSV, and CMYK. A swatch fills with the colour you entered so you can sanity-check it, and two extra rows report the WCAG contrast ratio against white and against black.</p>" +
+      "<p>Values are converted in floating point and only rounded when they are displayed, so HEX → HSL → HEX returns the value you started with instead of drifting by a unit or two. Alpha is carried through HSL and RGBA output when you supply it.</p>" +
+      "<p>The converter accepts hex with three, four, six or eight digits as well as <code>rgb()</code>, <code>rgba()</code>, <code>hsl()</code> and <code>hsla()</code>. Everything runs in your browser — no upload, no account. One honest caveat: the CMYK figures use the simple device-independent formula and are an approximation of print colour, not an ICC profile conversion.</p>",
+    howToUse: [
+      { heading: "Paste a colour value", text: "Type a hex code such as #3b82f6, or a CSS function such as rgb(59 130 246) or hsl(217 91% 60%)." },
+      { heading: "Check the swatch", text: "The preview block fills with the parsed colour so you can confirm it is the value you meant." },
+      { heading: "Read every format", text: "HEX, RGB(A), HSL(A), HSV and CMYK appear in the result table, together with the contrast ratios." },
+      { heading: "Copy the value you need", text: "Press Copy to take the whole table as text, or Reset to start again with the default colour." },
+    ],
+    useCases: [
+      { title: "Design handoff", text: "Convert a designer's hex value into HSL for a token file without opening a graphics editor." },
+      { title: "Accessibility checks", text: "Read the contrast ratio against white and black before choosing a text colour." },
+      { title: "Print preparation", text: "Get an approximate CMYK breakdown for a brand colour before talking to a printer." },
+    ],
+    faq: [
+      { q: "Is my colour value uploaded?", a: "No. The conversion is arithmetic in your browser tab. There is no request and no account." },
+      { q: "How accurate is the CMYK output?", a: "It is the standard simple formula that assumes a device-independent colour space. A print shop uses ICC profiles for the actual press, so treat these numbers as an approximation." },
+      { q: "Does it keep alpha?", a: "Yes. An eight-digit hex value or an rgba()/hsla() input keeps its alpha channel, which is written back into the rgba(), hsla() and hex8 outputs." },
+      { q: "Why does HEX → HSL → HEX sometimes look identical?", a: "Because values are only rounded for display and the conversion stays in floating point internally, the round trip is stable. If you copy an HSL value out and paste it back, tiny display rounding may shift it by one unit." },
+      { q: "Can it convert named CSS colours like rebeccapurple?", a: "Not currently — named colours need a lookup table. Paste the hex code instead; the browser's own colour picker can give it to you." },
+    ],
+    relatedTools: ["color-picker", "color-contrast", "gradient-generator", "image-color-palette", "image-color-adjust", "design-studio", "image-border"],
+  },
+
+  "px-rem-em-converter": {
+    title: "PX to REM Converter",
+    desc: "Convert px, rem, em and percent with a custom root font size.",
+    icon: "📐",
+    category: CATEGORIES.dev,
+    stars: 4,
+    seoTitle: "PX to REM Converter — Free CSS Unit Tool",
+    seoDesc: "Convert px to rem, em and percent with a custom root font size, plus a 0.25rem reference table. Pure arithmetic in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "px to rem converter",
+      "rem to px calculator",
+      "px to em converter online",
+      "css unit converter free",
+      "root font size calculator",
+      "px to percent converter",
+      "rem conversion table",
+      "em vs rem calculator",
+      "responsive css unit converter",
+      "convert pixels to rem online",
+      "css rem calculator no upload",
+      "px rem em percent converter",
+    ],
+    description:
+      "<p>A CSS unit converter that takes the two numbers people forget to specify: the root font size and the parent font size. Enter a value, pick its unit, and get the same length in pixels, rem, em and percent — with a 0.25rem to 4rem reference table computed from your chosen root size.</p>" +
+      "<p>rem is relative to the root element (<code>html { font-size }</code>), while em and percent are relative to the parent element's font size. That difference is the source of most responsive typography bugs, so the tool shows both contexts instead of quietly assuming 16px. If your design system uses 10px or 62.5%, set the root field and every row follows.</p>" +
+      "<p>It is pure arithmetic in your browser tab: no upload, no account, no network request. Change any field and the table updates immediately.</p>",
+    howToUse: [
+      { heading: "Enter the value", text: "Type the number you want to convert, for example 24, and choose whether it is px, rem, em or percent." },
+      { heading: "Set the root font size", text: "Leave it at 16 for browser defaults, or enter your own html font size such as 10 or 18." },
+      { heading: "Set the parent font size", text: "This drives em and percent. Leave it empty to reuse the root size." },
+      { heading: "Read or copy the table", text: "All four units appear in the result table, followed by a rem to px reference grid you can copy in one click." },
+    ],
+    useCases: [
+      { title: "Responsive typography", text: "Convert a pixel design to rem while keeping your root scale explicit." },
+      { title: "Design tokens", text: "Build a spacing scale in rem from pixel values measured in a mockup." },
+      { title: "Debugging em", text: "Work out why an em value is bigger than expected by checking the parent font size." },
+    ],
+    faq: [
+      { q: "Why does the tool ask for a parent font size?", a: "Because em and percent are relative to the parent element, not the root. Without that number the em result would be a guess." },
+      { q: "What root font size should I use?", a: "16px is the browser default and the safest choice. If your stylesheet sets html { font-size: 62.5% } then your root is 10px." },
+      { q: "Is anything sent to a server?", a: "No. Every row is calculated with plain arithmetic in your browser. There is no upload and no tracking." },
+      { q: "How many decimals are shown?", a: "Up to four, with trailing zeros trimmed, so you see 1.5rem rather than 1.5000rem while exact fractions stay precise." },
+      { q: "Can I convert from rem to px?", a: "Yes. Choose rem as the unit of your value and the pixel equivalent appears in the first row of the table." },
+    ],
+    relatedTools: ["css-minifier", "html-formatter", "design-studio", "color-converter", "unit-converter", "gradient-generator"],
+  },
+
+  "text-encoding-converter": {
+    title: "Text Encoding Converter",
+    desc: "Convert text between UTF-8, UTF-16, Base64, Hex and GBK.",
+    icon: "🔤",
+    category: CATEGORIES.converter,
+    stars: 4,
+    seoTitle: "Text Encoding Converter — Free UTF-8 GBK",
+    seoDesc: "Convert text to hex, base64, UTF-8 or UTF-16 bytes, and decode GBK, Big5, Shift_JIS and EUC-KR. Runs entirely in your browser — no upload, no sign-up needed.",
+    seoKeywords: [
+      "utf-8 to hex converter",
+      "text to base64 converter online",
+      "utf-16 encoder decoder",
+      "gbk decoder online",
+      "hex to text converter free",
+      "base64 to text converter",
+      "shift_jis decoder online",
+      "big5 decoder free",
+      "character encoding converter browser",
+      "mojibake fix tool",
+      "text encoding converter no upload",
+      "utf-8 byte converter online",
+    ],
+    description:
+      "<p>Move text between the encodings that actually show up in debugging: UTF-8, UTF-16LE and UTF-16BE bytes, hex dumps and base64. Pick how the input is written, pick how it should come out, and the converter does the byte-level work in between.</p>" +
+      "<p>The important limitation is stated up front rather than buried here: browsers ship <em>decoders</em> for GBK, GB18030, Big5, Shift_JIS and EUC-KR, but <em>no encoders</em> — so you can read bytes stored in GBK and see the characters, while writing text <em>to</em> GBK is refused with an explanation instead of silently producing UTF-8. UTF-16 encoding is implemented by hand because TextEncoder only covers UTF-8.</p>" +
+      "<p>There is also a garbled-text panel: paste mojibake (Ã©, 锟斤拷 and friends) and the tool re-decodes it with the most likely encodings, showing up to three candidates. All of it happens in your browser tab — no upload, no round trip.</p>",
+    howToUse: [
+      { heading: "Choose the input format", text: "Pick Text, Hex bytes or Base64 depending on what you are pasting into the left box." },
+      { heading: "Choose the output format", text: "Pick how the result should be written. Text to hex and hex to text are the two most used directions." },
+      { heading: "Select the character encoding", text: "UTF-8 and UTF-16 work both ways. GBK, GB18030, Big5, Shift_JIS, EUC-KR and Windows-1252 are decode only." },
+      { heading: "Convert or diagnose", text: "The output panel updates as you type. For garbled text, paste it into the diagnosis field and press Try to repair it." },
+    ],
+    useCases: [
+      { title: "Reading hex dumps", text: "Paste bytes from a log or a database column and decode them into readable text." },
+      { title: "Preparing byte strings", text: "Turn a string into UTF-16BE bytes for a protocol that expects them." },
+      { title: "Fixing mojibake", text: "Work out whether garbled text was originally UTF-8, GBK, Big5 or Shift_JIS." },
+    ],
+    faq: [
+      { q: "Can this tool encode text to GBK?", a: "No. The browser Encoding Standard provides decoders for GBK, GB18030, Big5, Shift_JIS and EUC-KR but no encoders, so writing GBK bytes would need a mapping table the browser does not ship. You can decode GBK bytes into text here, and the tool explains the limit when you try to encode to it." },
+      { q: "Why does the GBK option say decode only?", a: "Because it is. Selecting GBK is valid when the input is hex or base64 bytes being turned into text. If the output would require encoding, you get a readable message instead of wrong bytes." },
+      { q: "Is my text uploaded?", a: "No. Encoding and decoding use the browser's own TextEncoder and TextDecoder plus local arithmetic. Nothing leaves the page." },
+      { q: "How does the mojibake repair work?", a: "It re-interprets the visible characters as raw bytes and tries the most common decodings (UTF-8, GBK, GB18030, Big5, Shift_JIS), then shows up to three results that differ from your input. It is a heuristic — the original bytes are gone, so you choose the candidate that reads correctly." },
+      { q: "Why are spaces %20 in some conversions?", a: "They are not, in this tool: percent-encoding belongs to URL building, not to character encodings. Hex and base64 output never contain percent signs." },
+    ],
+    relatedTools: ["base64", "text-formatter", "unicode", "url-encode", "byte-converter", "html-escape", "base32"],
   },
 
 };
