@@ -234,7 +234,10 @@ export function solveLinearSystem(aug: number[][]): ToolOutcome<LinearSystemResu
       `This solver handles square systems: you gave ${aug.length} equation(s) with ${size} unknown(s).`
     );
   }
-  if (size > 3) return fail("Linear systems here are limited to 2×2 and 3×3.");
+  // The linear-system-solver UI offers 2x2 and 3x3 only, but the routine itself
+  // handles larger systems: the image perspective warp builds an 8x8 system for
+  // its homography and reuses this solver (B3).
+  if (size > 12) return fail("Linear systems larger than 12 x 12 are not supported here.");
 
   const full = rref(aug);
   const coefficients = aug.map((row) => row.slice(0, size));

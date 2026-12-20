@@ -122,4 +122,85 @@ export async function ffmpegConvert({ file, toMime, onProgress }: ConvertInput):
   }
 }
 
+export interface FfmpegRunInput {
+  /** Written to the virtual FS as in0.<ext>, in1.<ext> … and passed as -i in order. */
+  files: File[];
+  /**
+   * Extra files written verbatim before the run. `data` wins over `text`, which
+   * is how the animated-WebP frame sequence gets its fr000.png … frames in
+   * without going through `files` (that path auto-adds -i arguments).
+   */
+  extraInputs?: { name: string; text?: string; data?: Uint8Array }[];
+  /** Everything between the -i arguments and the output file name. */
+  args: string[];
+  /** Name of the file ffmpeg writes, e.g. "out.webp". */
+  outName: string;
+  outMime: string;
+  onProgress?: (pct: number) => void;
+}
+
+/**
+ * Run an arbitrary ffmpeg command line (B3).
+ *
+ * Additive export: `ffmpegConvert` / `mimeToArgs` are untouched and keep serving
+ * the universal converter. This one exists because the animated image tools need
+ * codec and filter arguments (`libwebp_anim`, the palettegen/paletteuse chain,
+ * concat demuxing) that the fixed MIME table cannot express.
+ *
+ * Shares the single `loadFFmpeg()` instance, so a page that already ran a
+ * conversion does not download the 6.9 MB core again.
+ */
+export async function ffmpegRun(input: FfmpegRunInput): Promise<{ blob: Blob; filename: string }> {
+  const ffmpeg = await loadFFmpeg(input.onProgress);
+  const { fetchFile } = await import("@ffmpeg/util");
+  const written: string[] = [];
+  const handler = ({ progress }: { progress: number }) => {
+    input.onProgress?.(Math.max(0, Math.min(100, Math.round(progress * 100))));
+  };
+
+  try {
+    for (let index = 0; index < input.files.length; index += 1) {
+      const file = input.files[index];
+      const ext = file.name.split(".").pop()?.toLowerCase() || "bin";
+      const name = `in${index}.${ext}`;
+      await ffmpeg.writeFile(name, await fetchFile(file));
+      written.push(name);
+    }
+    for (const extra of input.extraInputs ?? []) {
+      const bytes = extra.data ?? new TextEncoder().encode(extra.text ?? "");
+      await ffmpeg.writeFile(extra.name, bytes);
+      written.push(extra.name);
+    }
+
+    ffmpeg.on?.("progress", handler);
+    const inputs = input.files.map((_, index) => {
+      const ext = input.files[index].name.split(".").pop()?.toLowerCase() || "bin";
+      return ["-i", `in${index}.${ext}`];
+    }).flat();
+
+    const code = await ffmpeg.exec([...inputs, ...input.args, input.outName]);
+    if (code !== 0 && code !== undefined) {
+      throw new Error(
+        `ffmpeg exited with code ${code}. This build may not include the codec or filter the conversion needs.`
+      );
+    }
+
+    const data = await ffmpeg.readFile(input.outName);
+    const bytes = data instanceof Uint8Array ? data : new Uint8Array(data as ArrayBuffer);
+    if (bytes.length === 0) throw new Error("ffmpeg produced an empty file.");
+
+    const base = input.files[0]?.name.replace(/\.[^.]+$/, "") || "output";
+    return {
+      blob: new Blob([bytes as BlobPart], { type: input.outMime }),
+      filename: `${base}${input.outName.startsWith("out.") ? input.outName.slice(3) : `-${input.outName}`}`,
+    };
+  } finally {
+    ffmpeg.off?.("progress", handler);
+    for (const name of written) {
+      try { await ffmpeg.deleteFile(name); } catch { /* ignore */ }
+    }
+    try { await ffmpeg.deleteFile(input.outName); } catch { /* ignore */ }
+  }
+}
+
 export const ffmpegEngine: EngineId = "ffmpeg-wasm";
