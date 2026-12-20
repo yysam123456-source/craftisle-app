@@ -8000,6 +8000,558 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["coordinate-plane-generator", "fraction-calculator", "math-worksheet-generator", "histogram-maker", "box-plot-maker", "unit-circle"],
   },
 
+  "ab-test-significance-calculator": {
+    title: "A/B Test Significance Calculator",
+    desc: "Check whether an A/B test lift is statistically significant.",
+    icon: "🧪",
+    category: CATEGORIES.utility,
+    seoTitle: "A/B Test Significance — Free Calculator",
+    seoDesc: "Check whether an A/B test result is statistically significant: two-proportion z-test with p-value, lift and confidence interval. Runs in your browser.",
+    seoKeywords: [
+      "ab test significance calculator",
+      "two proportion z test calculator",
+      "statistical significance calculator free",
+      "p value calculator for ab test",
+      "conversion rate significance test",
+      "ab test confidence interval",
+      "split test significance online",
+      "z score p value calculator",
+      "ab testing sample result check",
+      "free significance calculator no signup",
+      "lift significance calculator",
+      "ab test winner calculator",
+    ],
+    description:
+      "<p>Paste the visitors and conversions for two variants and find out whether the difference is real. This is a two-proportion z-test: it computes the pooled proportion, the standard error, the z statistic and the two-sided p-value, then reports the relative lift and a confidence interval on the absolute difference.</p>" +
+      "<p>Unlike a plain percentage calculator, this one tells you when the test cannot be read at all — both variants at 0% or 100% give an undefined z statistic and you get a sentence saying so instead of a fake number. The confidence interval uses the unpooled standard error, which is the usual convention, while the test statistic uses the pooled one.</p>" +
+      "<p>The computation runs in your browser: your conversion data stays on the device, there is no account and no upload.</p>",
+    howToUse: [
+      { heading: "Enter both variants", text: "Put visitors and conversions for A and B. Conversions cannot exceed visitors — the tool checks." },
+      { heading: "Pick a confidence level", text: "90%, 95% or 99%. The matching critical z value is shown next to the option." },
+      { heading: "Read the verdict", text: "The z statistic, two-sided p-value and a plain yes-or-no line tell you whether the difference clears the threshold." },
+      { heading: "Check the interval", text: "If the confidence interval for the difference crosses zero, the result is not significant even if the lift looks large." },
+    ],
+    useCases: [
+      { title: "Landing page tests", text: "Decide whether a 13% conversion rate really beats 10% on the same traffic." },
+      { title: "Email subject tests", text: "Check an open-rate difference before rolling a subject line out to the whole list." },
+      { title: "Reviewing a dashboard", text: "Recalculate a vendor's reported significance yourself instead of trusting the badge." },
+    ],
+    faq: [
+      { q: "Which test is this?", a: "A two-proportion z-test with a pooled standard error. It assumes the two samples are independent and reasonably large — the usual rule of thumb is at least five successes and five failures per variant." },
+      { q: "Is this a power analysis?", a: "No. It tells you whether a finished test is significant; it does not tell you how long to run it. Use the sample size calculator to plan the test before you start." },
+      { q: "Why is my result not significant with a big lift?", a: "Significance depends on the sample size as well as the difference. A large lift on a handful of visitors produces a wide confidence interval that includes zero." },
+      { q: "Does it correct for peeking at the results?", a: "No. Checking a test every day and stopping when it turns significant inflates the false positive rate. This is a fixed-horizon test, not a sequential one." },
+      { q: "Is my data uploaded?", a: "No. The arithmetic happens in your browser. There is no account and no request." },
+    ],
+    relatedTools: ["survey-sample-size-calculator", "probability-distribution-calculator", "standard-deviation-percentile-calculator", "percentage-calculator", "calculators"],
+  },
+
+  "bmr-calculator": {
+    title: "BMR Calculator",
+    desc: "Estimate your basal metabolic rate and daily calorie needs.",
+    icon: "🔥",
+    category: CATEGORIES.utility,
+    seoTitle: "BMR Calculator — Free Daily Calorie Needs",
+    seoDesc: "Estimate basal metabolic rate with Mifflin-St Jeor and see daily calorie needs at five activity levels plus cut and bulk targets. No upload, runs locally.",
+    seoKeywords: [
+      "bmr calculator mifflin st jeor",
+      "basal metabolic rate calculator",
+      "daily calorie needs calculator",
+      "tdee calculator free",
+      "how many calories should i eat",
+      "bmr and tdee calculator",
+      "calorie deficit calculator",
+      "maintenance calories calculator",
+      "bmr calculator male female",
+      "resting metabolic rate estimate",
+      "free bmr calculator no signup",
+      "activity level calorie calculator",
+    ],
+    description:
+      "<p>Estimate your basal metabolic rate with the Mifflin-St Jeor equation, then see total daily energy expenditure at five activity levels from sedentary to athlete. Three goal rows sit underneath: a 20% deficit, maintenance at moderate activity, and a 10% surplus.</p>" +
+      "<p>The tool prints the formula it used with your own numbers substituted in, so you can check the arithmetic. It asks for sex because Mifflin-St Jeor has two coefficient sets, and it needs weight in kilograms, height in centimetres and age in years — convert first with the unit converter if you work in pounds and feet.</p>" +
+      "<p>Everything is calculated on the device; nothing is uploaded. Be clear about what this is: a population equation, not a measurement. It does not know your body composition, so it will be off for very muscular or pregnant users and it is not medical advice.</p>",
+    howToUse: [
+      { heading: "Pick the coefficient set", text: "Choose male or female — Mifflin-St Jeor uses +5 or −161 in the final term." },
+      { heading: "Enter weight, height and age", text: "Kilograms, centimetres and years. Use the unit converter first if you have pounds and inches." },
+      { heading: "Read your BMR", text: "The first row is resting energy for a full day of doing nothing." },
+      { heading: "Choose an activity level", text: "Each of the five tiers shows a daily calorie figure; pick the one that honestly matches your week." },
+    ],
+    useCases: [
+      { title: "Setting a calorie target", text: "Get a maintenance figure before deciding on a deficit or a surplus." },
+      { title: "Understanding a label", text: "Compare your estimated daily burn with what a meal plan claims to provide." },
+      { title: "Starting a training plan", text: "See how the activity multiplier moves the number as your weekly volume changes." },
+    ],
+    faq: [
+      { q: "Is BMR the same as TDEE?", a: "No. BMR is what you burn at complete rest. TDEE multiplies it by an activity factor — 1.2 for sedentary up to 1.9 for an athlete — to estimate a real day." },
+      { q: "How accurate is Mifflin-St Jeor?", a: "It is the equation most dietitians use and is typically within about 10% for most adults, but it ignores body composition. Treat the number as a starting point and adjust from real weight trends over three to four weeks." },
+      { q: "Why does it ask for sex?", a: "The published equation has two coefficient sets and the sex term accounts for average differences in lean mass. Pick the set that applies to you." },
+      { q: "Can I use pounds and feet?", a: "Convert them first — this calculator takes kilograms and centimetres. The unit converter handles lb to kg and ft to cm." },
+      { q: "Is this medical advice?", a: "No. It is an estimate from a published formula. If you have a health condition, are pregnant, or are planning a large calorie change, talk to a clinician." },
+    ],
+    relatedTools: ["heart-rate-zone-calculator", "unit-converter", "percentage-calculator", "date-age-calculator", "calculators"],
+  },
+
+  "coffee-to-water-ratio-calculator": {
+    title: "Coffee to Water Ratio Calculator",
+    desc: "Work out grams of coffee and millilitres of water to brew.",
+    icon: "☕",
+    category: CATEGORIES.utility,
+    seoTitle: "Coffee Ratio Calculator — Free Brew Guide",
+    seoDesc: "Work out grams of coffee and millilitres of water for any brew ratio, in either direction, with a cup count. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "coffee to water ratio calculator",
+      "coffee ratio 1:16 calculator",
+      "grams of coffee per cup",
+      "pour over ratio calculator",
+      "coffee brewing calculator free",
+      "how much coffee for 500ml water",
+      "brew ratio calculator grams",
+      "coffee dose calculator",
+      "french press ratio calculator",
+      "coffee water ratio chart",
+      "free coffee calculator no signup",
+      "specialty coffee ratio tool",
+    ],
+    description:
+      "<p>Enter a ratio, then either the coffee weight in grams or the water volume in millilitres, and the other number follows. The ratio can come from the four presets — 1:15 for a strong cup through 1:18 for a lighter one — or from your own figure, and a cup count assumes 240 ml per cup.</p>" +
+      "<p>Water is taken to have a density of 1 g/ml, so the two units are interchangeable here; that assumption is stated rather than hidden. If you fill in both fields, the coffee weight wins and the result row tells you which one the answer was based on.</p>" +
+      "<p>The calculator runs entirely in your browser and stores nothing. A ratio is only a starting point: grind size, roast level, water temperature and the dripper all move the extraction, which is why the footnote says so.</p>",
+    howToUse: [
+      { heading: "Choose a ratio", text: "1:15 to 1:18 covers most pour-over and filter recipes, or pick Custom and type your own." },
+      { heading: "Enter one quantity", text: "Type the coffee weight in grams, or the water volume in millilitres if that is what your recipe gives." },
+      { heading: "Read the other side", text: "The missing value appears immediately, along with the number of 240 ml cups." },
+      { heading: "Adjust and compare", text: "Change the ratio to see how the same dose tastes lighter or stronger, then keep the one you liked." },
+    ],
+    useCases: [
+      { title: "Morning pour-over", text: "Turn a 15 g dose into the right water volume at 1:16 without opening a recipe." },
+      { title: "Batch brewing", text: "Work backwards from one litre of water to the coffee weight you need." },
+      { title: "Dialling in a new bean", text: "Start at 1:16 and move the ratio one step at a time to taste the difference." },
+    ],
+    faq: [
+      { q: "What ratio should I start with?", a: "1:16 is a common starting point for filter coffee: 15 g of coffee to 240 ml of water. Try 1:15 if you like it stronger and 1:17 or 1:18 if it tastes heavy." },
+      { q: "Are grams and millilitres the same here?", a: "For water, effectively yes — one millilitre of water weighs one gram. Coffee is measured by weight because a scoop holds different amounts of light and dark roast." },
+      { q: "How many cups is that?", a: "The cup count divides the water by 240 ml, which is the usual filter-coffee cup. Espresso and small cups will differ." },
+      { q: "Does grind size change the answer?", a: "Not the ratio, but it changes the extraction. A finer grind with the same ratio pulls more from the coffee, so adjust ratio and grind together one at a time." },
+      { q: "Is my data uploaded?", a: "No. There is no request of any kind; the arithmetic happens in your browser." },
+    ],
+    relatedTools: ["recipe-scaler", "unit-converter", "percentage-calculator", "calculators"],
+  },
+
+  "concrete-calculator": {
+    title: "Concrete Calculator",
+    desc: "Estimate how much concrete you need for a slab, footing or post.",
+    icon: "🧱",
+    category: CATEGORIES.utility,
+    seoTitle: "Concrete Calculator — Free Concrete Volume",
+    seoDesc: "Estimate concrete volume for a slab, footings, a round column or steps, with a waste allowance and a 40 lb bag count. Runs in your browser, no upload.",
+    seoKeywords: [
+      "concrete calculator volume",
+      "concrete slab calculator",
+      "how many bags of concrete",
+      "concrete volume m3 calculator",
+      "footing concrete calculator",
+      "concrete for round post calculator",
+      "40 lb bag concrete count",
+      "stair concrete volume calculator",
+      "free concrete estimator",
+      "concrete yard calculator",
+      "calculate concrete needed slab",
+      "concrete calculator no signup",
+    ],
+    description:
+      "<p>Pick a shape — slab, footings, round column or steps — enter the dimensions and get the volume in cubic metres, litres and cubic feet. A waste allowance, 5% by default, is added on top, and the result includes how many 40 lb bags of mix that comes to.</p>" +
+      "<p>Each shape uses its own geometry rather than one generic box: columns use πr²h multiplied by a count, steps multiply length × width × step height by the number of steps, and footings multiply one footing by a count. The result rows show both the raw volume and the volume with waste so you can see what the allowance contributed.</p>" +
+      "<p>All arithmetic is local and there is no network request. Be clear that separate from geometry this is an ordering estimate: the bag count divides the volume by about 0.010 m³ per 40 lb bag, which is the figure printed on the bag. Check your product's data sheet before ordering.</p>",
+    howToUse: [
+      { heading: "Choose the shape", text: "Slab, footings, round column or steps — the fields you need depend on the choice." },
+      { heading: "Enter dimensions in metres", text: "Length, width and thickness for flat work; diameter and height for a column." },
+      { heading: "Set the count and waste", text: "Count multiplies footings, columns and steps. The waste allowance defaults to 5%; 10% is sensible for uneven ground." },
+      { heading: "Read volume and bags", text: "Volume appears in m³, litres and cubic feet, with the bag count rounded up." },
+    ],
+    useCases: [
+      { title: "Patio slab", text: "Work out how much concrete a 4 m × 3 m slab at 100 mm needs." },
+      { title: "Fence posts", text: "Size the footings for a run of posts, with a count and a waste allowance." },
+      { title: "Garden steps", text: "Estimate the volume for a set of steps before ordering bags or a mixer." },
+    ],
+    faq: [
+      { q: "How many bags of concrete in a cubic metre?", a: "About 100 of the 40 lb bags, because one yields roughly 0.010 m³. Ready-mix is ordered in cubic metres or cubic yards and is far cheaper at this scale." },
+      { q: "Why is there a waste allowance?", a: "Spill, uneven sub-base and over-filling the form all eat into what you mixed. Five percent covers a tidy slab; ten percent is safer on rough ground." },
+      { q: "Does it handle irregular shapes?", a: "No. The four shapes cover the common jobs. Break an L-shaped slab into rectangles, calculate each and add the volumes." },
+      { q: "Should I measure in metres or feet?", a: "Metres. If your dimensions are in feet, convert first — one foot is 0.3048 m." },
+      { q: "Is anything sent to a server?", a: "No. This is arithmetic in your browser; the page makes no request." },
+    ],
+    relatedTools: ["volume-calculator", "area-calculator", "paint-calculator", "unit-converter", "percentage-calculator"],
+  },
+
+  "final-grade-calculator": {
+    title: "Final Grade Calculator",
+    desc: "See what score you need on the final exam to hit your grade.",
+    icon: "🎓",
+    category: CATEGORIES.utility,
+    seoTitle: "Final Grade Calculator — Free Grade Needed",
+    seoDesc: "Work out the score you need on a final exam to reach your target grade, with pass, hold and target scenarios. Runs in your browser — no upload needed.",
+    seoKeywords: [
+      "final grade calculator",
+      "what do i need on my final exam",
+      "exam grade needed calculator",
+      "final exam percentage calculator",
+      "grade target calculator free",
+      "how much do i need to pass",
+      "weighted grade calculator final",
+      "semester grade calculator",
+      "final exam weight calculator",
+      "will i pass calculator",
+      "grade needed to pass course",
+      "free final grade tool",
+    ],
+    description:
+      "<p>Enter your current grade, the weight of the final exam and the grade you want. The tool solves target = current × (1 − weight) + final × weight for the final, so you see the exact score you need.</p>" +
+      "<p>Because a single number can look more precise than the inputs deserve, three scenarios sit underneath: the score needed just to pass with 60%, the score that simply holds your current grade, and the score for your target. Two edge cases get plain English rather than a nonsense percentage — a result above 100 is reported as not reachable, and a result at or below zero as already secured.</p>" +
+      "<p>Everything is calculated in your browser and nothing is uploaded. Related grades tools: the GPA calculator converts a whole course list, and the weighted average calculator handles a generalised set of items with weights.</p>",
+    howToUse: [
+      { heading: "Enter your current grade", text: "As a percentage of the work graded so far, not as points." },
+      { heading: "Enter the exam weight", text: "How much the final is worth in percent. Zero is rejected because no score could change the outcome." },
+      { heading: "Set your target", text: "The final grade you want to reach." },
+      { heading: "Read the answer and the scenarios", text: "One row tells you what you need; the following rows show the pass, hold and target cases." },
+    ],
+    useCases: [
+      { title: "Exam week", text: "Find out whether the grade you want is still reachable before you plan revision." },
+      { title: "Negotiating a target", text: "Check the score needed for a pass, a 2:1 or an A, and pick what to aim for." },
+      { title: "Checking a syllabus", text: "Test how much the exam actually matters by moving its weight." },
+    ],
+    faq: [
+      { q: "What if my current grade already guarantees the target?", a: "You get an 'already secured' message: even a zero on the final leaves you at or above the target." },
+      { q: "What if the score needed is over 100?", a: "The tool says not reachable rather than showing 104%. That means the target cannot be hit with this exam alone." },
+      { q: "Does it handle dropped or curved marks?", a: "No. It assumes your current grade covers everything except the final and that the exam is a single score with no curve or extra credit." },
+      { q: "How is it different from the GPA calculator?", a: "This works on one course and one exam. The GPA calculator takes a list of courses with credit hours and produces a weighted grade point average." },
+      { q: "Is my grade uploaded?", a: "No. The calculation is a single line of algebra performed in your browser." },
+    ],
+    relatedTools: ["gpa-calculator", "weighted-average-calculator", "percentage-calculator", "calculators", "arithmetic-sequence"],
+  },
+
+  "fuel-economy-calculator": {
+    title: "Fuel Economy Calculator",
+    desc: "Convert MPG to L/100 km and work out trip fuel cost.",
+    icon: "⛽",
+    category: CATEGORIES.utility,
+    seoTitle: "Fuel Economy — Free MPG to L/100km",
+    seoDesc: "Convert fuel economy between US mpg, UK mpg, L/100 km and km/L, and work out trip fuel and cost. Runs in your browser — no upload, no sign-up required.",
+    seoKeywords: [
+      "mpg to l/100km converter",
+      "fuel economy calculator free",
+      "l/100km to mpg",
+      "uk mpg to us mpg converter",
+      "trip fuel cost calculator",
+      "km per litre calculator",
+      "fuel consumption converter",
+      "petrol cost per km calculator",
+      "convert mpg to l per 100km",
+      "fuel economy unit converter",
+      "how much fuel for a trip",
+      "free fuel calculator browser",
+    ],
+    description:
+      "<p>Convert a fuel economy figure between US mpg, UK mpg, litres per 100 km and kilometres per litre. All four are shown at once, with the conversion routed through L/100 km using the standard constants — 1 US gallon is 3.785411784 L, 1 UK gallon is 4.54609 L and 1 mile is 1.609344 km.</p>" +
+      "<p>Add a trip distance and a fuel price and the tool also reports litres used, total cost, cost per kilometre and cost per 100 km. That turns an economy figure into the number that actually matters when you are deciding on a route.</p>" +
+      "<p>There is no live fuel price lookup and no network request anywhere in the tool — the price is whatever you type. Labour and wear costs are not included, so treat the cost per km as fuel only.</p>",
+    howToUse: [
+      { heading: "Enter your current figure", text: "Type the number and pick the unit it is in." },
+      { heading: "Read all four units", text: "US mpg, UK mpg, L/100 km and km/L appear side by side, so you can compare against any specification." },
+      { heading: "Add a trip", text: "Fill in the distance in kilometres and the price per litre to get litres used and the cost." },
+      { heading: "Compare routes", text: "Change the distance to see how the total cost moves; the per-km row stays constant for a given price." },
+    ],
+    useCases: [
+      { title: "Comparing cars", text: "Put a European L/100 km figure next to a US mpg figure on the same scale." },
+      { title: "Budgeting a drive", text: "Estimate the fuel bill for a long trip before you leave." },
+      { title: "Expense claims", text: "Get cost per kilometre for a mileage claim." },
+    ],
+    faq: [
+      { q: "Why are US and UK mpg different?", a: "Because the gallons are different: 3.785411784 L in the US and 4.54609 L in the UK. The same car therefore shows a much higher mpg figure in imperial units." },
+      { q: "Which units do I use for litres?", a: "L/100 km is standard in most of Europe: lower is better. km/L is common in Asia: higher is better. Both are shown." },
+      { q: "Does it fetch fuel prices?", a: "No. You type the price and the tool multiplies. No request leaves the browser." },
+      { q: "Is the trip cost the full running cost?", a: "No — it is fuel only. Tyres, servicing, insurance and depreciation are not included." },
+      { q: "Why does the value look odd for 0?", a: "Zero is rejected: dividing by zero would give an infinite consumption. Enter a positive figure." },
+    ],
+    relatedTools: ["speed-distance-time-calculator", "unit-converter", "percentage-calculator", "calculators"],
+  },
+
+  "gpa-calculator": {
+    title: "GPA Calculator",
+    desc: "Turn letter grades and credit hours into a weighted GPA.",
+    icon: "📜",
+    category: CATEGORIES.utility,
+    seoTitle: "GPA Calculator — Free Weighted GPA Tool",
+    seoDesc: "Turn letter grades and credit hours into a weighted GPA on the standard 4.0 scale, with a per-course quality-point breakdown. No upload, runs locally.",
+    seoKeywords: [
+      "gpa calculator weighted",
+      "college gpa calculator free",
+      "letter grade to gpa calculator",
+      "credit hour gpa calculator",
+      "semester gpa calculator",
+      "4.0 scale gpa calculator",
+      "percentage to gpa converter",
+      "quality points calculator",
+      "cumulative gpa calculator",
+      "gpa calculator with credits",
+      "free gpa tool no signup",
+      "student gpa calculator online",
+    ],
+    description:
+      "<p>Paste your courses as credit hours and grades — one per line — and get a weighted grade point average with a per-course quality-point breakdown. Choose the letter scale or the percentage scale; both tables are printed on the page so you can see exactly what was applied.</p>" +
+      "<p>Weighted means the credit hours matter: a 4-credit lecture moves the average twice as much as a 2-credit lab. The report shows total credit hours, total quality points and the unweighted mean of the grade points, so you can see the difference weighting made.</p>" +
+      "<p>The whole computation happens in your browser and your transcript never leaves the device. Be clear about scope: the tool offers the two published tables and nothing else — universities disagree about plus/minus weights, pass marks and retakes, so this does not claim to reproduce any particular school's rules.</p>",
+    howToUse: [
+      { heading: "Pick the grade scale", text: "Letter grades, or percentages with the standard banding printed on the page." },
+      { heading: "Paste your courses", text: "One per line as: credit hours then grade, for example 3 A-." },
+      { heading: "Read the weighted GPA", text: "The first row is the credit-weighted average; the second is the plain mean of the points." },
+      { heading: "Check the breakdown", text: "Each row shows the credits, the grade points awarded and the quality points it contributed." },
+    ],
+    useCases: [
+      { title: "Semester check", text: "Estimate a term GPA before the transcript posts." },
+      { title: "Retake planning", text: "See how much a retaken 2-credit course moves your average." },
+      { title: "Scholarship forms", text: "Get a weighted figure with the credit hours shown, not just a number." },
+    ],
+    faq: [
+      { q: "Which conversion tables are used?", a: "A+/A 4.0, A− 3.7, B+ 3.3, B 3.0, B− 2.7, C+ 2.3, C 2.0, C− 1.7, D+ 1.3, D 1.0, D− 0.7, F 0. Percentages map 93+ to 4.0, then 90, 87, 83, 80, 77, 73, 70, 67 and 60 in steps of 3.3 down to 1.0, with below 60 at 0." },
+      { q: "Will this match my university?", a: "Sometimes, not always. Institutions differ on plus/minus weighting, on whether a pass counts and on how retakes are averaged. The tables are printed on the page so you can check." },
+      { q: "Does it handle pass/fail courses?", a: "Not directly — a pass/fail course usually carries credits but no grade points, so leave it out of the GPA and mention it separately." },
+      { q: "Why is the weighted and unweighted answer different?", a: "Because credit hours differ. Weighting gives a 4-credit course twice the influence of a 2-credit one, which is how a transcript average usually works." },
+      { q: "Is my transcript uploaded?", a: "No. Everything is calculated in the browser from the text you paste." },
+    ],
+    relatedTools: ["final-grade-calculator", "weighted-average-calculator", "percentage-calculator", "calculators", "sum"],
+  },
+
+  "heart-rate-zone-calculator": {
+    title: "Heart Rate Zone Calculator",
+    desc: "Work out your five training zones from age and resting pulse.",
+    icon: "❤️",
+    category: CATEGORIES.utility,
+    seoTitle: "Heart Rate Zones — Free Training Calculator",
+    seoDesc: "Work out five heart rate training zones from age and resting pulse using 220-age or Tanaka, in both %MHR and Karvonen form. No upload, in your browser.",
+    seoKeywords: [
+      "heart rate zone calculator",
+      "heart rate training zones by age",
+      "karvonen formula calculator",
+      "target heart rate calculator free",
+      "220 minus age heart rate",
+      "tanaka formula calculator",
+      "zone 2 heart rate calculator",
+      "max heart rate calculator",
+      "fat burn zone calculator",
+      "percent maximal heart rate",
+      "hr zones for running",
+      "free heart rate calculator",
+    ],
+    description:
+      "<p>Enter your age and, optionally, your resting heart rate, and the tool produces the five standard training zones. Each zone is given twice: as a percentage of maximum heart rate, and as a Karvonen heart-rate-reserve band when a resting pulse is supplied.</p>" +
+      "<p>You can switch the maximum heart rate formula between the familiar 220 − age and Tanaka's 208 − 0.7 × age. The chosen formula is printed next to the result, because the two disagree by a few beats and knowing which one produced your zone matters.</p>" +
+      "<p>The arithmetic is done in your browser and the resting pulse you type is not stored. Two honest caveats: 220 − age is a population rule with a spread of ten beats or more, and zones are a training guide, not medical advice — see a doctor before starting a hard programme.</p>",
+    howToUse: [
+      { heading: "Enter your age", text: "The one input the calculator cannot do without." },
+      { heading: "Add a resting heart rate", text: "Optional. Measure it after waking, before getting out of bed, and average a few days." },
+      { heading: "Choose the max HR formula", text: "220 − age is the classic rule; Tanaka's 208 − 0.7 × age is usually closer for adults over 40." },
+      { heading: "Read the five zones", text: "Each zone shows the %MHR band and, when it applies, the Karvonen band in beats per minute." },
+    ],
+    useCases: [
+      { title: "Zone 2 running", text: "Find the bpm band where an easy aerobic run should sit." },
+      { title: "Cycling intervals", text: "Get zone boundaries to programme a head unit or a watch." },
+      { title: "Checking a formula", text: "Compare 220 − age and Tanaka side by side for your own age." },
+    ],
+    faq: [
+      { q: "Which maximum heart rate formula should I use?", a: "Tanaka's 208 − 0.7 × age tends to be closer for adults over 40, while 220 − age is the classic rule everyone quotes. The tool shows both, and both are estimates with a spread of about ten beats." },
+      { q: "What is the Karvonen method?", a: "It uses your heart-rate reserve instead of your maximum: (max − resting) × intensity + resting. It usually gives a lower band than the same percentage of maximum, which is why both columns are shown." },
+      { q: "How do I measure resting heart rate?", a: "Take it right after waking, lying still, before you sit up. Average three or four days for a figure that is not noise." },
+      { q: "Are these zones safe to train by?", a: "They are estimates. If you have a heart condition, take medication that affects heart rate, or are starting after a long break, get medical advice first and use a measured maximum rather than a formula." },
+      { q: "Is my resting pulse stored?", a: "No. It is used for the calculation in your browser and discarded when you close the page." },
+    ],
+    relatedTools: ["bmr-calculator", "stopwatch", "countdown", "unit-converter", "calculators"],
+  },
+
+  "paint-calculator": {
+    title: "Paint Calculator",
+    desc: "Estimate litres of paint and coats from wall size and coverage.",
+    icon: "🖌️",
+    category: CATEGORIES.utility,
+    seoTitle: "Paint Calculator — Free Paint Estimator",
+    seoDesc: "Estimate litres of paint from wall dimensions or a measured area, with coats, openings to subtract and a bucket count. Runs in your browser, no upload.",
+    seoKeywords: [
+      "paint calculator litres",
+      "how much paint do i need",
+      "wall paint coverage calculator",
+      "paint per square metre calculator",
+      "paint calculator with coats",
+      "bucket of paint calculator",
+      "room paint estimator free",
+      "subtract door and window paint",
+      "coverage per litre paint",
+      "free paint calculator no signup",
+      "calculate paint for walls",
+      "paint quantity estimator",
+    ],
+    description:
+      "<p>Work out how much paint a room needs. Either enter the width, height and number of walls and let the tool calculate the area with doors and windows subtracted, or type a measured area in square metres directly.</p>" +
+      "<p>The figure that actually drives the answer is the coverage printed on the tin — typically 10 to 14 m² per litre for emulsion — so it is an input rather than a hidden constant. Add the number of coats and the tool reports litres, the area after coats, and how many buckets that is for whatever size bucket you use.</p>" +
+      "<p>Like the concrete calculator, this is ordering arithmetic rather than a guarantee: new plaster and strong colour changes absorb more. The page suggests buying one extra bucket rather than running short mid-wall, and nothing is uploaded or stored.</p>",
+    howToUse: [
+      { heading: "Choose how you know the area", text: "Wall dimensions, or a ready-measured area in m²." },
+      { heading: "Enter dimensions or the area", text: "Width, height and how many walls. Subtract doors and windows in square metres." },
+      { heading: "Set coats and coverage", text: "Two coats is typical for a colour change. Copy the coverage figure from the tin." },
+      { heading: "Read litres and buckets", text: "Litres needed, plus how many of your chosen bucket size that comes to." },
+    ],
+    useCases: [
+      { title: "Living room refresh", text: "Get a litre figure for four walls, one door and two windows." },
+      { title: "Ceiling and walls", text: "Run the calculator twice and add the results." },
+      { title: "Comparing brands", text: "Change the coverage figure to see how a premium paint's claim changes the tin count." },
+    ],
+    faq: [
+      { q: "How much area does a litre cover?", a: "Usually 10–14 m² for emulsion on a sealed surface. Copy the number from your tin — it varies by brand and finish and drives the whole estimate." },
+      { q: "Should I subtract doors and windows?", a: "Yes, roughly. Most people subtract the full opening for a window and the door face for interior doors; the difference is small compared with the waste margin." },
+      { q: "How many coats do I need?", a: "Two is normal for a colour change. A similar colour on a sealed wall may take one, and fresh plaster or a strong red may take three." },
+      { q: "Does it include primer?", a: "No. Primer or undercoat is a separate job — calculate it as its own pass with the same coverage figure." },
+      { q: "Is anything uploaded?", a: "No. All arithmetic happens in your browser." },
+    ],
+    relatedTools: ["area-calculator", "volume-calculator", "concrete-calculator", "unit-converter", "percentage-calculator"],
+  },
+
+  "recipe-scaler": {
+    title: "Recipe Scaler",
+    desc: "Scale a recipe up or down and get tidy, cookable amounts.",
+    icon: "🥣",
+    category: CATEGORIES.utility,
+    seoTitle: "Recipe Scaler — Free Recipe Converter",
+    seoDesc: "Scale a recipe up or down by servings or a multiplier, with optional rounding to eighths. Times and temperatures are left alone — no upload, no sign-up.",
+    seoKeywords: [
+      "recipe scaler calculator",
+      "scale recipe up or down",
+      "convert recipe servings",
+      "recipe multiplier calculator",
+      "halve a recipe calculator",
+      "double a recipe converter",
+      "scale ingredients fractions",
+      "cooking calculator servings",
+      "recipe converter free online",
+      "divide recipe by servings",
+      "recipe portion calculator",
+      "free recipe scaling tool",
+    ],
+    description:
+      "<p>Paste a recipe and scale every quantity at once — by a multiplier or by changing the number of servings. Integers, decimals, fractions like 1/2, mixed numbers like 1 1/2 and ranges like 2-3 all get scaled, and an optional rounding mode snaps the results to the nearest eighth so they stay cookable.</p>" +
+      "<p>The tool is deliberately narrow: it changes quantities and nothing else. Any number followed by a temperature or a time unit is left exactly as written, because doubling a 25 minute bake would ruin the dish. Text, method steps and unit names are untouched, and no unit conversion is attempted — that is what the unit converter is for.</p>" +
+      "<p>Everything happens in your browser, so a family recipe never leaves your device.</p>",
+    howToUse: [
+      { heading: "Paste the recipe", text: "Include the ingredient lines; method text is fine to leave in as it is copied through unchanged." },
+      { heading: "Scale by servings or a multiplier", text: "Enter old and new servings, or just a factor such as 1.5." },
+      { heading: "Pick a rounding mode", text: "Two decimals for grams, or nearest 1/8 for cups and spoons." },
+      { heading: "Copy the result", text: "The scaled recipe appears on the right, ready to copy or download as a text file." },
+    ],
+    useCases: [
+      { title: "Cooking for a crowd", text: "Scale a four-serving recipe to ten without doing the fractions in your head." },
+      { title: "Halving a batch", text: "Split a cake recipe in half and get 3/4 cup rather than 0.75 cup." },
+      { title: "Meal prep", text: "Multiply a recipe by five for the week and keep the amounts readable." },
+    ],
+    faq: [
+      { q: "Does it scale the cooking time?", a: "No, and deliberately so. Time and temperature depend on thickness and cookware, not on quantity, so those numbers are left untouched — adjust them yourself." },
+      { q: "Which number formats are recognised?", a: "Whole numbers, decimals, simple fractions like 1/2, mixed numbers like 1 1/2 and ranges like 2-3. Anything else is copied through as text." },
+      { q: "What does the 1/8 rounding do?", a: "It snaps each scaled amount to the nearest eighth and writes it as a mixed number, so 0.333 cup becomes 3/8 cup — what a measuring cup set can actually do." },
+      { q: "Why did one of my numbers not change?", a: "It was probably followed by a time or temperature unit, or it was not recognised as an amount. Check the footnote — the tool leaves those deliberately." },
+      { q: "Is my recipe uploaded?", a: "No. The whole transformation happens in your browser from the text you paste." },
+    ],
+    relatedTools: ["coffee-to-water-ratio-calculator", "ratio-calculator", "fraction-calculator", "unit-converter", "text-formatter"],
+  },
+
+  "survey-sample-size-calculator": {
+    title: "Survey Sample Size Calculator",
+    desc: "Work out how many responses a survey needs for a margin of error.",
+    icon: "📋",
+    category: CATEGORIES.utility,
+    seoTitle: "Sample Size Calculator — Free Survey Size",
+    seoDesc: "Work out how many survey responses you need for a chosen margin of error and confidence level, with finite-population correction. No upload, runs locally.",
+    seoKeywords: [
+      "sample size calculator survey",
+      "how many responses do i need",
+      "margin of error calculator sample",
+      "cochran sample size formula",
+      "survey sample size 95 confidence",
+      "finite population correction calculator",
+      "sample size for proportion",
+      "questionnaire sample size",
+      "polling sample size calculator",
+      "sample size calculator free online",
+      "confidence level sample size",
+      "minimum survey responses",
+    ],
+    description:
+      "<p>Decide how many responses a survey needs. Enter a confidence level and a margin of error and the tool applies Cochran's formula with p = 0.5 — the worst case for a proportion, which gives the largest and therefore safest sample.</p>" +
+      "<p>If you know the population size, the finite-population correction is applied on top, and the result shows both the uncorrected n₀ and the corrected n. A share row tells you what fraction of the population you would have to survey, which is often the number that changes a decision.</p>" +
+      "<p>The calculator is arithmetic in your browser and nothing is uploaded. Read the assumption: this is a simple random sample. Stratified or cluster designs need different maths, and non-response means you have to invite more people than the number shown.</p>",
+    howToUse: [
+      { heading: "Choose a confidence level", text: "95% is the usual default; 90% and 99% are one click away with their z values shown." },
+      { heading: "Set the margin of error", text: "The half-width of the interval in percentage points — 5% is a common target." },
+      { heading: "Add the population size", text: "Optional. For small populations, the correction meaningfully reduces the sample you need." },
+      { heading: "Read the answer", text: "Responses needed, the uncorrected figure and, if a population was given, the share of it." },
+    ],
+    useCases: [
+      { title: "Employee survey", text: "Work out how many of 1,200 staff need to answer for ±5%." },
+      { title: "Course evaluations", text: "Size a survey before the term ends so you can act on the result." },
+      { title: "Product research", text: "Check whether a 200-response survey can support the claim you want to make." },
+    ],
+    faq: [
+      { q: "Why p = 0.5?", a: "Because p(1−p) is largest at 0.5, so the formula returns the biggest sample. If you already expect a 90%/10% split you could use that and need fewer responses — the tool keeps the safe choice and says so." },
+      { q: "What does the finite population correction do?", a: "It shrinks the required sample when the population is small relative to it: n = n₀ / (1 + (n₀−1)/N). For a population in the millions the effect is negligible." },
+      { q: "Is this the same as an A/B test sample size?", a: "No. This is a single proportion; the connected A/B significance calculator compares two proportions. Use this page to size a survey, not to plan a test." },
+      { q: "What about people who do not respond?", a: "The number is the responses you need, not the invitations you send. If you expect a 30% response rate, invite roughly three times as many people." },
+      { q: "Does it support stratified sampling?", a: "No. It assumes a simple random sample. Stratified or cluster designs change the variance and need their own calculations, usually done by hand or with a statistical package." },
+    ],
+    relatedTools: ["ab-test-significance-calculator", "percentage-calculator", "probability-distribution-calculator", "standard-deviation-percentile-calculator", "calculators"],
+  },
+
+  "weighted-average-calculator": {
+    title: "Weighted Average Calculator",
+    desc: "Average values with weights and see the running contribution.",
+    icon: "⚖️",
+    category: CATEGORIES.utility,
+    seoTitle: "Weighted Average Calculator — Free Online",
+    seoDesc: "Average values with weights and see each row's contribution, alongside the plain mean. Weights are normalised for you — no upload, in your browser only.",
+    seoKeywords: [
+      "weighted average calculator",
+      "weighted mean calculator online",
+      "average with weights free",
+      "weighted percentage calculator",
+      "grade weighted average",
+      "weighted mean of values",
+      "weighted average formula calculator",
+      "calculate weighted mean",
+      "weighted average no signup",
+      "contribution to weighted mean",
+      "weighted average two columns",
+      "free weighted calculator",
+    ],
+    description:
+      "<p>Paste one value and its weight per line and get a weighted average, the plain unweighted mean for comparison, the total weight and a contribution column for every row.</p>" +
+      "<p>The weights do not have to add up to 1 or 100: they are normalised internally and the share column shows what each one became. That is the detail people trip over when hand-calculating, so the tool makes it visible. A negative weight is rejected rather than silently flipping the ranking.</p>" +
+      "<p>The contribution column is value × weight ÷ total weight, and those contributions add up to the weighted average — a quick way to see which rows actually move the result. Everything is computed in your browser; nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Paste value/weight pairs", text: "One per line, separated by a space or comma — for example 85 30." },
+      { heading: "Read the summary", text: "Weighted average, plain mean and total weight appear at the top of the report." },
+      { heading: "Check the share column", text: "Each row shows what percentage of the total weight it carried." },
+      { heading: "Compare the contributions", text: "The last column adds up to the weighted average, so the biggest movers are obvious." },
+    ],
+    useCases: [
+      { title: "Course grades", text: "Average scores where the final is worth more than a quiz." },
+      { title: "Portfolio returns", text: "Weight assets by position size to get a weighted return." },
+      { title: "Review scores", text: "Combine feedback categories that matter different amounts." },
+    ],
+    faq: [
+      { q: "Do my weights need to sum to 100?", a: "No. They are normalised by the total, and the share column shows the percentages that produced. Weights that sum to 100 give the same answer as the same ratios scaled to 1." },
+      { q: "What is the difference from a plain mean?", a: "A plain mean counts every row equally. A weighted average lets some rows count more, which is what you want when the rows represent different amounts — credits, money, time." },
+      { q: "Why did a negative weight fail?", a: "A negative weight would subtract a row's influence, which usually means a typo. The tool refuses instead of quietly producing a surprising answer." },
+      { q: "How do I check the result by hand?", a: "Multiply each value by its weight, add those up and divide by the total weight. The contribution column shows each of those products already divided by the total, and they sum to the answer." },
+      { q: "Is my data sent anywhere?", a: "No. The report is generated in your browser from the text you paste." },
+    ],
+    relatedTools: ["gpa-calculator", "final-grade-calculator", "percentage-calculator", "standard-deviation-percentile-calculator", "sum", "calculators"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

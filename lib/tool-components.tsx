@@ -291,6 +291,18 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "box-plot-maker": () => import("@/components/tools/BoxPlotMakerTool"),
   "histogram-maker": () => import("@/components/tools/HistogramMakerTool"),
   "number-line-generator": () => import("@/components/tools/NumberLineGeneratorTool"),
+  "ab-test-significance-calculator": () => import("@/components/tools/AbTestSignificanceCalculatorTool"),
+  "bmr-calculator": () => import("@/components/tools/BmrCalculatorTool"),
+  "coffee-to-water-ratio-calculator": () => import("@/components/tools/CoffeeToWaterRatioCalculatorTool"),
+  "concrete-calculator": () => import("@/components/tools/ConcreteCalculatorTool"),
+  "final-grade-calculator": () => import("@/components/tools/FinalGradeCalculatorTool"),
+  "fuel-economy-calculator": () => import("@/components/tools/FuelEconomyCalculatorTool"),
+  "gpa-calculator": () => import("@/components/tools/GpaCalculatorTool"),
+  "heart-rate-zone-calculator": () => import("@/components/tools/HeartRateZoneCalculatorTool"),
+  "paint-calculator": () => import("@/components/tools/PaintCalculatorTool"),
+  "recipe-scaler": () => import("@/components/tools/RecipeScalerTool"),
+  "survey-sample-size-calculator": () => import("@/components/tools/SurveySampleSizeCalculatorTool"),
+  "weighted-average-calculator": () => import("@/components/tools/WeightedAverageCalculatorTool"),
 };
 
 // ---------------------------------------------------------------------------
