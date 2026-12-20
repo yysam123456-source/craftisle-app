@@ -9104,6 +9104,558 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["area-calculator", "concrete-calculator", "circle-calculator", "unit-converter", "paint-calculator"],
   },
 
+  "chinese-uppercase-number-converter": {
+    title: "Chinese Uppercase Number Converter",
+    desc: "Turn digits into Chinese financial uppercase characters.",
+    icon: "🀄",
+    category: CATEGORIES.converter,
+    seoTitle: "Chinese Uppercase Numbers — Free Converter",
+    seoDesc: "Turn digits into Chinese financial uppercase characters for RMB amounts, with the 零 and 整 rules applied. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "chinese uppercase number converter",
+      "rmb uppercase converter",
+      "人民币大写转换",
+      "capital chinese numerals",
+      "chinese financial numerals generator",
+      "convert amount to chinese uppercase",
+      "壹贰叁 converter online",
+      "chinese invoice amount converter",
+      "number to chinese uppercase free",
+      "元角分 converter",
+      "chinese numeral capitalisation",
+      "chinese amount uppercase tool",
+    ],
+    description:
+      "<p>Turn an amount into the uppercase Chinese characters used on invoices and cheques: 壹贰叁肆伍陆柒捌玖 with 拾佰仟 inside the 万 and 亿 sections. The 元 / 角 / 分 breakdown is shown alongside so you can check where each digit landed.</p>" +
+      "<p>The rules that trip people up are all applied: runs of zeros collapse to a single 零, a zero section is skipped but still forces a 零 into the next one (100000005 → 壹亿零伍元整), 整 is appended only when both 角 and 分 are zero, and a zero 角 digit with a non-zero 分 gets its own 零 (1.05 → 壹元零伍分).</p>" +
+      "<p>Amounts with up to twelve integer digits are accepted; anything at or above 10¹² is refused with a message. The conversion happens in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Type the amount", text: "Digits with an optional two-decimal part, for example 1234567.89. Commas and ￥ are ignored." },
+      { heading: "Read the uppercase form", text: "The first row is the financial uppercase; the rows below show the integer part, 角 and 分 separately." },
+      { heading: "Check the rules applied", text: "Look for 零 where a gap was, and 整 only when the decimal part is empty." },
+      { heading: "Try the edge cases", text: "0.5 gives 伍角 with no 元, and 1005 gives 壹仟零伍元整." },
+    ],
+    useCases: [
+      { title: "Invoices and receipts", text: "Produce the uppercase amount for the 大写 line on a Chinese invoice." },
+      { title: "Cheque writing", text: "Get the capitalised form before writing an amount out by hand." },
+      { title: "Checking a printout", text: "Verify that the uppercase on a document matches the digits printed beside it." },
+    ],
+    faq: [
+      { q: "Which convention is used?", a: "The RMB financial uppercase convention: 壹贰叁肆伍陆柒捌玖 for digits, 拾佰仟 for thousands within a section, and 万 / 亿 between sections. The spoken reading (一百零五) is a different convention and is not produced." },
+      { q: "Why does 0.5 come out as 伍角 rather than 零元伍角?", a: "In financial writing 元 is dropped when the whole part is zero. That is the normal form on a cheque or invoice." },
+      { q: "When is 整 added?", a: "Only when both 角 and 分 are zero. 1005 → 壹仟零伍元整, but 1005.5 → 壹仟零伍元伍角 with no 整." },
+      { q: "What is the largest amount?", a: "Under 10¹² — twelve integer digits. Above that the section names run out at 亿 and the tool refuses rather than producing a wrong answer." },
+      { q: "Is my amount uploaded?", a: "No. The conversion is local arithmetic on the digits you type." },
+    ],
+    relatedTools: ["roman-numeral", "radix-converter", "significant-figures-calculator", "unit-converter", "calculators"],
+  },
+
+  "equation-editor": {
+    title: "Equation Editor",
+    desc: "Write an equation, preview it, and copy it as MathML or LaTeX.",
+    icon: "✏️",
+    category: CATEGORIES.utility,
+    seoTitle: "Equation Editor — Free Online Math Editor",
+    seoDesc: "Write LaTeX in a plain editor, preview the equation live and copy it out as MathML for your page. Runs in your browser — no upload, and no sign-up needed.",
+    seoKeywords: [
+      "equation editor online free",
+      "latex editor with preview",
+      "mathml editor online",
+      "type math equations online",
+      "latex to mathml editor",
+      "equation writer free browser",
+      "math equation preview tool",
+      "quadratic formula latex template",
+      "live latex preview math",
+      "free equation editor no signup",
+      "math editor for web pages",
+      "formula editor online",
+    ],
+    description:
+      "<p>An editor rather than a WYSIWYG palette: type LaTeX on the left, see the rendered equation underneath and copy the MathML on the right. Ten templates — fraction, roots, powers, subscripts, the quadratic formula, an integral, a summation, a matrix and a cases block — fill in the syntax so you are not typing backslashes from memory.</p>" +
+      "<p>The preview is real MathML rendered by the browser, so you are checking what a reader will see rather than an approximation. It renders natively in Chrome 109+, Safari and Firefox; very old browsers show nothing, which is stated on the page rather than left to chance.</p>" +
+      "<p>The output is the MathML element itself, pasteable straight into an HTML document. Everything runs in your browser — no upload, no account.</p>",
+    howToUse: [
+      { heading: "Pick a template or start typing", text: "The template chips replace the source box with a working example — copy anything you want to keep first." },
+      { heading: "Edit the LaTeX", text: "Anything in the supported subset converts: fractions, roots, scripts, Greek letters, delimiters, cases and matrices." },
+      { heading: "Check the preview", text: "The rendered equation appears under the boxes, produced from the MathML that was generated." },
+      { heading: "Copy the output", text: "The right-hand box holds a complete <math> element you can paste into a page." },
+    ],
+    useCases: [
+      { title: "Blog posts and docs", text: "Write an equation once as LaTeX and paste MathML into a static site that does not load MathJax." },
+      { title: "Handouts", text: "Preview the formula before putting it on a worksheet." },
+      { title: "Learning the syntax", text: "Start from a template and edit it to see how the markup behaves." },
+    ],
+    faq: [
+      { q: "Is this WYSIWYG?", a: "No. You type LaTeX and see a rendered preview. A palette editor that manipulates a structure tree is a bigger piece of software and would not let you paste existing LaTeX." },
+      { q: "Which LaTeX is supported?", a: "A published subset: fractions, roots, super- and subscripts, Greek letters, common operators, function names, \\text, delimiters and the cases, pmatrix, bmatrix, matrix and aligned environments. No packages or macro definitions." },
+      { q: "Why does my preview look empty?", a: "MathML needs a browser that renders it natively — Chrome 109+, Safari or Firefox. Very old browsers show nothing; the MathML text is still in the output box." },
+      { q: "Can I get LaTeX back out?", a: "The box you type in is the LaTeX, so it is already there. If you need to convert LaTeX in bulk, the LaTeX to MathML converter takes one expression per line." },
+      { q: "Is anything uploaded?", a: "No. Conversion runs entirely in your browser." },
+    ],
+    relatedTools: ["latex-to-mathml-converter", "markdown", "math-worksheet-generator", "content-studio", "text-formatter"],
+  },
+
+  "fraction-calculator": {
+    title: "Fraction Calculator",
+    desc: "Add, subtract, multiply and divide fractions with exact results.",
+    icon: "🔹",
+    category: CATEGORIES.utility,
+    seoTitle: "Fraction Calculator — Free Step by Step",
+    seoDesc: "Add, subtract, multiply and divide fractions with exact BigInt arithmetic, mixed numbers and a decimal row. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "fraction calculator online free",
+      "adding fractions calculator",
+      "divide fractions calculator",
+      "fraction to decimal converter",
+      "mixed number calculator",
+      "simplify fractions calculator",
+      "exact fraction arithmetic",
+      "fraction calculator with steps",
+      "multiply fractions online",
+      "subtract fractions calculator",
+      "free fraction calculator no signup",
+      "fraction operations solver",
+    ],
+    description:
+      "<p>Add, subtract, multiply and divide fractions with exact results. Behind the scenes everything is integer arithmetic on BigInt, so 1/3 + 1/6 is exactly 1/2 rather than 0.49999999999999994.</p>" +
+      "<p>Each input accepts a fraction (3/4), a mixed number (2 1/2) or a decimal (0.75), and the result is shown four ways: the exact improper fraction, the mixed number, a decimal expansion and whether that expansion terminates. Division by a zero fraction is caught and reported rather than producing infinity.</p>" +
+      "<p>The working is printed below the table: the cross-multiplied numerator and denominator before the greatest common divisor is applied. Everything runs in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Enter the first fraction", text: "Use 1/3, 2 1/2 or 0.75 — all three forms are parsed into the same exact value." },
+      { heading: "Choose the operation", text: "Add, subtract, multiply or divide." },
+      { heading: "Enter the second fraction", text: "Same formats. The result appears immediately." },
+      { heading: "Read all four forms", text: "Exact fraction, mixed number, decimal and whether the decimal terminates." },
+    ],
+    useCases: [
+      { title: "Recipe maths", text: "Halve 3/4 cup and add it to 1/3 cup without converting to decimals." },
+      { title: "Homework", text: "Check the simplified answer and see the cross-multiplication step." },
+      { title: "Checking a decimal", text: "Turn 0.375 into 3/8 exactly rather than approximately." },
+    ],
+    faq: [
+      { q: "Are the results exact?", a: "Yes. All arithmetic uses BigInt integers, so no floating point error enters. Only the decimal row is truncated, and at ten decimal places." },
+      { q: "Why is the decimal called repeating?", a: "If the reduced denominator has a prime factor other than 2 or 5 the expansion never terminates, so it is cut at ten places and flagged." },
+      { q: "How do I enter a mixed number?", a: "With a space: 2 1/2 means two and a half. A bare 1/2 is a proper fraction." },
+      { q: "What happens if I divide by zero?", a: "The second fraction being 0 makes the quotient undefined, and the tool says so instead of printing Infinity." },
+      { q: "Is anything uploaded?", a: "No. The calculation is local." },
+    ],
+    relatedTools: ["ratio-calculator", "percentage-calculator", "scientific-notation-converter", "significant-figures-calculator", "long-division-calculator", "calculators"],
+  },
+
+  "gcd-lcm-calculator": {
+    title: "GCD and LCM Calculator",
+    desc: "Find the greatest common divisor and least common multiple.",
+    icon: "🔗",
+    category: CATEGORIES.utility,
+    seoTitle: "GCD and LCM Calculator — Free Online Tool",
+    seoDesc: "Find the greatest common divisor and least common multiple of up to four numbers, with Euclid's steps shown. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "gcd calculator",
+      "lcm calculator",
+      "greatest common divisor calculator",
+      "least common multiple calculator",
+      "gcd and lcm of 3 numbers",
+      "euclidean algorithm calculator",
+      "hcf calculator online",
+      "gcd lcm with steps",
+      "find lcm of 4 numbers",
+      "greatest common factor tool",
+      "free gcd lcm calculator",
+      "hcf and lcm calculator",
+    ],
+    description:
+      "<p>Enter two to four whole numbers and get both the greatest common divisor and the least common multiple. Euclid's algorithm is printed step by step under the result, so the working is visible rather than implied.</p>" +
+      "<p>The LCM is computed as a ÷ gcd × b with the division first — that ordering keeps the intermediate value small and the answer exact. If the LCM would exceed 10¹⁵ the row says so instead of showing a rounded or wrong number.</p>" +
+      "<p>Decimals are rejected with a message, because a GCD only means something for integers. Everything runs in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Enter two numbers", text: "Add a third and fourth if you need them — the GCD and LCM extend to all the values entered." },
+      { heading: "Read both answers", text: "The GCD is the largest number dividing all of them; the LCM is the smallest positive number they all divide." },
+      { heading: "Follow Euclid's steps", text: "The footnote shows each remainder step for the first two numbers." },
+      { heading: "Check the product rule", text: "For two numbers, gcd × lcm equals the product — the result row confirms it." },
+    ],
+    useCases: [
+      { title: "Simplifying fractions", text: "Divide numerator and denominator by their GCD to reduce in one step." },
+      { title: "Common denominators", text: "The LCM of two denominators is the least common denominator." },
+      { title: "Scheduling problems", text: "Find when two repeating events next coincide." },
+    ],
+    faq: [
+      { q: "What is the difference between GCD and LCM?", a: "The GCD is the largest number that divides all the inputs; the LCM is the smallest number that all the inputs divide. For 12 and 18 they are 6 and 36." },
+      { q: "Does it work with more than two numbers?", a: "Yes, up to four. The GCD of a list is the GCD of the running GCD, and the LCM works the same way." },
+      { q: "Why are decimals rejected?", a: "A divisor only makes sense for integers. Scale the decimals to whole numbers first, find the GCD, then divide back." },
+      { q: "What happens if the LCM is huge?", a: "Above 10¹⁵ the exact value stops being representable and the row says it is too large to display instead of showing an approximation." },
+      { q: "Is my input uploaded?", a: "No. The arithmetic is local." },
+    ],
+    relatedTools: ["prime-factorization-calculator", "fraction-calculator", "long-division-calculator", "permutation-combination-calculator", "calculators"],
+  },
+
+  "latex-to-mathml-converter": {
+    title: "LaTeX to MathML Converter",
+    desc: "Convert LaTeX math markup into MathML that browsers render.",
+    icon: "🧮",
+    category: CATEGORIES.converter,
+    seoTitle: "LaTeX to MathML — Free Online Converter",
+    seoDesc: "Convert LaTeX math markup into MathML that browsers render natively, one expression per line, with warnings for unsupported commands. No upload at all.",
+    seoKeywords: [
+      "latex to mathml converter",
+      "convert latex to mathml online",
+      "mathml generator free",
+      "latex math to markup",
+      "mathml for web pages converter",
+      "latex to html math",
+      "mathml code generator",
+      "convert formula to mathml",
+      "latex to mathml no signup",
+      "mathml output from latex",
+      "free math markup converter",
+      "latex equation to mathml",
+    ],
+    description:
+      "<p>Paste LaTeX math markup and get MathML that browsers render natively — no MathJax, no KaTeX, no JavaScript shipped to your readers. One expression per line, and the supported subset is listed on the page so there are no surprises.</p>" +
+      "<p>Anything outside the subset is handled honestly: an unrecognised command is emitted as visible text and listed in a warning block under the output, so you can see exactly what did not convert rather than finding a silently missing symbol. Nested braces, `\\frac`, `\\sqrt[n]`, super- and subscripts, Greek letters, delimiters and the `cases`, `pmatrix` and `bmatrix` environments all round-trip properly.</p>" +
+      "<p>The conversion runs in your browser and nothing is uploaded. There is no `\\usepackage` support and no macro definitions — this is a converter for the subset listed above.</p>",
+    howToUse: [
+      { heading: "Paste one expression per line", text: "Each line becomes its own <math> element in the output." },
+      { heading: "Read the MathML", text: "The output box holds complete <math> elements ready to paste into a page." },
+      { heading: "Check the warnings", text: "Unrecognised commands are listed underneath and were emitted as plain text." },
+      { heading: "Copy or download", text: "Copy the MathML into your template, or download it as a .mathml file." },
+    ],
+    useCases: [
+      { title: "Static site math", text: "Generate MathML once instead of loading a client-side math renderer." },
+      { title: "Documentation", text: "Put equations in a Markdown pipeline that accepts inline HTML." },
+      { title: "Checking coverage", text: "See which commands in an existing document fall outside the subset." },
+    ],
+    faq: [
+      { q: "Do I need MathJax on my page?", a: "No. MathML is rendered natively by Chrome 109+, Safari and Firefox, which is the whole point of converting rather than shipping a renderer." },
+      { q: "Which LaTeX commands are supported?", a: "The published subset: fractions, roots, scripts, Greek letters, the common operators, function names, \\text and the matrix-like environments. Anything else is listed as a warning." },
+      { q: "Are macros or packages supported?", a: "No. \\usepackage, \\newcommand and custom definitions are outside scope — this is a converter for the listed commands, not a TeX engine." },
+      { q: "Is anything uploaded?", a: "No. The parser runs entirely in your browser." },
+      { q: "What happens to an unknown command?", a: "It is written into the MathML as a visible <mtext> and pushed to the warnings list, so nothing disappears silently." },
+    ],
+    relatedTools: ["equation-editor", "markdown", "content-studio", "math-worksheet-generator", "text-formatter"],
+  },
+
+  "long-division-calculator": {
+    title: "Long Division Calculator",
+    desc: "See every step of a long division with remainder and decimal.",
+    icon: "➗",
+    category: CATEGORIES.utility,
+    seoTitle: "Long Division Calculator — Free with Steps",
+    seoDesc: "See every long division step with the running remainder, plus the decimal expansion and whether it divides exactly. Free, in your browser, with no upload.",
+    seoKeywords: [
+      "long division calculator with steps",
+      "show long division working",
+      "division with remainder calculator",
+      "long division table",
+      "divide step by step online",
+      "long division decimal expansion",
+      "quotient and remainder calculator",
+      "long division worksheet help",
+      "free long division solver",
+      "long division online free",
+      "integer division calculator",
+      "long division with decimals",
+    ],
+    description:
+      "<p>Enter a dividend and a divisor and see the division worked digit by digit. Each row of the table shows the digit being brought down, how many whole divisors fit, what was subtracted and what is left, exactly as you would write it on paper.</p>" +
+      "<p>You get the quotient, the remainder, whether the division is exact, and a decimal expansion continued to ten places when it is not. All of it is BigInt integer arithmetic, so a twenty-digit dividend stays exact where a floating point attempt would already have lost digits.</p>" +
+      "<p>The tool takes whole numbers only: a decimal dividend is refused with a pointer to the fraction calculator, which is the right tool for that. Everything runs in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Enter the dividend", text: "The number being divided. Whole numbers only." },
+      { heading: "Enter the divisor", text: "The number you are dividing by. Zero is rejected." },
+      { heading: "Read quotient and remainder", text: "Both are shown, with a plain statement about whether the division is exact." },
+      { heading: "Follow the step table", text: "One row per digit, with the running remainder in the last column." },
+    ],
+    useCases: [
+      { title: "Homework help", text: "Compare your written working with the step table." },
+      { title: "Checking a remainder", text: "Get the exact remainder and the decimal continuation in one place." },
+      { title: "Teaching the method", text: "Walk through one digit at a time on a projector." },
+    ],
+    faq: [
+      { q: "Can I divide decimals?", a: "No. The dividend and divisor must be whole numbers; for decimals use the fraction calculator, which is exact in a different way." },
+      { q: "How many decimal places are shown?", a: "Up to ten, and only when the division is not exact. The row above says which case applies." },
+      { q: "Does it show the repeating part?", a: "No. The decimal is truncated at ten places and flagged as a continuation, not analysed for periodicity." },
+      { q: "Why is the divisor capped?", a: "It is not — but a zero divisor is undefined and is rejected with a message rather than an exception." },
+      { q: "Is my input uploaded?", a: "No. All arithmetic is local BigInt work." },
+    ],
+    relatedTools: ["gcd-lcm-calculator", "fraction-calculator", "prime-factorization-calculator", "math-worksheet-generator", "multiplication-chart", "percentage-calculator"],
+  },
+
+  "permutation-combination-calculator": {
+    title: "Permutation & Combination Calculator",
+    desc: "Compare permutations and combinations with formulas shown.",
+    icon: "🎲",
+    category: CATEGORIES.utility,
+    seoTitle: "Permutations & Combinations — Free Tool",
+    seoDesc: "Compare permutations and combinations for any n and r, with exact BigInt counts and the formula beside each. Runs in your browser — no upload needed at all.",
+    seoKeywords: [
+      "permutation combination calculator",
+      "npr ncr calculator",
+      "choose k from n calculator",
+      "permutations calculator with formula",
+      "combinations calculator exact",
+      "factorial combination calculator",
+      "how many combinations of 52 cards",
+      "ncr calculator online free",
+      "permutation formula calculator",
+      "count arrangements calculator",
+      "free combinatorics calculator",
+      "combination and permutation tool",
+    ],
+    description:
+      "<p>Enter n and r and get both counts side by side — P(n, r) where order matters and C(n, r) where it does not — with the formula each one came from and n! for context.</p>" +
+      "<p>Both are computed with BigInt, so C(52, 5) is exactly 2598960 and a 30-digit binomial coefficient comes out to the last digit instead of a rounded double. Results longer than thirty digits are shown in scientific notation with the total digit count so the size is still visible.</p>" +
+      "<p>The relation P ÷ C = r! is shown as a final row, which is the quickest way to remember why permutations are always the larger number. Values of r above n are rejected with an explanation.</p>",
+    howToUse: [
+      { heading: "Enter n", text: "How many items you are choosing from." },
+      { heading: "Enter r", text: "How many you are choosing. It cannot be larger than n." },
+      { heading: "Compare the two counts", text: "P(n, r) counts arrangements, C(n, r) counts selections — the formulas are printed beside them." },
+      { heading: "Check the ratio", text: "P ÷ C equals r!, which is how many ways each selection can be ordered." },
+    ],
+    useCases: [
+      { title: "Card probability", text: "Get C(52, 5) = 2598960 for the number of poker hands." },
+      { title: "Seating arrangements", text: "Count how many ways a group can be arranged in a row." },
+      { title: "Password rules", text: "Compare ordered permutations with unordered combinations for a set of symbols." },
+    ],
+    faq: [
+      { q: "What is the difference between a permutation and a combination?", a: "A permutation counts arrangements where order matters (AB and BA are different); a combination counts selections where it does not (AB and BA are the same). P is always r! times C for the same n and r." },
+      { q: "How large can n be?", a: "1000. Beyond that the factorial has thousands of digits, the exact value stops being meaningful on a screen, and the display switches to scientific notation with a digit count above 30 digits." },
+      { q: "Are the results exact?", a: "Yes — BigInt arithmetic throughout, with the division done at each step for combinations so the intermediate values stay integers." },
+      { q: "Why is r = 0 allowed?", a: "There is exactly one way to choose nothing, so C(n, 0) = 1 and P(n, 0) = 1. That is a genuine convention, not an edge case to hide." },
+      { q: "Is anything uploaded?", a: "No. The calculation is local." },
+    ],
+    relatedTools: ["probability-distribution-calculator", "prime-factorization-calculator", "gcd-lcm-calculator", "math-worksheet-generator", "calculators"],
+  },
+
+  "prime-factorization-calculator": {
+    title: "Prime Factorization Calculator",
+    desc: "Factor any number into primes with a factor tree and check primes.",
+    icon: "🧿",
+    category: CATEGORIES.utility,
+    seoTitle: "Prime Factorization — Free Factorizer",
+    seoDesc: "Factor any number up to 10 to the 12th into primes, with a factor tree, a primality check and the divisor sum. Runs in your browser — no upload needed.",
+    seoKeywords: [
+      "prime factorization calculator",
+      "factor tree calculator",
+      "prime factor finder online",
+      "is it prime calculator",
+      "factorize number online free",
+      "divisors from factorisation",
+      "trial division tool",
+      "prime decomposition calculator",
+      "factor number with steps",
+      "is 104729 prime",
+      "free factor calculator no signup",
+      "prime factorisation solver",
+    ],
+    description:
+      "<p>Enter a number and see it broken into primes — as powers (2³ × 3² × 5) and expanded (2 × 2 × 2 × 3 × 3 × 5) — with a text factor tree, a primality check and the sum of all its divisors derived from the factorisation.</p>" +
+      "<p>Trial division runs by 6k ± 1 after pulling out twos and threes, which is enough to reach √n quickly for anything under 10¹². Numbers above that are refused with an explanation: a prime just below the limit already needs thousands of divisions, and letting the page hang would be worse than saying no.</p>" +
+      "<p>Everything runs in your browser, so a large number you would rather not share stays with you.</p>",
+    howToUse: [
+      { heading: "Enter a whole number", text: "Two or more, below 10¹². 0 and 1 have no prime factorisation and are rejected." },
+      { heading: "Read the power form", text: "The first row is the standard notation with exponents." },
+      { heading: "Check primality", text: "A number that survives trial division to √n is reported as prime, with the factors shown to prove it." },
+      { heading: "Follow the factor tree", text: "The tree row walks down to 1 one division at a time." },
+    ],
+    useCases: [
+      { title: "Simplifying fractions", text: "Get the prime factors, then cancel them against the denominator." },
+      { title: "Checking a claim", text: "Verify whether an advertised 'prime' asset number really is prime." },
+      { title: "Learning the method", text: "See the order the divisions happen in." },
+    ],
+    faq: [
+      { q: "What is the upper limit?", a: "10¹². Above that trial division takes too long to be practical and the tool tells you why rather than hanging. A big prime just below the limit already needs tens of thousands of divisions." },
+      { q: "How do I know the answer is right?", a: "Multiply the factors back — the expanded row lists every factor separately, and the product equals the original number." },
+      { q: "Is a probabilistic prime test used?", a: "No. Because trial division runs to √n by definition, a number with no factors below that is prime — no separate test is needed and none is used." },
+      { q: "Why does 1 give an error?", a: "1 has no prime factorisation: the empty product is a convention this tool does not display, so it asks for a number of 2 or more." },
+      { q: "Is the number uploaded?", a: "No. The factorisation is computed in your browser." },
+    ],
+    relatedTools: ["gcd-lcm-calculator", "scientific-notation-converter", "long-division-calculator", "permutation-combination-calculator", "calculators"],
+  },
+
+  "probability-distribution-calculator": {
+    title: "Probability Distribution Calculator",
+    desc: "Binomial, Poisson and normal probabilities with mean and variance.",
+    icon: "🎯",
+    category: CATEGORIES.utility,
+    seoTitle: "Probability Distribution — Free Calculator",
+    seoDesc: "Binomial, Poisson and normal probabilities with cumulative values, mean, variance and standard deviation. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "probability distribution calculator",
+      "binomial probability calculator",
+      "poisson distribution calculator",
+      "normal distribution calculator",
+      "cumulative probability calculator",
+      "p x = k binomial formula",
+      "mean and variance of binomial",
+      "normal cdf calculator online",
+      "z score from probability",
+      "probability calculator free",
+      "poisson cdf calculator",
+      "distribution mean variance tool",
+    ],
+    description:
+      "<p>Three distributions in one calculator. Binomial: enter n, p and k for the exact probability, both tails, the mean np, the variance np(1−p) and the standard deviation. Poisson: enter λ and k for the same set with mean and variance both equal to λ. Normal: enter μ, σ and x for either tail, the z score and the spread.</p>" +
+      "<p>It also tells you when the normal approximation is not trustworthy — fewer than five expected successes or failures — and refuses a binomial n above 2000 rather than summing slowly and inaccurately. Probabilities are computed in log space so P(X = 500) for n = 1000 stays finite instead of underflowing to zero.</p>" +
+      "<p>The normal CDF uses the Abramowitz and Stegun 7.1.26 erf approximation, accurate to about 1.5e-7, which is stated on the page. Everything runs in your browser with no upload.</p>",
+    howToUse: [
+      { heading: "Pick the distribution", text: "Binomial, Poisson or normal — only that distribution's fields are read." },
+      { heading: "Enter the parameters", text: "n and p, or λ, or μ and σ." },
+      { heading: "Enter k or x", text: "The value whose probability you want." },
+      { heading: "Read both tails", text: "P(X = k), P(X ≤ k) and P(X ≥ k) for the discrete ones; both tails and z for the normal." },
+    ],
+    useCases: [
+      { title: "Coin and dice problems", text: "P(X = 10) for 20 fair coin flips." },
+      { title: "Call arrival models", text: "Poisson probabilities for a queue with an average of three arrivals an hour." },
+      { title: "Test scores", text: "Find the share of a normal distribution above a threshold." },
+    ],
+    faq: [
+      { q: "Why is binomial n capped at 2000?", a: "Above that the direct sum gets slow and the normal approximation is both faster and accurate enough — the page tells you so instead of silently switching methods." },
+      { q: "How accurate is the normal CDF?", a: "The Abramowitz and Stegun 7.1.26 erf approximation is accurate to about 1.5e-7 over the whole range. Results are printed to eight decimals, so the last two digits are the approximation's limit rather than the arithmetic's." },
+      { q: "Does it handle the continuity correction?", a: "No. The probabilities are exact for the discrete distributions and the normal row is for a genuinely continuous variable — mixing the two is a decision you should make deliberately." },
+      { q: "Why does P(X = k) show 0 for big n?", a: "It should not — the log-space computation keeps it finite. If it shows 0 the probability really is below about 1e-308, which is the smallest positive double." },
+      { q: "Is anything uploaded?", a: "No. The computation is local." },
+    ],
+    relatedTools: ["ab-test-significance-calculator", "survey-sample-size-calculator", "permutation-combination-calculator", "standard-deviation-percentile-calculator", "percentage-calculator", "calculators"],
+  },
+
+  "scientific-notation-converter": {
+    title: "Scientific Notation Converter",
+    desc: "Switch between decimals, scientific and E notation both ways.",
+    icon: "🔬",
+    category: CATEGORIES.converter,
+    seoTitle: "Scientific Notation — Free Online Converter",
+    seoDesc: "Convert between plain decimals, scientific notation and E notation in both directions, with the significant digits you choose. No upload, runs in your browser.",
+    seoKeywords: [
+      "scientific notation converter",
+      "decimal to scientific notation",
+      "e notation converter",
+      "standard form calculator",
+      "convert 0.00042 to scientific",
+      "scientific to decimal converter",
+      "exponent notation converter free",
+      "mantissa and exponent calculator",
+      "scientific notation formatter",
+      "convert number to power of ten",
+      "free scientific notation tool",
+      "e notation to decimal",
+    ],
+    description:
+      "<p>Paste a number in any of the three common forms — plain decimal, scientific (6.02 × 10^23) or E notation (6.02e23) — and see it in all of them. You choose how many significant digits to show, and the mantissa and exponent are reported separately.</p>" +
+      "<p>The input is parsed as a string, not through Number(): the pattern is split into mantissa and exponent directly so a long decimal keeps its digits on screen. The precision note tells you when the input has more than the fifteen-odd significant digits a double can actually hold, which is the honest limit of any JavaScript calculator.</p>" +
+      "<p>Everything runs in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Paste the number", text: "Any format works — 0.00042, 4.2 × 10^-4 or 4.2e-4." },
+      { heading: "Set the digit count", text: "One to fifteen significant digits for the output." },
+      { heading: "Read all three forms", text: "Scientific, E notation and plain decimal appear together, with the mantissa and exponent." },
+      { heading: "Check the precision note", text: "It warns when the input has more digits than a double can hold exactly." },
+    ],
+    useCases: [
+      { title: "Lab reports", text: "Convert a measured value into scientific notation with the right number of digits." },
+      { title: "Checking a display", text: "See what 4.2e-4 means as a decimal before trusting it in a spreadsheet." },
+      { title: "Homogeneous code", text: "Turn a long digit string into E notation for a config file." },
+    ],
+    faq: [
+      { q: "What is the difference between scientific and E notation?", a: "They are the same number. 6.02 × 10^23 is the typeset form and 6.02e23 is the plain-text form used in code and calculators." },
+      { q: "Why does it warn about precision?", a: "JavaScript numbers are IEEE doubles with about 15–17 significant digits. A 25-digit input cannot be represented exactly, and the note tells you when you are past that line." },
+      { q: "Does it accept a negative exponent?", a: "Yes — 4.2e-4 and 4.2 × 10^-4 both parse, as does a leading minus sign on the mantissa." },
+      { q: "Can I round to a fixed number of digits?", a: "Yes, the significant digits field controls the mantissa length in the output. The plain decimal row shows what the browser would print." },
+      { q: "Is my number uploaded?", a: "No. Parsing and formatting are local." },
+    ],
+    relatedTools: ["significant-figures-calculator", "chinese-uppercase-number-converter", "fraction-calculator", "radix-converter", "byte-converter", "calculators"],
+  },
+
+  "significant-figures-calculator": {
+    title: "Significant Figures Calculator",
+    desc: "Count significant figures and round a value to N sig figs.",
+    icon: "🔍",
+    category: CATEGORIES.utility,
+    seoTitle: "Significant Figures — Free Sig Fig Counter",
+    seoDesc: "Count significant figures in a value and round it to any number of sig figs, with the trailing-zero rule stated. Runs in your browser — no upload needed.",
+    seoKeywords: [
+      "significant figures calculator",
+      "sig fig counter online",
+      "round to significant figures",
+      "how many significant figures",
+      "sig fig rules calculator",
+      "rounding to sig figs free",
+      "trailing zeros significant",
+      "significant digits checker",
+      "sig fig rounder with steps",
+      "count sig figs in 0.00450",
+      "free sig fig tool",
+      "significant figure counter",
+    ],
+    description:
+      "<p>Type a value and see how many significant figures it has, then round it to any number you like. The input is read as text rather than as a number, because 1.230 and 1.23 are the same number but have four and three significant figures — parsing to a double would throw the difference away.</p>" +
+      "<p>The tool says which rule it applied, since two conventions exist: with a decimal point every digit from the first non-zero onwards counts and trailing zeros are significant; without a decimal point, trailing zeros are not. Rounding works on the digit string so the zeros that carry the precision stay in the answer — 100.0 rounded to four figures is 100.0, not 100.</p>" +
+      "<p>The calculation is local, nothing is uploaded, and measurement uncertainty is a separate question this tool does not attempt.</p>",
+    howToUse: [
+      { heading: "Type the value", text: "As a string, exactly as written — the trailing zeros are the information being counted." },
+      { heading: "Read the count", text: "The number of significant figures and which rule produced it." },
+      { heading: "Choose a target", text: "Round to N significant figures, one to fifteen." },
+      { heading: "Check the rounded value", text: "Trailing zeros are kept, and the count of the result is shown so you can confirm it." },
+    ],
+    useCases: [
+      { title: "Lab reports", text: "Round measurements to the precision your instrument supports." },
+      { title: "Homework", text: "Check a sig-fig answer and see which rule was applied." },
+      { title: "Checking an exam answer", text: "Confirm that 0.00450 has three significant figures, not two or five." },
+    ],
+    faq: [
+      { q: "How are trailing zeros treated?", a: "With a decimal point they count: 1.2300 has five. Without one they do not: 1200 has two. The result row names the rule that was used." },
+      { q: "Why does the tool need a string?", a: "Because 1.230 and 1.23 are indistinguishable as numbers. Only the written form says how many digits were measured." },
+      { q: "Does it handle scientific notation?", a: "Yes. In 1.230e5 the mantissa carries the significant figures, which is why scientific notation is the unambiguous way to write precision." },
+      { q: "Does it assess measurement uncertainty?", a: "No. Sig figs are a bookkeeping convention, not an uncertainty analysis. Propagation of error needs the uncertainties in each input." },
+      { q: "Is my value uploaded?", a: "No. The counting and rounding run in your browser." },
+    ],
+    relatedTools: ["scientific-notation-converter", "fraction-calculator", "standard-deviation-percentile-calculator", "percentage-calculator", "calculators"],
+  },
+
+  "standard-deviation-percentile-calculator": {
+    title: "Standard Deviation & Percentile",
+    desc: "Get mean, standard deviation, quartiles and percentile from data.",
+    icon: "📊",
+    category: CATEGORIES.utility,
+    seoTitle: "Standard Deviation — Free Online Calculator",
+    seoDesc: "Get mean, standard deviation, variance, quartiles and the percentile rank of any value, with sample or population divisor. No upload, in your browser.",
+    seoKeywords: [
+      "standard deviation calculator",
+      "percentile rank calculator",
+      "mean and standard deviation calculator",
+      "sample vs population sd",
+      "quartile calculator online",
+      "variance calculator free",
+      "percentile calculator from data",
+      "z score from mean and sd",
+      "iqr and outlier fences",
+      "statistics calculator free online",
+      "free standard deviation tool",
+      "descriptive statistics calculator",
+    ],
+    description:
+      "<p>Paste a list of numbers and get the full descriptive summary: mean, standard deviation, variance, minimum, the three quartiles, maximum, the interquartile range, the Tukey fences and any outliers. A toggle switches the divisor between n − 1 for a sample and n for a population, and the report names which one was used.</p>" +
+      "<p>Enter a value in the second field and you also get its percentile rank and z score — the percentile is defined as (count below + 0.5 × count equal) / n × 100, which is the convention that matches the quartiles and the box plot on this site.</p>" +
+      "<p>The data stays in your browser and nothing is uploaded. This is for raw observations: grouped data in a frequency table has to be expanded first, and that limitation is stated rather than papered over.</p>",
+    howToUse: [
+      { heading: "Paste your numbers", text: "Separated by commas, spaces or new lines." },
+      { heading: "Choose the divisor", text: "Leave the box unticked for a sample (n − 1). Tick it for a population (n)." },
+      { heading: "Read the summary", text: "Mean, standard deviation, variance, quartiles, fences and outliers." },
+      { heading: "Ask for a percentile", text: "Put a value in the second field to get its percentile rank and z score." },
+    ],
+    useCases: [
+      { title: "Test results", text: "Summarise a class's scores and see where one student sits." },
+      { title: "Quality control", text: "Get the spread of measurements and flag outliers beyond the Tukey fences." },
+      { title: "Before a histogram", text: "Check the quartiles first, then bin the data with the histogram maker." },
+    ],
+    faq: [
+      { q: "Sample or population standard deviation?", a: "Use n − 1 when the numbers are a sample from something larger, and n when they are the whole set. The report always says which divisor it used." },
+      { q: "How is the percentile defined?", a: "(count below + 0.5 × count equal) / n × 100 — the midpoint convention, which is the one that keeps percentiles consistent with the quartiles shown in the same report." },
+      { q: "Do the quartiles match Excel?", a: "Yes, they use linear interpolation between order statistics, the same rule as QUARTILE.INC." },
+      { q: "Can I use grouped data?", a: "No. A frequency table has to be expanded into individual values first; the calculation assumes every row is one observation." },
+      { q: "Is my data uploaded?", a: "No. Everything runs in your browser." },
+    ],
+    relatedTools: ["histogram-maker", "box-plot-maker", "probability-distribution-calculator", "weighted-average-calculator", "linear-regression-calculator", "calculators"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

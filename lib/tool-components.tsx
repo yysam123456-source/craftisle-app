@@ -315,6 +315,18 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "speed-distance-time-calculator": () => import("@/components/tools/SpeedDistanceTimeCalculatorTool"),
   "triangle-calculator": () => import("@/components/tools/TriangleCalculatorTool"),
   "volume-calculator": () => import("@/components/tools/VolumeCalculatorTool"),
+  "chinese-uppercase-number-converter": () => import("@/components/tools/ChineseUppercaseNumberConverterTool"),
+  "equation-editor": () => import("@/components/tools/EquationEditorTool"),
+  "fraction-calculator": () => import("@/components/tools/FractionCalculatorTool"),
+  "gcd-lcm-calculator": () => import("@/components/tools/GcdLcmCalculatorTool"),
+  "latex-to-mathml-converter": () => import("@/components/tools/LatexToMathmlConverterTool"),
+  "long-division-calculator": () => import("@/components/tools/LongDivisionCalculatorTool"),
+  "permutation-combination-calculator": () => import("@/components/tools/PermutationCombinationCalculatorTool"),
+  "prime-factorization-calculator": () => import("@/components/tools/PrimeFactorizationCalculatorTool"),
+  "probability-distribution-calculator": () => import("@/components/tools/ProbabilityDistributionCalculatorTool"),
+  "scientific-notation-converter": () => import("@/components/tools/ScientificNotationConverterTool"),
+  "significant-figures-calculator": () => import("@/components/tools/SignificantFiguresCalculatorTool"),
+  "standard-deviation-percentile-calculator": () => import("@/components/tools/StandardDeviationPercentileCalculatorTool"),
 };
 
 // ---------------------------------------------------------------------------
