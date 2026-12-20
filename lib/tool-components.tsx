@@ -333,6 +333,17 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "multiplication-chart": () => import("@/components/tools/MultiplicationChartTool"),
   "truth-table-generator": () => import("@/components/tools/TruthTableGeneratorTool"),
   "unit-circle": () => import("@/components/tools/UnitCircleTool"),
+  // ==================== InBrowser B3 image (2026-12) ====================
+  "apng-maker": () => import("@/components/tools/ApngMakerTool"),
+  "apng-to-gif-converter": () => import("@/components/tools/ApngToGifConverterTool"),
+  "gif-to-apng-converter": () => import("@/components/tools/GifToApngConverterTool"),
+  "apng-compressor": () => import("@/components/tools/ApngCompressorTool"),
+  "line-animated-sticker-checker": () => import("@/components/tools/LineAnimatedStickerCheckerTool"),
+  "animated-webp-maker": () => import("@/components/tools/AnimatedWebpMakerTool"),
+  "apng-to-animated-webp-converter": () => import("@/components/tools/ApngToAnimatedWebpConverterTool"),
+  "animated-webp-to-apng-converter": () => import("@/components/tools/AnimatedWebpToApngConverterTool"),
+  "animated-webp-to-gif-converter": () => import("@/components/tools/AnimatedWebpToGifConverterTool"),
+  "gif-to-animated-webp-converter": () => import("@/components/tools/GifToAnimatedWebpConverterTool"),
 };
 
 // ---------------------------------------------------------------------------

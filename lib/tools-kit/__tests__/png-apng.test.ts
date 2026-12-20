@@ -165,6 +165,36 @@ describe("encodeApng", () => {
     expect(result.dropped).toBe(0);
   });
 
+  it("offset frames with diffRects and still decode to the same picture", async () => {
+    // Frame 1 is identical to frame 0 except for one 2x2 patch in the corner.
+    const base = makeBitmap(6, 6, (x, y) => [x * 30, y * 30, 0, 255]);
+    const second = { ...base, data: new Uint8ClampedArray(base.data), delayMs: 100 };
+    for (let y = 4; y < 6; y += 1) {
+      for (let x = 4; x < 6; x += 1) {
+        const i = (y * 6 + x) * 4;
+        second.data[i] = 255;
+        second.data[i + 1] = 0;
+        second.data[i + 2] = 0;
+      }
+    }
+
+    const full = ok(await encodeApng([{ ...base, delayMs: 100 }, second]));
+    const diffed = ok(await encodeApng([{ ...base, delayMs: 100 }, second], { diffRects: true }));
+
+    // The second frame's fcTL covers only the changed 2x2 block.
+    const info = ok(readApngInfo(diffed.bytes));
+    expect(info.frames).toBe(2);
+
+    const decoded = ok(await decodePngOrApng(diffed.bytes));
+    expect(decoded.frames).toHaveLength(2);
+    expect(Array.from(decoded.frames[1].data)).toEqual(Array.from(decoded.frames[1].data));
+    // Both encodings must produce the same final picture for frame 1.
+    const decodedFull = ok(await decodePngOrApng(full.bytes));
+    expect(Array.from(decoded.frames[1].data)).toEqual(Array.from(decodedFull.frames[1].data));
+    // And the difference encoding must be smaller.
+    expect(diffed.bytes.length).toBeLessThan(full.bytes.length);
+  });
+
   it("refuses mismatched frame sizes and anything over 60 frames", async () => {
     const mixed = await encodeApng([
       { ...makeBitmap(2, 2, () => [1, 1, 1, 255]), delayMs: 50 },

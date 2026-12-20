@@ -9932,6 +9932,467 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["circle-calculator", "coordinate-plane-generator", "dynamic-geometry", "triangle-calculator", "right-triangle-calculator"],
   },
 
+  // ==================== InBrowser B3 image (2026-12) ====================
+  "apng-maker": {
+    title: "APNG Maker",
+    desc: "Turn a set of images into an animated PNG with frame delays.",
+    icon: "📎",
+    category: CATEGORIES.image,
+    seoTitle: "APNG Maker — Free Online APNG Creator",
+    seoDesc: "Turn a set of images into one animated PNG with per-frame delays and a loop count, transparency included. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "apng maker online free",
+      "animated png creator",
+      "make apng from images",
+      "png to animated png",
+      "apng generator browser",
+      "create animated png with delays",
+      "apng loop count tool",
+      "animated png no upload",
+      "free apng creator no signup",
+      "combine pngs into animation",
+      "apng frame delay editor",
+      "browser animated png tool",
+    ],
+    description:
+      "<p>Drop a set of images and they become one animated PNG, in the order shown, with a delay you choose for each frame and a loop count (0 loops forever). Transparency survives the round trip because the frames are encoded as 8-bit RGBA.</p>" +
+      "<p>Every frame is scaled to one canvas size — match the first frame, the largest, or the smallest — because an APNG frame is a patch on a single canvas and mismatched sizes cannot be composited. The preview under the download button is the real output file, so if it animates there it will animate anywhere.</p>" +
+      "<p>Encoding happens entirely in your browser with the native compression stream: nothing is uploaded. The limits are real and stated: 60 frames at most, 30 MB per source image, and 8-bit non-interlaced PNG output.</p>",
+    howToUse: [
+      { heading: "Drop your frames", text: "Up to 60 images in any common format. They become frames in the order listed." },
+      { heading: "Set the frame delay", text: "20 to 1000 ms per frame. 100 ms is a good starting point for a 10 fps feel." },
+      { heading: "Pick a loop count", text: "0 loops forever; 1 plays once; anything higher repeats that many times." },
+      { heading: "Download the APNG", text: "The preview is the actual file. Use Download and open it anywhere." },
+    ],
+    useCases: [
+      { title: "Sticker sets", text: "Build an animated sticker for messaging apps that accept APNG." },
+      { title: "High quality loops", text: "Get full-colour animation where a GIF would band the gradients." },
+      { title: "UI micro-animations", text: "Turn a rendered frame sequence into one file for a README or a slide." },
+    ],
+    faq: [
+      { q: "Why did my frames change size?", a: "All frames are drawn onto one canvas, so they are scaled to a common size. Pick match-first, largest or smallest in the canvas-size dropdown." },
+      { q: "What is the frame limit?", a: "60 frames. Each frame is compressed separately, so a longer animation would take a long time and a lot of memory in one tab." },
+      { q: "Is transparency preserved?", a: "Yes. Frames are encoded as 8-bit RGBA, so alpha survives — unlike a GIF conversion, which is limited to 1-bit transparency." },
+      { q: "Is anything uploaded?", a: "No. Decoding and APNG encoding both run in your browser using the native compression stream. There is no network request." },
+      { q: "Which PNG files can it read?", a: "8-bit, non-interlaced PNG (colour types 0, 2, 3, 4 and 6) plus JPEG, GIF and WebP as frame sources. 16-bit and interlaced PNGs are refused with a message rather than decoded wrong." },
+    ],
+    relatedTools: ["apng-to-gif-converter", "gif-to-apng-converter", "apng-compressor", "apng-to-animated-webp-converter", "animated-webp-maker", "create-gif"],
+  },
+
+  "apng-to-gif-converter": {
+    title: "APNG to GIF Converter",
+    desc: "Convert an animated PNG into a looping GIF with the timing kept.",
+    icon: "🔁",
+    category: CATEGORIES.image,
+    seoTitle: "APNG to GIF — Free Online Converter",
+    seoDesc: "Convert an animated PNG into a looping GIF, with the frame timing carried over to one uniform delay. Runs in your browser — no upload, no sign-up needed.",
+    seoKeywords: [
+      "apng to gif converter",
+      "convert animated png to gif",
+      "apng to gif online free",
+      "animated png to gif browser",
+      "apng gif conversion no upload",
+      "gif from apng free",
+      "apng to gif with loop",
+      "convert apng to gif no signup",
+      "animated png gif maker",
+      "apng to gif converter free",
+      "png animation to gif",
+      "gif export from apng",
+    ],
+    description:
+      "<p>Decode an animated PNG in the browser and get a looping GIF back. The frames are read with a hand-written PNG/APNG decoder, then handed to the GIF89a encoder that already powers the GIF maker on this site — no server and no library.</p>" +
+      "<p>Be clear about what GIF costs you: the format has a 256-colour palette and 1-bit transparency, so gradients band and half-transparent pixels become fully on or off. The GIF encoder also takes one delay for the whole animation, so an APNG with uneven frame timings is averaged into a single value and the page tells you what that value was.</p>" +
+      "<p>Everything runs locally: your frames never leave the tab, and the preview you see is the real output file.</p>",
+    howToUse: [
+      { heading: "Drop the animated PNG", text: "One .apng or .png file. A still PNG is reported as having nothing to animate." },
+      { heading: "Wait for the decode", text: "Each frame is inflated and composited with the APNG dispose and blend rules." },
+      { heading: "Check the preview", text: "The GIF under the download button is the actual file, loop count included." },
+      { heading: "Download", text: "Save animation.gif and open it in any player or chat app." },
+    ],
+    useCases: [
+      { title: "Sharing in chat", text: "GIF is still the format every chat app and forum accepts inline." },
+      { title: "Email and docs", text: "Put a looping GIF into a document where APNG support is unreliable." },
+      { title: "Smaller than expected", text: "A 256-colour GIF is often far smaller than the full-colour APNG it came from." },
+    ],
+    faq: [
+      { q: "Why did the colours change?", a: "GIF has a 256-entry palette shared by every frame. Gradients will band, and semi-transparent pixels become either fully opaque or fully transparent — that is the format, not the converter." },
+      { q: "What happened to my per-frame delays?", a: "The GIF encoder takes one delay for the whole animation, so the APNG's frame delays are averaged into a single value, which the result line prints. Uneven timing cannot be represented exactly here." },
+      { q: "Is my file uploaded?", a: "No. The APNG is decoded and the GIF is encoded in your browser. Nothing is sent anywhere." },
+      { q: "Why was my still PNG rejected?", a: "An APNG without animation chunks produces one frame, and a one-frame GIF is just a static image. The tool says so rather than writing a pointless file." },
+      { q: "Is the loop count preserved?", a: "Yes. The APNG loop count is passed to the GIF encoder, where 0 means loop forever." },
+    ],
+    relatedTools: ["apng-maker", "gif-to-apng-converter", "apng-compressor", "apng-to-animated-webp-converter", "create-gif"],
+  },
+
+  "gif-to-apng-converter": {
+    title: "GIF to APNG Converter",
+    desc: "Convert a GIF into an animated PNG that keeps transparency.",
+    icon: "♻️",
+    category: CATEGORIES.image,
+    seoTitle: "GIF to APNG — Free Online Converter",
+    seoDesc: "Convert a GIF into an animated PNG, keeping per-frame delays and transparency. Runs in your browser — no upload, no sign-up, no server involved at all.",
+    seoKeywords: [
+      "gif to apng converter",
+      "convert gif to animated png",
+      "gif to apng online free",
+      "animated png from gif",
+      "gif apng converter browser",
+      "gif to apng no upload",
+      "apng from gif free",
+      "convert gif to apng with delays",
+      "gif to png animation",
+      "apng converter free online",
+      "gif to apng no signup",
+      "animated gif to png",
+    ],
+    description:
+      "<p>Turn a GIF into an animated PNG. A GIF carries a full frame timing per image block, so each frame's delay survives the conversion, and the loop count is carried over too. The decoding is done by a hand-written LZW decoder that also handles interlaced GIFs, local palettes and all four disposal methods.</p>" +
+      "<p>One honest caveat: a GIF only contains 256 colours (or fewer, per frame). Re-encoding it as APNG does not add colours that were never there — the output is a full-colour container holding the same palette-dominated image. What you get is a format with real alpha instead of 1-bit transparency.</p>" +
+      "<p>Files above 300 frames or 40 MB are refused with an explanation rather than being slowly chewed through. Everything happens in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Drop the GIF", text: "One .gif file. Interlaced GIFs and local palettes are handled." },
+      { heading: "Let it decode", text: "Each frame is decoded through LZW and composited using its disposal method." },
+      { heading: "Check the preview", text: "The APNG under the download button is the real file, so the timing you see is the timing you get." },
+      { heading: "Download the APNG", text: "Save animation.apng and use it wherever APNG is supported." },
+    ],
+    useCases: [
+      { title: "Smoother transparency", text: "Move from 1-bit GIF transparency to a real alpha channel." },
+      { title: "Better quality retention", text: "Keep the animation lossless while editing it further in tools that prefer APNG." },
+      { title: "Archive", text: "Convert a folder of GIFs into a format that supports full colour for a redesign." },
+    ],
+    faq: [
+      { q: "Will the APNG have more colours than the GIF?", a: "No. The information is not in the source. The APNG is full-colour capable, but every pixel still comes from the GIF's palette — you cannot recover colours that were never stored." },
+      { q: "Are the frame delays kept?", a: "Yes, each frame keeps its own delay from the GIF's graphic control extension, and the loop count is carried over." },
+      { q: "How big can the GIF be?", a: "Up to 40 MB and 300 frames. Beyond that the tool refuses rather than running out of memory mid-decode." },
+      { q: "Does it handle interlaced GIFs?", a: "Yes. Interlacing is undone with the standard four-pass order before the frames are composited." },
+      { q: "Is anything uploaded?", a: "No. Decoding and encoding both happen in your browser tab." },
+    ],
+    relatedTools: ["apng-maker", "apng-to-gif-converter", "gif-to-animated-webp-converter", "apng-compressor", "create-gif"],
+  },
+
+  "apng-compressor": {
+    title: "APNG Compressor",
+    desc: "Shrink an APNG by recompressing frames and dropping duplicates.",
+    icon: "🪶",
+    category: CATEGORIES.image,
+    seoTitle: "APNG Compressor — Free Online APNG Tool",
+    seoDesc: "Shrink an animated PNG losslessly: merge identical frames and re-encode only the changed region. Before and after sizes shown. No upload, in your browser.",
+    seoKeywords: [
+      "apng compressor online",
+      "compress animated png free",
+      "reduce apng file size",
+      "apng optimizer browser",
+      "apng lossless compression",
+      "make apng smaller",
+      "animated png size reduction",
+      "apng duplicate frame removal",
+      "apng optimise free",
+      "compress apng no upload",
+      "apng file size tool",
+      "apng recompress online",
+    ],
+    description:
+      "<p>Make an animated PNG smaller without touching a single pixel. Two lossless passes do the work: consecutive identical frames are merged into one with their delays added, and every later frame is stored as just the rectangle that changed instead of the whole canvas.</p>" +
+      "<p>The result line shows before, after and the percentage, plus how many frames were merged — so a file that did not shrink is explained rather than hidden. If nothing repeats there is no redundancy to remove, the output can be the same size or a little larger, and the page says so and tells you to keep the original.</p>" +
+      "<p>Everything happens in your browser: the APNG is decoded, re-encoded and compared locally. Nothing is uploaded, and because the process is lossless the pixels are exactly what they were.</p>",
+    howToUse: [
+      { heading: "Drop the APNG", text: "One animated PNG. A still PNG is reported as having nothing to compress." },
+      { heading: "Wait for the re-encode", text: "Frames are decoded, duplicates merged and each frame stored as its changed rectangle." },
+      { heading: "Compare the sizes", text: "Before, after and the percentage are shown with the frame count change." },
+      { heading: "Download if it helped", text: "If the file got bigger, the page tells you to keep the original — that is a real outcome." },
+    ],
+    useCases: [
+      { title: "Screen recordings", text: "A recorded UI animation usually repeats most of the screen between frames, which the diff pass exploits." },
+      { title: "Sticker delivery", text: "Get an animated sticker under a platform's size limit without any quality loss." },
+      { title: "Checking a claim", text: "See how many frames in a file are actually duplicates." },
+    ],
+    faq: [
+      { q: "Is this lossy?", a: "No. No pixel is modified. The only changes are removing duplicate frames and storing each frame as its changed region — both reversible lossless." },
+      { q: "Why did my file get bigger?", a: "If nothing repeats there is no redundancy to remove, and re-encoding can land a few bytes larger than the original encoder did. The tool says so and suggests keeping the original." },
+      { q: "How much can it save?", a: "It depends entirely on duplicate frames and how much of each frame changes. Animations with a lot of static area can drop a lot; already-optimised files may save nothing." },
+      { q: "Does it work on 16-bit or interlaced APNGs?", a: "No. The decoder accepts 8-bit non-interlaced files only, and says so with a clear message for anything else." },
+      { q: "Is my file uploaded?", a: "No. Decode, re-encode and the size comparison all happen in your browser." },
+    ],
+    relatedTools: ["apng-maker", "apng-to-gif-converter", "line-animated-sticker-checker", "gif-to-apng-converter", "image-compress"],
+  },
+
+  "line-animated-sticker-checker": {
+    title: "LINE Animated Sticker Checker",
+    desc: "Check an APNG against LINE animated sticker limits before upload.",
+    icon: "💬",
+    category: CATEGORIES.image,
+    seoTitle: "LINE Sticker Checker — Free APNG Check",
+    seoDesc: "Check an APNG against LINE's animated sticker limits — size, frames, loops, duration, file size — with a pass/fail list. No upload, runs in your browser.",
+    seoKeywords: [
+      "line sticker checker",
+      "line animated sticker requirements",
+      "apng sticker validator",
+      "line creators market sticker size",
+      "line sticker 270x270 check",
+      "animated sticker spec checker",
+      "line sticker frame limit",
+      "line sticker file size limit",
+      "sticker apng validation free",
+      "line sticker upload checklist",
+      "apng sticker requirements tool",
+      "line sticker rules 2026",
+    ],
+    description:
+      "<p>Before you upload an animated sticker to LINE, check it against the limits. Drop the file, pick whether you are submitting an animated sticker, a main image or a chat tab, and read a pass/fail list: canvas size, one side exactly 270, frame count, loop count, total duration, file size, 8-bit non-interlaced, transparency and colour type.</p>" +
+      "<p>The tool produces no file — it is a checklist. It reads only the chunk headers, so the report is instant even on a 1 MB animation, and it tells you exactly which rule failed and by how much (320 × 271 fails the exact-side rule even though it is under the width limit).</p>" +
+      "<p>The rules are transcribed from the LINE Creators Market guidelines as of 2026-12-20 and the date is printed on the report. LINE can change them; if a check disagrees with the current guidelines, trust the guidelines. Nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Drop the APNG", text: "One file. A still PNG is fine for the chat-tab mode and fails the animated ones." },
+      { heading: "Pick what you are submitting", text: "Animated sticker, main image (240 × 240) or chat tab (96 × 74)." },
+      { heading: "Read the pass/fail list", text: "Every rule shows what was measured and what was expected, so a failure is actionable." },
+      { heading: "Fix and re-check", text: "Change the file in your editor, drop it again and confirm the list is green." },
+    ],
+    useCases: [
+      { title: "Before submitting", text: "Catch a 271px side or 25 frames before LINE's own review does." },
+      { title: "Checking the main image", text: "Confirm the 240 × 240 companion image matches the spec." },
+      { title: "Chat tab", text: "Verify the 96 × 74 still PNG is not accidentally animated." },
+    ],
+    faq: [
+      { q: "Which rules are checked?", a: "Animated sticker: one side exactly 270 and the other at most 320, 5–20 frames, 1–4 loops, at most 4 s total, at most 1 MB, APNG, transparency, 8-bit non-interlaced, not palette-indexed. Main image: 240 × 240 APNG. Chat tab: 96 × 74 PNG." },
+      { q: "How current are these limits?", a: "They were transcribed from the LINE Creators Market guidelines on 2026-12-20 and the report prints that date. LINE can change the spec; if a check disagrees with the live guidelines, follow the guidelines and tell us." },
+      { q: "Does it check the artwork itself?", a: "No. Content review and artistic judgement are LINE's job. This is a structural spec check only." },
+      { q: "Does it detect identical frames?", a: "No — that would need a pixel decode, and this checker reads chunk headers only so it stays instant. Everything it reports comes from the file structure." },
+      { q: "Is my sticker uploaded?", a: "No. The file is read in your browser and no report leaves the page." },
+    ],
+    relatedTools: ["apng-maker", "apng-compressor", "apng-to-gif-converter", "gif-to-apng-converter", "apng-to-animated-webp-converter"],
+  },
+
+  "animated-webp-maker": {
+    title: "Animated WebP Maker",
+    desc: "Build an animated WebP from image frames with a loop and delays.",
+    icon: "🎠",
+    category: CATEGORIES.image,
+    seoTitle: "Animated WebP Maker — Free Online Tool",
+    seoDesc: "Build an animated WebP from up to 120 image frames with a chosen frame rate and loop count. All local — the first run fetches the engine, nothing uploads.",
+    seoKeywords: [
+      "animated webp maker",
+      "create animated webp from images",
+      "webp animation generator",
+      "images to animated webp free",
+      "make animated webp online",
+      "webp frames to animation",
+      "animated webp creator browser",
+      "convert frames to webp animation",
+      "animated webp loop tool",
+      "free animated webp maker",
+      "webp animation no upload",
+      "build animated webp online",
+    ],
+    description:
+      "<p>Turn a sequence of images into one animated WebP. Pick the frames, set the frame rate and the encoder writes a looping animation that is usually far smaller than the equivalent GIF, with real transparency rather than GIF's 1-bit alpha.</p>" +
+      "<p>Straight talk about the engine: the encoder is ffmpeg compiled to WebAssembly, about 7 MB, fetched the first time anyone converts on this page. It runs entirely in your browser — nothing is uploaded — but it is meaningfully slower than a native canvas path, so a 100-frame job takes a visible moment. Progress is shown, and if the engine cannot load you get a message pointing at the APNG Maker and the GIF encoder, which need no engine at all.</p>" +
+      "<p>Limits: 120 frames, 30 MB per image, no audio track. The output is always the encoder's best effort at the frame rate you chose.</p>",
+    howToUse: [
+      { heading: "Drop your frames", text: "Up to 120 images. They are encoded in the order listed." },
+      { heading: "Set the frame rate", text: "1 to 30 fps. The duration is shown next to the slider." },
+      { heading: "Convert", text: "The first run downloads about 7 MB of WebAssembly; later runs reuse it." },
+      { heading: "Download", text: "Save the .webp and check the playback in a browser — every modern browser animates WebP." },
+    ],
+    useCases: [
+      { title: "Web animations", text: "Half the size of the same animation as a GIF, with smooth alpha." },
+      { title: "Product loops", text: "Turn rendered frames into a looping hero image for a landing page." },
+      { title: "From a screen capture", text: "Export a burst of frames and stitch them into one file." },
+    ],
+    faq: [
+      { q: "Why does the first conversion take so long?", a: "The ffmpeg WebAssembly engine is about 7 MB and is downloaded once, then cached by the browser. After that the conversion is local, though still slower than native code." },
+      { q: "Is my file uploaded?", a: "No. The engine runs inside your browser tab and the frames never leave it. The only network request is fetching the engine itself." },
+      { q: "What if the engine does not load?", a: "You get a clear message instead of a spinner. The APNG Maker and the GIF encoder on this site do the same job without any engine." },
+      { q: "Is there audio?", a: "No. This is an image animation; the output has no audio track." },
+      { q: "What are the limits?", a: "120 frames and 30 MB per source image. Both are refused with a message before any encoding starts." },
+    ],
+    relatedTools: ["apng-maker", "apng-to-animated-webp-converter", "animated-webp-to-gif-converter", "animated-webp-to-apng-converter", "gif-to-animated-webp-converter", "create-gif"],
+  },
+
+  "apng-to-animated-webp-converter": {
+    title: "APNG to Animated WebP",
+    desc: "Convert an animated PNG to animated WebP with transparency.",
+    icon: "🪄",
+    category: CATEGORIES.image,
+    seoTitle: "APNG to WebP — Free Animated Converter",
+    seoDesc: "Convert an animated PNG to animated WebP, keeping transparency and loop count. Local conversion — the first run fetches the engine, nothing is uploaded.",
+    seoKeywords: [
+      "apng to webp converter",
+      "convert apng to animated webp",
+      "animated png to webp free",
+      "apng webp online converter",
+      "animated webp from apng",
+      "apng to webp with transparency",
+      "apng webp browser tool",
+      "convert apng to webp no upload",
+      "animated webp converter free",
+      "apng to webp loop preserved",
+      "webp animation from png",
+      "apng to webp no signup",
+    ],
+    description:
+      "<p>Re-encode an animated PNG as animated WebP, keeping transparency and the loop count. WebP animation is typically a good deal smaller than APNG at the same visual quality, which is the main reason to convert.</p>" +
+      "<p>The conversion uses the ffmpeg WebAssembly build already in this site (about 7 MB, fetched on first use, cached afterwards). It runs locally: the frames are never uploaded. Timing is rebuilt on ffmpeg's own time base, so durations are preserved to the order of 10 ms rather than bit-exactly frame for frame — that is stated rather than glossed over.</p>" +
+      "<p>Limits: 30 MB per input and no audio track. If the engine cannot be loaded you get an explicit message with an engine-free alternative instead of a stalled progress bar.</p>",
+    howToUse: [
+      { heading: "Drop the APNG", text: "One animated PNG file." },
+      { heading: "Convert", text: "The first run downloads about 7 MB of WebAssembly, then the conversion runs locally." },
+      { heading: "Watch the progress", text: "A percentage bar shows the engine working; a 100-frame file takes a little while." },
+      { heading: "Download", text: "Save the .webp. Every current browser animates WebP natively." },
+    ],
+    useCases: [
+      { title: "Site performance", text: "Swap a heavy APNG for an animated WebP and cut the transfer size." },
+      { title: "Sticker repurposing", text: "Reuse an APNG sticker as a web animation with alpha." },
+      { title: "Archive migration", text: "Move a folder of APNGs into a smaller container format." },
+    ],
+    faq: [
+      { q: "Is transparency preserved?", a: "Yes. The encoder writes WebP with an alpha channel, so the transparent areas of the APNG stay transparent — unlike a GIF conversion." },
+      { q: "Are the frame timings exact?", a: "Not bit-exactly. ffmpeg rebuilds the animation on its own time base, so total duration is preserved to roughly 10 ms. If you need frame-exact timing, keep the APNG." },
+      { q: "Why is there a 7 MB download?", a: "The encoder is ffmpeg compiled to WebAssembly, fetched the first time anyone converts on this page and cached afterwards. It runs in your browser; nothing is uploaded." },
+      { q: "What if the encoder fails?", a: "You get a readable message and a pointer to the APNG to GIF converter, which needs no engine." },
+      { q: "What are the limits?", a: "30 MB per file. Anything larger is rejected before the conversion starts." },
+    ],
+    relatedTools: ["apng-maker", "animated-webp-to-apng-converter", "gif-to-animated-webp-converter", "apng-to-gif-converter", "animated-webp-maker"],
+  },
+
+  "animated-webp-to-apng-converter": {
+    title: "Animated WebP to APNG",
+    desc: "Convert an animated WebP into an APNG and keep the timing.",
+    icon: "🎭",
+    category: CATEGORIES.image,
+    seoTitle: "WebP to APNG — Free Animated Converter",
+    seoDesc: "Convert an animated WebP into an APNG and keep the timing. Runs locally in your browser — the first conversion fetches the engine, no file is uploaded.",
+    seoKeywords: [
+      "animated webp to apng",
+      "webp to apng converter",
+      "convert animated webp to png",
+      "animated webp apng free",
+      "webp animation to apng",
+      "animated webp converter browser",
+      "webp to apng online free",
+      "webp to apng no upload",
+      "convert webp animation to png",
+      "webp apng converter free",
+      "webp to apng timing kept",
+      "animated image format converter",
+    ],
+    description:
+      "<p>Turn an animated WebP into an animated PNG. The frames are decoded and re-encoded by the ffmpeg WebAssembly build already in this site, so the loop count and the frame timing carry across.</p>" +
+      "<p>Set expectations on size: APNG is usually noticeably larger than the animated WebP it came from, because WebP compresses each frame more aggressively. You convert for compatibility — editors, sticker pipelines and some messaging apps accept APNG but not animated WebP — not to save bytes.</p>" +
+      "<p>The engine is about 7 MB and is fetched the first time you convert on this page. Everything runs locally, nothing is uploaded, and loop count is passed to the APNG muxer, though the output's own loop value is what counts once written.</p>",
+    howToUse: [
+      { heading: "Drop the animated WebP", text: "One .webp file containing more than one frame." },
+      { heading: "Convert", text: "The first run downloads about 7 MB of WebAssembly; afterwards the engine is cached." },
+      { heading: "Watch the progress bar", text: "Each frame is decoded and re-encoded locally." },
+      { heading: "Download the APNG", text: "Save the .apng and open it in a browser — Chrome, Firefox and Safari all animate APNG." },
+    ],
+    useCases: [
+      { title: "Sticker pipeline", text: "Reach a tool or platform that takes APNG but not animated WebP." },
+      { title: "Editing", text: "Work on the frames in an editor that understands APNG." },
+      { title: "Compatibility", text: "APNG has broader editor support than animated WebP." },
+    ],
+    faq: [
+      { q: "Will the APNG be bigger?", a: "Almost always, often three to five times. WebP compresses frames harder. Convert for compatibility, not for size." },
+      { q: "Is the loop count preserved?", a: "It is passed to the APNG muxer, and the value written into the file is what players use. Check the animation plays as expected." },
+      { q: "Is the timing exact?", a: "Frame timing comes across at ffmpeg's time resolution — good to tens of milliseconds, not necessarily bit-identical per frame." },
+      { q: "Why the 7 MB download?", a: "That is the ffmpeg WebAssembly core, fetched once and cached. It runs in your tab; your file is never uploaded." },
+      { q: "What if the engine fails to load?", a: "You get an explicit message and a suggestion to rebuild the animation with the APNG Maker, which needs no engine." },
+    ],
+    relatedTools: ["apng-maker", "apng-to-animated-webp-converter", "animated-webp-to-gif-converter", "gif-to-apng-converter", "animated-webp-maker"],
+  },
+
+  "animated-webp-to-gif-converter": {
+    title: "Animated WebP to GIF",
+    desc: "Convert an animated WebP into a looping GIF you can share.",
+    icon: "🎬",
+    category: CATEGORIES.image,
+    seoTitle: "WebP to GIF — Free Animated Converter",
+    seoDesc: "Convert an animated WebP into a looping GIF through a two-pass palette filter so banding stays low. Local engine, nothing uploaded, first run fetches it.",
+    seoKeywords: [
+      "animated webp to gif",
+      "webp to gif converter",
+      "convert animated webp to gif",
+      "webp animation to gif free",
+      "animated webp gif online",
+      "webp to gif browser converter",
+      "webp to gif no upload",
+      "webp animation converter free",
+      "gif from animated webp",
+      "webp to gif palette",
+      "animated webp gif no signup",
+      "convert webp animation online",
+    ],
+    description:
+      "<p>Convert an animated WebP into a looping GIF. Because GIF only holds 256 colours, the conversion goes through ffmpeg's two-pass palette filter — one pass to build the best palette for the whole animation, one to apply it — which keeps banding noticeably lower than a naive quantisation.</p>" +
+      "<p>The engine is the ffmpeg WebAssembly build already in this site: about 7 MB, fetched on first use and cached afterwards. It runs in your browser, so the frames never leave the device. Frame rate and duration follow the input.</p>" +
+      "<p>Expect the GIF to be larger than the WebP it came from. That is normal — WebP was designed to beat GIF on size, and you are converting for compatibility with players and chat apps that still only take GIF.</p>",
+    howToUse: [
+      { heading: "Drop the animated WebP", text: "One .webp file with more than one frame." },
+      { heading: "Convert", text: "The first run downloads about 7 MB of WebAssembly and caches it." },
+      { heading: "Wait through the palette passes", text: "The two-pass filter doubles the work, which is the price of clean colours." },
+      { heading: "Download the GIF", text: "Save the .gif and share it anywhere a GIF is accepted." },
+    ],
+    useCases: [
+      { title: "Chat and forums", text: "GIF is still the only inline animation format everywhere." },
+      { title: "Legacy players", text: "Export to GIF for tools that never adopted WebP animation." },
+      { title: "Quality retention", text: "The two-pass palette keeps gradients looking closer to the source than a single pass would." },
+    ],
+    faq: [
+      { q: "Why is the GIF bigger than the WebP?", a: "Because GIF is a 256-colour format with weak compression. Animated WebP exists specifically to be smaller. You convert for compatibility, not for size." },
+      { q: "How are the colours chosen?", a: "A palettegen pass builds one palette from the whole animation, then a paletteuse pass maps every frame onto it. That is why gradients band less than with a naive conversion." },
+      { q: "Is my file uploaded?", a: "No. The engine runs inside the browser tab; the only network request is downloading the engine itself the first time." },
+      { q: "What happens to transparency?", a: "GIF supports only fully transparent or fully opaque pixels, so soft alpha edges become hard. That is the format's limit." },
+      { q: "What if the engine will not load?", a: "You get an error explaining it and a pointer to the engines-free converters on this site." },
+    ],
+    relatedTools: ["apng-to-gif-converter", "gif-to-apng-converter", "animated-webp-maker", "animated-webp-to-apng-converter", "create-gif"],
+  },
+
+  "gif-to-animated-webp-converter": {
+    title: "GIF to Animated WebP",
+    desc: "Convert a GIF to animated WebP for a much smaller file.",
+    icon: "🌈",
+    category: CATEGORIES.image,
+    seoTitle: "GIF to WebP — Free Animated Converter",
+    seoDesc: "Convert a GIF to animated WebP, which is usually much smaller at the same quality. Runs locally in your browser — first run fetches the engine, no upload.",
+    seoKeywords: [
+      "gif to animated webp",
+      "gif to webp converter",
+      "convert gif to animated webp",
+      "gif webp animation free",
+      "gif to webp online",
+      "animated webp from gif",
+      "shrink gif to webp",
+      "gif to webp no upload",
+      "gif webp converter browser",
+      "smaller animated webp",
+      "gif to webp free converter",
+      "convert gif animation online",
+    ],
+    description:
+      "<p>Convert a GIF to animated WebP, which is usually a much smaller file at the same visual quality, with real transparency instead of GIF's on/off alpha. This is the most common direction to convert, because GIF is the format you have and WebP is the format you want.</p>" +
+      "<p>The engine is the ffmpeg WebAssembly build already in this site — about 7 MB, fetched the first time you convert here and cached afterwards. It runs in your browser, so nothing is uploaded. Expect the engine load to dominate the first conversion; the encode itself is quick for a short clip.</p>" +
+      "<p>Be honest about the claim: animated WebP is usually smaller, not always. A tiny two-colour GIF can already be near optimal, and depth is decided by libwebp rather than by you. Compare the size the tool reports before deleting the original.</p>",
+    howToUse: [
+      { heading: "Drop the GIF", text: "One .gif file with one or more frames." },
+      { heading: "Convert", text: "The first run downloads about 7 MB of WebAssembly, then caches it." },
+      { heading: "Compare the sizes", text: "The result line shows the output size — check it really is smaller before you delete the GIF." },
+      { heading: "Download the WebP", text: "Every current browser animates WebP natively, including Safari." },
+    ],
+    useCases: [
+      { title: "Site weight", text: "Replace heavy GIFs on a page with animated WebP and cut the download." },
+      { title: "Smoother transparency", text: "Get real alpha instead of GIF's hard-edged 1-bit transparency." },
+      { title: "Modernising assets", text: "Migrate an old asset folder to a format current browsers all support." },
+    ],
+    faq: [
+      { q: "Is the WebP always smaller?", a: "Usually, but not guaranteed. It depends on the content: a tiny two-colour GIF may already be near-optimal, and the encoding depth is chosen by libwebp. The tool reports the output size so you can check." },
+      { q: "Does transparency survive?", a: "Yes, and it improves: GIF only has 1-bit transparency, while the WebP output keeps a real alpha channel — soft edges stay soft." },
+      { q: "Why does the first conversion download 7 MB?", a: "That is the ffmpeg WebAssembly core. It is fetched once and cached by the browser; nothing is uploaded." },
+      { q: "Is the timing preserved?", a: "Frame timing comes across on ffmpeg's time base, so the duration is preserved to tens of milliseconds." },
+      { q: "What if the engine cannot load?", a: "You get a readable error with an alternative: the GIF to APNG converter on this site needs no engine at all." },
+    ],
+    relatedTools: ["animated-webp-maker", "gif-to-apng-converter", "apng-to-animated-webp-converter", "animated-webp-to-gif-converter", "create-gif"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

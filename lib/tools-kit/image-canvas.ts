@@ -42,6 +42,19 @@ export function bitmapToCanvas(bmp: Bitmap): HTMLCanvasElement {
   return canvas;
 }
 
+/** Redraw a bitmap at a new size (used to give every APNG frame one canvas size). */
+export function resizeBitmap(bmp: Bitmap, width: number, height: number): Bitmap {
+  const canvas = createCanvas(Math.max(1, Math.round(width)), Math.max(1, Math.round(height)));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return bmp;
+  const source = bitmapToCanvas(bmp);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  return { width: canvas.width, height: canvas.height, data: new Uint8ClampedArray(image.data) };
+}
+
 /** Read a canvas back into a bitmap. */
 export function bitmapFromCanvas(canvas: HTMLCanvasElement): ToolOutcome<Bitmap> {
   const ctx = canvas.getContext("2d");

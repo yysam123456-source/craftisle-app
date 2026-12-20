@@ -566,6 +566,13 @@ export interface EncodeApngOptions {
   loops?: number;
   /** Merge consecutive identical frames by summing their delays. */
   dedupe?: boolean;
+  /**
+   * Encode only the rectangle that changed since the previous frame. Frames 1+
+   * then carry an fcTL offset/size and blend=source, so everything outside the
+   * rectangle keeps the previous picture. Lossless, and the main reason
+   * apng-compressor usually wins on screen recordings.
+   */
+  diffRects?: boolean;
 }
 
 export interface EncodeApngResult {
@@ -574,6 +581,45 @@ export interface EncodeApngResult {
   /** Frames removed by the dedupe pass. */
   dropped: number;
   totalMs: number;
+}
+
+/** Bounding box of the pixels that differ between two same-size frames. */
+function changedRegion(
+  previous: Bitmap,
+  next: Bitmap
+): { x: number; y: number; w: number; h: number } {
+  let minX = next.width;
+  let minY = next.height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < next.height; y += 1) {
+    for (let x = 0; x < next.width; x += 1) {
+      const i = (y * next.width + x) * 4;
+      if (
+        previous.data[i] !== next.data[i] ||
+        previous.data[i + 1] !== next.data[i + 1] ||
+        previous.data[i + 2] !== next.data[i + 2] ||
+        previous.data[i + 3] !== next.data[i + 3]
+      ) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return { x: 0, y: 0, w: 0, h: 0 };
+  return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+}
+
+/** Copy a sub-rectangle out of a bitmap. */
+function cropBitmap(bmp: Bitmap, x: number, y: number, w: number, h: number): Bitmap {
+  const data = new Uint8ClampedArray(w * h * 4);
+  for (let row = 0; row < h; row += 1) {
+    const sourceStart = ((y + row) * bmp.width + x) * 4;
+    data.set(bmp.data.subarray(sourceStart, sourceStart + w * 4), row * w * 4);
+  }
+  return { width: w, height: h, data };
 }
 
 function framesEqual(a: Bitmap, b: Bitmap): boolean {
@@ -626,14 +672,27 @@ export async function encodeApng(
   let sequence = 0;
   for (let index = 0; index < working.length; index += 1) {
     const frame = working[index];
+    const previous = index > 0 ? working[index - 1] : null;
+    const region =
+      options.diffRects && previous ? changedRegion(previous, frame) : { x: 0, y: 0, w: width, h: height };
+
+    if (region.w === 0 || region.h === 0) {
+      // Nothing changed (only possible when dedupe is off): a 1x1 copy keeps the
+      // delay while adding almost no bytes.
+      region.x = 0;
+      region.y = 0;
+      region.w = 1;
+      region.h = 1;
+    }
+
     const fctl = new Uint8Array(26);
     const view = new DataView(fctl.buffer);
     view.setUint32(0, sequence);
     sequence += 1;
-    view.setUint32(4, 0); // x
-    view.setUint32(8, 0); // y
-    view.setUint32(12, width);
-    view.setUint32(16, height);
+    view.setUint32(4, region.x);
+    view.setUint32(8, region.y);
+    view.setUint32(12, region.w);
+    view.setUint32(16, region.h);
     // delay as 1/1000 s so that 33 ms stays 33 ms
     view.setUint16(20, Math.max(0, Math.min(65535, frame.delayMs)));
     view.setUint16(22, 1000);
@@ -641,7 +700,11 @@ export async function encodeApng(
     fctl[25] = 0; // blend: source
     parts.push(chunk("fcTL", fctl));
 
-    const compressed = await deflate(toScanlines(frame));
+    const patch =
+      region.w === width && region.h === height && region.x === 0 && region.y === 0
+        ? frame
+        : cropBitmap(frame, region.x, region.y, region.w, region.h);
+    const compressed = await deflate(toScanlines(patch));
     if (index === 0) {
       parts.push(chunk("IDAT", compressed));
     } else {
