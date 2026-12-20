@@ -35,7 +35,12 @@ export const LINE_RULES = {
       maxBytes: 1024 * 1024,
       requireAlpha: true,
     },
-    /** Main / tab image: a still 240x240 PNG. */
+    /**
+     * Main image: 240 x 240, and the checker expects the APNG container here
+     * (that is what LINE's animated-sticker upload takes for the main image —
+     * it is also the one that animates in the store preview). The chat tab
+     * below is the only still PNG in this table.
+     */
     "main": {
       label: "Main image",
       format: "APNG",

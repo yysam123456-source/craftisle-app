@@ -339,6 +339,20 @@ describe("svg-codec: optimizeSvg", () => {
     expect(optimizeSvg("just some text").ok).toBe(false);
     expect(optimizeSvg("").ok).toBe(false);
   });
+
+  it("only claims byte-identical output when it really is", () => {
+    // The tokenizer normalises " />" to "/>", so a no-option run on this input
+    // changes bytes and must not claim otherwise.
+    const normalised = ok(optimizeSvg('<svg viewBox="0 0 10 10"><rect /></svg>'));
+    expect(normalised.changes.join(" ")).not.toContain("byte-identical");
+    expect(normalised.changes.join(" ")).toContain("re-serialised");
+    expect(normalised.svg).toBe('<svg viewBox="0 0 10 10"><rect/></svg>');
+
+    // Already canonical input: the run really is byte-for-byte and says so.
+    const canonical = ok(optimizeSvg('<svg viewBox="0 0 10 10"><rect/></svg>'));
+    expect(canonical.changes.join(" ")).toContain("byte for byte");
+    expect(canonical.after).toBe(canonical.before);
+  });
 });
 
 describe("svg-codec: svgToSprite", () => {
@@ -454,6 +468,17 @@ describe("sticker-rules", () => {
 
     const tab = checkSticker({ ...base, isApng: false, width: 96, height: 74, frames: 1 }, "chat-tab");
     expect(tab.passed).toBe(true);
+  });
+
+  it("main image is an APNG (the comment and the code agree)", () => {
+    // The rule table documents main as APNG, so a still PNG must fail it.
+    expect(LINE_RULES.modes.main.format).toBe("APNG");
+    const stillPng = checkSticker({ ...base, isApng: false, width: 240, height: 240, frames: 1 }, "main");
+    expect(stillPng.passed).toBe(false);
+    expect(stillPng.checks.find((check) => check.id === "format")?.ok).toBe(false);
+
+    // ...and the chat tab is the only mode that wants a still PNG.
+    expect(LINE_RULES.modes["chat-tab"].format).toBe("PNG");
   });
 });
 

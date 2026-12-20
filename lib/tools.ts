@@ -10155,7 +10155,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     ],
     faq: [
       { q: "Which rules are checked?", a: "Animated sticker: one side exactly 270 and the other at most 320, 5–20 frames, 1–4 loops, at most 4 s total, at most 1 MB, APNG, transparency, 8-bit non-interlaced, not palette-indexed. Main image: 240 × 240 APNG. Chat tab: 96 × 74 PNG." },
-      { q: "How current are these limits?", a: "They were transcribed from the LINE Creators Market guidelines on 2026-12-20 and the report prints that date. LINE can change the spec; if a check disagrees with the live guidelines, follow the guidelines and tell us." },
+      { q: "How current are these limits?", a: "They are a local snapshot transcribed from the LINE Creators Market guidelines on 2026-12-20, and the report prints that date. This is not a LINE-certified or LINE-endorsed checker — LINE can change the spec, so treat the report as a checklist and confirm against the live guidelines before you submit." },
       { q: "Does it check the artwork itself?", a: "No. Content review and artistic judgement are LINE's job. This is a structural spec check only." },
       { q: "Does it detect identical frames?", a: "No — that would need a pixel decode, and this checker reads chunk headers only so it stays instant. Everything it reports comes from the file structure." },
       { q: "Is my sticker uploaded?", a: "No. The file is read in your browser and no report leaves the page." },
@@ -10169,7 +10169,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎠",
     category: CATEGORIES.image,
     seoTitle: "Animated WebP Maker — Free Online Tool",
-    seoDesc: "Build an animated WebP from up to 120 image frames with a chosen frame rate and loop count. All local — the first run fetches the engine, nothing uploads.",
+    seoDesc: "Build an animated WebP from up to 120 image frames with a chosen frame rate and loop count. Runs in your browser — the first run fetches the engine, no upload.",
     seoKeywords: [
       "animated webp maker",
       "create animated webp from images",
@@ -10215,7 +10215,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🪄",
     category: CATEGORIES.image,
     seoTitle: "APNG to WebP — Free Animated Converter",
-    seoDesc: "Convert an animated PNG to animated WebP, keeping transparency and loop count. Local conversion — the first run fetches the engine, nothing is uploaded.",
+    seoDesc: "Convert an animated PNG to animated WebP, keeping transparency and loop count. Converted in your browser — the first run fetches the engine, no upload.",
     seoKeywords: [
       "apng to webp converter",
       "convert apng to animated webp",
@@ -10307,7 +10307,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎬",
     category: CATEGORIES.image,
     seoTitle: "WebP to GIF — Free Animated Converter",
-    seoDesc: "Convert an animated WebP into a looping GIF through a two-pass palette filter so banding stays low. Local engine, nothing uploaded, first run fetches it.",
+    seoDesc: "Convert an animated WebP into a looping GIF with a two-pass palette filter that keeps banding low. Runs in your browser — first run loads the engine, no upload.",
     seoKeywords: [
       "animated webp to gif",
       "webp to gif converter",

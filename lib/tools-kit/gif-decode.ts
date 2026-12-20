@@ -285,7 +285,9 @@ export function decodeGif(bytes: Uint8Array): ToolOutcome<DecodedGif> {
   const decoded: DecodedFrame[] = [];
 
   for (const frame of frames) {
-    if (frame.disposal === 2) previous = new Uint8ClampedArray(canvas);
+    // Both "restore to background" (2) and "restore to previous" (3) need a
+    // snapshot taken BEFORE this frame is drawn — 3 used to get an empty one.
+    if (frame.disposal === 2 || frame.disposal === 3) previous = new Uint8ClampedArray(canvas);
 
     for (let y = 0; y < frame.h; y += 1) {
       const cy = frame.y + y;
@@ -314,7 +316,22 @@ export function decodeGif(bytes: Uint8Array): ToolOutcome<DecodedGif> {
     });
 
     if (frame.disposal === 2) {
-      canvas = new Uint8ClampedArray(width * height * 4);
+      // Clear only this frame's rectangle, not the whole screen — the rest of
+      // the canvas belongs to earlier frames and must survive. (Same rule as
+      // APNG dispose_op 1 in png-apng.ts.)
+      for (let y = 0; y < frame.h; y += 1) {
+        const cy = frame.y + y;
+        if (cy < 0 || cy >= height) continue;
+        for (let x = 0; x < frame.w; x += 1) {
+          const cx = frame.x + x;
+          if (cx < 0 || cx >= width) continue;
+          const d = (cy * width + cx) * 4;
+          canvas[d] = 0;
+          canvas[d + 1] = 0;
+          canvas[d + 2] = 0;
+          canvas[d + 3] = 0;
+        }
+      }
     } else if (frame.disposal === 3) {
       canvas = new Uint8ClampedArray(previous);
     }

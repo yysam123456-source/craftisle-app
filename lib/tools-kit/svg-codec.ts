@@ -337,7 +337,16 @@ export function optimizeSvg(source: string, options: OptimizeOptions = {}): Tool
   if (options.removeEmptyAttrs) changes.push("removed attributes with an empty value");
   if (options.collapseWhitespace) changes.push("collapsed insignificant whitespace");
   if (options.removeDefaultXmlns) changes.push("removed the default xmlns (only valid for inline SVG)");
-  if (changes.length === 0) changes.push("no options were enabled, so the output is byte-identical");
+  if (changes.length === 0) {
+    // Never claim "byte-identical" without actually comparing: the tokenizer
+    // normalises self-closing slashes and attribute spacing on the way out, so
+    // a no-option run can still differ from the input.
+    changes.push(
+      svg === src
+        ? "no options were enabled and the re-serialised markup matched the input byte for byte"
+        : "no options were enabled, but the markup was re-serialised (self-closing slashes and whitespace normalised)"
+    );
+  }
   if (bytesSaved < 0) bytesSaved = 0;
 
   return ok({ svg, before: src.length, after: svg.length, changes });
