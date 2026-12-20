@@ -119,7 +119,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-20: 213 → 225. B2 T07：生活/健康/财务 12 条。
 // 2026-12-20: 225 → 237. B2 T08：几何 + 线性代数 12 条。
 // 2026-12-20: 237 → 249. B2 T09：数论 / 记数法 / LaTeX 12 条。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 249);
+// 2026-12-20: 249 → 255. B2 T10：图表 / 几何生成 6 条 —— B2 数学 45 条收口。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 255);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

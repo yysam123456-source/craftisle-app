@@ -327,6 +327,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "scientific-notation-converter": () => import("@/components/tools/ScientificNotationConverterTool"),
   "significant-figures-calculator": () => import("@/components/tools/SignificantFiguresCalculatorTool"),
   "standard-deviation-percentile-calculator": () => import("@/components/tools/StandardDeviationPercentileCalculatorTool"),
+  "coordinate-plane-generator": () => import("@/components/tools/CoordinatePlaneGeneratorTool"),
+  "dynamic-geometry": () => import("@/components/tools/DynamicGeometryTool"),
+  "math-worksheet-generator": () => import("@/components/tools/MathWorksheetGeneratorTool"),
+  "multiplication-chart": () => import("@/components/tools/MultiplicationChartTool"),
+  "truth-table-generator": () => import("@/components/tools/TruthTableGeneratorTool"),
+  "unit-circle": () => import("@/components/tools/UnitCircleTool"),
 };
 
 // ---------------------------------------------------------------------------

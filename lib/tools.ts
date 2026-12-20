@@ -9656,6 +9656,282 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["histogram-maker", "box-plot-maker", "probability-distribution-calculator", "weighted-average-calculator", "linear-regression-calculator", "calculators"],
   },
 
+  "coordinate-plane-generator": {
+    title: "Coordinate Plane Generator",
+    desc: "Generate a printable coordinate grid with axes and numbered ticks.",
+    icon: "🗺️",
+    category: CATEGORIES.generator,
+    seoTitle: "Coordinate Plane — Free Printable Grid",
+    seoDesc: "Generate a printable coordinate grid with your own range, grid step, axes and numbered ticks, plus optional plotted points. No upload, in your browser.",
+    seoKeywords: [
+      "coordinate plane generator",
+      "printable coordinate grid",
+      "blank graph paper generator",
+      "cartesian plane printable",
+      "numbered coordinate grid pdf",
+      "xy axis printable free",
+      "graph paper with axes",
+      "coordinate grid maker online",
+      "printable maths grid",
+      "free coordinate plane template",
+      "plot points on a grid",
+      "cartesian grid generator",
+    ],
+    description:
+      "<p>Choose a range for x and y, a grid step, and whether you want the grid lines — then download or print a coordinate plane with numbered ticks and labelled axes. You can also list points to plot, with optional labels.</p>" +
+      "<p>The step has to divide the range evenly, and the tool refuses when it does not: the grid would stop short of the edge and every reading would be off by a constant. It also refuses more than sixty grid lines, because the labels would overlap and the sheet would be unusable.</p>" +
+      "<p>The output is a self-contained SVG generated in your browser, so it prints at any size and the file has no linked font or image. It draws the grid, the axes and the points you give it — there is no expression parser, so no curves or function plots.</p>",
+    howToUse: [
+      { heading: "Set the ranges", text: "min and max for both axes — negatives are fine and the origin is drawn heavier than the other lines." },
+      { heading: "Choose a grid step", text: "It must divide each range evenly; the tool tells you when it does not." },
+      { heading: "Add points if you want", text: "One per line as x y label. Points outside the range are skipped rather than clamped." },
+      { heading: "Download or print", text: "Download SVG for a reusable file, or Print to send just the grid to the printer." },
+    ],
+    useCases: [
+      { title: "Classroom handouts", text: "Print a −10 to 10 grid with a 1-unit step for plotting practice." },
+      { title: "Graphing equations", text: "Generate a clean plane, then plot the line by hand." },
+      { title: "Showing data points", text: "List the points and get a labelled scatter on the sheet." },
+    ],
+    faq: [
+      { q: "Can it draw a function like y = 2x + 1?", a: "No. This page draws grid, axes and points only — there is no expression engine behind it. Plot the points you want, or use the slope calculator to find the ones on the line." },
+      { q: "Why does it reject my step?", a: "Because the range divided by the step must be a whole number. Otherwise the last grid line stops short of the edge and every reading is offset." },
+      { q: "What size paper is it designed for?", a: "The SVG has a viewBox and scales to the page width. The print view strips the site navigation, so the sheet itself goes on the paper." },
+      { q: "Are the points labelled?", a: "Yes if you add a label as the third column. Points outside the range are quietly skipped, so widen the range if one is missing." },
+      { q: "Is anything uploaded?", a: "No. The SVG is generated in your browser." },
+    ],
+    relatedTools: ["number-line-generator", "slope-calculator", "unit-circle", "dynamic-geometry", "math-worksheet-generator", "linear-regression-calculator"],
+  },
+
+  "dynamic-geometry": {
+    title: "Dynamic Geometry",
+    desc: "Build a geometry sketch from points and measure angles and lengths.",
+    icon: "🔺",
+    category: CATEGORIES.utility,
+    seoTitle: "Dynamic Geometry — Free Online Sketchpad",
+    seoDesc: "Build a geometry sketch from labelled points and segments, then read lengths, angles and the enclosed area. No upload, everything runs in your browser.",
+    seoKeywords: [
+      "dynamic geometry online free",
+      "geometry sketchpad browser",
+      "plot points and segments tool",
+      "measure angles from coordinates",
+      "segment length calculator",
+      "polygon area from coordinates",
+      "geometry drawing tool free",
+      "distance between points sketch",
+      "coordinate geometry sketchpad",
+      "free geometry plotter online",
+      "angle between two segments",
+      "shoelace area calculator",
+    ],
+    description:
+      "<p>Type your points — a label and two coordinates per line — connect them with segments and the sketch appears with the measurements worked out beside it: the length of each segment, the angle at every vertex where two segments meet, and the enclosed area when the segments form a closed loop.</p>" +
+      "<p>Everything is typed rather than dragged. That is deliberate: a numerical sketch can be reproduced exactly and shared as text, and it is the reason the tool says plainly that dragging and transformations are not supported here. It also means no GeoGebra or Sketchpad import.</p>" +
+      "<p>Angles come from the angle between the two vectors at a shared vertex, lengths from the coordinate differences and the area from the shoelace formula. Labels must be unique, segments may not join a point to itself, and a sketch holds at most twelve points. The SVG is generated locally and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "List the points", text: "One per line as: label x y, for example A 0 0. Up to twelve points." },
+      { heading: "Connect them", text: "One segment per line with two labels: A B. Labels must match the points above." },
+      { heading: "Read the measurements", text: "Segment lengths, every vertex angle and — if the loop closes — the enclosed area." },
+      { heading: "Download or print", text: "Download the sketch as SVG, or Print to send just the figure to the printer." },
+    ],
+    useCases: [
+      { title: "Checking a construction", text: "Enter the coordinates and confirm the lengths and angles you calculated." },
+      { title: "Polygon area", text: "Close the loop and read the area from the shoelace formula." },
+      { title: "Angle between two edges", text: "See the exact angle at a vertex without reaching for a protractor." },
+    ],
+    faq: [
+      { q: "Can I drag the points?", a: "No. Points are typed or stepped numerically. Dragging would make the sketch unreproducible and needs a pointer-event layer this tool does not have." },
+      { q: "Does it import from GeoGebra?", a: "No. There is no file import of any kind — the sketch is defined by the two text boxes." },
+      { q: "How is the area calculated?", a: "By the shoelace formula over the polygon, but only when the segments form a single closed loop through every point. Otherwise the area row is not shown rather than guessed." },
+      { q: "How many points can I use?", a: "Twelve. That is enough for a labelled classroom figure and keeps the sketch readable." },
+      { q: "Is my sketch uploaded?", a: "No. The SVG and the measurements are produced in your browser." },
+    ],
+    relatedTools: ["coordinate-plane-generator", "unit-circle", "triangle-calculator", "slope-calculator", "math-worksheet-generator"],
+  },
+
+  "math-worksheet-generator": {
+    title: "Math Worksheet Generator",
+    desc: "Make a printable worksheet with an answer key in one go.",
+    icon: "📄",
+    category: CATEGORIES.generator,
+    seoTitle: "Math Worksheet Generator — Free Printable",
+    seoDesc: "Make a printable arithmetic worksheet with your own operator, difficulty, question count and seed, plus an optional answer key. No upload, runs locally.",
+    seoKeywords: [
+      "math worksheet generator",
+      "printable maths worksheets free",
+      "addition worksheet generator",
+      "multiplication drill maker",
+      "arithmetic practice sheet generator",
+      "worksheet with answer key",
+      "random maths questions printable",
+      "times table worksheet maker",
+      "free printable maths drill",
+      "maths worksheet no signup",
+      "generate arithmetic questions",
+      "primary maths worksheet pdf",
+    ],
+    description:
+      "<p>Generate an arithmetic worksheet: pick an operator or a mix, a difficulty, how many questions and how many columns, and decide whether the answer key goes on the same page. The sheet is laid out with a name and date line at the top, ready to print.</p>" +
+      "<p>Reproducibility is the point of the seed field. The questions come from a seeded generator, so the same seed, operator, difficulty and count always produce the same sheet — which means you can print the key once and regenerate the exact paper later. Duplicate questions within a sheet are filtered out.</p>" +
+      "<p>Division questions are built from an exact quotient and divisor so no answer has a remainder, and subtraction never goes negative. It is arithmetic only — no word problems and no diagrams. The sheet is a local SVG and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Pick the operator and difficulty", text: "Addition, subtraction, multiplication, division or a mix of all four." },
+      { heading: "Set the count and columns", text: "Up to 60 questions in up to five columns, which fits an A4 page." },
+      { heading: "Choose a seed", text: "Any text. The same seed with the same settings gives the same questions every time." },
+      { heading: "Print with or without the key", text: "Tick the checkbox to add an answer block at the bottom of the same sheet." },
+    ],
+    useCases: [
+      { title: "Daily drills", text: "Generate a fresh ten-question sheet each morning with a new seed." },
+      { title: "Mixed practice", text: "One sheet covering all four operations at a chosen difficulty." },
+      { title: "Reusable keys", text: "Keep the seed so the answer key you printed still matches." },
+    ],
+    faq: [
+      { q: "Can two sheets be identical?", a: "Yes — that is the feature. The same seed, operator, difficulty and count always produce the same questions." },
+      { q: "Do the answers involve remainders?", a: "No. Division questions are constructed from a divisor and a quotient so every answer is a whole number, and subtraction never dips below zero." },
+      { q: "What difficulty levels do the numbers cover?", a: "Easy stays within 10 for addition and 5 for multiplication, medium within 20 and 10, hard uses two-digit addition and multiplication up to 12." },
+      { q: "Can it make word problems?", a: "No. The generator produces plain arithmetic expressions only — no diagrams, no word problems." },
+      { q: "Is anything uploaded?", a: "No. The worksheet is generated as an SVG in your browser." },
+    ],
+    relatedTools: ["multiplication-chart", "number-line-generator", "coordinate-plane-generator", "long-division-calculator", "handwriting-worksheet", "truth-table-generator"],
+  },
+
+  "multiplication-chart": {
+    title: "Multiplication Chart",
+    desc: "Print a fillable times-table grid and a blank practice version.",
+    icon: "✖️",
+    category: CATEGORIES.generator,
+    seoTitle: "Multiplication Chart — Free Times Table",
+    seoDesc: "Print a fillable times table grid up to 20 x 20, or a blank practice version with the headers kept. Runs in your browser — no upload, no sign-up at all.",
+    seoKeywords: [
+      "multiplication chart printable",
+      "times table grid free",
+      "multiplication table up to 12",
+      "blank times table worksheet",
+      "20x20 multiplication chart",
+      "printable times table pdf",
+      "multiplication grid maker",
+      "free times table chart",
+      "fillable multiplication table",
+      "times table practice sheet",
+      "printable maths chart",
+      "multiplication chart no signup",
+    ],
+    description:
+      "<p>A full times-table grid from 1 to whatever you choose between 2 and 20, with the header row and column shaded so it is easy to follow the rows and columns. Tick the blank option and the headers stay while the products disappear, giving you a fill-in practice sheet.</p>" +
+      "<p>The size is clamped at 20 rather than squeezed: above that the cell text and the grid lines both become unreadable on A4, and the page says the value was clamped instead of silently drawing something illegible. The multiplication sign sits in the top-left corner cell where the two headers meet.</p>" +
+      "<p>The chart is an SVG generated in your browser, so it prints sharply at any size and downloads as one self-contained file. Nothing is uploaded and there is no account.</p>",
+    howToUse: [
+      { heading: "Choose the largest number", text: "Between 2 and 20. Twelve is the usual classroom table." },
+      { heading: "Pick filled or blank", text: "Blank keeps the headers and clears the products for practice." },
+      { heading: "Download or print", text: "Download SVG for reuse, or Print to send only the chart to the printer." },
+      { heading: "Change the size", text: "Regenerate at another size without losing the blank setting." },
+    ],
+    useCases: [
+      { title: "Wall chart", text: "Print a 12 × 12 chart for a classroom or bedroom wall." },
+      { title: "Practice sheets", text: "Print the blank version and have it filled in, then check against the full chart." },
+      { title: "Exam reference", text: "Include a clean grid in a maths paper or revision pack." },
+    ],
+    faq: [
+      { q: "Why does it stop at 20?", a: "Because the cell text stops being legible at A4 beyond that. Larger values are clamped, and the page tells you it happened." },
+      { q: "Is the blank version still usable?", a: "Yes. The header row and column keep their numbers so the structure is obvious, and only the products are removed." },
+      { q: "Can I get a 15×15 chart?", a: "Yes — type 15 in the size box, or any whole number between 2 and 20." },
+      { q: "Does it show the diagonal?", a: "Squares down the diagonal are printed in place like every other cell, so you can see the pattern visually." },
+      { q: "Is anything uploaded?", a: "No. The chart is generated locally." },
+    ],
+    relatedTools: ["math-worksheet-generator", "number-line-generator", "prime-factorization-calculator", "long-division-calculator", "calculators"],
+  },
+
+  "truth-table-generator": {
+    title: "Truth Table Generator",
+    desc: "Build a truth table for a Boolean expression and check tautologies.",
+    icon: "🔀",
+    category: CATEGORIES.generator,
+    seoTitle: "Truth Table Generator — Free Boolean Solver",
+    seoDesc: "Build a truth table for any Boolean expression, up to 8 variables, and see whether it is a tautology, a contradiction or satisfiable. No upload at all.",
+    seoKeywords: [
+      "truth table generator",
+      "boolean expression calculator",
+      "tautology checker online",
+      "logic table maker free",
+      "propositional logic solver",
+      "truth table for p and q",
+      "contradiction checker",
+      "boolean algebra table generator",
+      "symbolic logic truth table",
+      "free truth table tool",
+      "logic expression evaluator",
+      "truth table with 3 variables",
+    ],
+    description:
+      "<p>Type a Boolean expression such as <code>p and (q or not r)</code> and get the full truth table, with the variable list and a classification: tautology, contradiction or merely satisfiable.</p>" +
+      "<p>Both notations work. You can write Unicode symbols (¬ ∧ ∨ ⊕ → ↔) or ASCII (not, and, or, xor, implies, iff, !, ~, &amp;&amp;, ||, -&gt;, &lt;-&gt;), and mixing them is fine. Precedence runs not, then and, then or/xor, then implies, then iff, so brackets are optional but always allowed.</p>" +
+      "<p>The limits are stated on the page rather than discovered by surprise: eight variables at most (256 rows), single-letter variable names, and no quantifiers, predicates or arithmetic comparisons. Everything is evaluated in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Type the expression", text: "For example p and (q or not r), or with symbols: p ∧ (q ∨ ¬r)." },
+      { heading: "Read the table", text: "Every combination in counter order, with T and F in each column." },
+      { heading: "Check the classification", text: "All true means a tautology, all false a contradiction, otherwise satisfiable." },
+      { heading: "Copy or download", text: "The table is plain text, so it copies into a document or an email cleanly." },
+    ],
+    useCases: [
+      { title: "Checking a proof", text: "Confirm that p → q is equivalent to ¬p ∨ q." },
+      { title: "Digital logic", text: "Verify a gate expression before wiring it up." },
+      { title: "Discrete maths homework", text: "Show the full table and whether the statement is a tautology." },
+    ],
+    faq: [
+      { q: "Which operators are supported?", a: "not (¬ ! ~), and (∧ &amp;&amp; &amp;), or (∨ || |), xor (⊕ ^), implies (→ -&gt; =&gt;), iff (↔ &lt;-&gt; &lt;=&gt;). They can be mixed freely." },
+      { q: "How many variables can I use?", a: "Eight, which is 256 rows. The cap exists because the table has to stay readable; the parser refuses a ninth variable with a message." },
+      { q: "Are variables single letters only?", a: "Yes. A run like pq is read as two separate variables, which matches how Boolean algebra is written." },
+      { q: "Can it do arithmetic comparisons?", a: "No. This is propositional logic: quantifiers, predicates and things like x &gt; 2 are outside the grammar and are reported as unexpected tokens." },
+      { q: "Is anything uploaded?", a: "No. The table is computed in your browser." },
+    ],
+    relatedTools: ["math-worksheet-generator", "equation-editor", "multiplication-chart", "long-division-calculator", "markdown"],
+  },
+
+  "unit-circle": {
+    title: "Unit Circle",
+    desc: "Explore the unit circle: pick an angle, read sine and cosine.",
+    icon: "🌀",
+    category: CATEGORIES.generator,
+    seoTitle: "Unit Circle — Free Interactive Trig Tool",
+    seoDesc: "Explore the unit circle: drag the angle slider, see sine, cosine and tangent, the quadrant and a printable diagram. Runs in your browser, with no upload.",
+    seoKeywords: [
+      "unit circle interactive",
+      "unit circle with sine and cosine",
+      "unit circle degrees and radians",
+      "trigonometry circle tool",
+      "sine cosine tangent values",
+      "unit circle printable chart",
+      "angle quadrant calculator",
+      "trig values for any angle",
+      "unit circle diagram free",
+      "sin cos tan of 30 degrees",
+      "unit circle practice tool",
+      "free trigonometry calculator",
+    ],
+    description:
+      "<p>Slide the angle — or type an exact value from −360° to 720° — and the unit circle redraws with the radius, the projections onto both axes and the point on the circle. Beside it you get the sine, cosine and tangent values, the normalised angle and which quadrant it lands in.</p>" +
+      "<p>Angles beyond one full turn are normalised rather than rejected, which is useful for negative angles and for rotations. The tangent is undefined at 90° and every 180° after it; the display shows a dash there instead of an enormous number that looks like a value.</p>" +
+      "<p>The diagram is an SVG generated in your browser, so it downloads and prints at any size. Values are double-precision decimals shown to six places — exact forms such as √3/2 are not produced, which the footnote states.</p>",
+    howToUse: [
+      { heading: "Pick an angle", text: "Drag the slider or type a value. Anything from −360° to 720° works and is normalised for the quadrant report." },
+      { heading: "Switch units", text: "The toggle shows the angle in degrees or radians — the trig values are the same either way." },
+      { heading: "Read the values", text: "cos, sin and tan to six decimals, with a dash where the tangent is undefined." },
+      { heading: "Download or print", text: "Download the SVG as a revision sheet, or Print it for a classroom handout." },
+    ],
+    useCases: [
+      { title: "Revision sheet", text: "Print the circle at 30°, 45° and 60° and compare the values." },
+      { title: "Understanding radians", text: "Switch units to see the same angle two ways." },
+      { title: "Checking a calculation", text: "Confirm the sign of sine and cosine by quadrant." },
+    ],
+    faq: [
+      { q: "Why does the tangent show a dash?", a: "Because tangent is undefined where cosine is zero — at 90° and every 180° after it. Showing a very large number would suggest it is defined." },
+      { q: "Does it give exact values like √3/2?", a: "No. The values are computed numerically and shown to six decimals. If you need exact forms, the equation editor and LaTeX converter are the right tools." },
+      { q: "How are angles over 360° handled?", a: "They are normalised for the quadrant report, so 450° reports as quadrant I at 90°. The trig values follow the normalised angle automatically." },
+      { q: "Can I see the triangle?", a: "The projections from the point to both axes are drawn as dashed lines, which is the reference triangle without the hypotenuse label." },
+      { q: "Is anything uploaded?", a: "No. The diagram and the values are computed in your browser." },
+    ],
+    relatedTools: ["circle-calculator", "coordinate-plane-generator", "dynamic-geometry", "triangle-calculator", "right-triangle-calculator"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {
