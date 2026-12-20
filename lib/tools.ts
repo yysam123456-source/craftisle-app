@@ -8552,6 +8552,558 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["gpa-calculator", "final-grade-calculator", "percentage-calculator", "standard-deviation-percentile-calculator", "sum", "calculators"],
   },
 
+  "area-calculator": {
+    title: "Area Calculator",
+    desc: "Find the area of a rectangle, circle, triangle or trapezoid.",
+    icon: "⬛",
+    category: CATEGORIES.utility,
+    seoTitle: "Area Calculator — Free Geometry Helper",
+    seoDesc: "Find the area of a rectangle, square, triangle, circle, trapezoid, parallelogram, ellipse or sector, with the formula shown. Runs in your browser, no upload.",
+    seoKeywords: [
+      "area calculator online free",
+      "rectangle area calculator",
+      "triangle area calculator",
+      "circle area calculator",
+      "trapezoid area calculator",
+      "parallelogram area formula",
+      "ellipse area calculator",
+      "sector area calculator",
+      "geometry area helper",
+      "find area of shape",
+      "area of a shape calculator",
+      "free geometry calculator",
+    ],
+    description:
+      "<p>One shape picker, eight formulas: rectangle, square, triangle, circle, trapezoid, parallelogram, ellipse and circular sector. Enter the dimensions and get the area with the formula printed next to it, plus perimeter or diagonal where the shape has an obvious one.</p>" +
+      "<p>Triangle area here is ½ × base × height, which is what the fields can express. If you know three sides instead — or two sides and an included angle — the triangle calculator solves the whole triangle and computes the area from that, so both routes give the same answer when the data describes the same triangle.</p>" +
+      "<p>The arithmetic happens in your browser and nothing is uploaded. Units are whatever you type: centimetres in, square centimetres out, and the ellipse perimeter uses Ramanujan's second approximation rather than a rough 2π√((a²+b²)/2).</p>",
+    howToUse: [
+      { heading: "Pick a shape", text: "The shape determines which formula runs — fields the shape does not use are ignored." },
+      { heading: "Enter the dimensions", text: "Base and height, radius, or semi-axes, depending on the shape you chose." },
+      { heading: "Read the area and the formula", text: "Each result row shows the formula it used, so the working is visible." },
+      { heading: "Check extra values", text: "Perimeter, diagonal or arc length appear where they are defined." },
+    ],
+    useCases: [
+      { title: "Flooring and tiling", text: "Get the area of a room or a feature shape before buying material." },
+      { title: "Homework", text: "Check an answer and see the formula it came from." },
+      { title: "Paint and concrete", text: "Work out the area, then pass it to the paint or concrete calculator." },
+    ],
+    faq: [
+      { q: "How is triangle area calculated?", a: "As ½ × base × height. That is all the fields can express; for three sides use the triangle calculator, which uses the cosine rule and ½ab·sin C." },
+      { q: "Why is the ellipse perimeter an approximation?", a: "The exact perimeter is an elliptic integral with no elementary closed form. Ramanujan's second approximation is accurate to better than one part in a million for ordinary eccentricities." },
+      { q: "Which units are used?", a: "Whatever you type. The tool never converts, so centimetres give square centimetres and metres give square metres." },
+      { q: "Can it calculate the area of an irregular shape?", a: "Not directly. Split it into shapes from the list, calculate each and add the results — trapezoids and triangles cover most room shapes." },
+      { q: "Is anything uploaded?", a: "No. The formulas are evaluated in your browser." },
+    ],
+    relatedTools: ["circle-calculator", "volume-calculator", "triangle-calculator", "paint-calculator", "unit-converter", "right-triangle-calculator"],
+  },
+
+  "circle-calculator": {
+    title: "Circle Calculator",
+    desc: "Find radius, diameter, area and circumference from any one value.",
+    icon: "⭕",
+    category: CATEGORIES.utility,
+    seoTitle: "Circle Calculator — Free Area and Radius",
+    seoDesc: "Find radius, diameter, circumference and area from any one of them, with the formula for each step. Runs in your browser — no upload, no sign-up needed.",
+    seoKeywords: [
+      "circle calculator radius diameter",
+      "circumference calculator",
+      "area of a circle calculator",
+      "radius from circumference",
+      "diameter from area calculator",
+      "circle formulas calculator",
+      "find radius from area",
+      "circle circumference to radius",
+      "pi circle calculator free",
+      "circle geometry calculator",
+      "free circle calculator online",
+      "circle measurements tool",
+    ],
+    description:
+      "<p>Fill in any one of radius, diameter, circumference or area and the other three follow. The tool also shows which value you based the answer on, so a typo in the wrong box is obvious rather than hidden.</p>" +
+      "<p>Fill in two fields and it stops with a message asking you to clear one — that is deliberate, because silently preferring one value would hide a mistake. π is the browser's double-precision Math.PI and every result is shown to four decimals.</p>" +
+      "<p>The conversion happens in your browser with no request of any kind. Units are yours: the area is the square of whatever unit you typed, so it pairs naturally with the area calculator and the unit circle for trigonometry.</p>",
+    howToUse: [
+      { heading: "Enter one value", text: "Radius, diameter, circumference or area — only one is needed." },
+      { heading: "Let the rest fill in", text: "The other three appear immediately, each with the formula it came from." },
+      { heading: "Check which value was used", text: "The first row names the input the answer was based on." },
+      { heading: "Change the value", text: "Editing the same field recomputes everything without clearing the others." },
+    ],
+    useCases: [
+      { title: "Sizing a round table", text: "Turn a circumference measurement into a diameter to check it fits." },
+      { title: "Fabric and material", text: "Get the area of a circular piece before cutting." },
+      { title: "Checking coursework", text: "See the formula beside each derived value." },
+    ],
+    faq: [
+      { q: "Why can I only fill one field?", a: "Because the four quantities are linked by fixed formulas — filling two would be over-determined and one of them would have to be ignored. The tool asks you to clear the extra one instead." },
+      { q: "How is the area derived from the circumference?", a: "Radius first: r = C / 2π, then A = πr². Doing it that way keeps the error at one rounding step." },
+      { q: "How accurate are the results?", a: "Double precision internally, four decimals displayed. π is Math.PI rather than 3.14, so the answer matches a spreadsheet." },
+      { q: "Does it handle spheres or cylinders?", a: "Not here — this is a flat circle. The volume calculator covers cylinders, cones, spheres and hemispheres." },
+      { q: "Is my data uploaded?", a: "No, the calculation is local." },
+    ],
+    relatedTools: ["area-calculator", "unit-circle", "volume-calculator", "triangle-calculator", "unit-converter"],
+  },
+
+  "linear-regression-calculator": {
+    title: "Linear Regression Calculator",
+    desc: "Fit a least-squares line to your x/y data and read r squared.",
+    icon: "📈",
+    category: CATEGORIES.utility,
+    seoTitle: "Linear Regression — Free Line of Best Fit",
+    seoDesc: "Fit a least-squares line to x/y pairs and read slope, intercept, r squared and SSE. Runs entirely in your browser — no upload, no sign-up required at all.",
+    seoKeywords: [
+      "linear regression calculator",
+      "least squares line calculator",
+      "r squared calculator",
+      "line of best fit calculator",
+      "simple linear regression online",
+      "slope intercept from data",
+      "regression equation calculator",
+      "sse calculator regression",
+      "correlation coefficient from data",
+      "linear trend calculator free",
+      "fit a line to data points",
+      "free regression tool",
+    ],
+    description:
+      "<p>Paste your x/y pairs — one per line — and get the least-squares line with its slope, intercept, r squared, correlation and residual sum of squares. The fitted equation is written in the usual y = mx + b form at the top of the report.</p>" +
+      "<p>The tool refuses data it cannot fit: fewer than two points, non-numeric rows, or x values that are all identical (a vertical cloud has no slope). You get a sentence explaining which, not a silent NaN. It also reports the sample means and n, which is what you need to reproduce the arithmetic by hand.</p>" +
+      "<p>One independent variable only. Multiple regression, polynomial fits and prediction intervals are out of scope, and r squared alone never proves a relationship — the histogram and box plot tools are next to it for looking at the data first.</p>",
+    howToUse: [
+      { heading: "Paste the pairs", text: "Two numbers per line, x then y, separated by a space or comma." },
+      { heading: "Read the equation", text: "The first line of the report is the fitted line in slope-intercept form." },
+      { heading: "Check the fit", text: "r squared, SSE and SST tell you how much of the variation the line explains." },
+      { heading: "Sanity-check the inputs", text: "n and both means are printed so you can compare against your own spreadsheet." },
+    ],
+    useCases: [
+      { title: "Trend lines", text: "Fit a growth or decay trend to a handful of observations." },
+      { title: "Homework", text: "Check slope, intercept and r² from a statistics exercise." },
+      { title: "Quick forecasting", text: "Get the equation, then predict by substituting a new x." },
+    ],
+    faq: [
+      { q: "Which method is used?", a: "Ordinary least squares for a single predictor: slope = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² and intercept = ȳ − slope·x̄." },
+      { q: "What does r squared mean?", a: "The share of the variation in y explained by the line: 1 − SSE/SST. A value of 0.95 means the line accounts for 95% of the variance, not that the relationship is necessarily causal." },
+      { q: "Can I do multiple regression here?", a: "No. One x column only. Multivariate fitting needs a matrix library or a statistics package; the matrix calculator here handles ordinary matrix arithmetic." },
+      { q: "Why does it reject my data?", a: "Either fewer than two pairs, a row that is not two numbers, or x values that are all the same — that last case gives a vertical line with no defined slope." },
+      { q: "Is my data uploaded?", a: "No. Everything runs in your browser." },
+    ],
+    relatedTools: ["slope-calculator", "matrix-calculator", "standard-deviation-percentile-calculator", "histogram-maker", "box-plot-maker", "coordinate-plane-generator"],
+  },
+
+  "linear-system-solver": {
+    title: "Linear System Solver",
+    desc: "Solve 2x2 or 3x3 linear systems and classify the answer.",
+    icon: "🔠",
+    category: CATEGORIES.utility,
+    seoTitle: "Linear System Solver — Free 2x2 3x3 Solver",
+    seoDesc: "Solve 2x2 or 3x3 linear systems and see whether the answer is unique, impossible or infinite, with the reduced matrix. No upload, runs in your browser.",
+    seoKeywords: [
+      "linear system solver",
+      "2x2 system of equations calculator",
+      "3x3 system solver online",
+      "solve simultaneous equations",
+      "gaussian elimination calculator",
+      "linear equations solver free",
+      "inconsistent system check",
+      "rref calculator 3x3",
+      "system of equations with steps",
+      "determinant of coefficient matrix",
+      "free simultaneous equations tool",
+      "solve ax+by=c calculator",
+    ],
+    description:
+      "<p>Write each equation as a row of coefficients followed by its right-hand side — <code>1 1 | 3</code> — and the solver reduces the augmented matrix with Gauss-Jordan elimination. You get the solution, the determinant of the coefficient matrix and the reduced rows.</p>" +
+      "<p>More useful than the answer is the classification. The tool compares the rank of the coefficient matrix with the rank of the augmented one, so an inconsistent system is reported as having no solution and a dependent system as having infinitely many, with the number of free variables instead of a made-up number.</p>" +
+      "<p>A pivot below 1e-9 counts as zero, which is the tolerance that decides those cases. The solver handles 2 × 2 and 3 × 3 systems and runs in your browser without uploading anything.</p>",
+    howToUse: [
+      { heading: "Pick the system size", text: "2 × 2 or 3 × 3 equations and unknowns." },
+      { heading: "Type each row", text: "Coefficients then the constant, separated by spaces. The vertical bar is optional." },
+      { heading: "Read the classification", text: "Unique, no solution or infinitely many — plus the ranks that decided it." },
+      { heading: "Inspect the reduced rows", text: "The reduced row echelon form is printed so you can follow the elimination." },
+    ],
+    useCases: [
+      { title: "Simultaneous equations", text: "Solve a 2 × 2 system from an algebra exercise and see the working." },
+      { title: "Circuit analysis", text: "Solve the mesh equations for a small resistive network." },
+      { title: "Checking consistency", text: "Find out whether three equations in three unknowns actually agree." },
+    ],
+    faq: [
+      { q: "How does it decide there is no solution?", a: "By rank: if adding the right-hand column raises the rank, the rows contradict each other and there is no solution. The ranks are shown in the result." },
+      { q: "What does 'infinitely many' mean here?", a: "The equations are dependent, so one is a combination of the others. The tool reports how many free variables remain and prints the reduced matrix rather than enumerating the family of solutions." },
+      { q: "Why is the determinant shown?", a: "A non-zero determinant of the coefficient matrix means a unique solution exists. It is the fastest sanity check before looking at the numbers." },
+      { q: "Can it solve 4 × 4?", a: "No. Systems stop at 3 × 3. For matrix arithmetic up to 4 × 4 use the matrix calculator, which handles determinants and inverses." },
+      { q: "Is anything uploaded?", a: "No. The elimination runs in your browser." },
+    ],
+    relatedTools: ["matrix-calculator", "quadratic-equation-solver", "linear-regression-calculator", "scientific-calculator", "calculators"],
+  },
+
+  "matrix-calculator": {
+    title: "Matrix Calculator",
+    desc: "Multiply, transpose, invert and find the determinant of matrices.",
+    icon: "🔢",
+    category: CATEGORIES.utility,
+    seoTitle: "Matrix Calculator — Free Determinant Tool",
+    seoDesc: "Multiply, add, transpose, invert and take the determinant of matrices up to 4x4, with a singular-matrix check. Runs in your browser, no upload needed.",
+    seoKeywords: [
+      "matrix calculator online free",
+      "matrix multiplication calculator",
+      "determinant calculator 4x4",
+      "matrix inverse calculator",
+      "transpose matrix tool",
+      "2x2 matrix calculator",
+      "3x3 matrix determinant",
+      "matrix scalar multiplication",
+      "linear algebra calculator free",
+      "invert 4x4 matrix online",
+      "matrix addition calculator",
+      "free matrix solver browser",
+    ],
+    description:
+      "<p>Seven operations on matrices up to 4 × 4: multiply, add, subtract, scale by a scalar, transpose, determinant and inverse. Type matrix A, put a blank line, type matrix B, then pick the operation.</p>" +
+      "<p>Each operation checks its own requirements rather than assuming them: multiplication reports mismatched inner dimensions, addition requires matching shapes, and determinant and inverse require a square matrix. A matrix whose pivot falls below 1e-9 is reported as singular instead of returning enormous bogus numbers.</p>" +
+      "<p>Gaussian elimination with partial pivoting does the work, and both input matrices are echoed at the bottom of the result so you can check what was actually read. Nothing leaves your browser.</p>",
+    howToUse: [
+      { heading: "Type matrix A", text: "One row per line, entries separated by spaces or commas." },
+      { heading: "Add matrix B if needed", text: "Separate the two matrices with a blank line. Operations on A alone ignore it." },
+      { heading: "Choose an operation", text: "Multiply, add, subtract, scale, transpose, determinant or inverse." },
+      { heading: "Read the result", text: "The result matrix appears with both inputs echoed underneath." },
+    ],
+    useCases: [
+      { title: "Linear algebra homework", text: "Check a 3 × 3 inverse or a 4 × 4 determinant against your own working." },
+      { title: "Transformation checks", text: "Multiply two small matrices to confirm a composition." },
+      { title: "Testing singularity", text: "Find out whether a matrix is invertible before solving a system with it." },
+    ],
+    faq: [
+      { q: "What sizes are supported?", a: "Up to 4 × 4. Above that the elimination cost grows quickly and the input grid becomes hard to read; use a proper linear algebra package." },
+      { q: "Why was my matrix called singular?", a: "Its determinant is zero, or a pivot during elimination fell below 1e-9. Either way there is no inverse, and the tool says so instead of returning unstable numbers." },
+      { q: "How is the determinant computed?", a: "By Gaussian elimination with partial pivoting, multiplying the pivots and flipping the sign for each row swap — far cheaper than the Leibniz expansion for a 4 × 4." },
+      { q: "Can I multiply non-square matrices?", a: "Yes, as long as the inner dimensions match: an m × k times a k × n matrix gives an m × n result. You get a clear message when they do not." },
+      { q: "Is my input uploaded?", a: "No. All arithmetic is local." },
+    ],
+    relatedTools: ["linear-system-solver", "linear-regression-calculator", "coordinate-plane-generator", "scientific-calculator", "calculators"],
+  },
+
+  "quadratic-equation-solver": {
+    title: "Quadratic Equation Solver",
+    desc: "Solve ax² + bx + c = 0 with roots, discriminant and vertex.",
+    icon: "📐",
+    category: CATEGORIES.utility,
+    seoTitle: "Quadratic Equation Solver — Free with Steps",
+    seoDesc: "Solve ax² + bx + c = 0 with the discriminant, real or complex roots, vertex and the working written out. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "quadratic equation solver",
+      "quadratic formula calculator",
+      "discriminant calculator",
+      "complex roots calculator",
+      "solve ax2 bx c 0",
+      "vertex of a parabola calculator",
+      "quadratic equation with steps",
+      "factorised form calculator",
+      "roots of quadratic online",
+      "free quadratic solver no signup",
+      "axis of symmetry calculator",
+      "quadratic equation calculator",
+    ],
+    description:
+      "<p>Enter a, b and c and get the discriminant, the nature of the roots, both roots and the vertex — plus the axis of symmetry and a factored form when the coefficients are integers with real roots.</p>" +
+      "<p>Complex roots are written out explicitly with an i rather than reported as 'no solution', which is what a school calculator often does and what confuses people moving on to complex numbers. A coefficient of a = 0 degrades gracefully to a linear equation instead of dividing by zero.</p>" +
+      "<p>Under the answers, the working is printed step by step: substitute into b² − 4ac, take the square root, then apply the quadratic formula. Everything is computed in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Enter the three coefficients", text: "a, b and c from ax² + bx + c = 0. Use 0 for a missing term." },
+      { heading: "Read the discriminant", text: "Its sign tells you whether the roots are distinct, repeated or complex." },
+      { heading: "Take the roots", text: "Real roots are shown as decimals; complex roots appear as p ± qi." },
+      { heading: "Follow the steps", text: "The footnote walks through the substitution and the quadratic formula with your numbers." },
+    ],
+    useCases: [
+      { title: "Coursework", text: "Check roots and see the working, not just the answer." },
+      { title: "Parabola sketching", text: "Get the vertex and axis of symmetry before drawing the curve." },
+      { title: "Discriminant checks", text: "Decide whether a quadratic has real roots before solving it." },
+    ],
+    faq: [
+      { q: "What if a = 0?", a: "Then it is not a quadratic. The tool says so and solves the resulting linear equation bx + c = 0 instead of dividing by zero." },
+      { q: "How are complex roots shown?", a: "As a pair like 1.5 + 2i and 1.5 − 2i. The imaginary unit is written explicitly so nothing is silently dropped." },
+      { q: "Is the vertex always shown?", a: "Yes — at x = −b/2a, with the y value from substituting back. It exists whether or not the roots are real." },
+      { q: "Why is the factored form sometimes missing?", a: "It is only written when the coefficients are integers and the roots are real; messy irrationals are left in the formula form to avoid a misleading 'nicer' expression." },
+      { q: "Does it solve inequalities?", a: "No. This solves equations only. The sign of the discriminant plus the vertex is usually enough to sketch x², but inequality intervals are not reported." },
+    ],
+    relatedTools: ["slope-calculator", "linear-system-solver", "matrix-calculator", "scientific-calculator", "coordinate-plane-generator"],
+  },
+
+  "ratio-calculator": {
+    title: "Ratio Calculator",
+    desc: "Solve a proportion such as 3:4 = 6:x and simplify ratios.",
+    icon: "➗",
+    category: CATEGORIES.utility,
+    seoTitle: "Ratio Calculator — Free Proportion Solver",
+    seoDesc: "Simplify a two-part ratio or solve A : B = C : x, with the fraction, percentage and share of the total. Runs in your browser — no upload, no sign-up at all.",
+    seoKeywords: [
+      "ratio calculator simplify",
+      "proportion solver calculator",
+      "solve 3:4 = 6:x",
+      "ratio to percentage calculator",
+      "simplify ratio online free",
+      "equivalent ratio calculator",
+      "ratio and proportion calculator",
+      "find x in a proportion",
+      "ratio simplification tool",
+      "ratio to fraction calculator",
+      "free ratio calculator no signup",
+      "proportion cross multiply",
+    ],
+    description:
+      "<p>Two jobs in one: simplify a ratio such as 18 : 24 to 3 : 4, or solve a proportion — A : B = C : x — for the missing value. Each result also shows the ratio as a fraction, as a percentage and as each part's share of the total.</p>" +
+      "<p>Decimals work too. The tool scales both parts to whole numbers before taking the greatest common divisor, so 0.75 : 1 simplifies to 3 : 4 properly. If the numbers need more than six decimal places to become whole, it says the ratio cannot be simplified reliably rather than pretending.</p>" +
+      "<p>The arithmetic runs in your browser and the GCD comes from the same exact integer routine used elsewhere in these tools. If you need a three-part chain such as A : B : C, that is not supported here — split it into pairs.</p>",
+    howToUse: [
+      { heading: "Choose simplify or solve", text: "Simplify works on A and B alone; solve also needs C and returns x." },
+      { heading: "Enter the numbers", text: "Decimals are fine — the tool scales to whole numbers before simplifying." },
+      { heading: "Read the simplified ratio", text: "The divisor used is shown so the simplification is checkable." },
+      { heading: "In solve mode, check x", text: "A check row multiplies both sides to confirm the proportion holds." },
+    ],
+    useCases: [
+      { title: "Recipe adaptation", text: "Keep a 3 : 4 ratio while changing the batch size." },
+      { title: "Scale drawings", text: "Work out a missing dimension from a known ratio." },
+      { title: "Sharing a total", text: "See what percentage of A + B each part represents." },
+    ],
+    faq: [
+      { q: "How is the ratio simplified?", a: "Both parts are scaled to whole numbers, then divided by their greatest common divisor — so 0.75 : 1 becomes 75 : 100, then 3 : 4." },
+      { q: "Can I enter decimals?", a: "Yes, up to six decimal places. Beyond that the pair cannot be scaled to whole numbers reliably and the simplified row says so." },
+      { q: "Does it support three-part ratios like A : B : C?", a: "No. This page works on a pair. Equivalent sharing with three parts can be done by solving two proportions in turn." },
+      { q: "What does the share of the total tell me?", a: "Each part as a percentage of A + B, which is what you need when a recipe says 'divide the mixture in the ratio 2 : 3'." },
+      { q: "Is my input uploaded?", a: "No. The calculation is local." },
+    ],
+    relatedTools: ["fraction-calculator", "percentage-calculator", "recipe-scaler", "speed-distance-time-calculator", "unit-converter"],
+  },
+
+  "right-triangle-calculator": {
+    title: "Right Triangle Calculator",
+    desc: "Solve a right triangle from two sides or a side and an angle.",
+    icon: "📐",
+    category: CATEGORIES.utility,
+    seoTitle: "Right Triangle — Free Online Geometry Tool",
+    seoDesc: "Solve a right triangle from both legs, a leg and the hypotenuse, or a leg and an angle, with area and perimeter. Runs in your browser — no upload needed.",
+    seoKeywords: [
+      "right triangle calculator",
+      "hypotenuse calculator",
+      "pythagorean theorem calculator",
+      "right triangle sides and angles",
+      "sohcahtoa calculator",
+      "leg and angle right triangle",
+      "right angled triangle solver",
+      "find missing side right triangle",
+      "triangle hypotenuse from legs",
+      "area of right triangle calculator",
+      "right triangle trig calculator",
+      "free geometry triangle tool",
+    ],
+    description:
+      "<p>Three ways in: both legs, one leg plus the hypotenuse, or one leg plus an acute angle. You get all three sides, both acute angles, the area and the perimeter.</p>" +
+      "<p>Each mode reads only the fields it needs, so leftover numbers in the other boxes are ignored rather than causing an error. Impossible input is caught too — a 'hypotenuse' shorter than a leg is rejected with a sentence explaining which value must be bigger, instead of returning NaN.</p>" +
+      "<p>The trigonometry uses the browser's double-precision maths with angles in degrees, and results are rounded to four decimals. This page assumes a right angle; for SSS, SAS, ASA, AAS or SSA use the general triangle calculator, and for line work the slope calculator.</p>",
+    howToUse: [
+      { heading: "Choose what you know", text: "Both legs, a leg plus the hypotenuse, or a leg plus an acute angle." },
+      { heading: "Enter two values", text: "Only the fields for that mode are read." },
+      { heading: "Read the full triangle", text: "Three sides, two acute angles, the 90° corner, area and perimeter." },
+      { heading: "Try the other mode", text: "Switch mode to solve from a different pair without clearing the form." },
+    ],
+    useCases: [
+      { title: "Hypotenuse from two legs", text: "The classic 3-4-5 case, or any roof and ramp calculation." },
+      { title: "Checking a set square", text: "Confirm that a measured triangle really has a right angle." },
+      { title: "Trigonometry practice", text: "See the angles that go with a chosen pair of sides." },
+    ],
+    faq: [
+      { q: "Which formula is used?", a: "Pythagoras for the sides (c² = a² + b²) and the usual ratios for the angles: A = atan(a/b) when both legs are known, or asin(a/c) when a leg and the hypotenuse are given." },
+      { q: "Why did it reject my hypotenuse?", a: "The hypotenuse is the longest side. If the number you typed as c is shorter than the leg, the triangle cannot exist and the tool says which value is which." },
+      { q: "Are angles in degrees or radians?", a: "Degrees. The scientific calculator has a degree/radian switch if you need radians." },
+      { q: "Is it accurate?", a: "Double precision internally, four decimals displayed. For a 3-4-5 triangle you get exactly 3, 4, 5 and angles 36.8699° and 53.1301°." },
+      { q: "Is anything uploaded?", a: "No. The calculation is local." },
+    ],
+    relatedTools: ["triangle-calculator", "circle-calculator", "area-calculator", "slope-calculator", "unit-converter", "scientific-calculator"],
+  },
+
+  "slope-calculator": {
+    title: "Slope Calculator",
+    desc: "Get slope, angle, distance and the line equation from two points.",
+    icon: "📉",
+    category: CATEGORIES.utility,
+    seoTitle: "Slope Calculator — Free Two Point Slope",
+    seoDesc: "Get slope, angle, distance, midpoint and the line equation from two points, with a proper answer for vertical lines. No upload, everything in your browser only.",
+    seoKeywords: [
+      "slope calculator two points",
+      "slope formula calculator",
+      "find the slope between points",
+      "line equation from two points",
+      "angle of inclination calculator",
+      "midpoint and distance calculator",
+      "slope intercept form calculator",
+      "point slope form calculator",
+      "undefined slope calculator",
+      "rise over run calculator",
+      "free slope calculator online",
+      "gradient of a line calculator",
+    ],
+    description:
+      "<p>Enter two points and get everything about the line through them: slope, angle of inclination, the distance between the points, the midpoint, the y-intercept and all three standard equation forms — slope-intercept, point-slope and general.</p>" +
+      "<p>Two edge cases are handled honestly. A vertical line has no slope, so the tool reports 'undefined' and gives x = const rather than dividing by zero. Two identical points do not define a line at all, so that is rejected with an explanation.</p>" +
+      "<p>The trigonometry and arithmetic run in your browser and nothing is uploaded. For a best-fit line through many points rather than two, use the linear regression calculator — it uses the same notation so the two agree.</p>",
+    howToUse: [
+      { heading: "Enter both points", text: "x₁ and y₁ for the first, x₂ and y₂ for the second. Negatives are fine." },
+      { heading: "Read the slope and angle", text: "m = (y₂ − y₁)/(x₂ − x₁) and the angle is arctan(m) in degrees." },
+      { heading: "Pick the equation you need", text: "Slope-intercept, point-slope and general forms are all shown." },
+      { heading: "Check the midpoint", text: "Halfway between the points, useful for perpendicular bisectors." },
+    ],
+    useCases: [
+      { title: "Gradient of a ramp", text: "Check that a rise and run stay within an accessibility limit." },
+      { title: "Line equations", text: "Get y = mx + b directly from a graph you are reading." },
+      { title: "Geometry homework", text: "Slope, angle and distance in one place rather than three formulas." },
+    ],
+    faq: [
+      { q: "What happens with a vertical line?", a: "The slope is undefined because the x values are the same and the formula divides by zero. The tool reports that and gives the line as x = const." },
+      { q: "Why two identical points fail?", a: "Any line through a single point will do, so there is no unique answer. The tool asks for two distinct points." },
+      { q: "How is the angle measured?", a: "As the angle of inclination from the positive x-axis, between −90° and 90°: arctan of the slope, in degrees." },
+      { q: "What is the general form?", a: "m·x − y + b = 0, derived from the slope-intercept form so all three equations describe the same line." },
+      { q: "Is my input uploaded?", a: "No. The calculation is local." },
+    ],
+    relatedTools: ["linear-regression-calculator", "right-triangle-calculator", "coordinate-plane-generator", "quadratic-equation-solver", "triangle-calculator"],
+  },
+
+  "speed-distance-time-calculator": {
+    title: "Speed Distance Time Calculator",
+    desc: "Solve for speed, distance or time from the other two values.",
+    icon: "🚗",
+    category: CATEGORIES.utility,
+    seoTitle: "Speed Distance Time — Free Time Calculator",
+    seoDesc: "Solve for speed, distance or time from the other two values, in km/h, mph or m/s and km, miles or metres. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: [
+      "speed distance time calculator",
+      "speed calculator distance and time",
+      "time = distance / speed calculator",
+      "average speed calculator",
+      "mph distance time calculator",
+      "travel time calculator km",
+      "metres per second converter",
+      "how long will the journey take",
+      "miles per hour calculator",
+      "pace calculator km",
+      "free speed calculator online",
+      "distance from speed and time",
+    ],
+    description:
+      "<p>Pick which of the three you are solving for — speed, distance or time — enter the other two and get the answer in the units you chose. Time can be typed as h:mm or as decimal hours, and the result shows both forms so '2:45' and '2.75 hours' are never confused.</p>" +
+      "<p>Units are handled explicitly: km/h, mph or m/s for speed and km, miles or metres for distance, with conversions using 1 mile = 1.609344 km and 1 m/s = 3.6 km/h. The speed is also restated in km/h so a mixed-unit answer is still readable, and a pace row gives the time per unit distance.</p>" +
+      "<p>This is constant-speed arithmetic only: acceleration and stops are not modelled. Everything is calculated in your browser with no upload.</p>",
+    howToUse: [
+      { heading: "Choose what to solve for", text: "Speed, distance or time — only the other two fields are read." },
+      { heading: "Pick the units", text: "Speed and distance units are chosen separately, so mph with kilometres works." },
+      { heading: "Enter time as h:mm or hours", text: "2:45 and 2.75 mean the same thing; both parse." },
+      { heading: "Read the answer and conversions", text: "The answer appears in your units, plus km/h and a pace row." },
+    ],
+    useCases: [
+      { title: "Journey planning", text: "Work out how long a 420 km drive takes at 110 km/h." },
+      { title: "Running pace", text: "Turn a distance and a time into a pace per kilometre." },
+      { title: "Physics homework", text: "Check v = d/t with units carried through." },
+    ],
+    faq: [
+      { q: "Does it account for acceleration?", a: "No. This is constant speed: distance = speed × time. For changing speed you need calculus or a graph." },
+      { q: "How do I type a time?", a: "Either h:mm such as 2:45, or decimal hours such as 2.75. Both parse, and the answer is shown both ways." },
+      { q: "Which mile and which hour?", a: "One mile is 1.609344 km exactly. The time unit is always hours; fractional minutes go in as decimals, so 30 minutes is 0.5." },
+      { q: "Why is the pace row useful?", a: "For running and cycling, minutes per kilometre is easier to hold onto than a speed in km/h. It is the same number with the time divided by the distance." },
+      { q: "Is my data uploaded?", a: "No. The arithmetic happens in your browser." },
+    ],
+    relatedTools: ["fuel-economy-calculator", "ratio-calculator", "unit-converter", "calculators", "time-to-seconds"],
+  },
+
+  "triangle-calculator": {
+    title: "Triangle Calculator",
+    desc: "Solve any triangle from SSS, SAS, ASA or AAS with full steps.",
+    icon: "🔺",
+    category: CATEGORIES.utility,
+    seoTitle: "Triangle Calculator — Free SSS SAS Solver",
+    seoDesc: "Solve any triangle from SSS, SAS, ASA, AAS or SSA with every side, angle, area and perimeter, and both SSA solutions. No upload, runs in your browser.",
+    seoKeywords: [
+      "triangle calculator sss sas",
+      "solve triangle from sides and angles",
+      "law of cosines calculator",
+      "law of sines calculator",
+      "triangle area sss calculator",
+      "ambiguous case ssa calculator",
+      "find missing angle of triangle",
+      "triangle sides and angles solver",
+      "aas asa triangle calculator",
+      "triangle perimeter and area",
+      "free triangle solver online",
+      "oblique triangle calculator",
+    ],
+    description:
+      "<p>Five modes cover the standard congruence patterns: SSS, SAS, ASA, AAS and the ambiguous SSA. You get all three sides, all three angles in degrees, the area and the perimeter.</p>" +
+      "<p>SSA is the reason this page exists rather than a plain cosine-rule calculator. Depending on the values, two different triangles can satisfy the same description — so when that happens both solutions are printed, labelled, instead of one being chosen silently. A side too short to reach the base is reported as no solution, and a violated triangle inequality is caught before any trigonometry runs.</p>" +
+      "<p>SSS and SAS use the law of cosines, the rest the law of sines with the angles summing to 180°, and the area is ½ab·sin C, which avoids the cancellation Heron's formula can suffer. Everything is computed in your browser.</p>",
+    howToUse: [
+      { heading: "Choose the mode", text: "SSS, SAS, ASA, AAS or SSA — whichever matches what you know." },
+      { heading: "Fill in the known values", text: "Sides are opposite the angle with the same letter: side a opposite angle A." },
+      { heading: "Read all the solutions", text: "SSA can return two; both are printed with their sides, angles and areas." },
+      { heading: "Check the area and perimeter", text: "Both are given for each solution so you can compare them." },
+    ],
+    useCases: [
+      { title: "Land measurement", text: "Work out a plot area from two sides and the angle between them." },
+      { title: "Ambiguous case practice", text: "See when SSA gives two triangles and what they look like numerically." },
+      { title: "Checking coursework", text: "Verify all six parts of a triangle you solved by hand." },
+    ],
+    faq: [
+      { q: "Why does SSA give two answers?", a: "Because the side opposite the known angle can swing to either side of the altitude. When b·sin A ≤ a < b the sine rule has two valid supplementary angles for B, and both triangles are real." },
+      { q: "When is there no solution?", a: "When a < b·sin A — the side is too short to reach the base — or when the resulting sine would exceed 1. You get a sentence saying so." },
+      { q: "Why is the area ½ab·sin C?", a: "It works from any pair of sides with the angle between them and avoids the subtraction Heron's formula does, which can lose precision on sliver-thin triangles." },
+      { q: "Are angles in degrees?", a: "Yes, and they are guaranteed to sum to 180° for every solution shown." },
+      { q: "How is it different from the right triangle calculator?", a: "This one handles any triangle. The right triangle page is quicker when you already know one angle is 90° because it only needs two inputs." },
+    ],
+    relatedTools: ["right-triangle-calculator", "area-calculator", "circle-calculator", "slope-calculator", "unit-converter"],
+  },
+
+  "volume-calculator": {
+    title: "Volume Calculator",
+    desc: "Find volumes for a cube, cylinder, cone, sphere and more.",
+    icon: "🧊",
+    category: CATEGORIES.utility,
+    seoTitle: "Volume Calculator — Free Online Volume Tool",
+    seoDesc: "Find the volume of a cube, box, cylinder, cone, sphere, hemisphere, pyramid or triangular prism, with surface area. Runs in your browser, with no upload.",
+    seoKeywords: [
+      "volume calculator online free",
+      "cylinder volume calculator",
+      "sphere volume calculator",
+      "cone volume calculator",
+      "cube volume calculator",
+      "rectangular box volume",
+      "hemisphere volume formula",
+      "pyramid volume calculator",
+      "triangular prism volume",
+      "volume and surface area calculator",
+      "litres from cubic metres",
+      "free geometry volume tool",
+    ],
+    description:
+      "<p>Eight solids in one table: cube, rectangular box, cylinder, cone, sphere, hemisphere, square pyramid and triangular prism. Choose the shape, enter the dimensions and get the volume with the formula beside it, plus surface area where the shape has a simple one.</p>" +
+      "<p>Each shape reads only its own fields, so unused boxes are ignored. Extra rows convert the volume to litres and cubic feet, and both are labelled 'assuming metres were used' because the tool does not convert units for you.</p>" +
+      "<p>This is pure geometry — no density, no material weight. If you need to know how many bags of concrete fill a cylinder, the concrete calculator does the ordering arithmetic on top of the volume. Everything runs in your browser with no upload.</p>",
+    howToUse: [
+      { heading: "Pick a solid", text: "The shape determines which formula runs." },
+      { heading: "Enter its dimensions", text: "Side, radius, base and height as the shape needs." },
+      { heading: "Read volume and surface area", text: "Each row names the formula it used." },
+      { heading: "Check the unit conversions", text: "Litres and cubic feet assume your inputs are metres." },
+    ],
+    useCases: [
+      { title: "Tank capacity", text: "Get the volume of a cylindrical tank, then convert to litres." },
+      { title: "Shipping boxes", text: "Compare a box's volume with a courier's volumetric weight rules." },
+      { title: "Homework", text: "See the formula beside every answer." },
+    ],
+    faq: [
+      { q: "Does it account for material density?", a: "No. Volume only. Multiply by a density yourself if you need mass — concrete, water and steel all differ by a factor of ten or more." },
+      { q: "Why are litres and cubic feet shown?", a: "Because cubic metres are hard to picture. Both conversions assume the dimensions were entered in metres, which is why the rows are labelled that way." },
+      { q: "Which surface area is given?", a: "The total surface area where a simple closed form exists — including the flat base on a hemisphere and the curved surface plus base on a cone." },
+      { q: "Can it handle a cone with an elliptical base?", a: "No. The cone is circular. Use the tapered shapes in a CAD tool if you need an elliptical frustum." },
+      { q: "Is my input uploaded?", a: "No. The formulas are evaluated in your browser." },
+    ],
+    relatedTools: ["area-calculator", "concrete-calculator", "circle-calculator", "unit-converter", "paint-calculator"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

@@ -117,7 +117,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-20: 210 → 213. B2 T06：共享底座（SvgSheetShell + 9 个 math kit）+ 3 条 SVG 试点
 // （box-plot-maker / histogram-maker / number-line-generator）。
 // 2026-12-20: 213 → 225. B2 T07：生活/健康/财务 12 条。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 225);
+// 2026-12-20: 225 → 237. B2 T08：几何 + 线性代数 12 条。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 237);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

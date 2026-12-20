@@ -303,6 +303,18 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "recipe-scaler": () => import("@/components/tools/RecipeScalerTool"),
   "survey-sample-size-calculator": () => import("@/components/tools/SurveySampleSizeCalculatorTool"),
   "weighted-average-calculator": () => import("@/components/tools/WeightedAverageCalculatorTool"),
+  "area-calculator": () => import("@/components/tools/AreaCalculatorTool"),
+  "circle-calculator": () => import("@/components/tools/CircleCalculatorTool"),
+  "linear-regression-calculator": () => import("@/components/tools/LinearRegressionCalculatorTool"),
+  "linear-system-solver": () => import("@/components/tools/LinearSystemSolverTool"),
+  "matrix-calculator": () => import("@/components/tools/MatrixCalculatorTool"),
+  "quadratic-equation-solver": () => import("@/components/tools/QuadraticEquationSolverTool"),
+  "ratio-calculator": () => import("@/components/tools/RatioCalculatorTool"),
+  "right-triangle-calculator": () => import("@/components/tools/RightTriangleCalculatorTool"),
+  "slope-calculator": () => import("@/components/tools/SlopeCalculatorTool"),
+  "speed-distance-time-calculator": () => import("@/components/tools/SpeedDistanceTimeCalculatorTool"),
+  "triangle-calculator": () => import("@/components/tools/TriangleCalculatorTool"),
+  "volume-calculator": () => import("@/components/tools/VolumeCalculatorTool"),
 };
 
 // ---------------------------------------------------------------------------
