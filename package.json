@@ -57,6 +57,7 @@
     "check:giveaways": "node scripts/sync-giveaways.mjs --check",
     "sync:lastmod": "node scripts/sync-content-lastmod.mjs",
     "sync:sources": "node scripts/scrape-sources.mjs",
+    "test": "vitest run",
     "update:alternativeto": "node scripts/generate-alternatives-from-fmhy.mjs",
     "update:awesome-lists": "node scripts/scrape-awesome-lists.mjs",
     "update:fmhy": "node scripts/sync-fmhy.mjs",

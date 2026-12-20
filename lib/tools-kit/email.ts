@@ -68,7 +68,12 @@ const DOMAIN_FIXES: Record<string, string> = {
   "aol.co": "aol.com",
 };
 
-const LOCAL_ATOMS = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+$/;
+/**
+ * Allowed characters in an unquoted local part. Dots are included here because
+ * the dot-atom rules (no leading, trailing or doubled dot) are enforced
+ * separately in `checkLocal` — this regex only guards the character set.
+ */
+const LOCAL_ATOMS = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;
 
 /** Validate the domain part (LDH labels, or a bracketed IP literal). */
 function checkDomain(domain: string): string | null {

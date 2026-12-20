@@ -113,7 +113,8 @@ function parseSrt(source: string): ToolOutcome<Cue[]> {
     if (!timeLine || !timeLine.includes("-->")) continue;
     const [startRaw, endRaw] = timeLine.split("-->");
     const startMs = parseTimestamp(startRaw ?? "");
-    const endMs = parseTimestamp((endRaw ?? "").split(/\s+/)[0] ?? "");
+    // The right-hand side usually starts with a space: trim before splitting.
+    const endMs = parseTimestamp((endRaw ?? "").trim().split(/\s+/)[0] ?? "");
     if (startMs === null || endMs === null) continue;
     const text = lines.slice(cursor + 1).join("\n").trim();
     if (!text) continue;
