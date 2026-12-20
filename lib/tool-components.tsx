@@ -277,6 +277,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "color-converter": () => import("@/components/tools/ColorConverterTool"),
   "px-rem-em-converter": () => import("@/components/tools/PxRemEmConverterTool"),
   "text-encoding-converter": () => import("@/components/tools/TextEncodingConverterTool"),
+  "extract-pdf-tables": () => import("@/components/tools/ExtractPdfTablesTool"),
+  "pdf-to-markdown-converter": () => import("@/components/tools/PdfToMarkdownConverterTool"),
+  "merge-csv-files": () => import("@/components/tools/MergeCsvFilesTool"),
+  "join-csv-files": () => import("@/components/tools/JoinCsvFilesTool"),
+  "json-repair": () => import("@/components/tools/JsonRepairTool"),
 };
 
 // ---------------------------------------------------------------------------

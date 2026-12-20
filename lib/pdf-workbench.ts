@@ -29,6 +29,16 @@ async function getPdfLib() {
 // --- Minimal pdf.js type surface (avoid pulling full types for a dynamic import) ---
 export interface PdfjsTextItem {
   str?: string;
+  /**
+   * pdf.js text-item geometry. Optional because the minimal type surface here
+   * used to only declare `str`; layout heuristics (PDF table extraction and
+   * PDF→Markdown) need x/y and font size. Type-only widening — no runtime
+   * change, pdf.js has always returned these fields.
+   */
+  transform?: number[];
+  width?: number;
+  height?: number;
+  hasEOL?: boolean;
 }
 export interface PdfjsPageLike {
   getViewport(opts: { scale: number }): { width: number; height: number };

@@ -43,6 +43,8 @@ export interface DualTextShellProps {
   hideDownload?: boolean;
   /** Extra content rendered under the output (statistics, candidate list…). */
   footer?: ReactNode | ((output: string) => ReactNode);
+  /** Content derived from the live input (a fix log, diagnostics, counters). */
+  derive?: (input: string) => ReactNode;
 }
 
 export function DualTextShell({
@@ -58,6 +60,7 @@ export function DualTextShell({
   rows = 12,
   hideDownload = false,
   footer,
+  derive,
 }: DualTextShellProps) {
   const [input, setInput] = useState(initialInput);
   const [copied, setCopied] = useState(false);
@@ -195,6 +198,8 @@ export function DualTextShell({
           </p>
         )}
       </div>
+
+      {derive ? <div>{derive(input)}</div> : null}
 
       {footer ? (
         <div>{typeof footer === "function" ? footer(output) : footer}</div>

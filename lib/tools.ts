@@ -5241,7 +5241,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is it really free?", a: "Yes. No account, no watermark, no daily limits. The only limit is your browser's memory for very large files." },
       { q: "Does it work offline?", a: "Yes, after the first visit the app code is cached and the tool keeps working without a network connection." },
     ],
-    relatedTools: ["csv-to-json", "json-to-csv", "csv-to-tsv", "change-csv-separator", "find-incomplete-csv"],
+    relatedTools: ["csv-to-json", "json-to-csv", "csv-to-tsv", "change-csv-separator", "find-incomplete-csv", "merge-csv-files"],
   },
 
   "csv-to-json": {
@@ -6502,7 +6502,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can it remove a PDF password?", a: "No. This workbench has no PDF encryption or decryption — it only reads documents that are already unlocked. Encrypting the file itself is available in File Toolbox." },
       { q: "What about scanned PDFs?", a: "Scanned pages have no text layer, so there is nothing to select as text — they are already images. Redaction still draws over them visually." },
     ],
-    relatedTools: ["pdf-tools", "signature-maker", "pdf-workbench", "image-convert"],
+    relatedTools: ["pdf-tools", "signature-maker", "pdf-workbench", "image-convert", "extract-pdf-tables", "pdf-to-markdown-converter"],
   },
 
   "pdf-tools": {
@@ -7399,6 +7399,236 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Why are spaces %20 in some conversions?", a: "They are not, in this tool: percent-encoding belongs to URL building, not to character encodings. Hex and base64 output never contain percent signs." },
     ],
     relatedTools: ["base64", "text-formatter", "unicode", "url-encode", "byte-converter", "html-escape", "base32"],
+  },
+
+  "extract-pdf-tables": {
+    title: "Extract PDF Tables",
+    desc: "Pull tables out of a PDF and export them as CSV.",
+    icon: "📊",
+    category: CATEGORIES.converter,
+    seoTitle: "Extract PDF Tables — Free PDF to CSV Tool",
+    seoDesc: "Extract tables from a PDF and export them as CSV, previewed page by page. Layout heuristics run here in your browser — no upload, and no sign-up needed.",
+    seoKeywords: [
+      "extract tables from pdf to csv",
+      "pdf table to excel converter",
+      "pdf table extractor online free",
+      "convert pdf table to csv",
+      "pdf table reader no upload",
+      "copy table from pdf online",
+      "pdf to csv table extractor",
+      "extract data from pdf table",
+      "pdf table export free tool",
+      "pdf table preview page by page",
+      "free pdf table converter browser",
+      "pdf tabular data extractor",
+    ],
+    description:
+      "<p>Drop a PDF and this tool reads its text layer, groups the text into lines and columns, and offers you each detected table as a CSV export. You can preview every table first, tick the ones you want, and download them individually or as one combined file.</p>" +
+      "<p>Being straight about how it works: the detection is layout heuristics, not table recognition. Text is clustered into rows by its vertical position, split into cells by horizontal gaps, and aligned into columns. That handles the ordinary exported report or statement very well. Ruled-line boxes with merged cells, nested tables and multi-line cells will come out imperfectly — check the preview before you trust the CSV.</p>" +
+      "<p>Scanned PDFs are handled honestly too: if a page has no text layer at all, the tool tells you it is an image-only document and stops, because there is no OCR here and an empty table would be worse than a clear message.</p>",
+    howToUse: [
+      { heading: "Drop your PDF", text: "Drag the file in or pick it from disk. It stays on this device — the text layer is read with pdf.js and nothing is uploaded." },
+      { heading: "Wait for the page scan", text: "Progress is shown per page. Each page is turned into rows, cells and columns and the candidates appear below." },
+      { heading: "Preview and pick tables", text: "Each candidate shows its page number, dimensions and the first rows. Untick anything that is not a table." },
+      { heading: "Export CSV", text: "Download one table at a time, or export all selected tables into a single CSV file labelled by page." },
+    ],
+    useCases: [
+      { title: "Statements and invoices", text: "Get line items out of a bank statement or invoice into a spreadsheet without retyping." },
+      { title: "Research tables", text: "Pull a results table from a PDF paper into CSV for analysis." },
+      { title: "Report migration", text: "Move tabular data from archived PDFs into a database import." },
+    ],
+    faq: [
+      { q: "Is my PDF uploaded?", a: "No. The file is read with pdf.js inside this browser tab. Nothing is transmitted, which matters for statements and contracts." },
+      { q: "How accurate is the table detection?", a: "It depends on the PDF. Tables exported from Excel or a CMS come out well because their columns line up. Ruled boxes with merged cells, spanning headers and nested tables will be approximate." },
+      { q: "Why do I get an error about a text layer?", a: "A scanned page is an image: there is no text to read. This tool does not run OCR, so it says so instead of handing you an empty table." },
+      { q: "Can I extract a table from just part of the document?", a: "Read the candidate list: one candidate is produced per page that looks tabular, and you choose which ones to export. Pages without a tabular layout produce no candidate." },
+      { q: "What is the file size limit?", a: "100 MB per PDF. Above that the file is rejected before reading, with a message telling you the size and the limit." },
+    ],
+    relatedTools: ["pdf-workbench", "pdf-tools", "csv-studio", "csv-to-json", "merge-csv-files", "join-csv-files", "image-info"],
+  },
+
+  "pdf-to-markdown-converter": {
+    title: "PDF to Markdown",
+    desc: "Convert the text layer of a PDF into clean Markdown.",
+    icon: "📝",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF to Markdown — Free Online Converter",
+    seoDesc: "Convert the text layer of a PDF into clean Markdown with headings, lists and tables. Runs entirely in your browser — free, no upload and no sign-up needed.",
+    seoKeywords: [
+      "pdf to markdown converter",
+      "convert pdf to md online",
+      "pdf to markdown free no upload",
+      "pdf text to markdown",
+      "pdf to md converter browser",
+      "extract markdown from pdf",
+      "pdf headings to markdown",
+      "pdf to markdown with tables",
+      "documentation from pdf online",
+      "pdf to markdown no signup",
+      "convert technical pdf to md",
+      "free pdf markdown converter",
+    ],
+    description:
+      "<p>Turn a PDF into Markdown you can actually edit. Drop the file and the text layer is rebuilt into headings, paragraphs, bullet lists, numbered lists and — where a page looks tabular — pipe tables. A summary tells you how many pages were read and how many headings, list items and tables were produced.</p>" +
+      "<p>Heading levels are inferred from font height relative to the document's median body text: much larger becomes <code>#</code>, then <code>##</code>, then <code>###</code>. Paragraphs are merged when their line gap is small and split when it is wide. That is a good first pass for reports, documentation and exported notes, and it is a heuristic — it does not read the PDF's structure tree, so a document that styles headings with bold instead of a bigger size will come through as plain paragraphs.</p>" +
+      "<p>Scanned documents have no text layer, and this tool says so rather than producing an empty file. Everything runs in your browser — the PDF never leaves the device.</p>",
+    howToUse: [
+      { heading: "Drop your PDF", text: "Pick a PDF up to 100 MB. Reading happens locally with the bundled pdf.js worker." },
+      { heading: "Let it rebuild the text", text: "Progress is shown per page. Each page becomes a block of Markdown, separated by a horizontal rule." },
+      { heading: "Check the structure", text: "The summary lists headings, list items and tables. Look over the heading levels — they come from font size." },
+      { heading: "Copy or download", text: "Copy the Markdown to your clipboard or download it as a .md file ready for your docs folder." },
+    ],
+    useCases: [
+      { title: "Docs migration", text: "Move a PDF spec or manual into a Markdown-based documentation site." },
+      { title: "Note taking", text: "Convert a paper or report into text you can quote and restructure." },
+      { title: "AI-ready text", text: "Get clean Markdown for a knowledge base without uploading the source document." },
+    ],
+    faq: [
+      { q: "Is the PDF uploaded anywhere?", a: "No. The text layer is read with pdf.js inside your browser and converted in memory. The file never leaves the device." },
+      { q: "How are heading levels decided?", a: "By font size relative to the document's median body text: about 1.8× or more becomes #, 1.45× becomes ##, 1.15× becomes ###. It is a heuristic, not a read of the PDF outline." },
+      { q: "What happens to tables?", a: "When a page's text lines up as a table with at least three rows, it is written as a pipe table so the columns survive. Otherwise the page is treated as prose." },
+      { q: "Are images or code blocks preserved?", a: "No. This works from the text layer only, so embedded images are skipped and code blocks are not detected — indentation becomes ordinary text." },
+      { q: "Why is the output empty for my file?", a: "The tool would have refused it: a page with no text layer is a scanned image, and there is no OCR here. You get a message explaining that instead of an empty document." },
+    ],
+    relatedTools: ["pdf-workbench", "markdown", "content-studio", "text-formatter", "pdf-tools", "extract-pdf-tables", "html-formatter"],
+  },
+
+  "merge-csv-files": {
+    title: "Merge CSV Files",
+    desc: "Merge several CSV files by matching their header rows.",
+    icon: "🧷",
+    category: CATEGORIES.converter,
+    seoTitle: "Merge CSV Files — Free Online Merger",
+    seoDesc: "Merge several CSV files into one by matching header names instead of column order. Duplicate and missing columns are reported — no upload, runs in your browser.",
+    seoKeywords: [
+      "merge csv files online free",
+      "combine csv files into one",
+      "append csv files together",
+      "concatenate csv files online",
+      "merge csv by header name",
+      "join multiple csv into one file",
+      "csv merger no upload",
+      "combine csv exports free",
+      "union csv columns online",
+      "merge csv with different column order",
+      "csv append tool browser",
+      "free csv file merger",
+    ],
+    description:
+      "<p>Drop several CSV files and get one combined file back. The important detail is that rows are aligned by <em>header name</em>, not by column position — so when one export has an extra column in the middle, or the columns come out in a different order, the values still land under the right heading instead of silently shifting into the wrong column.</p>" +
+      "<p>Columns that only appear in some files are reported in a warning list, which is usually the real answer to &quot;why is this column empty?&quot; in a merged file. You can also add a <code>__source_file</code> column so each row records which file it came from — handy when merging monthly exports.</p>" +
+      "<p>Parsing is done with the same RFC 4180 parser the CSV Studio tool uses, in your browser: no upload, no account, and a per-file limit of 50 MB with up to 20 files at once.</p>",
+    howToUse: [
+      { heading: "Drop your CSV files", text: "Select or drag up to 20 files. They are read one at a time on this device." },
+      { heading: "Check the header union", text: "The summary lists every column in the output and how many rows were produced from how many files." },
+      { heading: "Read the warnings", text: "Any file missing a column that other files have is named, along with the columns it lacks." },
+      { heading: "Download the merge", text: "Export the combined CSV, optionally with a __source_file column added to every row." },
+    ],
+    useCases: [
+      { title: "Monthly exports", text: "Concatenate twelve monthly CSVs into one annual file, with the source file recorded per row." },
+      { title: "Team consolidation", text: "Merge files from several people when the column order differs between exports." },
+      { title: "Pre-processing", text: "Build one file for a pivot table or import job instead of loading a dozen." },
+    ],
+    faq: [
+      { q: "Are my files uploaded?", a: "No. Each file is read with the local text reader and parsed in your browser. Nothing is transmitted." },
+      { q: "What if my files have different columns?", a: "The output uses the union of all headers. Missing cells stay empty, and a warning names the files that lack a column so you know what the blanks mean." },
+      { q: "How is the delimiter decided?", a: "Per file, by counting candidates in the first line — comma, semicolon, tab and pipe. A file exported with semicolons in a European locale therefore still parses correctly." },
+      { q: "Can I keep track of which row came from which file?", a: "Yes. Tick the __source_file option and a first column with the original file name is added to every row." },
+      { q: "What are the limits?", a: "Up to 20 files, 50 MB each. Files above the limit are skipped before reading and the reason is shown in the file list." },
+    ],
+    relatedTools: ["csv-studio", "csv-to-json", "join-csv-files", "transpose-csv", "insert-csv-column", "change-csv-separator", "csv-to-tsv", "extract-pdf-tables"],
+  },
+
+  "join-csv-files": {
+    title: "Join CSV Files",
+    desc: "Join two CSV files on a shared key column.",
+    icon: "🔩",
+    category: CATEGORIES.converter,
+    seoTitle: "Join CSV Files — Free Column Join Tool",
+    seoDesc: "Join two CSV files on a shared key with inner, left, right or full joins. Duplicate keys are reported, not hidden — no upload, runs locally in your browser.",
+    seoKeywords: [
+      "join two csv files online",
+      "csv join on key column",
+      "merge csv files on common column",
+      "csv left join tool",
+      "vlookup for csv online free",
+      "csv inner join browser",
+      "combine csv by id column",
+      "csv lookup merge online",
+      "full outer join csv",
+      "join csv no upload",
+      "csv join duplicate keys",
+      "free csv join tool",
+    ],
+    description:
+      "<p>Pick two CSV files, choose the key column on each side and join them. Inner, left, right and full joins are all available, along with a case-sensitivity switch for keys that were typed with mixed casing.</p>" +
+      "<p>Duplicate keys are the reason joins go wrong, so they are never hidden: the tool counts duplicate key values on both sides and reports them, and you choose whether to take the first match, take every match (a cartesian product) or stop with an error. The result also reports how many rows matched and how many were left unmatched on each side, so a suspiciously small or large output makes sense immediately.</p>" +
+      "<p>The join runs in memory in your browser with the same CSV parser as CSV Studio — no upload, no account, no database round trip.</p>",
+    howToUse: [
+      { heading: "Drop two CSV files", text: "The first file becomes the left side, the second the right side. Both must have a header row." },
+      { heading: "Pick the key columns", text: "Choose the column that identifies a row in each file. The dropdowns are filled from each file's headers." },
+      { heading: "Choose the join and strategy", text: "Select inner, left, right or full, decide whether keys are case sensitive, and pick what to do about duplicate keys." },
+      { heading: "Check the counts and download", text: "The summary reports matched and unmatched rows per side. Preview the first rows, then download joined.csv." },
+    ],
+    useCases: [
+      { title: "Enriching a list", text: "Add customer details to an order list using a shared customer id." },
+      { title: "Reconciliation", text: "Left join an invoice export onto a payment export to find what is unpaid." },
+      { title: "Data clean-up", text: "Full join two lists to see which rows exist only on one side." },
+    ],
+    faq: [
+      { q: "Is any data uploaded?", a: "No. Both files are read and joined in memory in your browser. Nothing is sent anywhere." },
+      { q: "What happens when a key appears more than once?", a: "The tool counts the duplicates on both sides and reports them. With the default strategy every match is emitted, which can multiply rows; switch to first match or stop-with-error if that is not what you want." },
+      { q: "Do the key columns get duplicated in the output?", a: "No. The right-side key column is dropped when the left side already has it, and any other column name that exists on both sides gets a _right suffix." },
+      { q: "Can I join on more than one column?", a: "Yes. Type a comma-separated list of column names in both key fields, for example country,year — the lists must be the same length and in the same order." },
+      { q: "Why did nothing match?", a: "Usually a casing or whitespace difference, or the wrong key column. Try turning on case-sensitive off (the default), check for padding in the key column, and confirm the column names in each file." },
+    ],
+    relatedTools: ["csv-studio", "merge-csv-files", "transpose-csv", "csv-rows-to-columns", "swap-csv-columns", "find-incomplete-csv", "csv-to-json"],
+  },
+
+  "json-repair": {
+    title: "JSON Repair",
+    desc: "Repair broken JSON — trailing commas, quotes, truncation.",
+    icon: "🩹",
+    category: CATEGORIES.json,
+    seoTitle: "JSON Repair — Free Online JSON Fixer",
+    seoDesc: "Fix broken JSON: comments, single quotes, unquoted keys, trailing commas, Python literals and truncated tails. Every change is listed — no upload needed.",
+    seoKeywords: [
+      "json repair online free",
+      "fix broken json",
+      "json validator and fixer",
+      "remove trailing commas json",
+      "convert single quotes to json",
+      "unquoted keys json fix",
+      "json with comments fixer",
+      "repair truncated json",
+      "json syntax fixer browser",
+      "fix json online no upload",
+      "jsonp to json converter",
+      "python dict to json converter",
+    ],
+    description:
+      "<p>Paste JSON that does not parse and this tool fixes the usual suspects: <code>//</code> and <code>/* */</code> comments, single-quoted strings, smart quotes, unquoted object keys, trailing commas, Python literals such as True/False/None, raw newlines inside strings, a JSONP wrapper, and a document that was cut off mid-structure.</p>" +
+      "<p>Nothing happens behind your back — every repair is listed with the line it happened on, so you can see exactly what was changed and reproduce it by hand. Key order and values are never modified, and the output is only shown as repaired when it actually parses; otherwise the parse error is reported with its position.</p>" +
+      "<p>The fixer runs entirely in your browser. Log lines and payloads are often sensitive, so nothing is uploaded and there is no account.</p>",
+    howToUse: [
+      { heading: "Paste the broken JSON", text: "Drop the malformed document into the left box — configuration files, log lines and API responses all work." },
+      { heading: "Read the repair log", text: "Under the boxes you see every change that was made, with a line number for each." },
+      { heading: "Check the repaired output", text: "The right box shows the repaired document, pretty-printed with two-space indentation once it parses." },
+      { heading: "Copy or download", text: "Copy the result or download it as repaired.json. Fix anything the log could not reason about by hand." },
+    ],
+    useCases: [
+      { title: "Config files", text: "Turn a JSONC config with comments into valid JSON for a tool that refuses comments." },
+      { title: "Copied code", text: "Fix a Python dict or a single-quoted JavaScript object so it can be parsed as JSON." },
+      { title: "Truncated payloads", text: "Close a response that was cut off in a log so you can inspect the prefix." },
+    ],
+    faq: [
+      { q: "Is my data uploaded?", a: "No. The repair pass is a character scanner running in your browser tab. There is no request and no account." },
+      { q: "Does it change my values?", a: "No. Only syntax is touched: delimiters, quotes, comments, literal keywords and missing closers. Key order and value text stay exactly as written." },
+      { q: "What if it still does not parse?", a: "You get the parser's message with the position where it failed, plus the repaired text so far. Usually that means a structural problem, such as a missing comma between two values, which is not safe to guess." },
+      { q: "Can it fix missing commas?", a: "No. Deciding where a comma belongs between two values is guesswork and can silently merge two fields, so the tool leaves that to you." },
+      { q: "Does it handle JSONP?", a: "Yes. A wrapper such as callback({...}); is detected and removed. A Facebook-style while(1); prefix is stripped as well." },
+    ],
+    relatedTools: ["json-studio", "json-validator", "json-formatter", "json-minify", "json-schema-validator", "json-to-typescript-zod", "json-comparison", "escape-json"],
   },
 
 };
