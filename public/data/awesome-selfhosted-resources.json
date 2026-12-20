@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T20:40:45.443Z",
+  "updatedAt": "2026-12-20T20:53:57.315Z",
   "count": 1211,
   "resources": [
     {
@@ -693,7 +693,7 @@
     {
       "name": "Continuwuity",
       "url": "https://continuwuity.org/",
-      "description": "Community-driven Matrix homeserver, the continuation of conduwuit focusing on user experience and new features (fork of Conduit). ([Source Code](https://forgejo.ellis.link/continuwuation/continuwuity)) `Apache-2.0` `Rust/Docker/K8S/deb`",
+      "description": "Community-driven Matrix homeserver, focusing on user experience. ([Source Code](https://forgejo.ellis.link/continuwuation/continuwuity)) `Apache-2.0` `Rust/Docker/K8S/deb/Nix`",
       "category": "Communication - Custom Communication Systems"
     },
     {
@@ -6402,7 +6402,7 @@
     {
       "name": "Forgejo",
       "url": "https://forgejo.org",
-      "description": "Lightweight software forge focused on scaling, federation, and privacy (fork of Gitea). ([Demo](https://next.forgejo.org), [Source Code](https://codeberg.org/forgejo/forgejo/), [Clients](https://codeberg.org/forgejo-contrib/delightful-forgejo)) `MIT` `Docker/Go`",
+      "description": "Lightweight software forge focused on scaling, federation, and privacy (fork of Gitea). ([Demo](https://next.forgejo.org), [Source Code](https://codeberg.org/forgejo/forgejo/), [Clients](https://codeberg.org/forgejo-contrib/delightful-forgejo)) `AGPL-3.0` `Docker/Go`",
       "category": "Software Development - Project Management"
     },
     {

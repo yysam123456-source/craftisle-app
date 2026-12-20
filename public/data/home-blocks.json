@@ -1,13 +1,39 @@
 {
-  "lastUpdated": "2026-12-19T20:40:55.802Z",
-  "totalResources": 19588,
+  "lastUpdated": "2026-12-20T20:53:50.360Z",
+  "totalResources": 19590,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/19/2026)",
+      "subtitle": "Top tools by GitHub stars (12/20/2026)",
       "type": "resource-list",
       "resources": [
+        {
+          "id": "ph-1355591",
+          "name": "Agentcall",
+          "description": "Your AI agents join meetings and speak 90+ languages",
+          "url": "https://www.producthunt.com/r/W36JT3JUS2R5LE?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "ph-1368533",
+          "name": "Revolte 2.0",
+          "description": "Your always-on software factory. You approve what ships.",
+          "url": "https://www.producthunt.com/r/JRWSE26L5I6KEJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
         {
           "id": "ph-1363308",
           "name": "Ateve",
@@ -78,32 +104,6 @@
           "name": "Hub",
           "description": "Run 100 Claude Code or Codex sessions like 5",
           "url": "https://www.producthunt.com/r/SKCIVKZDKR5QGT?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "ph-1326030",
-          "name": "Letter Visitors",
-          "description": "See website visitors on your website itself",
-          "url": "https://www.producthunt.com/r/D6BRBNLRH7WD47?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "ph-1343047",
-          "name": "own.page 2.0",
-          "description": "Paste one link. AI builds your bento link in bio",
-          "url": "https://www.producthunt.com/r/AO6UXDQ3KE3FL5?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,
@@ -1020,6 +1020,19 @@
           "tags": []
         },
         {
+          "id": "ph-1343047",
+          "name": "own.page 2.0",
+          "description": "Paste one link. AI builds your bento link in bio",
+          "url": "https://www.producthunt.com/r/AO6UXDQ3KE3FL5?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "ph-1332215",
           "name": "Obvious",
           "description": "Build your dream software factory",
@@ -1037,19 +1050,6 @@
           "name": "Rook for Agent Assurance",
           "description": "Test your AI agents across workflows, tools and actions",
           "url": "https://www.producthunt.com/r/XVJLYEV7VRNYC7?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "ph-1331908",
-          "name": "Voice Cursor",
-          "description": "Speak to your computer. It handles the rest",
-          "url": "https://www.producthunt.com/r/LSZGQIHIANAIL3?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,

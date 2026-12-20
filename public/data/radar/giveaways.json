@@ -1,14 +1,23 @@
 {
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "items": [
     {
-      "id": "giveawayoftheday:266f04affdf6",
-      "title": "Leawo DVD Ripper 13.0.2.0",
-      "url": "https://www.giveawayoftheday.com/leawo-dvd-ripper-13-0-2-0/",
+      "id": "giveawayoftheday:eeeedc08df9f",
+      "title": "Display Fonts Collection",
+      "url": "https://www.giveawayoftheday.com/display-fonts-collection/",
       "source": "giveawayoftheday",
       "sourceName": "Giveaway of the Day",
-      "publishedAt": "2026-12-19",
-      "expiresAt": "2026-12-19"
+      "publishedAt": "2026-12-20",
+      "expiresAt": "2026-12-20"
+    },
+    {
+      "id": "sharewareonsale:5114f1c6a40f",
+      "title": "25 Christmas Fonts",
+      "url": "https://sharewareonsale.com/s/free-25-christmas-fonts-100-discount",
+      "source": "sharewareonsale",
+      "sourceName": "SharewareOnSale",
+      "publishedAt": "2026-12-20",
+      "expiresAt": null
     },
     {
       "id": "sharewareonsale:50e17a73be2d",
@@ -52,15 +61,6 @@
       "url": "https://giveaway.tickcoupon.com/ashampoo-file-renamer-free-license-code/",
       "source": "tickcoupon",
       "sourceName": "TickCoupon",
-      "publishedAt": "2026-12-17",
-      "expiresAt": null
-    },
-    {
-      "id": "sharewareonsale:8d95d7a2a92d",
-      "title": "DoYourClone",
-      "url": "https://sharewareonsale.com/s/free-doyourclone-100-discount",
-      "source": "sharewareonsale",
-      "sourceName": "SharewareOnSale",
       "publishedAt": "2026-12-17",
       "expiresAt": null
     },
