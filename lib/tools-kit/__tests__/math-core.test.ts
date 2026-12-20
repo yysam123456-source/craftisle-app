@@ -236,6 +236,19 @@ describe("math-number: fractions", () => {
     expect(fractionFromText("3/0").ok).toBe(false);
   });
 
+  it("applies a negative mixed number's sign exactly once", () => {
+    // Regression: BigInt("-2") is already -2, so multiplying by a separate sign
+    // as well turned "-2 1/2" into +3/2.
+    expect(ok(fractionFromText("-2 1/2"))).toEqual({ n: -5n, d: 2n });
+    expect(ok(fractionFromText("-3 3/4"))).toEqual({ n: -15n, d: 4n });
+    expect(ok(fractionFromText("-2 0/3"))).toEqual({ n: -2n, d: 1n });
+    // The leading minus belongs to the whole mixed number, so "-0 1/2" is -1/2
+    // and "0 1/2" is +1/2 — the same rule, applied consistently.
+    expect(ok(fractionFromText("-0 1/2"))).toEqual({ n: -1n, d: 2n });
+    expect(ok(fractionFromText("0 1/2"))).toEqual({ n: 1n, d: 2n });
+    expect(ok(fractionFromText("-1 1/1"))).toEqual({ n: -2n, d: 1n });
+  });
+
   it("1/3 + 1/6 = 1/2 exactly", () => {
     const sum = fractionOp({ n: 1n, d: 3n }, { n: 1n, d: 6n }, "+");
     expect(sum).toEqual({ n: 1n, d: 2n });
@@ -705,6 +718,52 @@ describe("latex", () => {
     const pmatrix = ok(latexToMathml("\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}"));
     expect(pmatrix.mathml).toContain("(");
     expect(pmatrix.mathml).toContain("<mtr>");
+  });
+
+  it("keeps the first cell of every environment", () => {
+    // Regression: the rows array started as [[]], so the first cell was written
+    // to index -1 (a property, not an element) and its content vanished.
+    const pmatrix = ok(latexToMathml("\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}")).mathml;
+    expect(pmatrix).toContain("<mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr>");
+    expect(pmatrix).toContain("<mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr>");
+
+    const three = ok(latexToMathml("\\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix}")).mathml;
+    expect((three.match(/<mtd>/g) ?? []).length).toBe(9);
+    expect(three).toContain("<mtd><mi>i</mi></mtd>");
+
+    // A single-column matrix used to lose its first row completely.
+    const single = ok(latexToMathml("\\begin{matrix} a \\\\ b \\end{matrix}")).mathml;
+    expect(single).toContain("<mtr><mtd><mi>a</mi></mtd></mtr>");
+    expect(single).toContain("<mtr><mtd><mi>b</mi></mtd></mtr>");
+
+    const cases = ok(latexToMathml("\\begin{cases} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases}")).mathml;
+    expect(cases).toContain("<mtr><mtd><mi>x</mi></mtd>");
+
+    const aligned = ok(latexToMathml("\\begin{aligned} a &= b \\\\ c &= d \\end{aligned}")).mathml;
+    expect(aligned).toContain("<mtr><mtd><mi>a</mi></mtd>");
+    expect(aligned).toContain("<mtd><mo>=</mo><mi>b</mi></mtd>");
+  });
+
+  it("keeps whitespace inside \\text and \\mathrm", () => {
+    // Regression: tokenize() dropped whitespace, so "hello world" came out as
+    // "helloworld". Space tokens now exist and math mode skips them.
+    expect(ok(latexToMathml("\\text{hello world}")).mathml).toBe("<mtext>hello world</mtext>");
+    expect(ok(latexToMathml("\\text{ two  spaces }")).mathml).toBe("<mtext> two  spaces </mtext>");
+    expect(ok(latexToMathml("\\mathrm{sin x}")).mathml).toBe('<mi mathvariant="normal">sin x</mi>');
+    // Math mode still ignores spaces, so spacing never leaks into the structure.
+    expect(ok(latexToMathml("a + b")).mathml).not.toContain(" ");
+    expect(ok(latexToMathml("\\frac {a} {b}")).mathml).toContain("<mfrac>");
+    expect(ok(latexToMathml("\\sqrt [3] {x}")).mathml).toContain("<mroot>");
+    // A space before \\end must not be mistaken for content or a warning.
+    const spaced = ok(latexToMathml("\\begin{matrix} a \\end{matrix}"));
+    expect(spaced.warnings).toHaveLength(0);
+    expect(spaced.mathml).toContain("<mtd><mi>a</mi></mtd>");
+  });
+
+  it("uses the http MathML namespace so downloaded XML parses", () => {
+    const element = ok(latexToMathml("x")).element;
+    expect(element.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML"')).toBe(true);
+    expect(element).not.toContain("https://www.w3.org/1998/Math/MathML");
   });
 
   it("reports unknown commands instead of silently dropping them", () => {

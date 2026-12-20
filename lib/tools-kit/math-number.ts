@@ -175,8 +175,11 @@ export function fractionFromText(text: string): ToolOutcome<Fraction> {
     const numerator = BigInt(mixed[2]);
     const denominator = BigInt(mixed[3]);
     if (denominator === 0n) return fail("A fraction cannot have a zero denominator.");
-    const sign = mixed[1].startsWith("-") ? -1n : 1n;
-    return ok(fractionReduce({ n: sign * (whole * denominator + numerator), d: denominator }));
+    // One sign, applied once to the magnitude. `BigInt("-2")` is already -2, so
+    // multiplying by a separate sign as well made "-2 1/2" come out as +3/2.
+    const negative = mixed[1].startsWith("-");
+    const magnitude = (negative ? -whole : whole) * denominator + numerator;
+    return ok(fractionReduce({ n: negative ? -magnitude : magnitude, d: denominator }));
   }
 
   const slash = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(raw);

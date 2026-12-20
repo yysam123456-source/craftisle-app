@@ -140,7 +140,7 @@ const FUNCTIONS = [
 const ENVIRONMENTS = ["cases", "pmatrix", "bmatrix", "matrix", "vmatrix", "aligned"];
 
 interface Token {
-  kind: "cmd" | "char" | "lbrace" | "rbrace" | "sup" | "sub" | "amp" | "row";
+  kind: "cmd" | "char" | "lbrace" | "rbrace" | "sup" | "sub" | "amp" | "row" | "space";
   value: string;
 }
 
@@ -151,7 +151,13 @@ function tokenize(source: string): Token[] {
     const ch = source[i];
 
     if (/\s/.test(ch)) {
-      i += 1;
+      // Whitespace is kept as a token rather than dropped, because \text{…}
+      // must preserve it verbatim. Math mode skips space tokens (see
+      // `skipSpaces`), so \frac {a} {b} still parses and x y still has no gap.
+      let end = i;
+      while (end < source.length && /\s/.test(source[end])) end += 1;
+      tokens.push({ kind: "space", value: source.slice(i, end) });
+      i = end;
       continue;
     }
     if (ch === "\\") {
@@ -226,6 +232,11 @@ interface RenderState {
   warnings: string[];
 }
 
+/** Advance past whitespace tokens. Math mode never renders a gap. */
+function skipSpaces(state: RenderState): void {
+  while (state.tokens[state.index]?.kind === "space") state.index += 1;
+}
+
 /** Render the tokens until one of the stop conditions is met. */
 function renderSequence(state: RenderState, stopAtRbrace: boolean): string {
   const parts: string[] = [];
@@ -233,6 +244,10 @@ function renderSequence(state: RenderState, stopAtRbrace: boolean): string {
   while (state.index < state.tokens.length) {
     const token = state.tokens[state.index];
 
+    if (token.kind === "space") {
+      state.index += 1;
+      continue;
+    }
     if (token.kind === "rbrace") {
       if (stopAtRbrace) break;
       state.index += 1;
@@ -249,6 +264,7 @@ function renderSequence(state: RenderState, stopAtRbrace: boolean): string {
 
 /** Render one atom, attaching any superscript / subscript that follows it. */
 function renderAtom(state: RenderState): string {
+  skipSpaces(state);
   const token = state.tokens[state.index];
   if (!token) return "";
 
@@ -263,6 +279,7 @@ function renderAtom(state: RenderState): string {
   let sub: string | null = null;
 
   for (;;) {
+    skipSpaces(state);
     const next = state.tokens[state.index];
     if (next?.kind === "sup") {
       state.index += 1;
@@ -287,6 +304,7 @@ function renderAtom(state: RenderState): string {
 
 /** A script operand is either a braced group or a single token. */
 function renderScriptOperand(state: RenderState): string {
+  skipSpaces(state);
   const token = state.tokens[state.index];
   if (!token) return "";
   if (token.kind === "lbrace") {
@@ -300,6 +318,7 @@ function renderScriptOperand(state: RenderState): string {
 
 /** Render one braced argument (or the next atom when braces are omitted). */
 function renderArgument(state: RenderState): string {
+  skipSpaces(state);
   const token = state.tokens[state.index];
   if (!token) return "";
   if (token.kind === "lbrace") {
@@ -312,6 +331,7 @@ function renderArgument(state: RenderState): string {
 }
 
 function renderBase(state: RenderState): string {
+  skipSpaces(state);
   const token = state.tokens[state.index];
 
   if (!token) return "";
@@ -346,13 +366,15 @@ function renderBase(state: RenderState): string {
 
     // Roots
     if (name === "sqrt") {
+      skipSpaces(state);
       if (state.tokens[state.index]?.kind === "char" && state.tokens[state.index].value === "[") {
         state.index += 1;
         const indexParts: string[] = [];
-        while (
-          state.index < state.tokens.length &&
-          !(state.tokens[state.index].kind === "char" && state.tokens[state.index].value === "]")
-        ) {
+        while (state.index < state.tokens.length) {
+          skipSpaces(state);
+          const current = state.tokens[state.index];
+          if (!current) break;
+          if (current.kind === "char" && current.value === "]") break;
           indexParts.push(renderAtom(state));
         }
         state.index += 1; // consume ]
@@ -379,6 +401,7 @@ function renderBase(state: RenderState): string {
 
     // Delimiters
     if (name === "left" || name === "right") {
+      skipSpaces(state);
       const next = state.tokens[state.index];
       if (!next) return "";
       state.index += 1;
@@ -452,10 +475,14 @@ function renderEnvironment(state: RenderState): string {
     state.warnings.push(`\\begin{${name}}`);
   }
 
-  const rows: string[][] = [[]];
+  // Seed with one empty cell: the first & would otherwise "append" to index -1,
+  // which sets a property instead of an element and silently drops the content.
+  const rows: string[][] = [[""]];
 
   while (state.index < state.tokens.length) {
+    skipSpaces(state);
     const token = state.tokens[state.index];
+    if (!token) break;
     if (token.kind === "cmd" && token.value === "end") {
       state.index += 1;
       readRawGroup(state);
@@ -507,7 +534,7 @@ export function latexToMathml(source: string): ToolOutcome<LatexResult> {
   const mathml = renderSequence(state, false);
 
   const element =
-    `<math xmlns="https://www.w3.org/1998/Math/MathML" display="block">` +
+    `<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">` +
     `<mrow>${mathml}</mrow></math>`;
 
   return ok({ mathml, element, warnings: state.warnings });
