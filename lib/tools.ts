@@ -12313,6 +12313,370 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["markdown", "html-to-png-converter", "sitemap-compare", "file-viewer", "content-studio"],
   },
 
+  // ==================== InBrowser B4 T19: i18n / text visuals (2026-12) ====================
+  "chinese-text-converter": {
+    title: "Simplified Traditional Chinese Converter",
+    desc: "Convert between Simplified and Traditional Chinese locally.",
+    icon: "🈶",
+    category: CATEGORIES.text,
+    seoTitle: "Chinese Converter — Free Online Tool",
+    seoDesc: "Convert Simplified and Traditional Chinese character by character in your browser. No upload, no signup, no server — local dictionary tables. Covers 3500.",
+    seoKeywords: ["simplified traditional converter", "chinese converter online", "简体转繁体", "traditional to simplified", "free chinese converter", "unihan character map", "no upload chinese tool", "browser chinese converter", "3500 common hanzi", "character conversion tool", "local chinese converter", "simplified chinese translator"],
+    description:
+      "<p>Convert Chinese text between Simplified and Traditional characters using a table generated from Unicode Unihan. Each character is mapped independently and the report says how many characters changed and how many fell outside the table.</p>" +
+      "<p>The snapshot covers about 3,500 common Hanzi selected from the GB 2312 level-1 set. Rare and newly coined characters are left exactly as typed rather than guessed. The reverse table is derived from the forward table so the two directions cannot disagree.</p>" +
+      "<p>This is not regional wording conversion: phrases like 程序/程式 are not rewritten, and the tool does not apply Taiwan-specific vocabulary or phrase-level rules. Everything runs in your browser; the text is never uploaded or stored.</p>",
+    howToUse: [
+      { heading: "Paste Chinese text", text: "Any Simplified or Traditional text." },
+      { heading: "Pick a direction", text: "Simplified → Traditional or the reverse." },
+      { heading: "Read the report", text: "Changed and uncovered counts are printed under the result." },
+      { heading: "Copy the output", text: "Take the converted text or download it." },
+    ],
+    useCases: [
+      { title: "Reading legacy text", text: "Convert an old document to the script you know." },
+      { title: "Localisation drafts", text: "Produce a first-pass version for another region." },
+      { title: "Data cleanup", text: "Normalise mixed-script text fields." },
+    ],
+    faq: [
+      { q: "Does it cover every Chinese character?", a: "No. The table covers about 3,500 common characters from Unihan; anything outside that snapshot is left unchanged and counted in the report." },
+      { q: "Does it change regional vocabulary?", a: "No. It maps characters one by one. Words that differ by region, such as 程序 and 程式, are not rewritten." },
+      { q: "Is Taiwan-specific Chinese included?", a: "No. The output follows the standard character equivalents in Unihan, not every local glyph preference." },
+      { q: "Can it handle phrases with multiple readings?", a: "This converter does not need readings; it only swaps characters, so phrase context is irrelevant." },
+      { q: "Is my text uploaded?", a: "No. Conversion happens in your browser with a committed local table." },
+    ],
+    relatedTools: ["chinese-text-formatter", "chinese-to-pinyin", "chinese-uppercase-number-converter", "text-formatter", "unicode"],
+  },
+
+  "chinese-text-formatter": {
+    title: "Chinese Text Formatter",
+    desc: "Add spaces between Chinese text and Latin words or numbers.",
+    icon: "📝",
+    category: CATEGORIES.text,
+    seoTitle: "Chinese Text Formatter — Free Tool",
+    seoDesc: "Add spaces between Chinese text and Latin words or numbers with simple rules. Runs in your browser — no upload, no signup, no server. Spacing rules only.",
+    seoKeywords: ["chinese text formatter", "add spaces chinese english", "cjk spacing tool", "chinese punctuation formatter", "free chinese format", "browser text formatter", "no upload formatter", "han latin spacing", "chinese typography tool", "text spacing rules", "online chinese editor", "local text cleanup"],
+    description:
+      "<p>Apply a small set of typographic rules to mixed Chinese and Latin text: insert a space where Han characters meet letters or digits, tidy spaces before closing punctuation, and collapse repeated spaces.</p>" +
+      "<p>The rules are deliberately simple and predictable. They do not rewrite words, convert full-width characters, change vertical writing or apply any particular house style. A report counts the edits so you can see what changed.</p>" +
+      "<p>Different publications disagree about CJK spacing, so review the result rather than treating it as authoritative. No text is uploaded: the transformation happens in your browser and the pasted content stays on this device.</p>",
+    howToUse: [
+      { heading: "Paste mixed text", text: "Chinese with English words, numbers or URLs." },
+      { heading: "Format", text: "Spacing rules are applied immediately." },
+      { heading: "Review the count", text: "The footer says how many edits were made." },
+      { heading: "Copy", text: "Take the formatted text or download it." },
+    ],
+    useCases: [
+      { title: "Blog editing", text: "Make mixed-language paragraphs easier to read." },
+      { title: "Documentation", text: "Normalise spacing across a translated page." },
+      { title: "Data cleanup", text: "Tidy user-submitted text before storage." },
+    ],
+    faq: [
+      { q: "Does it change the words?", a: "No. Only whitespace around Han/Latin boundaries and punctuation is changed; the characters themselves are untouched." },
+      { q: "Does it convert full-width forms?", a: "No. Full-width Latin letters and punctuation stay as typed." },
+      { q: "Will this match my style guide?", a: "Maybe not. Different publications have different CJK spacing rules; treat the result as a first pass." },
+      { q: "Does it handle vertical text?", a: "No. Vertical writing is out of scope." },
+      { q: "Is my text uploaded?", a: "No. Formatting runs locally in your browser." },
+    ],
+    relatedTools: ["chinese-text-converter", "chinese-to-pinyin", "add-prefix-suffix", "text-formatter", "censor"],
+  },
+
+  "chinese-to-pinyin": {
+    title: "Chinese to Pinyin",
+    desc: "Convert common Chinese characters to Pinyin with tones.",
+    icon: "🅿️",
+    category: CATEGORIES.text,
+    seoTitle: "Chinese to Pinyin — Free Online",
+    seoDesc: "Convert common Chinese characters to Pinyin with tone marks or numbers. Runs in your browser — no upload, no signup, no server. 3500 common characters.",
+    seoKeywords: ["chinese to pinyin", "pinyin converter online", "汉字转拼音", "pinyin with tones", "numbered pinyin tool", "free pinyin converter", "unihan kmandarin", "no upload pinyin", "browser chinese pinyin", "tone marks converter", "3500 hanzi pinyin", "local chinese transliteration"],
+    description:
+      "<p>Turn common Han characters into Pinyin with tone marks, trailing tone numbers, or no tone at all. Non-Han text passes through unchanged, and a report counts honoured and uncovered characters.</p>" +
+      "<p>Readings come from the Unicode Unihan kMandarin field for the same 3,500-character snapshot used by the converter. Where a character has several readings, only its most common one is stored: this tool does not disambiguate homographs from context.</p>" +
+      "<p>The gap between syllables can be a space or nothing. Because everything runs in your browser, the text is never sent to a translation API and no account is involved. Use the report to see exactly which characters were outside the table.</p>",
+    howToUse: [
+      { heading: "Paste Chinese text", text: "Any text containing common Han characters." },
+      { heading: "Choose a tone style", text: "Marks, numbers or plain letters." },
+      { heading: "Pick a gap", text: "Spaces or no separator between syllables." },
+      { heading: "Copy the Pinyin", text: "Download the result as a text file." },
+    ],
+    useCases: [
+      { title: "Language learning", text: "See tone marks beside unfamiliar characters." },
+      { title: "Flashcards", text: "Generate readings for a study list." },
+      { title: "Data normalisation", text: "Create a searchable romanised index." },
+    ],
+    faq: [
+      { q: "How many characters are covered?", a: "About 3,500 common Han characters from Unicode Unihan. Anything outside that set is passed through and counted." },
+      { q: "Does it handle polyphonic characters?", a: "No. Multi-reading characters get one common reading; there is no sentence-level disambiguation." },
+      { q: "What does plain style do?", a: "It removes tone marks and writes ü as v, which is convenient for ASCII input methods." },
+      { q: "Does it translate the meaning?", a: "No. It only romanises characters; it is not a dictionary or translator." },
+      { q: "Is my text uploaded?", a: "No. Conversion uses a committed local table in your browser." },
+    ],
+    relatedTools: ["kana-romaji-converter", "korean-romanization", "chinese-text-converter", "ipa-keyboard", "unicode"],
+  },
+
+  "fancy-text-generator": {
+    title: "Fancy Text Generator",
+    desc: "Turn text into Unicode bold, italic and circled styles.",
+    icon: "✨",
+    category: CATEGORIES.text,
+    seoTitle: "Fancy Text Generator — Free Online",
+    seoDesc: "Turn text into Unicode bold, italic, circled and squared styles locally. No upload, no signup, no server — all styles are generated here. Font may vary.",
+    seoKeywords: ["fancy text generator", "unicode bold text", "circled text generator", "italic unicode converter", "squared text maker", "free fancy font text", "browser text styler", "no upload text tool", "mathematical alphanumeric", "copy stylish text", "unicode text effects", "local text generator"],
+    description:
+      "<p>Convert letters and digits into several Unicode decorative styles: bold, italic, bold italic, script, double-struck, sans-serif, monospace, circled and squared. Each variant is shown on its own line with a label so you can copy the one you want.</p>" +
+      "<p>These are real Unicode code points from the mathematical alphanumeric and enclosed alphanumeric blocks. They are not font files and not CSS — the appearance depends on whether the reader's device has fonts that cover those characters.</p>" +
+      "<p>Screen readers may pronounce them oddly, and some platforms strip them. Use the output for short decorative labels rather than long-form content. Nothing is uploaded; the styles are generated in your browser.</p>",
+    howToUse: [
+      { heading: "Type short text", text: "Letters and numbers work best; punctuation stays unchanged." },
+      { heading: "Generate styles", text: "All variants appear at once." },
+      { heading: "Review on your device", text: "Some styles may render as boxes if fonts are missing." },
+      { heading: "Copy one line", text: "Paste the styled text wherever it is supported." },
+    ],
+    useCases: [
+      { title: "Social posts", text: "Make a short headline stand out." },
+      { title: "Usernames", text: "Create a distinctive handle where Unicode is allowed." },
+      { title: "Teaching Unicode", text: "Show how code points can resemble typography." },
+    ],
+    faq: [
+      { q: "Is this a font conversion?", a: "No. It replaces characters with visually similar Unicode code points. No font file is involved." },
+      { q: "Why do some styles show boxes?", a: "The device font may not cover those code points. Use the font glyph checker to confirm coverage." },
+      { q: "Will screen readers read it correctly?", a: "Not always. Avoid these styles for important text or navigation labels." },
+      { q: "Can I convert the result back?", a: "Not reliably: many different characters can map back to the same letter." },
+      { q: "Is my text uploaded?", a: "No. Styles are generated locally in your browser." },
+    ],
+    relatedTools: ["unicode", "ascii-art", "image-to-ascii-art", "word-cloud-generator", "text-formatter", "case-converter"],
+  },
+
+  "kana-romaji-converter": {
+    title: "Kana to Romaji Converter",
+    desc: "Convert hiragana, katakana and romaji in both directions.",
+    icon: "🗾",
+    category: CATEGORIES.text,
+    seoTitle: "Kana Romaji Converter — Free Online",
+    seoDesc: "Convert hiragana, katakana and romaji with a rule table in your browser. No upload, no signup, no server — nothing leaves this tab. Rules only, no context.",
+    seoKeywords: ["kana to romaji", "romaji to kana converter", "hiragana converter online", "katakana romaji tool", "free japanese transliterator", "gojoon table tool", "browser kana converter", "no upload japanese tool", "romaji to hiragana", "katakana output option", "japanese text converter", "local kana tool"],
+    description:
+      "<p>Convert Japanese hiragana or katakana to romaji, and romaji back to kana. A direction switch handles both paths, and romaji output can be switched to katakana instead of hiragana.</p>" +
+      "<p>The rule table covers the common gojūon, voiced and half-voiced sets plus small combination kana such as きゃ and しゅ. A long vowel mark is approximated by repeating the previous vowel. Unknown characters are passed through rather than guessed.</p>" +
+      "<p>Context is deliberately not modelled. The particle は is written ha and を is written wo here, even though both are pronounced differently in normal speech; the FAQ and the page say so. Everything runs in your browser with no upload.</p>",
+    howToUse: [
+      { heading: "Choose a direction", text: "Kana to romaji or romaji to kana." },
+      { heading: "Paste text", text: "Hiragana, katakana or lowercase romaji." },
+      { heading: "Set katakana output", text: "Only relevant for romaji → kana." },
+      { heading: "Copy the result", text: "Download it as a text file if needed." },
+    ],
+    useCases: [
+      { title: "Language study", text: "Check readings of common Japanese words." },
+      { title: "Input fallback", text: "Turn romaji notes into kana text." },
+      { title: "Data cleanup", text: "Normalise mixed-script Japanese fields." },
+    ],
+    faq: [
+      { q: "Does it handle は as wa?", a: "No. The tool writes ha for は and wo for を — these are contextual particle exceptions, intentionally not applied." },
+      { q: "Which kana are covered?", a: "Common gojūon, voiced, half-voiced and small combinations. Rare historical kana are not included." },
+      { q: "How are long vowels handled?", a: "A ー is approximated by repeating the previous vowel; this is a rule, not phonological analysis." },
+      { q: "Does it translate Japanese?", a: "No. It transliterates between writing systems only." },
+      { q: "Is my text uploaded?", a: "No. Conversion happens locally in your browser." },
+    ],
+    relatedTools: ["kana-flashcard-generator", "chinese-to-pinyin", "korean-romanization", "ipa-keyboard", "nato-phonetic-alphabet-translator"],
+  },
+
+  "nato-phonetic-alphabet-translator": {
+    title: "NATO Phonetic Alphabet",
+    desc: "Spell words with NATO words or decode them back to text.",
+    icon: "📻",
+    category: CATEGORIES.text,
+    seoTitle: "NATO Alphabet — Free Online Translator",
+    seoDesc: "Spell words with NATO phonetic words or decode them back to text. Runs in your browser — no upload, no signup, no server, no lookup. A-Z and 0-9 words.",
+    seoKeywords: ["nato phonetic alphabet", "nato alphabet translator", "spell words nato", "alfa bravo charlie tool", "phonetic alphabet decoder", "free nato converter", "browser spelling tool", "no upload translator", "military alphabet words", "nato numbers", "decode nato words", "local spelling converter"],
+    description:
+      "<p>Spell A–Z and 0–9 with the NATO phonetic alphabet, or decode a sequence of NATO words back into text. A full alphabet reference is included under the result, and you can choose whether punctuation and spaces are kept.</p>" +
+      "<p>Decoding expects the official words exactly — Alfa, Juliett, X-ray and so on — and reports an unknown word with a readable error instead of silently skipping it. Only letters and digits are translated: punctuation is either preserved or dropped by choice.</p>" +
+      "<p>Other military alphabets are not supported. This is a small table-based transformation that runs entirely in your browser; no lookup service is contacted and no text is uploaded.</p>",
+    howToUse: [
+      { heading: "Choose a direction", text: "Text → NATO or NATO → text." },
+      { heading: "Enter letters or words", text: "Use official words when decoding." },
+      { heading: "Set punctuation", text: "Keep or drop non-letter characters when encoding." },
+      { heading: "Copy the result", text: "Download the text if needed." },
+    ],
+    useCases: [
+      { title: "Spelling over the phone", text: "Make a confirmation code unambiguous." },
+      { title: "Training", text: "Learn the NATO word list with instant feedback." },
+      { title: "Decoding notes", text: "Read a message that was spelled out." },
+    ],
+    faq: [
+      { q: "Does it support other alphabets?", a: "No. Only the NATO / ICAO word list is included." },
+      { q: "Why is Alfa spelled with two f's?", a: "Juliett and Alfa use two letters to avoid ambiguity in the official list; the decoder accepts those exact words." },
+      { q: "What happens to punctuation?", a: "You choose: it can be kept in place or dropped when encoding. Decoding ignores separators between words." },
+      { q: "Does it handle lowercase?", a: "Encoding uppercases automatically; decoding is case-insensitive." },
+      { q: "Is anything uploaded?", a: "No. The alphabet table is local and no network request is made." },
+    ],
+    relatedTools: ["morse-code", "kana-romaji-converter", "ipa-keyboard", "fancy-text-generator", "case-converter"],
+  },
+
+  "korean-romanization": {
+    title: "Korean Romanization",
+    desc: "Romanize Hangul with Revised Romanization rules.",
+    icon: "🇰🇷",
+    category: CATEGORIES.text,
+    seoTitle: "Korean Romanization — Free Online",
+    seoDesc: "Romanize Hangul with Revised Romanization rules and city-name exceptions. Runs in your browser — no upload, no signup, no server. Irregular names noted.",
+    seoKeywords: ["korean romanization", "hangul to latin", "revised romanization tool", "romanize korean online", "hangul converter free", "korean transliteration", "browser korean tool", "no upload romanizer", "korean name romanization", "jamo decomposition", "local hangul converter", "korean text tool"],
+    description:
+      "<p>Romanise Hangul syllables using Revised Romanization. Each syllable is decomposed into initial consonant, vowel and optional final consonant, then mapped to Latin letters with the standard sound tables.</p>" +
+      "<p>A small exception list covers common city names such as 서울 → seoul. Structured exceptions are applied to whole words, not to individual syllables, so ordinary words are not accidentally changed.</p>" +
+      "<p>This is rule-based transliteration, not translation or pronunciation audio. Proper nouns with irregular readings outside the small list are not guaranteed, and mixed Hanja or old Hangul is not handled. Everything runs locally in your browser; nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Paste Hangul", text: "Modern Hangul syllables." },
+      { heading: "Romanize", text: "Syllables are decomposed and mapped." },
+      { heading: "Read the report", text: "Uncovered syllables are counted if any." },
+      { heading: "Copy the result", text: "Download the romanised text." },
+    ],
+    useCases: [
+      { title: "Language practice", text: "Check the Latin spelling of Hangul words." },
+      { title: "Addresses", text: "Romanise a Korean address or place name." },
+      { title: "Data entry", text: "Create a searchable Latin form of Korean text." },
+    ],
+    faq: [
+      { q: "Is this official Revised Romanization?", a: "It follows the standard jamo mapping. Exceptions are limited to a handful of well-known place names and are listed in the generated table." },
+      { q: "Will names always be correct?", a: "No. Family names and proper nouns have irregular readings; verify anything important against an authoritative source." },
+      { q: "Does it handle Hanja?", a: "No. Chinese characters embedded in Korean text are passed through unchanged." },
+      { q: "Does it translate meaning?", a: "No. It only converts writing systems." },
+      { q: "Is my text uploaded?", a: "No. Romanisation happens in your browser." },
+    ],
+    relatedTools: ["kana-romaji-converter", "chinese-to-pinyin", "ipa-keyboard", "unicode"],
+  },
+
+  "ipa-keyboard": {
+    title: "IPA Keyboard",
+    desc: "Browse, search and copy common IPA symbols.",
+    icon: "🔤",
+    category: CATEGORIES.text,
+    seoTitle: "IPA Keyboard — Free Online Symbols",
+    seoDesc: "Search and copy common IPA symbols with a clickable keyboard in your browser. No upload, no signup, no server — local picker. Common IPA symbols.",
+    seoKeywords: ["ipa keyboard", "ipa symbols online", "phonetic symbol picker", "ipa chart copy", "ipa vowel symbols", "free ipa tool", "browser ipa keyboard", "no upload symbol tool", "click ipa symbols", "phonetics transcription tool", "ipa consonant chart", "local symbol picker"],
+    description:
+      "<p>Browse a compact grid of common International Phonetic Alphabet symbols grouped by vowels, consonants, suprasegmentals and tones. Use the search box to narrow the list, click symbols to append them to your transcription, then copy or download the result.</p>" +
+      "<p>The set is intentionally curated: it covers frequent symbols but not extIPA, every diacritic combination or every rare tone contour. A symbol that your device renders as a box is a font issue, not a missing character in the output.</p>" +
+      "<p>The picker stores nothing and contacts no service — the transcription lives only in the textarea until you copy it. Use the font glyph checker from the related tools if a character does not display.</p>",
+    howToUse: [
+      { heading: "Search or browse", text: "Filter by symbol name or paste a known character." },
+      { heading: "Click symbols", text: "Each click appends to the transcription box." },
+      { heading: "Review", text: "Symbols stay in the order you selected them." },
+      { heading: "Copy or download", text: "Take the transcription as text." },
+    ],
+    useCases: [
+      { title: "Transcription practice", text: "Assemble IPA strings while studying." },
+      { title: "Linguistic notes", text: "Insert symbols without hunting through a chart." },
+      { title: "Teaching", text: "Demonstrate common vowel and consonant symbols." },
+    ],
+    faq: [
+      { q: "Does it include every IPA symbol?", a: "No. It covers common vowels, consonants, suprasegmentals and tone marks, but not extIPA or all diacritic combinations." },
+      { q: "Why is a symbol showing as a box?", a: "Your device font may not cover that code point. The copied character is still correct; check it with the font glyph checker." },
+      { q: "Can I type a symbol directly?", a: "Yes — the filter searches symbols, and you can copy a character from another source into your own document; the picker itself composes by clicking." },
+      { q: "Does it provide audio?", a: "No. This is a symbol picker, not a pronunciation synthesizer." },
+      { q: "Is my transcription stored?", a: "No. It stays in this tab and is never uploaded." },
+    ],
+    relatedTools: ["kana-romaji-converter", "nato-phonetic-alphabet-translator", "chinese-to-pinyin", "font-glyph-checker", "unicode"],
+  },
+
+  "bibliography-converter": {
+    title: "Bibliography Converter",
+    desc: "Convert BibTeX, RIS and CSL JSON into APA or MLA text.",
+    icon: "📖",
+    category: CATEGORIES.text,
+    seoTitle: "Bibliography Converter — Free Tool",
+    seoDesc: "Convert BibTeX, RIS and CSL JSON into APA, MLA or Chicago-like text locally. Runs in your browser — no upload, no signup, no server. Common fields only.",
+    seoKeywords: ["bibliography converter", "bibtex to apa", "ris to mla", "csl json formatter", "citation generator offline", "free bibliography tool", "browser reference converter", "no upload bibliography", "bibtex parser online", "chicago style formatter", "reference list converter", "local citation tool"],
+    description:
+      "<p>Paste BibTeX entries, RIS tags or CSL JSON and format them into simple APA-, MLA- or Chicago-like reference lines. The tool reads common fields — author, title, year, journal, volume, pages and DOI — and flags possible duplicate entries.</p>" +
+      "<p>This is not a complete CSL processor. Nested TeX expressions, full author parsing rules and obscure fields are not interpreted, and the output is a readable approximation rather than a publication-ready bibliography.</p>" +
+      "<p>No DOI or metadata lookup is performed: nothing is fetched and no external service is contacted. All parsing and formatting happen in your browser, and the pasted bibliography is never uploaded.</p>",
+    howToUse: [
+      { heading: "Pick the input format", text: "BibTeX, RIS or CSL JSON." },
+      { heading: "Paste your references", text: "One or many entries." },
+      { heading: "Choose a style", text: "APA-like, MLA-like or Chicago-like." },
+      { heading: "Check the output", text: "Review duplicates and verify against the style manual." },
+    ],
+    useCases: [
+      { title: "Draft bibliographies", text: "Get a quick human-readable reference list." },
+      { title: "Format migration", text: "Move a bibliography between reference managers." },
+      { title: "Duplicate spotting", text: "Find repeated titles in an exported list." },
+    ],
+    faq: [
+      { q: "Is the output publication-ready?", a: "No. It is a rule-based approximation for common fields. Always check against the official style guide before submitting work." },
+      { q: "Does it look up missing metadata?", a: "No. There are no network requests; missing fields stay blank or use n.d." },
+      { q: "Which fields are read?", a: "Author, title, year, journal, volume, pages and DOI. Other fields are ignored." },
+      { q: "Can it read Zotero databases?", a: "No. It accepts CSL JSON exports, BibTeX and RIS text only." },
+      { q: "Is my bibliography uploaded?", a: "No. Parsing happens locally in your browser." },
+    ],
+    relatedTools: ["isbn-validator", "markdown", "content-studio", "flashcard-maker", "text-formatter"],
+  },
+
+  "kana-flashcard-generator": {
+    title: "Kana Flashcard Generator",
+    desc: "Make printable kana flashcards with optional romaji.",
+    icon: "🗂️",
+    category: CATEGORIES.text,
+    seoTitle: "Kana Flashcards — Free Printable",
+    seoDesc: "Make printable A4 kana flashcards with optional romaji and download the SVG. Runs in your browser — no upload, no signup, no server. Black and white cards.",
+    seoKeywords: ["kana flashcards printable", "japanese flashcard generator", "hiragana flashcards", "katakana flashcard sheet", "free printable kana", "a4 flashcard maker", "browser flashcard tool", "no upload printable", "kana with romaji", "svg flashcards", "japanese study sheets", "local flashcard generator"],
+    description:
+      "<p>Choose one or more kana groups — clear sounds, voiced, half-voiced or combinations — and get a printable A4 SVG grid with cut lines. A switch controls whether romaji appears under each kana.</p>" +
+      "<p>The sheet uses black outlines and plain text so it prints clearly in black and white. The shared sheet shell prints through a hidden iframe containing only the SVG, so site navigation never appears on paper, and also offers a direct SVG download.</p>" +
+      "<p>Only the common kana in the built-in sets are included; there is no audio and no spaced-repetition logic. Rendering is local in your browser with no upload and no account.</p>",
+    howToUse: [
+      { heading: "Select kana groups", text: "Pick one or more rows from the options." },
+      { heading: "Toggle romaji", text: "Turn it off for a pure kana drill." },
+      { heading: "Print or download", text: "Print uses a clean iframe; SVG download is also available." },
+      { heading: "Cut and study", text: "Cards are laid out on an A4 grid with cut lines." },
+    ],
+    useCases: [
+      { title: "Japanese study", text: "Make a physical deck for gojūon practice." },
+      { title: "Classrooms", text: "Print a set for a language lesson." },
+      { title: "Self-testing", text: "Hide romaji and recall readings." },
+    ],
+    faq: [
+      { q: "Does the deck include audio?", a: "No. It is a printable SVG sheet with kana and optional romaji only." },
+      { q: "Which kana are covered?", a: "Common gojūon, voiced, half-voiced and the usual small combinations. Rare historical kana are not included." },
+      { q: "Will printing include the website layout?", a: "No. The print button mounts a hidden iframe with only the SVG, so the page header and navigation are excluded." },
+      { q: "Is the sheet colour-friendly?", a: "It uses black outlines and text, so it prints clearly in black and white." },
+      { q: "Is anything uploaded?", a: "No. The SVG is generated locally and printable offline." },
+    ],
+    relatedTools: ["kana-romaji-converter", "flashcard-maker", "ipa-keyboard", "handwriting-worksheet", "quote-image-maker"],
+  },
+
+  "word-cloud-generator": {
+    title: "Word Cloud Generator",
+    desc: "Turn pasted text into a word cloud and download a PNG.",
+    icon: "☁️",
+    category: CATEGORIES.generator,
+    seoTitle: "Word Cloud Generator — Free Online",
+    seoDesc: "Turn pasted text into a word cloud and download a PNG image locally. No upload, no signup, no server — the layout is deterministic. PNG export included.",
+    seoKeywords: ["word cloud generator", "text cloud maker", "word frequency cloud", "free word cloud", "browser word cloud", "no upload word cloud", "png word cloud export", "deterministic word layout", "text visualisation tool", "stopword word cloud", "chinese word cloud", "local text cloud"],
+    description:
+      "<p>Paste text, get word counts and see the most frequent terms arranged in a spiral word cloud on a canvas. The result can be exported as a PNG at the original or retina scale with the shared canvas shell.</p>" +
+      "<p>A small English stop-word list removes common function words. Chinese text is not segmented automatically: switch to per-character mode if the text has no spaces, otherwise supply your own pre-segmented input.</p>" +
+      "<p>The layout is a deterministic algorithm with a fixed seed, not AI: the same input always produces the same picture. Everything happens in your browser — the text is never uploaded, and the Network panel sees no request for your content.</p>",
+    howToUse: [
+      { heading: "Paste text", text: "Any length; only distinct terms are drawn." },
+      { heading: "Choose tokenisation", text: "Words by spaces, or one Han character at a time." },
+      { heading: "Review the canvas", text: "Size reflects frequency." },
+      { heading: "Export PNG", text: "Choose 1× or 2× scale." },
+    ],
+    useCases: [
+      { title: "Text exploration", text: "See which terms dominate a document." },
+      { title: "Classroom activities", text: "Summarise repeated ideas visually." },
+      { title: "Presentation art", text: "Create a quick visual from survey responses." },
+    ],
+    faq: [
+      { q: "Is my text uploaded?", a: "No. Counting, layout and drawing all happen in your browser; there is no network request for the content." },
+      { q: "Does it segment Chinese?", a: "No. Use the per-character option, or pre-segment the text yourself before pasting." },
+      { q: "Why is the layout the same every time?", a: "It uses a seeded spiral algorithm on purpose: deterministic output is easier to reproduce and audit than random placement." },
+      { q: "Can I change colours or fonts?", a: "Not in this version. The palette is fixed and the canvas uses the device's system font." },
+      { q: "Does it count stop words?", a: "A small English stop-word list is skipped. Other languages need their own list." },
+    ],
+    relatedTools: ["unicode", "ascii-art", "image-to-ascii-art", "fancy-text-generator", "string-statistic", "find-popular", "photo-collage-maker"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

@@ -132,7 +132,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // SRI、IMEI/ISBN/PRC ID/VIN 校验、前后缀、文本转二进制）——T17 收口。
 // 2026-12-20: 305 → 316. B4 T18：颜色/字体/HTML/密钥/CSS/Markdown 11 条
 // （对比度矩阵/调色板/ΔE00、字体查看/字形/子集/WOFF1、HTML 转 PNG、JWK PEM、CSS 优先级、Markdown 链接）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 316);
+// 2026-12-20: 316 → 327. B4 T19：i18n/文本视觉 11 条（简繁/排版/拼音、fancy text、
+// 假名/NATO/韩文/IPA/参考文献、假名卡片、词云）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 327);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

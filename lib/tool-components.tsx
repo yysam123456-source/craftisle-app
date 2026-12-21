@@ -398,6 +398,18 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "jwk-pem-converter": () => import("@/components/tools/JwkPemConverterTool"),
   "css-specificity-calculator": () => import("@/components/tools/CssSpecificityCalculatorTool"),
   "markdown-local-link-checker": () => import("@/components/tools/MarkdownLocalLinkCheckerTool"),
+  // ==================== InBrowser B4 T19: i18n / text visuals (2026-12) ====================
+  "chinese-text-converter": () => import("@/components/tools/ChineseTextConverterTool"),
+  "chinese-text-formatter": () => import("@/components/tools/ChineseTextFormatterTool"),
+  "chinese-to-pinyin": () => import("@/components/tools/ChineseToPinyinTool"),
+  "fancy-text-generator": () => import("@/components/tools/FancyTextGeneratorTool"),
+  "kana-romaji-converter": () => import("@/components/tools/KanaRomajiConverterTool"),
+  "nato-phonetic-alphabet-translator": () => import("@/components/tools/NatoPhoneticAlphabetTranslatorTool"),
+  "korean-romanization": () => import("@/components/tools/KoreanRomanizationTool"),
+  "ipa-keyboard": () => import("@/components/tools/IpaKeyboardTool"),
+  "bibliography-converter": () => import("@/components/tools/BibliographyConverterTool"),
+  "kana-flashcard-generator": () => import("@/components/tools/KanaFlashcardGeneratorTool"),
+  "word-cloud-generator": () => import("@/components/tools/WordCloudGeneratorTool"),
 };
 
 // ---------------------------------------------------------------------------
