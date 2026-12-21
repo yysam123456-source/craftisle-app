@@ -6,7 +6,7 @@ import { constructMetadata } from "@/lib/utils";
 // ★ 新增（2026-11-05，索引覆盖修复 / 孤儿簇枢纽）：
 // /c/* 格式对转页簇此前在首页/全局页脚没有任何入口链路 ⇒ 与 /l/* 同样的发现层缺陷。
 // 本页聚合全部 13 个格式对转页内部链接，给 Google 一个从首页可达的抓取入口。
-export const revalidate = 7200;
+export const revalidate = 86400;
 
 export function generateMetadata(): Metadata {
   return constructMetadata({

@@ -20,7 +20,7 @@ import { buildSlimTools, buildToolTitles } from "@/lib/tool-slim";
 // 同时 PAGE_META 是同步 Proxy，冷缓存下 getOverride恒返回 undefined（静默回退静态值）。
 // 两条叠加 ⇒ /tools 的覆盖层**从来就没生效过**。改成 generateMetadata + async 解析。
 // revalidate = 7200：进入 ISR，写 DB 后最多 2 小时生效（与工具页覆盖层口径一致）。
-export const revalidate = 7200;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = await getResolvedMetaAsync("/tools");

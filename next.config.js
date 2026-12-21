@@ -196,6 +196,21 @@ const nextConfig = {
   // 所以严格限定到 /tools/universal-converter 单页；该页不渲染广告组件。
   async headers() {
     return [
+      // V-01 (2026-12-21): sitemap / robots 是动态生成的，默认每次都回源。
+      // Googlebot + 各家 AI 爬虫会反复抓，实测两者都是 x-vercel-cache MISS。
+      // 给 1 小时边缘缓存，直接砍掉这部分 Fast Origin Transfer。
+      {
+        source: "/sitemap.xml",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        source: "/robots.txt",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800" },
+        ],
+      },
       {
         source: "/tools/universal-converter",
         headers: [

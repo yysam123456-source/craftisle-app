@@ -19,7 +19,7 @@ import { buildToolJsonLd, getToolCategorySlug } from "@/lib/tool-seo";
 // 实际上 useSearchParams 只在 ./client.tsx（"use client"）里用，且它已被 <Suspense> 包裹，
 // 满足 Next.js App Router 的要求（Suspense 边界内的客户端组件可以安全用 useSearchParams），
 // **不需要** force-dynamic。删掉后本页与其余 5 个静态工具页行为对齐。
-export const revalidate = 7200;
+export const revalidate = 86400;
 
 // ---------- Static metadata ----------
 /**

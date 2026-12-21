@@ -44,7 +44,7 @@ export const dynamicParams = false;
  * 代价是这批页面不再是纯静态（首次请求会走一次再生）。
  * 换来的是「零部署改 meta」这个能力真的存在。
  */
-export const revalidate = 7200;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return Object.keys(toolMeta).map((tool) => ({ tool }));

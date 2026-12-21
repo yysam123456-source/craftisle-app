@@ -7,7 +7,7 @@ import { constructMetadata } from "@/lib/utils";
 // /l/* 落地页簇此前在首页/全局页脚没有任何入口链路 ⇒ Google 仅能靠 sitemap 被动发现，
 // 内链权重（PageRank）几乎为零。本页作为该簇的 hub，聚合全部 29 个落地页内部链接，
 // 既给 Google 一个从首页可达的抓取入口，也解决孤儿页问题。
-export const revalidate = 7200;
+export const revalidate = 86400;
 
 export function generateMetadata(): Metadata {
   return constructMetadata({

@@ -24,7 +24,7 @@ export function generateStaticParams() {
 // 本页此前既无 revalidate 也无 dynamic ⇒ 走纯SSG；dynamicParams 默认 true，
 // 未列出的 slug 会现场渲染，但那份 HTML 里getResolvedMetaAsync 读到的覆盖层
 // 只在那一刻有效、不会被缓存 ⇒ 等于每次都重新算。7200 秒 ISR 让写入 2 小时内可见。
-export const revalidate = 7200;
+export const revalidate = 86400;
 
 /**
  * 跨域 canonical —— 消除同品牌双子域的内容重复（cannibalization）。
