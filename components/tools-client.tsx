@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   GlassCard,
@@ -79,6 +79,26 @@ export function ToolsClient({
   const [sortMode, setSortMode] = useState<SortMode>("Recommended");
   const { favorites, toggle, isFavorited } = useFavorites();
   const { recent } = useRecentlyUsed();
+
+  /**
+   * 🔴 2026-12-21（Vercel 回源降耗）：`?category=` 的初始筛选从服务端搬到客户端。
+   * 服务端页面不再接收 searchParams，`/tools` 因此回到静态可缓存（IR/ISR），
+   * 不再每次访问都输出 `no-store` 并从源站重算 75 KB。
+   * 分类白名单从 slimTools 派生，避免为此 import @/lib/tools（会把 ~500 KB 文案打进客户端 chunk）。
+   */
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const q = new URLSearchParams(window.location.search).get("category");
+    if (!q) return;
+    const allowed = new Set(
+      Object.values(slimTools)
+        .map((t) => t?.category)
+        .filter((c): c is string => Boolean(c)),
+    );
+    if (allowed.has(q)) setActiveCategory(q);
+    // 仅在首帧后执行一次；slimTools 为服务端构建的稳定引用
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // ── 每个工具独立的图标 + 渐变色映射 ──
   const TOOL_STYLE_MAP: Record<string, { from: string; to: string; icon: React.FC<any> }> = {

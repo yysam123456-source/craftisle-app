@@ -31,14 +31,13 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function ToolsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category } = await searchParams;
-  const validCategories: string[] = Object.values(CATEGORIES);
-  const initialCategory = category && validCategories.includes(category) ? category : null;
+export default async function ToolsPage() {
+  // 🔴 2026-12-21（Vercel 回源降耗）：本页原先签名里带 `searchParams`，
+  //    Next 因此把整条 `/tools` 路由判定为动态渲染，响应头退化为
+  //    `Cache-Control: private, no-cache, no-store` —— 每次访问都从源站
+  //    完整重算并下发 75 KB，把 Vercel 的 Fast Origin Transfer 打满。
+  //    现改为：服务端不读 searchParams（页面回到 ISR/静态可缓存），
+  //    `?category=` 的初始筛选交给 ToolsClient 在挂载后从 location 读取。
 
   // All tool keys from toolMeta + image tools
   //
@@ -139,7 +138,6 @@ export default async function ToolsPage({
       />
       <ToolsClient
         toolDirs={toolDirs}
-        initialCategory={initialCategory}
         slimTools={buildSlimTools(toolDirs)}
       />
 
