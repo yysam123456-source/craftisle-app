@@ -126,7 +126,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // colour blindness / sharpener / perspective）。
 // 2026-12-20: 278 → 283. B3 T15：Canvas B 5 条（redactor / stitcher / similar finder / ascii / aspect
 // ratio）+ image-to-pixel 入站 —— B3 图像 28 条收口。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 283);
+// 2026-12-20: 283 → 294. B4 T16：编码/URL/SEO 11 条（base16/base85/basic auth/cookie/
+// URL 清洗/robots/sitemap/hreflang）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 294);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

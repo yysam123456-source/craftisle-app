@@ -11221,6 +11221,370 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["image-resize", "image-crop", "image-info", "image-convert", "unit-converter", "percentage-calculator"],
   },
 
+  // ==================== InBrowser B4 web/text (2026-12) ====================
+  "base16-decoder": {
+    title: "Base16 Decoder",
+    desc: "Decode hex text into bytes and readable UTF-8 text.",
+    icon: "🔓",
+    category: CATEGORIES.converter,
+    seoTitle: "Base16 Decoder — Free Online Hex Tool",
+    seoDesc: "Decode hex text into bytes with a grouped-hex view, UTF-8 preview and a .bin download. Runs in your browser — no upload, no sign-up required, no server.",
+    seoKeywords: ["base16 decoder online", "hex to text converter", "hex to bytes tool", "decode hex free", "hex string decoder", "hex to utf8 converter", "online hex viewer", "no upload hex decoder", "hex dump tool browser", "convert hex to binary free", "hex decoder no signup", "local hex decode"],
+    description:
+      "<p>Paste hexadecimal text and see the bytes behind it. The tool shows the decoded byte count, a grouped hex dump, a strict UTF-8 preview and a download button for the raw bytes.</p>" +
+      "<p>Invalid characters and an odd number of digits are reported as errors rather than silently dropped — dropping a leading zero changes every byte that follows, so guessing here would be dangerous. Whitespace, colons and a single leading <code>0x</code> are tolerated because those are normal ways to paste hex.</p>" +
+      "<p>When the bytes are not valid UTF-8 the preview shows the usual replacement characters and says so; the raw bytes are still exact and the .bin download keeps them unchanged. Everything runs in your browser: nothing is uploaded, and there is no account.</p>",
+    howToUse: [
+      { heading: "Paste the hex", text: "Space, colon and a leading 0x are fine. An even number of hex digits is required." },
+      { heading: "Read the byte count", text: "The first row says how many bytes the hex represents." },
+      { heading: "Check the UTF-8 preview", text: "If the text is not valid UTF-8 the tool says so; the bytes themselves are unchanged." },
+      { heading: "Download the bytes", text: "Use Download .bin to save the raw decoded data." },
+    ],
+    useCases: [
+      { title: "Debugging payloads", text: "Read a hex dump from a log without opening a binary editor." },
+      { title: "Checking encodings", text: "See whether a byte sequence really is UTF-8 text." },
+      { title: "Extracting raw bytes", text: "Turn hex from a protocol trace into a file you can inspect." },
+    ],
+    faq: [
+      { q: "Why was odd-length hex rejected?", a: "Because one hex digit is half a byte. The missing digit could be at the front or the back, and guessing would change every byte. Add the leading zero yourself." },
+      { q: "What happens to invalid UTF-8?", a: "The preview shows U+FFFD replacement characters and the report says the bytes are not valid UTF-8. The raw bytes and the .bin download stay exact." },
+      { q: "Can I paste a hex dump with addresses?", a: "Not directly — strip the address column and ASCII gutter first. The decoder accepts hex digits, whitespace, colons and one leading 0x only." },
+      { q: "Is my data uploaded?", a: "No. Decoding happens in your browser with no network request." },
+      { q: "Does it handle base64 too?", a: "No, this is hex only. The related Base85 and Base64 tools cover the other encodings." },
+    ],
+    relatedTools: ["base16-encoder", "base85-decoder", "text-to-binary-converter", "base64", "byte-converter", "text-encoding-converter"],
+  },
+
+  "base16-encoder": {
+    title: "Base16 Encoder",
+    desc: "Encode text or bytes as lowercase hex in your browser.",
+    icon: "🔐",
+    category: CATEGORIES.converter,
+    seoTitle: "Base16 Encoder — Free Online Hex Tool",
+    seoDesc: "Encode UTF-8 text as hex with uppercase, byte separators and per-line wrapping options. Runs in your browser — no upload, no sign-up required, no server call.",
+    seoKeywords: ["base16 encoder online", "text to hex converter", "string to hex free", "utf8 to hex tool", "hex encoding browser", "encode text to hex online", "hex formatter with separators", "free text to hex", "no upload hex encoder", "hex byte converter", "convert string hex free", "local hex encoder"],
+    description:
+      "<p>Type text and get always-correct lowercase hex from its UTF-8 bytes. Switch to uppercase if a protocol expects it, add a separator between bytes, and wrap the output at a chosen number of bytes per line.</p>" +
+      "<p>The input is explicitly UTF-8, which is what makes the result deterministic: the same characters always produce the same bytes. For a file with a different or unknown encoding, use a dedicated byte tool first rather than hoping this one guesses correctly.</p>" +
+      "<p>A byte count is printed under the result so you can check the conversion at a glance. Everything happens in your browser — no upload, no account, no server-side encoding.</p>",
+    howToUse: [
+      { heading: "Type or paste text", text: "Any Unicode text; it is encoded as UTF-8 first." },
+      { heading: "Choose formatting", text: "Uppercase A–F, an optional byte separator, and bytes per line." },
+      { heading: "Read the byte count", text: "The footer says how many UTF-8 bytes the text produced." },
+      { heading: "Copy or download", text: "Take the hex with the Copy button or save it as a .hex file." },
+    ],
+    useCases: [
+      { title: "Protocol debugging", text: "Produce the exact hex a string will send over the wire." },
+      { title: "Test fixtures", text: "Paste a hex literal into a unit test with the right separators." },
+      { title: "Teaching encoding", text: "Watch a separator change the readability without changing the bytes." },
+    ],
+    faq: [
+      { q: "Which encoding is used?", a: "UTF-8, always. Each character can become one to four bytes, which is why the byte count can be larger than the character count." },
+      { q: "Can I encode a file?", a: "This text tool only encodes what you type. For files, use a file-to-hex tool from the related list — this page does not accept uploads." },
+      { q: "Does the separator change the bytes?", a: "No. Separators and line wrapping are display formatting; the underlying hex digits are unchanged." },
+      { q: "Is my text uploaded?", a: "No. Encoding happens in your browser with no network request." },
+      { q: "Why lowercase by default?", a: "It is the common convention in hex dumps and avoids confusion with the letter O. The uppercase switch is there when a protocol wants it." },
+    ],
+    relatedTools: ["base16-decoder", "base85-encoder", "text-to-binary-converter", "base64", "byte-converter"],
+  },
+
+  "base85-decoder": {
+    title: "Base85 Decoder",
+    desc: "Decode Ascii85 text back into bytes or UTF-8 text.",
+    icon: "🔎",
+    category: CATEGORIES.converter,
+    seoTitle: "Base85 Decoder — Free Online Ascii85",
+    seoDesc: "Decode Adobe Ascii85 text into bytes with a UTF-8 preview, a hex view and a .bin download. Runs in your browser — no upload, no sign-up required required.",
+    seoKeywords: ["ascii85 decoder online", "base85 decode free", "adobe ascii85 decoder", "as85 to text", "base85 to bytes", "decode ascii85 browser", "ascii85 converter no upload", "pdf ascii85 decode", "base85 string decoder", "free ascii85 tool", "ascii85 hex view", "local base85 decode"],
+    description:
+      "<p>Decode Adobe Ascii85 (the format used inside PDF streams) into raw bytes. The result shows the byte count, a hex view, a UTF-8 preview and a .bin download.</p>" +
+      "<p>The <code>&lt;~ … ~&gt;</code> framing is optional and whitespace is ignored, which is what makes pasting a wrapped PDF stream practical. The <code>z</code> shortcut for four zero bytes is handled. Characters outside Adobe&apos;s 33–117 code range are rejected with their position instead of being quietly mapped.</p>" +
+      "<p>This is Adobe Ascii85 only. Z85, RFC 1924 and the b85 variant use different alphabets and are not supported — the tool says so when it sees one, rather than returning plausible-looking garbage. Everything runs in your browser with nothing uploaded.</p>",
+    howToUse: [
+      { heading: "Paste the Ascii85", text: "With or without <~ … ~> framing. Wrapped lines are fine." },
+      { heading: "Read the byte count", text: "The first line of the result says how many bytes were decoded." },
+      { heading: "Check the hex and text", text: "The hex view is exact; the UTF-8 preview may be lossy for binary data." },
+      { heading: "Download the bytes", text: "Save the raw output as a .bin file." },
+    ],
+    useCases: [
+      { title: "PDF streams", text: "Inspect an ASCII85Decode stream from a PDF without external tools." },
+      { title: "Legacy encodings", text: "Decode an old email or embedded payload that uses Ascii85." },
+      { title: "Checking variants", text: "Find out whether a string is Adobe Ascii85 or a different b85 flavour." },
+    ],
+    faq: [
+      { q: "Which Ascii85 variant is supported?", a: "Adobe Ascii85 only, with <~ … ~> framing and the z shortcut. Z85, RFC 1924 and b85 are different alphabets; this tool rejects their characters instead of guessing." },
+      { q: "Why is whitespace ignored?", a: "Because PDF streams and email bodies wrap Ascii85 across lines. Ignoring white space is what makes those payloads decodable." },
+      { q: "Why did a character get rejected?", a: "Adobe Ascii85 only uses character codes 33 to 117. The report names the offending position so you can check whether you pasted a different variant." },
+      { q: "Is my data uploaded?", a: "No. All decoding happens in your browser." },
+      { q: "Can I decode a whole PDF?", a: "No, this decodes an Ascii85 string. Extract the stream first, then paste it here." },
+    ],
+    relatedTools: ["base85-encoder", "base16-decoder", "text-to-binary-converter", "base64", "radix-converter"],
+  },
+
+  "base85-encoder": {
+    title: "Base85 Encoder",
+    desc: "Encode text or bytes as Adobe Ascii85 in your browser.",
+    icon: "🔏",
+    category: CATEGORIES.converter,
+    seoTitle: "Base85 Encoder — Free Online Ascii85",
+    seoDesc: "Encode UTF-8 text as Adobe Ascii85 with <~ … ~> framing, the z shortcut and optional 72-column wrapping. Runs in your browser — no upload, no sign-up.",
+    seoKeywords: ["ascii85 encoder online", "base85 encode free", "text to ascii85", "adobe ascii85 generator", "encode to base85 browser", "ascii85 string maker", "free ascii85 encoder", "pdf ascii85 encode", "base85 with framing", "no upload base85 encoder", "ascii85 wrap 72", "local ascii85 tool"],
+    description:
+      "<p>Encode UTF-8 text as Adobe Ascii85 — the compact textual encoding used in PDF streams. Output is framed with <code>&lt;~ … ~&gt;</code> by default, and four zero bytes become the single character <code>z</code>.</p>" +
+      "<p>You can wrap the body at 72 characters for readability. The decoder ignores whitespace, so wrapping never changes the decoded bytes — it only makes a long payload easier to paste into a document or a source file.</p>" +
+      "<p>The encoding is done locally in your browser. Nothing is uploaded, no account is needed, and the output is plain text you can copy straight into a PDF or a test fixture.</p>",
+    howToUse: [
+      { heading: "Type or paste text", text: "It is encoded as UTF-8 first, so byte counts may exceed character counts." },
+      { heading: "Choose wrapping", text: "Turn on 72-column wrapping for a long payload." },
+      { heading: "Check the output", text: "The body starts with <~ and ends with ~>; z means four zero bytes." },
+      { heading: "Copy or download", text: "Copy the Ascii85 text or save it as a .ascii85 file." },
+    ],
+    useCases: [
+      { title: "PDF experiments", text: "Produce an ASCII85Decode stream for a hand-built PDF." },
+      { title: "Compact text", text: "Store binary-ish data in a plain-text config without base64's padding." },
+      { title: "Round-trip checks", text: "Encode then decode to verify a legacy pipeline." },
+    ],
+    faq: [
+      { q: "What is the z shortcut?", a: "Adobe Ascii85 writes four zero bytes as a single 'z'. It is shorter and is handled by the matching decoder on this site." },
+      { q: "Does wrapping change the data?", a: "No. The decoder ignores whitespace, so 72-column wrapping is display formatting only." },
+      { q: "Is this Z85?", a: "No. This is Adobe Ascii85 with <~ … ~> framing. Z85, RFC 1924 and b85 use different alphabets." },
+      { q: "Is my text uploaded?", a: "No. Encoding happens in your browser with no network request." },
+      { q: "Can I encode a file?", a: "This text tool only encodes what you type. It does not accept file uploads." },
+    ],
+    relatedTools: ["base85-decoder", "base16-encoder", "text-to-binary-converter", "base64", "radix-converter"],
+  },
+
+  "basic-auth-decoder": {
+    title: "Basic Auth Decoder",
+    desc: "Decode an Authorization header into username and password.",
+    icon: "🪪",
+    category: CATEGORIES.converter,
+    seoTitle: "Basic Auth Decoder — Free Online Tool",
+    seoDesc: "Decode a Basic Authorization header or bare base64 into username and password, locally. Runs in your browser — no upload, no sign-up, no verification request.",
+    seoKeywords: ["basic auth decoder", "decode authorization header", "basic auth base64 decoder", "decode user password header", "http basic auth tool", "base64 credentials decoder", "free basic auth decoder", "no upload auth decoder", "decode basic header online", "basic auth inspector", "authorization header parser", "local credential decode"],
+    description:
+      "<p>Paste an <code>Authorization: Basic …</code> header or just the base64 part and see the username and password it contains. Both the parsed values and the original encoded string are shown.</p>" +
+      "<p>This is a decode, not a verification. Nothing is logged in, no service is contacted and no credential is checked — base64 decoding is reversible by anyone who can read the header. Legitimate UTF-8 credentials are shown as text; non-UTF-8 bytes produce a lossy preview with a clear note, while the original base64 stays exact.</p>" +
+      "<p>Everything happens in your browser; the header is never transmitted. If these are real credentials from a log, rotate them — a decoded Basic header is effectively a plaintext password.</p>",
+    howToUse: [
+      { heading: "Paste the header", text: "Either `Basic <base64>` or the bare base64 value." },
+      { heading: "Read the pair", text: "The username and password are shown separately at the first colon." },
+      { heading: "Check encoding", text: "A note appears when the credentials are not valid UTF-8." },
+      { heading: "Close the tab", text: "Nothing is stored; the decoded values only live in this page." },
+    ],
+    useCases: [
+      { title: "Debugging requests", text: "See what credentials a curl command actually sent." },
+      { title: "Log review", text: "Find out whether a leaked header contains a real password." },
+      { title: "Legacy integrations", text: "Inspect an old Basic-auth payload without a server round trip." },
+    ],
+    faq: [
+      { q: "Does this verify the credentials?", a: "No. Nothing is sent to any service, and no login happens. This is a base64 decode of a string you already have." },
+      { q: "Is Basic auth secure?", a: "Only over HTTPS. Base64 is encoding, not encryption — anyone who sees the header can read the password." },
+      { q: "Why did I see replacement characters?", a: "The decoded bytes were not valid UTF-8. The preview is lossy, but the original base64 shown alongside it is exact." },
+      { q: "Is my header uploaded?", a: "No. Decoding happens in your browser and nothing is stored." },
+      { q: "What if there is no colon?", a: "The decoder reports that the value cannot be split into username and password instead of inventing an empty field." },
+    ],
+    relatedTools: ["basic-auth-generator", "base64", "jwt", "hmac-generator", "http-status"],
+  },
+
+  "basic-auth-generator": {
+    title: "Basic Auth Generator",
+    desc: "Build an HTTP Basic Authorization header from credentials.",
+    icon: "🎫",
+    category: CATEGORIES.converter,
+    seoTitle: "Basic Auth Generator — Free Online",
+    seoDesc: "Build an HTTP Basic Authorization header from a username and password in your browser. Nothing is stored or sent — no upload, no sign-up required, no server.",
+    seoKeywords: ["basic auth generator", "create authorization header", "basic auth header builder", "base64 user password", "http basic auth creator", "curl basic auth header", "free basic auth tool", "no upload auth generator", "build basic auth online", "authorization header maker", "basic auth string generator", "local auth header tool"],
+    description:
+      "<p>Enter a username and password and get the exact <code>Authorization: Basic …</code> header, plus a plain-text summary. The value is computed from UTF-8 bytes with base64 and copied with one click.</p>" +
+      "<p>Basic auth encodes credentials rather than encrypting them, so the page says in the result that the header must only be sent over HTTPS. Nothing is stored, logged or transmitted — the credentials exist only in the two input fields on this page.</p>" +
+      "<p>It is deliberately a small utility, not a login system: there is no token exchange, no OAuth flow and no server-side secret. Use it to build a header for a request you are already authorized to make.</p>",
+    howToUse: [
+      { heading: "Enter the username", text: "Any text; it is encoded as UTF-8." },
+      { heading: "Enter the password", text: "Shown as a password field in the tool." },
+      { heading: "Generate", text: "Press the button to build the Basic header." },
+      { heading: "Copy it", text: "Use Copy and paste it into your HTTP client — over HTTPS." },
+    ],
+    useCases: [
+      { title: "curl commands", text: "Build the header for a local or internal API call." },
+      { title: "Testing", text: "Produce a fixed header for a test fixture." },
+      { title: "Learning HTTP", text: "See how a username and password become a base64 header." },
+    ],
+    faq: [
+      { q: "Is this encryption?", a: "No. Base64 is reversible encoding. Basic credentials must only travel over HTTPS, and even then a header in a log is still a plaintext password." },
+      { q: "Are my credentials stored?", a: "No. They live in the form fields on this page and are not written to disk, a server or localStorage." },
+      { q: "Can I build a Bearer token here?", a: "No. This is Basic auth only. Bearer tokens are not derivable from a username and password." },
+      { q: "Does it support non-ASCII?", a: "Yes. Both fields are encoded as UTF-8 first, which is the modern convention; some very old servers expect a different legacy encoding." },
+      { q: "Is anything uploaded?", a: "No. The entire computation is in your browser." },
+    ],
+    relatedTools: ["basic-auth-decoder", "base64", "jwt", "password-generator", "http-status"],
+  },
+
+  "cookie-parser": {
+    title: "Cookie Parser",
+    desc: "Parse Cookie and Set-Cookie headers into readable JSON.",
+    icon: "🍪",
+    category: CATEGORIES.dev,
+    seoTitle: "Cookie Parser — Free Online Header Tool",
+    seoDesc: "Parse Cookie and Set-Cookie headers into a readable name/value list with attributes. Runs in your browser — no upload, no sign-up required, no storage at all.",
+    seoKeywords: ["cookie parser online", "parse set-cookie header", "cookie header decoder", "http cookie inspector", "cookie attribute viewer", "free cookie parser", "no upload cookie tool", "set-cookie attributes", "decode cookie header", "cookie name value tool", "browser cookie parser online", "local cookie inspector"],
+    description:
+      "<p>Paste a <code>Cookie</code> or <code>Set-Cookie</code> header and read the name/value pairs in a structured list. For Set-Cookie, attributes such as Expires, Max-Age, Domain, Path, Secure, HttpOnly and SameSite are shown separately.</p>" +
+      "<p>The parser handles the common quoting and attribute syntax and says when a header has no name/value pair at all. It is a text parser: it does not send the header anywhere, does not store cookies and does not check whether a domain or expiry is semantically valid.</p>" +
+      "<p>Treat anything you paste as a secret. Cookie values are session credentials; use a dummy header when you are just learning the format. Everything runs in your browser with nothing uploaded.</p>",
+    howToUse: [
+      { heading: "Paste the header", text: "A Cookie: or Set-Cookie: line, with or without the prefix." },
+      { heading: "Read the list", text: "Each cookie gets its name and decoded value." },
+      { heading: "Check attributes", text: "Set-Cookie attributes are listed with their values." },
+      { heading: "Close the tab", text: "Nothing is saved — the parsed data lives only in this page." },
+    ],
+    useCases: [
+      { title: "Debugging", text: "See exactly which cookies a request contains." },
+      { title: "Header review", text: "Check whether Secure and HttpOnly are present on a Set-Cookie." },
+      { title: "Teaching", text: "Show the difference between a Cookie and a Set-Cookie header." },
+    ],
+    faq: [
+      { q: "Is my cookie sent anywhere?", a: "No. The header is parsed in your browser and nothing is stored or transmitted. Treat the value as compromised anyway if it was live." },
+      { q: "Does it validate the attributes?", a: "No. It reports what the text says. Whether a domain, path or expiry is correct for the current site needs a real browser and a real request." },
+      { q: "Does it handle quoted values?", a: "Simple surrounding quotes are removed. Escaped characters inside a quoted value are not fully unescaped — use a dedicated parser if you need that." },
+      { q: "Can I parse multiple Set-Cookie headers?", a: "Paste them one at a time. Multiple header lines are normally separate headers, not one string." },
+      { q: "Does it write cookies to this browser?", a: "No. This page never sets document.cookie." },
+    ],
+    relatedTools: ["hreflang-checker", "url-tracking-cleaner", "http-status", "curl-to-code", "user-agent"],
+  },
+
+  "url-tracking-cleaner": {
+    title: "URL Tracking Cleaner",
+    desc: "Remove UTM and click-tracking parameters from links in bulk.",
+    icon: "🧹",
+    category: CATEGORIES.dev,
+    seoTitle: "URL Tracking Cleaner — Free Online",
+    seoDesc: "Strip UTM, gclid, fbclid and other tracking parameters from pasted URL lists in bulk. Runs in your browser — no upload, no sign-up required, no HTTP request.",
+    seoKeywords: ["url tracking remover", "remove utm parameters", "clean url online free", "strip tracking from links", "bulk utm cleaner", "remove fbclid gclid", "url cleaner browser", "no upload url cleaner", "tracking parameter remover", "bulk link cleanup", "strip url parameters", "free url sanitizer"],
+    description:
+      "<p>Paste a list of URLs and get the same links back with known tracking parameters removed. UTM fields, gclid, fbclid, msclkid, igshid, ref and a fixed set of newsletter identifiers are stripped, while every other query parameter is preserved in order.</p>" +
+      "<p>The report says which parameters were removed across the whole list, so a spreadsheet of links can be cleaned in one pass. You can add your own parameter names; matching is case-insensitive.</p>" +
+      "<p>The fixed table is a local snapshot, not a live registry of every tracker, and the tool does not resolve short links or follow redirects — a shortened URL can hide parameters that a plain string rewrite will never see. Nothing is fetched or uploaded.</p>",
+    howToUse: [
+      { heading: "Paste URLs", text: "One per line. Absolute and relative URLs are both handled." },
+      { heading: "Add custom names", text: "Optional comma-separated parameter names for your own trackers." },
+      { heading: "Clean", text: "The cleaned list and the removed-parameter summary appear on the right." },
+      { heading: "Copy", text: "Take the cleaned links back to your document or spreadsheet." },
+    ],
+    useCases: [
+      { title: "Sharing links", text: "Post a clean URL without passing your campaign identity along." },
+      { title: "Documentation", text: "Remove noisy tracking from links in a README." },
+      { title: "Auditing", text: "See which trackers a set of copied links carries." },
+    ],
+    faq: [
+      { q: "Which parameters are removed?", a: "A fixed list of UTM fields plus gclid, gclsrc, dclid, fbclid, msclkid, igshid, ref, ref_src, the Mailchimp and Vero ids, GA/Gl ids and a few click ids. Add your own names in the extra field." },
+      { q: "Does it follow redirects or expand short links?", a: "No. There is no network request at all. A short URL can hide tracking parameters that this tool cannot see." },
+      { q: "Are other query parameters kept?", a: "Yes, in their original order. Only names matching the fixed list or your additions are deleted." },
+      { q: "Is my URL uploaded?", a: "No. The rewriting is entirely local." },
+      { q: "Can it clean a URL with no scheme?", a: "Yes — relative paths are rewritten back to relative paths rather than gaining a made-up host." },
+    ],
+    relatedTools: ["utm-link-builder", "cookie-parser", "sitemap-xml-generator", "meta-tags-generator", "url-encode"],
+  },
+
+  "robots-txt-generator": {
+    title: "robots.txt Generator",
+    desc: "Build a robots.txt file with user-agent rules and sitemaps.",
+    icon: "🤖",
+    category: CATEGORIES.dev,
+    seoTitle: "robots.txt Generator — Free Online",
+    seoDesc: "Build a robots.txt from user-agents, allow and disallow paths, crawl-delay and sitemap URLs. Runs in your browser — no upload, no crawl, no sign-up required.",
+    seoKeywords: ["robots txt generator", "create robots.txt online", "robots file builder", "disallow rule generator", "crawl delay tool", "sitemap directive builder", "free robots txt maker", "no upload robots generator", "user agent rules tool", "robots.txt creator", "seo robots generator", "local robots file"],
+    description:
+      "<p>Fill in user-agents, disallow and allow paths, an optional crawl-delay and one or more sitemap URLs, and get a ready-to-download robots.txt. Rules are written in standard grouped order, with each group&apos;s directives kept together.</p>" +
+      "<p>The generator does not crawl your site, check that the paths exist, or confirm that any crawler actually obeys the result — those need a live request and a crawler log. It writes exactly the directives you supply and shows a short note about the standard rule order in the result.</p>" +
+      "<p>Everything runs in your browser: the file is assembled from the form fields and downloaded locally, with no upload and no account.</p>",
+    howToUse: [
+      { heading: "Pick the user-agents", text: "Comma separated. `*` is the default catch-all." },
+      { heading: "Add paths", text: "One disallow or allow path per line." },
+      { heading: "Set crawl-delay and sitemaps", text: "Both optional; sitemaps get their own Sitemap: lines." },
+      { heading: "Download", text: "Save robots.txt and place it at the root of your site." },
+    ],
+    useCases: [
+      { title: "New sites", text: "Create the first robots.txt without memorising the directive order." },
+      { title: "Blocking bots", text: "Add a separate group for an agent you want to exclude." },
+      { title: "SEO checks", text: "See the sitemap directive alongside the crawl rules." },
+    ],
+    faq: [
+      { q: "Does it crawl my site?", a: "No. There is no network request. The file is built from the form fields only." },
+      { q: "Will crawlers obey it?", a: "Well-behaved ones will; the tool cannot verify that. A rule that is syntactically right can still be ignored by a bot that does not care." },
+      { q: "Can I add multiple user-agent groups?", a: "This form builds one group. To add a second, generate another file and paste the groups together." },
+      { q: "Does robots.txt block indexing?", a: "Not reliably — it controls crawling, not indexing. Use noindex for pages that must not appear in search results." },
+      { q: "Is anything uploaded?", a: "No. The file is generated and downloaded in your browser." },
+    ],
+    relatedTools: ["sitemap-xml-generator", "hreflang-checker", "meta-tags-generator", "json-ld-generator", "sitemap-compare"],
+  },
+
+  "sitemap-xml-generator": {
+    title: "Sitemap XML Generator",
+    desc: "Turn a URL list into sitemap.xml or a sitemap index.",
+    icon: "🗂️",
+    category: CATEGORIES.dev,
+    seoTitle: "Sitemap Generator — Free Online XML",
+    seoDesc: "Turn a pasted URL list into a valid sitemap.xml or sitemap index with optional lastmod, changefreq and priority. No upload — runs in your browser, no sign-up.",
+    seoKeywords: ["sitemap generator online", "create sitemap xml free", "sitemap index generator", "url list to sitemap", "xml sitemap maker", "free sitemap builder", "no upload sitemap tool", "sitemaps.org limits", "sitemap lastmod generator", "bulk url sitemap", "sitemap xml generator browser", "seo sitemap creator"],
+    description:
+      "<p>Paste absolute URLs, one per line, and get a valid sitemap.xml. Optionally add a shared lastmod, changefreq and priority, or switch to sitemap-index mode to point at other sitemap files.</p>" +
+      "<p>The generator never invents a lastmod: if you leave it empty, no lastmod element is emitted. XML-special characters in URLs are escaped, and the file is capped at the sitemaps.org limits of 50,000 URLs and 50 MB uncompressed, with a readable error instead of a truncated file.</p>" +
+      "<p>It does not fetch or verify any URL — reachability is not something a string generator can know. Everything runs in your browser; nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Paste the URLs", text: "One absolute URL per line; duplicates are kept as given." },
+      { heading: "Set optional hints", text: "lastmod, changefreq and priority are omitted unless you set them." },
+      { heading: "Choose the mode", text: "urlset for pages, sitemapindex for a list of sitemap files." },
+      { heading: "Download", text: "Save sitemap.xml and place it at your site root." },
+    ],
+    useCases: [
+      { title: "Static sites", text: "Generate a sitemap from a URL list after a build." },
+      { title: "Large sites", text: "Build an index pointing at several per-section sitemaps." },
+      { title: "Checking limits", text: "Find out when a single sitemap has grown past 50,000 URLs." },
+    ],
+    faq: [
+      { q: "Does it check the URLs?", a: "No. There is no network request. Whether a URL returns 200 is a separate check." },
+      { q: "Why is there no lastmod?", a: "Because you did not supply one. The tool never invents a modification date." },
+      { q: "What are the limits?", a: "50,000 URLs and 50 MB uncompressed per sitemap, per sitemaps.org. Above either, the tool reports the problem instead of emitting a file search engines may reject." },
+      { q: "What is the difference between urlset and index?", a: "A urlset lists pages. A sitemap index points at other sitemap files. Only urlset entries get lastmod, changefreq and priority." },
+      { q: "Is my URL list uploaded?", a: "No. The XML is generated in your browser." },
+    ],
+    relatedTools: ["robots-txt-generator", "sitemap-compare", "hreflang-checker", "meta-tags-generator", "url-tracking-cleaner"],
+  },
+
+  "hreflang-checker": {
+    title: "Hreflang Checker",
+    desc: "Check hreflang tags in pasted HTML or an XML sitemap.",
+    icon: "🌐",
+    category: CATEGORIES.dev,
+    seoTitle: "Hreflang Checker — Free Online Tool",
+    seoDesc: "Extract and sanity-check hreflang annotations from pasted HTML or a sitemap, with BCP47 shape checks. No crawling — runs in your browser, no upload, no sign-up.",
+    seoKeywords: ["hreflang checker", "check hreflang tags online", "hreflang validator free", "language alternate tag checker", "bcp47 checker", "hreflang sitemap tool", "free hreflang audit", "no upload seo checker", "hreflang link extractor", "x-default checker", "multilingual seo tool", "browser hreflang checker"],
+    description:
+      "<p>Paste the HTML of one or two pages, or an XML sitemap, and the tool extracts every <code>rel=\"alternate\" hreflang</code> link into a table. It lists the language codes, absolute URLs, duplicates and any shape problems it found.</p>" +
+      "<p>Language codes get a lightweight BCP47 structure check, with <code>x-default</code> accepted explicitly. That is not the IANA registry: a well-formed code can still be an unusual or unregistered one.</p>" +
+      "<p>The important limit is that nothing is crawled. Reciprocal links — the other page pointing back — can only be compared inside the documents you pasted; a complete hreflang audit needs a real crawler. No URL is fetched and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Paste one or two documents", text: "Page HTML or a sitemap XML; both can be pasted into the same box." },
+      { heading: "Read the table", text: "Each hreflang link, its language and whether the URL is absolute." },
+      { heading: "Check the warnings", text: "Relative URLs, missing hreflang and malformed codes are reported." },
+      { heading: "Fix the source", text: "Add reciprocal links and a self-referencing entry in your own HTML." },
+    ],
+    useCases: [
+      { title: "Multilingual sites", text: "Check that every locale has an alternate link." },
+      { title: "Sitemap review", text: "List the hreflang annotations inside an XML sitemap." },
+      { title: "Migration QA", text: "Spot relative URLs and malformed language tags before launch." },
+    ],
+    faq: [
+      { q: "Does it follow the URLs?", a: "No. There is no network request. Reciprocal links can only be compared within the text you pasted." },
+      { q: "Is the BCP47 check complete?", a: "No. It checks the shape of the tag and accepts x-default; it does not consult the IANA language registry." },
+      { q: "Why is an absolute URL required?", a: "Search engines expect absolute hreflang URLs. A relative one is flagged but still listed so you can see it." },
+      { q: "Can it verify a self-referencing entry?", a: "Only if the page containing it is among the documents you pasted. A full audit needs a crawl." },
+      { q: "Is my HTML uploaded?", a: "No. Extraction happens in your browser." },
+    ],
+    relatedTools: ["sitemap-xml-generator", "robots-txt-generator", "meta-tags-generator", "json-ld-generator", "cookie-parser"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

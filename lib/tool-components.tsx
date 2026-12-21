@@ -362,6 +362,18 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "similar-photo-finder": () => import("@/components/tools/SimilarPhotoFinderTool"),
   "image-to-ascii-art": () => import("@/components/tools/ImageToAsciiArtTool"),
   "aspect-ratio-calculator": () => import("@/components/tools/AspectRatioCalculatorTool"),
+  // ==================== InBrowser B4 web/text (2026-12) ====================
+  "base16-decoder": () => import("@/components/tools/Base16DecoderTool"),
+  "base16-encoder": () => import("@/components/tools/Base16EncoderTool"),
+  "base85-decoder": () => import("@/components/tools/Base85DecoderTool"),
+  "base85-encoder": () => import("@/components/tools/Base85EncoderTool"),
+  "basic-auth-decoder": () => import("@/components/tools/BasicAuthDecoderTool"),
+  "basic-auth-generator": () => import("@/components/tools/BasicAuthGeneratorTool"),
+  "cookie-parser": () => import("@/components/tools/CookieParserTool"),
+  "url-tracking-cleaner": () => import("@/components/tools/UrlTrackingCleanerTool"),
+  "robots-txt-generator": () => import("@/components/tools/RobotsTxtGeneratorTool"),
+  "sitemap-xml-generator": () => import("@/components/tools/SitemapXmlGeneratorTool"),
+  "hreflang-checker": () => import("@/components/tools/HreflangCheckerTool"),
 };
 
 // ---------------------------------------------------------------------------
