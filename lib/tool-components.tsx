@@ -386,6 +386,18 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "vin-validator": () => import("@/components/tools/VinValidatorTool"),
   "add-prefix-suffix": () => import("@/components/tools/AddPrefixSuffixTool"),
   "text-to-binary-converter": () => import("@/components/tools/TextToBinaryConverterTool"),
+  // ==================== InBrowser B4 T18: colour / font / markup (2026-12) ====================
+  "color-contrast-matrix": () => import("@/components/tools/ColorContrastMatrixTool"),
+  "color-palette-generator": () => import("@/components/tools/ColorPaletteGeneratorTool"),
+  "delta-e-2000-calculator": () => import("@/components/tools/DeltaE2000CalculatorTool"),
+  "font-file-viewer": () => import("@/components/tools/FontFileViewerTool"),
+  "font-glyph-checker": () => import("@/components/tools/FontGlyphCheckerTool"),
+  "font-subset-generator": () => import("@/components/tools/FontSubsetGeneratorTool"),
+  "font-to-woff2": () => import("@/components/tools/FontToWoff2Tool"),
+  "html-to-png-converter": () => import("@/components/tools/HtmlToPngConverterTool"),
+  "jwk-pem-converter": () => import("@/components/tools/JwkPemConverterTool"),
+  "css-specificity-calculator": () => import("@/components/tools/CssSpecificityCalculatorTool"),
+  "markdown-local-link-checker": () => import("@/components/tools/MarkdownLocalLinkCheckerTool"),
 };
 
 // ---------------------------------------------------------------------------

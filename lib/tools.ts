@@ -11949,6 +11949,370 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["base16-decoder", "base85-encoder", "add-prefix-suffix", "text-encoding-converter", "byte-converter"],
   },
 
+  // ==================== InBrowser B4 T18: colour / font / markup (2026-12) ====================
+  "color-contrast-matrix": {
+    title: "Color Contrast Matrix",
+    desc: "Check every foreground and background pair for WCAG AA.",
+    icon: "🎨",
+    category: CATEGORIES.image,
+    seoTitle: "Color Contrast Matrix — Free Online",
+    seoDesc: "Check every foreground and background HEX pair for WCAG AA and AAA contrast locally. Runs in your browser — no upload, no signup, no server. Grid view.",
+    seoKeywords: ["color contrast matrix", "wcag contrast checker", "hex contrast grid", "aa contrast calculator", "aaa contrast tool", "free contrast matrix", "foreground background checker", "no upload color tool", "browser contrast grid", "wcag 2.1 ratio", "contrast pair checker", "local accessibility tool"],
+    description:
+      "<p>Paste two to twelve HEX colours and get a full N×N grid of contrast ratios. Every cell shows the ratio and whether it passes AA for normal text, AA for large text, or fails. The diagonal compares a colour with itself and always reads 1:1.</p>" +
+      "<p>Ratios use WCAG 2.1 relative luminance in the sRGB colour space. Normal text needs 4.5:1, large text 3:1, AAA normal 7:1 and AAA large 4.5:1. The tool does not compute APCA and does not accept alpha channels: composite a transparent colour onto its intended background first.</p>" +
+      "<p>This is a numerical check, not a judgement about whether a palette looks good or whether your font is actually large enough to qualify. Everything runs locally in your browser — colours are never uploaded and no account is required.</p>",
+    howToUse: [
+      { heading: "Paste colours", text: "HEX values separated by spaces, commas or new lines." },
+      { heading: "Build the grid", text: "Each row is a foreground, each column a background." },
+      { heading: "Read the flags", text: "AA, AA-large or fail for each pairing." },
+      { heading: "Copy or download", text: "Save the tab-separated grid for a design review." },
+    ],
+    useCases: [
+      { title: "Design systems", text: "Check all theme colours against each other at once." },
+      { title: "Accessibility review", text: "Find pairs that only pass for large text." },
+      { title: "Documentation", text: "Export a matrix showing why a pairing was rejected." },
+    ],
+    faq: [
+      { q: "Does this support APCA?", a: "No. It implements WCAG 2.1 relative luminance only. APCA uses a different model and is not included." },
+      { q: "Can I use transparent colours?", a: "No. Alpha values are not accepted. Composite the colour onto the background it will actually sit on, then paste the resulting HEX." },
+      { q: "What counts as large text?", a: "WCAG defines it roughly as 18 pt regular or 14 pt bold. The tool reports the large-text threshold; your typography must meet the definition." },
+      { q: "Why is a cell marked AA-large but not AA?", a: "Its ratio is at least 3:1 but below 4.5:1, so it is acceptable only for large text." },
+      { q: "Are my colours uploaded?", a: "No. The matrix is computed in your browser." },
+    ],
+    relatedTools: ["color-palette-generator", "color-contrast", "color-picker", "color-converter", "delta-e-2000-calculator"],
+  },
+
+  "color-palette-generator": {
+    title: "Color Palette Generator",
+    desc: "Build six HEX colour schemes from one starting colour.",
+    icon: "🌈",
+    category: CATEGORIES.image,
+    seoTitle: "Color Palette Generator — Free Online",
+    seoDesc: "Build six HEX colour schemes from one starting colour in your browser. No upload, no signup, no server — every palette is generated locally. Six schemes.",
+    seoKeywords: ["color palette generator", "hex scheme maker", "complementary colors online", "analogous palette tool", "triadic color generator", "free palette builder", "hsl color scheme", "no upload color tool", "tetradic colors", "split complementary palette", "browser palette maker", "monochrome colors"],
+    description:
+      "<p>Type one HEX colour and get six practical schemes: complementary, analogous, triadic, tetradic, split complementary and monochromatic. Each scheme lists its HEX values with a live swatch preview, ready to copy into a design file.</p>" +
+      "<p>The schemes are computed by shifting hue and lightness in HSL. That is fast and predictable, but it is not a perceptually uniform colour space: equal hue steps do not always look equally spaced, and a generated combination may not be readable as text on a page.</p>" +
+      "<p>Use the colour contrast matrix to check any foreground/background pairing before shipping it, and the colour-blindness simulator if the palette carries meaning. No colours are uploaded: the whole calculation happens locally in your browser.</p>",
+    howToUse: [
+      { heading: "Enter a HEX colour", text: "Three or six digits; the preview updates immediately." },
+      { heading: "Review six schemes", text: "Each row is one scheme with its HEX values." },
+      { heading: "Compare swatches", text: "The preview shows how the mixed colours look together." },
+      { heading: "Copy a value", text: "Use the result table's Copy button to take the schemes." },
+    ],
+    useCases: [
+      { title: "Brand exploration", text: "Start from a primary colour and see plausible companions." },
+      { title: "Chart colours", text: "Generate a related set for series in a dashboard." },
+      { title: "Teaching colour", text: "Show the difference between hue families and tints." },
+    ],
+    faq: [
+      { q: "Are these perceptually uniform palettes?", a: "No. They use HSL arithmetic, which is simple but not perceptually uniform. Judge the swatches and run a contrast check before using them." },
+      { q: "Does it check colour blindness?", a: "No. Use the colour-blindness simulator from the related tools for that check." },
+      { q: "Can I start from RGB or HSL?", a: "This page takes HEX only. Convert your input with the colour converter first." },
+      { q: "Which scheme should I choose?", a: "It depends on the job. Complementary gives strong contrast; analogous is quieter; monochromatic is safest for a single-hue interface." },
+      { q: "Is my colour uploaded?", a: "No. Everything is computed in your browser." },
+    ],
+    relatedTools: ["color-contrast-matrix", "color-picker", "color-converter", "image-color-palette", "delta-e-2000-calculator"],
+  },
+
+  "delta-e-2000-calculator": {
+    title: "Delta E 2000 Calculator",
+    desc: "Compute CIEDE2000 colour difference for Lab pairs.",
+    icon: "📐",
+    category: CATEGORIES.image,
+    seoTitle: "Delta E 2000 — Free Online Calculator",
+    seoDesc: "Compute CIEDE2000 colour difference from pasted Lab pairs and download a CSV report. Runs in your browser — no upload, no signup, no server. CSV output.",
+    seoKeywords: ["delta e 2000 calculator", "ciede2000 online", "lab color difference", "delta e calculator free", "color difference csv", "ciede2000 formula tool", "lab d65 calculator", "free delta e tool", "color tolerance checker", "no upload color calculator", "browser lab tool", "print color comparison"],
+    description:
+      "<p>Paste CSV rows of paired Lab values and get the CIEDE2000 colour difference for each row, with a small verdict such as just noticeable or clear difference. The output is CSV so it can go straight back into a spreadsheet or quality report.</p>" +
+      "<p>Input must be Lab (D65). HEX, RGB and LCh are deliberately not accepted: converting them first would require assumptions about white point and colour management that this tool cannot verify. L must be between 0 and 100; a and b are open numbers.</p>" +
+      "<p>The implementation follows the CIEDE2000 formula with its weighting and hue-rotation terms. A tolerance near 1–2.3 is a common rule of thumb, not a specification — set your own threshold for your workflow. No colour database is contacted, and every line is computed locally in your browser.</p>",
+    howToUse: [
+      { heading: "Prepare Lab pairs", text: "One row per pair: label,target L,a,b,measured L,a,b." },
+      { heading: "Paste the CSV", text: "Comma separated; a header row is not required." },
+      { heading: "Compute", text: "Read deltaE00 and the short verdict for each row." },
+      { heading: "Download", text: "Save the CSV report for further analysis." },
+    ],
+    useCases: [
+      { title: "Print QA", text: "Compare a measured swatch with its Lab target." },
+      { title: "Material matching", text: "Rank samples by perceptual difference." },
+      { title: "Formula testing", text: "Check an implementation against published CIEDE2000 examples." },
+    ],
+    faq: [
+      { q: "Can I paste HEX or RGB?", a: "No. This tool only accepts Lab (D65) values. Converting from HEX would need a white point and colour profile the page cannot verify." },
+      { q: "What tolerance should I use?", a: "A ΔE00 near 1 is often imperceptible and 2.3 just noticeable, but real tolerances are industry and material specific." },
+      { q: "How accurate is the formula?", a: "The full CIEDE2000 terms are implemented with double-precision maths. Small rounding differences from other implementations are expected." },
+      { q: "Does it convert colour spaces?", a: "No. There is no colour management or gamut conversion here." },
+      { q: "Is my data uploaded?", a: "No. Calculations happen locally in your browser." },
+    ],
+    relatedTools: ["color-contrast-matrix", "color-palette-generator", "color-converter", "image-color-palette"],
+  },
+
+  "font-file-viewer": {
+    title: "Font File Viewer",
+    desc: "Inspect TTF, OTF and WOFF font tables and preview glyphs.",
+    icon: "🔤",
+    category: CATEGORIES.dev,
+    seoTitle: "Font File Viewer — Free Online Tool",
+    seoDesc: "Inspect a local TTF, OTF or WOFF font's tables and preview it in your browser. No upload, no signup, no server — your font stays on this device. Table list.",
+    seoKeywords: ["font file viewer", "inspect ttf tables", "otf font viewer online", "woff font inspector", "font name table reader", "free font analyzer", "browser font preview", "no upload font tool", "list font tables", "glyph preview tool", "font metadata checker", "local font viewer"],
+    description:
+      "<p>Choose a font from your device and read its table directory, format and name records without uploading it. The viewer lists table tags with their sizes and shows family, subfamily, full name and version from the name table where present.</p>" +
+      "<p>For TTF and WOFF1 files the page also tries to register the bytes as a browser FontFace, so the preview box renders with your actual font. WOFF2 is deliberately limited to browser preview: its tables are compressed with Brotli and cannot be decoded by this lightweight reader, so the page says so instead of showing wrong values.</p>" +
+      "<p>Variable font axes depend on the browser's own support and are not interpreted here. Files are capped at 30 MB to keep the tab responsive. Nothing is uploaded, logged or stored — the file is read with File.arrayBuffer in your browser.</p>",
+    howToUse: [
+      { heading: "Choose a font", text: "TTF, OTF, WOFF or WOFF2 up to 30 MB." },
+      { heading: "Read the metadata", text: "Format, table count and name records are shown." },
+      { heading: "Preview text", text: "Type your own sample to see the font in use." },
+      { heading: "Compare tables", text: "The table list shows which features the font contains." },
+    ],
+    useCases: [
+      { title: "Font intake", text: "Check what a client delivered before installing it." },
+      { title: "Debugging", text: "Confirm a font actually contains the expected tables." },
+      { title: "Teaching", text: "Show that a font is a container of named tables." },
+    ],
+    faq: [
+      { q: "Can it read WOFF2 tables?", a: "No. WOFF2 uses Brotli and a transformed glyf table. The browser can preview it, but table details need TTF, OTF or WOFF1." },
+      { q: "Does it check glyph quality?", a: "No. It reads metadata and table sizes; it does not judge outlines, hinting or spacing." },
+      { q: "Are variable axes supported?", a: "Only whatever the browser itself does when it renders the FontFace. This page does not list or control axes." },
+      { q: "What is the size limit?", a: "30 MB per file. Larger fonts make the tab unresponsive and are rejected locally." },
+      { q: "Is my font uploaded?", a: "No. It is read locally in your browser." },
+    ],
+    relatedTools: ["font-glyph-checker", "font-subset-generator", "font-to-woff2", "local-font-book", "svg-editor"],
+  },
+
+  "font-glyph-checker": {
+    title: "Font Glyph Checker",
+    desc: "Find characters missing from a font you upload locally.",
+    icon: "🔍",
+    category: CATEGORIES.dev,
+    seoTitle: "Font Glyph Checker — Free Online",
+    seoDesc: "Find characters missing from a font you choose locally and get a coverage report. Runs in your browser — no upload, no signup, no server. Formats 4/12.",
+    seoKeywords: ["font glyph checker", "check missing glyphs", "font coverage tool", "cmap reader online", "unicode coverage checker", "free font character check", "browser glyph checker", "no upload font tool", "check font for characters", "cmap format 4", "font missing characters", "local font tester"],
+    description:
+      "<p>Select a TTF, OTF or WOFF1 font and paste the characters your project needs. The tool reads the font's cmap table, lists every missing character with its Unicode code point and reports the percentage of characters covered.</p>" +
+      "<p>Only cmap formats 4 and 12 are supported, which covers the common BMP and full-Unicode fonts. A WOFF2 input is refused rather than silently misread. The check answers a narrow question: does the font map this code point to a glyph?</p>" +
+      "<p>It does not tell you whether the glyph looks right, whether ligatures or stylistic sets are present, or whether the font licence permits your use. Files are read locally with File.arrayBuffer; nothing is uploaded and no server is involved.</p>",
+    howToUse: [
+      { heading: "Choose a font", text: "TTF, OTF or WOFF1 up to 30 MB." },
+      { heading: "Paste characters", text: "Any text, including emoji and non-Latin scripts." },
+      { heading: "Read the report", text: "Missing characters and their code points are listed." },
+      { heading: "Check coverage", text: "The percentage tells you how much of the text is mapped." },
+    ],
+    useCases: [
+      { title: "Localisation QA", text: "Check a font before shipping a new language." },
+      { title: "Icon fonts", text: "Verify that all code points used in CSS exist." },
+      { title: "Font selection", text: "Compare candidate fonts against your real content." },
+    ],
+    faq: [
+      { q: "Does this work with WOFF2?", a: "No. WOFF2 needs Brotli decoding that this simple reader does not do. The page rejects it rather than giving a false answer." },
+      { q: "Which cmap formats are read?", a: "Format 4 for the BMP and format 12 for full Unicode. Other formats are reported as unsupported." },
+      { q: "Does a mapped glyph look correct?", a: "That is not checked. This is a character-map test, not a visual or linguistic review." },
+      { q: "Are ligatures checked?", a: "No. Only single code points are tested; OpenType features and substitution rules are out of scope." },
+      { q: "Is my font uploaded?", a: "No. Reading and comparison happen in your browser." },
+    ],
+    relatedTools: ["font-file-viewer", "font-subset-generator", "font-to-woff2", "ipa-keyboard", "unicode"],
+  },
+
+  "font-subset-generator": {
+    title: "Font Subset Generator",
+    desc: "List the glyphs you need and get a CSS unicode-range rule.",
+    icon: "📋",
+    category: CATEGORIES.dev,
+    seoTitle: "Font Subset Planner — Free Online",
+    seoDesc: "Plan a font subset with code points, CSS unicode-range and a coverage report. Runs in your browser — no upload, no signup, no font encoding. CSS included.",
+    seoKeywords: ["font subset planner", "unicode range generator", "css unicode-range tool", "list font code points", "subset font online", "font coverage report", "free subset planner", "no upload font tool", "codepoint list generator", "font subset css", "browser font planner", "glyph coverage tool"],
+    description:
+      "<p>Upload a font and paste the characters you plan to use. The planner reads the cmap table, lists the supported code points, names the missing ones and writes a CSS <code>@font-face</code> rule with a matching <code>unicode-range</code>.</p>" +
+      "<p>This is a planning tool, not a font encoder. It does not produce a subset font binary — that requires a font editor or server-side library. The CSS it generates is a starting point you can pair with a subset file created elsewhere.</p>" +
+      "<p>Coverage is reported honestly: characters present in the cmap count as covered, missing ones are listed with their code points. WOFF2 input is not supported, and only cmap formats 4 and 12 are read. Everything happens locally in your browser; nothing is uploaded or stored.</p>",
+    howToUse: [
+      { heading: "Choose a font", text: "TTF, OTF or WOFF1 up to 30 MB." },
+      { heading: "Paste required text", text: "Only these characters enter the subset plan." },
+      { heading: "Review coverage", text: "Present and missing code points are separated." },
+      { heading: "Copy the CSS", text: "Take the unicode-range rule into your stylesheet." },
+    ],
+    useCases: [
+      { title: "Performance planning", text: "See exactly which code points a subset would need." },
+      { title: "CSS setup", text: "Generate a unicode-range rule for a self-hosted font." },
+      { title: "Coverage reports", text: "Document what a font cannot render in your UI." },
+    ],
+    faq: [
+      { q: "Can I download a subset font?", a: "No. This is a subset planner, not a font encoder. It never claims to produce a font binary." },
+      { q: "What do I do with the CSS?", a: "Create the subset file with a font editor or server tool, then use the generated unicode-range rule to load only when needed." },
+      { q: "Why is WOFF2 rejected?", a: "Its compressed table format is outside this lightweight reader. Use a TTF, OTF or WOFF1 source." },
+      { q: "Does coverage mean the glyph looks right?", a: "No. It only means the cmap maps the code point. Visual review is still necessary." },
+      { q: "Is my font uploaded?", a: "No. The plan is generated in your browser." },
+    ],
+    relatedTools: ["font-file-viewer", "font-glyph-checker", "font-to-woff2", "local-font-book"],
+  },
+
+  "font-to-woff2": {
+    title: "Font to WOFF2",
+    desc: "Inspect a font and export a WOFF web font locally.",
+    icon: "🅆",
+    category: CATEGORIES.dev,
+    seoTitle: "Font to WOFF — Free Online Tool",
+    seoDesc: "Convert a local TTF or OTF font to a WOFF web font in your browser. No upload, no signup, no server — the download is honestly named .woff. File is .woff.",
+    seoKeywords: ["font to woff converter", "ttf to woff online", "otf to woff free", "web font converter", "compress font locally", "woff encoder browser", "no upload font converter", "font compression tool", "ttf web font", "free woff maker", "local font converter", "font file optimizer"],
+    description:
+      "<p>Choose one or more TTF or OTF fonts and compress their tables with <code>CompressionStream(\"deflate\")</code> into a standard WOFF1 container. The download is named <code>.woff</code> and the page states the format prominently.</p>" +
+      "<p>The title keeps the familiar font-to-woff2 wording so people looking for a web-font converter find it, but the actual output is WOFF1. Browsers have no WOFF2 encoder; the approved WASM encoder cannot be bundled for the web because it statically requires Node's fs and path modules. This is an honest fallback, not a hidden downgrade.</p>" +
+      "<p>CFF outlines and variable-font tables are copied through rather than transformed, so their fidelity and size can differ from a dedicated converter. Files are read locally and capped at 30 MB. Nothing is uploaded, and the size comparison is computed in this tab.</p>",
+    howToUse: [
+      { heading: "Choose TTF or OTF", text: "Up to ten files, 30 MB each." },
+      { heading: "Wait for local compression", text: "Tables are deflated in this browser, not on a server." },
+      { heading: "Compare sizes", text: "The report says whether compression actually helped." },
+      { heading: "Download .woff", text: "The extension matches the real output format." },
+    ],
+    useCases: [
+      { title: "Web font packaging", text: "Make a WOFF1 file for a self-hosted font." },
+      { title: "Size experiments", text: "See how much table compression saves for a given font." },
+      { title: "Batch preparation", text: "Convert several regular fonts in one pass." },
+    ],
+    faq: [
+      { q: "Is this really WOFF2?", a: "No. It outputs WOFF1 with a .woff extension. The page says so at the top, and the download name matches what you get." },
+      { q: "Why not use a WASM encoder?", a: "The approved wawoff2 build statically requires Node's fs and path modules, so it cannot be bundled into a browser page. Rather than ship a broken tool, this page uses an honest WOFF1 fallback." },
+      { q: "Are variable fonts preserved?", a: "Their tables are copied, not transformed. Browser support for the axes still varies and size savings may be smaller." },
+      { q: "Can I convert WOFF2 input?", a: "No. This tool accepts TTF and OTF source fonts only." },
+      { q: "Is my font uploaded?", a: "No. Compression and download happen in your browser." },
+    ],
+    relatedTools: ["font-file-viewer", "font-subset-generator", "font-glyph-checker", "image-convert", "css-minifier"],
+  },
+
+  "html-to-png-converter": {
+    title: "HTML to PNG Converter",
+    desc: "Render self-contained HTML into a PNG image locally.",
+    icon: "🖼️",
+    category: CATEGORIES.dev,
+    seoTitle: "HTML to PNG — Free Online Converter",
+    seoDesc: "Render self-contained HTML to PNG with an in-browser snapshot. No upload, no signup, no server, no scripts — the image is drawn locally. PNG up to 4K.",
+    seoKeywords: ["html to png converter", "html snapshot tool", "render html image", "foreignobject html png", "free html to image", "browser html screenshot", "no upload html converter", "inline css to png", "html card to image", "offline html renderer", "png export html", "local html snapshot"],
+    description:
+      "<p>Paste self-contained HTML and CSS, set a canvas size, and get a PNG rendered entirely in your browser. The tool wraps the markup in an SVG foreignObject, draws it to a canvas and lets you export at 1× or 2×.</p>" +
+      "<p>Only inline markup works: JavaScript is never executed, external images and fonts are not fetched, and <code>@import</code> rules are ignored. Forms and iframes can render blank inside a foreignObject. Unsupported CSS degrades, and Safari may paint a foreignObject differently from Chrome.</p>" +
+      "<p>Warnings are shown for scripts, remote assets and form controls so you know what was left out. Output is capped at 4096 px. Nothing is uploaded — no screenshot service is contacted, and the PNG is drawn on your device.</p>",
+    howToUse: [
+      { heading: "Paste HTML", text: "Use inline CSS; no scripts or external URLs." },
+      { heading: "Set width and height", text: "Up to 4096 px on each side." },
+      { heading: "Check the preview", text: "Read any warnings about unsupported content." },
+      { heading: "Export PNG", text: "Choose 1× or 2× and save the image." },
+    ],
+    useCases: [
+      { title: "Social cards", text: "Render a simple text-and-colour card locally." },
+      { title: "Bug reports", text: "Turn a small HTML snippet into an image attachment." },
+      { title: "Teaching", text: "Show how markup becomes pixels without a server." },
+    ],
+    faq: [
+      { q: "Does it run JavaScript?", a: "No. Scripts in the pasted HTML are not executed and a warning is shown. The snapshot is markup and CSS only." },
+      { q: "Can it load external images or fonts?", a: "No. Remote URLs are not fetched. Use data URLs or inline styles if you need an asset." },
+      { q: "Why does Safari look different?", a: "SVG foreignObject rendering differs between engines. Some CSS properties degrade or do not apply at all." },
+      { q: "What is the output limit?", a: "4096 px per side. Larger canvases can fail in some browsers, so the tool refuses them." },
+      { q: "Is my HTML uploaded?", a: "No. Rendering happens in your browser with no network request for your content." },
+    ],
+    relatedTools: ["svg-to-image-converter", "markdown-local-link-checker", "css-minifier", "css-specificity-calculator", "meta-tags-generator", "html-formatter"],
+  },
+
+  "jwk-pem-converter": {
+    title: "JWK to PEM Converter",
+    desc: "Convert RSA and EC keys between JWK and PEM locally.",
+    icon: "🔑",
+    category: CATEGORIES.dev,
+    seoTitle: "JWK PEM Converter — Free Online",
+    seoDesc: "Convert RSA and EC keys between JWK and PEM in your browser. Private keys stay in this tab — no upload, no signup and no server requests. WebCrypto only.",
+    seoKeywords: ["jwk to pem converter", "pem to jwk online", "rsa key converter", "ec key format tool", "webcrypto pem export", "free jwk converter", "private key to pem", "no upload key tool", "spki pkcs8 converter", "jwk json to pem", "browser key converter", "local key format tool"],
+    description:
+      "<p>Convert bare RSA and EC keys between JSON Web Key format and PEM. JWK → PEM produces a public SPKI or private PKCS8 block; PEM → JWK reads either block and returns the key as JSON.</p>" +
+      "<p>WebCrypto performs the import and export in this tab, so the page needs HTTPS or localhost. OKP keys such as Ed25519 depend on browser support and are reported as unsupported rather than converted incorrectly. Encrypted private keys and X.509 certificates are not handled — this tool is for bare keys only.</p>" +
+      "<p>Public keys are not secrets, but private keys are: nothing is uploaded, logged or saved, and the result exists only in the output box until you copy it. Clearing the page removes the key bytes from this session.</p>",
+    howToUse: [
+      { heading: "Choose a direction", text: "JWK → PEM or PEM → JWK." },
+      { heading: "Paste the key", text: "A JSON JWK object or a full PEM block." },
+      { heading: "Select public or private", text: "For JWK → PEM, choose SPKI or PKCS8." },
+      { heading: "Copy the result", text: "Download as .pem or .jwk.json." },
+    ],
+    useCases: [
+      { title: "Config migration", text: "Move a key between tools that use different formats." },
+      { title: "API setup", text: "Prepare a public key for a service that expects PEM." },
+      { title: "Debugging", text: "Inspect the JWK fields behind a PEM key." },
+    ],
+    faq: [
+      { q: "Does it support Ed25519?", a: "OKP support varies across browsers. This tool refuses OKP rather than returning a wrong conversion; use RSA or EC keys." },
+      { q: "Can it read certificates?", a: "No. Only bare SPKI and PKCS8 blocks are accepted. Certificate chains and encrypted private keys are out of scope." },
+      { q: "Why does the page need HTTPS?", a: "WebCrypto's subtle API is available only in secure contexts. Localhost works too." },
+      { q: "Is my private key stored?", a: "No. There is no localStorage, no logging and no server call. The key stays in this tab." },
+      { q: "Can I use this offline?", a: "Yes, once the page is loaded. No external service is contacted for any conversion." },
+    ],
+    relatedTools: ["jwt", "jwt-generator", "hmac-generator", "saml-response-viewer", "base64"],
+  },
+
+  "css-specificity-calculator": {
+    title: "CSS Specificity Calculator",
+    desc: "Score CSS selectors including :is(), :where() and :has().",
+    icon: "#️⃣",
+    category: CATEGORIES.dev,
+    seoTitle: "CSS Specificity — Free Online Tool",
+    seoDesc: "Score CSS selectors including :is(), :where() and :has() locally. Runs in your browser — no upload, no signup, no server, no stylesheet sent. Sorted output.",
+    seoKeywords: ["css specificity calculator", "selector specificity tool", "is where has specificity", "css cascade calculator", "specificity tuple checker", "free css tool", "browser css calculator", "no upload css tool", "id class type score", "selector priority tool", "css debugging tool", "local specificity checker"],
+    description:
+      "<p>Paste a list of CSS selectors and get each one's (ID, CLASS, TYPE) tuple, sorted from highest to lowest specificity. The scorer understands <code>:is()</code>, <code>:where()</code>, <code>:has()</code> and <code>:not()</code> using the modern rule: <code>:where()</code> contributes zero, while the others take the highest-scoring argument.</p>" +
+      "<p>Attribute selectors count as one class-level token. Pseudo-elements and combinators are handled in the familiar simplified way. Nested CSS, <code>@scope</code> and <code>:nth-child(… of …)</code> are not modelled; the tool reports them as unsupported rather than returning a plausible-looking wrong number.</p>" +
+      "<p>Specificity is only one part of the cascade — source order, layers, importance and inline styles also matter. The page makes no network request and does not fetch your stylesheet; every selector is scored locally in your browser.</p>",
+    howToUse: [
+      { heading: "Paste selectors", text: "One per line, in any order." },
+      { heading: "Score them", text: "The tuple and a short explanation are shown." },
+      { heading: "Read the order", text: "Results are sorted from most to least specific." },
+      { heading: "Export", text: "Download the tab-separated list for review." },
+    ],
+    useCases: [
+      { title: "Cascade debugging", text: "Find why one rule keeps winning." },
+      { title: "Refactoring", text: "Compare an old selector with its proposed replacement." },
+      { title: "Teaching", text: "Show how :where() differs from :is()." },
+    ],
+    faq: [
+      { q: "Is this a full CSS parser?", a: "No. It is a simplified selector scorer. Nesting, @scope and complex functional pseudo-classes are reported as unsupported." },
+      { q: "How are :is() and :has() scored?", a: "They take the specificity of the highest-scoring argument, matching the CSS specification." },
+      { q: "How much is :where() worth?", a: "Zero. That is its purpose — to add grouping without affecting specificity." },
+      { q: "Does this decide which rule wins?", a: "No. Layers, importance, source order and inline styles also affect the cascade." },
+      { q: "Is my stylesheet uploaded?", a: "No. Only the selectors you paste are scored, locally in your browser." },
+    ],
+    relatedTools: ["css-minifier", "html-formatter", "html-to-png-converter", "gradient-generator", "meta-tags-generator"],
+  },
+
+  "markdown-local-link-checker": {
+    title: "Markdown Link Checker",
+    desc: "Find broken local links and heading anchors in Markdown.",
+    icon: "🔗",
+    category: CATEGORIES.dev,
+    seoTitle: "Markdown Link Checker — Free Offline",
+    seoDesc: "Check relative links and heading anchors in local Markdown files. Runs in your browser — no upload, no signup, no server, no crawling of URLs. TXT export.",
+    seoKeywords: ["markdown link checker", "check local markdown links", "heading anchor validator", "offline markdown checker", "broken relative link tool", "free markdown validator", "browser link checker", "no upload markdown tool", "check markdown anchors", "local file link check", "docs link audit", "markdown QA tool"],
+    description:
+      "<p>Select up to 200 local Markdown files and check every relative link against the files you provided. The report lists missing targets and heading anchors that do not exist, with file name and line number for each problem.</p>" +
+      "<p>External URLs, mailto links and data URLs are skipped: there is no network request at all. Heading anchors follow common GitHub rules — lower case, punctuation removed, spaces turned into dashes — so a renderer with different slug rules may disagree.</p>" +
+      "<p>Folder selection needs a browser with the File System Access API; otherwise use multi-select. This checks only the files you selected, not your whole disk and not any remote site. Nothing is uploaded; reading and comparison happen entirely in your browser.</p>",
+    howToUse: [
+      { heading: "Select Markdown files", text: "Up to 200 .md files from your device." },
+      { heading: "Read the report", text: "Broken links show the file, line and target." },
+      { heading: "Fix your sources", text: "Correct the path or the heading slug." },
+      { heading: "Download the report", text: "Save a plain-text list of problems." },
+    ],
+    useCases: [
+      { title: "Docs QA", text: "Check links before publishing a documentation set." },
+      { title: "Blog drafts", text: "Verify internal links across a folder of posts." },
+      { title: "Migration", text: "Find stale paths after moving files." },
+    ],
+    faq: [
+      { q: "Does it check external URLs?", a: "No. There are no network requests. External links are skipped and only relative targets are checked." },
+      { q: "Can it scan my whole project folder?", a: "Only files you explicitly select. Folder picking depends on browser support; otherwise use multi-select." },
+      { q: "Are heading slugs exactly GitHub's?", a: "They follow common GitHub-style rules, which are an approximation. Renderers with different slug algorithms can disagree." },
+      { q: "Does it check images?", a: "Image links with relative paths are checked like normal links. Remote images are skipped." },
+      { q: "Are my files uploaded?", a: "No. Files are read in your browser and never leave it." },
+    ],
+    relatedTools: ["markdown", "html-to-png-converter", "sitemap-compare", "file-viewer", "content-studio"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

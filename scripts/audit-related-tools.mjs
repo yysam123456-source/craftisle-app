@@ -130,7 +130,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // URL 清洗/robots/sitemap/hreflang）。
 // 2026-12-20: 294 → 305. B4 T17：口令/校验 11 条（Argon2 生成/验证、PBKDF2、scrypt、
 // SRI、IMEI/ISBN/PRC ID/VIN 校验、前后缀、文本转二进制）——T17 收口。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 305);
+// 2026-12-20: 305 → 316. B4 T18：颜色/字体/HTML/密钥/CSS/Markdown 11 条
+// （对比度矩阵/调色板/ΔE00、字体查看/字形/子集/WOFF1、HTML 转 PNG、JWK PEM、CSS 优先级、Markdown 链接）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 316);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
