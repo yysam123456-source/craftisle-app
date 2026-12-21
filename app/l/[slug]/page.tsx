@@ -35,12 +35,12 @@ export const revalidate = 86400;
  * 无 pdfcraft 单页等价物，保留为导流入口，不作 canonical。
  */
 const PDFCRAFT_CANONICAL: Record<string, string> = {
-  "merge-pdf": "https://pdf.craftisle.com/tools/merge-pdf",
-  "split-pdf": "https://pdf.craftisle.com/tools/split-pdf",
-  "compress-pdf": "https://pdf.craftisle.com/tools/compress-pdf",
-  "rotate-pdf": "https://pdf.craftisle.com/tools/rotate-pdf",
-  "pdf-watermark": "https://pdf.craftisle.com/tools/add-watermark",
-  "unlock-pdf": "https://pdf.craftisle.com/tools/decrypt-pdf",
+  "merge-pdf": "https://pdf.craftisle.com/en/tools/merge-pdf/",
+  "split-pdf": "https://pdf.craftisle.com/en/tools/split-pdf/",
+  "compress-pdf": "https://pdf.craftisle.com/en/tools/compress-pdf/",
+  "rotate-pdf": "https://pdf.craftisle.com/en/tools/rotate-pdf/",
+  "pdf-watermark": "https://pdf.craftisle.com/en/tools/add-watermark/",
+  "unlock-pdf": "https://pdf.craftisle.com/en/tools/decrypt-pdf/",
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
