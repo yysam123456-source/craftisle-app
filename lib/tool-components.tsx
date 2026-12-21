@@ -374,6 +374,18 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "robots-txt-generator": () => import("@/components/tools/RobotsTxtGeneratorTool"),
   "sitemap-xml-generator": () => import("@/components/tools/SitemapXmlGeneratorTool"),
   "hreflang-checker": () => import("@/components/tools/HreflangCheckerTool"),
+  // ==================== InBrowser B4 T17: password / validation (2026-12) ====================
+  "argon2-hash-password": () => import("@/components/tools/Argon2HashPasswordTool"),
+  "argon2-hash-password-verifier": () => import("@/components/tools/Argon2HashPasswordVerifierTool"),
+  "pbkdf2-key-derivation": () => import("@/components/tools/Pbkdf2KeyDerivationTool"),
+  "scrypt-key-derivation": () => import("@/components/tools/ScryptKeyDerivationTool"),
+  "sri-hash-generator": () => import("@/components/tools/SriHashGeneratorTool"),
+  "imei-validator": () => import("@/components/tools/ImeiValidatorTool"),
+  "isbn-validator": () => import("@/components/tools/IsbnValidatorTool"),
+  "prc-id-validator": () => import("@/components/tools/PrcIdValidatorTool"),
+  "vin-validator": () => import("@/components/tools/VinValidatorTool"),
+  "add-prefix-suffix": () => import("@/components/tools/AddPrefixSuffixTool"),
+  "text-to-binary-converter": () => import("@/components/tools/TextToBinaryConverterTool"),
 };
 
 // ---------------------------------------------------------------------------

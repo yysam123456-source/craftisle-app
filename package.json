@@ -79,6 +79,7 @@
     "@imgly/background-removal": "^1.7.0",
     "@matbee/libreoffice-converter": "^2.7.2",
     "@monaco-editor/react": "^4.7.0",
+    "@noble/hashes": "2.5.1",
     "@phosphor-icons/react": "^2.1.10",
     "@pilio/gemini-watermark-remover": "^1.0.27",
     "@prisma/client": "^5.22.0",

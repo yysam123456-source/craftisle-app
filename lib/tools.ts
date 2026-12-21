@@ -11585,6 +11585,370 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["sitemap-xml-generator", "robots-txt-generator", "meta-tags-generator", "json-ld-generator", "cookie-parser"],
   },
 
+  // ==================== InBrowser B4 T17: password / validation (2026-12) ====================
+  "argon2-hash-password": {
+    title: "Argon2 Hash Password",
+    desc: "Hash a password with real Argon2 and review the PHC parameters locally.",
+    icon: "🔐",
+    category: CATEGORIES.encryption,
+    seoTitle: "Argon2 Hash Tool — Free Online Info",
+    seoDesc: "Hash a password with real Argon2id in your browser and get a PHC string plus a parameter review. Runs locally — no upload, no signup, no server involved.",
+    seoKeywords: ["argon2 hash online", "argon2id generator", "phc argon2 string", "password hash browser", "free argon2 tool", "argon2 parameter checker", "no upload password hash", "local argon2 calculator", "argon2id vs pbkdf2", "argon2 m t p settings", "client side hash generator", "private password hashing"],
+    description:
+      "<p>Enter a password, choose the Argon2 variant and set memory, iterations, parallelism, salt length and output size. The tool returns a standard PHC string, the raw hex digest and a readable review of every parameter.</p>" +
+      "<p>The calculation is real. It uses the approved @noble/hashes library, which is downloaded once on the first run and then cached by your browser. Before that first run nothing heavy is loaded, so the rest of the site stays fast. The engine is pure JavaScript: no WebAssembly, no server-side helper and no remote API.</p>" +
+      "<p>Weak parameters are called out explicitly — memory below the common 19 MiB baseline, a single iteration, unusual output lengths and argon2d for passwords are all flagged. Argon2id is the normal recommendation for password hashing. Your password and salt never leave this tab; copy the PHC string to store it wherever you need it, because this page keeps nothing.</p>",
+    howToUse: [
+      { heading: "Enter a password", text: "It is masked while typing and never leaves the browser." },
+      { heading: "Set the parameters", text: "Use argon2id unless you know why you need another variant." },
+      { heading: "Choose a salt", text: "Type one of at least eight characters or generate a random one." },
+      { heading: "Hash and copy", text: "Press the button; the first run loads the hashing library once." },
+    ],
+    useCases: [
+      { title: "Learning PHC format", text: "See how algorithm, parameters, salt and digest fit in one line." },
+      { title: "Comparing settings", text: "Watch the digest change when memory or iterations change." },
+      { title: "Private experiments", text: "Try password hashing without sending a secret to a public API." },
+    ],
+    faq: [
+      { q: "Is the hash real or just a preview?", a: "Real. Argon2 is computed in this tab by the lazily loaded @noble/hashes library. A parameter-only inspector would not be honest enough for a tool called Argon2." },
+      { q: "Why does the first run take longer?", a: "The library is fetched on first use and cached afterwards. Nothing is loaded until you press the button." },
+      { q: "What should I store?", a: "Store the whole PHC string, not just the hex digest. It carries the variant, version, parameters and salt needed to verify later." },
+      { q: "Are my parameters safe?", a: "The review flags common weak choices but cannot judge your threat model. Use argon2id, at least 19 MiB of memory and a unique salt." },
+      { q: "Is my password uploaded?", a: "No. There is no network request for the password or salt; the only download is the hashing library itself." },
+    ],
+    relatedTools: ["argon2-hash-password-verifier", "pbkdf2-key-derivation", "scrypt-key-derivation", "bcrypt", "password-strength"],
+  },
+
+  "argon2-hash-password-verifier": {
+    title: "Argon2 Hash Verifier",
+    desc: "Check a password against an Argon2 PHC string in your own browser.",
+    icon: "✅",
+    category: CATEGORIES.encryption,
+    seoTitle: "Argon2 Verifier — Free Online Check",
+    seoDesc: "Verify a password against an Argon2 PHC string by re-deriving the hash in your browser. No upload, no signup and no server — the check happens in this tab.",
+    seoKeywords: ["argon2 verifier online", "verify argon2 hash", "phc string checker", "password hash verifier", "check argon2id password", "free argon2 check", "client side hash verify", "no upload password check", "phc parser tool", "argon2 compare hash", "local password verification", "argon2 hash match"],
+    description:
+      "<p>Paste a PHC Argon2 string and the password you want to check. The tool parses all five segments, explains the embedded parameters, then re-derives the hash with those exact settings and compares the result to the stored digest.</p>" +
+      "<p>A match means only one thing: this password produces this hash under these parameters. It does not tell you where the hash came from, whether the account is yours, or whether the stored value was produced by a trustworthy system. Verification is a local calculation, not an authentication decision.</p>" +
+      "<p>The Argon2 engine is the approved @noble/hashes library, loaded on the first verification and cached afterwards. Malformed PHC strings, unsupported variants and weak parameters produce readable messages rather than a blank panel. Nothing is uploaded, logged or stored: close the tab and the password is gone.</p>",
+    howToUse: [
+      { heading: "Paste the PHC string", text: "It should start with $argon2id$, $argon2i$ or $argon2d$." },
+      { heading: "Enter the password", text: "The candidate password is masked while you type." },
+      { heading: "Read the parameter review", text: "Memory, iterations, parallelism and salt length are shown." },
+      { heading: "Verify", text: "The tool re-derives the hash and reports MATCH or NO MATCH." },
+    ],
+    useCases: [
+      { title: "Checking exports", text: "Confirm a password matches a hash you exported yourself." },
+      { title: "Debugging PHC strings", text: "Find a malformed segment before importing a hash elsewhere." },
+      { title: "Teaching verification", text: "Show that verification is a fresh derivation, not a stored plaintext." },
+    ],
+    faq: [
+      { q: "Does a match prove the account is mine?", a: "No. It only proves that the password derives the pasted hash. Ownership and authorisation are separate questions this page cannot answer." },
+      { q: "Can it read bcrypt or PBKDF2 hashes?", a: "No. This page parses the Argon2 PHC format only. An unsupported prefix is reported as an error." },
+      { q: "Why does the first verification take longer?", a: "The hashing library is downloaded on first use and cached by the browser. The password is never part of that request." },
+      { q: "What if the parameters are weak?", a: "They are flagged in the review, but verification still uses them exactly as stored — changing them would change the hash." },
+      { q: "Is the password stored?", a: "No. There is no localStorage, no logging and no server. The value lives only in the input until you clear it." },
+    ],
+    relatedTools: ["argon2-hash-password", "pbkdf2-key-derivation", "scrypt-key-derivation", "bcrypt", "password-strength"],
+  },
+
+  "pbkdf2-key-derivation": {
+    title: "PBKDF2 Key Derivation",
+    desc: "Derive a key with WebCrypto PBKDF2 using your own salt.",
+    icon: "🧬",
+    category: CATEGORIES.encryption,
+    seoTitle: "PBKDF2 Generator — Free Online Tool",
+    seoDesc: "Derive a PBKDF2 key with WebCrypto from your password, salt and iteration count. Runs in your browser — no upload, no signup, no server stores your secret.",
+    seoKeywords: ["pbkdf2 generator online", "derive key from password", "webcrypto pbkdf2 tool", "pbkdf2 sha256 calculator", "free key derivation", "pbkdf2 salt iterations", "browser pbkdf2 converter", "no upload key derivation", "password to key tool", "pbkdf2 hex base64", "local kdf calculator", "pbkdf2 phc string"],
+    description:
+      "<p>Derive a cryptographic key from a password and salt with the browser's native PBKDF2 implementation. Choose SHA-1, SHA-256, SHA-384 or SHA-512, set an iteration count and an output length, and read the key as hex or base64 plus a PHC-like string.</p>" +
+      "<p>The calculation uses <code>crypto.subtle.pbkdf2</code>, so the page must be opened over HTTPS or on localhost. Iterations are capped at 600,000 and the tool requires at least 10,000: a low count makes brute-force attacks much cheaper, while an unbounded count can freeze the tab.</p>" +
+      "<p>PBKDF2 is widely supported and approved for key derivation, but it is not Argon2 or scrypt. Its low memory use makes it easier to attack with GPUs and ASICs, so a high iteration count and a unique random salt matter. The random-salt button generates 16 bytes locally. Nothing is uploaded, saved or sent to a server.</p>",
+    howToUse: [
+      { heading: "Enter a password", text: "The field is masked and is never transmitted." },
+      { heading: "Add a salt", text: "Type one or press Random salt for 16 fresh bytes." },
+      { heading: "Set iterations and hash", text: "100,000+ iterations with SHA-256 is a common baseline." },
+      { heading: "Derive", text: "Press the button to see hex, base64 and a PHC-like line." },
+    ],
+    useCases: [
+      { title: "Deriving a key", text: "Turn a passphrase into key bytes for a local encryption experiment." },
+      { title: "Comparing vectors", text: "Check an implementation against a known PBKDF2 test vector." },
+      { title: "Understanding salts", text: "See how a different salt changes the derived key completely." },
+    ],
+    faq: [
+      { q: "Why do I need HTTPS?", a: "WebCrypto's subtle API is only available in a secure context. Open this page over HTTPS or on localhost, or the tool will explain that it cannot run." },
+      { q: "Is PBKDF2 as strong as Argon2?", a: "No. PBKDF2 uses very little memory, so specialised hardware can test many guesses in parallel. Use a high iteration count, or choose Argon2 where it is supported." },
+      { q: "Why is there an iteration cap?", a: "A browser tab is single-threaded for this work. Very large counts would hang the page, so the tool stops at 600,000." },
+      { q: "Can I recover a forgotten password?", a: "No. Derivation is one-way. This tool cannot reverse a key or guess what you typed." },
+      { q: "Is my password uploaded?", a: "No. Derivation happens in this tab with the native WebCrypto API." },
+    ],
+    relatedTools: ["argon2-hash-password", "scrypt-key-derivation", "sri-hash-generator", "bcrypt", "hmac-generator"],
+  },
+
+  "scrypt-key-derivation": {
+    title: "scrypt Key Derivation",
+    desc: "Derive a scrypt key with a live memory-hardness estimate.",
+    icon: "🧂",
+    category: CATEGORIES.encryption,
+    seoTitle: "scrypt Key Tool — Free Online Info",
+    seoDesc: "Derive a scrypt key locally with memory-hard parameters and a live memory estimate. Runs in your browser — no upload, no signup, no server, no stored secret.",
+    seoKeywords: ["scrypt key derivation", "scrypt calculator online", "memory hard kdf tool", "scrypt n r p calculator", "free scrypt generator", "browser scrypt tool", "scrypt password to key", "no upload kdf", "scrypt memory estimate", "scrypt hex base64", "client side scrypt", "scrypt parameters explained"],
+    description:
+      "<p>Derive a key with scrypt, the memory-hard KDF, directly in your browser. Set N, r, p, a salt and an output length; the tool shows the derived bytes and the classic <code>128 × N × r</code> memory estimate so you can see the cost before committing to large parameters.</p>" +
+      "<p>The computation is real and uses the approved @noble/hashes scrypt module, loaded lazily on the first run and cached afterwards. N must be a power of two, and very large values are rejected when the estimated memory passes a 1 GiB ceiling. The tool also flags N below the common 16,384 baseline and salts shorter than eight bytes.</p>" +
+      "<p>scrypt is deliberately expensive in both CPU and memory, which makes hardware attacks harder than against plain PBKDF2. That also means a typo in N can make a browser tab unusable, so the parameter review is shown with the result. Passwords and salts stay in the tab; nothing is uploaded or stored.</p>",
+    howToUse: [
+      { heading: "Enter a password", text: "It is masked and never leaves the browser." },
+      { heading: "Set N, r and p", text: "N must be a power of two; try 16384, 8, 1 first." },
+      { heading: "Add a salt", text: "Type one or generate 16 random bytes locally." },
+      { heading: "Derive", text: "The first run loads the scrypt module once, then caches it." },
+    ],
+    useCases: [
+      { title: "Memory-hard KDF", text: "Derive a key with a cost that is harder to parallelise." },
+      { title: "Parameter study", text: "See the memory estimate change with N and r." },
+      { title: "Vector testing", text: "Compare derived bytes against a known scrypt test vector." },
+    ],
+    faq: [
+      { q: "Why must N be a power of two?", a: "The scrypt algorithm requires it. A value like 10,000 is rejected instead of silently rounded, because rounding would change the derived key." },
+      { q: "How much memory will it use?", a: "Roughly 128 × N × r bytes. The tool shows that estimate with every result and refuses calculations above 1 GiB." },
+      { q: "Is the derivation real?", a: "Yes. The approved @noble/hashes scrypt implementation runs in this tab. It is loaded on first use, not on page load." },
+      { q: "Can I use this offline?", a: "After the first load the browser cache normally covers it. The page itself never calls a server with your password." },
+      { q: "Is a correct hash enough to store passwords?", a: "A KDF result is only one part of a password scheme. This tool derives bytes; it does not manage accounts, salts storage or rotation for you." },
+    ],
+    relatedTools: ["argon2-hash-password", "pbkdf2-key-derivation", "sri-hash-generator", "bcrypt"],
+  },
+
+  "sri-hash-generator": {
+    title: "SRI Hash Generator",
+    desc: "Compute SHA SRI hashes for a local file or pasted text.",
+    icon: "🔏",
+    category: CATEGORIES.encryption,
+    seoTitle: "SRI Hash Generator — Free Online",
+    seoDesc: "Generate SHA-256, SHA-384 and SHA-512 SRI hashes for a local file or pasted text. Runs in your browser — no upload, no signup, no server, no URL fetching.",
+    seoKeywords: ["sri hash generator", "subresource integrity calculator", "sha384 integrity tool", "sri script tag generator", "free sri generator online", "compute integrity hash", "local file sri hash", "no upload hash tool", "sha256 sha512 sri", "cdn integrity hash", "browser sri calculator", "integrity attribute maker"],
+    description:
+      "<p>Generate Subresource Integrity hashes for a file you already have or for text you paste. The tool computes SHA-256, SHA-384 and SHA-512 locally and gives you ready-to-paste <code>integrity</code> values plus script and link tag examples.</p>" +
+      "<p>There is deliberately no URL field. SRI covers the exact bytes a browser receives, and a remote file can change or be served differently behind a CDN. Download the resource yourself, hash that copy, and keep it in sync with what you publish. The page makes no network request for the resource.</p>" +
+      "<p>Digests use the native WebCrypto <code>crypto.subtle.digest</code> API, so the page needs HTTPS or localhost. Files are read with <code>File.arrayBuffer()</code> and never uploaded; the maximum is 50 MB to keep a tab responsive. Remember that the crossorigin attribute must match how the resource is served, or a correct hash will still fail in the browser.</p>",
+    howToUse: [
+      { heading: "Choose a local file", text: "Drop a copy of the script or stylesheet you plan to publish." },
+      { heading: "Or paste text", text: "Paste the exact content if you do not have a file at hand." },
+      { heading: "Read the hashes", text: "SHA-256, SHA-384 and SHA-512 appear as sri- strings." },
+      { heading: "Copy a tag", text: "Paste the integrity value and set crossorigin to match the host." },
+    ],
+    useCases: [
+      { title: "CDN scripts", text: "Pin a third-party script to the bytes you reviewed." },
+      { title: "Deployment checks", text: "Compare a published asset with the copy you hashed." },
+      { title: "Learning SRI", text: "See how an algorithm prefix and base64 digest form the attribute." },
+    ],
+    faq: [
+      { q: "Can I paste a CDN URL?", a: "No, on purpose. This tool never fetches a URL. Download the file, hash that exact copy, and make sure your CDN serves the same bytes." },
+      { q: "Why is crossorigin needed?", a: "Without a matching crossorigin policy the browser may omit the CORS headers the integrity check needs, and a correct hash will still fail." },
+      { q: "Which algorithm should I use?", a: "SHA-384 is a common choice and is shown with ready-made tags. SHA-256 and SHA-512 are provided for policies that require them." },
+      { q: "Does this work for large files?", a: "Files up to 50 MB are accepted. Larger inputs can be pasted only within the same limit; nothing is uploaded either way." },
+      { q: "Are my files uploaded?", a: "No. Reading and hashing happen in your browser through WebCrypto." },
+    ],
+    relatedTools: ["hash", "pbkdf2-key-derivation", "scrypt-key-derivation", "http-status", "meta-tags-generator"],
+  },
+
+  "imei-validator": {
+    title: "IMEI Validator",
+    desc: "Check a 15-digit IMEI with format and Luhn checksum rules.",
+    icon: "📱",
+    category: CATEGORIES.text,
+    seoTitle: "IMEI Validator — Free Checksum Tool",
+    seoDesc: "Check IMEI format and Luhn check digits in bulk and export a CSV report. Runs in your browser — no upload, no signup, no server and no device database lookup.",
+    seoKeywords: ["imei validator online", "check imei number", "imei luhn check", "free imei checker", "bulk imei validation", "imei format check", "validate imei free", "no upload imei tool", "imei checksum calculator", "15 digit imei validator", "browser imei checker", "imei csv export"],
+    description:
+      "<p>Paste one IMEI per line and get a CSV report with the normalised value, a valid flag, the supplied check digit, the expected digit and a short reason. Spaces and dashes are removed before checking so pasted values from different sources compare consistently.</p>" +
+      "<p>The check has two parts: the value must be exactly 15 digits, and the final digit must satisfy the Luhn mod-10 algorithm over the first 14 digits. All-zero values are flagged separately because they are structurally possible but not real identifiers. An error in one line never stops the rest of the batch.</p>" +
+      "<p>This is a structural check only. It does not query a manufacturer, carrier, blacklist or stolen-device registry, and it cannot tell you whether a handset exists or belongs to you. Everything runs in your browser: nothing is uploaded and no external database is contacted.</p>",
+    howToUse: [
+      { heading: "Paste IMEIs", text: "One per line; spaces and dashes are tolerated." },
+      { heading: "Run the check", text: "Each line is validated independently." },
+      { heading: "Read the CSV", text: "Compare the supplied and expected Luhn digits." },
+      { heading: "Download", text: "Save the report with the Download button." },
+    ],
+    useCases: [
+      { title: "Data cleanup", text: "Find typos in a spreadsheet column of IMEIs." },
+      { title: "Form QA", text: "Check that a test dataset uses valid check digits." },
+      { title: "Learning Luhn", text: "See the expected digit beside the one you supplied." },
+    ],
+    faq: [
+      { q: "Does this prove a phone is genuine?", a: "No. A correct check digit only means the number is well formed. It says nothing about existence, ownership, blacklist status or authenticity." },
+      { q: "Why was my 14-digit value rejected?", a: "A standard IMEI is 15 digits. Some newer devices use a 16-digit IMEISV; this tool checks the 15-digit IMEI format only." },
+      { q: "Are spaces and dashes allowed?", a: "Yes, they are stripped before validation. Any other character makes the line invalid." },
+      { q: "Do you send the numbers anywhere?", a: "No. The Luhn calculation is done in this tab and no database is queried." },
+      { q: "Can it check several at once?", a: "Yes. Put one value on each line; the CSV report has one row per input." },
+    ],
+    relatedTools: ["isbn-validator", "vin-validator", "prc-id-validator", "email-validator", "json-validator"],
+  },
+
+  "isbn-validator": {
+    title: "ISBN Validator",
+    desc: "Validate ISBN-10 and ISBN-13 check digits and convert them.",
+    icon: "📚",
+    category: CATEGORIES.text,
+    seoTitle: "ISBN Validator — Free Online Check",
+    seoDesc: "Validate ISBN-10 and ISBN-13 check digits and convert between them in bulk. Runs in your browser — no upload, no signup, no server and no book database lookup.",
+    seoKeywords: ["isbn validator online", "check isbn number", "isbn 10 to 13 converter", "isbn check digit calculator", "free isbn checker", "validate isbn13", "bulk isbn validation", "no upload isbn tool", "isbn 10 x check digit", "isbn converter free", "browser isbn checker", "isbn csv export"],
+    description:
+      "<p>Validate ISBN-10 and ISBN-13 numbers in bulk and convert between the two formats where a conversion is defined. The CSV report shows the normalised value, its kind, a valid flag, the converted number and the reason for the result.</p>" +
+      "<p>ISBN-10 uses a mod-11 check digit where the letter X is a valid final character; ISBN-13 uses a mod-10 check digit over twelve digits. Spaces and hyphens are stripped first. Conversion works from ISBN-10 to a 978-prefixed ISBN-13 and back only for ISBN-13 values that start with 978; other prefixes have no ISBN-10 equivalent.</p>" +
+      "<p>A correct check digit means the number is internally consistent, not that the book exists, that the title matches, or that the number was issued for this edition. No ISBN registry or bookstore is contacted. All checks run in your browser and the pasted list is never uploaded.</p>",
+    howToUse: [
+      { heading: "Paste ISBNs", text: "One per line, with or without spaces and hyphens." },
+      { heading: "Run the check", text: "The tool detects ISBN-10 or ISBN-13 automatically." },
+      { heading: "Read the conversion", text: "A 978-prefixed ISBN-13 can be converted back to ISBN-10." },
+      { heading: "Download the CSV", text: "Keep the report for a spreadsheet or import." },
+    ],
+    useCases: [
+      { title: "Catalogue cleanup", text: "Find typos in a list of book identifiers." },
+      { title: "Migration", text: "Convert legacy ISBN-10 values to 978 ISBN-13 form." },
+      { title: "Data QA", text: "Check a bibliography export before publishing." },
+    ],
+    faq: [
+      { q: "Why does X appear in an ISBN?", a: "ISBN-10 uses mod 11, so the check digit can be ten, written as X. ISBN-13 uses mod 10 and has only digits." },
+      { q: "Can every ISBN-13 become an ISBN-10?", a: "No. Only values beginning with 978 have an ISBN-10 equivalent. The conversion column is empty for other prefixes." },
+      { q: "Does a valid ISBN mean the book exists?", a: "No. Checksum validity is a format property. This tool does not query any registry and cannot confirm publication details." },
+      { q: "Are hyphens and spaces okay?", a: "Yes. They are removed before validation. Any other character makes the line invalid." },
+      { q: "Is my list uploaded?", a: "No. Validation and conversion happen locally in your browser." },
+    ],
+    relatedTools: ["imei-validator", "vin-validator", "prc-id-validator", "bibliography-converter", "json-validator"],
+  },
+
+  "prc-id-validator": {
+    title: "PRC ID Validator",
+    desc: "Check an 18-digit resident ID format, date and checksum.",
+    icon: "🪪",
+    category: CATEGORIES.text,
+    seoTitle: "PRC ID Validator — Free Format Check",
+    seoDesc: "Check an 18-digit resident ID format, birth date and MOD 11-2 checksum locally. Runs in your browser — no upload, no signup, no server, no identity lookup.",
+    seoKeywords: ["prc id validator", "chinese id card check", "18 digit id checksum", "resident id format check", "free id validator online", "gb 11643 checksum", "mod 11-2 id check", "no upload id validator", "15 digit id upgrade", "china id checker", "id birth date validation", "browser id checksum tool"],
+    description:
+      "<p>Check Chinese resident identity numbers for format, a valid birth date, a recognised provincial prefix and the GB 11643 MOD 11-2 check character. The CSV report includes the province, birth date, sequence code, supplied and expected check characters, and the reason for each result.</p>" +
+      "<p>Legacy 15-digit numbers are upgraded to 18 digits with a 19xx birth year before checking, and the upgraded value is reported. An 18-digit value must be seventeen digits plus a final digit or X. The birth date is validated as a real calendar date, including leap years.</p>" +
+      "<p>This is a format and checksum check only. It does not perform identity verification, does not query any government database, does not prove that a card is genuine and does not resolve the address below provincial level. Nothing is uploaded and no external service is contacted; every calculation runs in this tab.</p>",
+    howToUse: [
+      { heading: "Paste ID numbers", text: "One per line; 18 characters or a legacy 15-digit number." },
+      { heading: "Run the check", text: "Each line is checked independently." },
+      { heading: "Read the report", text: "Province, birth date and expected check character are listed." },
+      { heading: "Download the CSV", text: "Save the result for offline review." },
+    ],
+    useCases: [
+      { title: "Form validation", text: "Catch mistyped digits before submitting a form." },
+      { title: "Data migration", text: "Upgrade legacy 15-digit numbers and flag suspicious ones." },
+      { title: "Learning the format", text: "See how the MOD 11-2 check character is derived." },
+    ],
+    faq: [
+      { q: "Does this verify a person's identity?", a: "No. It checks format and checksum only. There is no government lookup, no real-name verification and no proof that the card is valid." },
+      { q: "How precise is the area code?", a: "Only provincial level is resolved from the first two digits. City and district codes are not interpreted." },
+      { q: "What happens to 15-digit numbers?", a: "They are expanded with a 19xx birth year and a computed check character, and the upgraded value is shown in the reason column." },
+      { q: "Why is the check character sometimes X?", a: "MOD 11-2 can produce ten, which the standard writes as X. The tool compares it case-insensitively." },
+      { q: "Is my input uploaded?", a: "No. All checks are performed in your browser with no network request." },
+    ],
+    relatedTools: ["imei-validator", "isbn-validator", "vin-validator", "chinese-text-converter", "json-validator"],
+  },
+
+  "vin-validator": {
+    title: "VIN Validator",
+    desc: "Check a 17-character VIN format and its check digit.",
+    icon: "🚗",
+    category: CATEGORIES.text,
+    seoTitle: "VIN Validator — Free Online Check",
+    seoDesc: "Check a 17-character VIN format, check digit and model-year code in bulk. Runs in your browser — no upload, no signup, no server and no vehicle database lookup.",
+    seoKeywords: ["vin validator online", "check vin number", "vin check digit calculator", "free vin decoder", "17 digit vin check", "vin transliteration tool", "model year code lookup", "bulk vin validation", "no upload vin checker", "vin format validator", "browser vin check", "vin csv export"],
+    description:
+      "<p>Validate a vehicle identification number in bulk. The tool checks that the value is exactly 17 characters, that it uses only the allowed alphabet (I, O and Q are forbidden), that the ninth-character check digit matches the transliteration and weight rules, and reads the tenth character as a model-year code.</p>" +
+      "<p>The check digit is computed by transliterating each letter to a number, multiplying by the standard positional weights, taking the remainder modulo 11 and writing ten as X. Year codes follow the 30-year cycle, so the same letter can mean different years in different decades; the result reports the current interpretation.</p>" +
+      "<p>A valid check digit means only that the string is internally consistent. It does not identify a manufacturer or model, does not confirm recall or ownership history, and says nothing about authenticity. No vehicle database is contacted. Everything happens in your browser and nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Paste VINs", text: "One per line; case does not matter." },
+      { heading: "Run the check", text: "Format, alphabet and check digit are validated." },
+      { heading: "Read the model year", text: "The tenth character is decoded on a 30-year cycle." },
+      { heading: "Download the CSV", text: "Keep one row per entered VIN." },
+    ],
+    useCases: [
+      { title: "Data cleanup", text: "Find transcription errors in a fleet spreadsheet." },
+      { title: "Form QA", text: "Reject impossible characters before submitting a VIN." },
+      { title: "Learning VIN rules", text: "See the expected check digit next to the supplied one." },
+    ],
+    faq: [
+      { q: "Can you tell me the car model?", a: "No. This is a format and checksum validator, not a VIN decoder. It does not query a manufacturer database." },
+      { q: "Why are I, O and Q forbidden?", a: "They are easily confused with 1 and 0, so the VIN standard excludes them. A VIN containing one is invalid." },
+      { q: "How reliable is the model-year code?", a: "Codes repeat every 30 years. The tool reports the interpretation for the current cycle; context is needed for older vehicles." },
+      { q: "Does a valid check digit prove authenticity?", a: "No. It only shows the string follows the checksum rule. Anybody can construct a VIN with a correct digit." },
+      { q: "Is my data sent anywhere?", a: "No. Validation is entirely local in your browser." },
+    ],
+    relatedTools: ["imei-validator", "isbn-validator", "prc-id-validator", "json-validator"],
+  },
+
+  "add-prefix-suffix": {
+    title: "Add Prefix & Suffix",
+    desc: "Add text to the start or end of every line in a list.",
+    icon: "🏷️",
+    category: CATEGORIES.text,
+    seoTitle: "Add Prefix Suffix — Free Online Tool",
+    seoDesc: "Add a literal prefix, suffix or numbering to every line of a list locally. Runs in your browser — no upload, no signup, no server and no regular expressions.",
+    seoKeywords: ["add prefix to every line", "add suffix to lines online", "bulk line prefix tool", "free text prefix suffix", "number lines tool", "line editor online", "prefix suffix generator", "no upload text tool", "add bullet to each line", "batch text formatter", "browser line prefixer", "csv line prefix tool"],
+    description:
+      "<p>Add a literal prefix, a literal suffix and optional numbering to each line of a pasted list. Choose the gap between parts, switch between decimal, zero-padded and alphabetic numbering, and optionally skip empty lines.</p>" +
+      "<p>The transformation is deliberately simple: each line is treated as plain text and the configured parts are joined in order. That makes it predictable for lists of words, paths, identifiers or URLs. Numbering counts only the lines that remain after empty lines are skipped.</p>" +
+      "<p>Because this is literal concatenation, it is not a regular-expression replace and it does not understand CSV quoting, multiline cells or source code syntax. A suffix that needs to match a closing quote must be typed yourself. Everything runs locally in your browser: the list is never uploaded and no account is needed.</p>",
+    howToUse: [
+      { heading: "Paste your list", text: "One item per line." },
+      { heading: "Set prefix and suffix", text: "Type any literal text; quotes and bullets are fine." },
+      { heading: "Choose numbering and gap", text: "None, 1., 01. or A., with a space or no gap." },
+      { heading: "Copy or download", text: "Take the updated lines from the output box." },
+    ],
+    useCases: [
+      { title: "Preparing lists", text: "Turn plain items into a numbered or bulleted list." },
+      { title: "Code snippets", text: "Wrap identifiers in quotes or add a trailing comma." },
+      { title: "URL batches", text: "Prefix a common base URL to a list of paths." },
+    ],
+    faq: [
+      { q: "Is this a regex replace?", a: "No. Parts are joined literally to each line. There are no patterns, captures or back-references." },
+      { q: "Does it understand CSV?", a: "No. Multiline cells and quoted commas are treated as ordinary text; use a CSV-aware tool for structured data." },
+      { q: "How does numbering count skipped lines?", a: "Only lines that survive the skip-empty setting get a number, so numbering stays consecutive." },
+      { q: "Can I add a newline as a suffix?", a: "No. Empty lines in the input are preserved or skipped; the output always has one line per kept input line." },
+      { q: "Is my list uploaded?", a: "No. The transformation runs in your browser." },
+    ],
+    relatedTools: ["text-to-binary-converter", "text-formatter", "string-split", "string-join", "slug-generator"],
+  },
+
+  "text-to-binary-converter": {
+    title: "Text to Binary Converter",
+    desc: "Convert UTF-8 text to 8-bit binary and back again.",
+    icon: "👽",
+    category: CATEGORIES.text,
+    seoTitle: "Text to Binary — Free Online Converter",
+    seoDesc: "Convert UTF-8 text to grouped 8-bit binary and decode binary back to text. Runs in your browser — no upload, no signup, no server, no external conversion API.",
+    seoKeywords: ["text to binary converter", "binary to text online", "utf8 to bits tool", "8 bit binary converter", "free text binary tool", "string to binary code", "binary decoder browser", "no upload converter", "binary with spaces", "text bits converter", "binary to utf8 free", "local text to bits"],
+    description:
+      "<p>Convert text into its 8-bit binary representation and back. Each character is first encoded as UTF-8, so a byte is always eight digits and an emoji can occupy several bytes. Choose spaces, commas, new lines or no separator, and wrap the result at a chosen number of bytes per line.</p>" +
+      "<p>Decoding accepts spaces, commas and new lines between bytes but requires every group to be exactly eight binary digits. A malformed group is reported with its position instead of being silently skipped, because dropping a digit would shift every byte after it.</p>" +
+      "<p>This tool handles UTF-8 only. UTF-16, GBK and other legacy encodings are out of scope; use the text encoding converter if you have bytes in another charset. No upload, no signup and no external conversion API are involved — every byte is processed in your browser.</p>",
+    howToUse: [
+      { heading: "Choose a direction", text: "Text to binary or binary back to text." },
+      { heading: "Enter the input", text: "Text is encoded as UTF-8 on the way in." },
+      { heading: "Pick formatting", text: "Separator between bytes and bytes per line." },
+      { heading: "Copy the result", text: "Download the output as a plain text file." },
+    ],
+    useCases: [
+      { title: "Teaching bits", text: "Show how characters map to bytes and bytes to digits." },
+      { title: "Debugging protocols", text: "Inspect the exact bit string a message produces." },
+      { title: "Puzzle decoding", text: "Turn a pasted binary string into readable text." },
+    ],
+    faq: [
+      { q: "Does every character become eight bits?", a: "Every byte is eight bits. ASCII characters are one byte; characters outside ASCII, including emoji, take two to four UTF-8 bytes." },
+      { q: "Why was my binary rejected?", a: "Each group must be exactly eight 0/1 digits. Fewer or more digits are reported with the group number rather than guessed." },
+      { q: "Can I decode UTF-16 or GBK?", a: "No. This tool is UTF-8 only. Use the text encoding converter for other character sets." },
+      { q: "What do commas and new lines do?", a: "They are accepted as separators when decoding and can be chosen as output separators when encoding. They are not part of the bytes." },
+      { q: "Is my text uploaded?", a: "No. Conversion happens locally in your browser." },
+    ],
+    relatedTools: ["base16-decoder", "base85-encoder", "add-prefix-suffix", "text-encoding-converter", "byte-converter"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

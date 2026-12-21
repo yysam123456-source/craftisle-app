@@ -128,7 +128,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // ratio）+ image-to-pixel 入站 —— B3 图像 28 条收口。
 // 2026-12-20: 283 → 294. B4 T16：编码/URL/SEO 11 条（base16/base85/basic auth/cookie/
 // URL 清洗/robots/sitemap/hreflang）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 294);
+// 2026-12-20: 294 → 305. B4 T17：口令/校验 11 条（Argon2 生成/验证、PBKDF2、scrypt、
+// SRI、IMEI/ISBN/PRC ID/VIN 校验、前后缀、文本转二进制）——T17 收口。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 305);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
