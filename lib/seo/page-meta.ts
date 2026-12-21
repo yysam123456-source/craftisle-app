@@ -31,11 +31,11 @@ export interface PageMeta {
 export const PAGE_META_BASE: Record<string, PageMeta> = {
   "/tools": {
     route: "/tools",
-    title: "Free MS Project, Google Workspace & IntelliJ Alternatives + 160 Tools",
+    title: "Free Developer Tools — 160+ Online Utilities",
     description:
       "Looking for free MS Project, Google Workspace, or IntelliJ alternatives? Craftisle offers 160+ free browser-based tools — project planners, office & PDF utilities, dev tools, AI image editors, regex testers. No signup, no download, 100% client-side and private.",
-    provenance: "verified",
-    lastOptimized: null,
+    provenance: "generated",
+    lastOptimized: "2026-12-21",
   },
   "/tools/craftisle-dev-tools": {
     route: "/tools/craftisle-dev-tools",
