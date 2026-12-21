@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { writeFileSync, readFileSync, existsSync } from "fs";
 import { join } from "path";
 
+import { insertDirectorySubmission } from "@/lib/directory-submission";
+
 const SUBMISSIONS_FILE = join(
   process.cwd(),
   "public",
@@ -73,7 +75,31 @@ export async function POST(req: NextRequest) {
     };
 
     submissions.push(newSubmission);
-    saveSubmissions(submissions);
+
+    // 2026-12-21: 先落 Postgres。Vercel 生产文件系统只读，此前的
+    // writeFileSync 会让每次提交都 500（真实用户已反馈）。
+    try {
+      await insertDirectorySubmission({
+        name: newSubmission.name,
+        url: newSubmission.url,
+        description: newSubmission.description,
+        category: newSubmission.category,
+        githubUrl: newSubmission.githubUrl,
+        email: newSubmission.email,
+      });
+    } catch (dbErr) {
+      console.error("Submission DB write failed, falling back to file:", dbErr);
+      // 本地开发或 DB 降级时仍保留文件落盘（/tmp 在生产可写）
+      try {
+        saveSubmissions(submissions);
+      } catch (fileErr) {
+        console.error("Submission file fallback failed:", fileErr);
+        return NextResponse.json(
+          { error: "Submission could not be stored. Please email us instead." },
+          { status: 503 },
+        );
+      }
+    }
 
     return NextResponse.json({ success: true, id: newSubmission.id });
   } catch (err: any) {
