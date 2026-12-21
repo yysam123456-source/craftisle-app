@@ -5,7 +5,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { generatedContentMap } from "@/lib/generated-content-map";
 import { getToolMatches } from "@/lib/software-tool-map";
-import { getAlternativeBySlug, toSlug } from "@/lib/alternatives";
+import { getAlternativeBySlug, getCombinedMap, toSlug } from "@/lib/alternatives";
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 
@@ -329,6 +329,20 @@ export default async function ResourceDetailPage({
   // 2026-12-21 GSC 内链修复：资源详情页（86 条）此前 0 条 alternatives / 0 条 compare 入链，
   // 是 /directory/alternatives（148）与 /directory/compare（718）成孤儿的主要成因。
   const altEntry = getAlternativeBySlug(toSlug(resource.name || ""));
+  // 反向索引：很多资源本身是别人的「免费替代品」（Alternatives 页里列的正是它们），
+  // 但工具名未必自己有一张 Alternatives 表 —— 只做正向匹配会让 86 个资源页里
+  // 只有 5 页拿到入链。这里再扫一遍组合表，找出「本资源出现在哪些付费工具的替代列表里」。
+  const selfSlug = toSlug(resource.name || "");
+  const listedAsAlternativeFor: { paidName: string; paidSlug: string }[] = [];
+  if (selfSlug) {
+    const altMap = getCombinedMap();
+    for (const [paidName, val] of Object.entries(altMap)) {
+      const alts = (val as { alternatives?: { name: string }[] }).alternatives || [];
+      if (alts.some((a) => toSlug(a.name) === selfSlug)) {
+        listedAsAlternativeFor.push({ paidName, paidSlug: toSlug(paidName) });
+      }
+    }
+  }
   const faviconUrl = getFaviconUrl(resource.url);
   const hostname = getHostname(resource.url);
   const tutorials = loadTutorials(id);
@@ -662,6 +676,43 @@ export default async function ResourceDetailPage({
                       ))}
                     </div>
                   ) : null}
+                </div>
+              ) : null}
+
+              {/* 2026-12-21：反向入口 —— 本资源是哪些付费工具的免费替代品 */}
+              {!altEntry && listedAsAlternativeFor.length > 0 ? (
+                <div className="mt-6 p-5 bg-emerald-50/50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                  <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-emerald-600" />
+                    {resource.name} as a Free Alternative
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {resource.name} is listed as a free replacement for{" "}
+                    {listedAsAlternativeFor.length} paid tool
+                    {listedAsAlternativeFor.length > 1 ? "s" : ""}. Compare them side by side:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {listedAsAlternativeFor.slice(0, 12).map((p) => (
+                      <Link
+                        key={`rev-${p.paidSlug}`}
+                        href={`/directory/alternatives/${p.paidSlug}`}
+                        className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
+                      >
+                        Free {p.paidName} alternatives
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {listedAsAlternativeFor.slice(0, 12).map((p) => (
+                      <Link
+                        key={`revcmp-${p.paidSlug}`}
+                        href={`/directory/compare/${p.paidSlug}/${selfSlug}`}
+                        className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
+                      >
+                        {p.paidName} vs {resource.name}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               ) : null}
 
