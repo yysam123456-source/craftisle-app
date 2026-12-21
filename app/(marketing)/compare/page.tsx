@@ -46,6 +46,8 @@ const COMPETITORS = [
 export const metadata = {
   title: "Tool Comparisons — Craftisle vs Popular Tools",
   description: "Comparing Craftisle free online tools with popular alternatives. See why Craftisle is the best free alternative — no signup required.",
+  // 2026-12-21：原先继承根 layout 的 canonical=首页，被 GSC 判重复网页。改为自指。
+  alternates: { canonical: "https://craftisle.com/compare" },
   keywords: [
     "Smallpdf alternative",
     "iLovePDF alternative",

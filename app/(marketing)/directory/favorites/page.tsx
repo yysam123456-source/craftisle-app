@@ -4,7 +4,7 @@ import { constructMetadata } from "@/lib/utils";
 export const metadata = constructMetadata({
   title: "My Favorite Resources",
   description: "Your saved and bookmarked free tools and resources from the Craftisle directory.",
-  canonical: "https://craftisle.app/directory/favorites",
+  canonical: "https://craftisle.com/directory/favorites",
   noIndex: true, // 收藏页是个人化的，不适合被索引
 });
 

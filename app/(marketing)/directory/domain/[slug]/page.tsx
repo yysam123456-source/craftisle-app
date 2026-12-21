@@ -143,20 +143,20 @@ export default async function DomainPage({ params }: DomainPageProps) {
     "@type": "CollectionPage",
     name: `${domain.name} Resources`,
     description: domain.description,
-    url: `https://craftisle.app/directory/domain/${slug}`,
+    url: `https://craftisle.com/directory/domain/${slug}`,
     dateModified: DATE_MODIFIED,
     publisher: {
       "@type": "Organization",
       name: "Craftisle",
-      url: "https://craftisle.app",
+      url: "https://craftisle.com",
     },
     numberOfItems: totalResources,
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://craftisle.app" },
-        { "@type": "ListItem", position: 2, name: "Directory", item: "https://craftisle.app/directory" },
-        { "@type": "ListItem", position: 3, name: domain.name, item: `https://craftisle.app/directory/domain/${slug}` },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://craftisle.com" },
+        { "@type": "ListItem", position: 2, name: "Directory", item: "https://craftisle.com/directory" },
+        { "@type": "ListItem", position: 3, name: domain.name, item: `https://craftisle.com/directory/domain/${slug}` },
       ],
     },
   };

@@ -109,6 +109,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
+    // 首页 canonical 由这里显式声明（原先写在根 layout 的全局 alternates，
+    // 会被所有子页继承成「canonical=首页」，见 app/layout.tsx 注释）。
+    alternates: { canonical: "https://craftisle.com" },
     keywords: [
     "free software directory",
     "open source software",

@@ -106,21 +106,21 @@ export default async function ToolBlogPage({ params }: PageProps) {
     "author": {
       "@type": "Organization",
       "name": "Craftisle",
-      "url": "https://craftisle.app",
+      "url": "https://craftisle.com",
     },
     "publisher": {
       "@type": "Organization",
       "name": "Craftisle",
-      "url": "https://craftisle.app",
+      "url": "https://craftisle.com",
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://craftisle.app/blog/tools/${slug}`,
+      "@id": `https://craftisle.com/blog/tools/${slug}`,
     },
     "about": {
       "@type": "SoftwareApplication",
       "name": blog.toolName,
-      "url": `https://craftisle.app${blog.toolUrl}`,
+      "url": `https://craftisle.com${blog.toolUrl}`,
       "applicationCategory": blog.category,
     },
   };

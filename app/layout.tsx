@@ -46,9 +46,11 @@ export const metadata: Metadata = {
   creator: "Craftisle Team",
   publisher: "Craftisle",
   metadataBase: new URL("https://craftisle.com"),
-  alternates: {
-    canonical: "https://craftisle.com",
-  },
+  // 2026-12-21 GSC 修复：这里原本写死 alternates.canonical = 首页。
+  // Next 的 metadata 会被子路由**继承**，导致任何没自带 canonical 的页面
+  // （实测 /guides、/compare）对外输出「canonical = 首页」，被 GSC 判成
+  // 「重复网页，Google 选择的规范网页与用户指定的不同」。
+  // 首页自己的 canonical 已移到 app/(marketing)/page.tsx 的 generateMetadata。
   openGraph: {
     type: "website",
     locale: "en_US",

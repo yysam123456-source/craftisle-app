@@ -5,7 +5,6 @@ import { getAllAlternativeSlugs, getCombinedMap, toSlug, type AlternativeEntry }
 import { DOMAINS } from "@/lib/unified-categories";
 import { BLOG_CATEGORIES } from "@/config/blog";
 import { allPosts, allGuides } from "contentlayer/generated";
-import { LANDING_PAGE_SLUGS } from "@/lib/seo/landing-pages";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { eligibleIds } from "@/lib/content-seo/eligibility";
@@ -78,8 +77,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 实测 sitemap.xml 里这 3 条 URL 各出现 2 次。故删除。
     { url: `${baseUrl}/about/craftisle-vs-craft-island`, priority: 0.7, changeFreq: "monthly" as const },
     { url: `${baseUrl}/directory`, priority: 0.7, changeFreq: "weekly" as const },
-    { url: `${baseUrl}/directory/search`, priority: 0.6, changeFreq: "weekly" as const },
-    { url: `${baseUrl}/directory/favorites`, priority: 0.5, changeFreq: "weekly" as const },
+    // 2026-12-21 GSC 修复：以下两页不进 sitemap。
+    //  - /directory/search 是站内搜索结果页，属薄/无限组合页，提交 sitemap 只会
+    //    制造「已抓取-尚未编入索引」噪音。
+    //  - /directory/favorites 自身输出 meta robots="noindex,nofollow"，同时在
+    //    sitemap 里等于给 Google 互相矛盾的信号（GSC 的「被 noindex 标记排除」）。
+    // 实测审计：这两页是 sitemap 1560 条里唯一的 noindex 与纯搜索页。
     // ★ 孤儿簇枢纽（2026-11-05 索引覆盖修复）：/l 落地页簇、/c 对转簇的统一入口，
     // 此前无首页级内链 ⇒ Google 仅能靠 sitemap 被动发现、权重近零。现补 hub + 页脚链路。
     { url: `${baseUrl}/l`, priority: 0.7, changeFreq: "weekly" as const },
@@ -231,12 +234,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  // ★ 新增：T1 主题权威落地页（18 个零曝光种子：craftisle 9 + pdf 9）
-  const landingPages = LANDING_PAGE_SLUGS.map((slug) => ({
-    url: `${baseUrl}/l/${slug}`,
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
+  // ★ T1 主题权威落地页（craftisle 侧）
+  // 2026-12-21 GSC 修复：/l/* 的 canonical 指向 pdf.craftisle.com/tools/*（有意把
+  // 关键词权重合并到独立站），所以这些 URL 在 Google 眼里是「备用网页」——
+  // 事实也如此：审计实测 /l/merge-pdf 等 6 条 canonical 全部外指，GSC 报
+  // 「备用网页（有适当的规范标记）」54 条。既然自身不参与索引，就不该再进 sitemap。
+  const landingPages: Array<{ url: string; changeFrequency: "weekly"; priority: number }> = [];
 
   // ★ 多语种资源详情页（**只收录磁盘上真实存在翻译文件的语言**）
   //

@@ -10,6 +10,8 @@ export const metadata = {
   title: "Craftisle Guides",
   description:
     "Practical guides for using Craftisle's free online tools — image editing, PDF processing, file conversion, and more.",
+  // 2026-12-21：原先靠根 layout 继承 canonical=首页，被 GSC 判重复网页。改为自指。
+  alternates: { canonical: "https://craftisle.com/guides" },
 };
 
 export default function GuidesPage() {
