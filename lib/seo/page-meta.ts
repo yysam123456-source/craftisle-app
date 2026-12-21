@@ -39,11 +39,11 @@ export const PAGE_META_BASE: Record<string, PageMeta> = {
   },
   "/tools/craftisle-dev-tools": {
     route: "/tools/craftisle-dev-tools",
-    title: "Craftisle Developer Tools — Free Online JSON, Regex, Cron & Code Utilities",
+    title: "Free Developer Tools — JSON, Regex, Cron",
     description:
       "Free browser-based developer tools: JSON/SQL/YAML/HTML formatters, regex tester & visualizer, cron generator, JWT decoder, Base64. No install, runs 100% client-side.",
-    provenance: "verified",
-    lastOptimized: null,
+    provenance: "generated",
+    lastOptimized: "2026-12-21",
   },
   "/tools/craftisle-image-tools": {
     route: "/tools/craftisle-image-tools",
