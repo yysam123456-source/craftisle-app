@@ -628,6 +628,28 @@ export default async function AlternativesPage({
                     </Link>
                   ))}
               </div>
+              {/* 2026-12-21 GSC 内链修复：/directory/compare/*（718 条）此前只能靠
+                  sitemap 被发现（实测本页 0 条 compare 入链）。这里把当前工具的每个
+                  候选替代品直接链到对应的 A vs B 对比页，给 compare 簇补上真实入链。 */}
+              {entry.alternatives.length > 0 ? (
+                <div className="mt-10">
+                  <h2 className="text-xl font-bold mb-4">
+                    {entry.paidTool} vs Each Alternative
+                  </h2>
+                  <div className="flex flex-wrap gap-2">
+                    {entry.alternatives.map((alt) => (
+                      <Link
+                        key={`cmp-${toSlug(alt.name)}`}
+                        href={`/directory/compare/${tool}/${toSlug(alt.name)}`}
+                        className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
+                      >
+                        {entry.paidTool} vs {alt.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
               <div className="mt-6 text-center">
                 <Link href="/directory">
                   <Button variant="outline">Browse All Resources →</Button>

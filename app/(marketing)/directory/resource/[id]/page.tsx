@@ -5,6 +5,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { generatedContentMap } from "@/lib/generated-content-map";
 import { getToolMatches } from "@/lib/software-tool-map";
+import { getAlternativeBySlug, toSlug } from "@/lib/alternatives";
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 
@@ -325,6 +326,9 @@ export default async function ResourceDetailPage({
   if (!richInfoIds.has(id) && !handwritten) redirect(resource.url);
 
   const related = getRelatedResources(resource, 6);
+  // 2026-12-21 GSC 内链修复：资源详情页（86 条）此前 0 条 alternatives / 0 条 compare 入链，
+  // 是 /directory/alternatives（148）与 /directory/compare（718）成孤儿的主要成因。
+  const altEntry = getAlternativeBySlug(toSlug(resource.name || ""));
   const faviconUrl = getFaviconUrl(resource.url);
   const hostname = getHostname(resource.url);
   const tutorials = loadTutorials(id);
@@ -627,6 +631,39 @@ export default async function ResourceDetailPage({
                   </div>
                 ) : null;
               })()}
+
+              {/* 2026-12-21：alternatives / compare 入口（内链修复） */}
+              {altEntry ? (
+                <div className="mt-6 p-5 bg-emerald-50/50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                  <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-emerald-600" />
+                    Free Alternatives to {resource.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {altEntry.alternatives.length} free options that can replace {resource.name},
+                    with features, pricing and migration difficulty compared.
+                  </p>
+                  <Link
+                    href={`/directory/alternatives/${toSlug(resource.name)}`}
+                    className="inline-block text-sm font-medium text-primary hover:underline mb-4"
+                  >
+                    See all {altEntry.alternatives.length} alternatives →
+                  </Link>
+                  {altEntry.alternatives.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {altEntry.alternatives.slice(0, 10).map((alt) => (
+                        <Link
+                          key={`cmp-${toSlug(alt.name)}`}
+                          href={`/directory/compare/${toSlug(resource.name)}/${toSlug(alt.name)}`}
+                          className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
+                        >
+                          {resource.name} vs {alt.name}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
 
               {/* "Related Resources" section */}
               {(() => {

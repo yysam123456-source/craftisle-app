@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/utils";
 import { CATEGORY_H2_CONTENT } from "@/lib/category-h2";
 import { getAllCategories, getResourcesByCategory } from "@/lib/fmhy-data";
+import { getAllAlternativeSlugs, toSlug } from "@/lib/alternatives";
 import { getDomainForCategory } from "@/lib/category-domains";
 import { formatCategoryName } from "@/lib/unified-categories";
 import { buildBreadcrumbJsonLd, directoryCrumbs } from "@/lib/breadcrumb-schema";
@@ -201,6 +202,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const resources = getResourcesByCategory(category) as Resource[];
+  // 2026-12-21 GSC 内链修复：审计实测 /directory/alternatives/*（148 条）与
+  // /directory/compare/*（718 条）几乎没有站内入链（分类页 0 条、资源页 0 条），
+  // 只能靠 sitemap 被发现 —— 这是 GSC「已抓取-尚未编入索引」的典型成因。
+  // 这里在分类页补一组指向本分类资源 alternatives 页的入口（只链真实存在的 slug）。
+  const altSlugSet = new Set(getAllAlternativeSlugs());
+  const comparisonLinks = resources
+    .map((r) => ({ name: r.name, slug: toSlug(r.name) }))
+    .filter((r) => altSlugSet.has(r.slug))
+    .slice(0, 12);
   const h2Content = CATEGORY_H2_CONTENT[category] || null;
   const domainName = getDomainForCategory(category);
   const displayName = cat.name || formatCategoryName(cat.id);
@@ -321,6 +331,39 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               </Link>
             </div>
           )}
+
+          {/* 2026-12-21：alternatives / compare 入口（内链修复，见上方注释） */}
+          {comparisonLinks.length > 0 ? (
+            <div className="mt-16 pt-8 border-t">
+              <h2 className="text-2xl font-bold mb-2">
+                {displayName} Alternatives &amp; Comparisons
+              </h2>
+              <p className="text-sm text-muted-foreground mb-6">
+                Free alternatives for the most popular {displayName.toLowerCase()} tools,
+                with side-by-side comparisons.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                {comparisonLinks.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/directory/alternatives/${r.slug}`}
+                    className="block rounded-lg border p-3 hover:border-primary hover:shadow-sm transition-colors"
+                  >
+                    <div className="font-medium text-sm">{r.name} Alternatives</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      Compare free options
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/directory/compare"
+                className="inline-block mt-4 text-sm text-primary hover:underline"
+              >
+                Browse all comparisons →
+              </Link>
+            </div>
+          ) : null}
 
           {/* FAQ */}
           {h2Content?.faq && h2Content.faq.length > 0 ? (
