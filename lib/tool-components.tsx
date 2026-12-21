@@ -410,6 +410,15 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "bibliography-converter": () => import("@/components/tools/BibliographyConverterTool"),
   "kana-flashcard-generator": () => import("@/components/tools/KanaFlashcardGeneratorTool"),
   "word-cloud-generator": () => import("@/components/tools/WordCloudGeneratorTool"),
+  // ==================== InBrowser B4 T20: local tools / closure (2026-12) ====================
+  "local-font-book": () => import("@/components/tools/LocalFontBookTool"),
+  "opml-editor": () => import("@/components/tools/OpmlEditorTool"),
+  "saml-response-viewer": () => import("@/components/tools/SamlResponseViewerTool"),
+  "sitemap-compare": () => import("@/components/tools/SitemapCompareTool"),
+  "google-shopping-feed-validator": () => import("@/components/tools/GoogleShoppingFeedValidatorTool"),
+  "flashcard-maker": () => import("@/components/tools/FlashcardMakerTool"),
+  "online-notepad": () => import("@/components/tools/OnlineNotepadTool"),
+  "online-to-do-list": () => import("@/components/tools/OnlineTodoListTool"),
 };
 
 // ---------------------------------------------------------------------------

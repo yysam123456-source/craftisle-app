@@ -12677,6 +12677,271 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["unicode", "ascii-art", "image-to-ascii-art", "fancy-text-generator", "string-statistic", "find-popular", "photo-collage-maker"],
   },
 
+  // ==================== InBrowser B4 T20: local tools / closure (2026-12) ====================
+  "local-font-book": {
+    title: "Local Font Book",
+    desc: "List and preview fonts installed on your own device.",
+    icon: "🗂️",
+    category: CATEGORIES.dev,
+    seoTitle: "Local Font Book — Free Online Viewer",
+    seoDesc: "List and preview fonts installed on your own device after you grant permission. Runs in your browser — no upload, no signup, no server. Permission needed.",
+    seoKeywords: ["local font book", "list installed fonts", "font book viewer", "local fonts browser", "chrome local font access", "free font viewer", "no upload font tool", "preview installed fonts", "font family list", "browser font book", "local typography tool", "font names online"],
+    description:
+      "<p>With your permission, list the font families installed on your own device and see a preview sample set in your own text. The list is generated locally by the browser's Local Font Access API.</p>" +
+      "<p>Only Chrome and Edge currently expose this API, and you must grant permission. When it is unavailable or declined, the page shows a short reference list of common system fonts and says clearly that it is not a detection result.</p>" +
+      "<p>No font bytes are uploaded, stored or sent anywhere — only family names are displayed. The preview uses the font locally in your tab. This is a browser capability check, not a font licensing or installation tool.</p>",
+    howToUse: [
+      { heading: "Press List installed fonts", text: "Your browser will ask for permission." },
+      { heading: "Browse families", text: "Names are sorted and de-duplicated." },
+      { heading: "Preview text", text: "Type your own sample to compare fonts." },
+      { heading: "Copy names", text: "Take the list for documentation." },
+    ],
+    useCases: [
+      { title: "Design checks", text: "See what a reader may already have installed." },
+      { title: "Font troubleshooting", text: "Confirm a family name on your machine." },
+      { title: "Teaching", text: "Demonstrate local font access and its permissions." },
+    ],
+    faq: [
+      { q: "Which browsers support this?", a: "Chrome and Edge with the Local Font Access API. Other browsers see the supported-message and a reference list, not a detection result." },
+      { q: "Does it read my font files?", a: "No. Only font family names are requested for display. Nothing is uploaded." },
+      { q: "What if I decline permission?", a: "The page says access was declined and shows a generic reference list. No background probing happens." },
+      { q: "Can I install fonts here?", a: "No. This is a viewer for fonts already installed on your device." },
+      { q: "Is the list stored?", a: "No. It lives in this tab until you reload." },
+    ],
+    relatedTools: ["font-file-viewer", "font-glyph-checker", "font-subset-generator", "font-to-woff2", "ipa-keyboard"],
+  },
+
+  "opml-editor": {
+    title: "OPML Editor",
+    desc: "Edit OPML folders and feeds, then download the XML.",
+    icon: "📰",
+    category: CATEGORIES.dev,
+    seoTitle: "OPML Editor — Free Online Tool",
+    seoDesc: "Edit OPML folders and feeds offline and download the rebuilt XML. Runs in your browser — no upload, no signup, no server, no feed fetch. XML output.",
+    seoKeywords: ["opml editor", "edit opml online", "rss subscription list editor", "opml to text", "text to opml", "free opml tool", "browser opml editor", "no upload opml", "feed folder editor", "opml xml builder", "offline rss editor", "local opml maker"],
+    description:
+      "<p>Open an OPML file as a simple indented outline, add or rename folders and feeds, then rebuild a clean OPML 1.0 document for download. Two directions are available: OPML → outline and outline → OPML.</p>" +
+      "<p>The outline uses two spaces per level, a <code>(folder)</code> marker for groups and <code>name | feed URL</code> lines for subscriptions. That keeps editing in a plain textarea rather than a fragile tree widget.</p>" +
+      "<p>Only the common OPML attributes are preserved: text, title, type, xmlUrl and htmlUrl. Unknown extension nodes are dropped when rebuilding, and feed URLs are never requested or validated. Everything happens in your browser; nothing is uploaded.</p>",
+    howToUse: [
+      { heading: "Open OPML", text: "Paste your XML and choose OPML → outline." },
+      { heading: "Edit the outline", text: "Indent with two spaces; mark folders with (folder)." },
+      { heading: "Build OPML", text: "Switch direction and rebuild the XML." },
+      { heading: "Download", text: "Save the result as subscriptions.opml." },
+    ],
+    useCases: [
+      { title: "Subscription cleanup", text: "Reorganise an exported feed list." },
+      { title: "Migration", text: "Move a reading list between services." },
+      { title: "Backup editing", text: "Fix names and URLs in an OPML backup." },
+    ],
+    faq: [
+      { q: "Does it check feed URLs?", a: "No. There are no network requests. A URL is copied as text; whether it works is outside this tool." },
+      { q: "Are custom OPML attributes kept?", a: "No. Only common attributes survive the rebuild; extension nodes are intentionally dropped." },
+      { q: "Which OPML versions are supported?", a: "The common 1.0/1.1 structure of head and body with nested outlines. Unusual structures are reported as errors." },
+      { q: "Can I drag and drop folders?", a: "No. Editing is plain text with indentation, which is more predictable and works everywhere." },
+      { q: "Is my OPML uploaded?", a: "No. Parsing and rebuilding happen in your browser." },
+    ],
+    relatedTools: ["sitemap-compare", "saml-response-viewer", "xml-beautifier", "xml-validator", "google-shopping-feed-validator"],
+  },
+
+  "saml-response-viewer": {
+    title: "SAML Response Viewer",
+    desc: "Decode a Base64 SAML response and inspect its fields.",
+    icon: "🔎",
+    category: CATEGORIES.dev,
+    seoTitle: "SAML Viewer — Free Online Decoder",
+    seoDesc: "Decode a Base64 SAML response and inspect its fields locally. This is not a validator — no upload, no signup, no server, no signature check. Viewer only.",
+    seoKeywords: ["saml response viewer", "decode saml base64", "saml assertion decoder", "saml inspector online", "free saml viewer", "browser saml decoder", "no upload saml tool", "saml status issuer", "assertion attributes", "saml xml viewer", "local saml decode", "saml debugging tool"],
+    description:
+      "<p>Paste a Base64 SAML response or raw XML and see its status, issuer, audience, recipient, conditions and assertion attributes as readable text. Base64 decoding and XML parsing happen in your browser.</p>" +
+      "<p>This page is a viewer, not a SAML validator. It does not verify the XML signature or certificate chain, does not check the audience or time window, and does not protect against replay. A green-looking field is an observation, not a valid assertion.</p>" +
+      "<p>Nothing is sent to an identity provider or any other service. Use the result for debugging only, and make any authentication decision in a proper SAML library that validates signatures and conditions.</p>",
+    howToUse: [
+      { heading: "Paste a response", text: "Base64 text or raw SAML XML." },
+      { heading: "Decode", text: "Fields are extracted into a readable list." },
+      { heading: "Inspect attributes", text: "Assertion attributes are listed by name." },
+      { heading: "Do not trust blindly", text: "Verify signatures in a real SAML implementation." },
+    ],
+    useCases: [
+      { title: "Debugging SSO", text: "See what an identity provider actually returned." },
+      { title: "Training", text: "Show the parts of a SAML response." },
+      { title: "Support tickets", text: "Read fields without sharing the token with a service." },
+    ],
+    faq: [
+      { q: "Is this a SAML validator?", a: "No. It does not verify signatures, certificates, audience, expiry or replay. It only displays fields found in the pasted data." },
+      { q: "Does it contact my identity provider?", a: "No. There are no network requests. The response is decoded locally." },
+      { q: "Can it decrypt encrypted assertions?", a: "No. Encrypted assertions are detected but not decrypted." },
+      { q: "Should I paste live production tokens?", a: "Be careful: assertions are sensitive. This page keeps them in the tab, but screenshots or copies can leak them." },
+      { q: "Is any result stored?", a: "No. The output exists only until you clear or reload the page." },
+    ],
+    relatedTools: ["jwt", "jwk-pem-converter", "http-status", "cookie-parser", "xml-beautifier"],
+  },
+
+  "sitemap-compare": {
+    title: "Sitemap Compare",
+    desc: "Compare two sitemaps for added, removed and duplicate URLs.",
+    icon: "🗺️",
+    category: CATEGORIES.dev,
+    seoTitle: "Sitemap Compare — Free Online Tool",
+    seoDesc: "Compare two local sitemaps for added, removed and duplicate URLs. Runs in your browser — no upload, no signup, no server, no crawling. TXT report.",
+    seoKeywords: ["sitemap compare", "compare two sitemaps", "sitemap diff tool", "find added removed urls", "duplicate url finder", "free sitemap tool", "browser sitemap diff", "no upload sitemap", "xml sitemap comparison", "seo migration tool", "local sitemap checker", "url list diff"],
+    description:
+      "<p>Choose a before and an after sitemap and get a report of added URLs, removed URLs and duplicates in each file. The comparison is set-based, so ordering changes alone are not reported as differences.</p>" +
+      "<p>Both files are read locally with File.text() and parsed with a lightweight XML reader. Sitemap indexes and urlsets are treated as URL lists. Lastmod and priority are ignored: this tool answers which URLs exist, not how their metadata changed.</p>" +
+      "<p>Nothing is fetched from the web — the two files you select are the entire input. gzip-compressed sitemaps must be decompressed first. The report can be copied or downloaded as plain text.</p>",
+    howToUse: [
+      { heading: "Choose before file", text: "Select the older sitemap first." },
+      { heading: "Choose after file", text: "Select the newer sitemap second." },
+      { heading: "Read the diff", text: "Added, removed and duplicate groups are separated." },
+      { heading: "Download", text: "Save the text report for your migration notes." },
+    ],
+    useCases: [
+      { title: "Site migrations", text: "Verify which URLs disappeared in a redesign." },
+      { title: "SEO audits", text: "Spot accidental duplicates in a generated sitemap." },
+      { title: "Release checks", text: "Confirm a new sitemap only adds intended pages." },
+    ],
+    faq: [
+      { q: "Does it crawl the live sitemap?", a: "No. Only the two files you select are read, and no network request is made." },
+      { q: "Does it compare lastmod dates?", a: "No. Only the URL set is compared; metadata changes are out of scope." },
+      { q: "Can I compare gzip sitemaps?", a: "Not directly. Decompress them first, then select the resulting XML files." },
+      { q: "What if a URL appears twice?", a: "It is listed in the duplicates section for that file; the added/removed sets use unique URLs." },
+      { q: "Are my files uploaded?", a: "No. Comparison happens in your browser." },
+    ],
+    relatedTools: ["sitemap-xml-generator", "robots-txt-generator", "opml-editor", "google-shopping-feed-validator", "xml-validator"],
+  },
+
+  "google-shopping-feed-validator": {
+    title: "Shopping Feed Validator",
+    desc: "Check a product feed for missing fields and bad prices.",
+    icon: "🛒",
+    category: CATEGORIES.dev,
+    seoTitle: "Feed Validator — Free Online Tool",
+    seoDesc: "Check a local product feed for missing fields and bad prices offline. Runs in your browser — no upload, no signup, no Merchant Center call. Rules 2026-12.",
+    seoKeywords: ["google shopping feed validator", "product feed checker", "merchant feed validation", "xml feed validator", "csv product feed check", "free feed validator", "browser feed checker", "no upload feed tool", "missing price checker", "gtin feed validation", "shopping feed audit", "local feed validator"],
+    description:
+      "<p>Validate a local XML, CSV or TSV product feed against a small rule table. The tool reports missing required fields, malformed prices, invalid availability values and other common problems, with a row number for each issue.</p>" +
+      "<p>The field rules are a snapshot dated 2026-12-20 and cover common fields such as id, title, description, link, image_link, price, availability and brand. This is a static check: it does not call Merchant Center, fetch remote images, or cover every rule in Google's specification.</p>" +
+      "<p>Files are read with File.text() in your browser and never uploaded. Use the report as a first pass before uploading a feed to a proper validation service.</p>",
+    howToUse: [
+      { heading: "Select a feed", text: "XML, CSV or TSV; CSV/TSV needs a header row." },
+      { heading: "Read the report", text: "Each issue names the row and field." },
+      { heading: "Fix your source", text: "Correct the rows in your own file." },
+      { heading: "Download the report", text: "Keep a plain-text record of the issues." },
+    ],
+    useCases: [
+      { title: "Pre-upload QA", text: "Catch obvious mistakes before submitting a feed." },
+      { title: "Template checks", text: "Verify a generated feed template." },
+      { title: "Bulk cleanup", text: "Find rows missing prices or images." },
+    ],
+    faq: [
+      { q: "Is this official Google validation?", a: "No. It applies a small static rule snapshot dated 2026-12-20 and cannot replace Merchant Center diagnostics." },
+      { q: "Does it fetch image URLs?", a: "No. There are no network requests at all; only the text in your file is checked." },
+      { q: "Which formats are accepted?", a: "XML product feeds plus CSV and TSV with a header row." },
+      { q: "What price format is expected?", a: "A number followed by an ISO currency code, for example 12.34 USD. Other formats are flagged." },
+      { q: "Is my feed uploaded?", a: "No. Validation runs locally in your browser." },
+    ],
+    relatedTools: ["sitemap-compare", "opml-editor", "xml-validator", "csv-studio", "json-validator"],
+  },
+
+  "flashcard-maker": {
+    title: "Flashcard Maker",
+    desc: "Turn notes into flashcards, shuffle them and quiz yourself.",
+    icon: "🃏",
+    category: CATEGORIES.text,
+    seoTitle: "Flashcard Maker — Free Online Tool",
+    seoDesc: "Turn notes into flashcards, shuffle them and quiz yourself locally. Runs in your browser — no upload, no signup, no cloud sync. Local deck in browser.",
+    seoKeywords: ["flashcard maker", "online flashcards", "quiz yourself tool", "shuffle flashcards", "free flashcard app", "browser flashcards", "no upload flashcards", "local study deck", "note to flashcards", "self quiz tool", "offline flashcard maker", "study cards online"],
+    description:
+      "<p>Turn lines of notes into flashcards, reveal answers, move through the deck, shuffle the order and download the source. The format is deliberately simple: front and back separated by a colon, em dash or tab.</p>" +
+      "<p>Your deck is saved in this browser's localStorage when available. If storage is blocked, the page says so and keeps the deck only for the current session. You can copy or download the source at any time to keep your own backup.</p>" +
+      "<p>There is no account, no cloud sync and no spaced-repetition scheduling — this is a straightforward quiz helper, not an SRS application. Nothing is uploaded: all parsing and storage happen locally.</p>",
+    howToUse: [
+      { heading: "Write card lines", text: "One per line: question: answer." },
+      { heading: "Quiz yourself", text: "Reveal, then move to the next card." },
+      { heading: "Shuffle", text: "Randomise the order for a fresh pass." },
+      { heading: "Download", text: "Keep a text backup of the deck." },
+    ],
+    useCases: [
+      { title: "Vocabulary", text: "Drill terms and translations." },
+      { title: "Exam prep", text: "Turn notes into quick self-tests." },
+      { title: "Team onboarding", text: "Share a plain-text deck for local study." },
+    ],
+    faq: [
+      { q: "Where is my deck saved?", a: "In this browser's localStorage when available. Clearing site data removes it; download a backup if you care about it." },
+      { q: "Does it sync across devices?", a: "No. There is no account and no cloud storage." },
+      { q: "Is this spaced repetition?", a: "No. There is no SRS algorithm, scheduling or progress history." },
+      { q: "Can I import Anki packages?", a: "No. It accepts plain text lines only." },
+      { q: "Is anything uploaded?", a: "No. Parsing and quizzing happen in your browser." },
+    ],
+    relatedTools: ["kana-flashcard-generator", "online-notepad", "online-to-do-list", "content-studio", "markdown"],
+  },
+
+  "online-notepad": {
+    title: "Online Notepad",
+    desc: "Write a note saved only in this browser and download it.",
+    icon: "📝",
+    category: CATEGORIES.text,
+    seoTitle: "Online Notepad — Free Local Draft",
+    seoDesc: "Write a draft note saved only in this browser and download it as UTF-8 text. No upload, no signup, no server, no encryption. Auto-saved.",
+    seoKeywords: ["online notepad", "local draft notepad", "browser text editor", "auto save note", "free online notepad", "no upload notepad", "download note as txt", "private notepad browser", "plain text editor", "temporary notes", "offline notepad", "local note tool"],
+    description:
+      "<p>A simple plain-text editor that saves your draft in this browser and downloads it as a UTF-8 text file. A word and character count is shown while you type.</p>" +
+      "<p>Autosave uses localStorage when available. If the browser blocks storage, the page says so and the note lasts only for the current session. Exporting a .txt file is the only durable way to keep it.</p>" +
+      "<p>This is one note, not a document manager: there is no encryption, no upload, no account and no version history. Clearing browser data removes the saved draft. Everything happens locally in your tab.</p>",
+    howToUse: [
+      { heading: "Type a draft", text: "Plain text only; formatting is not stored." },
+      { heading: "Wait for autosave", text: "The status line confirms a local save." },
+      { heading: "Download", text: "Save a UTF-8 .txt backup." },
+      { heading: "Clear", text: "Empty the note when you are done." },
+    ],
+    useCases: [
+      { title: "Quick drafts", text: "Write something before moving it to a real editor." },
+      { title: "Scratch notes", text: "Keep a temporary list on this device." },
+      { title: "Privacy-sensitive text", text: "Avoid sending a draft to a cloud service." },
+    ],
+    faq: [
+      { q: "Is my note encrypted?", a: "No. It is plain text in localStorage. Do not use this for secrets you cannot afford to expose on this device." },
+      { q: "Can I sync across devices?", a: "No. There is no account or cloud storage. Download the .txt file to move it." },
+      { q: "What happens if I clear browser data?", a: "The saved draft is permanently removed. Keep a downloaded copy if it matters." },
+      { q: "Does it support rich text?", a: "No. Plain text with UTF-8 download only." },
+      { q: "Is my note uploaded?", a: "No. Autosave and export happen locally in your browser." },
+    ],
+    relatedTools: ["online-to-do-list", "flashcard-maker", "text-formatter", "content-studio", "markdown"],
+  },
+
+  "online-to-do-list": {
+    title: "Online To-Do List",
+    desc: "Keep one checklist in this browser and track your progress.",
+    icon: "✅",
+    category: CATEGORIES.text,
+    seoTitle: "To-Do List — Free Local Checklist",
+    seoDesc: "Keep one checklist in this browser and track your progress locally. No upload, no signup, no server, no reminders or cloud sync. Progress bar included.",
+    seoKeywords: ["online to do list", "local checklist", "browser todo list", "progress tracker checklist", "free to do list", "no upload todo", "persistent checklist", "simple task list", "local task tracker", "offline todo list", "checkbox list tool", "todo txt export"],
+    description:
+      "<p>Keep a single checklist in this browser, tick items off, reorder them with up and down buttons, and watch a progress bar update. The source format is one task per line with an optional [x] completion marker.</p>" +
+      "<p>Changes are saved to localStorage when available; if storage is blocked, the page says so and the list lasts only for the current session. Copy or download the text to keep a durable backup.</p>" +
+      "<p>There are no reminders, sharing, cloud sync or drag-and-drop ordering. This is a deliberately small local list, not a project-management system. No task text is uploaded anywhere.</p>",
+    howToUse: [
+      { heading: "Write tasks", text: "One per line; prefix [x] for done." },
+      { heading: "Tick items", text: "Checkboxes update the source and progress." },
+      { heading: "Reorder", text: "Use the up and down buttons." },
+      { heading: "Download", text: "Save the checklist as a .txt file." },
+    ],
+    useCases: [
+      { title: "Daily tasks", text: "Track a short personal list." },
+      { title: "Event prep", text: "Keep a local checklist for a trip." },
+      { title: "Checklists", text: "Tick through a repeatable procedure." },
+    ],
+    faq: [
+      { q: "Does it sync across devices?", a: "No. The list is stored in this browser only. Download the text to move it elsewhere." },
+      { q: "Can I share a list?", a: "Not directly. Copy or download the plain text and send it yourself." },
+      { q: "Are there reminders?", a: "No. There is no notification system and no background task." },
+      { q: "Can I drag to reorder?", a: "No. Use the up and down buttons next to each item." },
+      { q: "Is my list uploaded?", a: "No. Storage and rendering happen locally in your browser." },
+    ],
+    relatedTools: ["online-notepad", "flashcard-maker", "markdown", "random-group", "counter"],
+  },
+
 };
 
 export function getToolMeta(toolName: string): ToolMeta {

@@ -134,7 +134,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // （对比度矩阵/调色板/ΔE00、字体查看/字形/子集/WOFF1、HTML 转 PNG、JWK PEM、CSS 优先级、Markdown 链接）。
 // 2026-12-20: 316 → 327. B4 T19：i18n/文本视觉 11 条（简繁/排版/拼音、fancy text、
 // 假名/NATO/韩文/IPA/参考文献、假名卡片、词云）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 327);
+// 2026-12-20: 327 → 335. B4 T20：收尾 8 条（本地字体簿/OPML/SAML 查看/站点地图比较/
+// 商品 feed 校验/抽认卡/记事本/待办）——B4 Web/文本/口令派生 52 条全部收口。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 335);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
