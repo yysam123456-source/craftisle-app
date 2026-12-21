@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
+// V-01 (2026-12-21): robots 内容近乎不变，静态化 1 天，避免每次抓取回源。
+export const revalidate = 86400;
+
 // 🔴🔴 robots 分组语义（Google 官方规则，2026-11-04 核实）：
 //   "Only one group is valid for a particular crawler... Other groups are ignored."
 //   "User agent specific groups and global groups (*) are not combined."

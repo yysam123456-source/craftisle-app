@@ -14,6 +14,10 @@ import { listTranslationLangs } from "@/lib/content-seo/loaders";
 import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
 
+// V-01 (2026-12-21): 静态化 6h。此前 sitemap 是纯动态路由，每次抓取都回源（x-vercel-cache: MISS）。
+// 6h 兼顾新页收录速度与 Fast Origin Transfer 成本。
+export const revalidate = 21600;
+
 const baseUrl = "https://craftisle.com";
 // 注意：不要给没有真实更新时间来源的页面补 `lastModified: now`。
 // 此前全站 578 个 URL 一律写构建时刻的 now，等于每次部署全站「同时更新」，
