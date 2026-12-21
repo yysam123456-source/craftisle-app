@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/utils";
 import { CATEGORY_H2_CONTENT } from "@/lib/category-h2";
 import { getAllCategories, getResourcesByCategory } from "@/lib/fmhy-data";
-import { getAllAlternativeSlugs, toSlug } from "@/lib/alternatives";
+import { getAllAlternativeSlugs, getAlternativeReverseIndex, toSlug } from "@/lib/alternatives";
 import { getDomainForCategory } from "@/lib/category-domains";
 import { formatCategoryName } from "@/lib/unified-categories";
 import { buildBreadcrumbJsonLd, directoryCrumbs } from "@/lib/breadcrumb-schema";
@@ -207,10 +207,30 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   // 只能靠 sitemap 被发现 —— 这是 GSC「已抓取-尚未编入索引」的典型成因。
   // 这里在分类页补一组指向本分类资源 alternatives 页的入口（只链真实存在的 slug）。
   const altSlugSet = new Set(getAllAlternativeSlugs());
-  const comparisonLinks = resources
-    .map((r) => ({ name: r.name, slug: toSlug(r.name) }))
-    .filter((r) => altSlugSet.has(r.slug))
-    .slice(0, 12);
+  const reverseIndex = getAlternativeReverseIndex();
+  const seenAlt = new Set<string>();
+  const comparisonLinks: { name: string; slug: string }[] = [];
+  // 先取「本分类资源自己有 Alternatives 表」的（正向），
+  // 再补「本分类资源被别的付费工具列为免费替代品」的（反向）——
+  // 只做正向时 Mobile 分类只出 3 条、Video/Photography 出 0 条。
+  for (const r of resources) {
+    const slug = toSlug(r.name);
+    if (altSlugSet.has(slug) && !seenAlt.has(slug)) {
+      seenAlt.add(slug);
+      comparisonLinks.push({ name: r.name, slug });
+    }
+  }
+  for (const r of resources) {
+    const slug = toSlug(r.name);
+    if (comparisonLinks.length >= 12) break;
+    if (seenAlt.has(slug)) continue;
+    const asAltFor = reverseIndex.get(slug);
+    if (asAltFor && asAltFor.length > 0) {
+      seenAlt.add(slug);
+      comparisonLinks.push({ name: asAltFor[0].paidName, slug: asAltFor[0].paidSlug });
+    }
+  }
+  const finalComparisonLinks = comparisonLinks.slice(0, 12);
   const h2Content = CATEGORY_H2_CONTENT[category] || null;
   const domainName = getDomainForCategory(category);
   const displayName = cat.name || formatCategoryName(cat.id);
@@ -333,7 +353,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           )}
 
           {/* 2026-12-21：alternatives / compare 入口（内链修复，见上方注释） */}
-          {comparisonLinks.length > 0 ? (
+          {finalComparisonLinks.length > 0 ? (
             <div className="mt-16 pt-8 border-t">
               <h2 className="text-2xl font-bold mb-2">
                 {displayName} Alternatives &amp; Comparisons
@@ -343,7 +363,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 with side-by-side comparisons.
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                {comparisonLinks.map((r) => (
+                {finalComparisonLinks.map((r) => (
                   <Link
                     key={r.slug}
                     href={`/directory/alternatives/${r.slug}`}

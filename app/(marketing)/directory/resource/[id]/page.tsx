@@ -5,7 +5,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { generatedContentMap } from "@/lib/generated-content-map";
 import { getToolMatches } from "@/lib/software-tool-map";
-import { getAlternativeBySlug, getCombinedMap, toSlug } from "@/lib/alternatives";
+import { getAlternativeBySlug, getAlternativeReverseIndex, toSlug } from "@/lib/alternatives";
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 
@@ -333,16 +333,8 @@ export default async function ResourceDetailPage({
   // 但工具名未必自己有一张 Alternatives 表 —— 只做正向匹配会让 86 个资源页里
   // 只有 5 页拿到入链。这里再扫一遍组合表，找出「本资源出现在哪些付费工具的替代列表里」。
   const selfSlug = toSlug(resource.name || "");
-  const listedAsAlternativeFor: { paidName: string; paidSlug: string }[] = [];
-  if (selfSlug) {
-    const altMap = getCombinedMap();
-    for (const [paidName, val] of Object.entries(altMap)) {
-      const alts = (val as { alternatives?: { name: string }[] }).alternatives || [];
-      if (alts.some((a) => toSlug(a.name) === selfSlug)) {
-        listedAsAlternativeFor.push({ paidName, paidSlug: toSlug(paidName) });
-      }
-    }
-  }
+  const listedAsAlternativeFor: { paidName: string; paidSlug: string }[] =
+    (selfSlug && getAlternativeReverseIndex().get(selfSlug)) || [];
   const faviconUrl = getFaviconUrl(resource.url);
   const hostname = getHostname(resource.url);
   const tutorials = loadTutorials(id);

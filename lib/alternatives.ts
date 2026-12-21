@@ -2661,6 +2661,34 @@ export function getAlternativeBySlug(slug: string): AlternativeEntry | null {
   return entry ? entry[1] : null;
 }
 
+/**
+ * 2026-12-21 GSC 内链修复：反向索引（工具 slug → 它被列为哪些付费工具的免费替代品）。
+ *
+ * 用途：/directory/alternatives/*（148 条）与 /directory/compare/*（718 条）此前只有
+ * sitemap 一条发现路径。资源库主体是免费工具，而组合表的 key 是被替代的付费工具，
+ * 只做正向匹配（工具自己有 Alternatives 表）覆盖率极低 —— 必须反向找「谁把我列为替代品」。
+ * 结果缓存在模块作用域，避免每个分类页/资源页构建时重复全表扫描。
+ */
+let _alternativeReverseIndex: Map<string, { paidName: string; paidSlug: string }[]> | null = null;
+
+export function getAlternativeReverseIndex(): Map<string, { paidName: string; paidSlug: string }[]> {
+  if (_alternativeReverseIndex) return _alternativeReverseIndex;
+  const index = new Map<string, { paidName: string; paidSlug: string }[]>();
+  const allMap = getCombinedMap();
+  for (const [paidName, value] of Object.entries(allMap)) {
+    const paidSlug = toSlug(paidName);
+    const alts = (value as { alternatives?: { name: string }[] }).alternatives || [];
+    for (const alt of alts) {
+      const key = toSlug(alt.name);
+      const list = index.get(key);
+      if (list) list.push({ paidName, paidSlug });
+      else index.set(key, [{ paidName, paidSlug }]);
+    }
+  }
+  _alternativeReverseIndex = index;
+  return index;
+}
+
 export function getAllAlternativeSlugs(): string[] {
   const allMap = getCombinedMap();
   return Object.keys(allMap).map((key) => toSlug(key));
