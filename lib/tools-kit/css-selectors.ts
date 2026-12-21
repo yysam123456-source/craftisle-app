@@ -40,7 +40,7 @@ function topLevelCommas(input: string): string[] {
 export function specificity(selector: string): ToolOutcome<Specificity> {
   const text = selector.trim();
   if (!text) return fail("Paste at least one CSS selector.");
-  if (/@scope|:nth-child\s*\(\s*of\b/i.test(text)) {
+  if (/@scope|:nth-child\s*\([^)]*\bof\b/i.test(text)) {
     return fail("Nested @scope and :nth-child(… of …) are not supported by this simplified scorer.");
   }
   const branches = topLevelCommas(text);

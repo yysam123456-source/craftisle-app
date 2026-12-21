@@ -36,6 +36,18 @@ describe("Chinese text", () => {
     expect(toPinyin("汉", "plain").text).toBe("han");
   });
 
+  it("covers the tail of the GB 2312 level-1 table (中 / 重 / 文)", () => {
+    expect(toPinyin("中国", "plain").text).toBe("zhongguo");
+    expect(toPinyin("重要").text).toBe("zhòngyào");
+    expect(toPinyin("中文", "plain").text).toBe("zhongwen");
+  });
+
+  it("converts common tail characters 转换 / 专业 / 资金", () => {
+    expect(s2t("转换").text).toBe("轉換");
+    expect(s2t("专业").text).toBe("專業");
+    expect(s2t("资金").text).toBe("資金");
+  });
+
   it("adds spaces between Han and Latin text", () => {
     expect(formatChinese("使用CSS排版").text).toBe("使用 CSS 排版");
   });

@@ -7,7 +7,7 @@
  *     https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip
  *     Fields: kMandarin, kSimplifiedVariant, kTraditionalVariant.
  *   - GB 2312 level-1 Hanzi (the classic 3,755 common-character set) — we keep
- *     its first 3,500 characters as the documented coverage snapshot in
+ *     the full 3,755 characters as the documented coverage snapshot in
  *     scripts/data/gb2312-level1.txt. The list was generated from the GB2312
  *     code space rows 0xB0–0xD7 with Python's standard codec, not from any
  *     commercial dictionary.
@@ -79,7 +79,7 @@ function writeMap(file, name, entries, comment) {
 
 const unihanDir = ensureUnihan();
 const common = Array.from(readFileSync(path.join(ROOT, "scripts/data/gb2312-level1.txt"), "utf8"));
-if (common.length !== 3500) throw new Error(`Expected 3,500 common Hanzi, found ${common.length}`);
+if (common.length !== 3755) throw new Error(`Expected 3,755 GB2312 level-1 Hanzi, found ${common.length}`);
 
 const mandarin = parseField(path.join(unihanDir, "Unihan_Readings.txt"), "kMandarin");
 const traditional = parseField(path.join(unihanDir, "Unihan_Variants.txt"), "kTraditionalVariant");

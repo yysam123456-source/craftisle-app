@@ -168,6 +168,8 @@ export function parseLabCsv(text: string): ToolOutcome<LabRow[]> {
     const L = Number(parts[1]);
     const a = Number(parts[2]);
     const b = Number(parts[3]);
+    // A non-numeric first row is treated as a CSV header (e.g. "label,L,a,b").
+    if (index === 0 && (!Number.isFinite(L) || !Number.isFinite(a) || !Number.isFinite(b))) continue;
     if (!Number.isFinite(L) || L < 0 || L > 100 || !Number.isFinite(a) || !Number.isFinite(b)) {
       return fail(`Line ${index + 1} has invalid Lab values (L must be 0–100).`);
     }

@@ -241,7 +241,9 @@ export function subsetManifest(text: string, cmap: Cmap): ToolOutcome<SubsetMani
   return ok({
     codepoints: present,
     missing,
-    css: `@font-face {\n  font-family: 'SubsetFont';\n  src: url('subset.woff2') format('woff2');\n  unicode-range: ${ranges.join(", ")};\n}`,
+    // WOFF1 matches what the local font-to-woff2 tool actually produces; a
+    // separate external subset encoder may of course emit WOFF2 instead.
+    css: `@font-face {\n  font-family: 'SubsetFont';\n  src: url('subset.woff') format('woff');\n  unicode-range: ${ranges.join(", ")};\n}`,
     coverage: (present.length / codepoints.length) * 100,
   });
 }

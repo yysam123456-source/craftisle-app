@@ -76,6 +76,15 @@ describe("color metrics", () => {
     expect(good.ok).toBe(true);
     expect(parseLabCsv("target,120,0,0").ok).toBe(false);
   });
+
+  it("skips an optional CSV header row", () => {
+    const outcome = parseLabCsv("label,L,a,b\nfirst,50,20,-30");
+    expect(outcome.ok).toBe(true);
+    if (outcome.ok) {
+      expect(outcome.value).toHaveLength(1);
+      expect(outcome.value[0].label).toBe("first");
+    }
+  });
 });
 
 describe("font kit", () => {
@@ -109,6 +118,8 @@ describe("font kit", () => {
       expect(manifest.value.codepoints).toEqual([0x48]);
       expect(manifest.value.missing).toEqual([0x6c49]);
       expect(manifest.value.css).toContain("U+0048");
+      expect(manifest.value.css).toContain("subset.woff");
+      expect(manifest.value.css).toContain("format('woff')");
       expect(manifest.value.coverage).toBeCloseTo(50, 6);
     }
   });
@@ -171,6 +182,10 @@ describe("CSS specificity", () => {
     const outcome = compareSpecificities(["div", ":has(div, .c)", ".a"]);
     expect(outcome.ok).toBe(true);
     if (outcome.ok) expect(outcome.value[0].tuple).toBe("(0, 1, 0)");
+  });
+
+  it("rejects :nth-child(... of ...) instead of scoring it", () => {
+    expect(specificity("li:nth-child(2n of .x)").ok).toBe(false);
   });
 });
 

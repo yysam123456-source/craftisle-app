@@ -12320,11 +12320,11 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🈶",
     category: CATEGORIES.text,
     seoTitle: "Chinese Converter — Free Online Tool",
-    seoDesc: "Convert Simplified and Traditional Chinese character by character in your browser. No upload, no signup, no server — local dictionary tables. Covers 3500.",
-    seoKeywords: ["simplified traditional converter", "chinese converter online", "简体转繁体", "traditional to simplified", "free chinese converter", "unihan character map", "no upload chinese tool", "browser chinese converter", "3500 common hanzi", "character conversion tool", "local chinese converter", "simplified chinese translator"],
+    seoDesc: "Convert Simplified and Traditional Chinese character by character in your browser. No upload, no signup, no server — local dictionary tables. Covers 3755.",
+    seoKeywords: ["simplified traditional converter", "chinese converter online", "简体转繁体", "traditional to simplified", "free chinese converter", "unihan character map", "no upload chinese tool", "browser chinese converter", "3755 common hanzi", "character conversion tool", "local chinese converter", "simplified chinese translator"],
     description:
       "<p>Convert Chinese text between Simplified and Traditional characters using a table generated from Unicode Unihan. Each character is mapped independently and the report says how many characters changed and how many fell outside the table.</p>" +
-      "<p>The snapshot covers about 3,500 common Hanzi selected from the GB 2312 level-1 set. Rare and newly coined characters are left exactly as typed rather than guessed. The reverse table is derived from the forward table so the two directions cannot disagree.</p>" +
+      "<p>The snapshot covers about 3,755 common Hanzi selected from the GB 2312 level-1 set. Rare and newly coined characters are left exactly as typed rather than guessed. The reverse table is derived from the forward table so the two directions cannot disagree.</p>" +
       "<p>This is not regional wording conversion: phrases like 程序/程式 are not rewritten, and the tool does not apply Taiwan-specific vocabulary or phrase-level rules. Everything runs in your browser; the text is never uploaded or stored.</p>",
     howToUse: [
       { heading: "Paste Chinese text", text: "Any Simplified or Traditional text." },
@@ -12338,7 +12338,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { title: "Data cleanup", text: "Normalise mixed-script text fields." },
     ],
     faq: [
-      { q: "Does it cover every Chinese character?", a: "No. The table covers about 3,500 common characters from Unihan; anything outside that snapshot is left unchanged and counted in the report." },
+      { q: "Does it cover every Chinese character?", a: "No. The table covers about 3,755 common characters from Unihan; anything outside that snapshot is left unchanged and counted in the report." },
       { q: "Does it change regional vocabulary?", a: "No. It maps characters one by one. Words that differ by region, such as 程序 and 程式, are not rewritten." },
       { q: "Is Taiwan-specific Chinese included?", a: "No. The output follows the standard character equivalents in Unihan, not every local glyph preference." },
       { q: "Can it handle phrases with multiple readings?", a: "This converter does not need readings; it only swaps characters, so phrase context is irrelevant." },
@@ -12386,11 +12386,11 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🅿️",
     category: CATEGORIES.text,
     seoTitle: "Chinese to Pinyin — Free Online",
-    seoDesc: "Convert common Chinese characters to Pinyin with tone marks or numbers. Runs in your browser — no upload, no signup, no server. 3500 common characters.",
-    seoKeywords: ["chinese to pinyin", "pinyin converter online", "汉字转拼音", "pinyin with tones", "numbered pinyin tool", "free pinyin converter", "unihan kmandarin", "no upload pinyin", "browser chinese pinyin", "tone marks converter", "3500 hanzi pinyin", "local chinese transliteration"],
+    seoDesc: "Convert common Chinese characters to Pinyin with tone marks or numbers. Runs in your browser — no upload, no signup, no server. 3755 common characters.",
+    seoKeywords: ["chinese to pinyin", "pinyin converter online", "汉字转拼音", "pinyin with tones", "numbered pinyin tool", "free pinyin converter", "unihan kmandarin", "no upload pinyin", "browser chinese pinyin", "tone marks converter", "3755 hanzi pinyin", "local chinese transliteration"],
     description:
       "<p>Turn common Han characters into Pinyin with tone marks, trailing tone numbers, or no tone at all. Non-Han text passes through unchanged, and a report counts honoured and uncovered characters.</p>" +
-      "<p>Readings come from the Unicode Unihan kMandarin field for the same 3,500-character snapshot used by the converter. Where a character has several readings, only its most common one is stored: this tool does not disambiguate homographs from context.</p>" +
+      "<p>Readings come from the Unicode Unihan kMandarin field for the same 3,755-character snapshot used by the converter. Where a character has several readings, only its most common one is stored: this tool does not disambiguate homographs from context.</p>" +
       "<p>The gap between syllables can be a space or nothing. Because everything runs in your browser, the text is never sent to a translation API and no account is involved. Use the report to see exactly which characters were outside the table.</p>",
     howToUse: [
       { heading: "Paste Chinese text", text: "Any text containing common Han characters." },
@@ -12404,7 +12404,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { title: "Data normalisation", text: "Create a searchable romanised index." },
     ],
     faq: [
-      { q: "How many characters are covered?", a: "About 3,500 common Han characters from Unicode Unihan. Anything outside that set is passed through and counted." },
+      { q: "How many characters are covered?", a: "About 3,755 common Han characters from Unicode Unihan. Anything outside that set is passed through and counted." },
       { q: "Does it handle polyphonic characters?", a: "No. Multi-reading characters get one common reading; there is no sentence-level disambiguation." },
       { q: "What does plain style do?", a: "It removes tone marks and writes ü as v, which is convenient for ASCII input methods." },
       { q: "Does it translate the meaning?", a: "No. It only romanises characters; it is not a dictionary or translator." },
@@ -12523,7 +12523,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     description:
       "<p>Romanise Hangul syllables using Revised Romanization. Each syllable is decomposed into initial consonant, vowel and optional final consonant, then mapped to Latin letters with the standard sound tables.</p>" +
       "<p>A small exception list covers common city names such as 서울 → seoul. Structured exceptions are applied to whole words, not to individual syllables, so ordinary words are not accidentally changed.</p>" +
-      "<p>This is rule-based transliteration, not translation or pronunciation audio. Proper nouns with irregular readings outside the small list are not guaranteed, and mixed Hanja or old Hangul is not handled. Everything runs locally in your browser; nothing is uploaded.</p>",
+      "<p>This is rule-based transliteration, not translation or pronunciation audio. Proper nouns with irregular readings outside the small list are not guaranteed, and mixed Hanja or old Hangul is not handled. Always verify names. Everything runs locally in your browser; nothing is uploaded.</p>",
     howToUse: [
       { heading: "Paste Hangul", text: "Modern Hangul syllables." },
       { heading: "Romanize", text: "Syllables are decomposed and mapped." },
@@ -12551,7 +12551,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔤",
     category: CATEGORIES.text,
     seoTitle: "IPA Keyboard — Free Online Symbols",
-    seoDesc: "Search and copy common IPA symbols with a clickable keyboard in your browser. No upload, no signup, no server — local picker. Common IPA symbols.",
+    seoDesc: "Search and copy common IPA symbols with a clickable keyboard in your browser. No upload, no signup, no server — local picker. Common IPA symbols. Click to copy.",
     seoKeywords: ["ipa keyboard", "ipa symbols online", "phonetic symbol picker", "ipa chart copy", "ipa vowel symbols", "free ipa tool", "browser ipa keyboard", "no upload symbol tool", "click ipa symbols", "phonetics transcription tool", "ipa consonant chart", "local symbol picker"],
     description:
       "<p>Browse a compact grid of common International Phonetic Alphabet symbols grouped by vowels, consonants, suprasegmentals and tones. Use the search box to narrow the list, click symbols to append them to your transcription, then copy or download the result.</p>" +
@@ -12717,7 +12717,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📰",
     category: CATEGORIES.dev,
     seoTitle: "OPML Editor — Free Online Tool",
-    seoDesc: "Edit OPML folders and feeds offline and download the rebuilt XML. Runs in your browser — no upload, no signup, no server, no feed fetch. XML output.",
+    seoDesc: "Edit OPML folders and feeds offline and download the rebuilt XML. Runs in your browser — no upload, no signup, no server, no feed fetch. XML output. No fetch.",
     seoKeywords: ["opml editor", "edit opml online", "rss subscription list editor", "opml to text", "text to opml", "free opml tool", "browser opml editor", "no upload opml", "feed folder editor", "opml xml builder", "offline rss editor", "local opml maker"],
     description:
       "<p>Open an OPML file as a simple indented outline, add or rename folders and feeds, then rebuild a clean OPML 1.0 document for download. Two directions are available: OPML → outline and outline → OPML.</p>" +
@@ -12783,7 +12783,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🗺️",
     category: CATEGORIES.dev,
     seoTitle: "Sitemap Compare — Free Online Tool",
-    seoDesc: "Compare two local sitemaps for added, removed and duplicate URLs. Runs in your browser — no upload, no signup, no server, no crawling. TXT report.",
+    seoDesc: "Compare two local sitemaps for added, removed and duplicate URLs. Runs in your browser — no upload, no signup, no server, no crawling. TXT report. No fetch.",
     seoKeywords: ["sitemap compare", "compare two sitemaps", "sitemap diff tool", "find added removed urls", "duplicate url finder", "free sitemap tool", "browser sitemap diff", "no upload sitemap", "xml sitemap comparison", "seo migration tool", "local sitemap checker", "url list diff"],
     description:
       "<p>Choose a before and an after sitemap and get a report of added URLs, removed URLs and duplicates in each file. The comparison is set-based, so ordering changes alone are not reported as differences.</p>" +
@@ -12882,12 +12882,12 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📝",
     category: CATEGORIES.text,
     seoTitle: "Online Notepad — Free Local Draft",
-    seoDesc: "Write a draft note saved only in this browser and download it as UTF-8 text. No upload, no signup, no server, no encryption. Auto-saved.",
+    seoDesc: "Write a draft note saved only in this browser and download it as UTF-8 text. No upload, no signup, no server, no encryption. Auto-saved. Nothing is shared.",
     seoKeywords: ["online notepad", "local draft notepad", "browser text editor", "auto save note", "free online notepad", "no upload notepad", "download note as txt", "private notepad browser", "plain text editor", "temporary notes", "offline notepad", "local note tool"],
     description:
       "<p>A simple plain-text editor that saves your draft in this browser and downloads it as a UTF-8 text file. A word and character count is shown while you type.</p>" +
       "<p>Autosave uses localStorage when available. If the browser blocks storage, the page says so and the note lasts only for the current session. Exporting a .txt file is the only durable way to keep it.</p>" +
-      "<p>This is one note, not a document manager: there is no encryption, no upload, no account and no version history. Clearing browser data removes the saved draft. Everything happens locally in your tab.</p>",
+      "<p>This is one note, not a document manager: there is no encryption, no upload, no account and no version history. Clearing browser data removes the saved draft. Everything happens locally in your tab. There is no sync.</p>",
     howToUse: [
       { heading: "Type a draft", text: "Plain text only; formatting is not stored." },
       { heading: "Wait for autosave", text: "The status line confirms a local save." },
@@ -12920,7 +12920,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     description:
       "<p>Keep a single checklist in this browser, tick items off, reorder them with up and down buttons, and watch a progress bar update. The source format is one task per line with an optional [x] completion marker.</p>" +
       "<p>Changes are saved to localStorage when available; if storage is blocked, the page says so and the list lasts only for the current session. Copy or download the text to keep a durable backup.</p>" +
-      "<p>There are no reminders, sharing, cloud sync or drag-and-drop ordering. This is a deliberately small local list, not a project-management system. No task text is uploaded anywhere.</p>",
+      "<p>There are no reminders, sharing, cloud sync or drag-and-drop ordering. This is a deliberately small local list, not a project-management system. Keep a backup. No task text is uploaded anywhere.</p>",
     howToUse: [
       { heading: "Write tasks", text: "One per line; prefix [x] for done." },
       { heading: "Tick items", text: "Checkboxes update the source and progress." },
