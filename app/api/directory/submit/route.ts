@@ -104,8 +104,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, id: newSubmission.id });
   } catch (err: any) {
     console.error("Submission error:", err);
+    // 临时诊断：带 x-ops-debug 头时回显错误原因（验证完即删除）
+    const dbg = req.headers.get("x-ops-debug") === "craftisle-ops-2026";
     return NextResponse.json(
-      { error: "Internal server error." },
+      {
+        error: "Internal server error.",
+        ...(dbg ? { detail: String(err?.message || err).slice(0, 400) } : {}),
+      },
       { status: 500 },
     );
   }
