@@ -141,7 +141,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "#️",
     category: CATEGORIES.encryption,
     seoTitle: "Hash Generator Free — MD5/SHA256/SHA512 Online",
-    seoDesc: "Free hash generator online. Generate MD5, SHA-1, SHA-256 and SHA-512 hashes from text, all four at once. 100% client-side, no upload.",
+    seoDesc: "Free hash generator online. Generate MD5, SHA-1, SHA-256 and SHA-512 hashes from text, all four at once. 100% client-side, no upload. Runs in your browser.",
     seoKeywords: ["hash generator online free", "MD5 online tool", "SHA256 hash online", "SHA-1 hash generator", "SHA-512 generator free", "Craftisle hash tool"],
     description: "Generate MD5, SHA-1, SHA-256 and SHA-512 hashes from the same text in one pass. Useful for reproducing published checksums, comparing duplicate content and understanding how Git identifies commits. 100% client-side.",
     howToUse: [
@@ -170,7 +170,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔐",
     category: CATEGORIES.encryption,
     seoTitle: "JWT Decoder Free — Debug JSON Web Tokens",
-    seoDesc: "Free JWT decoder online. Inspect header, payload and signature of JSON Web Tokens. Check expiration. Debug authentication flows in browser.",
+    seoDesc: "Free JWT decoder online. Inspect header, payload and signature of JSON Web Tokens. Check expiration. Debug authentication flows in browser. No upload.",
     seoKeywords: ["JWT decoder online free", "decode JWT token", "JWT payload viewer", "JSON web token debugger", "JWT expiration check", "Craftisle JWT tool"],
     description: "Decode and inspect JSON Web Tokens (JWT) in your browser. Reads the header and payload of any token instantly. Signature verification is not performed — the token's signature is a cryptographic check that requires the signing key, so verify it on your backend with a proper JWT library. Essential for debugging authentication flows.",
     howToUse: [
@@ -200,7 +200,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Hot",
     category: CATEGORIES.formatter,
     seoTitle: "JSON Formatter & Validator Free Online",
-    seoDesc: "Free JSON formatter and validator online. Beautify, minify, tree view. Validate JSON syntax with line numbers. No upload — 100% browser-based.",
+    seoDesc: "Free JSON formatter and validator online. Beautify, minify, tree view. Validate JSON syntax with line numbers. No upload — 100% browser-based. No upload.",
     seoKeywords: [
     "JSON formatter online free",
     "JSON validator online free",
@@ -249,7 +249,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📦",
     category: CATEGORIES.json,
     seoTitle: "Minify JSON Free — Online Tool",
-    seoDesc: "Free minify JSON online tool. Remove whitespace from JSON. 100% browser-based.",
+    seoDesc: "Free JSON minifier online. Strip whitespace and line breaks from JSON to shrink payloads, and validate while you minify. Runs in your browser — no upload.",
     seoKeywords: ["minify json", "compress json", "json minifier", "remove whitespace"],
     description: "Remove whitespace from JSON to make it compact.",
     howToUse: [
@@ -272,7 +272,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔍",
     category: CATEGORIES.json,
     seoTitle: "JSON Compare Free — Online Tool",
-    seoDesc: "Free JSON compare online tool. Compare two JSON objects and find differences. 100% browser-based.",
+    seoDesc: "Free JSON compare online tool. Compare two JSON objects and find differences. 100% browser-based. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["json compare", "compare json", "json diff", "json difference"],
     description: "Compare two JSON objects and find differences between them.",
     howToUse: [
@@ -294,7 +294,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🌐",
     category: CATEGORIES.formatter,
     seoTitle: "HTML Formatter Free — Beautify & Minify Online",
-    seoDesc: "Free HTML formatter online. Beautify or minify HTML code with adjustable indentation. Supports HTML5, JSX, Angular/Vue templates. 100% browser-based.",
+    seoDesc: "Free HTML formatter online. Beautify or minify HTML code with adjustable indentation. Supports HTML5, JSX, Angular/Vue templates. 100% browser-based. No upload.",
     seoKeywords: [
         "html formatter online free",
         "beautify html online free",
@@ -333,7 +333,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🗃",
     category: CATEGORIES.formatter,
     seoTitle: "SQL Formatter Free — Beautify & Format SQL Online",
-    seoDesc: "Free SQL formatter online. Beautify or minify SQL queries with customizable indentation. Supports SELECT, INSERT, JOIN. 100% browser-based.",
+    seoDesc: "Free SQL formatter online. Beautify or minify SQL queries with customizable indentation. Supports SELECT, INSERT, JOIN. 100% browser-based. No upload.",
     seoKeywords: ["SQL formatter online free", "format SQL query online", "SQL beautifier free", "SQL minify online", "SQL formatter no signup", "Craftisle SQL tool"],
     description: "Format SQL queries for readability with customizable indentation, keyword casing (upper/lower), and line break rules. Supports SELECT, INSERT, UPDATE, DELETE, JOIN, and complex subqueries. Essential for code reviews and debugging slow queries.",
     howToUse: [
@@ -399,7 +399,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🏷️",
     category: CATEGORIES.formatter,
     seoTitle: "HTML Escape Free — Escape & Unescape HTML Characters",
-    seoDesc: "Free HTML escape tool online. Escape or unescape HTML special characters (&lt;, &gt;, &amp;). Prevent XSS attacks. 100% browser-based.",
+    seoDesc: "Free HTML escape tool online. Escape or unescape HTML special characters (&lt;, &gt;, &amp;). Prevent XSS attacks. 100% browser-based. Runs in your browser.",
     seoKeywords: [
         "html escape online free",
         "escape html characters online",
@@ -478,7 +478,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔤",
     category: CATEGORIES.converter,
     seoTitle: "Base32 Encode/Decode Free — Online Base32 Tool",
-    seoDesc: "Free Base32 encoder and decoder online. Safe for case-insensitive filesystems and human transcription. 100% browser-based, no upload.",
+    seoDesc: "Free Base32 encoder and decoder online. Safe for case-insensitive filesystems and human transcription. 100% browser-based, no upload. Runs in your browser.",
     seoKeywords: [
         "Base32 encoder online free",
         "Base32 decode online free",
@@ -518,7 +518,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔢",
     category: CATEGORIES.converter,
     seoTitle: "Base36 Encode/Decode Free — Online Base36 Tool",
-    seoDesc: "Free Base36 encoder and decoder online. Convert text to/from Base36 (0-9, A-Z). 100% browser-based, no upload.",
+    seoDesc: "Free Base36 encoder and decoder online. Convert text to/from Base36 (0-9, A-Z). 100% browser-based, no upload. Runs entirely in your browser — no upload.",
     seoKeywords: [
         "Base36 encoder online free",
         "Base36 decode online free",
@@ -554,7 +554,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔤",
     category: CATEGORIES.converter,
     seoTitle: "Base58 Encode/Decode Free — Bitcoin Base58 Tool",
-    seoDesc: "Free Base58 encoder and decoder online. Used in Bitcoin addresses and IPFS hashes. Excludes confusing characters (0,O,I,l). 100% browser-based.",
+    seoDesc: "Free Base58 encoder and decoder online. Used in Bitcoin addresses and IPFS hashes. Excludes confusing characters (0,O,I,l). 100% browser-based. No upload.",
     seoKeywords: [
         "base58 encode online free",
         "base58 decode online free tool",
@@ -593,7 +593,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔢",
     category: CATEGORIES.converter,
     seoTitle: "Radix Converter Free — Binary/Octal/Decimal/Hex",
-    seoDesc: "Free radix converter online. Convert numbers between binary, octal, decimal, hexadecimal and custom bases (2-36). Essential for programmers.",
+    seoDesc: "Free radix converter online. Convert numbers between binary, octal, decimal, hexadecimal and custom bases (2-36). Essential for programmers. No upload.",
     seoKeywords: [
         "radix converter online free",
         "binary to decimal converter online",
@@ -634,7 +634,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "Ⅿ",
     category: CATEGORIES.converter,
     seoTitle: "Roman Numeral Converter Free — Online Tool",
-    seoDesc: "Free Roman numeral converter online. Convert numbers to Roman numerals and back (1-3999). 100% browser-based.",
+    seoDesc: "Free Roman numeral converter online. Convert numbers to Roman numerals and back (1-3999). 100% browser-based. Runs entirely in your browser — no upload.",
     seoKeywords: [
         "roman numeral converter online free",
         "number to roman numeral online",
@@ -670,7 +670,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📊",
     category: CATEGORIES.converter,
     seoTitle: "CSV to JSON Converter Free — Online Data Converter",
-    seoDesc: "Free CSV to JSON converter online. Convert CSV data to JSON array and JSON to CSV. Handles nested JSON, custom delimiters. No signup.",
+    seoDesc: "Free CSV to JSON converter online. Convert CSV data to JSON array and JSON to CSV. Handles nested JSON, custom delimiters. No signup. Runs in your browser.",
     seoKeywords: [
         "CSV to JSON converter online free",
         "JSON to CSV converter online free",
@@ -712,7 +712,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔗",
     category: CATEGORIES.converter,
     seoTitle: "URL Encode/Decode Free — Percent Encoding Online",
-    seoDesc: "Free URL encode and decode tool online. Convert special characters to percent-encoded format (%20). Essential for API requests, query parameters, redirect URLs.",
+    seoDesc: "Free URL encode and decode tool online. Convert special characters to percent-encoded format (%20). For APIs, query params and redirects. Runs in your browser.",
     seoKeywords: [
         "URL encode online free",
         "URL decode online free tool",
@@ -753,7 +753,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🖼️",
     category: CATEGORIES.converter,
     seoTitle: "Image to Base64 Free — Convert Image to Base64 Online",
-    seoDesc: "Free image to Base64 converter online. Convert PNG, JPG, GIF, WebP to Base64 data URIs. Embed images in HTML/CSS. 100% browser-based.",
+    seoDesc: "Free image to Base64 converter online. Convert PNG, JPG, GIF, WebP to Base64 data URIs. Embed images in HTML/CSS. 100% browser-based. Runs in your browser.",
     seoKeywords: ["image to Base64 free", "Base64 image converter online", "PNG to Base64", "image data URI generator", "Base64 to image decoder", "Craftisle image tool"],
     description: "Convert images (PNG, JPG, GIF, WebP, SVG) to Base64-encoded strings and back. Useful for embedding images directly in HTML/CSS (data URIs), reducing HTTP requests for small images.",
     howToUse: [
@@ -780,7 +780,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🖼️",
     category: CATEGORIES.converter,
     seoTitle: "PNG to SVG Converter Free — Raster to Vector Online",
-    seoDesc: "Free PNG to SVG converter online. Convert raster images to scalable vector format using edge detection. Supports JPG input. 100% browser-based.",
+    seoDesc: "Free PNG to SVG converter online. Convert raster images to scalable vector format using edge detection. Supports JPG input. 100% browser-based. No upload.",
     seoKeywords: [
         "png to svg converter online free",
         "convert png to svg free tool",
@@ -818,7 +818,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔢",
     category: CATEGORIES.network,
     seoTitle: "IP Radix Converter Free — Decimal/Hex/Binary/Octal",
-    seoDesc: "Free IP radix converter online. Convert IPv4/IPv6 addresses between decimal, hex, octal, and binary. Useful for networking and security analysis.",
+    seoDesc: "Free IP radix converter online. Convert IPv4/IPv6 addresses between decimal, hex, octal, and binary. Useful for networking and security analysis. No upload.",
     seoKeywords: [
         "IP radix converter online free",
         "IPv4 to binary converter online",
@@ -860,7 +860,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.converter,
     stars: 4,
     seoTitle: "Byte Converter Free — Online Tool",
-    seoDesc: "Free byte converter online tool. Convert between bytes, KB, MB, GB, TB, PB. Supports binary (1024) conversion.",
+    seoDesc: "Free byte converter online tool. Convert between bytes, KB, MB, GB, TB, PB. Supports binary (1024) conversion. Runs entirely in your browser — no upload.",
     seoKeywords: ["byte converter online free", "MB to GB converter", "KB to MB converter", "data size converter free", "bytes to megabytes online"],
     description: "Convert data sizes between Bytes, Kilobytes (KB), Megabytes (MB), Gigabytes (GB), Terabytes (TB), and Petabytes (PB). Uses binary conversion (1 KB = 1024 B). Essential for understanding file sizes, storage capacity, and data transfer rates.",
     howToUse: [
@@ -889,7 +889,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.converter,
     stars: 4,
     seoTitle: "Sum Numbers Free — Online Tool",
-    seoDesc: "Free sum numbers online tool. Calculate sum of numbers extracted from text. Smart mode finds all numbers automatically.",
+    seoDesc: "Free sum numbers online tool. Calculate sum of numbers extracted from text. Smart mode finds all numbers automatically. Runs in your browser — no upload.",
     seoKeywords: ["sum numbers online free", "add numbers in text", "calculate sum online free", "number sum tool free", "running sum calculator online"],
     description: "Calculate the sum of numbers in text. Smart mode automatically extracts all numbers from text (e.g. 'I have 3 apples and 5 oranges' → sum = 8). Delimiter mode splits by a separator (comma, space, etc.). Also supports running sum (cumulative).",
     howToUse: [
@@ -951,7 +951,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.dev,
     stars: 4,
     seoTitle: "Free AI API Finder — 89 Free LLM APIs by Card, Protocol & Model",
-    seoDesc: "Filter 89 free AI API providers by card, phone, protocol and model type. See real rate limits, quotas, risk flags and verified dates.",
+    seoDesc: "Filter 89 free AI API providers by card, phone, protocol and model type. See real rate limits, quotas, risk flags and verified dates. Runs in your browser.",
     seoKeywords: [
       "free ai api",
       "free llm api",
@@ -990,7 +990,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔍",
     category: CATEGORIES.dev,
     seoTitle: "Regex Tester Free Online — Test Regular Expressions",
-    seoDesc: "Free online regex tester. Test regular expressions with real-time matching, flags support (g/i/m). Highlight matches. No registration required.",
+    seoDesc: "Free online regex tester. Test regular expressions with real-time matching, flags support (g/i/m). Highlight matches. No registration required. No upload.",
     seoKeywords: [
         "regex tester online free",
         "regular expression tester online",
@@ -1032,7 +1032,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.dev,
     stars: 5,
     seoTitle: "Regex Visualizer Free — Online AST Graph",
-    seoDesc: "Free regex visualizer online. See AST tree graph, edit regex visually, test matches. Supports JS/Python/PCRE. 100% browser-based.",
+    seoDesc: "Free regex visualizer online. See AST tree graph, edit regex visually, test matches. Supports JS/Python/PCRE. 100% browser-based. Runs in your browser.",
     seoKeywords: [
         "regex visualizer online free",
         "regex AST graph online free",
@@ -1080,7 +1080,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📈",
     category: CATEGORIES.dev,
     seoTitle: "Mermaid Chart Free — Online Diagram Maker",
-    seoDesc: "Free Mermaid diagram maker online. Create flowcharts, sequence diagrams, Gantt charts. Live preview, export SVG/PNG. 100% browser-based.",
+    seoDesc: "Free Mermaid diagram maker online. Create flowcharts, sequence diagrams, Gantt charts. Live preview, export SVG/PNG. 100% browser-based. Runs in your browser.",
     seoKeywords: [
     "Mermaid diagram maker online free",
     "flowchart maker online free",
@@ -1119,7 +1119,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✏️",
     category: CATEGORIES.dev,
     seoTitle: "SVG Editor Free — Online SVG Code Editor",
-    seoDesc: "Free SVG editor online. Edit SVG code with live preview, syntax highlighting, layer management. Export SVG/PNG. 100% browser-based.",
+    seoDesc: "Free SVG editor online. Edit SVG code with live preview, syntax highlighting, layer management. Export SVG/PNG. 100% browser-based. Runs in your browser.",
     seoKeywords: [
         "svg editor online free",
         "edit svg file online free",
@@ -1164,7 +1164,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Hot",
     category: CATEGORIES.generator,
     seoTitle: "QR Code Generator Free — Custom QR Codes Online",
-    seoDesc: "Free QR code generator online. Custom colors, logo upload, high error correction. Download PNG/SVG. No signup required.",
+    seoDesc: "Free QR code generator online. Custom colors, logo upload, high error correction. Download PNG/SVG. No signup required. Runs in your browser — no upload.",
     seoKeywords: [
         "qr code generator online free",
         "free qr code maker no signup",
@@ -1205,7 +1205,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📃",
     category: CATEGORIES.generator,
     seoTitle: "Lorem Ipsum Generator Free — Placeholder Text Online",
-    seoDesc: "Free Lorem Ipsum generator online. Generate placeholder text for design mockups, UI layouts. Custom paragraphs, sentences. 100% browser-based.",
+    seoDesc: "Free Lorem Ipsum generator online. Generate placeholder text for design mockups, UI layouts. Custom paragraphs, sentences. 100% browser-based. No upload.",
     seoKeywords: [
         "Lorem Ipsum generator free online",
         "placeholder text online free",
@@ -1282,7 +1282,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎲",
     category: CATEGORIES.generator,
     seoTitle: "Random Group Generator Free — Split List Into Groups",
-    seoDesc: "Free random group generator online. Split names or items into random groups. Team assignments, tournament brackets. Fair & reproducible with seed.",
+    seoDesc: "Free random group generator online. Split names or items into random groups. Team assignments, tournament brackets. Fair & reproducible with seed. No upload.",
     seoKeywords: ["random group generator free", "split list into random groups", "team assignment tool", "random group maker online", "tournament bracket generator", "Craftisle generator"],
     description: "Split a list of names or items into random groups of equal (or custom) size. Perfect for team assignments, tournament brackets, classroom activities, and randomly assigning reviewers. Fair, reproducible (with seed), and 100% browser-based.",
     howToUse: [
@@ -1310,7 +1310,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🆔",
     category: CATEGORIES.generator,
     seoTitle: "UUID Generator Free — Online Tool",
-    seoDesc: "Free uuid generator online tool. Generate UUID/GUID 100% browser-based, no signup required.",
+    seoDesc: "Free UUID generator online. Create v4 UUIDs and GUIDs one at a time or in bulk, then copy with a single click. Runs entirely in your browser — no upload.",
     seoKeywords: [
         "uuid generator online free",
         "generate uuid v4 online free",
@@ -1350,7 +1350,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔑",
     category: CATEGORIES.generator,
     seoTitle: "Nano ID Generator Free — Online Tool",
-    seoDesc: "Free Nano ID generator online. Create compact, URL-safe unique IDs with custom length and alphabet. 100% browser-based, no signup.",
+    seoDesc: "Free Nano ID generator online. Create compact, URL-safe unique IDs with custom length and alphabet. 100% browser-based, no signup. Runs in your browser.",
     seoKeywords: [
         "nanoid generator online free",
         "generate nanoid online free",
@@ -1387,7 +1387,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏱️",
     category: CATEGORIES.generator,
     seoTitle: "ULID Generator Free — Online Tool",
-    seoDesc: "Free ULID generator online. Create sortable, time-based 26-char IDs. 100% browser-based, no signup, nothing uploaded.",
+    seoDesc: "Free ULID generator online. Create sortable, time-based 26-char IDs. 100% browser-based, no signup, nothing uploaded. Runs in your browser — no upload.",
     seoKeywords: [
         "ulid generator online free",
         "generate ulid online free",
@@ -1465,7 +1465,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "\u{1F4AB}",
     category: CATEGORIES.text,
     seoTitle: "Free Online Text Translator — 30+ Languages",
-    seoDesc: "Translate text between 30+ languages with auto-detect, real-time results, text-to-speech and copy. Free, no signup, no upload.",
+    seoDesc: "Translate text between 30+ languages with auto-detect, real-time results, text-to-speech and copy. Free, no signup, no upload. Runs in your browser — no upload.",
     seoKeywords: ['free online translator', 'text translator online', 'translate english chinese', 'auto language detection', 'text to speech translation', 'Craftisle translator'],
     description: "Translate text instantly between 30+ languages including English, Chinese (Simplified & Traditional), Japanese, Korean, French, German, Spanish, Portuguese, Russian, Arabic, Thai, Vietnamese, Italian, Dutch, Polish, Turkish, Hindi, Indonesian and more. Features auto-detection of the source language, real-time translation as you type, browser-based text-to-speech for pronunciation, and one-click copy. All translation is powered by MyMemory API with no data stored on our servers.",
     howToUse: [
@@ -1493,7 +1493,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "Aa",
     category: CATEGORIES.text,
     seoTitle: "Case Converter Free — Online Tool",
-    seoDesc: "Free case converter online tool. Convert between naming conventions 100% browser-based, no signup required.",
+    seoDesc: "Free case converter online tool. Convert between naming conventions 100% browser-based, no signup required. Runs entirely in your browser — no upload.",
     seoKeywords: [
         "case converter online free tool",
         "text case converter online free",
@@ -1533,7 +1533,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📄",
     category: CATEGORIES.text,
     seoTitle: "Text Formatter Free — Process & Format Text Online",
-    seoDesc: "Free text formatter online. Word count, sort lines, remove duplicates, whitespace cleanup. 20+ text operations. 100% browser-based, no signup.",
+    seoDesc: "Free text formatter online. Word count, sort lines, remove duplicates, whitespace cleanup. 20+ text operations. 100% browser-based, no signup. No upload.",
     seoKeywords: [
         "text formatter online free tool",
         "format text online free tool",
@@ -1573,7 +1573,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔄",
     category: CATEGORIES.text,
     seoTitle: "Text Diff Free — Online Categories.Text Tool",
-    seoDesc: "Free text diff online tool. Compare two texts for differences 100% browser-based, no signup required.",
+    seoDesc: "Free text diff online tool. Compare two texts for differences 100% browser-based, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: [
         "diff tool online free",
         "text diff comparator online free",
@@ -1616,7 +1616,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔣",
     category: CATEGORIES.text,
     seoTitle: "Unicode Tool Free — Online Categories.Text Tool",
-    seoDesc: "Free unicode tool online tool. Unicode character utilities 100% browser-based, no signup required.",
+    seoDesc: "Free unicode tool online tool. Unicode character utilities 100% browser-based, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: [
         "unicode text converter online free",
         "unicode to text online free tool",
@@ -1658,7 +1658,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 4,
     seoTitle: "Reverse Text Free — Online Tool",
-    seoDesc: "Free reverse text online tool. Reverse strings or each line independently. Client-side processing, no upload.",
+    seoDesc: "Free reverse text online tool. Reverse strings or each line independently. Client-side processing, no upload. Runs entirely in your browser — no upload.",
     seoKeywords: ["reverse text online free", "reverse each line online", "string reverse tool free", "text reverser online"],
     description: "Reverse text strings or process each line independently. Options to remove empty lines and trim whitespace. Useful for debugging encoded strings, creating mirrored text effects, and data transformation.",
     howToUse: [
@@ -1685,7 +1685,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 4,
     seoTitle: "Text Statistics Free — Online Tool",
-    seoDesc: "Free text statistics online tool. Count characters, words, lines, sentences, paragraphs. Client-side processing.",
+    seoDesc: "Free text statistics online tool. Count characters, words, lines, sentences, paragraphs. Client-side processing. Free, no signup, runs in your browser.",
     seoKeywords: ["text statistics online free", "word count tool free", "character count online", "text analyzer free"],
     description: "Analyze text and get detailed statistics: character count, word count, line count, sentence count, paragraph count, plus optional word and character frequency analysis.",
     howToUse: [
@@ -1713,7 +1713,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 4,
     seoTitle: "Slug Generator Free — Online Tool",
-    seoDesc: "Free slug generator online tool. Convert text to URL-friendly slugs. Supports multi-line. Client-side.",
+    seoDesc: "Free slug generator online tool. Convert text to URL-friendly slugs. Supports multi-line. Client-side. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["slug generator online free", "URL slug maker free", "SEO slug generator online", "text to slug free"],
     description: "Convert any text into a URL-friendly slug: lowercase, remove special characters, replace spaces with hyphens. Processes multiple lines at once. Essential for SEO-friendly URLs, blog post slugs, and file naming.",
     howToUse: [
@@ -1740,7 +1740,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 3,
     seoTitle: "ROT13 Cipher Free — Online Tool",
-    seoDesc: "Free ROT13 cipher online tool. Encode or decode text with ROT13 substitution. Client-side processing.",
+    seoDesc: "Free ROT13 cipher online tool. Encode or decode text with ROT13 substitution. Client-side processing. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["ROT13 cipher online free", "ROT13 encoder online", "ROT13 decoder online", "substitution cipher free"],
     description: "Apply the ROT13 cipher — a simple substitution cipher that replaces each letter with the 13th letter after it in the alphabet. ROT13 is its own inverse, so applying it twice restores the original text.",
     howToUse: [
@@ -1766,7 +1766,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 3,
     seoTitle: "Randomize Case Free — Online Tool",
-    seoDesc: "Free randomize case online tool. Randomly capitalize letters in text. Fun text effects, client-side.",
+    seoDesc: "Free randomize case online tool. Randomly capitalize letters in text. Fun text effects, client-side. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["randomize case online free", "random caps generator", "sPoNgEbOb text generator", "fun text effects free"],
     description: "Randomly capitalize or lowercase each letter in your text. Creates playful 'sPoNgEbOb case' effects. Each click produces a different random result.",
     howToUse: [
@@ -1792,7 +1792,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 3,
     seoTitle: "Quote Text Free — Online Tool",
-    seoDesc: "Free quote text online tool. Add custom quotation marks to text lines. Supports multi-line processing.",
+    seoDesc: "Free quote text online tool. Add custom quotation marks to text lines. Supports multi-line processing. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["quote text online free", "add quotes to text", "text quoting tool free", "CSV quoting tool"],
     description: "Add custom quotation marks to text lines. Supports multi-line processing, empty line handling, and double-quote mode. Useful for formatting code strings, CSV fields, and text data.",
     howToUse: [
@@ -1819,7 +1819,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 3,
     seoTitle: "Text Censor Free — Online Tool",
-    seoDesc: "Free text censor online tool. Replace sensitive words with symbols or placeholder text. Word boundary respected.",
+    seoDesc: "Free text censor online tool. Replace sensitive words with symbols or placeholder text. Word boundary respected. Free, no signup, runs in your browser.",
     seoKeywords: ["text censor online free", "word filter tool free", "censor text online", "sensitive word replacement"],
     description: "Censor sensitive or inappropriate words in text by replacing them with symbols or placeholder text. Word boundaries are respected (partial matches are not censored). Supports symbol mode (e.g. ***), word mode (e.g. [censored]), and per-letter symbol repetition.",
     howToUse: [
@@ -1848,7 +1848,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 3,
     seoTitle: "Palindrome Checker Free — Online Tool",
-    seoDesc: "Free palindrome checker online tool. Check if words are palindromes (read same forwards and backwards).",
+    seoDesc: "Free palindrome checker online tool. Check if words are palindromes (read same forwards and backwards). Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["palindrome checker online free", "check palindrome text", "palindrome tool free", "word palindrome tester"],
     description: "Check if words are palindromes — words that read the same forwards and backwards (e.g. 'aba', 'racecar'). Results are returned as 'true' or 'false' for each word, joined by the separator.",
     howToUse: [
@@ -1875,7 +1875,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔊",
     category: CATEGORIES.generator,
     seoTitle: "Text to Speech Free — Online Voice Generator, No Download",
-    seoDesc: "Free text to speech online. Adjust voice, rate, pitch and volume in your browser. No signup, no download, nothing uploaded.",
+    seoDesc: "Free text to speech online. Adjust voice, rate, pitch and volume in your browser. No signup, no download, nothing uploaded. Runs in your browser — no upload.",
     seoKeywords: [
         "text to speech online free tool",
         "TTS voice generator online free",
@@ -1919,7 +1919,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 4,
     seoTitle: "Remove Duplicate Lines Free — Online Tool",
-    seoDesc: "Free remove duplicate lines online tool. Remove duplicate lines from text with multiple modes: all, consecutive, unique only.",
+    seoDesc: "Free remove duplicate lines online tool. Remove duplicate lines from text with multiple modes: all, consecutive, unique only. Runs in your browser — no upload.",
     seoKeywords: ["remove duplicate lines online free", "delete duplicate lines text", "text deduplication tool free", "remove duplicates from text online"],
     description: "Remove duplicate lines from text with multiple modes: remove all duplicates (keep first occurrence), remove only consecutive duplicates, or keep only unique lines. Also supports sorting, trimming, and empty line handling.",
     howToUse: [
@@ -1947,7 +1947,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 3,
     seoTitle: "Rotate Text Free — Online Tool",
-    seoDesc: "Free rotate text online tool. Rotate characters in text by N positions left or right. Multi-line support.",
+    seoDesc: "Free rotate text online tool. Rotate characters in text by N positions left or right. Multi-line support. Runs in your browser — no upload, no signup.",
     seoKeywords: ["rotate text online free", "character rotation tool", "caesar cipher online free", "text rotation tool"],
     description: "Rotate characters in text by N positions left or right. Like a Caesar cipher but for arbitrary rotation amounts. Multi-line mode rotates each line independently.",
     howToUse: [
@@ -1974,7 +1974,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 4,
     seoTitle: "Split Text Free — Online Tool",
-    seoDesc: "Free split text online tool. Split text by separator, regex, fixed length, or into chunks. Flexible text splitting.",
+    seoDesc: "Free split text online tool. Split text by separator, regex, fixed length, or into chunks. Flexible text splitting. Free, no signup, runs in your browser.",
     seoKeywords: ["split text online free", "text splitter tool free", "split string by delimiter online", "text chunk splitter free"],
     description: "Split text by separator, regex, fixed length, or into a specific number of chunks. Supports custom output separator. Essential for text processing, data parsing, and string manipulation.",
     howToUse: [
@@ -2002,7 +2002,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 4,
     seoTitle: "Join Lines Free — Online Tool",
-    seoDesc: "Free join lines online tool. Join multiple text lines into one line with a custom separator. Remove blank lines and trim spaces.",
+    seoDesc: "Free join lines online tool. Join multiple text lines into one line with a custom separator. Remove blank lines and trim spaces. Runs in your browser.",
     seoKeywords: ["join lines online free", "merge lines into one", "text join tool free", "concatenate lines online"],
     description: "Join multiple text lines into a single line with a custom separator. Optionally remove blank lines and trim trailing spaces from each line. The inverse of the Split Text tool.",
     howToUse: [
@@ -2030,7 +2030,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.text,
     stars: 3,
     seoTitle: "Repeat Text Free — Online Tool",
-    seoDesc: "Free repeat text online tool. Repeat text N times with a custom delimiter. Generate test data and patterns.",
+    seoDesc: "Free repeat text online tool. Repeat text N times with a custom delimiter. Generate test data and patterns. Runs entirely in your browser — no upload.",
     seoKeywords: ["repeat text online free", "text repeater tool", "string repetition online", "generate repeated text free"],
     description: "Repeat text N times with a custom delimiter between copies. Useful for generating test data, repeated patterns, filler text, or any situation where you need multiple copies of the same string.",
     howToUse: [
@@ -2058,7 +2058,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🌐",
     category: CATEGORIES.network,
     seoTitle: "IP Calculator Free — Online Tool",
-    seoDesc: "Free ip calculator online tool. IP address calculation tool 100% browser-based, no signup required.",
+    seoDesc: "Free ip calculator online tool. IP address calculation tool 100% browser-based, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: [
         "IP calculator online free tool",
         "subnet calculator online free",
@@ -2099,7 +2099,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.network,
     stars: 4,
     seoTitle: "Random Port Generator Free — Online Tool",
-    seoDesc: "Free random port generator online tool. Generate random network port numbers for testing. Supports well-known, registered, and dynamic port ranges.",
+    seoDesc: "Free random port generator online tool. Generate random network port numbers for testing. Supports well-known, registered, and dynamic port ranges. No upload.",
     seoKeywords: ["random port generator online free", "generate random ports", "network port generator free", "random TCP port generator", "port number generator online"],
     description: "Generate random network port numbers for testing, development, and configuration. Supports standard IANA port ranges: Well-Known (1-1023), Registered (1024-49151), and Dynamic/Private (49152-65535). Optionally allow duplicates, sort results, and set custom range.",
     howToUse: [
@@ -2126,7 +2126,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🤖",
     category: CATEGORIES.network,
     seoTitle: "User-Agent Parser Free — Online Tool",
-    seoDesc: "Free user-agent parser online tool. Parse browser UA strings 100% browser-based, no signup required.",
+    seoDesc: "Free user-agent parser online tool. Parse browser UA strings 100% browser-based, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: [
         "user agent parser online free tool",
         "parse user agent string online free",
@@ -2167,7 +2167,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🪙",
     category: CATEGORIES.utility,
     seoTitle: "Coin Flip Free — Online Categories.Utility Tool",
-    seoDesc: "Free coin flip online tool. Random coin flip simulator 100% browser-based, no signup required.",
+    seoDesc: "Free coin flip online tool. Random coin flip simulator 100% browser-based, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ['coin flip online free', 'free coin flip tool', 'coin flip no signup', 'online coin flip browser', 'Craftisle coin flip'],
     description: "Flip a virtual coin with realistic animation and sound. Uses cryptographic randomness for true 50/50 probability. Perfect for decision making, games, disputes, and probability experiments. Tracks flip history and statistics.",
     howToUse: [
@@ -2194,7 +2194,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔢",
     category: CATEGORIES.utility,
     seoTitle: "Counter Free — Online Categories.Utility Tool",
-    seoDesc: "Free counter online tool. Simple counter tool 100% browser-based, no signup required.",
+    seoDesc: "Free online counter. Increment or decrement with a click, keep a running total, save a starting value and reset anytime. Runs in your browser — no upload.",
     seoKeywords: [
         "counter online free tool",
         "online counter free tool",
@@ -2233,7 +2233,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏳",
     category: CATEGORIES.utility,
     seoTitle: "Countdown Free — Online Categories.Utility Tool",
-    seoDesc: "Free countdown online tool. Custom countdown timer 100% browser-based, no signup required.",
+    seoDesc: "Free online countdown timer. Set hours, minutes and seconds, then watch the remaining time tick down to zero. Runs entirely in your browser — no upload.",
     seoKeywords: [
         "countdown timer online free",
         "online countdown clock free tool",
@@ -2271,7 +2271,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏱️",
     category: CATEGORIES.utility,
     seoTitle: "Stopwatch Free — Online Categories.Utility Tool",
-    seoDesc: "Free stopwatch online tool. Online stopwatch tool 100% browser-based, no signup required.",
+    seoDesc: "Free online stopwatch. Start, lap and reset with millisecond precision, keep it running while the tab stays open and copy your splits. Runs in your browser.",
     seoKeywords: ['stopwatch online free', 'free stopwatch tool', 'stopwatch no signup', 'online stopwatch browser', 'Craftisle stopwatch'],
     description: "A precise stopwatch with start, pause, lap, and reset functions. Features millisecond precision, lap history, and fullscreen mode. Uses performance.now() for high-precision timing. Essential for sports timing, experiments, and productivity tracking.",
     howToUse: [
@@ -2298,7 +2298,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🍅",
     category: CATEGORIES.utility,
     seoTitle: "Pomodoro Timer Free — Online Tool",
-    seoDesc: "Free pomodoro timer online tool. Pomodoro technique timer 100% browser-based, no signup required.",
+    seoDesc: "Free pomodoro timer online tool. Pomodoro technique timer 100% browser-based, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: [
         "pomodoro timer online free tool",
         "online pomodoro timer free tool",
@@ -2337,7 +2337,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎡",
     category: CATEGORIES.utility,
     seoTitle: "Spin Wheel Free — Online Categories.Utility Tool",
-    seoDesc: "Free spin wheel online tool. Random spin wheel tool 100% browser-based, no signup required.",
+    seoDesc: "Free spin the wheel picker. Add your own options, spin and get a random winner — handy for giveaways and quick decisions. Runs in your browser — no upload.",
     seoKeywords: [
         "spin wheel online free tool",
         "online spinning wheel free tool",
@@ -2375,7 +2375,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📊",
     category: CATEGORIES.utility,
     seoTitle: "Scoreboard Free — Online Categories.Utility Tool",
-    seoDesc: "Free scoreboard online tool. Real-time score tracker 100% browser-based, no signup required.",
+    seoDesc: "Free online scoreboard. Track points for two or more players or teams, update scores with a click and reset the board. Runs in your browser — no upload.",
     seoKeywords: [
         "scoreboard online free tool",
         "online scoreboard free tool",
@@ -2413,7 +2413,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⌨️",
     category: CATEGORIES.dev,
     seoTitle: "Keyboard Test Free — Online Categories.Dev Tool",
-    seoDesc: "Free keyboard test online tool. Online keyboard key tester 100% browser-based, no signup required.",
+    seoDesc: "Free keyboard test online tool. Online keyboard key tester 100% browser-based, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: [
         "online keyboard tester free tool",
         "keyboard keys tester online free",
@@ -2452,7 +2452,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📐",
     category: CATEGORIES.image,
     seoTitle: "Image Resizer — Resize Image to Exact Pixel Size Online Free",
-    seoDesc: "Resize JPG, PNG or WebP to exact pixel dimensions — passport photo sizes, ID photos, social media sizes. Processed and deleted on our server, never stored.",
+    seoDesc: "Resize JPG, PNG or WebP to exact pixel dimensions — passport photo sizes, ID photos, social media sizes. Processed in your browser — nothing is uploaded.",
     seoKeywords: [
         "image resizer online free tool",
         "resize image online free tool",
@@ -2507,7 +2507,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✂️",
     category: CATEGORIES.image,
     seoTitle: "Image Cropper Free — Online Tool",
-    seoDesc: "Free image cropper online tool. Crop images to exact pixel coordinates. Processed on our servers, no signup required.",
+    seoDesc: "Free image cropper online tool. Crop images to exact pixel coordinates. Processed on our servers, no signup required. Runs in your browser — no upload.",
     seoKeywords: [
         "crop image online free",
         "image cropper online free tool",
@@ -2546,7 +2546,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔳",
     category: CATEGORIES.image,
     seoTitle: "Change Image Opacity Free — Online Tool",
-    seoDesc: "Free change image opacity online tool. Adjust transparency with solid or gradient mode. 100% browser-based.",
+    seoDesc: "Free change image opacity online tool. Adjust transparency with solid or gradient mode. 100% browser-based. Runs entirely in your browser — no upload.",
     seoKeywords: ["change opacity", "image opacity", "transparent image", "adjust transparency"],
     description: "Adjust image opacity with solid or gradient mode.",
     howToUse: [
@@ -2569,7 +2569,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔴",
     category: CATEGORIES.image,
     seoTitle: "Create Transparent PNG Free — Online Tool",
-    seoDesc: "Free create transparent PNG online tool. Make specific colors transparent. 100% browser-based.",
+    seoDesc: "Free create transparent PNG online tool. Make specific colors transparent. 100% browser-based. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["transparent png", "remove background", "color to transparent", "create transparent"],
     description: "Make specific colors in an image transparent.",
     howToUse: [
@@ -2592,7 +2592,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✂️",
     category: CATEGORIES.image,
     seoTitle: "Split Image Free — Online Tool",
-    seoDesc: "Free split image online tool. Split an image into multiple tiles. 100% browser-based.",
+    seoDesc: "Free image splitter online. Cut one image into a grid of tiles for Instagram or printing, choosing rows and columns. Runs in your browser — no upload.",
     seoKeywords: ["split image", "image tiles", "divide image", "image grid"],
     description: "Split an image into multiple tiles of specified size.",
     howToUse: [
@@ -2621,7 +2621,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.image,
     stars: 5,
     seoTitle: "Image Upscaler Free — Enlarge Images 2x or 4x, No Login",
-    seoDesc: "Free image upscaler online. Enlarge JPG, PNG and WebP photos 2x or 4x with AI super-resolution or canvas scaling. No login, no upload, no signup.",
+    seoDesc: "Free image upscaler online. Enlarge JPG, PNG and WebP photos 2x or 4x with AI super-resolution or canvas scaling. No login, no upload, no signup. No upload.",
     seoKeywords: [
       "image upscaler online free",
       "upscale image without losing quality",
@@ -2674,7 +2674,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.image,
     stars: 5,
     seoTitle: "Free OCR Online — Extract Text from Images & Screenshots",
-    seoDesc: "Free OCR online. Extract text from images, screenshots and scanned pages in your browser. 100+ languages, no upload, no account, no watermark.",
+    seoDesc: "Free OCR online. Extract text from images, screenshots and scanned pages in your browser. 100+ languages, no upload, no account, no watermark. No upload.",
     seoKeywords: [
       "ocr online free",
       "extract text from image",
@@ -2721,7 +2721,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.image,
     stars: 5,
     seoTitle: "AI Image Editor Free — Edit Photos & Remove Backgrounds Online",
-    seoDesc: "Free AI image editor online. Remove backgrounds, then adjust brightness, contrast, saturation and filters in your browser. No upload, no signup.",
+    seoDesc: "Free AI image editor online. Remove backgrounds, then adjust brightness, contrast, saturation and filters in your browser. No upload, no signup. No upload.",
     seoKeywords: [
       "ai image editor free",
       "online photo editor no signup",
@@ -2768,7 +2768,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.converter,
     seoTitle: "Video Studio Free — Trim, Rotate, Crop & Convert Video Online",
-    seoDesc: "Free video studio in your browser. Trim, rotate, flip, crop, resize, mute, convert MP4/WebM and extract frames. No upload or watermark.",
+    seoDesc: "Free video studio in your browser. Trim, rotate, flip, crop, resize, mute, convert MP4/WebM and extract frames. No upload or watermark. Runs in your browser.",
     seoKeywords: [
       "video editor online free no upload",
       "trim video online browser free",
@@ -2808,7 +2808,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.converter,
     stars: 5,
     seoTitle: "Video Compressor Free — Compress MP4, MOV & WebM Online",
-    seoDesc: "Free video compressor online. Shrink MP4, MOV, WebM and MKV files in your browser. No upload, no watermark, no server-side file size limit.",
+    seoDesc: "Free video compressor online. Shrink MP4, MOV, WebM and MKV files in your browser. No upload, no watermark, no server-side file size limit. No upload.",
     seoKeywords: [
       "compress video online free",
       "video compressor no upload",
@@ -2861,7 +2861,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔤",
     category: CATEGORIES.generator,
     seoTitle: "ASCII Art Generator Free — Text to ASCII Banner Online",
-    seoDesc: "Free ASCII art generator online. Turn text into ASCII banners with 6 fonts — Standard, Ghost, Slant, Bubble, Banner and Big. Copy or download.",
+    seoDesc: "Free ASCII art generator online. Turn text into ASCII banners with 6 fonts — Standard, Ghost, Slant, Bubble, Banner and Big. Copy or download. No upload.",
     seoKeywords: [
       "ascii art generator online free",
       "text to ascii art",
@@ -2904,7 +2904,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "|||",
     category: CATEGORIES.generator,
     seoTitle: "Barcode Generator Free — Create CODE128, EAN-13 & UPC-A Online",
-    seoDesc: "Free barcode generator online. Create CODE128, EAN-13, UPC-A and more as SVG or PNG, with adjustable width, height and text. No signup.",
+    seoDesc: "Free barcode generator online. Create CODE128, EAN-13, UPC-A and more as SVG or PNG, with adjustable width, height and text. No signup. Runs in your browser.",
     seoKeywords: [
       "barcode generator online free",
       "code128 barcode generator",
@@ -2948,7 +2948,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎨",
     category: CATEGORIES.utility,
     seoTitle: "Color Picker Online Free — HEX, RGB & HSL Converter",
-    seoDesc: "Free color picker online. Pick any color and copy it as HEX, RGB or HSL instantly, plus a random color generator. No upload, no signup.",
+    seoDesc: "Free color picker online. Pick any color and copy it as HEX, RGB or HSL instantly, plus a random color generator. No upload, no signup. Runs in your browser.",
     seoKeywords: [
       "color picker online free",
       "hex color picker",
@@ -2990,7 +2990,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✅",
     category: CATEGORIES.json,
     seoTitle: "JSON Validator Free — Check JSON Syntax & Find Errors Online",
-    seoDesc: "Free JSON validator online. Check JSON syntax, see the exact parse error, and inspect type, size and keys. Runs in your browser, nothing uploaded.",
+    seoDesc: "Free JSON validator online. Check JSON syntax, see the exact parse error, and inspect type, size and keys. Runs in your browser, nothing uploaded. No upload.",
     seoKeywords: [
       "json validator online free",
       "json syntax checker",
@@ -3031,7 +3031,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⇥",
     category: CATEGORIES.converter,
     seoTitle: "CSV to TSV Converter Free — Convert Comma to Tab Separated Online",
-    seoDesc: "Free CSV to TSV converter online. Convert comma-separated data to tab-separated values with quoted-field support. Browser-based, no upload.",
+    seoDesc: "Free CSV to TSV converter online. Convert comma-separated data to tab-separated values with quoted-field support. Browser-based, no upload. No upload.",
     seoKeywords: [
       "csv to tsv converter",
       "convert csv to tab separated",
@@ -3072,7 +3072,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⇄",
     category: CATEGORIES.converter,
     seoTitle: "CSV Separator Converter Free — Change Delimiter to Semicolon, Tab or Pipe",
-    seoDesc: "Free CSV separator converter online. Switch between comma, semicolon, tab and pipe delimiters instantly, with quoted fields preserved. No upload.",
+    seoDesc: "Free CSV separator converter online. Switch between comma, semicolon, tab and pipe delimiters instantly, with quoted fields preserved. No upload. No upload.",
     seoKeywords: [
       "change csv separator online",
       "csv delimiter converter",
@@ -3113,7 +3113,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📄",
     category: CATEGORIES.text,
     seoTitle: "Markdown Editor Online Free — Live Preview & GFM Support",
-    seoDesc: "Free online Markdown editor with live preview. Write GFM tables, task lists and code blocks, then copy the source or download as .md. No signup.",
+    seoDesc: "Free online Markdown editor with live preview. Write GFM tables, task lists and code blocks, then copy the source or download as .md. No signup. No upload.",
     seoKeywords: [
       "markdown editor online free",
       "markdown preview online",
@@ -3155,7 +3155,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🗜️",
     category: CATEGORIES.image,
     seoTitle: "Image Compressor to 100KB — Compress Image to Exact Size Free",
-    seoDesc: "Compress image to an exact file size — 100 KB, 200 KB, 500 KB, 1 MB. Also free JPG/PNG/WebP quality compression. Runs in your browser, no upload.",
+    seoDesc: "Compress image to an exact file size — 100 KB, 200 KB, 500 KB, 1 MB. Also free JPG/PNG/WebP quality compression. Runs in your browser, no upload. No upload.",
     seoKeywords: [
         "image compressor online free",
         "compress image to 100kb",
@@ -3218,7 +3218,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     // 🔴 不要写 "Supports JPG, PNG, WebP"：client.tsx:343 输出固定为
     // toDataURL("image/png")，可accept 的是任意 image/*，但**导出只有 PNG**。
     // 对用户可见的格式承诺必须与实现一致。
-    seoDesc: "Remove visible watermarks from Gemini, Doubao, Jimeng and Tongyi AI images. Reverse alpha blending, 100% client-side, exports PNG. Free.",
+    seoDesc: "Remove visible watermarks from Gemini, Doubao, Jimeng and Tongyi AI images. Reverse alpha blending, 100% client-side, exports PNG. Free. Runs in your browser.",
     seoKeywords: [
       // Gemini core
       "remove Gemini watermark free",
@@ -3300,7 +3300,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.image,
     stars: 4,
     seoTitle: "Free Media Downloader — Download Videos from Bilibili, Douyin, TikTok, Instagram",
-    seoDesc: "Free media downloader for Bilibili, Douyin, TikTok, Instagram, Xiaohongshu, WeChat and Weibo. Watermark-free, no signup required.",
+    seoDesc: "Free media downloader for Bilibili, Douyin, TikTok, Instagram, Xiaohongshu, WeChat and Weibo. Watermark-free, no signup required. Runs in your browser.",
     seoKeywords: [
       // Core keywords
       "free media downloader",
@@ -3381,7 +3381,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     //   "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "image/bmp"
     // 曾回填成「AVIF、SVG」，但组件 FORMAT map 只有这 5 种 ⇒ 对用户可见的虚假宣称。
     // AVIF/SVG 的能力在专门的 /c/heic-to-png、/c/svg-to-png 等页面，不在这里承诺。
-    seoDesc: "Convert JPG, PNG, WebP, GIF and BMP images in your browser. Change format, rename extension, no upload and no signup required.",
+    seoDesc: "Convert JPG, PNG, WebP, GIF and BMP images in your browser. Change format, rename extension, no upload and no signup required. Runs in your browser — no upload.",
     seoKeywords: [
         "image converter online free",
         "convert image online",
@@ -3430,7 +3430,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "↪️",
     category: CATEGORIES.image,
     seoTitle: "Image Rotator Free — Online Tool",
-    seoDesc: "Free image rotator online tool. Rotate images by any angle. Processed on our servers, no signup required.",
+    seoDesc: "Free image rotator online tool. Rotate images by any angle. Processed on our servers, no signup required. Runs in your browser — no upload, no signup.",
     seoKeywords: [
         "image rotator online free tool",
         "rotate image online free tool",
@@ -3470,7 +3470,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎨",
     category: CATEGORIES.image,
     seoTitle: "Color Palette Free — Online Tool",
-    seoDesc: "Free color palette online tool. Extract dominant colors from any image. Processed on our servers, no signup required.",
+    seoDesc: "Free color palette online tool. Extract dominant colors from any image. Processed on our servers, no signup required. Runs in your browser — no upload.",
     seoKeywords: [
         "color palette generator from image online free",
         "extract colors from image online free",
@@ -3510,7 +3510,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🖼️",
     category: CATEGORIES.image,
     seoTitle: "Favicon Generator Free — Online Tool",
-    seoDesc: "Free favicon generator online tool. Generate favicon from any image. Processed on our servers, no signup required.",
+    seoDesc: "Free favicon generator online tool. Generate favicon from any image. Processed on our servers, no signup required. Free, no signup, runs in your browser.",
     seoKeywords: [
         "favicon generator online free tool",
         "create favicon online free tool",
@@ -3549,7 +3549,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🧹",
     category: CATEGORIES.image,
     seoTitle: "Strip Metadata Free — Online Tool",
-    seoDesc: "Free strip metadata online tool. Remove EXIF and metadata from images. Processed on our servers, no signup required.",
+    seoDesc: "Free strip metadata online tool. Remove EXIF and metadata from images. Processed on our servers, no signup required. Runs in your browser — no upload.",
     seoKeywords: ['strip metadata online free', 'free strip metadata tool', 'strip metadata no signup', 'online strip metadata browser', 'Craftisle strip metadata'],
     description: "Remove all metadata (EXIF, GPS location, camera model, creation date, software info) from images before sharing them online. Protects your privacy by stripping location data and device info. Supports JPG, PNG, WebP, TIFF, and AVIF.",
     howToUse: [
@@ -3577,7 +3577,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📋",
     category: CATEGORIES.image,
     seoTitle: "Image Info Free — Online Categories.Image Tool",
-    seoDesc: "Free image info online tool. Read dimensions, format, and metadata. Processed on our servers, no signup required.",
+    seoDesc: "Free image info online tool. Read dimensions, format, and metadata. Processed on our servers, no signup required. Free, no signup, runs in your browser.",
     seoKeywords: [
         "image info viewer online free tool",
         "get image metadata online free tool",
@@ -3616,7 +3616,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🖼️",
     category: CATEGORIES.image,
     seoTitle: "Image Border Free — Online Categories.Image Tool",
-    seoDesc: "Free image border online tool. Add colored borders to images. Processed on our servers, no signup required.",
+    seoDesc: "Free image border online tool. Add colored borders to images. Processed on our servers, no signup required. Runs entirely in your browser — no upload.",
     seoKeywords: ['image border online free', 'free image border tool', 'image border no signup', 'online image border browser', 'Craftisle image border'],
     description: "Add customizable solid-color borders to images. Set border width (px), color (HEX or color picker), and padding between image and border. Supports round corners and shadow effects. Essential for product photos, social media posts, and framed screenshots.",
     howToUse: [
@@ -3645,7 +3645,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "©️",
     category: CATEGORIES.image,
     seoTitle: "Watermark Free — Online Categories.Image Tool",
-    seoDesc: "Free watermark online tool. Add text watermarks to images. Processed on our servers, no signup required.",
+    seoDesc: "Free watermark online tool. Add text watermarks to images. Processed on our servers, no signup required. Everything runs in your browser — no upload, no signup.",
     seoKeywords: [
         "image watermark adder online free tool",
         "add watermark to image online free",
@@ -3685,7 +3685,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎚️",
     category: CATEGORIES.image,
     seoTitle: "Color Adjust Free — Online Categories.Image Tool",
-    seoDesc: "Free color adjust online tool. Adjust brightness, contrast, saturation. Processed on our servers, no signup required.",
+    seoDesc: "Free color adjust online tool. Adjust brightness, contrast, saturation. Processed on our servers, no signup required. Runs in your browser — no upload.",
     seoKeywords: [
         "image color adjuster online free tool",
         "adjust image brightness online free tool",
@@ -3725,7 +3725,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.image,
     stars: 5,
     seoTitle: "Free AI ID Photo Maker Online — Passport/Visa Photo Generator",
-    seoDesc: "Free AI ID photo maker online. Generate passport, visa, 1-inch and 2-inch photos with AI background removal and auto-crop. No signup, no watermark.",
+    seoDesc: "Free AI ID photo maker online. Generate passport, visa, 1-inch and 2-inch photos with AI background removal and auto-crop. No signup, no watermark. No upload.",
     seoKeywords: [
       // Core
       "free id photo maker online",
@@ -3888,7 +3888,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.image,
     stars: 5,
     seoTitle: "Free AI Background Remover Online — Remove Image Background Instantly",
-    seoDesc: "Free AI background remover online. Remove image backgrounds automatically with AI. Download transparent PNG or replace the background color. No signup.",
+    seoDesc: "Free AI background remover online. Remove image backgrounds automatically with AI. Download transparent PNG or swap the background. Runs in your browser.",
     seoKeywords: [
       // Core
       "free background remover online",
@@ -4049,7 +4049,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📸",
     category: CATEGORIES.image,
     seoTitle: "Passport Photo Free — Online Tool",
-    seoDesc: "Free passport photo online tool. Generate passport and visa photos. Processed on our servers, no signup required.",
+    seoDesc: "Free passport photo online tool. Generate passport and visa photos. Processed on our servers, no signup required. Free, no signup, runs in your browser.",
     seoKeywords: [
         "passport photo maker online free tool",
         "create passport photo online free tool",
@@ -4089,7 +4089,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "😂",
     category: CATEGORIES.image,
     seoTitle: "Meme Generator Free — Online Tool",
-    seoDesc: "Free meme generator online tool. Add top and bottom text to any image. Processed on our servers, no signup required.",
+    seoDesc: "Free meme generator online tool. Add top and bottom text to any image. Processed on our servers, no signup required. Runs in your browser — no upload.",
     seoKeywords: [
         "meme generator online free tool",
         "create meme online free tool",
@@ -4128,7 +4128,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✨",
     category: CATEGORIES.image,
     seoTitle: "Beautify Screenshots Free — Online Tool",
-    seoDesc: "Free beautify screenshots online tool. Add padding, shadow, and borders to screenshots. Processed on our servers, no signup required.",
+    seoDesc: "Free beautify screenshots online tool. Add padding, shadow, and borders to screenshots. Processed on our servers, no signup required. Runs in your browser.",
     seoKeywords: [
         "screenshot beautifier online free tool",
         "beautify screenshot online free tool",
@@ -4167,7 +4167,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔍",
     category: CATEGORIES.image,
     seoTitle: "Find Duplicates Free — Online Tool",
-    seoDesc: "Free find duplicates online tool. Compare images and detect duplicates with perceptual hashing. Processed on our servers, no signup required.",
+    seoDesc: "Free find duplicates online tool. Compare images and detect duplicates with perceptual hashing. Processed on our servers, no signup required. No upload.",
     seoKeywords: [
         "find duplicate files online free tool",
         "duplicate file finder online free tool",
@@ -4209,7 +4209,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.dev,
     seoTitle: "File Toolbox Free — ZIP, Duplicate Finder, Hex View & Encrypt Files",
-    seoDesc: "Free local file toolbox: detect file types, create ZIP archives, find duplicates by SHA-256, batch rename, view hex and AES-256 encrypt. No upload.",
+    seoDesc: "Free local file toolbox: detect file types, create ZIP archives, find duplicates by SHA-256, batch rename, view hex and AES-256 encrypt. No upload. No upload.",
     seoKeywords: [
       "file type detector online free",
       "create zip file browser free",
@@ -4249,7 +4249,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.dev,
     url: "https://viewer.craftisle.com",
     seoTitle: "Free Online File Viewer — Open PDF, Word, Excel, DWG, STL, 135+ Formats",
-    seoDesc: "Open and preview 135+ file formats in your browser — PDF, DOCX, XLSX, PPTX, DWG, STL, EPUB, ZIP and more. No install, no upload, 100% private.",
+    seoDesc: "Open and preview 135+ file formats in your browser — PDF, DOCX, XLSX, PPTX, DWG, STL, EPUB, ZIP and more. No install, no upload, 100% private. No upload.",
     seoKeywords: [
         "file viewer online free tool",
         "view file online free tool",
@@ -4297,7 +4297,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎞️",
     category: CATEGORIES.image,
     seoTitle: "Create GIF Free — Online Categories.Image Tool",
-    seoDesc: "Free create gif online tool. Create animated GIFs from multiple image frames. Processed on our servers, no signup required.",
+    seoDesc: "Free create gif online tool. Create animated GIFs from multiple image frames. Processed on our servers, no signup required. Runs in your browser — no upload.",
     seoKeywords: [
         "GIF creator online free tool",
         "create GIF online free tool",
@@ -4340,7 +4340,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.generator,
     stars: 5,
     seoTitle: "Handwriting Animation Generator — Free Online",
-    seoDesc: "Free handwriting animation generator. Turn any text into handwriting animations with 8 fonts, custom speed, loop mode and SVG export. No signup.",
+    seoDesc: "Free handwriting animation generator. Turn any text into handwriting animations with 8 fonts, custom speed, loop mode and SVG export. No signup. No upload.",
     seoKeywords: [
       // Core
       "handwriting animation generator free",
@@ -4556,7 +4556,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.utility,
     stars: 5,
     seoTitle: "Signature Maker — Free Online Handwritten Signature Generator",
-    seoDesc: "Free signature maker in your browser. Draw or generate a handwritten signature, export transparent PNG for Word and email. No signup, no upload.",
+    seoDesc: "Free signature maker in your browser. Draw or generate a handwritten signature, export transparent PNG for Word and email. No signup, no upload. No upload.",
     seoKeywords: [
       "signature maker",
       "signature maker free",
@@ -4610,7 +4610,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.dev,
     stars: 5,
     seoTitle: "CSS Minifier — Minify CSS Online Free, No Upload",
-    seoDesc: "Free CSS minifier that runs in your browser. Strip comments and whitespace safely — string literals and url() are protected. No upload, no signup.",
+    seoDesc: "Free CSS minifier that runs in your browser. Strip comments and whitespace safely — string literals and url() are protected. No upload, no signup. No upload.",
     seoKeywords: [
       "css minifier",
       "minify css online",
@@ -4659,7 +4659,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     category: CATEGORIES.dev,
     stars: 5,
     seoTitle: "Meta Tags Generator — Free Open Graph & SEO Tag Generator",
-    seoDesc: "Free meta tags generator. Build SEO, Open Graph, Twitter card and canonical tags with live length checks. Runs in your browser, no upload, no signup.",
+    seoDesc: "Free meta tags generator. Build SEO, Open Graph, Twitter card and canonical tags with live length checks. Runs in your browser, no upload, no signup. No upload.",
     seoKeywords: [
       "meta tags generator",
       "open graph meta tags generator",
@@ -4708,7 +4708,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🖊️",
     category: CATEGORIES.dev,
     seoTitle: "HTML Visual Editor Free — Online Tool",
-    seoDesc: "Free HTML visual editor online. Upload or paste HTML code, edit visually with live preview. 100% browser-based, no signup required.",
+    seoDesc: "Free HTML visual editor online. Upload or paste HTML code, edit visually with live preview. 100% browser-based, no signup required. Runs in your browser.",
     seoKeywords: [
     "HTML visual editor free online",
     "visual HTML editor online free",
@@ -4752,7 +4752,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🕐",
     category: CATEGORIES.utility,
     seoTitle: "Unix Timestamp Converter Free — Online Tool",
-    seoDesc: "Free Unix timestamp converter online. Convert Unix timestamps to dates and dates to Unix timestamps. Supports UTC and local time. 100% browser-based.",
+    seoDesc: "Free Unix timestamp converter online. Convert Unix timestamps to dates and dates to Unix timestamps. Supports UTC and local time. 100% browser-based. No upload.",
     seoKeywords: ["unix timestamp converter", "unix to date", "date to unix", "timestamp converter online", "epoch converter"],
     description: "Convert between Unix timestamps (seconds since Jan 1, 1970) and human-readable dates. Supports both directions: Unix→Date and Date→Unix. Choose UTC or local time output. Essential for developers working with APIs, databases, and logging systems.",
     howToUse: [
@@ -4808,7 +4808,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏱️",
     category: CATEGORIES.utility,
     seoTitle: "Seconds to Time Converter Free — Online Tool",
-    seoDesc: "Free seconds to time converter online. Convert seconds to HH:MM:SS format. Optional zero-padding. 100% browser-based.",
+    seoDesc: "Free seconds to time converter online. Convert seconds to HH:MM:SS format. Optional zero-padding. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["seconds to time", "seconds to hh:mm:ss", "convert seconds to time", "time format converter", "seconds calculator"],
     description: "Convert seconds to HH:MM:SS time format. Useful for converting durations, video lengths, and time intervals. Optionally pad with zeros (00:05:30 instead of 0:5:30). Supports batch conversion of multiple values.",
     howToUse: [
@@ -4835,7 +4835,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📅",
     category: CATEGORIES.utility,
     seoTitle: "Time Between Dates Calculator Free — Online Tool",
-    seoDesc: "Free time between dates calculator online. Calculate duration between two dates in days, hours, minutes, or auto mode. 100% browser-based.",
+    seoDesc: "Free time between dates calculator online. Calculate duration between two dates in days, hours, minutes, or auto mode. 100% browser-based. Runs in your browser.",
     seoKeywords: ["time between dates", "date difference calculator", "days between dates", "date duration calculator", "time span calculator"],
     description: "Calculate the duration between two dates. Supports multiple output units: auto (years, months, days), days, hours, minutes, or seconds. Useful for project planning, age calculation, and deadline tracking.",
     howToUse: [
@@ -4863,7 +4863,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏰",
     category: CATEGORIES.dev,
     seoTitle: "Cron Expression Parser Free — Online Tool",
-    seoDesc: "Free cron expression parser online. Parse and explain cron expressions for crontab. Supports all standard cron formats. 100% browser-based.",
+    seoDesc: "Free cron expression parser online. Parse and explain cron expressions for crontab. Supports all standard cron formats. 100% browser-based. No upload.",
     seoKeywords: ["cron parser", "crontab guru", "cron expression decoder", "cron format explainer", "cron schedule parser"],
     description: "Parse and explain cron expressions. Cron is a time-based job scheduler in Unix-like operating systems. This tool helps you understand cron expressions by breaking down each field (minute, hour, day, month, weekday) and explaining what the cron job will do.",
     howToUse: [
@@ -4890,7 +4890,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📆",
     category: CATEGORIES.utility,
     seoTitle: "Leap Year Checker Free — Online Tool",
-    seoDesc: "Free leap year checker online. Check if years are leap years. Supports batch checking of multiple years. 100% browser-based.",
+    seoDesc: "Free leap year checker online. Check if years are leap years. Supports batch checking of multiple years. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["leap year checker", "is leap year", "leap year calculator", "leap year list", "gregorian calendar leap year"],
     description: "Check if one or multiple years are leap years. A leap year has 366 days instead of 365, with February 29 as the extra day. Leap years are divisible by 4, except for years divisible by 100 but not by 400.",
     howToUse: [
@@ -4917,7 +4917,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔀",
     category: CATEGORIES.text,
     seoTitle: "Shuffle Lines Free — Online Text Tool",
-    seoDesc: "Free shuffle lines online tool. Randomize the order of lines in text. Preserve or remove empty lines. 100% browser-based.",
+    seoDesc: "Free shuffle lines online tool. Randomize the order of lines in text. Preserve or remove empty lines. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["shuffle lines", "randomize lines", "random line order", "shuffle text lines", "randomize text order"],
     description: "Randomize the order of lines in text using Fisher-Yates shuffle algorithm. Useful for randomizing lists, creating fair team assignments, or generating random orderings. Optionally preserve or remove empty lines.",
     howToUse: [
@@ -4945,7 +4945,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📝",
     category: CATEGORIES.text,
     seoTitle: "Sort Lines Free — Online Text Tool",
-    seoDesc: "Free sort lines online tool. Sort lines alphabetically, numerically, or by length. Remove duplicates. Case-insensitive option. 100% browser-based.",
+    seoDesc: "Free sort lines online tool. Sort lines alphabetically, numerically, or by length. Remove duplicates. Case-insensitive option. 100% browser-based. No upload.",
     seoKeywords: ["sort lines", "alphabetize lines", "sort text lines", "line sorter", "text line sorter"],
     description: "Sort lines in text alphabetically (A→Z or Z→A), numerically, or by string length. Remove duplicates during sorting. Case-insensitive option available. Essential for organizing lists, cleaning data, and preparing text for analysis.",
     howToUse: [
@@ -4973,7 +4973,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔍",
     category: CATEGORIES.text,
     seoTitle: "Find Unique Lines Free — Online Text Tool",
-    seoDesc: "Free find unique lines online tool. Extract lines that appear exactly once. Case-sensitive option. Count mode available. 100% browser-based.",
+    seoDesc: "Free find unique lines online tool. Extract lines that appear exactly once. Case-sensitive option. Count mode available. 100% browser-based. No upload.",
     seoKeywords: ["unique lines", "find unique lines", "extract unique lines", "lines that appear once", "text deduplication"],
     description: "Extract lines that appear exactly once in a text. Lines that appear multiple times are excluded. Useful for finding singletons in data, identifying unique entries, and cleaning lists. Supports case-sensitive and case-insensitive comparison.",
     howToUse: [
@@ -5002,7 +5002,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.text,
     seoTitle: "Content Studio Free — Regex, Text Extract, Markdown, Dates & SQL Online",
-    seoDesc: "Free content workbench: extract emails/phones/URLs, regex test, Markdown TOC, date tools, CSV/JSON to SQL, post splitting and HTTP codes. All local.",
+    seoDesc: "Free content workbench: extract emails/phones/URLs, regex test, Markdown TOC, date tools, CSV/JSON to SQL, post splitting and HTTP codes. All local. No upload.",
     seoKeywords: ["regex tester online free", "extract email from text online", "markdown toc generator free", "csv to sql insert online", "count characters social media free", "working days calculator online", "http status code reference", "mask pii in text free"],
     description: "An eight-tool text workbench: extract or mask emails, phones, URLs and more; test regular expressions with a pattern library; generate a Markdown table of contents and list links; format dates, add business days and show a world clock; convert CSV or JSON into SQL INSERT statements; check social character limits and split threads; look up HTTP status codes; and generate .gitignore files and Base32. Everything runs in your browser.",
     howToUse: [
@@ -5030,7 +5030,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.utility,
     seoTitle: "Business & Finance Calculators Free — Mortgage, CAGR, ROI, VAT & More",
-    seoDesc: "Free calculators: compound interest, mortgage, EMI, SIP, CAGR, inflation, ROI, margin, break-even, runway, VAT, BMI and tip split. No tracking.",
+    seoDesc: "Free calculators: compound interest, mortgage, EMI, SIP, CAGR, inflation, ROI, margin, break-even, runway, VAT, BMI and tip split. No tracking. No upload.",
     seoKeywords: ["mortgage calculator free online", "cagr calculator online", "sip calculator free", "gross margin calculator", "break even calculator online", "vat calculator free online", "compound interest calculator browser", "bmi calculator no signup"],
     description: "One page with three calculator groups: financial (compound interest, CAGR, mortgage, SIP, inflation, EMI, ROI), business (gross margin, break-even, runway, hourly rate, VAT and discount) and life/practical (BMI, BMR/TDEE, body fat, tip split, fuel cost). Values update as you type and everything runs locally.",
     howToUse: [
@@ -5058,7 +5058,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.generator,
     seoTitle: "Invoice Generator Free — 9 Business Document Templates to PDF",
-    seoDesc: "Free invoice generator: invoices, receipts, quotes, purchase orders, credit notes, expense reports and packing slips. Clean A4 PDF, no watermark.",
+    seoDesc: "Free invoice generator: invoices, receipts, quotes, purchase orders, credit notes, expense reports and packing slips. Clean A4 PDF, no watermark. No upload.",
     seoKeywords: ["free invoice generator online", "invoice maker no signup", "receipt generator pdf free", "quotation template online free", "purchase order generator free", "credit note maker online", "proforma invoice generator free", "expense report template pdf"],
     description: "Nine business document templates — invoice, receipt, quote, purchase order, credit note, pro forma invoice, expense report, packing slip and bill. Fill in parties, line items, tax and notes, then download a clean A4 PDF generated entirely in your browser. No account, no watermark, no upload.",
     howToUse: [
@@ -5086,7 +5086,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.generator,
     seoTitle: "Design Studio Free — CSS Generator, Color Palette, Mockup & SVG Icons",
-    seoDesc: "Free design workbench: gradients, box shadows, clip-paths, border radius, WCAG color palettes, social image presets, mockup frames and SVG icons.",
+    seoDesc: "Free design workbench: gradients, box shadows, clip-paths, border radius, WCAG color palettes, social image presets, mockup frames and SVG icons. No upload.",
     seoKeywords: ["css gradient generator free", "box shadow generator online", "color palette generator free", "wcag contrast checker online", "social media image size chart", "screenshot mockup generator free", "svg icon generator online", "clip path generator css"],
     description: "A design utility workbench: generate CSS gradients, box shadows, border radii and clip-paths; build analogous/complementary/triadic/tetradic palettes from a base hue with a WCAG contrast check; look up social and app icon size presets; wrap a screenshot in browser/phone/tablet mockup frames; and generate simple SVG icons for download. Everything is local.",
     howToUse: [
@@ -5114,7 +5114,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.image,
     seoTitle: "Batch Image Processor Free — Resize, Convert & Compress Many Images",
-    seoDesc: "Free batch image editor: resize, convert PNG/JPEG/WebP, compress, apply filters and generate app icon sets. Download all as one ZIP. No upload.",
+    seoDesc: "Free batch image editor: resize, convert PNG/JPEG/WebP, compress, apply filters and generate app icon sets. Download all as one ZIP. No upload. No upload.",
     seoKeywords: ["batch image resize online free", "convert many images to webp", "batch compress images browser", "app icon size generator free", "bulk image filter online", "resize multiple images no upload", "batch image to zip free"],
     description: "Add multiple images and process them all in one pass: resize to a width/height, convert between PNG/JPEG/WebP, compress with a quality setting, apply a simple filter, or generate an app-icon size set (16 to 1024px). Results are packed into a ZIP and downloaded. Everything runs locally in your browser.",
     howToUse: [
@@ -5142,7 +5142,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.dev,
     seoTitle: "Dev Playground Free — IP Calculator, HTML Sandbox & Mock Data Generator",
-    seoDesc: "Free developer playground: IPv4 CIDR calculator, HTML/CSS/JS preview, mock JSON/CSV/SQL data and image format conversion. All local, no upload.",
+    seoDesc: "Free developer playground: IPv4 CIDR calculator, HTML/CSS/JS preview, mock JSON/CSV/SQL data and image format conversion. All local, no upload. No upload.",
     seoKeywords: ["cidr calculator online free", "ip subnet calculator browser", "html sandbox preview online", "mock data generator json csv free", "fake data generator sql online", "image format converter browser free", "network subnet calculator no signup"],
     description: "A small developer workbench: compute IPv4 subnet details (network, mask, first/last usable, broadcast, host count), preview HTML/CSS/JS inside a sandboxed iframe, generate mock JSON/CSV/SQL rows from selectable fields, and convert a single image between PNG/JPEG/WebP. Everything is local.",
     howToUse: [
@@ -5171,7 +5171,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.utility,
     seoTitle: "Audio Studio Free — Trim, Normalize & Clean Audio Online",
-    seoDesc: "Free audio studio: trim, volume, fade, reverse, speed, silence removal, stereo-to-mono and loudness normalization. Podcast presets. No upload.",
+    seoDesc: "Free audio studio: trim, volume, fade, reverse, speed, silence removal, stereo-to-mono and loudness normalization. Podcast presets. No upload. No upload.",
     seoKeywords: [
       "audio editor online free",
       "remove silence from audio free",
@@ -5250,7 +5250,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📊",
     category: CATEGORIES.converter,
     seoTitle: "CSV to JSON Converter Free — Online Tool",
-    seoDesc: "Free CSV to JSON converter online. Convert CSV data to JSON array of objects or array of arrays. Custom delimiter support. 100% browser-based.",
+    seoDesc: "Free CSV to JSON converter online. Convert CSV data to JSON array of objects or array of arrays. Custom delimiter support. 100% browser-based. No upload.",
     seoKeywords: ["csv to json", "convert csv to json", "csv to json online", "csv json converter", "csv to json array"],
     description: "Convert CSV (Comma-Separated Values) data to JSON format. Supports two output formats: array of objects (each row is an object with column names as keys) or array of arrays (first row as headers). Custom delimiter support (comma, semicolon, tab, pipe).",
     howToUse: [
@@ -5281,7 +5281,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.json,
     seoTitle: "JSON Studio Free — Format, Validate, Explore & Convert JSON",
-    seoDesc: "Free JSON studio: format, validate, tree view, infer schema, generate TypeScript interfaces, run JSONPath queries and diff JSON. Browser-based.",
+    seoDesc: "Free JSON studio: format, validate, tree view, infer schema, generate TypeScript interfaces, run JSONPath queries and diff JSON. Browser-based. No upload.",
     seoKeywords: [
       "json studio online free",
       "json tree viewer no upload",
@@ -5319,7 +5319,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📋",
     category: CATEGORIES.converter,
     seoTitle: "JSON to CSV Converter Free — Online Tool",
-    seoDesc: "Free JSON to CSV converter online. Convert JSON array of objects to CSV format. Custom delimiter support. 100% browser-based.",
+    seoDesc: "Free JSON to CSV converter online. Convert JSON array of objects to CSV format. Custom delimiter support. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["json to csv", "convert json to csv", "json to csv online", "json csv converter", "export json to csv"],
     description: "Convert JSON data to CSV (Comma-Separated Values) format. Supports JSON arrays of objects (most common format). Custom delimiter support (comma, semicolon, tab, pipe). Handles string escaping for values containing delimiters or quotes.",
     howToUse: [
@@ -5349,7 +5349,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏱️",
     category: CATEGORIES.utility,
     seoTitle: "Days to Hours Converter Free — Online Tool",
-    seoDesc: "Free days to hours converter online. Convert days to hours. Simple and fast. 100% browser-based.",
+    seoDesc: "Free days to hours converter online. Convert days to hours. Simple and fast. 100% browser-based. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["days to hours", "convert days to hours", "days to hours calculator", "time conversion"],
     description: "Convert days to hours. Simple multiplication: 1 day = 24 hours. Useful for converting time durations, project planning, and scheduling.",
     howToUse: [
@@ -5374,7 +5374,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📅",
     category: CATEGORIES.utility,
     seoTitle: "Hours to Days Converter Free — Online Tool",
-    seoDesc: "Free hours to days converter online. Convert hours to days with adjustable decimal accuracy. 100% browser-based.",
+    seoDesc: "Free hours to days converter online. Convert hours to days with adjustable decimal accuracy. 100% browser-based. Free, no signup, runs in your browser.",
     seoKeywords: ["hours to days", "convert hours to days", "hours to days calculator", "time conversion"],
     description: "Convert hours to days. Supports decimal accuracy adjustment (0-6 decimal places). Useful for converting work hours to days, calculating project duration, and time analysis.",
     howToUse: [
@@ -5400,7 +5400,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏲",
     category: CATEGORIES.utility,
     seoTitle: "Time to Seconds Converter Free — Online Tool",
-    seoDesc: "Free time to seconds converter online. Convert HH:MM:SS time format to seconds. Supports partial time formats. 100% browser-based.",
+    seoDesc: "Free time to seconds converter online. Convert HH:MM:SS time format to seconds. Supports partial time formats. 100% browser-based. Runs in your browser.",
     seoKeywords: ["time to seconds", "hh:mm:ss to seconds", "convert time to seconds", "time format converter"],
     description: "Convert time in HH:MM:SS format to total seconds. Supports partial formats (MM:SS or just seconds). Useful for video editing, audio processing, and time calculations.",
     howToUse: [
@@ -5425,7 +5425,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏳",
     category: CATEGORIES.utility,
     seoTitle: "Truncate Clock Time Free — Online Tool",
-    seoDesc: "Free truncate clock time online. Truncate time to hours only or hours+minutes. Options for zero-padding and showing zero values. 100% browser-based.",
+    seoDesc: "Free truncate clock time online. Truncate time to hours only or hours+minutes. Options for zero-padding and showing zero values. 100% browser-based. No upload.",
     seoKeywords: ["truncate time", "truncate clock time", "keep hours only", "remove minutes seconds", "time truncation"],
     description: "Truncate clock time to hours only or hours+minutes. Useful for rounding down time values, simplifying time displays, and data normalization. Options for zero-padding and showing/hiding zero values.",
     howToUse: [
@@ -5451,7 +5451,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "⏴",
     category: CATEGORIES.utility,
     seoTitle: "Time to Decimal Converter Free — Online Tool",
-    seoDesc: "Free time to decimal converter online. Convert HH:MM:SS time format to decimal hours. Adjustable decimal places. 100% browser-based.",
+    seoDesc: "Free time to decimal converter online. Convert HH:MM:SS time format to decimal hours. Adjustable decimal places. 100% browser-based. Runs in your browser.",
     seoKeywords: ["time to decimal", "hh:mm:ss to decimal", "convert time to decimal", "time format converter", "decimal hours"],
     description: "Convert time in HH:MM:SS format to decimal hours. Supports adjustable decimal places (0-4). Useful for payroll, time tracking, and data analysis where decimal format is required.",
     howToUse: [
@@ -5478,7 +5478,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📋",
     category: CATEGORIES.text,
     seoTitle: "Duplicate Lines Free — Online Text Tool",
-    seoDesc: "Free duplicate lines online tool. Duplicate lines in text N times. Concatenate or interleave mode. Reverse option. 100% browser-based.",
+    seoDesc: "Free duplicate lines online tool. Duplicate lines in text N times. Concatenate or interleave mode. Reverse option. 100% browser-based. Runs in your browser.",
     seoKeywords: ["duplicate lines", "repeat lines", "duplicate text lines", "repeat text lines", "line duplication"],
     description: "Duplicate lines in text N times. Supports two modes: concatenate (Original + Copy + Copy) or interleave (Original, Copy, Original, Copy). Option to reverse copies. Useful for creating repeated content, test data, and text patterns.",
     howToUse: [
@@ -5534,7 +5534,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔃",
     category: CATEGORIES.text,
     seoTitle: "Reverse Lines Free — Online Text Tool",
-    seoDesc: "Free reverse lines online tool. Reverse the order of lines in text. Preserve or remove empty lines. 100% browser-based.",
+    seoDesc: "Free reverse lines online tool. Reverse the order of lines in text. Preserve or remove empty lines. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["reverse lines", "reverse text order", "reverse line order", "invert lines", "reverse list order"],
     description: "Reverse the order of lines in text. Useful for reversing lists, inverting order of items, and processing data in reverse. Optionally preserve or remove empty lines.",
     howToUse: [
@@ -5561,7 +5561,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔄",
     category: CATEGORIES.text,
     seoTitle: "Rotate Lines Free — Online Text Tool",
-    seoDesc: "Free rotate lines online tool. Rotate lines in text (move first N lines to end). Preserve or remove empty lines. 100% browser-based.",
+    seoDesc: "Free rotate lines online tool. Rotate lines in text (move first N lines to end). Preserve or remove empty lines. 100% browser-based. Runs in your browser.",
     seoKeywords: ["rotate lines", "circular shift lines", "move lines to end", "line rotation", "cyclic permutation"],
     description: "Rotate lines in text (cyclic permutation). Move the first N lines to the end of the text. Useful for rotating lists, cycling through items, and creating circular references.",
     howToUse: [
@@ -5588,7 +5588,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📝",
     category: CATEGORIES.text,
     seoTitle: "Wrap / Unwrap Lines Free — Online Text Tool",
-    seoDesc: "Free wrap unwrap lines online tool. Wrap long lines at specified width or unwrap short lines. Custom separator support. 100% browser-based.",
+    seoDesc: "Free wrap unwrap lines online tool. Wrap long lines at specified width or unwrap short lines. Custom separator support. 100% browser-based. No upload.",
     seoKeywords: ["wrap lines", "unwrap lines", "line wrapping", "text wrapping", "join lines"],
     description: "Wrap long lines at specified width or unwrap (join) short lines. Useful for formatting text, preparing email text, and processing data. Custom separator support for unwrapping.",
     howToUse: [
@@ -5615,7 +5615,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📄",
     category: CATEGORIES.utility,
     seoTitle: "XML Beautifier Free — Online Tool",
-    seoDesc: "Free XML beautifier online. Format and validate XML. Uses fast-xml-parser library. 100% browser-based.",
+    seoDesc: "Free XML beautifier online. Format and validate XML. Uses fast-xml-parser library. 100% browser-based. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["xml beautifier", "format xml", "xml formatter", "validate xml", "xml pretty print"],
     description: "Format and validate XML. Uses fast-xml-parser library for reliable parsing and formatting. Supports custom indentation. Essential for API development, configuration file editing, and data interchange.",
     howToUse: [
@@ -5642,7 +5642,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✓",
     category: CATEGORIES.utility,
     seoTitle: "XML Validator Free — Online Tool",
-    seoDesc: "Free XML validator online. Validate XML format and show line/column of errors. Uses fast-xml-parser. 100% browser-based.",
+    seoDesc: "Free XML validator online. Validate XML format and show line/column of errors. Uses fast-xml-parser. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["xml validator", "validate xml", "xml validation", "check xml format", "xml syntax checker"],
     description: "Validate XML format and show line/column of errors. Uses fast-xml-parser library. Essential for API development, configuration file validation, and data interchange.",
     howToUse: [
@@ -5669,7 +5669,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔤",
     category: CATEGORIES.dev,
     seoTitle: "Escape JSON Free — Online Tool",
-    seoDesc: "Free escape JSON online tool. Escape special characters in JSON strings. Handle backslashes, quotes, newlines. 100% browser-based.",
+    seoDesc: "Free escape JSON online tool. Escape special characters in JSON strings. Handle backslashes, quotes, newlines. 100% browser-based. Runs in your browser.",
     seoKeywords: ["escape json", "escape json string", "json escape characters", "escape quotes json", "json string escaping"],
     description: "Escape special characters in JSON strings. Handles backslashes, quotes, newlines, carriage returns, and tabs. Useful for embedding strings in JSON, preparing data for APIs, and string manipulation.",
     howToUse: [
@@ -5697,7 +5697,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📊",
     category: CATEGORIES.converter,
     seoTitle: "CSV to XML Converter Free — Online Tool",
-    seoDesc: "Free CSV to XML converter online. Convert CSV data to XML format. Custom root and item element names. 100% browser-based.",
+    seoDesc: "Free CSV to XML converter online. Convert CSV data to XML format. Custom root and item element names. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["csv to xml", "convert csv to xml", "csv to xml online", "csv xml converter", "export csv to xml"],
     description: "Convert CSV (Comma-Separated Values) data to XML format. Supports custom root element name and item element name. Useful for data interchange, API integration, and legacy system support.",
     howToUse: [
@@ -5726,7 +5726,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✂️",
     category: CATEGORIES.text,
     seoTitle: "Truncate Lines Free — Online Text Tool",
-    seoDesc: "Free truncate lines online tool. Keep or remove first N lines. Preserve or remove empty lines. 100% browser-based.",
+    seoDesc: "Free truncate lines online tool. Keep or remove first N lines. Preserve or remove empty lines. 100% browser-based. Free, no signup, runs in your browser.",
     seoKeywords: ["truncate lines", "keep first n lines", "remove first n lines", "line truncation", "text truncation"],
     description: "Truncate lines in text. Keep first N lines or remove first N lines. Useful for extracting headers, removing introductions, and processing text in batches. Optionally preserve or remove empty lines.",
     howToUse: [
@@ -5753,7 +5753,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📝",
     category: CATEGORIES.text,
     seoTitle: "Unwrap Lines Free — Online Text Tool",
-    seoDesc: "Free unwrap lines online tool. Join lines with separator (space, comma, etc.). Alias for wrap tool in unwrap mode. 100% browser-based.",
+    seoDesc: "Free unwrap lines online tool. Join lines with separator (space, comma, etc.). Alias for wrap tool in unwrap mode. 100% browser-based. Runs in your browser.",
     seoKeywords: ["unwrap lines", "join lines", "concatenate lines", "merge lines", "combine lines"],
     description: "Unwrap (join) lines in text. Supports multiple separators (space, comma, comma+space, newline). Useful for creating comma-separated lists, merging short lines, and preparing data for processing.",
     howToUse: [
@@ -5780,7 +5780,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📋",
     category: CATEGORIES.converter,
     seoTitle: "CSV to YAML Converter Free — Online Tool",
-    seoDesc: "Free CSV to YAML converter online. Convert CSV data to YAML format. Custom indent size. 100% browser-based.",
+    seoDesc: "Free CSV to YAML converter online. Convert CSV data to YAML format. Custom indent size. 100% browser-based. Runs entirely in your browser — no upload.",
     seoKeywords: ["csv to yaml", "convert csv to yaml", "csv to yaml online", "csv yaml converter", "export csv to yaml"],
     description: "Convert CSV (Comma-Separated Values) data to YAML format. Supports custom indent size. Useful for configuration files, data serialization, and Kubernetes manifests.",
     howToUse: [
@@ -5808,7 +5808,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📌",
     category: CATEGORIES.converter,
     seoTitle: "TSV to JSON Converter Free — Online Tool",
-    seoDesc: "Free TSV to JSON converter online. Convert TSV (Tab-Separated Values) to JSON format. 100% browser-based.",
+    seoDesc: "Free TSV to JSON converter online. Convert TSV (Tab-Separated Values) to JSON format. 100% browser-based. Runs in your browser — no upload, no signup.",
     seoKeywords: ["tsv to json", "convert tsv to json", "tsv to json online", "tab separated to json"],
     description: "Convert TSV (Tab-Separated Values) data to JSON format. TSV is similar to CSV but uses tab as separator. Useful for data exported from spreadsheets as TSV.",
     howToUse: [
@@ -5836,7 +5836,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔄",
     category: CATEGORIES.converter,
     seoTitle: "Transpose CSV Free — Online Tool",
-    seoDesc: "Free transpose CSV online tool. Swap rows and columns in CSV data. Supports custom delimiter. 100% browser-based.",
+    seoDesc: "Free transpose CSV online tool. Swap rows and columns in CSV data. Supports custom delimiter. 100% browser-based. Free, no signup, runs in your browser.",
     seoKeywords: ["transpose csv", "swap rows columns csv", "rotate csv", "csv transpose online"],
     description: "Transpose CSV data (swap rows and columns). Useful for reformatting data, pivoting tables, and preparing data for different analysis tools. Supports custom delimiter.",
     howToUse: [
@@ -5865,7 +5865,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📍",
     category: CATEGORIES.converter,
     seoTitle: "JSON to XML Converter Free — Online Tool",
-    seoDesc: "Free JSON to XML converter online. Convert JSON data to XML format. Custom root and item element names. 100% browser-based.",
+    seoDesc: "Free JSON to XML converter online. Convert JSON data to XML format. Custom root and item element names. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["json to xml", "convert json to xml", "json to xml online", "json xml converter", "export json to xml"],
     description: "Convert JSON data to XML format. Supports custom root element name and item element name. Useful for data interchange, API integration, and legacy system support.",
     howToUse: [
@@ -5893,7 +5893,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔃",
     category: CATEGORIES.dev,
     seoTitle: "Sort JSON Keys Free — Online Tool",
-    seoDesc: "Free sort JSON keys online tool. Sort keys in JSON objects alphabetically. Recursive option. 100% browser-based.",
+    seoDesc: "Free sort JSON keys online tool. Sort keys in JSON objects alphabetically. Recursive option. 100% browser-based. Free, no signup, runs in your browser.",
     seoKeywords: ["sort json keys", "alphabetize json keys", "sort json properties", "json key sorter"],
     description: "Sort keys in JSON objects alphabetically. Supports recursive sorting (sort nested objects too). Useful for normalizing JSON, comparing JSON files, and improving readability.",
     howToUse: [
@@ -5921,7 +5921,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔤",
     category: CATEGORIES.dev,
     seoTitle: "Stringify JSON Free — Online Tool",
-    seoDesc: "Free stringify JSON online tool. Convert JavaScript objects to JSON string. Supports custom indent. 100% browser-based.",
+    seoDesc: "Free stringify JSON online tool. Convert JavaScript objects to JSON string. Supports custom indent. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["stringify json", "js object to json", "javascript to json", "json stringify online"],
     description: "Convert JavaScript objects to JSON string. Supports custom indent size. Useful for preparing data for APIs, localStorage, and data export. Handles JavaScript-specific syntax (quotes, functions, etc.) are removed.",
     howToUse: [
@@ -5978,7 +5978,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "➕",
     category: CATEGORIES.dev,
     seoTitle: "Insert CSV Column Free — Online Tool",
-    seoDesc: "Free insert CSV column online tool. Insert a new column into CSV data. Supports custom separator and column index. 100% browser-based.",
+    seoDesc: "Free insert CSV column online tool. Insert a new column into CSV data. Supports custom separator and column index. 100% browser-based. Runs in your browser.",
     seoKeywords: ["insert csv column", "add csv column", "csv insert column online", "modify csv structure"],
     description: "Insert a new column into CSV data at a specified index. Header row gets column name, data rows get default value. Useful for adding new fields, data transformation, and CSV restructuring.",
     howToUse: [
@@ -6006,7 +6006,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔄",
     category: CATEGORIES.dev,
     seoTitle: "Swap CSV Columns Free — Online Tool",
-    seoDesc: "Free swap CSV columns online tool. Swap two columns in CSV data. Supports custom separator and column indexes. 100% browser-based.",
+    seoDesc: "Free swap CSV columns online tool. Swap two columns in CSV data. Supports custom separator and column indexes. 100% browser-based. Runs in your browser.",
     seoKeywords: ["swap csv columns", "exchange csv columns", "reorder csv columns", "csv swap columns online"],
     description: "Swap two columns in CSV data by their 1-based indexes. Useful for reordering columns, data transformation, and preparing CSV for export.",
     howToUse: [
@@ -6064,7 +6064,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📊",
     category: CATEGORIES.dev,
     seoTitle: "Group Lines Free — Online Tool",
-    seoDesc: "Free group lines online tool. Group list items into chunks. Supports custom separators, wrapping, and padding. 100% browser-based.",
+    seoDesc: "Free group lines online tool. Group list items into chunks. Supports custom separators, wrapping, and padding. 100% browser-based. Runs in your browser.",
     seoKeywords: ["group lines", "chunk list", "group list items", "split list into chunks"],
     description: "Group list items into chunks of specified size. Supports custom item separator, group separator, left/right wrapping, and padding for non-full groups. Useful for formatting data, creating batches, and restructuring lists.",
     howToUse: [
@@ -6092,7 +6092,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔍",
     category: CATEGORIES.dev,
     seoTitle: "Text Compare Free — Online Tool",
-    seoDesc: "Free text compare online tool. Compare two texts and show differences. Supports word-level and character-level comparison. 100% browser-based.",
+    seoDesc: "Free text compare online tool. Compare two texts and show differences. Supports word-level and character-level comparison. 100% browser-based. No upload.",
     seoKeywords: ["text compare", "compare two texts", "text diff", "compare text online"],
     description: "Compare two texts and show differences. Supports word-level and character-level comparison. Useful for tracking changes, reviewing edits, and identifying modifications.",
     howToUse: [
@@ -6122,7 +6122,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔢",
     category: CATEGORIES.dev,
     seoTitle: "Arithmetic Sequence Generator Free — Online Tool",
-    seoDesc: "Free arithmetic sequence generator online tool. Generate arithmetic sequence with custom start, difference, and count. 100% browser-based.",
+    seoDesc: "Free arithmetic sequence generator online tool. Generate arithmetic sequence with custom start, difference, and count. 100% browser-based. Runs in your browser.",
     seoKeywords: ["arithmetic sequence", "sequence generator", "math sequence", "generate sequence"],
     description: "Generate arithmetic sequence with custom start value, common difference, and count. Useful for math education, pattern generation, and sequence analysis.",
     howToUse: [
@@ -6209,7 +6209,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🛡️",
     category: CATEGORIES.generator,
     seoTitle: "Password Strength Checker Free — Online Tool",
-    seoDesc: "Free password strength checker online. Estimate entropy and see what makes a password strong. 100% browser-based, private.",
+    seoDesc: "Free password strength checker online. Estimate entropy and see what makes a password strong. 100% browser-based, private. Runs in your browser — no upload.",
     seoKeywords: [
         "password strength checker online free",
         "check password strength online free",
@@ -6246,7 +6246,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔍",
     category: CATEGORIES.dev,
     seoTitle: "Text Replacer Free — Online Tool",
-    seoDesc: "Free text replacer online tool. Find and replace text in a string. Supports case-sensitive and case-insensitive modes. 100% browser-based.",
+    seoDesc: "Free text replacer online tool. Find and replace text in a string. Supports case-sensitive and case-insensitive modes. 100% browser-based. Runs in your browser.",
     seoKeywords: ["text replacer", "find and replace", "replace text", "text replace online"],
     description: "Find and replace text in a string. Supports case-sensitive and case-insensitive modes. Useful for text editing, data cleaning, and string manipulation.",
     howToUse: [
@@ -6274,7 +6274,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📡",
     category: CATEGORIES.dev,
     seoTitle: "Morse Code Converter Free — Online Tool",
-    seoDesc: "Free Morse code converter online tool. Convert text to Morse code or Morse code to text. Supports letters, numbers, and space. 100% browser-based.",
+    seoDesc: "Free Morse code converter online tool. Convert text to Morse code or Morse code to text. Supports letters, numbers, and space. 100% browser-based. No upload.",
     seoKeywords: ["morse code converter", "text to morse", "morse to text", "morse code online"],
     description: "Convert text to Morse code or Morse code to text. Supports letters A-Z, numbers 0-9, and space. Useful for learning Morse code, encoding messages, and decoding Morse.",
     howToUse: [
@@ -6302,7 +6302,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✂️",
     category: CATEGORIES.dev,
     seoTitle: "Extract Substring Free — Online Tool",
-    seoDesc: "Free extract substring online tool. Extract a substring from text by start and end index. Supports partial extraction. 100% browser-based.",
+    seoDesc: "Free extract substring online tool. Extract a substring from text by start and end index. Supports partial extraction. 100% browser-based. Runs in your browser.",
     seoKeywords: ["extract substring", "substring extraction", "extract text by index", "string slice online"],
     description: "Extract a substring from text by specifying start and end index. Index starts at 0. Leave end index empty to extract to the end. Useful for text processing, data extraction, and string manipulation.",
     howToUse: [
@@ -6330,7 +6330,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔍",
     category: CATEGORIES.dev,
     seoTitle: "Hidden Character Detector Free — Online Tool",
-    seoDesc: "Free hidden character detector online tool. Detect zero-width space, BOM, and other hidden characters in text. 100% browser-based.",
+    seoDesc: "Free hidden character detector online tool. Detect zero-width space, BOM, and other hidden characters in text. 100% browser-based. Runs in your browser.",
     seoKeywords: ["hidden character detector", "detect hidden characters", "zero-width space", "BOM detector"],
     description: "Detect hidden characters in text, such as zero-width space (U+200B), BOM (U+FEFF), ZWNJ (U+200C), ZWJ (U+200D), WJ (U+2060). Useful for debugging text encoding issues, cleaning data, and ensuring text integrity.",
     howToUse: [
@@ -6360,7 +6360,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🗓️",
     category: CATEGORIES.time,
     seoTitle: "Check Leap Years Free — Online Tool",
-    seoDesc: "Free leap year checker online tool. Check if a year is a leap year. Supports multiple years (one per line). 100% browser-based.",
+    seoDesc: "Free leap year checker. Paste years one per line, or a range, and see instantly which ones are leap years and how the rule applies. Runs in your browser.",
     seoKeywords: ["leap year checker", "check leap year", "is leap year", "leap year calculator"],
     description: "Check if one or more years are leap years. A leap year is divisible by 4, but not by 100 (unless also divisible by 400). Useful for date calculations, birthday reminders, and calendar applications.",
     howToUse: [
@@ -6389,7 +6389,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔠",
     category: CATEGORIES.text,
     seoTitle: "Uppercase Text Free — Online Tool",
-    seoDesc: "Free uppercase text online tool. Convert text to uppercase instantly. 100% browser-based.",
+    seoDesc: "Free uppercase converter. Turn any text into capitals instantly, keep or drop the original formatting, then copy or download it. Runs in your browser.",
     seoKeywords: ["uppercase text", "convert to uppercase", "text to uppercase", "uppercase converter"],
     description: "Convert text to uppercase. Useful for formatting text, creating headings, and text processing.",
     howToUse: [
@@ -6415,7 +6415,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎲",
     category: CATEGORIES.text,
     seoTitle: "Randomize Case Free — Online Tool",
-    seoDesc: "Free randomize case online tool. Randomly change text case for each character. 100% browser-based.",
+    seoDesc: "Free randomize case online tool. Randomly change text case for each character. 100% browser-based. Everything runs in your browser — no upload, no signup.",
     seoKeywords: ["randomize case", "random case", "mix case", "text case randomizer"],
     description: "Randomly change text case for each character. Useful for creating visual effects, testing, and fun text transformations.",
     howToUse: [
@@ -6441,7 +6441,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "✂️",
     category: CATEGORIES.text,
     seoTitle: "Truncate Text Free — Online Tool",
-    seoDesc: "Free truncate text online tool. Truncate text to specified length. Adds '...' if truncated. 100% browser-based.",
+    seoDesc: "Free truncate text online tool. Truncate text to specified length. Adds '...' if truncated. 100% browser-based. Free, no signup, runs in your browser.",
     seoKeywords: ["truncate text", "limit text length", "shorten text", "text truncation"],
     description: "Truncate text to specified length. Adds '...' if text exceeds the length. Useful for previewing, limiting display length, and text processing.",
     howToUse: [
@@ -6470,7 +6470,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "Studio",
     category: CATEGORIES.converter,
     seoTitle: "PDF Workbench Free — Edit, Merge, Redact & Sign PDF Online",
-    seoDesc: "Free PDF workbench: reorder, rotate, delete and extract pages, merge PDFs, add Bates numbers, stamp a signature and redact text. No upload.",
+    seoDesc: "Free PDF workbench: reorder, rotate, delete and extract pages, merge PDFs, add Bates numbers, stamp a signature and redact text. No upload. No upload.",
     seoKeywords: [
       "pdf editor online free no upload",
       "reorder pdf pages online free",
@@ -6516,7 +6516,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     badge: "New",
     category: CATEGORIES.converter,
     seoTitle: "PDF Tools Free — Online Tool",
-    seoDesc: "Free pdf tools online tool. Merge, split, compress, convert PDF files online 100% browser-based, no signup required.",
+    seoDesc: "Free pdf tools online tool. Merge, split, compress, convert PDF files online 100% browser-based, no signup required. Runs in your browser — no upload.",
     seoKeywords: ['pdf tools online free', 'free pdf tools tool', 'pdf tools no signup', 'online pdf tools browser', 'Craftisle pdf tools'],
     guideSlug: "pdf-merge",
     external: true,
@@ -6530,7 +6530,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🖥️",
     category: CATEGORIES.dev,
     seoTitle: "cURL to Code Converter Free — Online Tool",
-    seoDesc: "Free cURL to code converter online. Turn curl commands into JavaScript, Python, PHP or Go. 100% browser-based, no upload.",
+    seoDesc: "Free cURL to code converter online. Turn curl commands into JavaScript, Python, PHP or Go. 100% browser-based, no upload. Runs in your browser — no upload.",
     seoKeywords: ["curl to code online free", "curl to fetch online free", "curl to python requests free", "convert curl to code online", "curl converter no signup free", "free curl to code browser", "curl to axios online free", "curl command converter free"],
     description: "Convert a cURL command into ready-to-run code for JavaScript (fetch/axios), Python (requests), PHP (cURL), and Go (net/http).",
     howToUse: [
@@ -6557,7 +6557,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🚫",
     category: CATEGORIES.dev,
     seoTitle: "Gitignore Generator Free — Online Tool",
-    seoDesc: "Free gitignore generator online. Build a .gitignore from templates for Node, Python, Java, macOS, IDE and more. No signup.",
+    seoDesc: "Free gitignore generator online. Build a .gitignore from templates for Node, Python, Java, macOS, IDE and more. No signup. Runs in your browser — no upload.",
     seoKeywords: ["gitignore generator online free", "generate gitignore file online", "gitignore template generator free", "node gitignore generator online", "python gitignore generator free", "gitignore no signup free", "free gitignore generator browser", "custom gitignore online free"],
     description: "Build a .gitignore by mixing ready-made templates (Node, Python, Java, Go, Rust, React/Next, macOS, Windows, Linux, IDE, Logs, Env/Secrets) plus your own custom entries, then copy or download.",
     howToUse: [
@@ -6584,7 +6584,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🌐",
     category: CATEGORIES.dev,
     seoTitle: "HTTP Status Codes List Free — Online Reference",
-    seoDesc: "Free HTTP status codes reference online. Search 1xx-5xx codes with names and meanings. 100% browser-based, no signup.",
+    seoDesc: "Free HTTP status codes reference online. Search 1xx-5xx codes with names and meanings. 100% browser-based, no signup. Runs in your browser — no upload.",
     seoKeywords: ["http status codes list online free", "http status code lookup free", "404 status code meaning free", "http status codes reference online", "http error codes list free", "status code checker online free", "http response codes free tool", "http status code search online"],
     description: "Search a reference of HTTP status codes (1xx-5xx) with their names and plain-English explanations.",
     howToUse: [
@@ -6610,7 +6610,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📏",
     category: CATEGORIES.converter,
     seoTitle: "Unit Converter Free — Online Tool",
-    seoDesc: "Free unit converter online. Convert length, mass, temperature, area, volume, speed and data units. 100% browser-based.",
+    seoDesc: "Free unit converter online. Convert length, mass, temperature, area, volume, speed and data units. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["unit converter online free", "length converter online free", "temperature converter online free", "weight converter online free", "unit conversion no signup free", "free unit converter browser", "metric to imperial converter free", "online unit converter tool free"],
     description: "Convert between units of length, mass, temperature, area, volume, speed, and digital data with instant, precise results.",
     howToUse: [
@@ -6638,7 +6638,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎨",
     category: CATEGORIES.dev,
     seoTitle: "Color Contrast Checker Free — WCAG Online Tool",
-    seoDesc: "Free color contrast checker online. Test text/background contrast against WCAG AA and AAA. 100% browser-based.",
+    seoDesc: "Free color contrast checker online. Test text/background contrast against WCAG AA and AAA. 100% browser-based. Runs entirely in your browser — no upload.",
     seoKeywords: ["color contrast checker online free", "wcag contrast checker free", "accessibility color contrast online", "check contrast ratio online free", "contrast ratio calculator free", "wcag aa checker online free", "color accessibility checker free", "text contrast checker online"],
     description: "Compute the WCAG contrast ratio between text and background colors and see whether they meet AA and AAA thresholds for normal and large text.",
     howToUse: [
@@ -6665,7 +6665,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "％",
     category: CATEGORIES.utility,
     seoTitle: "Percentage Calculator Free — Online Tool",
-    seoDesc: "Free percentage calculator online. Find X% of Y, percentage change, and increase/decrease. 100% browser-based.",
+    seoDesc: "Free percentage calculator online. Find X% of Y, percentage change, and increase/decrease. 100% browser-based. Runs entirely in your browser — no upload.",
     seoKeywords: ["percentage calculator online free", "percent of calculator free", "percentage change calculator online", "percent increase calculator free", "what percent of calculator online", "percentage difference calculator free", "free percentage tool browser", "percent calculator no signup free"],
     description: "Calculate what X% of Y is, what percent X is of Y, percentage change between two values, and increase/decrease by a percentage.",
     howToUse: [
@@ -6692,7 +6692,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🌈",
     category: CATEGORIES.dev,
     seoTitle: "CSS Gradient Generator Free — Online Tool",
-    seoDesc: "Free CSS gradient generator online. Build linear and radial gradients visually and copy the CSS. 100% browser-based.",
+    seoDesc: "Free CSS gradient generator online. Build linear and radial gradients visually and copy the CSS. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["css gradient generator online free", "linear gradient generator free", "radial gradient generator online", "css gradient maker no signup free", "free css gradient tool browser", "gradient css generator online free", "background gradient generator free", "css linear gradient maker online"],
     description: "Visually build CSS linear and radial gradients with custom color stops and angles, preview live, and copy the generated CSS.",
     howToUse: [
@@ -6719,7 +6719,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🌍",
     category: CATEGORIES.time,
     seoTitle: "Timezone Converter Free — Online Tool",
-    seoDesc: "Free timezone converter online. Convert date and time between world timezones with DST. 100% browser-based.",
+    seoDesc: "Free timezone converter online. Convert date and time between world timezones with DST. 100% browser-based. Runs entirely in your browser — no upload.",
     seoKeywords: ["timezone converter online free", "time zone converter free", "convert time between timezones online", "utc to local time converter free", "world time converter online free", "timezone conversion no signup free", "time zone calculator online free", "free timezone converter browser"],
     description: "Convert a date and time from one IANA timezone to another, with correct daylight-saving handling and UTC offset labels.",
     howToUse: [
@@ -6746,7 +6746,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🧪",
     category: CATEGORIES.utility,
     seoTitle: "Fake Data Generator Free — Online Tool",
-    seoDesc: "Free fake data generator online. Create mock names, emails, phones and addresses as JSON or CSV. 100% browser-based.",
+    seoDesc: "Free fake data generator online. Create mock names, emails, phones and addresses as JSON or CSV. 100% browser-based. Runs in your browser — no upload.",
     seoKeywords: ["fake data generator online free", "mock data generator free", "test data generator online free", "fake name generator online", "random user data generator free", "dummy data generator online free", "fake csv generator free", "test data no signup free"],
     description: "Generate realistic-looking mock records — name, email, phone, company, address, date — as JSON, CSV, or plain text for testing and demos.",
     howToUse: [
@@ -6773,7 +6773,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔏",
     category: CATEGORIES.encryption,
     seoTitle: "HMAC Generator Free — Online Tool",
-    seoDesc: "Free HMAC generator online. Compute HMAC-SHA1/256/384/512 in hex or Base64. 100% browser-based, nothing uploaded.",
+    seoDesc: "Free HMAC generator online. Compute HMAC-SHA1/256/384/512 in hex or Base64. 100% browser-based, nothing uploaded. Free, no signup, runs in your browser.",
     seoKeywords: ["hmac generator online free", "hmac sha256 generator free", "hmac sha1 online free", "compute hmac online free", "hmac signature generator free", "hmac sha512 online free", "free hmac tool browser", "hmac calculator online free"],
     description: "Compute HMAC (Hash-based Message Authentication Code) for a message and secret key using SHA-1/256/384/512, output as hex or Base64.",
     howToUse: [
@@ -6800,7 +6800,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🎫",
     category: CATEGORIES.encryption,
     seoTitle: "JWT Generator Free — Online Tool",
-    seoDesc: "Free JWT generator online. Sign JSON Web Tokens with HS256/384/512 in your browser. No signup, nothing uploaded.",
+    seoDesc: "Free JWT generator online. Sign JSON Web Tokens with HS256/384/512 in your browser. No signup, nothing uploaded. Free, no signup, runs in your browser.",
     seoKeywords: ["jwt generator online free", "json web token generator free", "jwt hs256 generator online", "sign jwt online free", "jwt encoder online free", "create jwt token online free", "jwt signing tool no signup free", "free jwt generator browser"],
     description: "Build and sign a JSON Web Token from a custom header and payload using HMAC (HS256/384/512), entirely in your browser.",
     howToUse: [
@@ -6827,7 +6827,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🔢",
     category: CATEGORIES.encryption,
     seoTitle: "TOTP Generator Free — Online OTP Tool",
-    seoDesc: "Free TOTP/HOTP generator online. Compute RFC 6238 one-time codes from a Base32 secret locally. No signup, no upload.",
+    seoDesc: "Free TOTP/HOTP generator online. Compute RFC 6238 one-time codes from a Base32 secret locally. No signup, no upload. Runs in your browser — no upload.",
     seoKeywords: ["totp generator online free", "otp generator online free", "hotp generator free", "authenticator code generator online", "2fa code generator free", "totp calculator online free", "one time password generator free", "free totp tool browser"],
     description: "Compute TOTP (RFC 6238) and HOTP (RFC 4226) one-time passwords from a Base32 secret, with digits, period, and algorithm options.",
     howToUse: [
@@ -6854,7 +6854,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "🖼️",
     category: CATEGORIES.utility,
     seoTitle: "Placeholder Image Generator Free — Online Tool",
-    seoDesc: "Free placeholder image generator online. Create custom-size SVG and PNG placeholders with text. 100% browser-based.",
+    seoDesc: "Free placeholder image generator online. Create custom-size SVG and PNG placeholders with text. 100% browser-based. Free, no signup, runs in your browser.",
     seoKeywords: ["placeholder image generator online free", "placeholder image maker free", "dummy image generator online", "svg placeholder generator free", "placeholder png generator online", "custom placeholder image free", "mockup image generator online free", "free placeholder image tool"],
     description: "Generate placeholder images at any size with custom background color, text color, and label — preview, then download as SVG or PNG.",
     howToUse: [
@@ -6881,7 +6881,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     icon: "📷",
     category: CATEGORIES.utility,
     seoTitle: "QR Code Scanner Free — Online Tool",
-    seoDesc: "Free QR code scanner online. Scan QR codes with your camera or from an image, locally in your browser. No upload.",
+    seoDesc: "Free QR code scanner online. Scan QR codes with your camera or from an image, locally in your browser. No upload. Free, no signup, runs in your browser.",
     seoKeywords: ["qr code scanner online free", "scan qr code online free", "qr reader online free", "scan qr code from image free", "qr code reader no signup free", "online qr scanner browser", "free qr code scanner tool", "qr code decode online free"],
     description: "Scan QR codes using your device camera or by uploading an image. Decoding runs in the browser with the native BarcodeDetector API — no image is uploaded.",
     howToUse: [

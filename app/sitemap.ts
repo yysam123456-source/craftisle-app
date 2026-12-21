@@ -77,6 +77,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 实测 sitemap.xml 里这 3 条 URL 各出现 2 次。故删除。
     { url: `${baseUrl}/about/craftisle-vs-craft-island`, priority: 0.7, changeFreq: "monthly" as const },
     { url: `${baseUrl}/directory`, priority: 0.7, changeFreq: "weekly" as const },
+    // 🔴 2026-12-22：/directory/best/* 此前完全不在 sitemap —— `audit:sitemap-coverage`
+    // 长期挂 1 条红灯：4 个页面合计 165 次真实曝光（46/46/41/32 imp）却只能靠外链被动被发现。
+    // 只收这 4 个「已有真实曝光」的基址，不做全量收：
+    // `/directory/best/[slug]` 的 generateStaticParams 对每个分类会生成 6 个 slug 变体
+    // （cat.name / cat.id / "{Name} Tools" 及各自 -2026 后缀），它们 308 到同一基址，
+    // 无脑全收会把数百条 308 变体灌进 sitemap（正是 GSC「网页会自动重定向」的来源）。
+    { url: `${baseUrl}/directory/best/finance`, priority: 0.6, changeFreq: "weekly" as const },
+    { url: `${baseUrl}/directory/best/data-visualization-on-maps`, priority: 0.6, changeFreq: "weekly" as const },
+    { url: `${baseUrl}/directory/best/design-creativity`, priority: 0.6, changeFreq: "weekly" as const },
+    { url: `${baseUrl}/directory/best/apis-data-and-ml`, priority: 0.6, changeFreq: "weekly" as const },
     // 2026-12-21 GSC 修复：以下两页不进 sitemap。
     //  - /directory/search 是站内搜索结果页，属薄/无限组合页，提交 sitemap 只会
     //    制造「已抓取-尚未编入索引」噪音。

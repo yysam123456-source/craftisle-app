@@ -1,3 +1,10 @@
+
+// 🔴 2026-12-22：本文件 5 个落地页的标题/正文**写死了工具条数**，此前已全部过时
+// （写 image 24 / text 43 / converter 18 / dev 25 / utility 19，实测 toolMeta 为
+//  image 56 / text 54 / converter 44 / dev 59 / utility 65 —— B1–B4 共 +145 条工具后未同步，
+//  用户在 /l/image-tools 上看到的是「24 个图像工具」，与实际相差 32 个）。
+// 已按 2026-12-22 实际计数修正。**今后每加一批工具，必须同步这 5 个数字与对应 intro 段落**；
+// `audit:content-seo` 不覆盖本文件，属人工口径。
 /**
  * T1 落地页数据（主题权威缺口报告 v3.6 的 18 个零曝光种子）
  * ───────────────────────────────────────────────
@@ -846,7 +853,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
   "text-tools": {
     slug: "text-tools",
     site: "craftisle",
-    title: "Text Tools — 43 Free Browser Utilities, No Signup",
+    title: "Text Tools — 54 Free Browser Utilities, No Signup",
     description:
       "Free online text tools: case converter, text diff, word counter, slug generator, ROT13, Unicode lookup. Runs in your browser — no upload, no signup.",
     keywords: ["text tools", "online text tools", "text utilities", "free text tools"],
@@ -899,14 +906,14 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
   "image-tools": {
     slug: "image-tools",
     site: "craftisle",
-    title: "Image Tools — 24 Free Browser Editors, No Upload",
+    title: "Image Tools — 56 Free Browser Editors, No Upload",
     description:
       "Free online image tools: resize, crop, compress, convert, split, adjust opacity, remove watermarks. Runs in your browser — no upload, no signup.",
     keywords: ["image tools", "online image tools", "free image editor", "browser image tools"],
     h1: "Image Tools",
     intro: [
       "Most image work is not design work. It is resizing a screenshot to fit a form, cropping to exact pixel dimensions, compressing a photo until an upload stops rejecting it, or converting a WebP into something an older pipeline accepts. These are one-off jobs, and they are the reason image tools exist as single-purpose pages rather than as one large application.",
-      "Craftisle has 24 image tools that run entirely in your browser. Your files are not uploaded, which is the difference between editing a personal photo on a random website and editing it locally.",
+      "Craftisle has 56 image tools that run entirely in your browser. Your files are not uploaded, which is the difference between editing a personal photo on a random website and editing it locally.",
     ],
     sections: [
       {
@@ -951,7 +958,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
   "converter-tools": {
     slug: "converter-tools",
     site: "craftisle",
-    title: "Online Converters — 18 Free Format Tools, No Signup",
+    title: "Online Converters — 44 Free Format Tools, No Signup",
     description:
       "Free online converters: Base64, Base32, Base58, radix, CSV to JSON, URL encode, image to Base64, byte units. Browser-based, no signup.",
     keywords: ["online converters", "free converters", "format converter", "base64 converter"],
@@ -1003,7 +1010,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
   "dev-tools": {
     slug: "dev-tools",
     site: "craftisle",
-    title: "Developer Tools — 25 Free Online Utilities",
+    title: "Developer Tools — 59 Free Online Utilities",
     description:
       "Free developer tools: regex tester and visualizer, cron builder, SVG editor, Mermaid diagrams, file viewer, HTML editor. No signup, runs in browser.",
     keywords: ["developer tools", "online developer tools", "free dev tools", "web developer utilities"],
@@ -1054,7 +1061,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
   "utility-tools": {
     slug: "utility-tools",
     site: "craftisle",
-    title: "Utility Tools — 19 Free Everyday Helpers, No Signup",
+    title: "Utility Tools — 65 Free Everyday Helpers, No Signup",
     description:
       "Free utility tools: countdown, stopwatch, Pomodoro, spin wheel, counter, scoreboard, Unix timestamp converter. No signup, no install.",
     keywords: ["utility tools", "online utilities", "free online tools", "everyday helper tools"],

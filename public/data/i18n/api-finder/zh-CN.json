@@ -2,7 +2,7 @@
   "lang": "zh-CN",
   "source": "toolMeta[free-ai-api-finder] + /api-finder (English)",
   "title": "Free AI API Finder — 按信用卡要求、协议与模型类型筛选 89 个免费 LLM API",
-  "description": "筛选 89 家免费 AI API 提供商，可按信用卡、手机验证、协议和模型类型过滤；查看公开的速率限制、配额、风险标记与验证日期。",
+  "description": "筛选 89 家免费 AI API 提供商，可按信用卡、手机验证、协议和模型类型过滤；查看公开的速率限制、配额、风险标记与验证日期，在浏览器内运行。",
   "quickAnswer": "Free AI API Finder 是一个可筛选的免费 AI API 提供商及其已公开模型的目录。你可以按是否需要信用卡或手机验证、是否免注册、是否兼容 OpenAI 或 Anthropic 协议、模型类型、视觉能力和上下文长度来筛选，并复制一份起步代码片段。全部操作免费、无需注册、在浏览器内完成——本站是索引，不是服务提供商。我们不签发密钥、不代理请求，也不保证任何配额。",
   "h2": [
     "什么是 Free AI API Finder？（快速解答）",
@@ -48,6 +48,6 @@
   ],
   "disclaimer": "底层数据来自 Awesome Free AI APIs（@RitOnchain，CC BY 4.0），此处中文译文由 Craftisle 人工审校。服务条款与免费额度可能随时变化，使用前请在提供商官网核实。Craftisle 仅提供索引与导航，不签发密钥、不代理请求、不保证任何配额。",
   "reviewedBy": "Craftisle Editorial (human-reviewed)",
-  "reviewedAt": "2026-12-18",
-  "sourceHash": "ccb9262613be583d11eaed742d2bf9c39081f42241c2e0772deabf4fba311964"
+  "reviewedAt": "2026-12-22",
+  "sourceHash": "b7debca56c9ea11bc391aebeb2336a2f715d1df04e37fcee01017c9aca271727"
 }

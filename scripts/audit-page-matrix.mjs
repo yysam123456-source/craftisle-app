@@ -128,6 +128,26 @@ const loadedComps = new Set(loaderIds.map((l) => l.comp.split("/").pop()));
 //   既有孤儿（CreatedGifTool / FileBar / NextStepsPanel…）一并扫出引用关系，
 //   等于顺手改掉孤儿基线。要动基线请单独提工单。
 const NON_TOOL = /^(Tool|TextToolLayout|image-tool-page|image-upload|create-gif-page|find-duplicates-page|MermaidClient|MonacoEditorDynamic|TitleSetter|FreeAiApiFinderStaticIndex)/;
+// 🔴 2026-12-22：孤儿基线显式锁定（此前 P1 = 1 条、16 个组件，长期挂红）。
+// 这 16 个既不是「忘接的现成代码」，也不该接：
+//   A 类 10 个 —— 已被新版取代的旧实现或坏桩：
+//     CreateGifTool（内容是找重复图片，坏桩）、DuplicateTool/ReverseTool/ShuffleTool/
+//     SortTool/UniqueTool/UnwrapTool/WrapTool（均被 List*/String* 新版取代）、
+//     TimestampTool（与 unix-to-date 重复）、image-compare（需 props，是子组件）。
+//     `lib/tools.ts` 2026-09-22 注释已裁定「故意不接，接上就是重复内容页」。
+//   B 类 6 个 —— 页面级共享 UI，被 app/tools/page.tsx、favorites、api-finder、
+//     PdfWorkbenchTool 直接 import，只因放在 components/tools/ 下被当成工具组件：
+//     FileBar、UniversalDrop、NextStepsPanel、SavedToolsList、
+//     FreeAiApiFinderRecentChanges、PdfRedactCanvas。
+// 处理方式不是删除白名单，而是**基线锁定**：命中基线 → INFO（不阻塞）；
+// 出现基线外的新孤儿 → 仍然 P1 报警。这样红灯消失但回归仍能拦住。
+const ORPHAN_BASELINE = new Set([
+  "CreateGifTool", "DuplicateTool", "ReverseTool", "ShuffleTool", "SortTool",
+  "UniqueTool", "UnwrapTool", "WrapTool", "TimestampTool", "image-compare",
+  "FileBar", "UniversalDrop", "NextStepsPanel", "SavedToolsList",
+  "FreeAiApiFinderRecentChanges", "PdfRedactCanvas",
+]);
+
 const orphans = allComps
   .map((f) => f.replace(/\.tsx$/, ""))
   .filter((n) => !loadedComps.has(n) && !NON_TOOL.test(n))
@@ -138,8 +158,15 @@ const orphans = allComps
     }
     return true;
   });
-if (orphans.length) {
-  P1.push(`以下工具组件既未注册 loader、也未被任何静态页引用（"现成代码没接上"）：${orphans.join(", ")}`);
+const newOrphans = orphans.filter((n) => !ORPHAN_BASELINE.has(n));
+const knownOrphans = orphans.filter((n) => ORPHAN_BASELINE.has(n));
+if (newOrphans.length) {
+  P1.push(`新增孤儿组件（不在 2026-12-22 锁定的 16 个基线内，需接上或说明）：${newOrphans.join(", ")}`);
+}
+if (knownOrphans.length) {
+  INFO.push(
+    `孤儿基线 ${knownOrphans.length}/16（已裁定不接：旧版重复实现/坏桩/需 props 子组件/页面级共享 UI）：${knownOrphans.join(", ")}`
+  );
 }
 
 // ── E. relatedTools 指向不存在的 id（渲染层会过滤，不产生死链，故 P1） ──────
