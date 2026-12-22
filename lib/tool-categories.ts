@@ -18,6 +18,7 @@ export const CATEGORIES = {
   time: "Time Tools",
   network: "Network Tools",
   image: "Image",
+  device: "Device & Display",
   utility: "Utilities",
   other: "Other",
 } as const;

@@ -410,6 +410,14 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B11: device and display testers ----
+  "device-information": () => import("@/components/tools/DeviceInformationTool"),
+  "screen-size-ppi-calculator": () => import("@/components/tools/ScreenPpiCalculatorTool"),
+  "refresh-rate-test": () => import("@/components/tools/RefreshRateTestTool"),
+  "mouse-tester": () => import("@/components/tools/MouseTesterTool"),
+  "multitouch-test": () => import("@/components/tools/MultitouchTestTool"),
+  "online-ruler": () => import("@/components/tools/OnlineRulerTool"),
+  "gamepad-tester": () => import("@/components/tools/GamepadTesterTool"),
   // ---- B5 batch 12: JSON query, patch, redaction and schema ----
   "jsonpath-tester": () => import("@/components/tools/JsonpathTesterTool"),
   "json-patch-applier": () => import("@/components/tools/JsonPatchApplierTool"),

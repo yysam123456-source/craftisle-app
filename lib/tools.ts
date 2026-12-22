@@ -2052,6 +2052,231 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B11: device and display testers ----
+  "device-information": {
+    title: "Device Information",
+    desc: "Everything this browser exposes about the device.",
+    icon: "🖥️",
+    category: CATEGORIES.device,
+    seoTitle: "Device Information — Screen, CPU, GPU",
+    seoDesc: "See what your browser exposes about this device: screen size and pixel ratio, CPU threads, memory, touch points and GPU strings, read locally in your browser.",
+    seoKeywords: ["device information", "what is my screen resolution", "browser device info", "check my gpu", "screen pixel ratio"],
+    description:
+      "Every page can read a fixed list of facts about the machine it runs on, and this page prints that list without hiding the boring parts. Screen size, available area, device pixel ratio and the live viewport are separated, because the three disagree constantly and mixing them up is why a layout looks wrong on someone else's laptop." +
+      "System rows come straight from <code>navigator</code>: platform, CPU threads, device memory, touch points, languages and time zone. Memory is rounded by the browser to a power of two for privacy, and a value is missing entirely in Safari and Firefox — that is reported as not exposed rather than estimated, because a guessed number is worse than a blank." +
+      "The graphics block asks WebGL for its vendor and renderer strings. Chromium usually answers, Safari masks the renderer, and a hardened browser blocks the canvas entirely; each of those outcomes is shown as what it is, which makes the page useful for checking whether WebGL is actually available.",
+    howToUse: [
+      { heading: "Read the groups", text: "Display, system, preferences, network and graphics, each on its own card." },
+      { heading: "Refresh after a change", text: "Rotate the device, plug in a mouse or switch theme and press Refresh." },
+      { heading: "Check the viewport", text: "Resize the window to see the live CSS pixel size update." },
+      { heading: "Copy the report", text: "Copy all pastes a plain-text version into a bug report." },
+    ],
+    useCases: [
+      { title: "Bug reports", text: "Attach the exact screen and browser facts instead of describing them." },
+      { title: "Support triage", text: "Check whether a user's pixel ratio explains a blurry canvas." },
+      { title: "WebGL checks", text: "See whether the GPU is exposed, masked or blocked." },
+    ],
+    faq: [
+      { q: "Why is device memory missing?", a: "Safari and Firefox do not expose it. Chromium rounds the real value down to a power of two." },
+      { q: "Why does the screen size differ from my resolution?", a: "CSS pixels are not device pixels. Multiply by the device pixel ratio to compare with the panel's native resolution." },
+      { q: "Is anything sent to a server?", a: "No. Every value is read in this tab and only copied when you press Copy." },
+      { q: "Why is the WebGL renderer masked?", a: "Safari removes it to reduce fingerprinting. A browser with canvas protection blocks the call entirely." },
+      { q: "Can it identify my exact device model?", a: "No. The browser deliberately hides the model; the user agent string is the only hint and it is coarse." },
+    ],
+    relatedTools: ["screen-size-ppi-calculator", "refresh-rate-test", "multitouch-test", "user-agent"],
+  },
+  "screen-size-ppi-calculator": {
+    title: "Screen Size & PPI Calculator",
+    desc: "PPI, dot pitch and physical size from a resolution.",
+    icon: "📐",
+    category: CATEGORIES.device,
+    seoTitle: "PPI Calculator — Screen Size & Dot Pitch",
+    seoDesc: "Calculate pixels per inch, dot pitch and the physical width and height of any screen from its resolution and diagonal, plus the aspect ratio, in your browser.",
+    seoKeywords: ["ppi calculator", "pixels per inch", "screen size calculator", "dot pitch", "monitor dimensions"],
+    description:
+      "PPI is the diagonal in pixels divided by the diagonal in inches, and almost every other number about a screen follows from it. This page computes the pixel diagonal, divides by the size you type, and then derives the physical width and height, the distance between pixel centres and the total pixel count." +
+      "The dot pitch matters as much as the PPI when you are choosing a monitor. A 27-inch 1080p panel and a 27-inch 4K panel differ by a factor of two in PPI, which is the difference between visible pixel edges and text that looks like print — and the calculator prints both numbers side by side instead of asking you to trust a rule of thumb." +
+      "Aspect ratio is reduced to the smallest integers so 1920×1200 reports 8:5 rather than 1.6:1, and the resolution of this screen can be filled in with one click. The diagonal still has to be typed, because no browser will tell a page how big the panel is.",
+    howToUse: [
+      { heading: "Enter the resolution", text: "Native pixels, not the CSS size of the window." },
+      { heading: "Enter the diagonal", text: "In inches, as printed on the box or spec sheet." },
+      { heading: "Read the metrics", text: "PPI, dot pitch, physical size, aspect ratio and megapixels." },
+      { heading: "Try a preset", text: "Six common panels fill all three fields at once." },
+    ],
+    useCases: [
+      { title: "Monitor shopping", text: "Compare a 27-inch 1440p against a 32-inch 4K panel." },
+      { title: "Retina decisions", text: "Check whether a display needs 2× assets at arm's length." },
+      { title: "Print sizing", text: "Work out how large an image appears on a given screen." },
+    ],
+    faq: [
+      { q: "What PPI counts as Retina?", a: "There is no fixed number; it depends on viewing distance. Above 200 PPI individual pixels are hard to see at laptop distance." },
+      { q: "What is dot pitch?", a: "The distance between pixel centres, i.e. 25.4 mm divided by the PPI. Smaller is finer." },
+      { q: "Why does the physical size not match my ruler?", a: "The diagonal you typed may be rounded in the marketing spec, and panels are sometimes slightly larger or smaller than the nominal class." },
+      { q: "Does it work for phones?", a: "Yes, if you know the native resolution and the diagonal. Use the device information page to read the resolution." },
+      { q: "Is anything uploaded?", a: "No, the arithmetic runs in this tab." },
+    ],
+    relatedTools: ["device-information", "online-ruler", "aspect-ratio-calculator", "refresh-rate-test"],
+  },
+  "refresh-rate-test": {
+    title: "Refresh Rate Test",
+    desc: "Measure the real refresh rate and frame stability.",
+    icon: "🔁",
+    category: CATEGORIES.device,
+    seoTitle: "Refresh Rate Test — 60/120/144 Hz",
+    seoDesc: "Measure this display's refresh rate from animation frame timings: median fps, jitter, dropped frames and a frame-time histogram, measured live in your browser.",
+    seoKeywords: ["refresh rate test", "hz test", "monitor refresh rate", "frame time", "144hz test"],
+    description:
+      "The browser draws animation frames on the display's refresh cycle, so the gap between two frames is the refresh interval. This page collects a few hundred of those gaps and reports the median rate rather than the average, because one stalled frame should not turn a 144 Hz panel into 120 Hz." +
+      "The histogram is the part that catches what a single number hides. A clean panel puts almost every frame in one bucket; a compositor that misses every other frame leaves a second pile at double the interval, and a background tab produces a long tail that has nothing to do with the hardware." +
+      "Jitter and the dropped-frame count come from the same sample. A median of 16.7 ms with a jitter under half a millisecond is a healthy 60 Hz display; a median of 16.7 ms with a jitter of 4 ms means frames are arriving unevenly, which is what stutter looks like before you can name it.",
+    howToUse: [
+      { heading: "Start the test", text: "Keep the tab in front; a hidden tab stops drawing frames." },
+      { heading: "Wait for the sample", text: "240 frames is four seconds at 60 Hz, under two at 144 Hz." },
+      { heading: "Read the tier", text: "The badge names the closest standard rate within five percent." },
+      { heading: "Check the histogram", text: "One tall bucket is healthy; two piles mean frames are being missed." },
+    ],
+    useCases: [
+      { title: "New monitor check", text: "Confirm the panel really runs at 144 Hz and not 60." },
+      { title: "Cable and port limits", text: "A 4K display on an old cable often drops to 30 Hz." },
+      { title: "Stutter diagnosis", text: "Compare jitter before and after closing background apps." },
+    ],
+    faq: [
+      { q: "Why did I get 60 Hz on a 144 Hz monitor?", a: "Browsers cap animations to the compositor's rate, and the OS setting may still be 60 Hz. Check the display settings first, then retest." },
+      { q: "Why is my result slightly under the nominal rate?", a: "Frame intervals are rounded to the timer's resolution, so 144 Hz often reads as 143–144. Anything inside five percent is a match." },
+      { q: "Does a second monitor matter?", a: "Yes. When a window spans displays with different rates, the compositor often settles on the slower one." },
+      { q: "Does power saving change the result?", a: "Laptop battery mode can lower the refresh rate. Repeat the test plugged in." },
+      { q: "Is the test affected by page load?", a: "Only if frames are still being laid out. Wait for the page to settle, then start." },
+    ],
+    relatedTools: ["device-information", "screen-size-ppi-calculator", "mouse-tester", "screen-recorder"],
+  },
+  "mouse-tester": {
+    title: "Mouse Tester",
+    desc: "Buttons, wheel, double-click and report rate.",
+    icon: "🖱️",
+    category: CATEGORIES.device,
+    seoTitle: "Mouse Tester — Buttons, Wheel & Polling",
+    seoDesc: "Test a mouse in the browser: every button, wheel deltas, double clicks and the report rate measured from movement event intervals, all measured in your browser.",
+    seoKeywords: ["mouse tester", "mouse button test", "double click test", "mouse polling rate", "scroll wheel test"],
+    description:
+      "A failing mouse usually fails in one specific way: a button that needs two presses, a wheel that scrolls backwards, or a double click that fires on a single press. Each of those has its own counter here, so the diagnosis is a number rather than a feeling." +
+      "The report rate is measured from the interval between <code>mousemove</code> events while the pointer is inside the test area. That is the rate the browser delivers, not the rate printed on the box, which is why a wireless mouse in power-saving mode shows a much lower number than its specification." +
+      "Wheel deltas separate vertical and horizontal totals because trackpads emit horizontal deltas that mice never do. A notched wheel typically reports steps near 100, while a trackpad reports a stream of small values — the totals make that difference visible in one line.",
+    howToUse: [
+      { heading: "Move into the box", text: "Position and held buttons update live." },
+      { heading: "Click each button", text: "Left, right and middle have separate counters; back and forward are shown as held." },
+      { heading: "Scroll", text: "The wheel card totals vertical and horizontal deltas." },
+      { heading: "Measure the rate", text: "Start, move steadily for two seconds, then finish." },
+    ],
+    useCases: [
+      { title: "Double-click faults", text: "One physical press producing two counts is a worn switch." },
+      { title: "Wireless latency", text: "Compare the measured rate against the spec." },
+      { title: "Scroll direction", text: "Check whether the wheel reports the direction you expect." },
+    ],
+    faq: [
+      { q: "Why is my 1000 Hz mouse showing 125 Hz?", a: "Browsers coalesce movement events and align them with the display refresh. Close other tabs and retest; the measured rate is a floor, not a fault." },
+      { q: "Why does a middle click open a scroll cursor?", a: "The page prevents the default action inside the test area, but some browsers still start autoscroll on the document." },
+      { q: "Do side buttons register?", a: "Buttons 3 and 4 are shown while held. Many browsers map them to back and forward, so they may navigate — stay in the test area." },
+      { q: "Is a double click counted as two clicks?", a: "Yes, both the click counters and the double-click counter increase." },
+      { q: "Does the test work on a trackpad?", a: "Clicks and movement do. A trackpad has no wheel steps, so the wheel totals look different." },
+    ],
+    relatedTools: ["multitouch-test", "refresh-rate-test", "device-information", "keyboard"],
+  },
+  "multitouch-test": {
+    title: "Multitouch Test",
+    desc: "Draw every finger the screen reports at once.",
+    icon: "👆",
+    category: CATEGORIES.device,
+    seoTitle: "Multitouch Test — Touch Points Online",
+    seoDesc: "Test the touchscreen in the browser: draw every active finger, count simultaneous contacts and measure the closest pair, all drawn live in your browser.",
+    seoKeywords: ["multitouch test", "touch screen test", "touch points test", "multi touch online", "digitizer test"],
+    description:
+      "A touchscreen that drops the third finger is hard to prove by feel, so this page draws every contact the browser reports and keeps the highest count it has seen. The number that matters is the maximum, not the current one, because fingers lift faster than anyone can read a label." +
+      "Touch points are captured with <code>touch-action: none</code>, which stops the page from scrolling or zooming mid-test. Without that, the browser steals the gesture after the first finger and the contact list collapses to one — the classic reason a multitouch test looks broken." +
+      "The spread and closest-pair readouts make ghost touches visible. If two points appear near each other while one finger is down, or a contact stays after the finger lifts, the digitiser is reporting noise and that is worth knowing before blaming an app.",
+    howToUse: [
+      { heading: "Touch with one finger", text: "A numbered dot follows the contact." },
+      { heading: "Add fingers", text: "Each contact gets its own colour and number." },
+      { heading: "Watch the maximum", text: "The highest simultaneous count stays on screen." },
+      { heading: "Reset", text: "Clears the points and the recorded maximum." },
+    ],
+    useCases: [
+      { title: "Digitizer checks", text: "Confirm how many fingers a laptop touchscreen reports." },
+      { title: "Ghost touch hunting", text: "Spot contacts that appear without a finger." },
+      { title: "Game testing", text: "Check that four-finger input is delivered at all." },
+    ],
+    faq: [
+      { q: "Why does only one dot appear?", a: "The gesture is being taken by the page or the OS. This test disables touch actions; also check that browser zoom gestures are off." },
+      { q: "How many points should a phone report?", a: "Usually five to ten, limited by the digitiser. The page shows what the hardware actually delivers." },
+      { q: "Does it work with a stylus?", a: "A stylus is usually reported as one contact, plus palm rejection events the browser may hide." },
+      { q: "Why does a desktop mouse not draw anything?", a: "Only touch events are read. Use the mouse tester for pointer input." },
+      { q: "Is anything uploaded?", a: "No, contacts are only drawn in this tab." },
+    ],
+    relatedTools: ["mouse-tester", "device-information", "online-ruler", "refresh-rate-test"],
+  },
+  "online-ruler": {
+    title: "Online Ruler",
+    desc: "A real-size ruler, calibrated to your screen.",
+    icon: "📏",
+    category: CATEGORIES.device,
+    seoTitle: "Online Ruler — Real Size cm and inch",
+    seoDesc: "Measure real objects with an on-screen ruler calibrated against a bank card: centimetres or inches, millimetre ticks, all calibrated quickly in your browser.",
+    seoKeywords: ["online ruler", "real size ruler", "cm ruler online", "screen ruler", "measure on screen"],
+    description:
+      "A browser reports CSS pixels at a nominal 96 per inch, which is close to wrong on almost every modern screen. This ruler therefore ships with a calibration step: hold a bank card, 85.6 mm wide, against the outline and slide until they match, and every tick afterwards is real millimetres." +
+      "Calibration is stored as pixels per millimetre and used for both scales, so switching between centimetres and inches does not lose the setting. The tick spacing follows from that number, with a longer line every half unit and a numbered line every whole unit." +
+      "Zoom is the one thing that breaks the result, and the page says so instead of pretending otherwise. Page zoom changes the size of a CSS pixel, so a ruler calibrated at 100% reads long at 150% — set the zoom back and recalibrate rather than trusting the old number.",
+    howToUse: [
+      { heading: "Open the calibration", text: "Press Calibrate first to show the card outline and slider." },
+      { heading: "Match a real card", text: "Adjust until the outline is exactly 85.6 mm on your screen." },
+      { heading: "Pick a unit", text: "Centimetres or inches; both use the same calibration." },
+      { heading: "Measure", text: "Place the object against the edge and read the numbered ticks." },
+    ],
+    useCases: [
+      { title: "Quick measurements", text: "Size a part or a package without hunting for a tape measure." },
+      { title: "Screen size checks", text: "Verify a monitor's physical width against its spec." },
+      { title: "Craft and print", text: "Check a margin before committing to a print run." },
+    ],
+    faq: [
+      { q: "Why is the ruler wrong before calibration?", a: "It falls back to CSS pixels, which assume 96 per inch. Real panels rarely match that." },
+      { q: "Can I calibrate with something else?", a: "Yes. Type its real width in millimetres and adjust the slider until the outline matches it." },
+      { q: "Does zoom break the calibration?", a: "Yes, page zoom changes the CSS pixel. Return to 100% and recalibrate." },
+      { q: "Does it work on a phone?", a: "Yes, but a phone's pixel ratio makes the default even further off, so calibrate first." },
+      { q: "Is the calibration saved?", a: "Only while the page is open. It is not uploaded or stored between visits." },
+    ],
+    relatedTools: ["screen-size-ppi-calculator", "device-information", "multitouch-test", "aspect-ratio-calculator"],
+  },
+  "gamepad-tester": {
+    title: "Gamepad Tester",
+    desc: "Buttons, sticks and drift for any controller.",
+    icon: "🎮",
+    category: CATEGORIES.device,
+    seoTitle: "Gamepad Tester — Buttons & Stick Drift",
+    seoDesc: "Test a controller in the browser: every button, analog values, stick axes and resting drift, read live from the Gamepad API, all read live in your browser.",
+    seoKeywords: ["gamepad tester", "controller test", "stick drift test", "joystick test online", "xbox controller test"],
+    description:
+      "Browsers expose controllers through the Gamepad API, which reports buttons, analog values and axes a few dozen times a second. This page polls that snapshot and lays it out so a faulty button or a drifting stick is visible immediately: press something and the matching tile lights up." +
+      "Stick drift is the fault people notice last and hate most. An axis that rests at 0.30 when nothing is touching it is a worn potentiometer, and the page reports any axis above the 0.08 deadzone with its value, so a mild drift is caught before it starts moving the camera on its own." +
+      "The controller only appears after it sends an input. That is a browser rule, not a bug in the page, so the empty state asks for a button press and names the two usual causes: a sleeping controller, or a page that does not have focus.",
+    howToUse: [
+      { heading: "Press a button", text: "The controller appears once the browser sees an input." },
+      { heading: "Test every button", text: "Pressed tiles highlight; analog triggers show their value." },
+      { heading: "Move the sticks", text: "Each axis has a bar with the zero line marked." },
+      { heading: "Let go and read drift", text: "Any axis still off centre is listed with its resting value." },
+    ],
+    useCases: [
+      { title: "Second-hand purchases", text: "Check buttons and stick drift before paying." },
+      { title: "Drift diagnosis", text: "Put a number on the drift you feel in game." },
+      { title: "Web game setup", text: "Confirm the browser sees the mapping your game expects." },
+    ],
+    faq: [
+      { q: "Why is my controller not detected?", a: "Press a button on it and click this page first. Browsers only expose a gamepad after an input event and only to a focused page." },
+      { q: "Which controllers work?", a: "Anything the OS exposes as a standard gamepad: Xbox, PlayStation, Switch Pro and most USB pads." },
+      { q: "What counts as stick drift?", a: "An axis resting above 0.08 with nothing touching the stick. Values up to about 0.05 are normal sensor noise." },
+      { q: "Why do the button names not match my pad?", a: "Labels follow the standard mapping: A, B, X, Y positions map to Cross, Circle, Square, Triangle on a PlayStation pad." },
+      { q: "Does vibration work here?", a: "No, the page only reads state; rumble needs a game to request it." },
+    ],
+    relatedTools: ["mouse-tester", "keyboard", "refresh-rate-test", "device-information"],
+  },
   // ---- B5 batch 12: JSON query, patch, redaction and schema ----
   "jsonpath-tester": {
     title: "JSONPath Tester",
