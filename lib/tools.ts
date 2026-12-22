@@ -2052,6 +2052,39 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 8: SSH key generation ----
+  "ssh-key-generator": {
+    title: "SSH Key Generator",
+    desc: "Generate an Ed25519, ECDSA or RSA key pair in the browser.",
+    icon: "🔑",
+    category: CATEGORIES.encryption,
+    seoTitle: "SSH Key Generator — Free Online",
+    seoDesc: "Generate an SSH key pair in the browser — Ed25519, ECDSA P-256 or RSA 2048 — with an authorized_keys line and a fingerprint. Runs in your browser, no upload.",
+    seoKeywords: ["ssh key generator", "ed25519 key pair", "authorized_keys line", "ssh-keygen equivalent", "openssh private key", "ssh fingerprint"],
+    description:
+      "<p>Pick a key type, add the comment you want on the public line, and get back the two halves: the <code>authorized_keys</code> line and an <code>openssh-key-v1</code> private key file. Both come out of the browser’s own crypto, so the private half is generated where it will live and never crosses the network.</p>" +
+      "<p>Ed25519 is the default because it is small, fast and has no parameter choices to get wrong. ECDSA P-256 covers hosts that predate Ed25519 support, and RSA 2048 exists for the older appliances and CI images that still refuse anything else — it is the slowest of the three to generate and the least pleasant to type.</p>" +
+      "<p>The private key is written unencrypted, because encrypting it needs a passphrase at generation time and a KDF this page does not implement. Set one afterwards with <code>ssh-keygen -p -f id_ed25519</code>, keep the file at mode 600, and treat it like the credential it is: the fingerprint shown is the same SHA-256 value <code>ssh-keygen -l</code> prints, so you can compare the two.</p>",
+    howToUse: [
+      { heading: "Choose a type", text: "Ed25519 unless the target host or CI image is old." },
+      { heading: "Add a comment", text: "user@host or a machine name makes keys tellable apart later." },
+      { heading: "Download the private key", text: "Move it to ~/.ssh, chmod 600, and set a passphrase." },
+      { heading: "Install the public line", text: "Append it to ~/.ssh/authorized_keys or paste it into your Git host." },
+    ],
+    useCases: [
+      { title: "New server access", text: "Create the pair on the machine you will use, then install the public half." },
+      { title: "CI deploy keys", text: "One key per repository, commented so revocation is obvious." },
+      { title: "Throwaway test rigs", text: "Generate a pair for a container you will delete." },
+    ],
+    faq: [
+      { q: "Why is the private key not passphrase protected?", a: "Encrypting it needs a KDF at generation time; run ssh-keygen -p on the downloaded file to add one." },
+      { q: "Which type should I use?", a: "Ed25519. Choose RSA 2048 only when a host or tool refuses newer types." },
+      { q: "Does the fingerprint match ssh-keygen?", a: "Yes: it is SHA-256 over the public blob, base64 without padding, exactly as ssh-keygen -l prints it." },
+      { q: "Is the key sent anywhere?", a: "No. The pair is generated and exported inside the page." },
+      { q: "Can I reuse this key for two servers?", a: "You can, but separate keys limit the damage when one is copied off a box." },
+    ],
+    relatedTools: ["ssh-public-key-fingerprint", "csr-generator", "certificate-public-key-parser", "x509-certificate-chain-analyzer"],
+  },
   // ---- B7 batch 7: netlog and CSR ----
   "chrome-netlog-viewer": {
     title: "Chrome Netlog Viewer",
