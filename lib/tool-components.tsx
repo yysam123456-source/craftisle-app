@@ -410,6 +410,9 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B7 network (batch 7): netlog and CSR ----
+  "chrome-netlog-viewer": () => import("@/components/tools/ChromeNetlogViewerTool"),
+  "csr-generator": () => import("@/components/tools/CsrGeneratorTool"),
   // ---- B7 network (batch 6): MAC family ----
   "mac-address-lookup": () => import("@/components/tools/MacAddressLookupTool"),
   "mac-address-vendor-lookup": () => import("@/components/tools/MacAddressVendorLookupTool"),

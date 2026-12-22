@@ -2052,6 +2052,70 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 7: netlog and CSR ----
+  "chrome-netlog-viewer": {
+    title: "Chrome Netlog Viewer",
+    desc: "Summarise a net-export log: hosts, failures, error codes.",
+    icon: "🗂️",
+    category: CATEGORIES.network,
+    seoTitle: "Chrome Netlog Viewer — Free Online",
+    seoDesc: "Read a Chrome net-export log and see which hosts were contacted, which requests failed, the error codes and the event mix. Runs in your browser, no upload.",
+    seoKeywords: ["chrome netlog viewer", "net-export log", "chrome net internals", "net_error code", "network log analysis", "connection troubleshooting log"],
+    description:
+      "<p>A Chrome net-export log is a JSON file with a <code>constants</code> block that maps event names to numbers and an <code>events</code> array that refers to those numbers. This tool inverts that map first, then answers the questions a support ticket actually asks: which hosts were contacted, which requests failed, with what error, and what the log was mostly made of.</p>" +
+      "<p>Requests are matched by source id, so a redirect shows as one row per hop rather than one confusing row. Failures are grouped by <code>net_error</code> code with a sample URL each, which is the difference between “the site is down” and “DNS resolution failed for one host”.</p>" +
+      "<p>Byte-level detail — sockets, QUIC sessions, proxy steps — is counted in the event mix but not expanded, because the raw log is usually hundreds of megabytes and the payload view belongs in Chrome’s own viewer.</p>",
+    howToUse: [
+      { heading: "Capture the log", text: "Open chrome://net-export, choose a capture mode, and reproduce the problem." },
+      { heading: "Paste the JSON", text: "Leave raw bytes off unless you need payloads." },
+      { heading: "Read the hosts table", text: "Requests and failures per host, busiest first." },
+      { heading: "Read the error groups", text: "One line per net_error code with a sample URL." },
+    ],
+    useCases: [
+      { title: "Support triage", text: "Turn a user’s netlog into a sentence you can act on." },
+      { title: "Proxy and DNS faults", text: "Separate resolution failures from server errors." },
+      { title: "Capture sanity check", text: "See whether the log even contains the request you meant." },
+    ],
+    faq: [
+      { q: "Why does it say no URL_REQUEST events?", a: "The capture was started with a reduced event set, or the log was cut short before the request happened." },
+      { q: "What does net::-105 mean?", a: "Chrome’s NAME_NOT_RESOLVED: the host name could not be resolved to an address." },
+      { q: "Can it read HAR files?", a: "No, that is a different format with its own tool here; convert or capture as HAR if you have the choice." },
+      { q: "Is the log uploaded?", a: "No, it is parsed in the page; netlogs often contain internal hostnames, so that matters." },
+    ],
+    relatedTools: ["har-analyzer", "har-compare", "http-cache-header-analyzer", "dns-zone-file-parser"],
+  },
+  "csr-generator": {
+    title: "CSR Generator",
+    desc: "Build a PKCS#10 request and its key pair in the browser.",
+    icon: "🪪",
+    category: CATEGORIES.encryption,
+    seoTitle: "CSR Generator — Free Online",
+    seoDesc: "Generate a PKCS#10 certificate request and its key pair in the browser, with subject fields, SANs and a PEM key. Runs in your browser, never on a server.",
+    seoKeywords: ["csr generator", "certificate signing request", "pkcs#10", "generate csr online", "subject alternative name", "ecdsa csr"],
+    description:
+      "<p>Fill in the subject, list the names the certificate should cover, pick a key type, and get back a signed PKCS#10 request plus the matching private key in PKCS#8 PEM. Both are produced by your browser’s own crypto implementation, so the key is never transmitted and no server ever holds a copy.</p>" +
+      "<p>The request is signed with the key it carries, which is the first thing a CA checks: a request whose signature does not verify is rejected before anyone looks at the subject. The subject alternative names go into the <code>extensionRequest</code> attribute, which is where CAs read them from — DNS names and IP addresses only, since that is what a web certificate can hold.</p>" +
+      "<p>ECDSA P-256 gives a small, fast key that modern CAs accept; RSA 2048 exists for the older appliances and load balancers that still insist on it. Download the private key before you close the tab: it cannot be recovered, and a CSR without its key is useless.</p>",
+    howToUse: [
+      { heading: "Fill the subject", text: "Common name is required; the rest is optional and must match your organisation’s records." },
+      { heading: "List the SANs", text: "Every name the certificate should cover, including the common name." },
+      { heading: "Pick a key type", text: "ECDSA P-256 unless an appliance demands RSA." },
+      { heading: "Download both parts", text: "Send the CSR to the CA, keep the key on the server." },
+    ],
+    useCases: [
+      { title: "Certificate renewal", text: "Produce the request for a CA without a shell on the box." },
+      { title: "Multi-name certificates", text: "Add SANs for every hostname the service answers on." },
+      { title: "Test fixtures", text: "Generate a throwaway request for a TLS test rig." },
+    ],
+    faq: [
+      { q: "Where is the private key generated?", a: "In the page, by Web Crypto; it is exported to PEM for you and never sent anywhere." },
+      { q: "Do I have to include the common name in the SANs?", a: "Yes in practice: browsers ignore the common name and read only the SAN list." },
+      { q: "Why does my CA reject the request?", a: "Usually a subject field that does not match its records, or a name it will not issue for; the signature itself is verified here first." },
+      { q: "Can I use my own existing key?", a: "No. This tool generates the pair so that it can sign the request; pasting a key would defeat the point." },
+      { q: "Is a CSR a certificate?", a: "No. It is a signed request; the CA issues the certificate in return." },
+    ],
+    relatedTools: ["certificate-public-key-parser", "x509-certificate-chain-analyzer", "ssh-public-key-fingerprint", "http-cache-header-analyzer"],
+  },
   // ---- B7 batch 6: MAC address family ----
   "mac-address-lookup": {
     title: "MAC Address Lookup",

@@ -147,7 +147,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 358 → 362. B7 批次 6·MAC 地址族 4 条（地址读取 / OUI 厂商查询 / 注册块查询 /
 //             MAC↔IPv6 link-local）。厂商表逐条对权威查询服务核验后重建（95 条 MA-L + 2 条本地管理前缀），
 //             块类型改由前缀长度推导（24/28/36 位 → MA-L/MA-M/MA-S）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 362);
+// 2026-12-22: 362 → 364. B7 批次 7·Chrome netlog 摘要 / CSR 生成（Web Crypto + DER 写入器，ASN.1 由 openssl 与 node crypto 双向核验）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 364);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
