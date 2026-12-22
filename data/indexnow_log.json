@@ -858,5 +858,130 @@
     "url": "https://craftisle.com/blog/review/vercel",
     "submitted_at": "2026-12-21T12:55:42.225Z",
     "status": 200
+  },
+  {
+    "url": "https://craftisle.com/api-finder",
+    "submitted_at": "2026-12-22T12:39:01.205Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/changedetection-io",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/cloudflare",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/fly-io",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/ghost",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/github",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/gitlab",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/home-assistant",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/jsonplaceholder",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/n8n",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/neon",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/netlify",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/nextcloud",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/openweathermap",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/pi-hole",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/plausible-analytics",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/pok-api",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/railway",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/render",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/rest-countries",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/stirling-pdf",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/supabase",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/unsplash",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/uptime-kuma",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
+  },
+  {
+    "url": "https://craftisle.com/blog/review/vercel",
+    "submitted_at": "2026-12-22T12:39:01.206Z",
+    "status": 200
   }
 ]
