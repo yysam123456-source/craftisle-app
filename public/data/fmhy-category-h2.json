@@ -19,14 +19,14 @@
       "name": "Mobile",
       "description": "Mobile resources",
       "icon": "📦",
-      "count": 1158
+      "count": 1161
     },
     {
       "id": "Misc",
       "name": "Misc",
       "description": "Misc resources",
       "icon": "📦",
-      "count": 9342
+      "count": 9344
     },
     {
       "id": "Downloading",
@@ -47,14 +47,14 @@
       "name": "Gaming",
       "description": "Gaming resources",
       "icon": "📦",
-      "count": 1979
+      "count": 1977
     },
     {
       "id": "Linux",
       "name": "Linux",
       "description": "Linux resources",
       "icon": "📦",
-      "count": 716
+      "count": 714
     },
     {
       "id": "Storage",

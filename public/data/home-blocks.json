@@ -1,13 +1,26 @@
 {
-  "lastUpdated": "2026-12-21T23:53:49.585Z",
-  "totalResources": 19590,
+  "lastUpdated": "2026-12-22T22:36:16.607Z",
+  "totalResources": 19591,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/21/2026)",
+      "subtitle": "Top tools by GitHub stars (12/22/2026)",
       "type": "resource-list",
       "resources": [
+        {
+          "id": "ph-1367462",
+          "name": "Inflow AI",
+          "description": "Bring AI to every text field for context aware output",
+          "url": "https://www.producthunt.com/r/VBQVGKCTMHSFBN?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
         {
           "id": "ph-1355591",
           "name": "Agentcall",
@@ -91,19 +104,6 @@
           "name": "Kilo Desktop",
           "description": "Run coding agents side by side in one window",
           "url": "https://www.producthunt.com/r/CSKUZKRD7DA4VC?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "ph-1329592",
-          "name": "Hub",
-          "description": "Run 100 Claude Code or Codex sessions like 5",
-          "url": "https://www.producthunt.com/r/SKCIVKZDKR5QGT?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,

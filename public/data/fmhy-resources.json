@@ -93315,7 +93315,8 @@
           "url": "https://github.com/pranshuparmar/witr",
           "description": "Process Tracing / Debugging",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pranshuparmar/witr"
+          "githubUrl": "https://github.com/pranshuparmar/witr",
+          "githubStars": 23726
         },
         {
           "id": "misc-14618",
@@ -93326,7 +93327,8 @@
           "url": "https://nyrna.merritt.codes",
           "description": "Suspend Apps / Games / [GitHub](https://github.com/Merrit/nyrna)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Merrit/nyrna"
+          "githubUrl": "https://github.com/Merrit/nyrna",
+          "githubStars": 1319
         },
         {
           "id": "misc-14619",
@@ -93347,7 +93349,8 @@
           "url": "https://github.com/zodiacon/TotalRegistry",
           "description": ", [RegScanner](https://www.nirsoft.net/utils/regscanner.html), [ripgrep-all](https://github.com/phiresky/ripgrep-all) or [Registry-Finder](https://registry-finder.com/) - Registry Explorers / Scanners",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/zodiacon/TotalRegistry"
+          "githubUrl": "https://github.com/zodiacon/TotalRegistry",
+          "githubStars": 1658
         },
         {
           "id": "misc-14621",
@@ -93358,7 +93361,8 @@
           "url": "https://winbindex.m417z.com/",
           "description": "Windows System Files / Binaries / [GitHub](https://github.com/m417z/winbindex)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/m417z/winbindex"
+          "githubUrl": "https://github.com/m417z/winbindex",
+          "githubStars": 944
         },
         {
           "id": "misc-14622",
@@ -93369,7 +93373,8 @@
           "url": "https://github.com/abbodi1406/offlineinsiderenroll",
           "description": ", [2](https://gitlab.com/stdout12/offlineinsiderenroll), [3](https://codeberg.org/stdout12/offlineinsiderenroll) - Enable Windows Insider without Account",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/abbodi1406/offlineinsiderenroll"
+          "githubUrl": "https://github.com/abbodi1406/offlineinsiderenroll",
+          "githubStars": 2009
         },
         {
           "id": "misc-14623",
@@ -93400,7 +93405,8 @@
           "url": "https://github.com/openrecall/openrecall",
           "description": "or [Windrecorder](https://github.com/yuka-friends/Windrecorder/) - Memory Search App / System Recorders",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/openrecall/openrecall"
+          "githubUrl": "https://github.com/openrecall/openrecall",
+          "githubStars": 2993
         },
         {
           "id": "misc-14626",
@@ -93421,7 +93427,8 @@
           "url": "https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit",
           "description": "Lenovo Vantage + Hotkeys Replacement for Lenovo Legion Laptops",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit"
+          "githubUrl": "https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit",
+          "githubStars": 2892
         },
         {
           "id": "misc-14628",
@@ -93432,7 +93439,8 @@
           "url": "https://github.com/seerge/g-helper",
           "description": "Armoury Crate Replacement for ASUS Laptops",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/seerge/g-helper"
+          "githubUrl": "https://github.com/seerge/g-helper",
+          "githubStars": 16578
         },
         {
           "id": "misc-14629",
@@ -93443,7 +93451,8 @@
           "url": "https://github.com/hammadzaigham/PreySense",
           "description": "Armoury Crate Replacement for Acer Predator Laptops",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hammadzaigham/PreySense"
+          "githubUrl": "https://github.com/hammadzaigham/PreySense",
+          "githubStars": 139
         },
         {
           "id": "misc-14630",
@@ -93454,7 +93463,8 @@
           "url": "https://windhawk.net/",
           "description": "** / [Discord](https://discord.com/invite/windhawk-923944342991818753) / [GitHub](https://github.com/ramensoftware/windhawk), [MajorGeeks Windows Tweaks](https://www.majorgeeks.com/files/details/majorgeeks_registry_tweaks.html) or [Winaero](https://winaero.com/) / [2](https://winaerotweaker.com/) - System Tweaking Tools / **[Warning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/general-tweak-critical.md)**",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ramensoftware/windhawk"
+          "githubUrl": "https://github.com/ramensoftware/windhawk",
+          "githubStars": 10738
         },
         {
           "id": "misc-14631",
@@ -93475,7 +93485,8 @@
           "url": "https://open-shell.github.io/Open-Shell-Menu/",
           "description": "** / [GitHub](https://github.com/Open-Shell/Open-Shell-Menu) or [StartIsBack](https://startisback.com/) / [Fix](https://rentry.co/FMHYB64#startxback) - Classic Start Menus",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Open-Shell/Open-Shell-Menu"
+          "githubUrl": "https://github.com/Open-Shell/Open-Shell-Menu",
+          "githubStars": 9564
         },
         {
           "id": "misc-14633",
@@ -93486,7 +93497,8 @@
           "url": "https://eartrumpet.app/",
           "description": "** / [GitHub](https://github.com/File-New-Project/EarTrumpet), [Volumey](https://github.com/G-Stas/Volumey), [BetterTrumpet](https://bettertrumpet.com/) / [Subreddit](https://www.reddit.com/r/Bettertrumpet/) / [GitHub](https://github.com/xammen/BetterTrumpet) or [Volume2](https://github.com/irzyxa/Volume2) - Tweaked Volume Mixer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/File-New-Project/EarTrumpet"
+          "githubUrl": "https://github.com/File-New-Project/EarTrumpet",
+          "githubStars": 11764
         },
         {
           "id": "misc-14634",
@@ -93497,7 +93509,8 @@
           "url": "https://github.com/RamonUnch/AltSnap",
           "description": "** - Tweaked Windows Dragging",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/RamonUnch/AltSnap"
+          "githubUrl": "https://github.com/RamonUnch/AltSnap",
+          "githubStars": 5510
         },
         {
           "id": "misc-14635",
@@ -93518,7 +93531,8 @@
           "url": "https://github.com/abbodi1406/BatUtil",
           "description": "/ [2](https://gitlab.com/stdout12/batutil) / [3](https://codeberg.org/stdout12/BatUtil) or [TechNet-Gallery](https://github.com/MScholtes/TechNet-Gallery) - System Scripts",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/abbodi1406/BatUtil"
+          "githubUrl": "https://github.com/abbodi1406/BatUtil",
+          "githubStars": 1536
         },
         {
           "id": "misc-14637",
@@ -93539,7 +93553,8 @@
           "url": "https://github.com/Wox-launcher/Wox",
           "description": ", [Vicinae](https://www.vicinae.com/) / [GitHub](https://github.com/vicinaehq/vicinae), [Listary](https://www.listary.com/), [Raycast](https://www.raycast.com/) / [FMHY Search](https://www.raycast.com/akshit_mehta/fmhy-search), [Flow Launcher](https://www.flowlauncher.com/) / [FMHY Search](https://github.com/iamshamit/fmhy-search-flow-launcher), [Asyar](https://asyar.org/) / [GitHub](https://github.com/Xoshbin/asyar), [Ueli](https://ueli.app/) / [GitHub](https://github.com/oliverschwendener/ueli) - Keystroke / App Launchers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Wox-launcher/Wox"
+          "githubUrl": "https://github.com/Wox-launcher/Wox",
+          "githubStars": 27850
         },
         {
           "id": "misc-14639",
@@ -93550,7 +93565,8 @@
           "url": "https://kando.menu/",
           "description": "App Launcher / Pie Menu / [Discord](https://discord.gg/hZwbVSDkhy) / [GitHub](https://github.com/kando-menu/kando)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kando-menu/kando"
+          "githubUrl": "https://github.com/kando-menu/kando",
+          "githubStars": 6861
         },
         {
           "id": "misc-14640",
@@ -93561,7 +93577,8 @@
           "url": "https://cerebroapp.com/",
           "description": "Tweaked System Navigation / [GitHub](https://github.com/cerebroapp/cerebro)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cerebroapp/cerebro"
+          "githubUrl": "https://github.com/cerebroapp/cerebro",
+          "githubStars": 8578
         },
         {
           "id": "misc-14641",
@@ -93582,7 +93599,8 @@
           "url": "https://github.com/AlexanderPro/SmartSystemMenu",
           "description": "Tweaked System Menu",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AlexanderPro/SmartSystemMenu"
+          "githubUrl": "https://github.com/AlexanderPro/SmartSystemMenu",
+          "githubStars": 3379
         },
         {
           "id": "misc-14643",
@@ -93593,7 +93611,8 @@
           "url": "https://nilesoft.org/",
           "description": "/ [GitHub](https://github.com/moudey/shell) or [RCWM](https://github.com/GChuf/RCWM) - Tweaked / Custom Context Menus",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/moudey/shell"
+          "githubUrl": "https://github.com/moudey/shell",
+          "githubStars": 7057
         },
         {
           "id": "misc-14644",
@@ -93614,7 +93633,8 @@
           "url": "https://yasb.dev/",
           "description": "Tweaked Taskbar / [GitHub](https://github.com/amnweb/yasb)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/amnweb/yasb"
+          "githubUrl": "https://github.com/amnweb/yasb",
+          "githubStars": 5959
         },
         {
           "id": "misc-14646",
@@ -93625,7 +93645,8 @@
           "url": "https://ramensoftware.com/7-taskbar-tweaker",
           "description": "Taskbar Advanced Features / Win 10 / [GitHub](https://github.com/m417z/7-Taskbar-Tweaker)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/m417z/7-Taskbar-Tweaker"
+          "githubUrl": "https://github.com/m417z/7-Taskbar-Tweaker",
+          "githubStars": 1361
         },
         {
           "id": "misc-14647",
@@ -93636,7 +93657,8 @@
           "url": "https://github.com/iandiv/AppGroup",
           "description": "Create Taskbar App Groups / Folders",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/iandiv/AppGroup"
+          "githubUrl": "https://github.com/iandiv/AppGroup",
+          "githubStars": 839
         },
         {
           "id": "misc-14648",
@@ -93647,7 +93669,8 @@
           "url": "https://github.com/benbuck/rbtray",
           "description": "Minimize any App to Tray",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/benbuck/rbtray"
+          "githubUrl": "https://github.com/benbuck/rbtray",
+          "githubStars": 1560
         },
         {
           "id": "misc-14649",
@@ -93668,7 +93691,8 @@
           "url": "https://github.com/QL-Win/QuickLook",
           "description": "macOS Quick Look for Windows / [Scan Note](https://github.com/QL-Win/QuickLook/issues/1576#issuecomment-2816980688)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/QL-Win/QuickLook"
+          "githubUrl": "https://github.com/QL-Win/QuickLook",
+          "githubStars": 26444
         },
         {
           "id": "misc-14651",
@@ -93679,7 +93703,8 @@
           "url": "https://github.com/rcmaehl/MSEdgeRedirect",
           "description": "Redirect Microsoft Edge",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rcmaehl/MSEdgeRedirect"
+          "githubUrl": "https://github.com/rcmaehl/MSEdgeRedirect",
+          "githubStars": 5964
         },
         {
           "id": "misc-14652",
@@ -93690,7 +93715,8 @@
           "url": "https://github.com/SamsidParty/TopNotify",
           "description": "Move Windows Notifications",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SamsidParty/TopNotify"
+          "githubUrl": "https://github.com/SamsidParty/TopNotify",
+          "githubStars": 544
         },
         {
           "id": "misc-14653",
@@ -93701,7 +93727,8 @@
           "url": "https://learn.microsoft.com/en-us/windows/package-manager/winget",
           "description": "** - CLI Package Manager / [Browse](https://winstall.app/) / [Manifest Creator](https://github.com/microsoft/winget-create) / [Auto Update](https://github.com/Romanitho/Winget-AutoUpdate) / [GitHub](https://github.com/microsoft/winget-cli)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/microsoft/winget-create"
+          "githubUrl": "https://github.com/microsoft/winget-create",
+          "githubStars": 676
         },
         {
           "id": "misc-14654",
@@ -93712,7 +93739,8 @@
           "url": "https://devolutions.net/unigetui/",
           "description": "** - GUI for Popular Package Managers / [GitHub](https://github.com/Devolutions/UniGetUI)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Devolutions/UniGetUI"
+          "githubUrl": "https://github.com/Devolutions/UniGetUI",
+          "githubStars": 27929
         },
         {
           "id": "misc-14655",
@@ -93723,7 +93751,8 @@
           "url": "https://scoop.sh/",
           "description": "** - Portable Package Manager / [GitHub](https://github.com/ScoopInstaller/Scoop)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ScoopInstaller/Scoop"
+          "githubUrl": "https://github.com/ScoopInstaller/Scoop",
+          "githubStars": 24915
         },
         {
           "id": "misc-14656",
@@ -93734,7 +93763,8 @@
           "url": "https://chocolatey.org/",
           "description": "Package Manager / [GUI](https://github.com/chocolatey/ChocolateyGUI) / [GitHub](https://github.com/chocolatey/choco)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/chocolatey/ChocolateyGUI"
+          "githubUrl": "https://github.com/chocolatey/ChocolateyGUI",
+          "githubStars": 1833
         },
         {
           "id": "misc-14657",
@@ -93745,7 +93775,8 @@
           "url": "https://github.com/topgrade-rs/topgrade",
           "description": "CLI Package Updater",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/topgrade-rs/topgrade"
+          "githubUrl": "https://github.com/topgrade-rs/topgrade",
+          "githubStars": 4939
         },
         {
           "id": "misc-14658",
@@ -93756,7 +93787,8 @@
           "url": "https://github.com/winpax/sfsu/",
           "description": "or [hok](https://github.com/chawyehsu/hok) - Fast Scoop Utilities",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/winpax/sfsu"
+          "githubUrl": "https://github.com/winpax/sfsu",
+          "githubStars": 269
         },
         {
           "id": "misc-14659",
@@ -93787,7 +93819,8 @@
           "url": "https://github.com/baulk/baulk",
           "description": "Minimalist Package Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/baulk/baulk"
+          "githubUrl": "https://github.com/baulk/baulk",
+          "githubStars": 415
         },
         {
           "id": "misc-14662",
@@ -93808,7 +93841,8 @@
           "url": "https://www.autohotkey.com/",
           "description": "** / [Resources](https://github.com/ahkscript/awesome-AutoHotkey) / [Discord](https://discord.com/invite/Aat7KHmG7v) / Windows / [GitHub](https://github.com/AutoHotkey/AutoHotkey)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ahkscript/awesome-AutoHotkey"
+          "githubUrl": "https://github.com/ahkscript/awesome-AutoHotkey",
+          "githubStars": 3128
         },
         {
           "id": "misc-14665",
@@ -93819,7 +93853,8 @@
           "url": "https://www.splinterware.com/products/scheduler.html",
           "description": ", [⁠FluentTaskScheduler](https://github.com/TRGamer-tech/FluentTaskScheduler) or [TaskRunner](https://www.keyefficiency.com/) - System Task Scheduler / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TRGamer-tech/FluentTaskScheduler"
+          "githubUrl": "https://github.com/TRGamer-tech/FluentTaskScheduler",
+          "githubStars": 567
         },
         {
           "id": "misc-14666",
@@ -93850,7 +93885,8 @@
           "url": "https://alper-han.github.io/CrossMacro/",
           "description": "/ Windows, macOS, Linux / [GitHub](https://github.com/alper-han/CrossMacro)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/alper-han/CrossMacro"
+          "githubUrl": "https://github.com/alper-han/CrossMacro",
+          "githubStars": 507
         },
         {
           "id": "misc-14669",
@@ -93861,7 +93897,8 @@
           "url": "https://oculix.org/",
           "description": "/ Windows, macOS, Linux / [GitHub](https://github.com/oculix-org/Oculix)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/oculix-org/Oculix"
+          "githubUrl": "https://github.com/oculix-org/Oculix",
+          "githubStars": 228
         },
         {
           "id": "misc-14670",
@@ -93872,7 +93909,8 @@
           "url": "https://github.com/Cinchoo/ChoEazyCopy",
           "description": "/ Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Cinchoo/ChoEazyCopy"
+          "githubUrl": "https://github.com/Cinchoo/ChoEazyCopy",
+          "githubStars": 2315
         },
         {
           "id": "misc-14671",
@@ -93893,7 +93931,8 @@
           "url": "https://organize.readthedocs.io",
           "description": "Automated File Manager / Windows, macOS, Linux, Docker / [GitHub](https://github.com/tfeldmann/organize)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tfeldmann/organize"
+          "githubUrl": "https://github.com/tfeldmann/organize",
+          "githubStars": 3252
         },
         {
           "id": "misc-14673",
@@ -93904,7 +93943,8 @@
           "url": "https://github.com/rothgar/awesome-tuis",
           "description": "** - TUI App Index",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rothgar/awesome-tuis"
+          "githubUrl": "https://github.com/rothgar/awesome-tuis",
+          "githubStars": 21298
         },
         {
           "id": "misc-14674",
@@ -93915,7 +93955,8 @@
           "url": "https://github.com/cdleon/awesome-terminals",
           "description": "** - Terminal Emulator List",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cdleon/awesome-terminals"
+          "githubUrl": "https://github.com/cdleon/awesome-terminals",
+          "githubStars": 3075
         },
         {
           "id": "misc-14675",
@@ -93926,7 +93967,8 @@
           "url": "https://github.com/learn-anything/command-line-tools",
           "description": "** - Command Line Resources",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/learn-anything/command-line-tools"
+          "githubUrl": "https://github.com/learn-anything/command-line-tools",
+          "githubStars": 510
         },
         {
           "id": "misc-14676",
@@ -93947,7 +93989,8 @@
           "url": "https://www.microsoft.com/store/productId/9N0DX20HK701",
           "description": "/ [GitHub](https://github.com/microsoft/terminal/), [Tabby](https://tabby.sh/) / [GitHub](https://github.com/eugeny/tabby), [MobaXterm](https://mobaxterm.mobatek.net/) or [WezTerm](https://wezfurlong.org/wezterm/) / [Plugins](https://github.com/michaelbrusegard/awesome-wezterm) / [GitHub](https://github.com/wezterm/wezterm) - Terminal Emulators / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/microsoft/terminal"
+          "githubUrl": "https://github.com/microsoft/terminal",
+          "githubStars": 105737
         },
         {
           "id": "misc-14678",
@@ -93958,7 +94001,8 @@
           "url": "https://psmux.pages.dev/",
           "description": "Windows Tmux / Windows / [GitHub](https://github.com/psmux/psmux)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/psmux/psmux"
+          "githubUrl": "https://github.com/psmux/psmux",
+          "githubStars": 4020
         },
         {
           "id": "misc-14679",
@@ -93969,7 +94013,8 @@
           "url": "https://zellij.dev/",
           "description": "Terminal Multiplexer / Windows, macOS, Linux / [GitHub](https://github.com/zellij-org/zellij)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/zellij-org/zellij"
+          "githubUrl": "https://github.com/zellij-org/zellij",
+          "githubStars": 36784
         },
         {
           "id": "misc-14680",
@@ -93980,7 +94025,8 @@
           "url": "https://github.com/powershell/powershell",
           "description": "Microsoft PowerShell / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/powershell/powershell"
+          "githubUrl": "https://github.com/powershell/powershell",
+          "githubStars": 56627
         },
         {
           "id": "misc-14681",
@@ -93991,7 +94037,8 @@
           "url": "https://frippery.org/busybox/",
           "description": "Unix Commands for Windows / Windows / [GitHub](https://github.com/rmyorston/busybox-w32) / [GitLab](https://gitlab.com/rmyorston/busybox-w32)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rmyorston/busybox-w32"
+          "githubUrl": "https://github.com/rmyorston/busybox-w32",
+          "githubStars": 907
         },
         {
           "id": "misc-14682",
@@ -94002,7 +94049,8 @@
           "url": "https://github.com/chrisant996/clink",
           "description": "Command Line Editing / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/chrisant996/clink"
+          "githubUrl": "https://github.com/chrisant996/clink",
+          "githubStars": 5648
         },
         {
           "id": "misc-14683",
@@ -94013,7 +94061,8 @@
           "url": "https://www.nushell.sh/",
           "description": "Alt Shell / Windows, macOS, Linux / [GitHub](https://github.com/nushell/nushell)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/nushell/nushell"
+          "githubUrl": "https://github.com/nushell/nushell",
+          "githubStars": 41378
         },
         {
           "id": "misc-14684",
@@ -94024,7 +94073,8 @@
           "url": "https://github.com/dalance/procs",
           "description": "ps (Process Status) Replacement / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dalance/procs"
+          "githubUrl": "https://github.com/dalance/procs",
+          "githubStars": 6334
         },
         {
           "id": "misc-14685",
@@ -94035,7 +94085,8 @@
           "url": "https://wtfutil.com/",
           "description": "Terminal Dashboard / Windows, macOS, Linux, Docker / [GitHub](https://github.com/wtfutil/wtf)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/wtfutil/wtf"
+          "githubUrl": "https://github.com/wtfutil/wtf",
+          "githubStars": 17176
         },
         {
           "id": "misc-14686",
@@ -94066,7 +94117,8 @@
           "url": "https://www.getdnote.com/",
           "description": "Command Line Notebook / Windows, macOS, Linux, Docker / [GitHub](https://github.com/dnote/dnote)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dnote/dnote"
+          "githubUrl": "https://github.com/dnote/dnote",
+          "githubStars": 3110
         },
         {
           "id": "misc-14689",
@@ -94077,7 +94129,8 @@
           "url": "https://github.com/AveYo/LeanAndMean",
           "description": "Powershell Snippets / Use with Caution",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AveYo/LeanAndMean"
+          "githubUrl": "https://github.com/AveYo/LeanAndMean",
+          "githubStars": 423
         },
         {
           "id": "misc-14690",
@@ -94088,7 +94141,8 @@
           "url": "https://github.com/fleschutz/PowerShell",
           "description": ", [PowershellGallery](https://www.powershellgallery.com/) or [WindowsPowerShell](https://github.com/stevencohn/WindowsPowerShell) - Shell Scripts",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fleschutz/PowerShell"
+          "githubUrl": "https://github.com/fleschutz/PowerShell",
+          "githubStars": 3331
         },
         {
           "id": "misc-14691",
@@ -94099,7 +94153,8 @@
           "url": "https://parsec.app/",
           "description": "** / Windows, macOS, Linux, Android, Web / [X](https://x.com/parsecteam) / [Discord](https://discord.com/invite/cQjEGFy) / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/parsec.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13394
         },
         {
           "id": "misc-14692",
@@ -94110,7 +94165,8 @@
           "url": "https://rustdesk.com/",
           "description": "** / All Platforms / [Subreddit](https://www.reddit.com/r/rustdesk/) / [Discord](https://discord.com/invite/nDceKgxnkV) / [GitHub](https://github.com/rustdesk/rustdesk)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rustdesk/rustdesk"
+          "githubUrl": "https://github.com/rustdesk/rustdesk",
+          "githubStars": 136989
         },
         {
           "id": "misc-14693",
@@ -94121,7 +94177,8 @@
           "url": "https://aspia.org/",
           "description": "** / Windows, macOS, Linux / [Telegram](https://t.me/aspia_talks) / [GitHub](https://github.com/dchapyshev/aspia)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dchapyshev/aspia"
+          "githubUrl": "https://github.com/dchapyshev/aspia",
+          "githubStars": 2009
         },
         {
           "id": "misc-14694",
@@ -94132,7 +94189,8 @@
           "url": "https://github.com/ClassicOldSong/Apollo",
           "description": "** - Remote Server for Moonlight / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ClassicOldSong/Apollo"
+          "githubUrl": "https://github.com/ClassicOldSong/Apollo",
+          "githubStars": 12152
         },
         {
           "id": "misc-14695",
@@ -94143,7 +94201,8 @@
           "url": "https://moonlight-stream.org/",
           "description": "or [Artemis](https://github.com/ClassicOldSong/moonlight-android) (android) - Gaming Remote Desktop Client / Windows, macOS, Linux, Android, iOS / [Discord](https://discord.com/invite/CGg5JxN) / [GitHub](https://github.com/moonlight-stream)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ClassicOldSong/moonlight-android"
+          "githubUrl": "https://github.com/ClassicOldSong/moonlight-android",
+          "githubStars": 4396
         },
         {
           "id": "misc-14696",
@@ -94154,7 +94213,8 @@
           "url": "https://kasm.com/",
           "description": "Container Streaming Platform / Resource Intensive / Windows, Linux / [GitHub](https://github.com/kasmtech/KasmVNC)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kasmtech/KasmVNC"
+          "githubUrl": "https://github.com/kasmtech/KasmVNC",
+          "githubStars": 5435
         },
         {
           "id": "misc-14697",
@@ -94175,7 +94235,8 @@
           "url": "https://p2p.kiwi/",
           "description": "/ Windows, macOS, Linux / [GitHub](https://github.com/dont-be-evil-company/p2p.kiwi)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dont-be-evil-company/p2p.kiwi"
+          "githubUrl": "https://github.com/dont-be-evil-company/p2p.kiwi",
+          "githubStars": 6643
         },
         {
           "id": "misc-14699",
@@ -94196,7 +94257,8 @@
           "url": "https://support.microsoft.com/en-us/windows/how-to-use-remote-desktop-5fe128d5-8fb1-7a23-3b8a-41e636865e8c",
           "description": "Built Into Windows / Windows / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/rdc.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13394
         },
         {
           "id": "misc-14701",
@@ -94247,7 +94309,8 @@
           "url": "https://screensy.marijn.it/",
           "description": "Web-Based / [GitHub](https://github.com/screensy/screensy)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/screensy/screensy"
+          "githubUrl": "https://github.com/screensy/screensy",
+          "githubStars": 575
         },
         {
           "id": "misc-14706",
@@ -94258,7 +94321,8 @@
           "url": "https://app.screego.net/",
           "description": "Web-Based / [GitHub](https://github.com/screego/server/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/screego/server"
+          "githubUrl": "https://github.com/screego/server",
+          "githubStars": 10767
         },
         {
           "id": "misc-14707",
@@ -94269,7 +94333,8 @@
           "url": "https://github.com/tonghohin/screen-sharing",
           "description": "Web-Based",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tonghohin/screen-sharing"
+          "githubUrl": "https://github.com/tonghohin/screen-sharing",
+          "githubStars": 1694
         },
         {
           "id": "misc-14708",
@@ -94280,7 +94345,8 @@
           "url": "https://tigervnc.org/",
           "description": "VNC Client / Windows, Linux / [GitHub](https://github.com/TigerVNC/tigervnc)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TigerVNC/tigervnc"
+          "githubUrl": "https://github.com/TigerVNC/tigervnc",
+          "githubStars": 7871
         },
         {
           "id": "misc-14709",
@@ -94301,7 +94367,8 @@
           "url": "https://novnc.com/info.html",
           "description": "JavaScript VNC Client / [GitHub](https://github.com/novnc/noVNC)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/novnc/noVNC"
+          "githubUrl": "https://github.com/novnc/noVNC",
+          "githubStars": 14311
         },
         {
           "id": "misc-14711",
@@ -94312,7 +94379,8 @@
           "url": "https://sabrogden.github.io/Ditto/",
           "description": "** / Windows / [GitHub](https://github.com/sabrogden/Ditto)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sabrogden/Ditto"
+          "githubUrl": "https://github.com/sabrogden/Ditto",
+          "githubStars": 7697
         },
         {
           "id": "misc-14712",
@@ -94323,7 +94391,8 @@
           "url": "https://www.pastebar.app/",
           "description": "/ Windows, macOS / [GitHub](https://github.com/PasteBar/PasteBarApp)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PasteBar/PasteBarApp"
+          "githubUrl": "https://github.com/PasteBar/PasteBarApp",
+          "githubStars": 2233
         },
         {
           "id": "misc-14713",
@@ -94334,7 +94403,8 @@
           "url": "https://crosspaste.com/",
           "description": "/ Windows, macOS, Linux / [GitHub](https://github.com/crosspaste/crosspaste-desktop)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/crosspaste/crosspaste-desktop"
+          "githubUrl": "https://github.com/crosspaste/crosspaste-desktop",
+          "githubStars": 2808
         },
         {
           "id": "misc-14714",
@@ -94345,7 +94415,8 @@
           "url": "https://www.uniclipboard.app/",
           "description": "/ Windows, macOS, Linux, Android, iOS / [GitHub](https://github.com/UniClipboard/UniClipboard)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/UniClipboard/UniClipboard"
+          "githubUrl": "https://github.com/UniClipboard/UniClipboard",
+          "githubStars": 2262
         },
         {
           "id": "misc-14715",
@@ -94376,7 +94447,8 @@
           "url": "https://hluk.github.io/CopyQ/",
           "description": "/ Windows, macOS, Linux / [GitHub](https://github.com/hluk/CopyQ) - Clipboard Manager with Editing and Scripting Features",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hluk/CopyQ"
+          "githubUrl": "https://github.com/hluk/CopyQ",
+          "githubStars": 12862
         },
         {
           "id": "misc-14718",
@@ -94397,7 +94469,8 @@
           "url": "https://github.com/glzr-io/glazewm",
           "description": "** - Tiling Window Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/glzr-io/glazewm"
+          "githubUrl": "https://github.com/glzr-io/glazewm",
+          "githubStars": 13157
         },
         {
           "id": "misc-14720",
@@ -94408,7 +94481,8 @@
           "url": "https://lgug2z.github.io/komorebi/",
           "description": "** - Tiling Window Manager / [GitHub](https://github.com/LGUG2Z/komorebi)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LGUG2Z/komorebi"
+          "githubUrl": "https://github.com/LGUG2Z/komorebi",
+          "githubStars": 15501
         },
         {
           "id": "misc-14721",
@@ -94419,7 +94493,8 @@
           "url": "https://github.com/eythaann/Seelen-UI",
           "description": "Tiling Window Manager / [Discord](https://discord.gg/ABfASx5ZAJ)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/eythaann/Seelen-UI"
+          "githubUrl": "https://github.com/eythaann/Seelen-UI",
+          "githubStars": 19122
         },
         {
           "id": "misc-14722",
@@ -94430,7 +94505,8 @@
           "url": "https://github.com/dalyIsaac/Whim/",
           "description": "Pluggable Dynamic Window Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dalyIsaac/Whim"
+          "githubUrl": "https://github.com/dalyIsaac/Whim",
+          "githubStars": 483
         },
         {
           "id": "misc-14723",
@@ -94441,7 +94517,8 @@
           "url": "https://github.com/prabirshrestha/dwm-win32",
           "description": "Port of X11 dwm to Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/prabirshrestha/dwm-win32"
+          "githubUrl": "https://github.com/prabirshrestha/dwm-win32",
+          "githubStars": 568
         },
         {
           "id": "misc-14724",
@@ -94452,7 +94529,8 @@
           "url": "https://github.com/syxanash/awesome-web-desktops",
           "description": "** or [Simone's Computer](https://simone.computer/#/webdesktops) - Browser Operating Systems / VMs",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/syxanash/awesome-web-desktops"
+          "githubUrl": "https://github.com/syxanash/awesome-web-desktops",
+          "githubStars": 2178
         },
         {
           "id": "misc-14725",
@@ -94493,7 +94571,8 @@
           "url": "https://www.qemu.org/",
           "description": "** - Virtual Machine / Use w/ Virt-Manager or Vagrantup / [Docker Container](https://github.com/qemus/qemu) / [GitLab](https://gitlab.com/qemu-project/qemu)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/qemus/qemu"
+          "githubUrl": "https://github.com/qemus/qemu",
+          "githubStars": 2205
         },
         {
           "id": "misc-14729",
@@ -94504,7 +94583,8 @@
           "url": "https://www.virtualbox.org/",
           "description": "** - Virtual Machine / [GitHub](https://github.com/VirtualBox/virtualbox)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/VirtualBox/virtualbox"
+          "githubUrl": "https://github.com/VirtualBox/virtualbox",
+          "githubStars": 1736
         },
         {
           "id": "misc-14730",
@@ -94515,7 +94595,8 @@
           "url": "https://virt-manager.org/",
           "description": "** / [GitHub](https://github.com/virt-manager/virt-manager), [Dexpot](https://www.dexpot.de/) or [Vagrantup](https://developer.hashicorp.com/vagrant) / [GitHub](https://github.com/hashicorp/vagrant) - Virtual Machine Managers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/virt-manager/virt-manager"
+          "githubUrl": "https://github.com/virt-manager/virt-manager",
+          "githubStars": 3345
         },
         {
           "id": "misc-14731",
@@ -94526,7 +94607,8 @@
           "url": "https://looking-glass.io/",
           "description": "Kernel-Based Virtual Machine for VGA PCI Pass-Through / [GitHub](https://github.com/gnif/LookingGlass)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/gnif/LookingGlass"
+          "githubUrl": "https://github.com/gnif/LookingGlass",
+          "githubStars": 5819
         },
         {
           "id": "misc-14732",
@@ -94567,7 +94649,8 @@
           "url": "https://github.com/quickemu-project/quickemu",
           "description": "Virtual Machine Creator",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/quickemu-project/quickemu"
+          "githubUrl": "https://github.com/quickemu-project/quickemu",
+          "githubStars": 16941
         },
         {
           "id": "misc-14736",
@@ -94578,7 +94661,8 @@
           "url": "https://learn.microsoft.com/en-us/windows/wsl/",
           "description": "Run Linux on Windows / [Resources](https://github.com/sirredbeard/Awesome-WSL) / [Wayland / X Server](https://github.com/microsoft/wslg) / [GitHub](https://github.com/microsoft/WSL)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sirredbeard/Awesome-WSL"
+          "githubUrl": "https://github.com/sirredbeard/Awesome-WSL",
+          "githubStars": 6639
         },
         {
           "id": "misc-14737",
@@ -94629,7 +94713,8 @@
           "url": "https://github.com/otya128/winevdm",
           "description": "16-bit Windows on 64-bit Systems",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/otya128/winevdm"
+          "githubUrl": "https://github.com/otya128/winevdm",
+          "githubStars": 3693
         },
         {
           "id": "misc-14742",
@@ -94640,7 +94725,8 @@
           "url": "https://github.com/jart/blink",
           "description": "Linux Emulator for Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jart/blink"
+          "githubUrl": "https://github.com/jart/blink",
+          "githubStars": 7628
         },
         {
           "id": "misc-14743",
@@ -94651,7 +94737,8 @@
           "url": "https://github.com/petersem/dockerholics",
           "description": "Docker Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/petersem/dockerholics"
+          "githubUrl": "https://github.com/petersem/dockerholics",
+          "githubStars": 774
         },
         {
           "id": "misc-14744",
@@ -94672,7 +94759,8 @@
           "url": "https://dortania.github.io/OpenCore-Install-Guide/",
           "description": "** - Hackintosh Installation Guide / [GitHub](https://github.com/dortania/OpenCore-Install-Guide)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dortania/OpenCore-Install-Guide"
+          "githubUrl": "https://github.com/dortania/OpenCore-Install-Guide",
+          "githubStars": 4300
         },
         {
           "id": "misc-14746",
@@ -94683,7 +94771,8 @@
           "url": "https://github.com/riftaway7-code/hackmate",
           "description": "Hackintosh Bootable USB Automation",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/riftaway7-code/hackmate"
+          "githubUrl": "https://github.com/riftaway7-code/hackmate",
+          "githubStars": 319
         },
         {
           "id": "misc-14747",
@@ -94704,7 +94793,8 @@
           "url": "https://github.com/notAperson535/OneClick-macOS-Simple-KVM",
           "description": "macOS VM with QEMU",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/notAperson535/OneClick-macOS-Simple-KVM"
+          "githubUrl": "https://github.com/notAperson535/OneClick-macOS-Simple-KVM",
+          "githubStars": 966
         },
         {
           "id": "misc-14749",
@@ -94815,7 +94905,8 @@
           "url": "https://glenn.delahoy.com/snappy-driver-installer-origin",
           "description": ", [Drivers Collection](https://driverscollection.com/), [Driverscape](https://www.driverscape.com/) or [DriverStoreExplorer](https://github.com/lostindark/DriverStoreExplorer) - Update / Install Missing Drivers / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/driver-note.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/lostindark/DriverStoreExplorer"
+          "githubUrl": "https://github.com/lostindark/DriverStoreExplorer",
+          "githubStars": 12435
         },
         {
           "id": "misc-14760",
@@ -94856,7 +94947,8 @@
           "url": "https://github.com/zhongyang219/TrafficMonitor/",
           "description": "Network & Hardware Monitor / Use Lite Version / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/zhongyang219/TrafficMonitor"
+          "githubUrl": "https://github.com/zhongyang219/TrafficMonitor",
+          "githubStars": 47456
         },
         {
           "id": "misc-14764",
@@ -94877,7 +94969,8 @@
           "url": "https://en.bmode.tarasovlabs.com/",
           "description": "System Tray Battery Percentage / Managers / Windows / [GitHub](https://github.com/tarcode-apps/BatteryMode)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tarcode-apps/BatteryMode"
+          "githubUrl": "https://github.com/tarcode-apps/BatteryMode",
+          "githubStars": 424
         },
         {
           "id": "misc-14766",
@@ -94888,7 +94981,8 @@
           "url": "https://github.com/fastfetch-cli/fastfetch",
           "description": "Command Line System Info & Monitoring / Windows, macOS, Linux, Android",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fastfetch-cli/fastfetch"
+          "githubUrl": "https://github.com/fastfetch-cli/fastfetch",
+          "githubStars": 25708
         },
         {
           "id": "misc-14767",
@@ -94899,7 +94993,8 @@
           "url": "https://github.com/aristocratos/btop4win",
           "description": "System Info & Monitoring / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/aristocratos/btop4win"
+          "githubUrl": "https://github.com/aristocratos/btop4win",
+          "githubStars": 2142
         },
         {
           "id": "misc-14768",
@@ -94910,7 +95005,8 @@
           "url": "https://abdenasser.github.io/neohtop/",
           "description": ", [NeoHtop-cli](https://github.com/Abdenasser/neohtop-cli), [Argus](https://argustask.com/en/) / [Telegram](https://t.me/argustask) / [GitHub](https://github.com/Ray-lea/Argus), [Task Manager DeLuxe](https://www.mitec.cz/wp/tmx/), [⁠AppControl](https://www.appcontrol.com/) / [Discord](https://discord.gg/txdQZtW8AV) or [System Informer](https://systeminformer.io/) / [GitHub](https://github.com/winsiderss/systeminformer/) - Task Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Abdenasser/neohtop-cli"
+          "githubUrl": "https://github.com/Abdenasser/neohtop-cli",
+          "githubStars": 121
         },
         {
           "id": "misc-14769",
@@ -94921,7 +95017,8 @@
           "url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
           "description": "Updated Fork of Open Hardware Monitor / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
+          "githubUrl": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+          "githubStars": 9715
         },
         {
           "id": "misc-14770",
@@ -94932,7 +95029,8 @@
           "url": "https://getfancontrol.com/",
           "description": "/ [GitHub](https://github.com/Rem0o/FanControl.Releases) or [FanCtrl](https://github.com/lich426/FanCtrl) - PC Fan Controllers / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Rem0o/FanControl.Releases"
+          "githubUrl": "https://github.com/Rem0o/FanControl.Releases",
+          "githubStars": 21812
         },
         {
           "id": "misc-14771",
@@ -94943,7 +95041,8 @@
           "url": "https://bottom.pages.dev",
           "description": "/ [GitHub](https://github.com/ClementTsang/bottom) or [Glances](https://nicolargo.github.io/glances/) / [GitHub](https://github.com/nicolargo/glances) - Terminal Hardware Monitors / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ClementTsang/bottom"
+          "githubUrl": "https://github.com/ClementTsang/bottom",
+          "githubStars": 14452
         },
         {
           "id": "misc-14772",
@@ -94954,7 +95053,8 @@
           "url": "https://github.com/Syllo/nvtop",
           "description": "** - GPU / Accelerator Process Monitor",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Syllo/nvtop"
+          "githubUrl": "https://github.com/Syllo/nvtop",
+          "githubStars": 11238
         },
         {
           "id": "misc-14773",
@@ -94975,7 +95075,8 @@
           "url": "https://www.wagnardsoft.com/display-driver-uninstaller-ddu-",
           "description": ", [2](https://www.guru3d.com/download/display-driver-uninstaller-download) - Display Driver Removal Tool / [GitHub](https://github.com/Wagnard/display-drivers-uninstaller)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Wagnard/display-drivers-uninstaller"
+          "githubUrl": "https://github.com/Wagnard/display-drivers-uninstaller",
+          "githubStars": 942
         },
         {
           "id": "misc-14775",
@@ -94986,7 +95087,8 @@
           "url": "https://github.com/HawaiiBeach/TinyNvidiaUpdateChecker",
           "description": "NVIDIA GPU Update Checker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/HawaiiBeach/TinyNvidiaUpdateChecker"
+          "githubUrl": "https://github.com/HawaiiBeach/TinyNvidiaUpdateChecker",
+          "githubStars": 1925
         },
         {
           "id": "misc-14776",
@@ -94997,7 +95099,8 @@
           "url": "https://github.com/Orbmu2k/nvidiaProfileInspector",
           "description": "or [NvidiaProfileInspectorRevamped](https://github.com/xHybred/NvidiaProfileInspectorRevamped) - Modify / View Hidden NVIDIA Settings / [Guide](https://youtu.be/XncmeD8khKY)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Orbmu2k/nvidiaProfileInspector"
+          "githubUrl": "https://github.com/Orbmu2k/nvidiaProfileInspector",
+          "githubStars": 7852
         },
         {
           "id": "misc-14777",
@@ -95008,7 +95111,8 @@
           "url": "https://github.com/GSDragoon/RadeonSoftwareSlimmer",
           "description": "Debloat AMD Drivers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/GSDragoon/RadeonSoftwareSlimmer"
+          "githubUrl": "https://github.com/GSDragoon/RadeonSoftwareSlimmer",
+          "githubStars": 709
         },
         {
           "id": "misc-14778",
@@ -95029,7 +95133,8 @@
           "url": "https://github.com/GameTechDev/PresentMon",
           "description": "GPU Benchmarking",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/GameTechDev/PresentMon"
+          "githubUrl": "https://github.com/GameTechDev/PresentMon",
+          "githubStars": 2765
         },
         {
           "id": "misc-14780",
@@ -95040,7 +95145,8 @@
           "url": "https://github.com/shanselman/gputaskman",
           "description": "GPU Process Monitor",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/shanselman/gputaskman"
+          "githubUrl": "https://github.com/shanselman/gputaskman",
+          "githubStars": 4174
         },
         {
           "id": "misc-14781",
@@ -95051,7 +95157,8 @@
           "url": "https://amdaputuningutility.com/",
           "description": "Laptop GPU Controller / [GitHub](https://github.com/JamesCJ60/Universal-x86-Tuning-Utility)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JamesCJ60/Universal-x86-Tuning-Utility"
+          "githubUrl": "https://github.com/JamesCJ60/Universal-x86-Tuning-Utility",
+          "githubStars": 3004
         },
         {
           "id": "misc-14782",
@@ -95062,7 +95169,8 @@
           "url": "https://github.com/FlyGoat/RyzenAdj",
           "description": "Ryzen Laptop GPU Controller",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FlyGoat/RyzenAdj"
+          "githubUrl": "https://github.com/FlyGoat/RyzenAdj",
+          "githubStars": 2499
         },
         {
           "id": "misc-14783",
@@ -95073,7 +95181,8 @@
           "url": "https://github.com/okhosting/awesome-storage",
           "description": "** - File Storage Resources",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/okhosting/awesome-storage"
+          "githubUrl": "https://github.com/okhosting/awesome-storage",
+          "githubStars": 1040
         },
         {
           "id": "misc-14784",
@@ -95084,7 +95193,8 @@
           "url": "https://www.diskanalyzer.com/",
           "description": "**, **[WinDirStat](https://windirstat.net/)** / [GitHub](https://github.com/windirstat/windirstat/), or [TreeSize](https://www.jam-software.com/treesize) - Disk Usage Analyzers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/windirstat/windirstat"
+          "githubUrl": "https://github.com/windirstat/windirstat",
+          "githubStars": 4856
         },
         {
           "id": "misc-14785",
@@ -95135,7 +95245,8 @@
           "url": "https://github.com/shundhammer/qdirstat",
           "description": "Directory Statistics",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/shundhammer/qdirstat"
+          "githubUrl": "https://github.com/shundhammer/qdirstat",
+          "githubStars": 2697
         },
         {
           "id": "misc-14790",
@@ -95146,7 +95257,8 @@
           "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
           "description": "/ [Warning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/crystaldiskinfo-critical.md), [Scrutiny](https://github.com/AnalogJ/scrutiny), [GSmartControl](https://gsmartcontrol.shaduri.dev/) / [GitHub](https://github.com/ashaduri/gsmartcontrol) or [smartmontools](https://www.smartmontools.org/) - Drive Diagnostics",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13394
         },
         {
           "id": "misc-14791",
@@ -95177,7 +95289,8 @@
           "url": "https://github.com/dundee/gdu",
           "description": "or [dua](https://lib.rs/crates/dua-cli) - Disk Usage Analyzer with Parallel Processing",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dundee/gdu"
+          "githubUrl": "https://github.com/dundee/gdu",
+          "githubStars": 6300
         },
         {
           "id": "misc-14794",
@@ -95188,7 +95301,8 @@
           "url": "https://github.com/solidiquis/erdtree",
           "description": "Cross-Platform Disk Usage Analyzer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/solidiquis/erdtree"
+          "githubUrl": "https://github.com/solidiquis/erdtree",
+          "githubStars": 2606
         },
         {
           "id": "misc-14795",
@@ -95249,7 +95363,8 @@
           "url": "https://justgetflux.com/",
           "description": "**, [LightBulb](https://github.com/Tyrrrz/LightBulb) or [ScreenTemperature](https://github.com/massaiTHEdog1/ScreenTemperature) - Auto-Adjust Display Color / Temperature",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Tyrrrz/LightBulb"
+          "githubUrl": "https://github.com/Tyrrrz/LightBulb",
+          "githubStars": 2857
         },
         {
           "id": "misc-14801",
@@ -95260,7 +95375,8 @@
           "url": "https://github.com/emoacht/Monitorian",
           "description": "**, **[Twinkle Tray](https://twinkletray.com/)** / [GitHub](https://github.com/xanderfrangos/twinkle-tray) or [Dimmer](https://www.nelsonpires.com/software/dimmer) - Adjust Monitor Brightness",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/emoacht/Monitorian"
+          "githubUrl": "https://github.com/emoacht/Monitorian",
+          "githubStars": 4877
         },
         {
           "id": "misc-14802",
@@ -95291,7 +95407,8 @@
           "url": "https://github.com/mgth/LittleBigMouse",
           "description": "DPI Test",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mgth/LittleBigMouse"
+          "githubUrl": "https://github.com/mgth/LittleBigMouse",
+          "githubStars": 6814
         },
         {
           "id": "misc-14805",
@@ -95302,7 +95419,8 @@
           "url": "https://github.com/wonmor/Scalizer-Windows",
           "description": "Auto DPI Scaling / [YouTube](https://youtu.be/f_3XWlmyat4)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/wonmor/Scalizer-Windows"
+          "githubUrl": "https://github.com/wonmor/Scalizer-Windows",
+          "githubStars": 29
         },
         {
           "id": "misc-14806",
@@ -95383,7 +95501,8 @@
           "url": "https://github.com/ruzrobert/ShowDesktopOneMonitor",
           "description": "Show Desktop for Only One Monitor",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ruzrobert/ShowDesktopOneMonitor"
+          "githubUrl": "https://github.com/ruzrobert/ShowDesktopOneMonitor",
+          "githubStars": 266
         },
         {
           "id": "misc-14814",
@@ -95394,7 +95513,8 @@
           "url": "https://github.com/VirtualDrivers/Virtual-Display-Driver",
           "description": "Virtual Display Driver",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/VirtualDrivers/Virtual-Display-Driver"
+          "githubUrl": "https://github.com/VirtualDrivers/Virtual-Display-Driver",
+          "githubStars": 10949
         },
         {
           "id": "misc-14815",
@@ -95405,7 +95525,8 @@
           "url": "https://deskreen.com/",
           "description": "/ [GitHub](https://github.com/pavlobu/deskreen), [⁠BetterCast](https://bettercast.online/) or [SpaceDesk](https://www.spacedesk.net/) - Use Mobile Device / Tablet as Secondary Monitor",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pavlobu/deskreen"
+          "githubUrl": "https://github.com/pavlobu/deskreen",
+          "githubStars": 21979
         },
         {
           "id": "misc-14816",
@@ -95416,7 +95537,8 @@
           "url": "https://github.com/mausimus/ShaderGlass",
           "description": "Custom Screen Shaders",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mausimus/ShaderGlass"
+          "githubUrl": "https://github.com/mausimus/ShaderGlass",
+          "githubStars": 4458
         },
         {
           "id": "misc-14817",
@@ -95437,7 +95559,8 @@
           "url": "https://www.nvaccess.org/download/",
           "description": "Screen Reader for Blind Users / [GitHub](https://github.com/nvaccess/nvda)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/nvaccess/nvda"
+          "githubUrl": "https://github.com/nvaccess/nvda",
+          "githubStars": 2717
         },
         {
           "id": "misc-14820",
@@ -95448,7 +95571,8 @@
           "url": "https://keebfolio.netlify.app/",
           "description": "** - Mechanical Keyboard Project Index / [GitHub](https://github.com/Keycapsss/awesome-mechanical-keyboard)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Keycapsss/awesome-mechanical-keyboard"
+          "githubUrl": "https://github.com/Keycapsss/awesome-mechanical-keyboard",
+          "githubStars": 3349
         },
         {
           "id": "misc-14821",
@@ -95479,7 +95603,8 @@
           "url": "https://www.caniusevia.com/",
           "description": "** / [GitHub](https://github.com/the-via/app), [SharpKeys](https://github.com/randyrants/sharpkeys/), [Kanata](https://github.com/jtroo/kanata), [keymapper](https://github.com/houmain/keymapper), [Mahou](https://gitea.com/BladeMight/Mahou) - Custom Keyboard Layouts / Remapping",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/the-via/app"
+          "githubUrl": "https://github.com/the-via/app",
+          "githubStars": 1684
         },
         {
           "id": "misc-14824",
@@ -95530,7 +95655,8 @@
           "url": "https://openmouse.app/",
           "description": "/ [Discord](https://discord.com/invite/yxC9jzMdw6) / [GitHub](https://github.com/OpenMouse-Project) or [Piper](https://github.com/libratbag/piper) - Mouse Config Tools",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/libratbag/piper"
+          "githubUrl": "https://github.com/libratbag/piper",
+          "githubStars": 6116
         },
         {
           "id": "misc-14829",
@@ -95571,7 +95697,8 @@
           "url": "https://github.com/sw3103/movemouse/",
           "description": "or [MouseJiggler](https://github.com/arkane-systems/mousejiggler) - Simulate User Activity",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sw3103/movemouse"
+          "githubUrl": "https://github.com/sw3103/movemouse",
+          "githubStars": 829
         },
         {
           "id": "misc-14833",
@@ -95582,7 +95709,8 @@
           "url": "https://github.com/RawAccelOfficial/rawaccel",
           "description": "Mouse Acceleration Tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/RawAccelOfficial/rawaccel"
+          "githubUrl": "https://github.com/RawAccelOfficial/rawaccel",
+          "githubStars": 2625
         },
         {
           "id": "misc-14834",
@@ -95603,7 +95731,8 @@
           "url": "https://espanso.org/",
           "description": "Typing Shortcuts / [GitHub](https://github.com/espanso/espanso)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/espanso/espanso"
+          "githubUrl": "https://github.com/espanso/espanso",
+          "githubStars": 15001
         },
         {
           "id": "misc-14836",
@@ -95634,7 +95763,8 @@
           "url": "https://github.com/mulaRahul/keyviz",
           "description": "Keystroke Visualizer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mulaRahul/keyviz"
+          "githubUrl": "https://github.com/mulaRahul/keyviz",
+          "githubStars": 9867
         },
         {
           "id": "misc-14839",
@@ -95645,7 +95775,8 @@
           "url": "https://www.openstenoproject.org/plover/",
           "description": "Stenography Engine / [Discord](https://discord.gg/NAzMz7C3wq) / [GitHub](https://github.com/openstenoproject/plover)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/openstenoproject/plover"
+          "githubUrl": "https://github.com/openstenoproject/plover",
+          "githubStars": 2614
         },
         {
           "id": "misc-14840",
@@ -95666,7 +95797,8 @@
           "url": "https://github.com/kmonad/kmonad",
           "description": "Keyboard Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kmonad/kmonad"
+          "githubUrl": "https://github.com/kmonad/kmonad",
+          "githubStars": 5108
         },
         {
           "id": "misc-14842",
@@ -95677,7 +95809,8 @@
           "url": "https://github.com/hrvach/deskhop",
           "description": "Quickly Switch Devices between Computers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hrvach/deskhop"
+          "githubUrl": "https://github.com/hrvach/deskhop",
+          "githubStars": 7994
         },
         {
           "id": "misc-14843",
@@ -95688,7 +95821,8 @@
           "url": "https://github.com/deskflow/deskflow",
           "description": "Mouse + Keyboard Sharing",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/deskflow/deskflow"
+          "githubUrl": "https://github.com/deskflow/deskflow",
+          "githubStars": 32803
         },
         {
           "id": "misc-14844",
@@ -95759,7 +95893,8 @@
           "url": "https://sourceforge.net/projects/equalizerapo/",
           "description": "**, [2](https://equalizerapo.com/) / [GUI](https://sourceforge.net/projects/peace-equalizer-apo-extension/) / [7.1 Surround](https://hesuvi.net/) / [Dolby Access](https://apps.microsoft.com/detail/9n0866fs04w8) / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/dolby-access-atmos-note.md) or [FXSound](https://www.fxsound.com/) - Audio Equalizers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13394
         },
         {
           "id": "misc-14851",
@@ -95790,7 +95925,8 @@
           "url": "https://audiorelay.net/",
           "description": "** / [Mobile](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search), [⁠Litz Audio](https://arturoatomplay.github.io/litz-audio/) / [GitHub](https://github.com/ArturoAtomplay/litz-audio), [SnapCast](https://github.com/badaix/snapcast) or [SonoBus](https://sonobus.net/) - Sync Audio Input/Output between Devices",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ArturoAtomplay/litz-audio"
+          "githubUrl": "https://github.com/ArturoAtomplay/litz-audio",
+          "githubStars": 19
         },
         {
           "id": "misc-14854",
@@ -95811,7 +95947,8 @@
           "url": "https://steelseries.com/gg/sonar",
           "description": "or [noise-suppression-for-voice](https://github.com/werman/noise-suppression-for-voice) - Noise Cancelling Software",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/werman/noise-suppression-for-voice"
+          "githubUrl": "https://github.com/werman/noise-suppression-for-voice",
+          "githubStars": 7049
         },
         {
           "id": "misc-14856",
@@ -95822,7 +95959,8 @@
           "url": "https://soundswitch.aaflalo.me/",
           "description": "Switch Audio Device with Hotkey / [GitHub](https://github.com/Belphemur/SoundSwitch)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Belphemur/SoundSwitch"
+          "githubUrl": "https://github.com/Belphemur/SoundSwitch",
+          "githubStars": 3605
         },
         {
           "id": "misc-14857",
@@ -95843,7 +95981,8 @@
           "url": "https://github.com/mos9527/SonyHeadphonesClient",
           "description": "Sony Headphones Clone",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mos9527/SonyHeadphonesClient"
+          "githubUrl": "https://github.com/mos9527/SonyHeadphonesClient",
+          "githubStars": 363
         },
         {
           "id": "misc-14859",
@@ -95864,7 +96003,8 @@
           "url": "https://github.com/spddl/LowAudioLatency/",
           "description": "Reduce Audio Latency",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/spddl/LowAudioLatency"
+          "githubUrl": "https://github.com/spddl/LowAudioLatency",
+          "githubStars": 219
         },
         {
           "id": "misc-14861",
@@ -95965,7 +96105,8 @@
           "url": "https://github.com/pbatard/Fido",
           "description": "ISO Powershell Script",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pbatard/Fido"
+          "githubUrl": "https://github.com/pbatard/Fido",
+          "githubStars": 2944
         },
         {
           "id": "misc-14873",
@@ -95996,7 +96137,8 @@
           "url": "https://rufus.ie/",
           "description": "** - Create Bootable USB Drives / [GitHub](https://github.com/pbatard/rufus)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pbatard/rufus"
+          "githubUrl": "https://github.com/pbatard/rufus",
+          "githubStars": 38787
         },
         {
           "id": "misc-14876",
@@ -96007,7 +96149,8 @@
           "url": "https://github.com/Arjun-Ingole/hop",
           "description": "Dual-Booting Tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Arjun-Ingole/hop"
+          "githubUrl": "https://github.com/Arjun-Ingole/hop",
+          "githubStars": 2570
         },
         {
           "id": "misc-14877",
@@ -96018,7 +96161,8 @@
           "url": "https://github.com/AveYo/MediaCreationTool.bat",
           "description": "Windows Deployment Automation",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AveYo/MediaCreationTool.bat"
+          "githubUrl": "https://github.com/AveYo/MediaCreationTool.bat",
+          "githubStars": 10348
         },
         {
           "id": "misc-14878",
@@ -96039,7 +96183,8 @@
           "url": "https://github.com/CloverHackyColor/CloverBootloader/",
           "description": "Bootloaders / [Config](https://mackie100projects.altervista.org/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/CloverHackyColor/CloverBootloader"
+          "githubUrl": "https://github.com/CloverHackyColor/CloverBootloader",
+          "githubStars": 5169
         },
         {
           "id": "misc-14880",
@@ -96050,7 +96195,8 @@
           "url": "https://etchdroid.app/",
           "description": "/ [GitHub](https://github.com/etchdroid/etchdroid) or [⁠Ventoid](https://github.com/GPLaider/Ventoid) - Create Bootable USB Drives via Android",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/etchdroid/etchdroid"
+          "githubUrl": "https://github.com/etchdroid/etchdroid",
+          "githubStars": 3714
         },
         {
           "id": "misc-14881",
@@ -96071,7 +96217,8 @@
           "url": "https://rentry.co/FMHYB64#mas",
           "description": "** - Windows & Office Activation / [Subreddit](https://www.reddit.com/r/MAS_Activator) / [X](https://x.com/massgravel) / [Discord](https://discord.gg/4mFR9y9Snw), [2](https://discord.gg/j2yFsV5ZVC) / [GitHub](https://github.com/massgravel/Microsoft-Activation-Scripts)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/massgravel/Microsoft-Activation-Scripts"
+          "githubUrl": "https://github.com/massgravel/Microsoft-Activation-Scripts",
+          "githubStars": 204235
         },
         {
           "id": "misc-14883",
@@ -96122,7 +96269,8 @@
           "url": "https://github.com/abbodi1406/vcredist",
           "description": ", [2](https://gitlab.com/stdout12/vcredist), [3](https://codeberg.org/stdout12/vcredist) - AIO Repack for Microsoft Visual C++ Redists",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/abbodi1406/vcredist"
+          "githubUrl": "https://github.com/abbodi1406/vcredist",
+          "githubStars": 8375
         },
         {
           "id": "misc-14888",
@@ -96133,7 +96281,8 @@
           "url": "https://legacyupdate.net/",
           "description": "Fix Windows Updates for Legacy Versions / [Discord](https://discord.com/invite/Y9rbXDtDnr) / [GitHub](https://github.com/LegacyUpdate/LegacyUpdate)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LegacyUpdate/LegacyUpdate"
+          "githubUrl": "https://github.com/LegacyUpdate/LegacyUpdate",
+          "githubStars": 1420
         },
         {
           "id": "misc-14889",
@@ -96144,7 +96293,8 @@
           "url": "https://github.com/AveYo/MediaCreationTool.bat/blob/main/bypass11/windows_update_refresh.bat",
           "description": "Reset Windows Update Components",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AveYo/MediaCreationTool.bat"
+          "githubUrl": "https://github.com/AveYo/MediaCreationTool.bat",
+          "githubStars": 10348
         },
         {
           "id": "misc-14890",
@@ -96165,7 +96315,8 @@
           "url": "https://aka.ms/GetPCHealthCheckApp",
           "description": "or [WhyNotWin11](https://github.com/rcmaehl/WhyNotWin11) - Identify why your PC isn't Ready for Windows 11",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rcmaehl/WhyNotWin11"
+          "githubUrl": "https://github.com/rcmaehl/WhyNotWin11",
+          "githubStars": 6366
         },
         {
           "id": "misc-14892",
@@ -96186,7 +96337,8 @@
           "url": "https://www.magnumdb.com/",
           "description": ", [ErrorLookup](https://github.com/henrypp/errorlookup) or [Microsoft Error Lookup](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-code-lookup-tool) - Windows Debugging Tools",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/henrypp/errorlookup"
+          "githubUrl": "https://github.com/henrypp/errorlookup",
+          "githubStars": 318
         },
         {
           "id": "misc-14894",
@@ -96207,7 +96359,8 @@
           "url": "https://medicatusb.com/",
           "description": "/ [GitHub](https://github.com/mon5termatt/medicat_installer), [⁠SergeiStrelec](https://sergeistrelec.name/) or [Hiren's BootCD PE](https://www.hirensbootcd.org/) - WinPE / Recovery Toolkits",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mon5termatt/medicat_installer"
+          "githubUrl": "https://github.com/mon5termatt/medicat_installer",
+          "githubStars": 3498
         },
         {
           "id": "misc-14896",
@@ -96218,7 +96371,8 @@
           "url": "https://github.com/PhoenixPE/PhoenixPE",
           "description": "WinPE Builder Tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PhoenixPE/PhoenixPE"
+          "githubUrl": "https://github.com/PhoenixPE/PhoenixPE",
+          "githubStars": 680
         },
         {
           "id": "misc-14897",
@@ -96269,7 +96423,8 @@
           "url": "https://www.rainmeter.net/",
           "description": "** / [Discord](https://discord.com/invite/rainmeter) or [⁠Seelen UI](https://github.com/eythaann/Seelen-UI) / [Discord](https://discord.gg/ABfASx5ZAJ) - Desktop Customization Environments",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/eythaann/Seelen-UI"
+          "githubUrl": "https://github.com/eythaann/Seelen-UI",
+          "githubStars": 19122
         },
         {
           "id": "misc-14902",
@@ -96280,7 +96435,8 @@
           "url": "https://openrgb.org/",
           "description": "**, **[WLED](https://kno.wled.ge/)**, [Aurora](https://www.project-aurora.com/), [LiquidCTL](https://github.com/liquidctl/liquidctl), [Artemis](https://artemis-rgb.com/) or [FireLight](https://github.com/nicolasdeory/firelight) - RGB Lighting Control",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/liquidctl/liquidctl"
+          "githubUrl": "https://github.com/liquidctl/liquidctl",
+          "githubStars": 2719
         },
         {
           "id": "misc-14903",
@@ -96331,7 +96487,8 @@
           "url": "https://github.com/valinet/ExplorerPatcher",
           "description": "Win 10 Style Customization App for Windows 11",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/valinet/ExplorerPatcher"
+          "githubUrl": "https://github.com/valinet/ExplorerPatcher",
+          "githubStars": 34612
         },
         {
           "id": "misc-14908",
@@ -96352,7 +96509,8 @@
           "url": "https://github.com/namazso/SecureUxTheme",
           "description": "or [UltraUXThemePatcher](https://mhoefs.eu/software_uxtheme.php?ref=syssel&lang=en) - UX Patcher",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/namazso/SecureUxTheme"
+          "githubUrl": "https://github.com/namazso/SecureUxTheme",
+          "githubStars": 3168
         },
         {
           "id": "misc-14910",
@@ -96363,7 +96521,8 @@
           "url": "https://github.com/hainguyents13/mechvibes-dx",
           "description": "or [MechaKeys](https://mechakeys.robolab.io/) - Keyboard Sound Effects",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hainguyents13/mechvibes-dx"
+          "githubUrl": "https://github.com/hainguyents13/mechvibes-dx",
+          "githubStars": 503
         },
         {
           "id": "misc-14911",
@@ -96394,7 +96553,8 @@
           "url": "https://github.com/sdushantha/recycle-bin-themes",
           "description": "Custom Recycle Bin Icons",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sdushantha/recycle-bin-themes"
+          "githubUrl": "https://github.com/sdushantha/recycle-bin-themes",
+          "githubStars": 583
         },
         {
           "id": "misc-14914",
@@ -96405,7 +96565,8 @@
           "url": "https://github.com/nptr/msstyleEditor",
           "description": "Visual Style Editor",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/nptr/msstyleEditor"
+          "githubUrl": "https://github.com/nptr/msstyleEditor",
+          "githubStars": 1097
         },
         {
           "id": "misc-14915",
@@ -96416,7 +96577,8 @@
           "url": "https://tweaker.ramensoftware.com/",
           "description": ", [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB) / [Discord](https://discord.gg/translucenttb), [NiceTaskbar](https://www.microsoft.com/en-us/p/nicetaskbar/9pkl2s93xwb5) - Taskbar Customization / [Old School Style](https://github.com/dremin/RetroBar)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TranslucentTB/TranslucentTB"
+          "githubUrl": "https://github.com/TranslucentTB/TranslucentTB",
+          "githubStars": 21264
         },
         {
           "id": "misc-14916",
@@ -96437,7 +96599,8 @@
           "url": "https://github.com/krlvm/AccentColorizer",
           "description": "Accent Color Customization",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/krlvm/AccentColorizer"
+          "githubUrl": "https://github.com/krlvm/AccentColorizer",
+          "githubStars": 545
         },
         {
           "id": "misc-14918",
@@ -96448,7 +96611,8 @@
           "url": "https://github.com/krlvm/BeautySearch",
           "description": "Search Customization",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/krlvm/BeautySearch"
+          "githubUrl": "https://github.com/krlvm/BeautySearch",
+          "githubStars": 638
         },
         {
           "id": "misc-14919",
@@ -96469,7 +96633,8 @@
           "url": "https://github.com/Metabolix/HackBGRT",
           "description": "Boot Logo Changer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Metabolix/HackBGRT"
+          "githubUrl": "https://github.com/Metabolix/HackBGRT",
+          "githubStars": 3014
         },
         {
           "id": "misc-14921",
@@ -96480,7 +96645,8 @@
           "url": "https://github.com/Maplespe/ExplorerBlurMica",
           "description": "File Explorer Effects",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Maplespe/ExplorerBlurMica"
+          "githubUrl": "https://github.com/Maplespe/ExplorerBlurMica",
+          "githubStars": 4353
         },
         {
           "id": "misc-14922",
@@ -96491,7 +96657,8 @@
           "url": "https://github.com/indiff/qttabbar",
           "description": "Windows File Explorer Enhancement",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/indiff/qttabbar"
+          "githubUrl": "https://github.com/indiff/qttabbar",
+          "githubStars": 5036
         },
         {
           "id": "misc-14923",
@@ -96502,7 +96669,8 @@
           "url": "https://lesferch.github.io/WinSetView/",
           "description": "Globally Set Explorer Folder Views / [GitHub](https://github.com/LesFerch/WinSetView)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LesFerch/WinSetView"
+          "githubUrl": "https://github.com/LesFerch/WinSetView",
+          "githubStars": 2112
         },
         {
           "id": "misc-14924",
@@ -96513,7 +96681,8 @@
           "url": "https://github.com/MicaForEveryone/MicaForEveryone",
           "description": "Title Bar Effects",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MicaForEveryone/MicaForEveryone"
+          "githubUrl": "https://github.com/MicaForEveryone/MicaForEveryone",
+          "githubStars": 5307
         },
         {
           "id": "misc-14925",
@@ -96524,7 +96693,8 @@
           "url": "https://fluentflyout.com/",
           "description": "/ [GitHub](https://github.com/unchihugo/FluentFlyout) (use github) or [ModernFlyouts](https://modernflyouts-community.github.io) - Modernized Flyout Menus",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/unchihugo/FluentFlyout"
+          "githubUrl": "https://github.com/unchihugo/FluentFlyout",
+          "githubStars": 5112
         },
         {
           "id": "misc-14926",
@@ -96545,7 +96715,8 @@
           "url": "https://github.com/OrangeJedi/Aerial",
           "description": "Apple TV Screensaver",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/OrangeJedi/Aerial"
+          "githubUrl": "https://github.com/OrangeJedi/Aerial",
+          "githubStars": 874
         },
         {
           "id": "misc-14928",
@@ -96556,7 +96727,8 @@
           "url": "https://github.com/matafokka/ExcelDarkThemeFix",
           "description": "Fix Excel on Themed Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/matafokka/ExcelDarkThemeFix"
+          "githubUrl": "https://github.com/matafokka/ExcelDarkThemeFix",
+          "githubStars": 163
         },
         {
           "id": "misc-14929",
@@ -96567,7 +96739,8 @@
           "url": "https://github.com/karnyadavdev/FontWizard",
           "description": "Change Windows System Fonts",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/karnyadavdev/FontWizard"
+          "githubUrl": "https://github.com/karnyadavdev/FontWizard",
+          "githubStars": 186
         },
         {
           "id": "misc-14930",
@@ -96578,7 +96751,8 @@
           "url": "https://www.mactype.net/",
           "description": "macOS Style System Font for Windows / [GitHub](https://github.com/snowie2000/mactype)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/snowie2000/mactype"
+          "githubUrl": "https://github.com/snowie2000/mactype",
+          "githubStars": 12070
         },
         {
           "id": "misc-14931",
@@ -96609,7 +96783,8 @@
           "url": "https://github.com/daltonmenezes/aura-theme",
           "description": "Custom App Theme",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/daltonmenezes/aura-theme"
+          "githubUrl": "https://github.com/daltonmenezes/aura-theme",
+          "githubStars": 3831
         },
         {
           "id": "misc-14935",
@@ -96640,7 +96815,8 @@
           "url": "https://github.com/morhetz/gruvbox",
           "description": "Custom App Theme / [GitHub](https://github.com/morhetz/gruvbox-contrib)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/morhetz/gruvbox"
+          "githubUrl": "https://github.com/morhetz/gruvbox",
+          "githubStars": 15878
         },
         {
           "id": "misc-14938",
@@ -96651,7 +96827,8 @@
           "url": "https://stephango.com/flexoki/",
           "description": "Custom App Theme / [GitHub](https://github.com/kepano/flexoki)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kepano/flexoki"
+          "githubUrl": "https://github.com/kepano/flexoki",
+          "githubStars": 3964
         },
         {
           "id": "misc-14939",
@@ -96672,7 +96849,8 @@
           "url": "https://github.com/LazoCoder/Pokemon-Terminal",
           "description": "Pokémon Terminal Themes",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LazoCoder/Pokemon-Terminal"
+          "githubUrl": "https://github.com/LazoCoder/Pokemon-Terminal",
+          "githubStars": 4814
         },
         {
           "id": "misc-14941",
@@ -96683,7 +96861,8 @@
           "url": "https://github.com/zhongyang219/TrafficMonitor/",
           "description": "System Monitor Themes",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/zhongyang219/TrafficMonitor"
+          "githubUrl": "https://github.com/zhongyang219/TrafficMonitor",
+          "githubStars": 47456
         },
         {
           "id": "misc-14942",
@@ -96704,7 +96883,8 @@
           "url": "https://roigoatzzz.netlify.app/",
           "description": "**, [2](https://wallsync.pages.dev/) - Wallpaper Site Index / [GitHub](https://github.com/leroiduflow/Wallsync)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leroiduflow/Wallsync"
+          "githubUrl": "https://github.com/leroiduflow/Wallsync",
+          "githubStars": 482
         },
         {
           "id": "misc-14944",
@@ -96715,7 +96895,8 @@
           "url": "https://wallhaven.cc/",
           "description": "** - Search Wallpapers / Some NSFW / [Downloader](https://github.com/eramdam/WallbaseDirectDownloader)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/eramdam/WallbaseDirectDownloader"
+          "githubUrl": "https://github.com/eramdam/WallbaseDirectDownloader",
+          "githubStars": 69
         },
         {
           "id": "misc-14945",
@@ -96726,7 +96907,8 @@
           "url": "https://www.wallwidgy.app/",
           "description": "** / [GitHub](https://github.com/not-ayan/wallwidgy), [Simple Desktops](https://simpledesktops.com/) or [Minimalistic Wallpaper](https://minimalistic-wallpaper.demolab.com/) - Minimalist Wallpapers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/not-ayan/wallwidgy"
+          "githubUrl": "https://github.com/not-ayan/wallwidgy",
+          "githubStars": 40
         },
         {
           "id": "misc-14946",
@@ -96747,7 +96929,8 @@
           "url": "https://github.com/jszczerbinsky/lwp",
           "description": "**, [DesktopHut](https://www.desktophut.com/) / [Discord](https://discord.com/invite/QzgnQtJdfs), [r/LivingBackgrounds](https://reddit.com/r/LivingBackgrounds), [WALLegend](https://wallegend.net/en/) or [MoeWalls](https://moewalls.com/) - Live Wallpapers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jszczerbinsky/lwp"
+          "githubUrl": "https://github.com/jszczerbinsky/lwp",
+          "githubStars": 965
         },
         {
           "id": "misc-14948",
@@ -96938,7 +97121,8 @@
           "url": "https://github.com/D3Ext/aesthetic-wallpapers",
           "description": "Aesthetic Wallpapers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/D3Ext/aesthetic-wallpapers"
+          "githubUrl": "https://github.com/D3Ext/aesthetic-wallpapers",
+          "githubStars": 3749
         },
         {
           "id": "misc-14967",
@@ -97009,7 +97193,8 @@
           "url": "https://github.com/TheRioMiner/Wallpaper-Engine-Pkg-to-Zip",
           "description": "/ [Collections](https://www.wallpaperengine.space/collections), [2](https://steamcommunity.com/sharedfiles/filedetails/?id=2801058904)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TheRioMiner/Wallpaper-Engine-Pkg-to-Zip"
+          "githubUrl": "https://github.com/TheRioMiner/Wallpaper-Engine-Pkg-to-Zip",
+          "githubStars": 116
         },
         {
           "id": "misc-14975",
@@ -97020,7 +97205,8 @@
           "url": "https://www.rocksdanister.com/lively/",
           "description": "** / [GitHub](https://github.com/rocksdanister/lively) or [ScreenPlay](https://screen-play.app/) - Live Wallpaper Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rocksdanister/lively"
+          "githubUrl": "https://github.com/rocksdanister/lively",
+          "githubStars": 20563
         },
         {
           "id": "misc-14976",
@@ -97041,7 +97227,8 @@
           "url": "https://github.com/hhannine/superpaper",
           "description": "Cross-Platform Multi-Monitor Wallpaper Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hhannine/superpaper"
+          "githubUrl": "https://github.com/hhannine/superpaper",
+          "githubStars": 1368
         },
         {
           "id": "misc-14978",
@@ -97052,7 +97239,8 @@
           "url": "https://github.com/nitishengineer/Wallhaven-Slideshow",
           "description": ", [Background Switcher](https://johnsad.ventures/software/backgroundswitcher/), [WinDynamicDesktop](https://github.com/t1m0thyj/WinDynamicDesktop) or [Dynamic Theme](https://apps.microsoft.com/detail/9nblggh1zbkw) - Wallpaper Slideshow / Auto-Change Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/nitishengineer/Wallhaven-Slideshow"
+          "githubUrl": "https://github.com/nitishengineer/Wallhaven-Slideshow",
+          "githubStars": 1
         },
         {
           "id": "misc-14979",
@@ -97063,7 +97251,8 @@
           "url": "https://github.com/SegoCode/AutoWall",
           "description": "Turn Videos / GIFs to Live Wallpapers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SegoCode/AutoWall"
+          "githubUrl": "https://github.com/SegoCode/AutoWall",
+          "githubStars": 778
         },
         {
           "id": "misc-14980",
@@ -97084,7 +97273,8 @@
           "url": "https://github.com/Achno/gowall",
           "description": "Wallpaper Color Scheme Converter",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Achno/gowall"
+          "githubUrl": "https://github.com/Achno/gowall",
+          "githubStars": 2347
         },
         {
           "id": "misc-14983",
@@ -97125,7 +97315,8 @@
           "url": "https://docs.paperless-ngx.com",
           "description": "** / [Doc Analyzer](https://github.com/clusterzx/paperless-ai/) / [GitHub](https://github.com/paperless-ngx/paperless-ngx), [OpenPaper](https://openpaper.work/en/), [papis](https://github.com/papis/papis), [⁠Docspell](https://docspell.org/) / [GitHub](https://github.com/eikek/docspell), [⁠Papra](https://papra.app/en/) / [GitHub](https://github.com/papra-hq/papra) or [DataShare](https://datashare.icij.org/) - Document Managers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/clusterzx/paperless-ai"
+          "githubUrl": "https://github.com/clusterzx/paperless-ai",
+          "githubStars": 6308
         },
         {
           "id": "misc-14990",
@@ -97136,7 +97327,8 @@
           "url": "https://loilo.github.io/diffr/",
           "description": "/ [GitHub](https://github.com/loilo/diffr), [TextCompare](https://www.textcompare.org/), [OnlineTextCompare](https://onlinetextcompare.com/) or [CompareText](https://www.comparetext.io/) - Compare Text",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/loilo/diffr"
+          "githubUrl": "https://github.com/loilo/diffr",
+          "githubStars": 32
         },
         {
           "id": "misc-14991",
@@ -97157,7 +97349,8 @@
           "url": "https://github.com/leedrake5/unredact",
           "description": "PDF Redaction Text Recovery",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leedrake5/unredact"
+          "githubUrl": "https://github.com/leedrake5/unredact",
+          "githubStars": 564
         },
         {
           "id": "misc-14993",
@@ -97168,7 +97361,8 @@
           "url": "https://ramensoftware.com/textify",
           "description": "or [WindowTextExtractor](https://github.com/AlexanderPro/WindowTextExtractor) - Copy Text from Any Dialog",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AlexanderPro/WindowTextExtractor"
+          "githubUrl": "https://github.com/AlexanderPro/WindowTextExtractor",
+          "githubStars": 400
         },
         {
           "id": "misc-14994",
@@ -97179,7 +97373,8 @@
           "url": "https://simon-knuth.github.io/scanner/index",
           "description": "/ [GitHub](https://github.com/simon-knuth/scanner) or [NAPS2](https://www.naps2.com/) - Scanner Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/simon-knuth/scanner"
+          "githubUrl": "https://github.com/simon-knuth/scanner",
+          "githubStars": 661
         },
         {
           "id": "misc-14995",
@@ -97190,7 +97385,8 @@
           "url": "https://www.docuseal.com/",
           "description": "Free Document Signing / [GitHub](https://github.com/docusealco/docuseal)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/docusealco/docuseal"
+          "githubUrl": "https://github.com/docusealco/docuseal",
+          "githubStars": 19396
         },
         {
           "id": "misc-14996",
@@ -97211,7 +97407,8 @@
           "url": "https://github.com/lorien/awesome-pastebins",
           "description": "** - Pastebin Index",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/lorien/awesome-pastebins"
+          "githubUrl": "https://github.com/lorien/awesome-pastebins",
+          "githubStars": 468
         },
         {
           "id": "misc-14998",
@@ -97222,7 +97419,8 @@
           "url": "https://privatebin.net/",
           "description": "**, **[Paste.to](https://paste.to/)**, [NoteBin](https://notebin.de/), [TxtBin](https://txtbin.org/) or [⁠ZeroBin](https://www.zerobin.net/) - Markdown Support / Syntax Highlighting / [Instances](https://privatebin.info/directory) / [GitHub](https://github.com/PrivateBin/PrivateBin)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PrivateBin/PrivateBin"
+          "githubUrl": "https://github.com/PrivateBin/PrivateBin",
+          "githubStars": 8815
         },
         {
           "id": "misc-14999",
@@ -97243,7 +97441,8 @@
           "url": "https://rentry.co/",
           "description": "**, [2](https://rentry.org/) - Markdown Support / Custom URLs / [CLI](https://github.com/radude/rentry) / [Styling](https://rentry.co/rentryarchived)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/radude/rentry"
+          "githubUrl": "https://github.com/radude/rentry",
+          "githubStars": 599
         },
         {
           "id": "misc-15001",
@@ -97264,7 +97463,8 @@
           "url": "https://fluffle.cc/",
           "description": "** - Markdown Support / Custom URLs / [Styling](https://fluffle.cc/docs/markdown) / [Source Code](https://git.0x8e.net/t/fluffle) / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/fluffle-note.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13394
         },
         {
           "id": "misc-15003",
@@ -97285,7 +97485,8 @@
           "url": "https://katb.in/",
           "description": "** - Plain Text / [GitHub](https://github.com/sphericalkat/katbin)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sphericalkat/katbin"
+          "githubUrl": "https://github.com/sphericalkat/katbin",
+          "githubStars": 216
         },
         {
           "id": "misc-15005",
@@ -97306,7 +97507,8 @@
           "url": "https://linx.sny.sh/paste",
           "description": "Markdown Support / Custom URLs / [GitHub](https://github.com/gabe565/linx-server)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/gabe565/linx-server"
+          "githubUrl": "https://github.com/gabe565/linx-server",
+          "githubStars": 36
         },
         {
           "id": "misc-15007",
@@ -97317,7 +97519,8 @@
           "url": "https://bpa.st/",
           "description": ", [2](https://bpa.st/) - Multi-Syntax / Markdown Support / [GitHub](https://github.com/supakeen/pinnwand)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/supakeen/pinnwand"
+          "githubUrl": "https://github.com/supakeen/pinnwand",
+          "githubStars": 230
         },
         {
           "id": "misc-15008",
@@ -97328,7 +97531,8 @@
           "url": "https://pastes.fmhy.net/",
           "description": ", [2](https://paste.fmhy.net/) - Markdown Support / [GitHub](https://github.com/fmhy/snowbin)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/snowbin"
+          "githubUrl": "https://github.com/fmhy/snowbin",
+          "githubStars": 67
         },
         {
           "id": "misc-15009",
@@ -97349,7 +97553,8 @@
           "url": "https://ghostbin.linuxbox.ninja/",
           "description": "Multi-Syntax / Markdown Support / [GitHub](https://github.com/borrougagnou/spectre-updated)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/borrougagnou/spectre-updated"
+          "githubUrl": "https://github.com/borrougagnou/spectre-updated",
+          "githubStars": 2
         },
         {
           "id": "misc-15011",
@@ -97360,7 +97565,8 @@
           "url": "https://cryptgeon.org/",
           "description": "Single View / Plain Text / [GitHub](https://github.com/cupcakearmy/cryptgeon)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cupcakearmy/cryptgeon"
+          "githubUrl": "https://github.com/cupcakearmy/cryptgeon",
+          "githubStars": 1595
         },
         {
           "id": "misc-15012",
@@ -97371,7 +97577,8 @@
           "url": "https://paste.boxlabs.uk/",
           "description": "Multi-Syntax / Markdown Support / [GitHub](https://github.com/boxlabss/PASTE)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/boxlabss/PASTE"
+          "githubUrl": "https://github.com/boxlabss/PASTE",
+          "githubStars": 26
         },
         {
           "id": "misc-15013",
@@ -97412,7 +97619,8 @@
           "url": "https://pastes.dev/",
           "description": "Multi-Syntax / [GitHub](https://github.com/lucko/paste)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/lucko/paste"
+          "githubUrl": "https://github.com/lucko/paste",
+          "githubStars": 356
         },
         {
           "id": "misc-15017",
@@ -97423,7 +97631,8 @@
           "url": "https://nopaste.boris.sh/",
           "description": "Multi-Syntax / [GitHub](https://github.com/bokub/nopaste)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bokub/nopaste"
+          "githubUrl": "https://github.com/bokub/nopaste",
+          "githubStars": 456
         },
         {
           "id": "misc-15018",
@@ -97434,7 +97643,8 @@
           "url": "https://pastefy.app/",
           "description": "Multi-Syntax / [Discord](https://go.intera.dev/discord) / [GitHub](https://github.com/interaapps/pastefy)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/interaapps/pastefy"
+          "githubUrl": "https://github.com/interaapps/pastefy",
+          "githubStars": 470
         },
         {
           "id": "misc-15019",
@@ -97445,7 +97655,8 @@
           "url": "https://paste.myst.rs/",
           "description": "Multi-Syntax / [GitHub](https://github.com/codemyst/pastemyst)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/codemyst/pastemyst"
+          "githubUrl": "https://github.com/codemyst/pastemyst",
+          "githubStars": 127
         },
         {
           "id": "misc-15020",
@@ -97496,7 +97707,8 @@
           "url": "https://bin.kv2.dev/",
           "description": "/ [GitHub](https://github.com/SitiSchu/memocho) or [bin](https://basedbin.fly.dev/) - Minimal Pastebins",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SitiSchu/memocho"
+          "githubUrl": "https://github.com/SitiSchu/memocho",
+          "githubStars": 45
         },
         {
           "id": "misc-15025",
@@ -97517,7 +97729,8 @@
           "url": "https://paste.sh/",
           "description": "Plain Text / [GitHub](https://github.com/dgl/paste.sh)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dgl/paste.sh"
+          "githubUrl": "https://github.com/dgl/paste.sh",
+          "githubStars": 152
         },
         {
           "id": "misc-15027",
@@ -97538,7 +97751,8 @@
           "url": "https://paste.sparked.host/",
           "description": "Plain Text / Syntax Highlighting / [GitHub](https://github.com/sparkedhost/paste)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sparkedhost/paste"
+          "githubUrl": "https://github.com/sparkedhost/paste",
+          "githubStars": 8
         },
         {
           "id": "misc-15029",
@@ -97559,7 +97773,8 @@
           "url": "https://itty.bitty.site/",
           "description": "Site / Pastebin / [GitHub](https://github.com/arfct/itty-bitty)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/arfct/itty-bitty"
+          "githubUrl": "https://github.com/arfct/itty-bitty",
+          "githubStars": 3463
         },
         {
           "id": "misc-15031",
@@ -97570,7 +97785,8 @@
           "url": "https://opengist.io/",
           "description": "/ [Demo](https://demo.opengist.io/) / [Discord](https://discord.gg/9Pm3X5scZT) / [GitHub](https://github.com/thomiceli/opengist), [Drift](https://drift.lol/) or [MicroBin](https://microbin.eu/) / [GitHub](https://github.com/szabodanika/microbin) - Self-Hosted Pastebins",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/thomiceli/opengist"
+          "githubUrl": "https://github.com/thomiceli/opengist",
+          "githubStars": 3448
         },
         {
           "id": "misc-15033",
@@ -97621,7 +97837,8 @@
           "url": "https://libretranslate.com/",
           "description": ", [2](https://translate.disroot.org/) - FOSS Translator / Self-Hosted / Offline / [GitHub](https://github.com/LibreTranslate/LibreTranslate)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LibreTranslate/LibreTranslate"
+          "githubUrl": "https://github.com/LibreTranslate/LibreTranslate",
+          "githubStars": 18111
         },
         {
           "id": "misc-15039",
@@ -97632,7 +97849,8 @@
           "url": "https://www.soimort.org/translate-shell/",
           "description": "Translation CLI / [GitHub](https://github.com/soimort/translate-shell)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/soimort/translate-shell"
+          "githubUrl": "https://github.com/soimort/translate-shell",
+          "githubStars": 7545
         },
         {
           "id": "misc-15040",
@@ -97693,7 +97911,8 @@
           "url": "https://dreamsavior.net/",
           "description": "or [Renpy Translator](https://github.com/anonymousException/renpy-translator) - CAT For Games",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anonymousException/renpy-translator"
+          "githubUrl": "https://github.com/anonymousException/renpy-translator",
+          "githubStars": 305
         },
         {
           "id": "misc-15046",
@@ -97704,7 +97923,8 @@
           "url": "https://github.com/ramjke/Translumo",
           "description": "Real-Time Translation Tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ramjke/Translumo"
+          "githubUrl": "https://github.com/ramjke/Translumo",
+          "githubStars": 6007
         },
         {
           "id": "misc-15047",
@@ -97715,7 +97935,8 @@
           "url": "https://poedit.com/",
           "description": "Software Translation / [GitHub](https://github.com/vslavik/poedit)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/vslavik/poedit"
+          "githubUrl": "https://github.com/vslavik/poedit",
+          "githubStars": 2066
         },
         {
           "id": "misc-15048",
@@ -97796,7 +98017,8 @@
           "url": "https://github.com/openai/whisper",
           "description": "** - Audio Transcription / Windows, macOS, Linux / [WebUI](https://huggingface.co/spaces/hf-audio/whisper-large-v3), [2](https://ggml.ai/whisper.cpp/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/openai/whisper"
+          "githubUrl": "https://github.com/openai/whisper",
+          "githubStars": 115352
         },
         {
           "id": "misc-15056",
@@ -97807,7 +98029,8 @@
           "url": "https://github.com/m-bain/whisperX",
           "description": "Advanced Whisper with timestamps / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/m-bain/whisperX"
+          "githubUrl": "https://github.com/m-bain/whisperX",
+          "githubStars": 27063
         },
         {
           "id": "misc-15057",
@@ -97838,7 +98061,8 @@
           "url": "https://github.com/chidiwilliams/buzz",
           "description": "Audio Transcription Tool / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/chidiwilliams/buzz"
+          "githubUrl": "https://github.com/chidiwilliams/buzz",
+          "githubStars": 23605
         },
         {
           "id": "misc-15060",
@@ -97849,7 +98073,8 @@
           "url": "https://handy.computer/",
           "description": "Audio Transcription Tool / Windows, macOS, Linux / [Discord](https://discord.gg/WVBeWsNXK4) / [GitHub](https://github.com/cjpais/Handy)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cjpais/Handy"
+          "githubUrl": "https://github.com/cjpais/Handy",
+          "githubStars": 43532
         },
         {
           "id": "misc-15061",
@@ -97890,7 +98115,8 @@
           "url": "https://gchq.github.io/CyberChef/",
           "description": "** / Web / [GitHub](https://github.com/gchq/CyberChef)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/gchq/CyberChef"
+          "githubUrl": "https://github.com/gchq/CyberChef",
+          "githubStars": 36834
         },
         {
           "id": "misc-15065",
@@ -97921,7 +98147,8 @@
           "url": "https://github.com/bee-san/Ciphey",
           "description": "Automated Decryption Tool / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bee-san/Ciphey"
+          "githubUrl": "https://github.com/bee-san/Ciphey",
+          "githubStars": 21855
         },
         {
           "id": "misc-15068",
@@ -97992,7 +98219,8 @@
           "url": "https://github.com/bewf/SearchDecode",
           "description": "⁠Base64 Search Decoder / Extension",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bewf/SearchDecode"
+          "githubUrl": "https://github.com/bewf/SearchDecode",
+          "githubStars": 2
         },
         {
           "id": "misc-15075",
@@ -98013,7 +98241,8 @@
           "url": "https://writewithharper.com/",
           "description": "** / Windows, macOS, Linux, Web / [Discord](https://discord.com/invite/JBqcAaKrzQ) / [GitHub](https://github.com/automattic/harper)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/automattic/harper"
+          "githubUrl": "https://github.com/automattic/harper",
+          "githubStars": 18578
         },
         {
           "id": "misc-15077",
@@ -98024,7 +98253,8 @@
           "url": "https://languagetool.org/",
           "description": "/ Windows, macOS, Linux, Web, Docker / [GitHub](https://github.com/languagetool-org/languagetool)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/languagetool-org/languagetool"
+          "githubUrl": "https://github.com/languagetool-org/languagetool",
+          "githubStars": 15388
         },
         {
           "id": "misc-15078",
@@ -98035,7 +98265,8 @@
           "url": "https://github.com/theJayTea/WritingTools",
           "description": "/ Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/theJayTea/WritingTools"
+          "githubUrl": "https://github.com/theJayTea/WritingTools",
+          "githubStars": 2583
         },
         {
           "id": "misc-15079",
@@ -98136,7 +98367,8 @@
           "url": "https://animated-fluent-emoji.vercel.app/",
           "description": "Microsoft Animated Emojis / [GitHub](https://github.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis"
+          "githubUrl": "https://github.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis",
+          "githubStars": 1107
         },
         {
           "id": "misc-15090",
@@ -98227,7 +98459,8 @@
           "url": "https://github.com/character-map-uwp/Character-Map-UWP",
           "description": "Custom Font & Emojis / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/character-map-uwp/Character-Map-UWP"
+          "githubUrl": "https://github.com/character-map-uwp/Character-Map-UWP",
+          "githubStars": 811
         },
         {
           "id": "misc-15099",
@@ -98238,7 +98471,8 @@
           "url": "https://monkeytype.com/",
           "description": "** - Custom Touch Typing Tests / [Discord](https://discord.com/invite/monkeytype) / [GitHub](https://github.com/monkeytypegame/monkeytype)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/monkeytypegame/monkeytype"
+          "githubUrl": "https://github.com/monkeytypegame/monkeytype",
+          "githubStars": 21231
         },
         {
           "id": "misc-15100",
@@ -98249,7 +98483,8 @@
           "url": "https://www.keybr.com/",
           "description": "** - Custom Touch Typing Practice / [GitHub](https://github.com/aradzie/keybr.com)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/aradzie/keybr.com"
+          "githubUrl": "https://github.com/aradzie/keybr.com",
+          "githubStars": 4924
         },
         {
           "id": "misc-15101",
@@ -98290,7 +98525,8 @@
           "url": "https://github.com/max-niederman/ttyper",
           "description": "or [⁠Smassh](https://github.com/kraanzu/smassh) - Typing Test TUIs",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/max-niederman/ttyper"
+          "githubUrl": "https://github.com/max-niederman/ttyper",
+          "githubStars": 1626
         },
         {
           "id": "misc-15105",
@@ -98401,7 +98637,8 @@
           "url": "https://notepad-plus-plus.org/",
           "description": "** - Notepad & Code Editor / Windows / [GitHub](https://github.com/notepad-plus-plus/notepad-plus-plus)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/notepad-plus-plus/notepad-plus-plus"
+          "githubUrl": "https://github.com/notepad-plus-plus/notepad-plus-plus",
+          "githubStars": 30225
         },
         {
           "id": "misc-15116",
@@ -98412,7 +98649,8 @@
           "url": "https://github.com/dail8859/NotepadNext",
           "description": "Notepad & Code Editor / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dail8859/NotepadNext"
+          "githubUrl": "https://github.com/dail8859/NotepadNext",
+          "githubStars": 14927
         },
         {
           "id": "misc-15117",
@@ -98423,7 +98661,8 @@
           "url": "https://evpo.net/encryptpad/",
           "description": "Encrypted Text Editor / Windows, macOS, Linux / [GitHub](https://github.com/evpo/EncryptPad)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/evpo/EncryptPad"
+          "githubUrl": "https://github.com/evpo/EncryptPad",
+          "githubStars": 479
         },
         {
           "id": "misc-15118",
@@ -98434,7 +98673,8 @@
           "url": "https://www.notepadsapp.com/",
           "description": "Text Editor / Windows / [GitHub](https://github.com/0x7c13/Notepads)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/0x7c13/Notepads"
+          "githubUrl": "https://github.com/0x7c13/Notepads",
+          "githubStars": 10418
         },
         {
           "id": "misc-15119",
@@ -98445,7 +98685,8 @@
           "url": "https://fastedit.frozenassassine.de/",
           "description": "Text Editor / Windows / [GitHub](https://github.com/FrozenAssassine/Fastedit)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FrozenAssassine/Fastedit"
+          "githubUrl": "https://github.com/FrozenAssassine/Fastedit",
+          "githubStars": 89
         },
         {
           "id": "misc-15120",
@@ -98456,7 +98697,8 @@
           "url": "https://github.com/hudy9x/kompad",
           "description": "Text Editor / Web",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hudy9x/kompad"
+          "githubUrl": "https://github.com/hudy9x/kompad",
+          "githubStars": 577
         },
         {
           "id": "misc-15121",
@@ -98477,7 +98719,8 @@
           "url": "https://zim-wiki.org/",
           "description": "Wiki Text Editor / Windows, macOS, Linux / [GitHub](https://github.com/zim-desktop-wiki/zim-desktop-wiki)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/zim-desktop-wiki/zim-desktop-wiki"
+          "githubUrl": "https://github.com/zim-desktop-wiki/zim-desktop-wiki",
+          "githubStars": 2210
         },
         {
           "id": "misc-15123",
@@ -98488,7 +98731,8 @@
           "url": "https://github.com/tomboy-notes/tomboy-ng",
           "description": "TomBoy-Based Text Editor / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tomboy-notes/tomboy-ng"
+          "githubUrl": "https://github.com/tomboy-notes/tomboy-ng",
+          "githubStars": 459
         },
         {
           "id": "misc-15124",
@@ -98519,7 +98763,8 @@
           "url": "https://docs.forestry.md/",
           "description": "/ [Note Sync](https://synch.run/) / [Web Clipper](https://github.com/obsidianmd/obsidian-clipper) / [Google Drive Sync](https://github.com/stravo1/obsidian-gdrive-sync) / [Guides](https://obsidian.md/help/) / [Forum](https://forum.obsidian.md/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/obsidianmd/obsidian-clipper"
+          "githubUrl": "https://github.com/obsidianmd/obsidian-clipper",
+          "githubStars": 5938
         },
         {
           "id": "misc-15128",
@@ -98530,7 +98775,8 @@
           "url": "https://anytype.io/",
           "description": "** / E2EE / Windows, macOS, Linux, Android, iOS / [Telegram](https://t.me/anytype) / [GitHub](https://github.com/anyproto/anytype-ts)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anyproto/anytype-ts"
+          "githubUrl": "https://github.com/anyproto/anytype-ts",
+          "githubStars": 9241
         },
         {
           "id": "misc-15129",
@@ -98551,7 +98797,8 @@
           "url": "https://logseq.com/",
           "description": "** - Outlining / Windows, macOS, Linux, Android, iOS, Web / [Discord](https://discord.com/invite/VNfUaTtdFb) / [GitHub](https://github.com/logseq/logseq)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/logseq/logseq"
+          "githubUrl": "https://github.com/logseq/logseq",
+          "githubStars": 46026
         },
         {
           "id": "misc-15131",
@@ -98562,7 +98809,8 @@
           "url": "https://notesnook.com/",
           "description": "** - Note-Taking / E2EE / Windows, macOS, Linux, Android, iOS, Web / [Discord](https://discord.com/invite/zQBK97EE22) / [GitHub](https://github.com/streetwriters/notesnook)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/streetwriters/notesnook"
+          "githubUrl": "https://github.com/streetwriters/notesnook",
+          "githubStars": 15108
         },
         {
           "id": "misc-15132",
@@ -98573,7 +98821,8 @@
           "url": "https://simplenote.com/",
           "description": "Note-Taking / Windows, macOS, Linux, Android, iOS, Web / [GitHub](https://github.com/Automattic/simplenote-electron)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Automattic/simplenote-electron"
+          "githubUrl": "https://github.com/Automattic/simplenote-electron",
+          "githubStars": 5308
         },
         {
           "id": "misc-15133",
@@ -98584,7 +98833,8 @@
           "url": "https://affine.pro/",
           "description": "Note-Taking / All Platforms + Web / [GitHub](https://github.com/toeverything/AFFiNE)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/toeverything/AFFiNE"
+          "githubUrl": "https://github.com/toeverything/AFFiNE",
+          "githubStars": 83216
         },
         {
           "id": "misc-15134",
@@ -98615,7 +98865,8 @@
           "url": "https://www.lokusmd.com/",
           "description": "Markdown Note-Taking / Windows, macOS, Linux / [GitHub](https://github.com/lokus-ai/lokus)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/lokus-ai/lokus"
+          "githubUrl": "https://github.com/lokus-ai/lokus",
+          "githubStars": 853
         },
         {
           "id": "misc-15137",
@@ -98626,7 +98877,8 @@
           "url": "https://triliumnotes.org/",
           "description": "Info Manager / Windows, macOS, Linux / [GitHub](https://github.com/TriliumNext/Trilium)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TriliumNext/Trilium"
+          "githubUrl": "https://github.com/TriliumNext/Trilium",
+          "githubStars": 39631
         },
         {
           "id": "misc-15138",
@@ -98647,7 +98899,8 @@
           "url": "https://github.com/cu/silicon",
           "description": "Note-Taking / Self-Hosted",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cu/silicon"
+          "githubUrl": "https://github.com/cu/silicon",
+          "githubStars": 266
         },
         {
           "id": "misc-15140",
@@ -98658,7 +98911,8 @@
           "url": "https://tolaria.md/",
           "description": "Markdown Note-Taking / Windows, macOS, Linux / [GitHub](https://github.com/refactoringhq/tolaria)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/refactoringhq/tolaria"
+          "githubUrl": "https://github.com/refactoringhq/tolaria",
+          "githubStars": 20728
         },
         {
           "id": "misc-15141",
@@ -98679,7 +98933,8 @@
           "url": "https://www.qownnotes.org/",
           "description": "Markdown Note-Taking / Windows, macOS, Linux / [Telegram](https://t.me/QOwnNotes) / [GitHub](https://github.com/pbek/QOwnNotes)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pbek/QOwnNotes"
+          "githubUrl": "https://github.com/pbek/QOwnNotes",
+          "githubStars": 6013
         },
         {
           "id": "misc-15143",
@@ -98690,7 +98945,8 @@
           "url": "https://github.com/vnotex/vnote",
           "description": "Markdown Note-Taking / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/vnotex/vnote"
+          "githubUrl": "https://github.com/vnotex/vnote",
+          "githubStars": 13117
         },
         {
           "id": "misc-15144",
@@ -98711,7 +98967,8 @@
           "url": "https://github.com/appml/neutrinote",
           "description": "Markdown Note-Taking / Android",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/appml/neutrinote"
+          "githubUrl": "https://github.com/appml/neutrinote",
+          "githubStars": 479
         },
         {
           "id": "misc-15146",
@@ -98722,7 +98979,8 @@
           "url": "https://quillpad.github.io/",
           "description": "Markdown Note-Taking / Android / [GitHub](https://github.com/quillpad/quillpad)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/quillpad/quillpad"
+          "githubUrl": "https://github.com/quillpad/quillpad",
+          "githubStars": 1442
         },
         {
           "id": "misc-15147",
@@ -98743,7 +99001,8 @@
           "url": "https://tiddlywiki.com/",
           "description": "Info Manager / Windows, macOS, Linux / [Desktop](https://github.com/tiddly-gittly/TidGi-Desktop)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tiddly-gittly/TidGi-Desktop"
+          "githubUrl": "https://github.com/tiddly-gittly/TidGi-Desktop",
+          "githubStars": 2014
         },
         {
           "id": "misc-15149",
@@ -98754,7 +99013,8 @@
           "url": "https://www.orgroam.com/",
           "description": "Info Manager / Self-Hosted / [GitHub](https://github.com/org-roam/org-roam)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/org-roam/org-roam"
+          "githubUrl": "https://github.com/org-roam/org-roam",
+          "githubStars": 6065
         },
         {
           "id": "misc-15150",
@@ -98775,7 +99035,8 @@
           "url": "https://usememos.com/",
           "description": "Note-Taking / Self-Hosted / [Discord](https://discord.gg/tfPJa4UmAv) / [GitHub](https://github.com/usememos/memos)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/usememos/memos"
+          "githubUrl": "https://github.com/usememos/memos",
+          "githubStars": 65247
         },
         {
           "id": "misc-15152",
@@ -98796,7 +99057,8 @@
           "url": "https://joplinapp.org/",
           "description": "Note-Taking / E2EE / All Platforms / [Firefox](https://addons.mozilla.org/en-US/firefox/addon/joplin-web-clipper/) / [Chrome](https://chrome.google.com/webstore/detail/joplin-web-clipper/alofnhikmmkdbbbgpnglcpdollgjjfek?hl=en-GB) / [Discord](https://discord.com/invite/d2HMPwE) / [GitHub](https://github.com/laurent22/joplin)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/laurent22/joplin"
+          "githubUrl": "https://github.com/laurent22/joplin",
+          "githubStars": 57782
         },
         {
           "id": "misc-15154",
@@ -98817,7 +99079,8 @@
           "url": "https://docmost.com/",
           "description": "Note-Taking / Self-Hosted / [GitHub](https://github.com/docmost/docmost)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/docmost/docmost"
+          "githubUrl": "https://github.com/docmost/docmost",
+          "githubStars": 22714
         },
         {
           "id": "misc-15156",
@@ -98828,7 +99091,8 @@
           "url": "https://github.com/dpradov/keynote-nf",
           "description": "Note-Taking / E2EE / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dpradov/keynote-nf"
+          "githubUrl": "https://github.com/dpradov/keynote-nf",
+          "githubStars": 363
         },
         {
           "id": "misc-15157",
@@ -98839,7 +99103,8 @@
           "url": "https://www.martinstoeckli.ch/silentnotes/",
           "description": "Note-Taking / E2EE / Windows, Android / [GitHub](https://github.com/martinstoeckli/SilentNotes)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/martinstoeckli/SilentNotes"
+          "githubUrl": "https://github.com/martinstoeckli/SilentNotes",
+          "githubStars": 355
         },
         {
           "id": "misc-15158",
@@ -98860,7 +99125,8 @@
           "url": "https://github.com/OmGodse/Notally",
           "description": "or [NotallyX](https://github.com/PhilKes/NotallyX) - Minimal Note-Taking / Android",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/OmGodse/Notally"
+          "githubUrl": "https://github.com/OmGodse/Notally",
+          "githubStars": 2236
         },
         {
           "id": "misc-15160",
@@ -98871,7 +99137,8 @@
           "url": "https://github.com/Kin69/EasyNotes",
           "description": "Minimal Note-Taking / Android",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Kin69/EasyNotes"
+          "githubUrl": "https://github.com/Kin69/EasyNotes",
+          "githubStars": 1115
         },
         {
           "id": "misc-15161",
@@ -98932,7 +99199,8 @@
           "url": "https://standardnotes.com/",
           "description": "Encrypted Notes / E2EE / All Platforms / [Web](https://app.standardnotes.com/) / [Discord](https://discord.com/invite/9VNW3kK554) / [GitHub](https://github.com/standardnotes/app)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/standardnotes/app"
+          "githubUrl": "https://github.com/standardnotes/app",
+          "githubStars": 6777
         },
         {
           "id": "misc-15167",
@@ -98943,7 +99211,8 @@
           "url": "https://excalidraw.com/",
           "description": "** - Whiteboard / [Sharing](https://excalihub.dev/) / [GitHub](https://github.com/excalidraw/excalidraw)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/excalidraw/excalidraw"
+          "githubUrl": "https://github.com/excalidraw/excalidraw",
+          "githubStars": 137884
         },
         {
           "id": "misc-15168",
@@ -98964,7 +99233,8 @@
           "url": "https://saber.adil.hanney.org/",
           "description": "Handwritten Notes / All Platforms / [GitHub](https://github.com/saber-notes/saber)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/saber-notes/saber"
+          "githubUrl": "https://github.com/saber-notes/saber",
+          "githubStars": 5204
         },
         {
           "id": "misc-15170",
@@ -98975,7 +99245,8 @@
           "url": "https://butterfly.linwood.dev/",
           "description": "Handwritten Notes / All Platforms / [Discord](https://discord.com/invite/97zFtYN) / [GitHub](https://github.com/LinwoodDev/Butterfly)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LinwoodDev/Butterfly"
+          "githubUrl": "https://github.com/LinwoodDev/Butterfly",
+          "githubStars": 2162
         },
         {
           "id": "misc-15171",
@@ -98986,7 +99257,8 @@
           "url": "https://xournalpp.github.io/",
           "description": "Handwritten Notes / Windows, macOS, Linux / [GitHub](https://github.com/xournalpp/xournalpp)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/xournalpp/xournalpp"
+          "githubUrl": "https://github.com/xournalpp/xournalpp",
+          "githubStars": 15854
         },
         {
           "id": "misc-15172",
@@ -98997,7 +99269,8 @@
           "url": "https://rnote.flxzt.net/",
           "description": "Handwritten Notes / Windows, macOS, Linux / [GitHub](https://github.com/flxzt/rnote)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/flxzt/rnote"
+          "githubUrl": "https://github.com/flxzt/rnote",
+          "githubStars": 12009
         },
         {
           "id": "misc-15173",
@@ -99068,7 +99341,8 @@
           "url": "https://drawnix.com/",
           "description": "Whiteboard / [GitHub](https://github.com/plait-board/drawnix/blob/develop/README_en.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/plait-board/drawnix"
+          "githubUrl": "https://github.com/plait-board/drawnix",
+          "githubStars": 15192
         },
         {
           "id": "misc-15181",
@@ -99159,7 +99433,8 @@
           "url": "https://www.libreoffice.org/",
           "description": "** - FOSS Office Suite / [GitHub](https://github.com/LibreOffice/core)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LibreOffice/core"
+          "githubUrl": "https://github.com/LibreOffice/core",
+          "githubStars": 4825
         },
         {
           "id": "misc-15190",
@@ -99180,7 +99455,8 @@
           "url": "https://massgrave.dev/office_c2r_links",
           "description": "** / [Linux](https://gist.github.com/eylenburg/38e5da371b7fedc0662198efc66be57b) / [macOS](https://massgrave.dev/office_for_mac) - Office Suite / [Hotkeys](https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-microsoft-365-e765366f-24fc-4054-870d-39b214f223fd) / [Removal Tool](https://github.com/abbodi1406/WHD/blob/master/scripts/OfficeScrubber_14.zip), [2](https://gitlab.com/stdout12/batutil/-/tree/master/OfficeScrubber), [3](https://codeberg.org/stdout12/BatUtil/src/branch/master/OfficeScrubber)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/abbodi1406/WHD"
+          "githubUrl": "https://github.com/abbodi1406/WHD",
+          "githubStars": 691
         },
         {
           "id": "misc-15192",
@@ -99211,7 +99487,8 @@
           "url": "https://office.ziziyi.com/",
           "description": ", [2](https://o.ziziyi.com/) - Online Office Suite / [GitHub](https://github.com/baotlake/office-website)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/baotlake/office-website"
+          "githubUrl": "https://github.com/baotlake/office-website",
+          "githubStars": 1533
         },
         {
           "id": "misc-15195",
@@ -99262,7 +99539,8 @@
           "url": "https://browserpad.org/",
           "description": "Local / [GitHub](https://github.com/Browserpad/browserpad)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Browserpad/browserpad"
+          "githubUrl": "https://github.com/Browserpad/browserpad",
+          "githubStars": 91
         },
         {
           "id": "misc-15200",
@@ -99273,7 +99551,8 @@
           "url": "https://edit.chaxus.com/",
           "description": "Local Saves / [GitHub](https://github.com/ranuts/document)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ranuts/document"
+          "githubUrl": "https://github.com/ranuts/document",
+          "githubStars": 2072
         },
         {
           "id": "misc-15201",
@@ -99284,7 +99563,8 @@
           "url": "https://edentext.app/",
           "description": "Local Saves / [GitHub](https://github.com/stffnb/edentext)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/stffnb/edentext"
+          "githubUrl": "https://github.com/stffnb/edentext",
+          "githubStars": 703
         },
         {
           "id": "misc-15202",
@@ -99305,7 +99585,8 @@
           "url": "https://notepad.js.org/",
           "description": "Local Saves / [GitHub](https://github.com/amitmerchant1990/notepad)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/amitmerchant1990/notepad"
+          "githubUrl": "https://github.com/amitmerchant1990/notepad",
+          "githubStars": 383
         },
         {
           "id": "misc-15204",
@@ -99376,7 +99657,8 @@
           "url": "https://pasteepad.com/",
           "description": "Local Saves / [GitHub](https://github.com/glauberramos/pastee)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/glauberramos/pastee"
+          "githubUrl": "https://github.com/glauberramos/pastee",
+          "githubStars": 7
         },
         {
           "id": "misc-15211",
@@ -99427,7 +99709,8 @@
           "url": "https://docs.fileverse.io/",
           "description": "Cloud Saves / [GitHub](https://github.com/fileverse/fileverse-ddocs)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fileverse/fileverse-ddocs"
+          "githubUrl": "https://github.com/fileverse/fileverse-ddocs",
+          "githubStars": 480
         },
         {
           "id": "misc-15216",
@@ -99458,7 +99741,8 @@
           "url": "https://tinylist.app/",
           "description": "Cloud Saves / [GitHub](https://github.com/baggachipz/tinylist)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/baggachipz/tinylist"
+          "githubUrl": "https://github.com/baggachipz/tinylist",
+          "githubStars": 133
         },
         {
           "id": "misc-15219",
@@ -99509,7 +99793,8 @@
           "url": "https://github.com/freeplane/freeplane",
           "description": "Freeplane — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/freeplane/freeplane"
+          "githubUrl": "https://github.com/freeplane/freeplane",
+          "githubStars": 4598
         },
         {
           "id": "misc-15224",
@@ -99610,7 +99895,8 @@
           "url": "https://github.com/juzzlin/Heimer",
           "description": "Heimer — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/juzzlin/Heimer"
+          "githubUrl": "https://github.com/juzzlin/Heimer",
+          "githubStars": 997
         },
         {
           "id": "misc-15234",
@@ -99631,7 +99917,8 @@
           "url": "https://github.com/insilmaril/vym",
           "description": "vym — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/insilmaril/vym"
+          "githubUrl": "https://github.com/insilmaril/vym",
+          "githubStars": 194
         },
         {
           "id": "misc-15236",
@@ -99642,7 +99929,8 @@
           "url": "https://www.tangentnotes.com/",
           "description": "Markdown Mind Mapping / [Discord](https://discord.gg/6VpvhUnxFe) / [GitHub](https://github.com/suchnsuch/Tangent)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/suchnsuch/Tangent"
+          "githubUrl": "https://github.com/suchnsuch/Tangent",
+          "githubStars": 596
         },
         {
           "id": "misc-15237",
@@ -99653,7 +99941,8 @@
           "url": "https://markmap.js.org/",
           "description": "Markdown Mind Mapping / [GitHub](https://github.com/markmap/markmap)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/markmap/markmap"
+          "githubUrl": "https://github.com/markmap/markmap",
+          "githubStars": 13414
         },
         {
           "id": "misc-15238",
@@ -99704,7 +99993,8 @@
           "url": "https://www.google.com/docs/about/",
           "description": "** / [HTML Converter](https://github.com/evbacher/gd2md-html) / [Templates](https://gdoc.io/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/evbacher/gd2md-html"
+          "githubUrl": "https://github.com/evbacher/gd2md-html",
+          "githubStars": 712
         },
         {
           "id": "misc-15243",
@@ -99845,7 +100135,8 @@
           "url": "https://typst.app/home",
           "description": "/ [Resources](https://github.com/qjcg/awesome-typst) / [Discord](https://discord.gg/2uDybryKPe) / [GitHub](https://github.com/typst/typst)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/qjcg/awesome-typst"
+          "githubUrl": "https://github.com/qjcg/awesome-typst",
+          "githubStars": 3641
         },
         {
           "id": "misc-15257",
@@ -99856,7 +100147,8 @@
           "url": "https://rustpad.io",
           "description": "/ [GitHub](https://github.com/ekzhang/rustpad)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ekzhang/rustpad"
+          "githubUrl": "https://github.com/ekzhang/rustpad",
+          "githubStars": 4096
         },
         {
           "id": "misc-15258",
@@ -99887,7 +100179,8 @@
           "url": "https://github.com/dathere/qsv",
           "description": "or [Xan](https://github.com/medialab/xan) - CSV CLI Toolkits",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dathere/qsv"
+          "githubUrl": "https://github.com/dathere/qsv",
+          "githubStars": 3932
         },
         {
           "id": "misc-15261",
@@ -99898,7 +100191,8 @@
           "url": "https://proton.me/drive/sheets",
           "description": "/ [Discord](https://discord.com/invite/proton), [DOCX Editor](https://www.docx-editor.dev/editor) / [GitHub](https://github.com/eigenpal/docx-editor), [⁠dSheets](https://sheets.fileverse.io/) or [EditCSVOnline](https://editcsv.com/) - Online Spreadsheet Viewers / CSV Editors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/eigenpal/docx-editor"
+          "githubUrl": "https://github.com/eigenpal/docx-editor",
+          "githubStars": 649
         },
         {
           "id": "misc-15262",
@@ -99909,7 +100203,8 @@
           "url": "https://github.com/antonycourtney/tad",
           "description": ", [Tree Sheets](https://strlen.com/treesheets/), [⁠SmoothCSV](https://smoothcsv.com/), [VisiData](https://www.visidata.org/), [Gnumeric](https://gnome.pages.gitlab.gnome.org/gnumeric-web/) or [Quadratic](https://www.quadratichq.com/) - Spreadsheet Viewers / CSV Editors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/antonycourtney/tad"
+          "githubUrl": "https://github.com/antonycourtney/tad",
+          "githubStars": 3526
         },
         {
           "id": "misc-15263",
@@ -99920,7 +100215,8 @@
           "url": "https://framacalc.org/",
           "description": "or [EtherCalc](https://ethercalc.net/) / [GitHub](https://github.com/audreyt/ethercalc) - Collaborative Spreadsheets",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/audreyt/ethercalc"
+          "githubUrl": "https://github.com/audreyt/ethercalc",
+          "githubStars": 3071
         },
         {
           "id": "misc-15264",
@@ -100051,7 +100347,8 @@
           "url": "https://textfx.withgoogle.com/",
           "description": "** - AI Creative Writing Tool / No Sign-Up / [GitHub](https://github.com/google/generative-ai-docs/tree/main/demos/palm/web/textfx)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/google/generative-ai-docs"
+          "githubUrl": "https://github.com/google/generative-ai-docs",
+          "githubStars": 2263
         },
         {
           "id": "misc-15279",
@@ -100072,7 +100369,8 @@
           "url": "https://kirill-live.itch.io/tuesday-js",
           "description": "Novel Editor / [GitHub](https://github.com/Kirilllive/tuesday-js)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Kirilllive/tuesday-js"
+          "githubUrl": "https://github.com/Kirilllive/tuesday-js",
+          "githubStars": 713
         },
         {
           "id": "misc-15281",
@@ -100083,7 +100381,8 @@
           "url": "https://www.renpy.org/",
           "description": "Novel Editor / [GitHub](https://github.com/renpy/renpy)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/renpy/renpy"
+          "githubUrl": "https://github.com/renpy/renpy",
+          "githubStars": 7170
         },
         {
           "id": "misc-15282",
@@ -100104,7 +100403,8 @@
           "url": "https://github.com/hughhowey/neo",
           "description": "Novel Editor",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hughhowey/neo"
+          "githubUrl": "https://github.com/hughhowey/neo",
+          "githubStars": 1765
         },
         {
           "id": "misc-15284",
@@ -100145,7 +100445,8 @@
           "url": "https://gatewayforge.com/",
           "description": "/ [Modules](https://gatewayforge.com/resources) / [Discord](https://discord.gg/c3PEQxxKfn) or [Chronicler](https://chronicler.pro/) / [Discord](https://discord.gg/cXJwcbe2b7) / [GitHub](https://github.com/mak-kirkland/chronicler) - Worldbuilding / Story Writing Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mak-kirkland/chronicler"
+          "githubUrl": "https://github.com/mak-kirkland/chronicler",
+          "githubStars": 752
         },
         {
           "id": "misc-15288",
@@ -100186,7 +100487,8 @@
           "url": "https://textusm.com/",
           "description": "User Story Map Generator / [GitHub](https://github.com/harehare/textusm)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/harehare/textusm"
+          "githubUrl": "https://github.com/harehare/textusm",
+          "githubStars": 191
         },
         {
           "id": "misc-15292",
@@ -100197,7 +100499,8 @@
           "url": "https://idyll-lang.org/editor",
           "description": "Create Interactive Essays / [GitHub](https://github.com/idyll-lang/idyll)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/idyll-lang/idyll"
+          "githubUrl": "https://github.com/idyll-lang/idyll",
+          "githubStars": 2045
         },
         {
           "id": "misc-15293",
@@ -100248,7 +100551,8 @@
           "url": "https://jeromedockes.github.io/labelbuddy/labelbuddy/current/",
           "description": "Annotation Tool / [GitHub](https://github.com/jeromedockes/labelbuddy)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jeromedockes/labelbuddy"
+          "githubUrl": "https://github.com/jeromedockes/labelbuddy",
+          "githubStars": 19
         },
         {
           "id": "misc-15298",
@@ -100339,7 +100643,8 @@
           "url": "https://mindwtr.app/",
           "description": "/ [GitHub](https://github.com/dongdongbh/Mindwtr)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dongdongbh/Mindwtr"
+          "githubUrl": "https://github.com/dongdongbh/Mindwtr",
+          "githubStars": 2641
         },
         {
           "id": "misc-15308",
@@ -100360,7 +100665,8 @@
           "url": "https://github.com/dooit-org/dooit",
           "description": "/ [Extras](https://github.com/dooit-org/dooit-extras)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dooit-org/dooit"
+          "githubUrl": "https://github.com/dooit-org/dooit",
+          "githubStars": 2984
         },
         {
           "id": "misc-15310",
@@ -100441,7 +100747,8 @@
           "url": "https://github.com/BaldissaraMatheus/Tasks.md",
           "description": "Tasks — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/BaldissaraMatheus/Tasks.md"
+          "githubUrl": "https://github.com/BaldissaraMatheus/Tasks.md",
+          "githubStars": 2233
         },
         {
           "id": "misc-15318",
@@ -100492,7 +100799,8 @@
           "url": "https://ascii.alienmelon.com/",
           "description": ", [⁠TextPaint](https://textpaint.com/) or [⁠ASCII Blaster](https://asdf.us/asciiblaster/), [2](https://ircart.github.io/asciiblaster/) / [GitHub](https://github.com/ircart/asciiblaster) - ASCII Paint Tools",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ircart/asciiblaster"
+          "githubUrl": "https://github.com/ircart/asciiblaster",
+          "githubStars": 5
         },
         {
           "id": "misc-15324",
@@ -100603,7 +100911,8 @@
           "url": "https://mikefarah.gitbook.io/yq/",
           "description": "Portable YAML Processor / [GitHub](https://github.com/mikefarah/yq)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mikefarah/yq"
+          "githubUrl": "https://github.com/mikefarah/yq",
+          "githubStars": 16514
         },
         {
           "id": "misc-15336",
@@ -100634,7 +100943,8 @@
           "url": "https://github.com/UmbrellaDocs/action-linkspector",
           "description": "Check Markdown Files for Dead Links",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/UmbrellaDocs/action-linkspector"
+          "githubUrl": "https://github.com/UmbrellaDocs/action-linkspector",
+          "githubStars": 33
         },
         {
           "id": "misc-15339",
@@ -100665,7 +100975,8 @@
           "url": "https://github.com/evbacher/gd2md-html",
           "description": "Convert Google Doc to Markdown",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/evbacher/gd2md-html"
+          "githubUrl": "https://github.com/evbacher/gd2md-html",
+          "githubStars": 712
         },
         {
           "id": "misc-15342",
@@ -100676,7 +100987,8 @@
           "url": "https://firecrawl.github.io/anydoc/",
           "description": "/ [GitHub](https://github.com/firecrawl/anydoc), [MarkItDown](https://github.com/microsoft/markitdown) or [GetMarkdown](https://www.getmarkdown.com/) - File to Markdown Converter",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/firecrawl/anydoc"
+          "githubUrl": "https://github.com/firecrawl/anydoc",
+          "githubStars": 24077
         },
         {
           "id": "misc-15343",
@@ -100707,7 +101019,8 @@
           "url": "https://github.com/ikatyang/emoji-cheat-sheet",
           "description": "Emoji Markdown Cheatsheet",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ikatyang/emoji-cheat-sheet"
+          "githubUrl": "https://github.com/ikatyang/emoji-cheat-sheet",
+          "githubStars": 13832
         },
         {
           "id": "misc-15346",
@@ -100738,7 +101051,8 @@
           "url": "https://markdownmonster.west-wind.com/",
           "description": "/ [GitHub](https://github.com/RickStrahl/MarkdownMonster)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/RickStrahl/MarkdownMonster"
+          "githubUrl": "https://github.com/RickStrahl/MarkdownMonster",
+          "githubStars": 1701
         },
         {
           "id": "misc-15349",
@@ -100749,7 +101063,8 @@
           "url": "https://www.zettlr.com/",
           "description": "/ [GitHub](https://github.com/Zettlr/Zettlr)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Zettlr/Zettlr"
+          "githubUrl": "https://github.com/Zettlr/Zettlr",
+          "githubStars": 14056
         },
         {
           "id": "misc-15350",
@@ -100770,7 +101085,8 @@
           "url": "https://jmcrafter26.github.io/tinymarkdwn-editor/",
           "description": "/ [GitHub](https://github.com/JMcrafter26/tinymarkdwn-editor)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JMcrafter26/tinymarkdwn-editor"
+          "githubUrl": "https://github.com/JMcrafter26/tinymarkdwn-editor",
+          "githubStars": 3
         },
         {
           "id": "misc-15352",
@@ -100781,7 +101097,8 @@
           "url": "https://github.com/ThisIs-Developer/Markdown-Viewer/",
           "description": "/ [Web](https://markdownviewer.pages.dev/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ThisIs-Developer/Markdown-Viewer"
+          "githubUrl": "https://github.com/ThisIs-Developer/Markdown-Viewer",
+          "githubStars": 603
         },
         {
           "id": "misc-15353",
@@ -100812,7 +101129,8 @@
           "url": "https://github.com/charmbracelet/glow",
           "description": "Glow — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/charmbracelet/glow"
+          "githubUrl": "https://github.com/charmbracelet/glow",
+          "githubStars": 28488
         },
         {
           "id": "misc-15356",
@@ -100823,7 +101141,8 @@
           "url": "https://github.com/oipoistar/tinta",
           "description": "⁠Tinta — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/oipoistar/tinta"
+          "githubUrl": "https://github.com/oipoistar/tinta",
+          "githubStars": 542
         },
         {
           "id": "misc-15357",
@@ -100864,7 +101183,8 @@
           "url": "https://markpad.sftwr.dev/",
           "description": "Lightweight / Minimal / [GitHub](https://github.com/alecdotdev/Markpad)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/alecdotdev/Markpad"
+          "githubUrl": "https://github.com/alecdotdev/Markpad",
+          "githubStars": 1564
         },
         {
           "id": "misc-15361",
@@ -100885,7 +101205,8 @@
           "url": "https://typst.app/home",
           "description": "** - LaTeX Alternative / [Resources](https://github.com/qjcg/awesome-typst) / [Discord](https://discord.gg/2uDybryKPe) / [GitHub](https://github.com/typst/typst)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/qjcg/awesome-typst"
+          "githubUrl": "https://github.com/qjcg/awesome-typst",
+          "githubStars": 3641
         },
         {
           "id": "misc-15363",
@@ -100946,7 +101267,8 @@
           "url": "https://tikz.dev/editor/",
           "description": "LaTeX TikZ Diagram Editor / [GitHub](https://github.com/DominikPeters/tikz-editor)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/DominikPeters/tikz-editor"
+          "githubUrl": "https://github.com/DominikPeters/tikz-editor",
+          "githubStars": 537
         },
         {
           "id": "misc-15369",
@@ -101027,7 +101349,8 @@
           "url": "https://github.com/tonsky/FiraCode",
           "description": ", [Cascadia Code](https://github.com/microsoft/cascadia-code) or [Maple Font](https://github.com/subframe7536/Maple-font) - Monospace Fonts",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tonsky/FiraCode"
+          "githubUrl": "https://github.com/tonsky/FiraCode",
+          "githubStars": 82258
         },
         {
           "id": "misc-15377",
@@ -101648,7 +101971,8 @@
           "url": "https://fontba.se/",
           "description": ", [NexusFont](https://www.xiles.app/) or [Linux Font Manager](https://github.com/FontManager/font-manager) - Font Managers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FontManager/font-manager"
+          "githubUrl": "https://github.com/FontManager/font-manager",
+          "githubStars": 1114
         },
         {
           "id": "misc-15440",
@@ -101749,7 +102073,8 @@
           "url": "https://github.com/SerCeMan/fontogen",
           "description": "** or [⁠Refont](https://refont.ai/) - Custom AI Font Generators",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SerCeMan/fontogen"
+          "githubUrl": "https://github.com/SerCeMan/fontogen",
+          "githubStars": 510
         },
         {
           "id": "misc-15451",
@@ -101930,7 +102255,8 @@
           "url": "https://github.com/ayoy/fontedit",
           "description": ", [metaflop](https://www.metaflop.com/), [MFEKglif](https://github.com/MFEK/glif), [Glyphr Studio](https://www.glyphrstudio.com/), [Birdfont](https://birdfont.org/), [Universal Sans](https://universalsans.com/) or [FontForge](https://fontforge.org/en-US/) / [GitHub](https://github.com/fontforge/fontforge) - Font / Typeface Editors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ayoy/fontedit"
+          "githubUrl": "https://github.com/ayoy/fontedit",
+          "githubStars": 359
         },
         {
           "id": "misc-15469",
@@ -102111,7 +102437,8 @@
           "url": "https://github.com/fmhy/FMHY-SafeGuard",
           "description": "** extension, or simply add our **[Filterlist](https://github.com/fmhy/FMHYFilterlist)** to your adblocker.",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/FMHY-SafeGuard"
+          "githubUrl": "https://github.com/fmhy/FMHY-SafeGuard",
+          "githubStars": 666
         },
         {
           "id": "misc-15589",
@@ -102382,7 +102709,8 @@
           "url": "https://github.com/fmhy/edit/pull/307",
           "description": "AllPCWorld - Uploaded KMS Matrix which is known malware",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13394
         },
         {
           "id": "misc-15616",
@@ -102493,7 +102821,8 @@
           "url": "https://github.com/fmhy/edit/issues/2835",
           "description": "Downloadly (video downloader) - Crypto miner",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13394
         },
         {
           "id": "misc-15627",
@@ -102564,7 +102893,8 @@
           "url": "https://github.com/leandromoreira/digital_video_introduction",
           "description": "** - Digital Video Guides / Resources",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leandromoreira/digital_video_introduction"
+          "githubUrl": "https://github.com/leandromoreira/digital_video_introduction",
+          "githubStars": 16452
         },
         {
           "id": "misc-15637",
@@ -102605,7 +102935,8 @@
           "url": "https://b.siobud.com/",
           "description": "/ [GitHub](https://github.com/Glimesh/broadcast-box), [Screen Share Party](https://ba.net/screen/) or [Screego](https://app.screego.net/) / [GitHub](https://github.com/screego/server/) - Web-Based Screen Sharing",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Glimesh/broadcast-box"
+          "githubUrl": "https://github.com/Glimesh/broadcast-box",
+          "githubStars": 2348
         },
         {
           "id": "misc-15641",
@@ -102616,7 +102947,8 @@
           "url": "https://github.com/leapbtw/uxplay-windows",
           "description": "AirPlay Receiver / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leapbtw/uxplay-windows"
+          "githubUrl": "https://github.com/leapbtw/uxplay-windows",
+          "githubStars": 940
         },
         {
           "id": "misc-15642",
@@ -102627,7 +102959,8 @@
           "url": "https://github.com/Hillobar/Rope",
           "description": "Video Face Swap Tools / Windows / [Discord](https://discord.com/invite/EcdVAFJzqp)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Hillobar/Rope"
+          "githubUrl": "https://github.com/Hillobar/Rope",
+          "githubStars": 5424
         },
         {
           "id": "misc-15643",
@@ -102648,7 +102981,8 @@
           "url": "https://www.nvidia.com/en-us/geforce/technologies/icat/",
           "description": "or [Video Compare](https://github.com/pixop/video-compare) - Video Quality Comparison & Analysis Tools / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pixop/video-compare"
+          "githubUrl": "https://github.com/pixop/video-compare",
+          "githubStars": 1857
         },
         {
           "id": "misc-15645",
@@ -102659,7 +102993,8 @@
           "url": "https://github.com/0x90d/videoduplicatefinder",
           "description": "Duplicate Video Finder / Windows, macOS, Linux, Docker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/0x90d/videoduplicatefinder"
+          "githubUrl": "https://github.com/0x90d/videoduplicatefinder",
+          "githubStars": 4043
         },
         {
           "id": "misc-15646",
@@ -102670,7 +103005,8 @@
           "url": "https://mkvdefaulttrackchanger.pages.dev/",
           "description": "Change Default MKV Subtitle / Audio Tracks / Windows, macOS, Linux / [GitHub](https://github.com/MikeMoolenaar/MkvDefaultTrackChanger)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MikeMoolenaar/MkvDefaultTrackChanger"
+          "githubUrl": "https://github.com/MikeMoolenaar/MkvDefaultTrackChanger",
+          "githubStars": 148
         },
         {
           "id": "misc-15647",
@@ -102681,7 +103017,8 @@
           "url": "https://github.com/anthwlock/untrunc",
           "description": "or [⁠MP4Recover](https://github.com/ActiveTK/MP4Recover) - Recover Broken MP4 Files / Docker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anthwlock/untrunc"
+          "githubUrl": "https://github.com/anthwlock/untrunc",
+          "githubStars": 3609
         },
         {
           "id": "misc-15648",
@@ -102762,7 +103099,8 @@
           "url": "https://github.com/yaboy58/BatchGuy",
           "description": "Blu-ray Ripping / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/yaboy58/BatchGuy"
+          "githubUrl": "https://github.com/yaboy58/BatchGuy",
+          "githubStars": 70
         },
         {
           "id": "misc-15656",
@@ -102793,7 +103131,8 @@
           "url": "https://github.com/oyvindln/vhs-decode",
           "description": "VHS Decoder / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/oyvindln/vhs-decode"
+          "githubUrl": "https://github.com/oyvindln/vhs-decode",
+          "githubStars": 2162
         },
         {
           "id": "misc-15659",
@@ -102804,7 +103143,8 @@
           "url": "https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio/blob/main/docs/README.en.md",
           "description": "Burn Visible Images onto Optical Discs",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio"
+          "githubUrl": "https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio",
+          "githubStars": 12236
         },
         {
           "id": "misc-15660",
@@ -102955,7 +103295,8 @@
           "url": "https://uguu.se/",
           "description": "128MB / 3 Hours / [GitHub](https://github.com/nokonoko/uguu)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/nokonoko/uguu"
+          "githubUrl": "https://github.com/nokonoko/uguu",
+          "githubStars": 1272
         },
         {
           "id": "misc-15683",
@@ -102986,7 +103327,8 @@
           "url": "https://obsproject.com/",
           "description": "** / Windows, macOS, Linux / [Discord](https://discord.com/invite/obsproject) / [GitHub](https://github.com/obsproject/obs-studio)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/obsproject/obs-studio"
+          "githubUrl": "https://github.com/obsproject/obs-studio",
+          "githubStars": 81474
         },
         {
           "id": "misc-15687",
@@ -102997,7 +103339,8 @@
           "url": "https://segra.tv/",
           "description": "/ [GitHub](https://github.com/Segergren/Segra), [⁠Rewind](https://biobuch.github.io/Rewind/) / [GitHub](https://github.com/BioBuch/Rewind), [SteelSeries Moments](https://steelseries.com/gg/moments), [⁠Ascent](https://www.tryascent.gg/), [Vice](https://splitshotz.github.io/Vice-Website/) / [GitHub](https://github.com/splitshotz/Vice)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Segergren/Segra"
+          "githubUrl": "https://github.com/Segergren/Segra",
+          "githubStars": 296
         },
         {
           "id": "misc-15688",
@@ -103008,7 +103351,8 @@
           "url": "https://github.com/lulzsun/RePlays",
           "description": "Game Recording / Clipping",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/lulzsun/RePlays"
+          "githubUrl": "https://github.com/lulzsun/RePlays",
+          "githubStars": 261
         },
         {
           "id": "misc-15689",
@@ -103029,7 +103373,8 @@
           "url": "https://www.mythtv.org/",
           "description": "Digital Video Recorder (DVR) / Windows, macOS, Linux / [GitHub](https://github.com/MythTV/mythtv)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MythTV/mythtv"
+          "githubUrl": "https://github.com/MythTV/mythtv",
+          "githubStars": 776
         },
         {
           "id": "misc-15693",
@@ -103040,7 +103385,8 @@
           "url": "https://recordly.dev/",
           "description": "/ Windows, macOS, Linux / [GitHub](https://github.com/webadderallorg/Recordly)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/webadderallorg/Recordly"
+          "githubUrl": "https://github.com/webadderallorg/Recordly",
+          "githubStars": 38779
         },
         {
           "id": "misc-15695",
@@ -103051,7 +103397,8 @@
           "url": "https://linuxecke.volkoh.de/vokoscreen/vokoscreen.html",
           "description": "/ Windows, Linux / [GitHub](https://github.com/vkohaupt/vokoscreenNG)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/vkohaupt/vokoscreenNG"
+          "githubUrl": "https://github.com/vkohaupt/vokoscreenNG",
+          "githubStars": 1535
         },
         {
           "id": "misc-15696",
@@ -103062,7 +103409,8 @@
           "url": "https://cap.so/",
           "description": "/ Windows, macOS, Linux, Web / [X](https://x.com/cap) / [Discord](https://discord.gg/y8gdQ3WRN3) / [GitHub](https://github.com/CapSoftware/Cap)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/CapSoftware/Cap"
+          "githubUrl": "https://github.com/CapSoftware/Cap",
+          "githubStars": 26992
         },
         {
           "id": "misc-15697",
@@ -103083,7 +103431,8 @@
           "url": "https://screen-rec.vercel.app/",
           "description": "/ Web / [GitHub](https://github.com/heysagnik/screenREC)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/heysagnik/screenREC"
+          "githubUrl": "https://github.com/heysagnik/screenREC",
+          "githubStars": 292
         },
         {
           "id": "misc-15699",
@@ -103134,7 +103483,8 @@
           "url": "https://handbrake.fr/",
           "description": "** or [VidCoder](https://vidcoder.net/) - Video Encoding Software / Windows, macOS, Linux / [Guide](https://www.rapidseedbox.com/blog/guide-to-mastering-handbrake) / [GitHub](https://github.com/HandBrake/HandBrake)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/HandBrake/HandBrake"
+          "githubUrl": "https://github.com/HandBrake/HandBrake",
+          "githubStars": 25497
         },
         {
           "id": "misc-15705",
@@ -103145,7 +103495,8 @@
           "url": "https://www.shutterencoder.com/",
           "description": "** - Video Encoding Software / Windows, macOS, Linux / [GitHub](https://github.com/paulpacifico/shutter-encoder)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/paulpacifico/shutter-encoder"
+          "githubUrl": "https://github.com/paulpacifico/shutter-encoder",
+          "githubStars": 3012
         },
         {
           "id": "misc-15706",
@@ -103186,7 +103537,8 @@
           "url": "https://github.com/Anime4000/IFME",
           "description": "Video Encoding / Windows, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Anime4000/IFME"
+          "githubUrl": "https://github.com/Anime4000/IFME",
+          "githubStars": 298
         },
         {
           "id": "misc-15710",
@@ -103197,7 +103549,8 @@
           "url": "https://github.com/rust-av/Av1an",
           "description": "Video Encoding / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rust-av/Av1an"
+          "githubUrl": "https://github.com/rust-av/Av1an",
+          "githubStars": 2027
         },
         {
           "id": "misc-15711",
@@ -103208,7 +103561,8 @@
           "url": "https://fastflix.org/",
           "description": "Video Conversion / Windows, macOS, Linux / [GitHub](https://github.com/cdgriffith/FastFlix)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cdgriffith/FastFlix"
+          "githubUrl": "https://github.com/cdgriffith/FastFlix",
+          "githubStars": 1615
         },
         {
           "id": "misc-15712",
@@ -103229,7 +103583,8 @@
           "url": "https://github.com/staxrip/staxrip/",
           "description": "Video Encoding / Contact Sheet + Thumbnails Creator / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/staxrip/staxrip"
+          "githubUrl": "https://github.com/staxrip/staxrip",
+          "githubStars": 3069
         },
         {
           "id": "misc-15714",
@@ -103250,7 +103605,8 @@
           "url": "https://github.com/Alkl58/NotEnoughAV1Encodes",
           "description": "AV1 Encoding / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Alkl58/NotEnoughAV1Encodes"
+          "githubUrl": "https://github.com/Alkl58/NotEnoughAV1Encodes",
+          "githubStars": 567
         },
         {
           "id": "misc-15716",
@@ -103261,7 +103617,8 @@
           "url": "https://github.com/mdhiggins/sickbeard_mp4_automator",
           "description": "Automate Video Processing / Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mdhiggins/sickbeard_mp4_automator"
+          "githubUrl": "https://github.com/mdhiggins/sickbeard_mp4_automator",
+          "githubStars": 1592
         },
         {
           "id": "misc-15717",
@@ -103282,7 +103639,8 @@
           "url": "https://github.com/fraunhoferhhi/vvenc",
           "description": ", [vvdec](https://github.com/fraunhoferhhi/vvdec) or [VVCEasy](https://github.com/MartinEesmaa/VVCEasy) - VVC Encode / Decode",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fraunhoferhhi/vvenc"
+          "githubUrl": "https://github.com/fraunhoferhhi/vvenc",
+          "githubStars": 1234
         },
         {
           "id": "misc-15719",
@@ -103393,7 +103751,8 @@
           "url": "https://github.com/BtbN/FFmpeg-Builds",
           "description": "or [media-autobuild_suite](https://github.com/m-ab-s/media-autobuild_suite) - Autobuild Tools",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/BtbN/FFmpeg-Builds"
+          "githubUrl": "https://github.com/BtbN/FFmpeg-Builds",
+          "githubStars": 12199
         },
         {
           "id": "misc-15731",
@@ -103404,7 +103763,8 @@
           "url": "https://ffmpeg-web.netlify.app/",
           "description": "/ [GitHub](https://github.com/Dinoosauro/ffmpeg-web), [FFmpeg Online](https://ffmpeg.wide.video/), [⁠ffmpeg webCLI](https://tejaswigowda.com/ffmpeg-webCLI/) / [GitHub](https://github.com/tejaswigowda/ffmpeg-webCLI), [⁠CompressO](https://compresso.codeforreal.com/) / [GitHub](https://github.com/codeforreal1/compressO) or [ffmpegwasm](https://ffmpegwasm.netlify.app/) / [2](https://ffmpeg.gcc.ac.cn/) / [GitHub](https://github.com/ffmpegwasm/ffmpeg.wasm) - FFmpeg Web Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Dinoosauro/ffmpeg-web"
+          "githubUrl": "https://github.com/Dinoosauro/ffmpeg-web",
+          "githubStars": 297
         },
         {
           "id": "misc-15732",
@@ -103415,7 +103775,8 @@
           "url": "https://github.com/leandromoreira/ffmpeg-libav-tutorial",
           "description": "or [ffmprovisr](https://amiaopensource.github.io/ffmprovisr/) - FFmpeg Guides",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leandromoreira/ffmpeg-libav-tutorial"
+          "githubUrl": "https://github.com/leandromoreira/ffmpeg-libav-tutorial",
+          "githubStars": 11083
         },
         {
           "id": "misc-15733",
@@ -103426,7 +103787,8 @@
           "url": "https://github.com/FFmpeg/asm-lessons",
           "description": "FFmpeg Assembly Language Lessons / Multiple Languages",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FFmpeg/asm-lessons"
+          "githubUrl": "https://github.com/FFmpeg/asm-lessons",
+          "githubStars": 12207
         },
         {
           "id": "misc-15734",
@@ -103457,7 +103819,8 @@
           "url": "https://github.com/4ndrs/PureMPV",
           "description": "Info Copy Tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/4ndrs/PureMPV"
+          "githubUrl": "https://github.com/4ndrs/PureMPV",
+          "githubStars": 48
         },
         {
           "id": "misc-15737",
@@ -103478,7 +103841,8 @@
           "url": "https://github.com/juancarlospaco/awesome-streaming-tools",
           "description": "** or [StreamerFreebies](https://streamerfreebies.com/) - Live Streaming Resources",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/juancarlospaco/awesome-streaming-tools"
+          "githubUrl": "https://github.com/juancarlospaco/awesome-streaming-tools",
+          "githubStars": 405
         },
         {
           "id": "misc-15739",
@@ -103489,7 +103853,8 @@
           "url": "https://obsproject.com/",
           "description": "** - Live Stream Manager / Windows, macOS, Linux / [Discord](https://discord.com/invite/obsproject) / [GitHub](https://github.com/obsproject/obs-studio)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/obsproject/obs-studio"
+          "githubUrl": "https://github.com/obsproject/obs-studio",
+          "githubStars": 81474
         },
         {
           "id": "misc-15740",
@@ -103500,7 +103865,8 @@
           "url": "https://ctt.cx/video/obs/",
           "description": "/ [Multi-Stream](https://sorayuki.github.io/obs-multi-rtmp/) / [Background Remover](https://github.com/locaal-ai/obs-backgroundremoval) / [Web App](https://github.com/Niek/obs-web) / [Phone Controller](https://github.com/Kounex/obs_blade) / [Smooth Zoom](https://github.com/JustAdumbPrsn/OBS-Smooth-Zoom) / [Plugin Updater](https://ko-fi.com/s/0b5bd4536d) / [Guide](https://www.nvidia.com/en-us/geforce/guides/broadcasting-guide/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/locaal-ai/obs-backgroundremoval"
+          "githubUrl": "https://github.com/locaal-ai/obs-backgroundremoval",
+          "githubStars": 4765
         },
         {
           "id": "misc-15741",
@@ -103531,7 +103897,8 @@
           "url": "https://streamlabs.com/",
           "description": "Live Stream Manager / Windows, macOS / [GitHub](https://github.com/streamlabs/desktop)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/streamlabs/desktop"
+          "githubUrl": "https://github.com/streamlabs/desktop",
+          "githubStars": 4894
         },
         {
           "id": "misc-15746",
@@ -103562,7 +103929,8 @@
           "url": "https://twitchat.fr/",
           "description": "Live Stream Manager / [Discord](https://discord.com/invite/fmqD2xUYvP) / [GitHub](https://github.com/Durss/Twitchat)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Durss/Twitchat"
+          "githubUrl": "https://github.com/Durss/Twitchat",
+          "githubStars": 333
         },
         {
           "id": "misc-15749",
@@ -103583,7 +103951,8 @@
           "url": "https://github.com/MrBrax/LiveStreamDVR",
           "description": "or [⁠StreamRecorder](https://streamrecorder.io/) - Live Stream Recorder",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MrBrax/LiveStreamDVR"
+          "githubUrl": "https://github.com/MrBrax/LiveStreamDVR",
+          "githubStars": 429
         },
         {
           "id": "misc-15751",
@@ -103604,7 +103973,8 @@
           "url": "https://github.com/eerimoq/moblin",
           "description": "IRL Live Streaming App / iOS",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/eerimoq/moblin"
+          "githubUrl": "https://github.com/eerimoq/moblin",
+          "githubStars": 812
         },
         {
           "id": "misc-15753",
@@ -103615,7 +103985,8 @@
           "url": "https://owncast.online/",
           "description": "/ [GitHub](https://github.com/owncast/owncast) or [Restreamer](https://github.com/datarhei/restreamer) - Self-Hosted Live Streaming",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/owncast/owncast"
+          "githubUrl": "https://github.com/owncast/owncast",
+          "githubStars": 11779
         },
         {
           "id": "misc-15754",
@@ -103636,7 +104007,8 @@
           "url": "https://github.com/PubPub-zz/ppInk/",
           "description": ", [⁠AnnotateWeb](https://annotateweb.com/), [gInk](https://github.com/geovens/gInk), [Screenshot](https://jpgonline.com/screenshot) or [Live Draw](https://github.com/antfu/live-draw) - Screen Annotation",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PubPub-zz/ppInk"
+          "githubUrl": "https://github.com/PubPub-zz/ppInk",
+          "githubStars": 1338
         },
         {
           "id": "misc-15756",
@@ -103677,7 +104049,8 @@
           "url": "https://github.com/wbt5/real-url",
           "description": "Copy Live Stream URLs",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/wbt5/real-url"
+          "githubUrl": "https://github.com/wbt5/real-url",
+          "githubStars": 7840
         },
         {
           "id": "misc-15760",
@@ -103688,7 +104061,8 @@
           "url": "https://github.com/xenova/chat-downloader",
           "description": "Retrieve Chat Messages from Livestreams",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/xenova/chat-downloader"
+          "githubUrl": "https://github.com/xenova/chat-downloader",
+          "githubStars": 1202
         },
         {
           "id": "misc-15761",
@@ -103789,7 +104163,8 @@
           "url": "https://github.com/alievk/avatarify-python",
           "description": "Real-Time Photo / Video Avatars",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/alievk/avatarify-python"
+          "githubUrl": "https://github.com/alievk/avatarify-python",
+          "githubStars": 16496
         },
         {
           "id": "misc-15771",
@@ -103810,7 +104185,8 @@
           "url": "https://github.com/krzemienski/awesome-video",
           "description": "** - Video Streaming Resources",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/krzemienski/awesome-video"
+          "githubUrl": "https://github.com/krzemienski/awesome-video",
+          "githubStars": 1971
         },
         {
           "id": "misc-15773",
@@ -103841,7 +104217,8 @@
           "url": "https://mpv.io/",
           "description": "** / [Frontend](https://github.com/tomasklaen/uosc) / [Custom Builder](https://mpv-easy.github.io/mpv-build/) / [Frontends](https://github.com/mpv-player/mpv/wiki/Applications-using-mpv) / Windows, macOS, Linux / [GitHub](https://github.com/mpv-player/mpv)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tomasklaen/uosc"
+          "githubUrl": "https://github.com/tomasklaen/uosc",
+          "githubStars": 3590
         },
         {
           "id": "misc-15776",
@@ -103852,7 +104229,8 @@
           "url": "https://github.com/clsid2/mpc-hc/",
           "description": "** or [MPC-BE](https://sourceforge.net/projects/mpcbe/) / Windows / [YT-DL Support](https://www.free-codecs.com/guides/how_to_stream_videos_with_mpc-hc.htm) / [OpenSubtitles Bypass](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/mp-opensubs.md) / [GitHub](https://github.com/Aleksoid1978/MPC-BE)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/clsid2/mpc-hc"
+          "githubUrl": "https://github.com/clsid2/mpc-hc",
+          "githubStars": 16470
         },
         {
           "id": "misc-15777",
@@ -103863,7 +104241,8 @@
           "url": "https://mpc-qt.github.io/",
           "description": "** - MPC UI w/ MPV Internal Player / Easy Setup / Windows, macOS, Linux / [GitHub](https://github.com/mpc-qt/mpc-qt)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mpc-qt/mpc-qt"
+          "githubUrl": "https://github.com/mpc-qt/mpc-qt",
+          "githubStars": 1189
         },
         {
           "id": "misc-15778",
@@ -103874,7 +104253,8 @@
           "url": "https://nightlies.videolan.org/",
           "description": "**, [2](https://www.videolan.org/) / Use Nightly for Correct Colors / Windows, macOS, Linux / [GitHub](https://github.com/videolan/vlc)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/videolan/vlc"
+          "githubUrl": "https://github.com/videolan/vlc",
+          "githubStars": 20910
         },
         {
           "id": "misc-15779",
@@ -103885,7 +104265,8 @@
           "url": "https://faststream.online/",
           "description": "** - Fragmentation Streaming Extension / [Firefox Note](https://github.com/Andrews54757/FastStream?tab=readme-ov-file#notice-for-firefox-extension-store-users) / Web / [GitHub](https://github.com/Andrews54757/FastStream/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Andrews54757/FastStream"
+          "githubUrl": "https://github.com/Andrews54757/FastStream",
+          "githubStars": 1050
         },
         {
           "id": "misc-15780",
@@ -103896,7 +104277,8 @@
           "url": "https://openvideofs.github.io",
           "description": "** or [Stream-Bypass](https://github.com/ByteDream/stream-bypass) - Use Streaming Sites in Ad-Free Player with Subs, Speed Control & More / Web",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ByteDream/stream-bypass"
+          "githubUrl": "https://github.com/ByteDream/stream-bypass",
+          "githubStars": 237
         },
         {
           "id": "misc-15781",
@@ -103917,7 +104299,8 @@
           "url": "https://potplayer.tv/",
           "description": "/ [Twitch Addon](https://github.com/TwitchPotPlayer/TwitchPotPlayer) / [YouTube Addon](https://chromewebstore.google.com/detail/potplayer-youtube-shortcu/cfdpeaefecdlkdlgdpjjllmhlnckcodp) / Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TwitchPotPlayer/TwitchPotPlayer"
+          "githubUrl": "https://github.com/TwitchPotPlayer/TwitchPotPlayer",
+          "githubStars": 270
         },
         {
           "id": "misc-15783",
@@ -103928,7 +104311,8 @@
           "url": "https://github.com/huynhsontung/Screenbox",
           "description": "/ Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/huynhsontung/Screenbox"
+          "githubUrl": "https://github.com/huynhsontung/Screenbox",
+          "githubStars": 4892
         },
         {
           "id": "misc-15784",
@@ -103939,7 +104323,8 @@
           "url": "https://github.com/vzhd1701/gridplayer",
           "description": ", [AVPlayer](http://www.awesomevideoplayer.com/) or [ICAT](https://www.nvidia.com/en-us/geforce/technologies/icat/) - Multi-Video Players",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/vzhd1701/gridplayer"
+          "githubUrl": "https://github.com/vzhd1701/gridplayer",
+          "githubStars": 2216
         },
         {
           "id": "misc-15785",
@@ -103950,7 +104335,8 @@
           "url": "https://github.com/tsl0922/ImPlay",
           "description": "/ Windows, macOS, Linux",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tsl0922/ImPlay"
+          "githubUrl": "https://github.com/tsl0922/ImPlay",
+          "githubStars": 794
         },
         {
           "id": "misc-15786",
@@ -103961,7 +104347,8 @@
           "url": "https://www.smplayer.info/",
           "description": ", [2](https://sourceforge.net/projects/smplayer/) / [SMTube](https://www.smtube.org/) / Windows, Linux / [GitHub](https://github.com/smplayer-dev/smplayer)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/smplayer-dev/smplayer"
+          "githubUrl": "https://github.com/smplayer-dev/smplayer",
+          "githubStars": 1098
         },
         {
           "id": "misc-15787",
@@ -103982,7 +104369,8 @@
           "url": "https://github.com/SuRGeoNix/Flyleaf",
           "description": "/ Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SuRGeoNix/Flyleaf"
+          "githubUrl": "https://github.com/SuRGeoNix/Flyleaf",
+          "githubStars": 937
         },
         {
           "id": "misc-15789",
@@ -104003,7 +104391,8 @@
           "url": "https://plyr.io/",
           "description": "Online HTML5, YouTube and Vimeo Player / [GitHub](https://github.com/sampotts/plyr)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sampotts/plyr"
+          "githubUrl": "https://github.com/sampotts/plyr",
+          "githubStars": 29955
         },
         {
           "id": "misc-15792",
@@ -104034,7 +104423,8 @@
           "url": "https://streamlink.github.io/",
           "description": "Extract Videos from Sites to Players / [Twitch Adblock](https://github.com/2bc4/streamlink-ttvlol) / [GitHub](https://github.com/streamlink/streamlink)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/2bc4/streamlink-ttvlol"
+          "githubUrl": "https://github.com/2bc4/streamlink-ttvlol",
+          "githubStars": 270
         },
         {
           "id": "misc-15795",
@@ -104055,7 +104445,8 @@
           "url": "https://syncplay.pl/",
           "description": "** - App / [GitHub](https://github.com/Syncplay/syncplay)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Syncplay/syncplay"
+          "githubUrl": "https://github.com/Syncplay/syncplay",
+          "githubStars": 2746
         },
         {
           "id": "misc-15797",
@@ -104076,7 +104467,8 @@
           "url": "https://github.com/Semro/syncwatch",
           "description": "** - Online Extension",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Semro/syncwatch"
+          "githubUrl": "https://github.com/Semro/syncwatch",
+          "githubStars": 182
         },
         {
           "id": "misc-15799",
@@ -104097,7 +104489,8 @@
           "url": "https://www.watchparty.me/",
           "description": "** - Online / Virtual Browser / [Discord](https://discord.gg/3rYj5HV) / [GitHub](https://github.com/howardchung/watchparty)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/howardchung/watchparty"
+          "githubUrl": "https://github.com/howardchung/watchparty",
+          "githubStars": 1296
         },
         {
           "id": "misc-15801",
@@ -104108,7 +104501,8 @@
           "url": "https://neko.m1k1o.net/",
           "description": "** - Docker Virtual Browser / [GitHub](https://github.com/m1k1o/neko)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/m1k1o/neko"
+          "githubUrl": "https://github.com/m1k1o/neko",
+          "githubStars": 22847
         },
         {
           "id": "misc-15802",
@@ -104139,7 +104533,8 @@
           "url": "https://getmetastream.com/",
           "description": "Online Extension / [Discord](https://discord.com/invite/nfwPRb9) / [GitHub](https://github.com/samuelmaddock/metastream)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/samuelmaddock/metastream"
+          "githubUrl": "https://github.com/samuelmaddock/metastream",
+          "githubStars": 2653
         },
         {
           "id": "misc-15805",
@@ -104220,7 +104615,8 @@
           "url": "https://github.com/zorchenhimer/MovieNight",
           "description": "Docker / [Discord](https://discord.gg/F2VSgjJ)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/zorchenhimer/MovieNight"
+          "githubUrl": "https://github.com/zorchenhimer/MovieNight",
+          "githubStars": 727
         },
         {
           "id": "misc-15813",
@@ -104231,7 +104627,8 @@
           "url": "https://github.com/FurqanHun/awesome-mpv",
           "description": "** - MPV Tools / Resources",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FurqanHun/awesome-mpv"
+          "githubUrl": "https://github.com/FurqanHun/awesome-mpv",
+          "githubStars": 61
         },
         {
           "id": "misc-15814",
@@ -104252,7 +104649,8 @@
           "url": "https://github.com/flowerey/flower-mpv-config",
           "description": "Automated MPV Configs",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/flowerey/flower-mpv-config"
+          "githubUrl": "https://github.com/flowerey/flower-mpv-config",
+          "githubStars": 15
         },
         {
           "id": "misc-15816",
@@ -104263,7 +104661,8 @@
           "url": "https://github.com/Samillion/ModernZ",
           "description": "or [uosc](https://github.com/tomasklaen/uosc) - Alt User Interfaces",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Samillion/ModernZ"
+          "githubUrl": "https://github.com/Samillion/ModernZ",
+          "githubStars": 1439
         },
         {
           "id": "misc-15817",
@@ -104274,7 +104673,8 @@
           "url": "https://github.com/open-dynaMIX/simple-mpv-webui",
           "description": "WebUI Controller",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/open-dynaMIX/simple-mpv-webui"
+          "githubUrl": "https://github.com/open-dynaMIX/simple-mpv-webui",
+          "githubStars": 168
         },
         {
           "id": "misc-15818",
