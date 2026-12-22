@@ -410,6 +410,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B11 batch 17: BPMN viewer/editor/PDF, dependency tree, syntax tree ----
+  "bpmn-viewer": () => import("@/components/tools/BpmnViewerTool"),
+  "bpmn-editor": () => import("@/components/tools/BpmnEditorTool"),
+  "bpmn-to-pdf-converter": () => import("@/components/tools/BpmnToPdfConverterTool"),
+  "dependency-tree-editor": () => import("@/components/tools/DependencyTreeEditorTool"),
+  "syntax-tree-generator": () => import("@/components/tools/SyntaxTreeGeneratorTool"),
   // ---- B11 batch 16: Venn, DOT preview, ER diagram ----
   "venn-diagram-maker": () => import("@/components/tools/VennDiagramMakerTool"),
   "graphviz-dot-previewer": () => import("@/components/tools/GraphvizDotPreviewerTool"),

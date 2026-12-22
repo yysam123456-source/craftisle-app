@@ -2052,6 +2052,167 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B11 batch 17: BPMN viewer/editor/PDF, dependency tree, syntax tree ----
+  "bpmn-viewer": {
+    title: "BPMN Viewer",
+    desc: "Read a BPMN 2.0 file as a process diagram.",
+    icon: "🧩",
+    category: CATEGORIES.dev,
+    seoTitle: "BPMN Viewer — Read .bpmn Files Online",
+    seoDesc: "Open a BPMN 2.0 file in the browser: events, tasks, gateways and sequence flows drawn as a layered process diagram, with no upload and no account. No upload.",
+    seoKeywords: ["bpmn viewer", "open bpmn file", "bpmn online", "view bpmn diagram", "bpmn xml viewer"],
+    description:
+      "A .bpmn file is XML, so opening one without a modeler means reading tags. This viewer parses the diagram-relevant part and draws the process: start and end events, tasks, the four gateway kinds, and every sequence flow with its label." +
+      "The layout follows the flows left to right, and loops are routed below the row instead of being dropped. That means a returned order or a retry path stays visible, which is usually the branch a reviewer is looking for." +
+      "The element table under the picture lists every node with its id, because the id — not the label — is what a flow references when something is wrong.",
+    howToUse: [
+      { heading: "Paste the XML", text: "The contents of a .bpmn file, definitions and all." },
+      { heading: "Read the diagram", text: "Green circle start, red ring end, diamonds for gateways." },
+      { heading: "Check the flow labels", text: "Yes/no and condition names sit on the arrows." },
+      { heading: "Download the SVG", text: "Vector output for a ticket or a doc." },
+    ],
+    useCases: [
+      { title: "Review a process", text: "See what a colleague exported without installing a modeler." },
+      { title: "Ticket attachments", text: "Render a .bpmn into something a screenshot can hold." },
+      { title: "Onboarding", text: "Walk a new team member through the flow." },
+    ],
+    faq: [
+      { q: "Which BPMN version is supported?", a: "BPMN 2.0. Namespaced elements are matched by local name, so the usual bpmn: and bpmn2: prefixes both work." },
+      { q: "Are pools and lanes drawn?", a: "No. Collaboration, pools and lanes are reported as skipped, and the process is drawn flat." },
+      { q: "Are the original coordinates used?", a: "No. The layout is computed from the flows, so the picture is readable even when the DI section is missing." },
+      { q: "Does it validate the file?", a: "It checks structure — resolvable flows, a start event, dead ends — and lists what it did not check." },
+      { q: "Is the file uploaded?", a: "No, parsing happens in this tab." },
+    ],
+    relatedTools: ["bpmn-editor", "bpmn-to-pdf-converter", "er-diagram-editor", "graphviz-dot-previewer"],
+  },
+  "bpmn-editor": {
+    title: "BPMN Editor",
+    desc: "Edit BPMN XML with live diagram and checks.",
+    icon: "✏️",
+    category: CATEGORIES.dev,
+    seoTitle: "BPMN Editor — Live Diagram & Checks",
+    seoDesc: "Edit BPMN 2.0 XML with a live diagram and structural checks in the browser: unresolved flows, missing start events and dead ends reported as you type.",
+    seoKeywords: ["bpmn editor", "edit bpmn online", "bpmn xml editor", "bpmn validation", "process diagram editor"],
+    description:
+      "This is a source editor, not a drag-and-drop canvas, and that is deliberate: a diff of XML is reviewable in a pull request while a canvas is not. Type in the left pane and the diagram and the checks update on the same keystroke." +
+      "The checks are the ones that catch real mistakes: a sequence flow pointing at an id that does not exist, two elements sharing an id, a process with no start event, a node nothing can reach and a node that leads nowhere. Each is reported in words, not as a stack trace." +
+      "The report is explicit about its limits. Boundary events, message flows, data objects and DI are not modelled; they are listed as skipped so a clean report is never read as a full BPMN compliance check.",
+    howToUse: [
+      { heading: "Paste or edit the XML", text: "Start from the sample and change names and flows." },
+      { heading: "Watch the diagram", text: "It re-renders as you type." },
+      { heading: "Read the checks", text: "Problems block, warnings ask a question." },
+      { heading: "Export", text: "Download the SVG or print it to PDF." },
+    ],
+    useCases: [
+      { title: "Quick fixes", text: "Correct a bad targetRef without opening a modeler." },
+      { title: "Teaching BPMN", text: "Change one flow and see what the diagram does." },
+      { title: "Code review", text: "Paste a diff hunk and check it still resolves." },
+    ],
+    faq: [
+      { q: "Can I drag shapes?", a: "No. Editing the XML is the input; the diagram is generated from it." },
+      { q: "Does it save my file?", a: "No. Copy the XML out, or download the diagram — nothing is stored." },
+      { q: "What counts as a problem?", a: "Unresolvable flow references, duplicate ids, a flow without source or target, and no start event." },
+      { q: "What counts as a warning?", a: "Missing end event, a dead end, an unreachable node, and an end event with an outgoing flow." },
+      { q: "Is this a full validator?", a: "No — it checks the diagram subset it draws and names the parts it skipped." },
+    ],
+    relatedTools: ["bpmn-viewer", "bpmn-to-pdf-converter", "xpath-tester", "xml-schema-validator"],
+  },
+  "bpmn-to-pdf-converter": {
+    title: "BPMN to PDF",
+    desc: "Export a BPMN process as a one-page PDF.",
+    icon: "📄",
+    category: CATEGORIES.converter,
+    seoTitle: "BPMN to PDF — Export Process Diagram",
+    seoDesc: "Convert a BPMN 2.0 file into a one-page PDF in the browser: same layout as the preview, selectable text, no upload and no modeler install. No upload, ever.",
+    seoKeywords: ["bpmn to pdf", "export bpmn pdf", "bpmn pdf converter", "process diagram pdf", "bpmn print"],
+    description:
+      "A screenshot of a process diagram is fine until someone zooms. This export draws the same layout into a real PDF page, so the text stays selectable and the lines stay sharp at any zoom." +
+      "The layout is computed from the sequence flows rather than copied from the DI coordinates, which means a file exported without a diagram section still produces a usable page instead of an empty frame." +
+      "pdf-lib is fetched only when you press the button. The page loads light, and the export happens entirely in the tab — no server, no queue, no account.",
+    howToUse: [
+      { heading: "Paste the BPMN file", text: "Definitions, process and sequence flows." },
+      { heading: "Press Download PDF", text: "pdf-lib loads, then the file is written locally." },
+      { heading: "Check the warnings", text: "They are listed before you export." },
+      { heading: "Open the PDF", text: "One page, sized to the diagram." },
+    ],
+    useCases: [
+      { title: "Process documentation", text: "Attach a printable diagram to a spec." },
+      { title: "Approval packs", text: "Send a PDF rather than XML nobody can open." },
+      { title: "Printing", text: "Hand a paper copy to a workshop." },
+    ],
+    faq: [
+      { q: "How many pages?", a: "One, sized to fit the diagram. Very large processes get a wide page rather than a split one." },
+      { q: "Is the text selectable?", a: "Yes, it is drawn as PDF text with Helvetica, not as an image." },
+      { q: "Are gateway shapes exact?", a: "Close: events are circles, gateways are rotated squares, tasks are rectangles. Decorative markers are simplified." },
+      { q: "Does it upload my file?", a: "No, everything is generated locally." },
+      { q: "Can I choose the page size?", a: "Not yet — the page grows to fit the layout." },
+    ],
+    relatedTools: ["bpmn-viewer", "bpmn-editor", "graphviz-dot-previewer", "er-diagram-editor"],
+  },
+  "dependency-tree-editor": {
+    title: "Dependency Tree Editor",
+    desc: "Turn a dependency tree into a diagram and JSON.",
+    icon: "🌳",
+    category: CATEGORIES.dev,
+    seoTitle: "Dependency Tree Editor — Tree to JSON",
+    seoDesc: "Paste npm ls or tree output and get a clean dependency diagram, a normalised tree and JSON in the browser, with repeated versions highlighted. No upload.",
+    seoKeywords: ["dependency tree", "npm ls viewer", "tree to json", "package tree diagram", "dependency graph"],
+    description:
+      "Terminal tree output is readable until you need to answer a question like which branch pulled in that version. This page parses the tree, draws it, and gives you the same data as JSON so it can be filtered." +
+      "Both common shapes are accepted: box drawing from npm, yarn and tree, and a plain indented list. A label can carry a version after a space, which is kept separately so the diagram shows name and version while the JSON keeps them apart." +
+      "Repeated name-plus-version pairs are highlighted rather than collapsed. Seeing that two branches depend on the same locked version is usually the reason someone parsed the tree in the first place.",
+    howToUse: [
+      { heading: "Paste the tree", text: "npm ls, tree, or your own indented outline." },
+      { heading: "Read the drawing", text: "Root on top, leaves below, repeated nodes highlighted." },
+      { heading: "Copy the JSON", text: "Nested objects with name, meta and children." },
+      { heading: "Download the SVG", text: "Vector output for a report." },
+    ],
+    useCases: [
+      { title: "Audit a lockfile", text: "See where a duplicate version came from." },
+      { title: "Architecture sketch", text: "Draw a module tree from an indented list." },
+      { title: "Data conversion", text: "Get a tree as JSON for a script." },
+    ],
+    faq: [
+      { q: "Does it read my package.json?", a: "No. Paste the output of npm ls, or any indented list." },
+      { q: "How are versions detected?", a: "Everything after the first space in a label becomes the meta field." },
+      { q: "What does the highlight mean?", a: "The same name and version appear more than once in the tree." },
+      { q: "Is there a size limit?", a: "The parse is linear and local; a few thousand lines are fine." },
+      { q: "Is my input uploaded?", a: "No." },
+    ],
+    relatedTools: ["syntax-tree-generator", "graphviz-dot-previewer", "json-formatter", "er-diagram-editor"],
+  },
+  "syntax-tree-generator": {
+    title: "Syntax Tree Generator",
+    desc: "Parse an expression and draw its syntax tree.",
+    icon: "🌿",
+    category: CATEGORIES.dev,
+    seoTitle: "Syntax Tree Generator — Expression AST",
+    seoDesc: "Build a syntax tree from an expression in the browser: real operator precedence, calls and comparisons, drawn as a tree with an indented text listing.",
+    seoKeywords: ["syntax tree generator", "ast viewer", "expression parser", "parse tree online", "precedence tree"],
+    description:
+      "A syntax tree is only useful if the precedence is the real one. This parser is a Pratt parser driven by a precedence table, so `a + b * c` puts the multiplication below the addition because the grammar says so, not because a regex guessed it." +
+      "The supported language is the expression subset that shows up in spreadsheets, config files and formulas: arithmetic with `^` binding to the right, comparisons, `&&`/`||`/`!`, parentheses and calls with arguments. Each node type gets its own colour in the drawing." +
+      "Constructs that would make the tree lie are refused by name: assignment, ternaries, single `&` or `|`. An error names a character position, so a typo is a fix rather than a puzzle.",
+    howToUse: [
+      { heading: "Type an expression", text: "Arithmetic, comparison, boolean or a call." },
+      { heading: "Read the tree", text: "Operators sit above their operands." },
+      { heading: "Check the listing", text: "The indented text is the same tree, copyable." },
+      { heading: "Download the SVG", text: "Vector output for a lesson or a doc." },
+    ],
+    useCases: [
+      { title: "Teaching precedence", text: "Show why `2 ^ 3 ^ 2` groups to the right." },
+      { title: "Debugging formulas", text: "See how a spreadsheet expression actually parses." },
+      { title: "Parser testing", text: "Compare your own parser output with a reference tree." },
+    ],
+    faq: [
+      { q: "Which operators are supported?", a: "`+ - * / % ^`, `== != < <= > >=`, `&& || !`, parentheses and calls. `^` is right-associative." },
+      { q: "Why is assignment refused?", a: "It would need statements, not an expression tree, and half-supporting it produces misleading trees." },
+      { q: "Are string literals handled?", a: "Yes, single or double quoted, with backslash escapes." },
+      { q: "Does it evaluate the expression?", a: "No, it only parses. The tree is the output." },
+      { q: "Is my input uploaded?", a: "No." },
+    ],
+    relatedTools: ["dependency-tree-editor", "jsonpath-tester", "jmespath-tester", "graphviz-dot-previewer"],
+  },
   // ---- B11 batch 16: Venn, DOT preview, ER diagram ----
   "venn-diagram-maker": {
     title: "Venn Diagram Maker",
