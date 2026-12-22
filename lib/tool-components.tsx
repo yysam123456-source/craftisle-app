@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B7 network (batch 2): cache headers, SPF/DMARC, magnet ----
+  "http-cache-header-analyzer": () => import("@/components/tools/HttpCacheHeaderAnalyzerTool"),
+  "spf-record-validator": () => import("@/components/tools/SpfRecordValidatorTool"),
+  "dmarc-record-generator": () => import("@/components/tools/DmarcRecordGeneratorTool"),
+  "magnet-link-viewer": () => import("@/components/tools/MagnetLinkViewerTool"),
   "chinese-to-pinyin": () => import("@/components/tools/ChineseToPinyinTool"),
   "fancy-text-generator": () => import("@/components/tools/FancyTextGeneratorTool"),
   "kana-romaji-converter": () => import("@/components/tools/KanaRomajiConverterTool"),

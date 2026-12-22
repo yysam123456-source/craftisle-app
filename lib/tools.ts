@@ -2052,6 +2052,131 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 2: cache headers, SPF/DMARC, magnet ----
+  "http-cache-header-analyzer": {
+    title: "Cache-Control Analyzer",
+    desc: "Explain what a browser and a CDN do with a Cache-Control header.",
+    icon: "⚡",
+    category: CATEGORIES.network,
+    seoTitle: "Cache-Control Analyzer — Free Online",
+    seoDesc: "Read a Cache-Control header and see what the browser and a CDN each do with it, with warnings for conflicting directives. Runs in your browser — no upload.",
+    seoKeywords: ["cache-control analyzer", "http cache header explained", "max-age vs s-maxage", "no-cache or no-store", "cdn cache header checker", "stale-while-revalidate tool"],
+    description:
+      "<p>Paste a <code>Cache-Control</code> header — or a whole header block — and read it back in terms of behaviour: what the browser keeps, what a shared cache keeps, and how long the response stays fresh.</p>" +
+      "<p>The common confusions are called out explicitly. <code>no-store</code> forbids storing anything while <code>no-cache</code> still stores and merely revalidates first; <code>s-maxage</code> overrides <code>max-age</code> for CDNs; <code>immutable</code> means nothing without a lifetime to back it. Contradictions such as <code>public</code> together with <code>private</code>, or a non-numeric <code>max-age</code>, are listed as warnings.</p>" +
+      "<p>Companion headers are understood too: <code>Expires</code>, <code>ETag</code>, <code>Last-Modified</code> and <code>Age</code>. A header value you paste is analysed locally, so internal endpoint names never leave the page.</p>",
+    howToUse: [
+      { heading: "Paste the header", text: "Cache-Control alone, or several header lines at once." },
+      { heading: "Press Analyse", text: "Each directive is listed with what it actually does." },
+      { heading: "Read the two verdicts", text: "One line for the browser, one for shared caches." },
+      { heading: "Check the warnings", text: "Conflicting or decorative directives appear at the bottom." },
+    ],
+    useCases: [
+      { title: "Static assets", text: "Confirm a hashed bundle is immutable for a year." },
+      { title: "CDN debugging", text: "See which header a CDN is really honouring." },
+      { title: "Privacy review", text: "Make sure a private response cannot be stored by a proxy." },
+    ],
+    faq: [
+      { q: "Does no-cache mean do not cache?", a: "No. It means store the response but revalidate before every reuse. no-store is the one that forbids storing." },
+      { q: "Which one wins, max-age or s-maxage?", a: "For a CDN, s-maxage. The browser follows max-age." },
+      { q: "Is Expires still useful?", a: "Only as an HTTP/1.0 fallback; max-age overrides it wherever both appear." },
+      { q: "Does it fetch the URL?", a: "No. You paste the header; nothing is requested." },
+    ],
+    relatedTools: ["http-status", "curl-to-code", "port-number-lookup", "user-agent"],
+  },
+  "spf-record-validator": {
+    title: "SPF Record Validator",
+    desc: "Break down an SPF record and count its DNS lookups.",
+    icon: "📧",
+    category: CATEGORIES.network,
+    seoTitle: "SPF Record Validator — Free Online",
+    seoDesc: "Validate an SPF record mechanism by mechanism and count the DNS lookups against the RFC 7208 budget of ten. Runs in your browser — no lookup, no upload.",
+    seoKeywords: ["spf record validator", "spf checker", "spf 10 lookup limit", "email spf syntax", "spf include explained", "dmarc and spf records"],
+    description:
+      "<p>Paste a <code>v=spf1</code> record and the validator walks it mechanism by mechanism, showing each qualifier, its argument, and whether it spends one of the ten DNS lookups a receiver is allowed.</p>" +
+      "<p>Evaluation is left to right and the first match decides the verdict, so an <code>all</code> that is not last makes everything after it unreachable — that and a missing <code>all</code> are both reported. Unknown mechanism names are flagged rather than ignored, IPv4 arguments are checked as address or CIDR, and <code>ptr</code> is called out as deprecated by RFC 7208.</p>" +
+      "<p>The lookup count is a local lower bound: nested <code>include</code> targets are not resolved here, so the real total can be higher. That is deliberate — resolving them would mean querying DNS for domains you pasted, which this tool never does.</p>",
+    howToUse: [
+      { heading: "Paste the record", text: "The v=spf1 line, quotes optional." },
+      { heading: "Press Validate", text: "Mechanisms appear with qualifier and argument." },
+      { heading: "Check the lookup count", text: "Above ten is a permanent error at the receiver." },
+      { heading: "Read the warnings", text: "Deprecated mechanisms and unreachable tails." },
+    ],
+    useCases: [
+      { title: "Deliverability triage", text: "Find why mail lands in spam after adding a sender." },
+      { title: "Vendor onboarding", text: "Add an include without breaking the ten-lookup budget." },
+      { title: "Audit prep", text: "Explain each mechanism to a reviewer." },
+    ],
+    faq: [
+      { q: "Does it resolve includes?", a: "No. It counts what one record implies; nested includes would need DNS queries." },
+      { q: "Why is ptr flagged?", a: "RFC 7208 deprecates it and many receivers ignore it." },
+      { q: "What does the lookup limit apply to?", a: "include, a, mx, ptr, exists and redirect, ten per check in total." },
+      { q: "Is the record sent anywhere?", a: "No, parsing is local." },
+    ],
+    relatedTools: ["dmarc-record-generator", "http-cache-header-analyzer", "mime-type-lookup", "unicode-punycode-converter"],
+  },
+  "dmarc-record-generator": {
+    title: "DMARC Record Generator",
+    desc: "Build a _dmarc TXT record from policy and reporting tags.",
+    icon: "🛡️",
+    category: CATEGORIES.network,
+    seoTitle: "DMARC Record Generator — Free Online",
+    seoDesc: "Build a DMARC TXT record from policy, reporting address and alignment tags, with each tag explained. Runs in your browser — no upload, nothing published.",
+    seoKeywords: ["dmarc record generator", "dmarc txt record", "p=none to reject", "dmarc rua reporting", "dmarc alignment adkim aspf", "email authentication setup"],
+    description:
+      "<p>Fill in the policy, an optional reporting address and the alignment modes, and the tool writes the <code>TXT</code> record you publish at <code>_dmarc.yourdomain.com</code>. Each tag is shown with what it does, so the record is not a string you copy blindly.</p>" +
+      "<p>The recommended path is built in: start at <code>p=none</code> with aggregate reports, read them, align every sender you actually use, then move to <code>quarantine</code> and finally <code>reject</code>. Publishing reject early silently drops receipts and password resets, which is the mistake this ordering exists to avoid.</p>" +
+      "<p>Values are validated before the record is produced — a reporting address must be a <code>mailto:</code> URI and <code>pct</code> must be 0–100. Remember that only one DMARC record may exist per host, so replace the old one rather than adding a second. Generation is local; nothing is queried or published.</p>",
+    howToUse: [
+      { heading: "Choose a policy", text: "Start with none while you collect reports." },
+      { heading: "Add a reporting address", text: "Aggregate reports arrive as daily XML." },
+      { heading: "Set alignment if needed", text: "Relaxed suits most senders; strict demands exact domains." },
+      { heading: "Copy the TXT value", text: "Publish it at the _dmarc host." },
+    ],
+    useCases: [
+      { title: "First DMARC rollout", text: "Get to p=none without breaking mail." },
+      { title: "Tightening policy", text: "Step up to reject once reports look clean." },
+      { title: "Subdomain control", text: "Set sp so subdomains do not fall back silently." },
+    ],
+    faq: [
+      { q: "Should I start with reject?", a: "No. Start at none, read the reports, then tighten." },
+      { q: "What is the difference between r and s?", a: "Relaxed accepts a subdomain of the From domain; strict requires an exact match." },
+      { q: "Can I have two DMARC records?", a: "No. A second TXT record at _dmarc is itself a permanent error." },
+      { q: "Does this publish anything?", a: "No. It only builds the string for you to publish." },
+    ],
+    relatedTools: ["spf-record-validator", "mime-type-lookup", "unicode-punycode-converter", "hash"],
+  },
+  "magnet-link-viewer": {
+    title: "Magnet Link Viewer",
+    desc: "Inspect a magnet URI: info hash, name, trackers, web seeds.",
+    icon: "🧲",
+    category: CATEGORIES.network,
+    seoTitle: "Magnet Link Viewer — Free Online",
+    seoDesc: "Inspect a magnet link: display name, info hash in hex and base32, trackers and web seeds. Runs in your browser — no download, no upload, no tracking.",
+    seoKeywords: ["magnet link viewer", "magnet uri parser", "btih hash decoder", "base32 torrent hash", "magnet tracker list", "torrent info hash"],
+    description:
+      "<p>A magnet link carries an identifier rather than a file. This viewer unpacks it: the <code>xt</code> exact-source urns, the suggested display name, every tracker and web seed, the exact length if present, and the info hash in both encodings.</p>" +
+      "<p>BitTorrent hashes come in two forms — 40 hex characters, or the older 32-character base32 string — and the tool converts base32 to hex so two links for the same torrent can be compared. A malformed hash is refused rather than half-decoded.</p>" +
+      "<p>The display name is metadata written by whoever created the link; it is not verified and can say anything, so treat it as a label. Nothing is announced to a tracker, no peer is contacted and no DHT lookup happens: the URI is parsed as text inside your browser.</p>",
+    howToUse: [
+      { heading: "Paste one or more links", text: "One magnet URI per line." },
+      { heading: "Press Inspect", text: "Name, hash, length, trackers and web seeds appear." },
+      { heading: "Compare two links", text: "Matching hex hashes mean the same torrent." },
+      { heading: "Copy the result", text: "Useful when filing a report about a bad link." },
+    ],
+    useCases: [
+      { title: "Link triage", text: "See what a link actually points at before opening a client." },
+      { title: "Deduplication", text: "Compare base32 and hex hashes for the same torrent." },
+      { title: "Tracker inspection", text: "List the trackers a link depends on." },
+    ],
+    faq: [
+      { q: "Does it download anything?", a: "No. Only the URI text is parsed; no peer or tracker is contacted." },
+      { q: "Is the display name reliable?", a: "No. It is a self-declared label from the link's creator." },
+      { q: "Why do two links look different but match?", a: "One used base32 and the other hex; the converted hash is the same." },
+      { q: "Can it open a .torrent file?", a: "Not in this tool — it handles magnet URIs only." },
+    ],
+    relatedTools: ["http-cache-header-analyzer", "mime-type-lookup", "unicode-punycode-converter", "base64"],
+  },
   // ---- B7 batch 1: addressing, ports, MIME, IDN ----
   "cidrs-merger-excluder": {
     title: "CIDR Merger & Excluder",
