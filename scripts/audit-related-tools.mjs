@@ -152,7 +152,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 365 → 366。新增 openpgp-signature-verifier（真实工具页，已注册 toolMeta + loader）。
 // 2026-12-22: 366 → 367。新增 pgp-key-generator（同上）。
 // 2026-12-22: 367 → 373。B5 批次 11：六个数据格式转换器（json↔toml / toml↔yaml / json↔jsonl / jsonl→csv）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 373);
+// 2026-12-22: 373 → 379。B5 批次 12：JSONPath / JSON Patch / JSON 脱敏 / Schema 生成 / Schema 示例 / JSONL 查看。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 379);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

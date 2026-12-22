@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B5 batch 12: JSON query, patch, redaction and schema ----
+  "jsonpath-tester": () => import("@/components/tools/JsonpathTesterTool"),
+  "json-patch-applier": () => import("@/components/tools/JsonPatchApplierTool"),
+  "json-redactor": () => import("@/components/tools/JsonRedactorTool"),
+  "json-schema-generator": () => import("@/components/tools/JsonSchemaGeneratorTool"),
+  "json-schema-example-generator": () => import("@/components/tools/JsonSchemaExampleGeneratorTool"),
+  "jsonl-viewer": () => import("@/components/tools/JsonlViewerTool"),
   // ---- B5 batch 11: data format converters ----
   "json-to-toml-converter": () => import("@/components/tools/JsonToTomlConverterTool"),
   "toml-to-json-converter": () => import("@/components/tools/TomlToJsonConverterTool"),

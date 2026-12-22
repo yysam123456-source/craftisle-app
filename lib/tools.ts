@@ -2052,6 +2052,198 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B5 batch 12: JSON query, patch, redaction and schema ----
+  "jsonpath-tester": {
+    title: "JSONPath Tester",
+    desc: "Query JSON with JSONPath and see every match path.",
+    icon: "🔎",
+    category: CATEGORIES.json,
+    seoTitle: "JSONPath Tester — Free Online",
+    seoDesc: "Test JSONPath in the browser: wildcards, recursive descent, slices and filters with comparisons, and every match's path printed. Runs in your browser.",
+    seoKeywords: ["jsonpath tester", "jsonpath online", "json query", "jsonpath filter", "jsonpath examples"],
+    description:
+      "JSONPath answers one question well: which parts of this document match this expression. This page prints each match together with its path, so a query that returns three values tells you exactly where those three values live." +
+      "Filters are the part people get wrong by hand. Here they run against each candidate node with <code>@</code> as that node, so <code>$.items[?(@.price &lt; 10 &amp;&amp; @.stock &gt; 0)].name</code> behaves the way the RFC 9535 examples describe, and a comparison against a missing member is reported as no match rather than as an error." +
+      "The subset is stated up front: identifiers, wildcards, indices, slices, recursive descent and filters with comparisons, regex and boolean logic. Unions of member names and script expressions are not approximated — the page rejects them and says so.",
+    howToUse: [
+      { heading: "Paste the document", text: "Any JSON value; the sample is a small store." },
+      { heading: "Type a path", text: "Start at $, then dots, brackets, wildcards or a filter." },
+      { heading: "Read the matches", text: "Each line is a path, an equals sign and the value found there." },
+      { heading: "Try the examples", text: "The chips replace the path with a common shape." },
+    ],
+    useCases: [
+      { title: "API response triage", text: "Find every price field in a nested payload." },
+      { title: "Config audits", text: "List every value behind a repeated key name." },
+      { title: "Test fixtures", text: "Check a path before pasting it into code." },
+    ],
+    faq: [
+      { q: "Which JSONPath version is this?", a: "A documented subset of RFC 9535: identifiers, wildcards, indices, slices, recursive descent and filters. Unions and script expressions are rejected with an error." },
+      { q: "Why does a filter not match anything?", a: "Comparisons against a missing member never match, which is deliberate: absence is not zero." },
+      { q: "Are paths in the result reusable?", a: "Yes, they are RFC 9535 style with quoted member names, so a path can be pasted back in." },
+      { q: "Is my document uploaded?", a: "No, the evaluation runs in this tab." },
+    ],
+    relatedTools: ["json-formatter", "json-validator", "json-jsonl-converter", "json-patch-applier"],
+  },
+  "json-patch-applier": {
+    title: "JSON Patch Applier",
+    desc: "Apply RFC 6902 JSON Patch operations in order.",
+    icon: "🩹",
+    category: CATEGORIES.json,
+    seoTitle: "JSON Patch Applier — Free Online",
+    seoDesc: "Apply an RFC 6902 JSON Patch or an RFC 7386 merge patch in the browser, with every operation checked and a failed test named by index. Runs in your browser.",
+    seoKeywords: ["json patch", "rfc 6902", "merge patch", "json patch online", "apply json patch"],
+    description:
+      "A JSON Patch is a list of operations: add, remove, replace, move, copy and test. They run in order against a working copy, so an operation that fails stops the patch at that index instead of leaving a half-applied document you have to guess about." +
+      "<code>test</code> is the operation that makes a patch safe. It asserts a value before the destructive part runs, and this page reports the expected and the actual value when it fails, which is usually all you need to see that the document is not the one the patch was written against." +
+      "The same page applies an RFC 7386 merge patch, because most APIs accept either and mixing them up is the usual bug. A merge patch is a plain object where a null deletes a key, which is a different idea from an operation list, and the toggle keeps them apart.",
+    howToUse: [
+      { heading: "Paste the document", text: "The JSON the patch was written against." },
+      { heading: "Pick the format", text: "RFC 6902 operations, or an RFC 7386 merge object." },
+      { heading: "Paste the patch", text: "A JSON array of operations, or one merge object." },
+      { heading: "Apply", text: "The result plus a comment listing each operation that ran." },
+    ],
+    useCases: [
+      { title: "Replay an API update", text: "Check what a client's patch would do before sending it." },
+      { title: "Review a change set", text: "See the resulting document rather than reading operations." },
+      { title: "Debug a 422", text: "Find the operation whose path no longer exists." },
+    ],
+    faq: [
+      { q: "Are operations applied to my input?", a: "No, they run on a deep copy; your text area is untouched." },
+      { q: "What does a failed test mean?", a: "The document differs from what the patch expects, so the patch stopped there." },
+      { q: "Can add append to an array?", a: "Yes, the path segment - appends, per RFC 6902." },
+      { q: "Is a merge patch the same thing?", a: "No. RFC 7386 is an object where null deletes; the toggle switches semantics." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["jsonpath-tester", "json-formatter", "json-validator", "json-redactor"],
+  },
+  "json-redactor": {
+    title: "JSON Redactor",
+    desc: "Replace secrets by key name without changing the shape.",
+    icon: "🕶️",
+    category: CATEGORIES.json,
+    seoTitle: "JSON Redactor — Hide Secrets Online",
+    seoDesc: "Redact secrets in JSON in the browser by key name at any depth: a label, a partial mask or a SHA-256 prefix, with the structure intact. Runs in your browser.",
+    seoKeywords: ["json redactor", "mask json secrets", "remove api keys from json", "sanitize json log", "anonymize json"],
+    description:
+      "Pasting a real payload into a bug report or a ticket is how keys leak. This page walks the document, replaces the value of any key whose name matches your list, and leaves everything else exactly where it was — so the shape that made the bug reproducible survives." +
+      "Matching is on the key name, at any depth, case-insensitive by default, which is what catches <code>apiKey</code>, <code>api_key</code> and <code>API-KEY</code> with one rule. The default list covers the usual suspects: passwords, tokens, cookies, session ids, card numbers and private keys." +
+      "Three replacement modes cover three jobs. A fixed label makes a payload safe to screenshot; keeping the last characters lets a human recognise which key it was; a truncated SHA-256 keeps two identical secrets comparable — both rows show the same hash — without revealing either.",
+    howToUse: [
+      { heading: "Paste the payload", text: "The sample already contains a key, a password and a session id." },
+      { heading: "Adjust the key list", text: "Comma or newline separated; matching ignores case." },
+      { heading: "Choose a replacement", text: "Label, last-characters mask or SHA-256 prefix." },
+      { heading: "Copy the result", text: "The summary lists how many values each key cost." },
+    ],
+    useCases: [
+      { title: "Bug reports", text: "Share a real response without sharing credentials." },
+      { title: "Log sharing", text: "Hand a captured payload to a colleague safely." },
+      { title: "Fixture cleanup", text: "Turn production data into a test fixture." },
+    ],
+    faq: [
+      { q: "Does it look at values or key names?", a: "Key names, at any depth. A secret under a key called note is not found — add that key if your payload does it." },
+      { q: "Is the hash reversible?", a: "No, it is a truncated SHA-256 and only good for comparing two values." },
+      { q: "Does it change types?", a: "Redacted values become strings, which is the point: the key stays, the secret does not." },
+      { q: "Are nested structures kept?", a: "Yes, only matched keys are replaced; everything else is copied through." },
+      { q: "Is the payload uploaded?", a: "No." },
+    ],
+    relatedTools: ["json-formatter", "jsonpath-tester", "json-validator", "json-patch-applier"],
+  },
+  "json-schema-generator": {
+    title: "JSON Schema Generator",
+    desc: "Infer a draft-07 schema from one or more samples.",
+    icon: "🧬",
+    category: CATEGORIES.json,
+    seoTitle: "JSON Schema Generator — Free Online",
+    seoDesc: "Generate a draft-07 JSON Schema from one sample or many in the browser: types, required, enum and format hints inferred from the data. Runs in your browser.",
+    seoKeywords: ["json schema generator", "generate schema from json", "json to schema", "draft-07 schema", "infer json schema"],
+    description:
+      "Writing a schema by hand from a real response is slow and easy to get subtly wrong. Paste one sample and you get the structure; paste an array of samples and the interesting part starts: <code>required</code> becomes the keys present in every object, and a field that is a number in one record and a string in another becomes a type list instead of a lie." +
+      "Two hints are inferred, both conservatively. <code>enum</code> appears only for a small set of distinct string or boolean values across samples — two to eight — so a status field is described properly while a numeric id stays a plain number. <code>format</code> appears only when every value matches one shape: email, date-time, date, uuid, ipv4, uri or hostname." +
+      "<code>additionalProperties</code> is left open on purpose. A sample can prove a key exists; it cannot prove no other key ever will, and a schema that closes the object will reject the next field the API adds.",
+    howToUse: [
+      { heading: "Paste a sample", text: "One object, or an array of records." },
+      { heading: "Decide how to read an array", text: "As several samples, or as one array value." },
+      { heading: "Generate", text: "The schema is draft-07 and ready for any validator." },
+      { heading: "Copy or download", text: "Use it with the JSON Schema Validator on this site." },
+    ],
+    useCases: [
+      { title: "Contract drafts", text: "Start from a real response instead of an empty file." },
+      { title: "Validation setup", text: "Get a first schema, then tighten it by hand." },
+      { title: "Data profiling", text: "See which keys are always present." },
+    ],
+    faq: [
+      { q: "What happens with one sample?", a: "Every key is required, because nothing contradicts it; add a second sample to loosen that." },
+      { q: "Why is my field not an enum?", a: "Enums are only emitted for 2 to 8 distinct string or boolean values across samples." },
+      { q: "Why no additionalProperties false?", a: "One sample cannot prove the key set is closed." },
+      { q: "Which draft is produced?", a: "Draft-07, the most widely implemented." },
+      { q: "Is the data uploaded?", a: "No." },
+    ],
+    relatedTools: ["json-schema-example-generator", "json-schema-validator", "json-to-typescript-zod", "json-formatter"],
+  },
+  "json-schema-example-generator": {
+    title: "JSON Schema Example Generator",
+    desc: "Build an example instance from a JSON Schema.",
+    icon: "🧪",
+    category: CATEGORIES.json,
+    seoTitle: "JSON Schema Example Generator — Free",
+    seoDesc: "Build an example instance from a JSON Schema in the browser: const, default, enum and $ref in order, formats get realistic values. Runs in your browser.",
+    seoKeywords: ["json schema example", "generate json from schema", "schema to sample", "mock json from schema", "json schema sample data"],
+    description:
+      "A schema describes every value it allows, which makes it a poor example. This page walks the schema and produces the smallest instance that satisfies the parts a schema actually states: required members, enums, defaults and formats." +
+      "Precedence is fixed and visible: <code>const</code>, then <code>default</code>, then <code>examples[0]</code>, then <code>enum[0]</code>, then the first <code>oneOf</code> or <code>anyOf</code> branch, then a typed placeholder. Nothing is randomised, so the same schema always yields the same example and a diff between two runs means the schema changed." +
+      "<code>$ref</code> resolves inside the same document, which covers both <code>#/definitions</code> and <code>#/$defs</code>. A reference cycle is reported instead of looping, and formats get values people can recognise — an email looks like an email, a uuid looks like a uuid — so the example is usable in a mock server.",
+    howToUse: [
+      { heading: "Paste the schema", text: "Draft-07 keywords; local $ref works." },
+      { heading: "Generate", text: "One instance, deterministic for the same schema." },
+      { heading: "Check optional members", text: "Required ones are always present; short objects keep every property." },
+      { heading: "Copy or download", text: "Paste it into a mock, a test or a doc." },
+    ],
+    useCases: [
+      { title: "Mock responses", text: "A body that satisfies the schema on the first try." },
+      { title: "Documentation", text: "Show a realistic body next to the schema." },
+      { title: "Test fixtures", text: "A deterministic starting point to edit." },
+    ],
+    faq: [
+      { q: "Does it validate against the schema?", a: "It only emits what the schema states; run the result through the JSON Schema Validator to be sure." },
+      { q: "Why are some properties missing?", a: "Optional properties are skipped in objects with more than six keys, to keep the example readable." },
+      { q: "Are external $ref files fetched?", a: "No, only references inside the same document." },
+      { q: "Is the output random?", a: "No, it is deterministic." },
+      { q: "Is the schema uploaded?", a: "No." },
+    ],
+    relatedTools: ["json-schema-generator", "json-schema-validator", "json-formatter", "json-to-typescript-zod"],
+  },
+  "jsonl-viewer": {
+    title: "JSONL Viewer",
+    desc: "Read JSON Lines as a table with per-column types.",
+    icon: "📋",
+    category: CATEGORIES.json,
+    seoTitle: "JSONL Viewer — Read JSON Lines Online",
+    seoDesc: "View JSON Lines as a table in the browser: the union of columns, per-column type counts, a substring filter and a row cap for large files. Runs in your browser.",
+    seoKeywords: ["jsonl viewer", "json lines viewer", "ndjson viewer", "view jsonl online", "jsonl to table"],
+    description:
+      "A JSONL file is a stream, not a table, so the first thing anyone does with one is try to see it as a table. This page builds the columns from the union of keys in first-seen order, which means a field that only appears in the last record still gets a column instead of being silently dropped." +
+      "The type counts under each header are the part that earns its space. <code>seats number×2 string×1</code> tells you immediately that one record has a quoted number, which is the kind of defect a plain pretty-printer hides." +
+      "Large files stay usable: a row cap keeps the table responsive, the substring filter narrows to the records you care about, and the line number column tells you where in the file a record actually is.",
+    howToUse: [
+      { heading: "Paste the lines", text: "One JSON value per line; blank lines are ignored." },
+      { heading: "Read the type counts", text: "A mixed count means a record does not match its neighbours." },
+      { heading: "Filter", text: "A substring match on the whole record, case-insensitive." },
+      { heading: "Raise the cap", text: "Show up to a thousand rows without leaving the page." },
+    ],
+    useCases: [
+      { title: "Log triage", text: "See which fields exist across an export." },
+      { title: "Type defects", text: "Spot a quoted number in an otherwise numeric column." },
+      { title: "Quick lookups", text: "Filter to one user or one request id." },
+    ],
+    faq: [
+      { q: "Why is a column full of dashes?", a: "The key exists in some records only; a dash means that record does not have it." },
+      { q: "What does number×2 string×1 mean?", a: "Two records have a number under that key and one has a string, which is usually a bug." },
+      { q: "Is there a file size limit?", a: "The page works on pasted text; keep it to a few megabytes." },
+      { q: "Can I export the table?", a: "Use the JSONL to CSV converter for a spreadsheet-ready file." },
+      { q: "Is the data uploaded?", a: "No." },
+    ],
+    relatedTools: ["jsonl-to-csv-converter", "json-jsonl-converter", "json-formatter", "csv-to-json"],
+  },
   // ---- B5 batch 11: data format converters ----
   "json-to-toml-converter": {
     title: "JSON to TOML Converter",
