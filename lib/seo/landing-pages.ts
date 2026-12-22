@@ -1371,25 +1371,35 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
     site: "craftisle",
     title: "Network Tools — IP Calculator, Port & UA Parser",
     description:
-      "Free network tools: IP radix conversion, IP address calculator, random port generator, user-agent parser. No signup, runs in browser.",
+      "Free network tools: CIDR merge and exclude, IP calculator and radix converter, IPv6 ULA and EUI-64 helpers, port and MIME lookups, Punycode converter, download time, user-agent parser. No signup, runs in browser.",
     keywords: ["network tools", "ip calculator", "user agent parser", "port generator"],
     h1: "Network Tools",
     intro: [
       "Network questions tend to arrive as small, specific puzzles: what range does this CIDR block actually cover, what is this IP in decimal, which port should a local service use, and what browser is really behind this user-agent string. Each has a definite answer and none of them justify a heavyweight toolkit.",
-      "Craftisle has four network tools answering those. They run in the browser, so you can inspect addresses and agent strings from your own traffic without uploading them.",
+      "Craftisle has twelve network tools answering those. They run in the browser, so you can inspect addresses, ports, record names and agent strings from your own traffic without uploading them.",
     ],
     sections: [
       {
+        heading: "IPv6 and interface identifiers",
+        paragraphs: [
+          "IPv6 ULA Generator draws an RFC 4193 prefix inside fd00::/8 together with the /64 subnets underneath it — the private IPv6 space you keep for a site instead of borrowing a provider allocation.",
+          "MAC to IPv6 EUI-64 Converter builds the interface identifier from a hardware address, and IPv6 to MAC walks the same rule backwards when an address still embeds one. Privacy addressing often erases that link, so the reverse tool says plainly when nothing can be recovered.",
+        ],
+      },
+      {
         heading: "Addresses and ranges",
         paragraphs: [
+          "CIDR Merger & Excluder collapses an allow-list into the smallest covering set and subtracts the ranges you do not own — the arithmetic behind a firewall rule that is longer than it needs to be.",
           "IP Calculator takes an address and works out the network details around it — the calculation behind subnetting questions that are easy to get wrong in your head.",
           "IP Radix Converter moves an address between representations, which is what you need when one system logs dotted decimal and another stores integers.",
         ],
       },
       {
-        heading: "Ports and agent strings",
+        heading: "Ports, record types and agent strings",
         paragraphs: [
           "Random Port Generator picks a port number, useful when you are standing up a local service and want to avoid the well-known ranges.",
+          "Port Number Lookup and MIME Type Lookup are the two reference questions that arrive while configuring a server: what does this port usually serve, and which Content-Type should an extension send. Both answer from committed tables, so no host is probed and no file is read.",
+          "Unicode to Punycode Converter shows the xn-- form a resolver actually sees, which is the name a certificate has to cover. Download Time Calculator turns a file size and a line speed into hours and minutes, keeping megabits and megabytes apart.",
           "User-Agent Parser breaks a UA string into browser, version, and platform. This is more useful than it sounds: UA strings are deliberately misleading, and reading one by eye reliably produces the wrong answer.",
         ],
       },

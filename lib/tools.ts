@@ -2052,6 +2052,256 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 1: addressing, ports, MIME, IDN ----
+  "cidrs-merger-excluder": {
+    title: "CIDR Merger & Excluder",
+    desc: "Merge overlapping IPv4 blocks and subtract exclusions.",
+    icon: "🧮",
+    category: CATEGORIES.network,
+    seoTitle: "CIDR Merger & Excluder — Free Online",
+    seoDesc: "Merge overlapping IPv4 CIDR blocks and carve exclusions out of them. Paste a list, get the smallest covering set plus address counts. Runs in your browser.",
+    seoKeywords: ["cidr merger", "merge cidr blocks online", "ip range merge tool", "cidr exclude calculator", "summarize ip ranges", "aggregate ipv4 subnets", "cidr calculator offline", "no upload cidr tool"],
+    description:
+      "<p>Paste a list of IPv4 blocks and get the smallest set that covers all of them: overlapping and adjacent ranges are collapsed, then re-split on the CIDR boundaries they actually align to.</p>" +
+      "<p>A second, optional list is subtracted from the first. The tool re-splits whatever remains, so excluding a single /25 inside a /24 returns two /26s rather than an approximate block. Address counts are reported for every block and for the final remainder.</p>" +
+      "<p>A bare address is treated as /32, blank lines and lines starting with # are ignored, and all arithmetic is unsigned 32-bit — a /0 means the whole space. Firewall and VPN plans are exactly the kind of data you should not paste into a random site, so the calculation runs entirely in your browser.</p>",
+    howToUse: [
+      { heading: "Paste the blocks to keep", text: "One CIDR block or bare address per line." },
+      { heading: "Add exclusions", text: "Optional second list, same format." },
+      { heading: "Press Merge blocks", text: "The result lists merged blocks plus any remainder ranges." },
+      { heading: "Copy or download", text: "The output is plain text ready for a firewall rule." },
+    ],
+    useCases: [
+      { title: "Firewall rules", text: "Turn a messy allow-list into the fewest possible entries." },
+      { title: "Cloud security groups", text: "Carve a shared /16 down to the subnets you actually own." },
+      { title: "Audit prep", text: "Show the exact ranges behind a summarised prefix." },
+    ],
+    faq: [
+      { q: "Does it handle IPv6?", a: "No. This tool deliberately covers IPv4 only; IPv6 blocks are refused rather than silently mis-parsed." },
+      { q: "Why did my /24 split into two blocks?", a: "Because an exclusion cut through the middle of it. Aligned halves are the only exact answer." },
+      { q: "Is a bare address allowed?", a: "Yes, it is read as /32." },
+      { q: "Are duplicate lines a problem?", a: "No, duplicates and overlaps collapse into one range before merging." },
+      { q: "Is my address plan uploaded?", a: "No. Parsing and arithmetic happen in the page." },
+    ],
+    relatedTools: ["ip-calc", "ip-radix", "random-port-generator", "port-number-lookup"],
+  },
+  "download-time-calculator": {
+    title: "Download Time Calculator",
+    desc: "Estimate how long a download takes at a given speed.",
+    icon: "⏳",
+    category: CATEGORIES.network,
+    seoTitle: "Download Time Calculator — Free Online",
+    seoDesc: "Estimate download time from file size and connection speed, with a 15% overhead line and megabits kept apart from megabytes. Runs in your browser.",
+    seoKeywords: ["download time calculator", "how long to download", "file transfer time calculator", "mbps to download time", "bandwidth time calculator", "upload time estimate", "data transfer calculator"],
+    description:
+      "<p>Enter a file size and a connection speed to see how long the transfer takes. The size unit is kilobytes, megabytes, gigabytes or terabytes; the speed unit covers Kbps, Mbps, Gbps and the byte-per-second forms that download managers show.</p>" +
+      "<p>Mixing bits and bytes is the classic mistake behind a “why is my 800 Mbps line slow” question, so the calculator converts everything to bits per second before dividing. Two answers are given: the ideal time with no overhead, and a figure that adds 15% for TLS setup, retransmissions and protocol chatter.</p>" +
+      "<p>The result table also states the effective throughput in the size unit you chose, plus a fixed reference row showing how long the same file would take at 1 MB/s. Nothing is measured and nothing is uploaded — the numbers you type stay in the page.</p>",
+    howToUse: [
+      { heading: "Enter the file size", text: "Numbers only, then choose KB, MB, GB or TB." },
+      { heading: "Enter the speed", text: "Use Mbps for what your provider quoted, MB/s for what a downloader showed." },
+      { heading: "Read both rows", text: "Ideal time and the 15%-overhead estimate." },
+      { heading: "Copy a value", text: "Click any row to copy the number." },
+    ],
+    useCases: [
+      { title: "Cloud backups", text: "Check whether a 60 GB restore fits a maintenance window." },
+      { title: "Upload planning", text: "Estimate a video upload before committing to a schedule." },
+      { title: "Client explanations", text: "Show why a 100 Mbps line does not mean 100 MB per second." },
+    ],
+    faq: [
+      { q: "Why does 100 Mbps give about 12.5 MB/s?", a: "Because one byte is eight bits. Dividing megabits by eight gives megabytes." },
+      { q: "Is the overhead accurate?", a: "It is a house estimate of 15%, not a measurement. Real overhead varies with latency and packet loss." },
+      { q: "Can I use it for uploads?", a: "Yes. The arithmetic is the same; only the direction of the link differs." },
+      { q: "Does it measure my connection?", a: "No. It is pure arithmetic on the numbers you type, run locally." },
+    ],
+    relatedTools: ["cidrs-merger-excluder", "ip-calc", "http-status", "port-number-lookup"],
+  },
+  "ipv6-ula-generator": {
+    title: "IPv6 ULA Generator",
+    desc: "Generate an RFC 4193 fd00::/8 unique local prefix.",
+    icon: "🆔",
+    category: CATEGORIES.network,
+    seoTitle: "IPv6 ULA Generator — Free Online",
+    seoDesc: "Generate an RFC 4193 unique local IPv6 prefix (fd00::/8) with 40 random bits and derived /64 subnets. Runs in your browser — no upload, no prefix logged.",
+    seoKeywords: ["ipv6 ula generator", "unique local address generator", "fd00 prefix generator", "rfc 4193 prefix", "ipv6 private prefix", "ipv6 subnet generator", "offline ipv6 ula"],
+    description:
+      "<p>Unique local addresses are the IPv6 answer to RFC 1918 space: they start with <code>fd</code>, carry a 40-bit global ID, and are routed only inside your own network. This tool draws that global ID from a random source and hands you a /48, plus as many /64 subnets as you ask for.</p>" +
+      "<p>The prefix is meant to be stable. RFC 4193 asks for a good random value chosen once and kept, so generate a prefix, write it into your address plan, and do not regenerate it on every deployment — otherwise devices will drift between prefixes.</p>" +
+      "<p>Each result is written in canonical form with leading zeros dropped and the longest zero run compressed, which is the shape a router configuration expects. Generation is local: the prefix is only computed in your browser and nothing is submitted, so a private address plan never leaves the machine.</p>",
+    howToUse: [
+      { heading: "Pick how many subnets", text: "One, three, five or eight /64s derived from the /48." },
+      { heading: "Generate", text: "The prefix and subnet list appear immediately." },
+      { heading: "Copy", text: "One click copies the prefix with all subnets." },
+      { heading: "Record it", text: "Store the /48 in your address plan and reuse it." },
+    ],
+    useCases: [
+      { title: "Home lab addressing", text: "Give every VLAN a stable /64 without a provider allocation." },
+      { title: "Overlay networks", text: "Address a WireGuard or tailnet-style mesh consistently." },
+      { title: "Documentation", text: "Produce realistic private prefixes for a design doc." },
+    ],
+    faq: [
+      { q: "Is a ULA routable on the internet?", a: "No. fc00::/7 is local to your network and is not globally routable." },
+      { q: "Should I regenerate it often?", a: "No. RFC 4193 wants one stable global ID per site." },
+      { q: "Why 40 random bits?", a: "The /48 prefix is fd followed by 40 bits, leaving 80 bits for subnets and hosts." },
+      { q: "Is randomness cryptographically strong?", a: "It uses the browser's random source; treat the prefix as private planning data either way." },
+    ],
+    relatedTools: ["ip-calc", "cidrs-merger-excluder", "mac-to-ipv6-eui-64-converter", "ipv6-address-to-mac-address-converter"],
+  },
+  "mac-to-ipv6-eui-64-converter": {
+    title: "MAC to IPv6 EUI-64 Converter",
+    desc: "Turn a MAC address into an EUI-64 and link-local IPv6.",
+    icon: "🔗",
+    category: CATEGORIES.network,
+    seoTitle: "MAC to IPv6 EUI-64 Converter — Free Online",
+    seoDesc: "Convert MAC addresses to EUI-64 interface identifiers, fe80:: link-local addresses and custom /64 addresses. Runs in your browser — no upload, no lookup.",
+    seoKeywords: ["mac to ipv6 converter", "eui-64 calculator", "mac address to link-local", "ipv6 interface identifier", "eui64 generator", "fe80 from mac", "rfc 4291 converter"],
+    description:
+      "<p>Build the 64-bit interface identifier for a MAC address: <code>ff:fe</code> goes into the middle and the universal/local bit of the first octet is flipped. That is the whole rule from RFC 4291 Appendix A, and it is why a MAC of <code>00:1a:2b:3c:4d:5e</code> produces <code>021a:2bff:fe3c:4d5e</code>.</p>" +
+      "<p>Every input returns three things: the EUI-64 identifier, the <code>fe80::/64</code> link-local address that uses it, and — if you fill in a prefix — the full address under that /64. Paste one MAC per line and the whole list converts in one pass.</p>" +
+      "<p>Note that most modern operating systems use privacy extensions, so the address a device actually shows on the wire rarely contains its hardware address. This tool computes the deterministic form, which is what matters for documentation, packet analysis and predicting an address before a device appears. Nothing is resolved; the arithmetic is local.</p>",
+    howToUse: [
+      { heading: "Paste MAC addresses", text: "Colon, dash, dotted or bare hex all parse." },
+      { heading: "Optionally set a /64", text: "Fill the prefix field to get a global address too." },
+      { heading: "Press Build EUI-64", text: "Each address yields identifier, link-local and global." },
+      { heading: "Download the list", text: "Useful as an appendix to a network doc." },
+    ],
+    useCases: [
+      { title: "Address prediction", text: "Know a device's link-local address before it joins." },
+      { title: "Packet analysis", text: "Map an observed EUI-64 back to a hardware vendor." },
+      { title: "Lab documentation", text: "Record deterministic addresses for fixed hardware." },
+    ],
+    faq: [
+      { q: "Why is the first octet different?", a: "The universal/local bit is flipped on purpose, so 00 becomes 02." },
+      { q: "Why does a real device show another address?", a: "Privacy extensions replace the identifier with a random value that rotates." },
+      { q: "Can I use a /48 prefix?", a: "The field expects a /64 host prefix; anything after the first 64 bits is replaced by the identifier." },
+      { q: "Is the MAC sent anywhere?", a: "No. Conversion is local arithmetic." },
+    ],
+    relatedTools: ["ipv6-address-to-mac-address-converter", "ipv6-ula-generator", "ip-calc", "port-number-lookup"],
+  },
+  "ipv6-address-to-mac-address-converter": {
+    title: "IPv6 to MAC Converter",
+    desc: "Recover a hardware address from an EUI-64 IPv6 address.",
+    icon: "🔍",
+    category: CATEGORIES.network,
+    seoTitle: "IPv6 to MAC Converter — Free Online",
+    seoDesc: "Recover the hardware MAC address from an IPv6 address that embeds an EUI-64 identifier, and say plainly when it does not. Runs in your browser — no upload.",
+    seoKeywords: ["ipv6 to mac", "eui64 decode", "link-local to mac address", "ipv6 interface identifier decode", "mac from ipv6 online", "eui-64 reverse"],
+    description:
+      "<p>Given an IPv6 address, this tool looks for the <code>ff:fe</code> marker inside the interface identifier, reverses the universal/local bit and returns the original 48-bit MAC. It also reports whether the address was link-local, unique local or global unicast.</p>" +
+      "<p>Many addresses have no MAC inside them. RFC 4941 privacy extensions replace the identifier with a random value, and stable-privacy addressing (RFC 7217) derives it from a hash, so a client address in the wild often cannot be reversed. When that happens the tool says so explicitly instead of guessing a plausible-looking MAC.</p>" +
+      "<p>Zone identifiers such as <code>%en0</code> and trailing prefix lengths are ignored, and each address is echoed in canonical form so you can confirm you pasted what you meant to. The whole check is local; no neighbour discovery or DNS lookup is performed.</p>",
+    howToUse: [
+      { heading: "Paste addresses", text: "One per line; compressed or full form both work." },
+      { heading: "Press Recover MAC", text: "Each address yields its kind and MAC, or a clear refusal." },
+      { heading: "Read the kind", text: "link-local, unique local or global unicast." },
+      { heading: "Use the result", text: "Cross-check against your DHCP or inventory table." },
+    ],
+    useCases: [
+      { title: "Packet triage", text: "Identify hardware from a captured link-local address." },
+      { title: "Inventory checks", text: "Confirm a device is using its hardware identifier." },
+      { title: "Teaching", text: "Show why most modern addresses cannot be reversed." },
+    ],
+    faq: [
+      { q: "Why does it say no EUI-64?", a: "The identifier does not contain ff:fe — usually privacy addressing or a manual configuration." },
+      { q: "Does it work on any /64?", a: "Yes, as long as the low 64 bits were built from a MAC by the RFC 4291 rule." },
+      { q: "What about a random address?", a: "Nothing can be recovered from it, and the tool reports that rather than guessing." },
+      { q: "Is my address logged?", a: "No. The conversion is local and no request is made." },
+    ],
+    relatedTools: ["mac-to-ipv6-eui-64-converter", "ipv6-ula-generator", "ip-calc", "random-port-generator"],
+  },
+  "port-number-lookup": {
+    title: "Port Number Lookup",
+    desc: "Look up well-known TCP and UDP ports by number or name.",
+    icon: "🔌",
+    category: CATEGORIES.network,
+    seoTitle: "Port Number Lookup — Free Online",
+    seoDesc: "Look up well-known TCP and UDP ports by number or service name, with range context when unassigned. A local table match in your browser — no scan, no upload.",
+    seoKeywords: ["port number lookup", "what port is 443", "well-known ports list", "tcp udp port list", "service name port lookup", "port 8080 meaning", "common ports reference"],
+    description:
+      "<p>Type a port number, a service name, or a comma-separated mix of both. Each answer carries the port, the service name, the transport it normally uses, and a short note where the number is commonly seen for something else — 8080 is the classic example.</p>" +
+      "<p>When a number is not in the table the tool explains which range it belongs to: 0–1023 is the system range, 1024–49151 is registered, and 49152–65535 is ephemeral. A missing name means unassigned or vendor-specific, not free to claim.</p>" +
+      "<p>The table is a committed subset of the well-known assignments — the ones an administrator actually meets — rather than a full IANA dump, so rare vendor ports may be absent. Lookup is a string match against local data: no host is probed, no packet is sent, and the addresses you are investigating stay on your machine.</p>",
+    howToUse: [
+      { heading: "Enter ports or names", text: "443, ssh, 5432 or a mixed comma-separated list." },
+      { heading: "Press Look up", text: "Matches appear one per line with transport and notes." },
+      { heading: "Check unassigned numbers", text: "The range context tells you what the number can mean." },
+      { heading: "Copy the result", text: "Paste it into a ticket or runbook." },
+    ],
+    useCases: [
+      { title: "Firewall review", text: "Check what an unfamiliar open port usually serves." },
+      { title: "Log triage", text: "Translate destination ports into service names." },
+      { title: "Onboarding docs", text: "Build a reference table for a new team." },
+    ],
+    faq: [
+      { q: "Is this the full IANA list?", a: "No. It is a curated subset of the ports an admin meets most; rare vendor ports are deliberately omitted." },
+      { q: "Why is my port missing?", a: "It is unassigned or vendor-specific, or belongs to the ephemeral range." },
+      { q: "Does it scan a host?", a: "Never. It only matches a number against a local table." },
+      { q: "Can the same port be TCP and UDP?", a: "Yes, which is why the transport column is shown." },
+    ],
+    relatedTools: ["mime-type-lookup", "random-port-generator", "cidrs-merger-excluder", "http-status"],
+  },
+  "mime-type-lookup": {
+    title: "MIME Type Lookup",
+    desc: "Map file extensions to MIME types and back.",
+    icon: "🗂️",
+    category: CATEGORIES.network,
+    seoTitle: "MIME Type Lookup — Free Online",
+    seoDesc: "Map file extensions to MIME types and back, including the octet-stream fallback. Matched from a local table in your browser — no upload, no request, no signup.",
+    seoKeywords: ["mime type lookup", "file extension to mime", "content-type checker", "what mime type is webp", "mime types list", "application/octet-stream meaning", "content type reference"],
+    description:
+      "<p>Ask for an extension and get the <code>Content-Type</code> a server should send; ask for a type and get the extensions registered for it. Both directions work on the same list, because several extensions share one type and a few types cover several extensions.</p>" +
+      "<p>Browsers choose how to handle a response from the header, not from the file name. A server that sends <code>application/octet-stream</code> for an image forces a download instead of rendering it, and the same fallback is why an unknown binary arrives as a file rather than a page.</p>" +
+      "<p>The table also covers the two form encodings — <code>multipart/form-data</code> and <code>application/x-www-form-urlencoded</code> — that have no extension but appear constantly when debugging submissions. Matching is done against a committed table in the page: no file is read, no request is made, and nothing you type is transmitted.</p>",
+    howToUse: [
+      { heading: "Enter extensions or types", text: "webp, .csv, application/json — a list is fine." },
+      { heading: "Press Look up", text: "Each line maps to its type or its extensions." },
+      { heading: "Check the fallback", text: "If a type is octet-stream, the server is guessing." },
+      { heading: "Copy for your config", text: "Handy when writing nginx or CDN rules." },
+    ],
+    useCases: [
+      { title: "Server config", text: "Get the right type for a format your nginx map misses." },
+      { title: "Debugging uploads", text: "Understand why a file downloads instead of opening." },
+      { title: "CDN headers", text: "Confirm the Content-Type a static host should emit." },
+    ],
+    faq: [
+      { q: "Why octet-stream instead of image/png?", a: "The server did not know the type and fell back to the binary default." },
+      { q: "Are font and video types included?", a: "Yes, along with images, audio, archives, office formats and text formats." },
+      { q: "Is this the full registry?", a: "No. It is the set a web server needs, not every IANA registration." },
+      { q: "Is a file uploaded to check it?", a: "No. You type a name; nothing is opened or sent." },
+    ],
+    relatedTools: ["port-number-lookup", "http-status", "base64", "url-encode"],
+  },
+  "unicode-punycode-converter": {
+    title: "Unicode to Punycode Converter",
+    desc: "Convert IDN domains between Unicode and xn-- form.",
+    icon: "🌍",
+    category: CATEGORIES.network,
+    seoTitle: "Unicode to Punycode Converter — Free Online",
+    seoDesc: "Convert internationalised domain names between Unicode and xn-- Punycode, label by label. Runs in your browser — no DNS query, no upload, no signup needed.",
+    seoKeywords: ["punycode converter", "unicode to punycode", "idn converter online", "xn-- domain decoder", "internationalized domain name", "uca punycode tool", "idn homograph check"],
+    description:
+      "<p>DNS carries host names as ASCII, so every non-ASCII label is encoded with Punycode and prefixed <code>xn--</code> before it ever reaches a resolver. This tool shows both directions at once: the Unicode form you would type and the ASCII form the wire actually carries.</p>" +
+      "<p>Conversion runs label by label. <code>münchen.example</code> becomes <code>xn--mnchen-3ya.example</code> while ASCII-only labels pass through unchanged, and the tool prints the per-label mapping so you can see exactly which part was converted.</p>" +
+      "<p>It is a converter, not a homograph detector: two names that look identical but differ in code point order stay distinct in input and output. That is deliberate — read the ASCII column before trusting a lookalike domain. The RFC 3492 implementation is local, so no DNS query is made and no domain you paste is transmitted.</p>",
+    howToUse: [
+      { heading: "Paste domain names", text: "Unicode or xn-- form, one or more." },
+      { heading: "Press Convert", text: "Both forms plus the label mapping appear." },
+      { heading: "Read the ASCII column", text: "That is what DNS and certificates use." },
+      { heading: "Download the mapping", text: "Keep it beside a migration checklist." },
+    ],
+    useCases: [
+      { title: "Certificate checks", text: "Confirm the ASCII name a certificate must cover." },
+      { title: "DNS records", text: "Write the xn-- label a zone file needs." },
+      { title: "Lookalike screening", text: "Reveal what an unfamiliar Unicode domain really is." },
+    ],
+    faq: [
+      { q: "What is Punycode?", a: "The RFC 3492 encoding that turns Unicode labels into ASCII with an xn-- prefix." },
+      { q: "Does it detect homograph attacks?", a: "No. It shows the ASCII form; judging similarity to a brand is your call." },
+      { q: "Are trailing dots handled?", a: "Yes, a trailing root dot is accepted and normalised." },
+      { q: "Does it query DNS?", a: "No. Pure local conversion, no network request." },
+    ],
+    relatedTools: ["url-encode", "url-tracking-cleaner", "mime-type-lookup", "user-agent"],
+  },
   "ip-calc": {
     title: "IP Calculator",
     desc: "IP address calculation tool",

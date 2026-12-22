@@ -136,7 +136,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 假名/NATO/韩文/IPA/参考文献、假名卡片、词云）。
 // 2026-12-20: 327 → 335. B4 T20：收尾 8 条（本地字体簿/OPML/SAML 查看/站点地图比较/
 // 商品 feed 校验/抽认卡/记事本/待办）——B4 Web/文本/口令派生 52 条全部收口。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 335);
+// 2026-12-22: 335 → 343. B7 批次 1·网络寻址/端口/MIME/IDN 8 条（CIDR 合并排除、
+// 下载耗时、IPv6 ULA、MAC↔EUI-64 双向、端口查询、MIME 查询、Punycode 转换）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 343);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

@@ -76,7 +76,8 @@ export const RELATED_TOOLS: Record<string, string[]> = {
   "text-replacer": ["text-compare", "extract-substring", "arithmetic-sequence"],
   // 兼作 gitignore-generator / morse-code 的入站宿主
   "curl-to-code": ["http-status", "regex", "gitignore-generator", "morse-code"],
-  "http-status": ["curl-to-code", "gitignore-generator", "user-agent"],
+  // 兼作 unicode-punycode-converter 的入站宿主（B7 批次 1）
+  "http-status": ["curl-to-code", "gitignore-generator", "user-agent", "unicode-punycode-converter"],
   // 兼作 csv-rows-to-columns / find-incomplete-csv 的入站宿主
   "insert-csv-column": ["csv-rows-to-columns", "find-incomplete-csv", "transpose-csv"],
   "swap-csv-columns": ["csv-rows-to-columns", "transpose-csv", "insert-csv-column"],

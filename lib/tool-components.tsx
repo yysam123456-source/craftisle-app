@@ -401,6 +401,15 @@ const componentLoaders: Record<string, ComponentLoader> = {
   // ==================== InBrowser B4 T19: i18n / text visuals (2026-12) ====================
   "chinese-text-converter": () => import("@/components/tools/ChineseTextConverterTool"),
   "chinese-text-formatter": () => import("@/components/tools/ChineseTextFormatterTool"),
+  // ---- B7 network (batch 1): addressing, ports, MIME, IDN ----
+  "cidrs-merger-excluder": () => import("@/components/tools/CidrsMergerExcluderTool"),
+  "download-time-calculator": () => import("@/components/tools/DownloadTimeCalculatorTool"),
+  "ipv6-address-to-mac-address-converter": () => import("@/components/tools/Ipv6AddressToMacTool"),
+  "ipv6-ula-generator": () => import("@/components/tools/Ipv6UlaGeneratorTool"),
+  "mac-to-ipv6-eui-64-converter": () => import("@/components/tools/MacToIpv6Eui64Tool"),
+  "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
+  "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
+  "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
   "chinese-to-pinyin": () => import("@/components/tools/ChineseToPinyinTool"),
   "fancy-text-generator": () => import("@/components/tools/FancyTextGeneratorTool"),
   "kana-romaji-converter": () => import("@/components/tools/KanaRomajiConverterTool"),
