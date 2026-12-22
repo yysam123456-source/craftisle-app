@@ -54,5 +54,14 @@ export async function GET(request: Request) {
       categoryName: res.categoryName || "",
     }));
     
-  return NextResponse.json({ resources });
+  // Edge/cron 可复用同一份随机结果：把「每次访问一次函数调用」降为「每分钟最多一次」，
+  // 这是 Fast Origin Transfer 的主要消耗源之一（首页 random-recommendations 每次挂载都会请求）。
+  return NextResponse.json(
+    { resources },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }

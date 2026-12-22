@@ -112,6 +112,10 @@ export async function GET(req: Request) {
         width: 1200,
         height: 630,
         fonts: [],
+        headers: {
+          // OG 图对同一组参数恒定，长缓存避免每次抓取都回源生成（Function 响应计入 Fast Origin Transfer）
+          "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        },
       }
     )
   } catch (error) {
