@@ -410,6 +410,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B7 network (batch 5): X.509 and SSH keys ----
+  "certificate-public-key-parser": () => import("@/components/tools/CertificatePublicKeyParserTool"),
+  "x509-certificate-chain-analyzer": () => import("@/components/tools/X509CertificateChainAnalyzerTool"),
+  "ssh-public-key-fingerprint": () => import("@/components/tools/SshPublicKeyFingerprintTool"),
   // ---- B7 network (batch 4): HAR trio and pcap ----
   "har-analyzer": () => import("@/components/tools/HarAnalyzerTool"),
   "har-compare": () => import("@/components/tools/HarCompareTool"),

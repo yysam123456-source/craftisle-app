@@ -2052,6 +2052,100 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 5: X.509 and SSH keys ----
+  "certificate-public-key-parser": {
+    title: "X.509 Certificate Reader",
+    desc: "Read a certificate: subject, issuer, validity, SAN, key size, usage.",
+    icon: "📜",
+    category: CATEGORIES.network,
+    seoTitle: "X.509 Certificate Reader — Free Online",
+    seoDesc: "Read an X.509 certificate: subject, issuer, validity, SAN list, key size, key usage and CA constraints. Runs in your browser — no upload.",
+    seoKeywords: ["x509 certificate viewer", "decode pem certificate", "certificate san check", "public key size from certificate", "basic constraints ca", "openssl x509 alternative"],
+    description:
+      "<p>Paste a PEM certificate and read the part that decides whether it works: the subject and issuer names, the serial, the validity window in ISO form, the subject alternative names, the key algorithm and size, and the CA constraints.</p>" +
+      "<p>Fields are located structurally rather than by byte offset, so a certificate with extensions this reader does not model still parses correctly — the unknown parts are skipped, not misread. RSA modulus length is measured from the key itself, and an EC certificate reports its named curve.</p>" +
+      "<p>Warnings cover the mistakes that actually break deployments: no subjectAltName when a hostname is expected, a CN that is absent from the SAN list, a key usage that permits neither signing nor key encipherment, and a validity window that has not opened or has closed.</p>",
+    howToUse: [
+      { heading: "Copy the certificate", text: "Paste the PEM block, or the bare base64 body." },
+      { heading: "Read subject and issuer", text: "Distinguish the leaf from its issuer at a glance." },
+      { heading: "Check the SAN list", text: "That list, not the CN, decides hostname matching." },
+      { heading: "Read the warnings", text: "Expiry, missing SAN and unusable key usage." },
+    ],
+    useCases: [
+      { title: "TLS debugging", text: "Confirm which names a certificate actually covers." },
+      { title: "Renewal review", text: "Check validity and key size before installing." },
+      { title: "Audit", text: "Confirm a bundle's leaf is not marked as a CA." },
+    ],
+    faq: [
+      { q: "Does it verify the signature?", a: "No. Verifying needs the issuer's public key; this reads what the certificate declares." },
+      { q: "Why does my browser work when the CN is not in SAN?", a: "Modern browsers ignore the CN entirely; a name must appear in subjectAltName." },
+      { q: "Does it support DER files?", a: "Paste the base64 body; a binary .der file can be base64-encoded first." },
+      { q: "Is the certificate uploaded?", a: "No, it is decoded in the page." },
+    ],
+    relatedTools: ["x509-certificate-chain-analyzer", "ssh-public-key-fingerprint", "base64", "hash"],
+  },
+  "x509-certificate-chain-analyzer": {
+    title: "Certificate Chain Analyzer",
+    desc: "Link a certificate bundle and find where the chain breaks.",
+    icon: "⛓️",
+    category: CATEGORIES.network,
+    seoTitle: "Certificate Chain Analyzer — Free Online",
+    seoDesc: "Check a certificate bundle: link each issuer to a subject, find breaks and flag expiry or CA errors. Runs in your browser — no upload, no chain fetch.",
+    seoKeywords: ["certificate chain analyzer", "ssl chain order check", "intermediate certificate missing", "pem bundle inspector", "chain of trust", "leaf intermediate root"],
+    description:
+      "<p>Paste a bundle — the file a server sends — and the certificates are linked by matching each issuer name against the subjects present. The leaf is the one nothing else issues, so a bundle pasted in any order still comes back in chain order with roles labelled.</p>" +
+      "<p>Breaks are named rather than scored: a certificate whose issuer is simply not in the bundle, an intermediate that signs but is not marked as a CA, a child certificate that outlives its issuer, and a bundle whose first entry is a CA instead of the leaf.</p>" +
+      "<p>A missing root is reported as expected, not as an error. Served chains normally stop at an intermediate and rely on the client's trust store, so calling that a failure would be wrong — the tool says what it found and leaves the judgement to you.</p>",
+    howToUse: [
+      { heading: "Paste the bundle", text: "Every PEM block the server sends, in any order." },
+      { heading: "Run the analysis", text: "Certificates are reordered leaf-first." },
+      { heading: "Read the roles", text: "Leaf, intermediate, or an extra that signs nothing." },
+      { heading: "Fix the warnings", text: "Each one names the certificate it concerns." },
+    ],
+    useCases: [
+      { title: "Handshake failures", text: "Find the intermediate that was never sent." },
+      { title: "Migration check", text: "Confirm a new bundle still links to the same root." },
+      { title: "Certificate hygiene", text: "Catch a child that outlives its issuer." },
+    ],
+    faq: [
+      { q: "Does it fetch missing intermediates?", a: "No. That would mean asking a CA over the network; the tool reports the gap instead." },
+      { q: "Why is no root reported?", a: "Most servers do not send it. That is normal and not an error." },
+      { q: "Does order matter on paste?", a: "No; the chain is rebuilt by issuer and subject." },
+      { q: "Is the bundle uploaded?", a: "No, it is parsed locally." },
+    ],
+    relatedTools: ["certificate-public-key-parser", "ssh-public-key-fingerprint", "dns-zone-file-parser", "http-cache-header-analyzer"],
+  },
+  "ssh-public-key-fingerprint": {
+    title: "SSH Key Fingerprint",
+    desc: "Fingerprint OpenSSH public keys the way ssh-keygen prints them.",
+    icon: "🔑",
+    category: CATEGORIES.network,
+    seoTitle: "SSH Key Fingerprint — Free Online",
+    seoDesc: "Fingerprint OpenSSH public keys: type, size, comment and the SHA256 value ssh-keygen prints. Runs in your browser — no upload, no server.",
+    seoKeywords: ["ssh key fingerprint", "ssh-keygen fingerprint online", "authorized_keys viewer", "ed25519 fingerprint", "rsa key size check", "ssh public key parser"],
+    description:
+      "<p>Paste one or more <code>authorized_keys</code> lines and get the type, size, comment and the SHA-256 fingerprint in the same base64 form <code>ssh-keygen -l</code> prints — so the value can be compared against a server's output without transcription errors.</p>" +
+      "<p>The key blob is decoded from its wire format rather than trusted from the label, and a mismatch between the line's algorithm and the blob's own type is reported, since clients follow the blob. RSA modulus size is measured, Ed25519 keys are checked for their 32-byte length, and EC keys report their named curve.</p>" +
+      "<p>Private keys are refused on sight. Nothing typed here should ever be one, and the fingerprint of a private key is not a useful thing to compute in a web page.</p>",
+    howToUse: [
+      { heading: "Paste the public key", text: "One line per key, comments optional." },
+      { heading: "Read the fingerprint", text: "SHA256:…, matching ssh-keygen -l." },
+      { heading: "Check the size", text: "Below 2048-bit RSA is flagged." },
+      { heading: "Compare with the server", text: "Identical strings mean the same key." },
+    ],
+    useCases: [
+      { title: "Verify a deploy key", text: "Confirm the key on the server is the one you added." },
+      { title: "Inventory keys", text: "List types and sizes across a file of keys." },
+      { title: "Catch a weak key", text: "Spot an old 1024-bit RSA entry." },
+    ],
+    faq: [
+      { q: "Which fingerprint format is shown?", a: "SHA-256 in base64 without padding, the modern default. MD5 colon form is legacy." },
+      { q: "Can it read a private key?", a: "No. It refuses them deliberately." },
+      { q: "Does it check the key is authorised anywhere?", a: "No, it only reads the key you paste." },
+      { q: "Is the key uploaded?", a: "No, it is parsed in the page." },
+    ],
+    relatedTools: ["certificate-public-key-parser", "x509-certificate-chain-analyzer", "hash", "base64"],
+  },
   // ---- B7 batch 4: HAR trio and pcap ----
   "har-analyzer": {
     title: "HAR Analyzer",
