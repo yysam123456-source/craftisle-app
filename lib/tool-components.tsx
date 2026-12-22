@@ -410,6 +410,8 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B7 network (batch 10): OpenPGP key generation ----
+  "pgp-key-generator": () => import("@/components/tools/PgpKeyGeneratorTool"),
   // ---- B7 network (batch 9): OpenPGP signature verification ----
   "openpgp-signature-verifier": () => import("@/components/tools/OpenPgpSignatureVerifierTool"),
   // ---- B7 network (batch 8): SSH key generation ----

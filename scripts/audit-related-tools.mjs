@@ -150,7 +150,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 362 → 364. B7 批次 7·Chrome netlog 摘要 / CSR 生成（Web Crypto + DER 写入器，ASN.1 由 openssl 与 node crypto 双向核验）。
 // 2026-12-22: 364 → 365. B7 批次 8·SSH 密钥生成（Web Crypto 三型，openssh-key-v1 容器由 ssh-keygen -y 与 -Y sign/verify 实测通过）。
 // 2026-12-22: 365 → 366。新增 openpgp-signature-verifier（真实工具页，已注册 toolMeta + loader）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 366);
+// 2026-12-22: 366 → 367。新增 pgp-key-generator（同上）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 367);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

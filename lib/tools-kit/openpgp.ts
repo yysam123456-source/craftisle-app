@@ -453,7 +453,7 @@ export function parsePublicKeys(text: string): ToolOutcome<OpenPgpKey[]> {
 /* -------------------------------------------------------- signature parse -- */
 
 const KEY_ID_SUBPACKET = 16;
-const CREATED_SUBPACKET = 5;
+const CREATED_SUBPACKET = 2;
 const ISSUER_FINGERPRINT_SUBPACKET = 33;
 
 export function parseSignature(text: string): ToolOutcome<SignatureInfo> {
