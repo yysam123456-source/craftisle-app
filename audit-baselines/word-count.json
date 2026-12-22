@@ -1,6 +1,6 @@
 {
   "note": "audit:word-count 的既有薄页基线。新增薄页或比基线更薄 ⇒ P0 阻断；修好了会自动移出基线。",
-  "generatedAt": "2026-12-22T13:26:12.349Z",
+  "generatedAt": "2026-12-22T13:29:26.958Z",
   "thresholds": {
     "tool": 150,
     "landing": 250,
