@@ -2052,6 +2052,131 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 4: HAR trio and pcap ----
+  "har-analyzer": {
+    title: "HAR Analyzer",
+    desc: "Read a HAR capture: weight, slowest calls, host ranking, failures.",
+    icon: "📈",
+    category: CATEGORIES.network,
+    seoTitle: "HAR Analyzer — Free Online",
+    seoDesc: "Analyse a HAR file: requests, weight, status mix, per-host ranking, slowest and largest calls. Runs in your browser — no upload, nothing re-fetched.",
+    seoKeywords: ["har analyzer", "har file viewer", "browser network capture analysis", "slowest requests", "third party requests", "page weight breakdown"],
+    description:
+      "<p>Drop a <code>.har</code> file exported from a browser's network panel and get the numbers that decide whether a page is heavy: request count, transferred weight, uncompressed weight, cache hits, and the share of requests that leave the origin.</p>" +
+      "<p>Hosts are ranked by bytes rather than by count, because one analytics call and one hero image are not comparable, and the slowest and largest individual requests are listed with their status codes. Requests with status 0 are counted as failures rather than ignored — a blocking asset that never loaded changes the picture.</p>" +
+      "<p>A capture with no 304 responses and no zero-wait timings is called out, since it means nothing was served from cache during that session. Nothing is re-fetched: every figure comes from the file, so a capture taken behind a login stays analysable.</p>",
+    howToUse: [
+      { heading: "Export a HAR", text: "Network panel, then Save all as HAR." },
+      { heading: "Drop the file", text: "Up to 50 MiB is read in the tab." },
+      { heading: "Read the host table", text: "Bytes first, then request counts." },
+      { heading: "Check slowest and largest", text: "Those two lists carry most of the wins." },
+    ],
+    useCases: [
+      { title: "Page weight review", text: "See which host dominates transfer." },
+      { title: "Third-party audit", text: "Count how much leaves the origin." },
+      { title: "Regression check", text: "Compare against a saved capture." },
+    ],
+    faq: [
+      { q: "Does it fetch the URLs again?", a: "No. Timings come from the capture; re-fetching would measure a different moment." },
+      { q: "What counts as a failure?", a: "Status 0, which means the request never completed, plus any 4xx or 5xx." },
+      { q: "Why is transferred smaller than uncompressed?", a: "Responses with compression report both a body and a decoded size." },
+      { q: "Is the capture uploaded?", a: "No. It is parsed with File.text() in this tab." },
+    ],
+    relatedTools: ["har-compare", "har-sanitizer", "pcap-viewer", "http-cache-header-analyzer"],
+  },
+  "har-compare": {
+    title: "HAR Compare",
+    desc: "Diff two HAR captures: added, removed and changed requests.",
+    icon: "🔀",
+    category: CATEGORIES.network,
+    seoTitle: "HAR Compare — Free Online",
+    seoDesc: "Compare two HAR captures to see which requests appeared, vanished or changed in status, time or size. Runs in your browser — no upload.",
+    seoKeywords: ["har compare", "har diff", "compare network captures", "before after page load", "request diff tool", "performance regression check"],
+    description:
+      "<p>Two captures, one answer: what is new, what is gone, and what moved. Requests are matched on method plus URL with the fragment removed, so a shifted query string shows up as a different request rather than as noise.</p>" +
+      "<p>A matched request is reported as changed when its status moved, or when its time or size moved by more than a quarter. That threshold is deliberately coarse: on a shared network, a 5% timing difference between two runs says nothing, while a doubling is real.</p>" +
+      "<p>Totals are shown for both captures, and a differing request count is itself flagged, because a capture taken with a cold cache against one taken warm will change every number. Both files are read locally; nothing is fetched.</p>",
+    howToUse: [
+      { heading: "Pick the before capture", text: "The one taken earlier, or on the baseline commit." },
+      { heading: "Pick the after capture", text: "Same page, same conditions if possible." },
+      { heading: "Read added and removed", text: "Either list explains most of a weight change." },
+      { heading: "Read changed", text: "Status, time and size moves beyond a quarter." },
+    ],
+    useCases: [
+      { title: "Deploy review", text: "Compare before and after a release." },
+      { title: "Cache check", text: "Cold versus warm capture, same page." },
+      { title: "Vendor change", text: "See what a new script actually added." },
+    ],
+    faq: [
+      { q: "Why does a URL show up twice?", a: "The second entry differs in method or query string; the fragment is the only thing ignored." },
+      { q: "Are timings comparable across machines?", a: "Only loosely. Use the same machine and network for a meaningful diff." },
+      { q: "Does it need matching capture sizes?", a: "No, but a different request count is flagged because it weakens the comparison." },
+      { q: "Is anything uploaded?", a: "No, both files stay in the page." },
+    ],
+    relatedTools: ["har-analyzer", "har-sanitizer", "pcap-viewer", "http-cache-header-analyzer"],
+  },
+  "har-sanitizer": {
+    title: "HAR Sanitizer",
+    desc: "Redact tokens, cookies and credentials before sharing a HAR.",
+    icon: "🧽",
+    category: CATEGORIES.network,
+    seoTitle: "HAR Sanitizer — Free Online",
+    seoDesc: "Redact a HAR file before sharing it: auth and cookie headers, secret query parameters, credential fields. Runs in your browser — no upload.",
+    seoKeywords: ["har sanitizer", "redact har file", "remove cookies from har", "share har safely", "strip authorization header", "scrub tokens"],
+    description:
+      "<p>A HAR contains every request header, every cookie and often whole response bodies, which is why pasting one into a support ticket leaks sessions. This tool rewrites the file in place: credential-bearing headers, cookie values, secret query parameters, and credential-looking JSON fields all become <code>[redacted]</code>.</p>" +
+      "<p>Emails in body text are replaced too, since a capture usually carries account identifiers alongside tokens, and <code>Bearer</code> tokens are stripped wherever they appear. The run reports how many values it touched, per category, so an empty result is visible rather than silently passing for clean.</p>" +
+      "<p>The output keeps the HAR structure, so the sanitised file still opens in a HAR viewer or re-imports into DevTools. Redaction is pattern-based: a secret in an unusual header name, or base64 inside a body, will survive, so review before publishing.</p>",
+    howToUse: [
+      { heading: "Drop the HAR", text: "The original, unedited export." },
+      { heading: "Read the count", text: "How many values were replaced, by category." },
+      { heading: "Spot-check the preview", text: "Confirm session cookies are gone." },
+      { heading: "Download the copy", text: "Share that file, not the original." },
+    ],
+    useCases: [
+      { title: "Support tickets", text: "Attach a capture without leaking a session." },
+      { title: "Bug reports", text: "Send timing evidence with credentials removed." },
+      { title: "Team review", text: "Share a capture of a logged-in flow." },
+    ],
+    faq: [
+      { q: "Is the whole body rewritten?", a: "Only text-like bodies (JSON, JavaScript, XML, plain text) are scrubbed; binary bodies are left as they are." },
+      { q: "Which headers are treated as secrets?", a: "Authorization, Cookie, Set-Cookie, proxy authorization, and the common API-key and CSRF headers." },
+      { q: "Can I trust the result blindly?", a: "No. Pattern matching misses custom schemes, so read the diff before publishing." },
+      { q: "Is my file uploaded?", a: "No, redaction happens in the browser." },
+    ],
+    relatedTools: ["har-analyzer", "har-compare", "pcap-viewer", "base64"],
+  },
+  "pcap-viewer": {
+    title: "PCAP Viewer",
+    desc: "Summarise a pcap: packet count, protocols, ports and talkers.",
+    icon: "🕸️",
+    category: CATEGORIES.network,
+    seoTitle: "PCAP Viewer — Free Online",
+    seoDesc: "Inspect a pcap capture: packet count, protocol mix, busiest ports and top talkers, straight from the file. Runs in your browser — no upload.",
+    seoKeywords: ["pcap viewer", "pcap analyzer online", "packet capture summary", "top talkers", "tcp udp port statistics", "wireshark alternative"],
+    description:
+      "<p>Drop a classic <code>.pcap</code> and get a shape report: how many packets, how much went over the wire, the link type and byte order, the time window, the protocol mix by bytes, the busiest ports and the top conversations.</p>" +
+      "<p>The reader handles Ethernet including VLAN tags, raw IP, Linux cooked captures and loopback frames, then walks IPv4 and IPv6 down to the TCP and UDP ports. That is enough to answer which host is flooding which, and which port is carrying the volume.</p>" +
+      "<p>It is a summary tool, not a dissector: payloads are not decoded, streams are not reassembled, and pcapng is refused with an explicit message rather than being half-read. Nothing leaves the page, which matters for captures taken on internal networks.</p>",
+    howToUse: [
+      { heading: "Export a pcap", text: "tcpdump -w, or Save as pcap in Wireshark." },
+      { heading: "Drop the file", text: "Up to 64 MiB, classic format." },
+      { heading: "Read the protocol mix", text: "Byte share matters more than packet share." },
+      { heading: "Read talkers", text: "The top pairs usually name the cause." },
+    ],
+    useCases: [
+      { title: "Incident triage", text: "See what dominated the link during a spike." },
+      { title: "Port audit", text: "Confirm which services actually talk." },
+      { title: "Capture sanity check", text: "Verify a capture contains what was intended." },
+    ],
+    faq: [
+      { q: "Does it open pcapng?", a: "No. Convert to classic pcap first; the tool says so explicitly." },
+      { q: "Does it show payloads?", a: "No, only headers and counters." },
+      { q: "Why are some packets marked unknown?", a: "The link type or a truncated frame stopped decoding before the IP layer." },
+      { q: "Is the capture uploaded?", a: "No, it is read with File.arrayBuffer() in this tab." },
+    ],
+    relatedTools: ["har-analyzer", "port-number-lookup", "cidrs-merger-excluder", "mime-type-lookup"],
+  },
   // ---- B7 batch 3: mail headers, DMARC reports, zone file, torrents ----
   "email-header-analyzer": {
     title: "Email Header Analyzer",

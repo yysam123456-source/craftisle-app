@@ -139,10 +139,11 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 335 → 343. B7 批次 1·网络寻址/端口/MIME/IDN 8 条（CIDR 合并排除、
 // 2026-12-22: 343 → 347. B7 批次 2·Cache-Control 分析 / SPF 校验 / DMARC 生成 / magnet 解析 4 条。
 // 2026-12-22: 347 → 351. B7 批次 3·邮件头分析 / DMARC 报告解读 / 区域文件解析 / torrent 元数据 4 条。
+// 2026-12-22: 351 → 355. B7 批次 4·HAR 分析/对比/脱敏 与 pcap 摘要 4 条。四者互链。
 //             四者互链并在 dmarc-record-generator、spf-record-validator 等既有页取得入站。
 //             入站宿主：四者在彼此 relatedTools 内互链，并挂到 http-status、base64、hash、mime-type-lookup 等既有页。
 // 下载耗时、IPv6 ULA、MAC↔EUI-64 双向、端口查询、MIME 查询、Punycode 转换）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 351);
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 355);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

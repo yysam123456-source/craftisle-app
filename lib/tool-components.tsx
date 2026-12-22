@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B7 network (batch 4): HAR trio and pcap ----
+  "har-analyzer": () => import("@/components/tools/HarAnalyzerTool"),
+  "har-compare": () => import("@/components/tools/HarCompareTool"),
+  "har-sanitizer": () => import("@/components/tools/HarSanitizerTool"),
+  "pcap-viewer": () => import("@/components/tools/PcapViewerTool"),
   // ---- B7 network (batch 3): mail headers, DMARC reports, zone file, torrent ----
   "email-header-analyzer": () => import("@/components/tools/EmailHeaderAnalyzerTool"),
   "dmarc-report-viewer": () => import("@/components/tools/DmarcReportViewerTool"),
