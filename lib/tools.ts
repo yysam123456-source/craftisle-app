@@ -2052,6 +2052,167 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B5 batch 19: Shopify CSV, mailing labels, classroom, CSV<->OFX ----
+  "shopify-product-csv-validator": {
+    title: "Shopify CSV Validator",
+    desc: "Check a Shopify product CSV before import.",
+    icon: "🛍️",
+    category: CATEGORIES.json,
+    seoTitle: "Shopify Product CSV Validator",
+    seoDesc: "Check a Shopify product import CSV in the browser: missing columns, duplicate handles, duplicate SKUs, bad prices and image URLs, row by row. No upload.",
+    seoKeywords: ["shopify csv validator", "shopify import error", "product csv check", "shopify csv format", "duplicate sku"],
+    description:
+      "A Shopify import that fails usually fails as a whole, and the error message points at a line rather than a cause. This checks the file first and says which column on which row breaks the import." +
+      "The checks follow how Shopify actually reads the sheet: one product per unique handle, variant rows repeating that handle with an empty Title, prices as plain numbers, and image URLs absolute. Duplicate SKUs are flagged because they silently merge inventory." +
+      "Warnings are kept apart from errors on purpose. A relative image path or a Default Title placeholder will import, but both create clean-up work afterwards, so they are worth seeing before the upload rather than after.",
+    howToUse: [
+      { heading: "Export the CSV", text: "Products → Export, or your supplier's sheet." },
+      { heading: "Paste and validate", text: "The report lists errors first." },
+      { heading: "Fix the named rows", text: "Each line quotes the column and the value." },
+      { heading: "Re-run until clean", text: "Then import in Shopify." },
+    ],
+    useCases: [
+      { title: "Bulk product upload", text: "Catch import-breaking rows before the upload." },
+      { title: "Supplier sheets", text: "Check a vendor file against Shopify's shape." },
+      { title: "SKU hygiene", text: "Find duplicate SKUs across products." },
+    ],
+    faq: [
+      { q: "Why is a repeated handle sometimes fine?", a: "Shopify repeats the handle on every variant row. It is only a collision when the second row also has a Title." },
+      { q: "Does it check images exist?", a: "No. It checks the URL is absolute http(s); fetching every image would be slow and would leak the file." },
+      { q: "Which columns are required?", a: "Handle, Title, Vendor, Type and Published — the set Shopify rejects a file for missing." },
+      { q: "Does it validate metafields?", a: "No. Metafield columns are passed through untouched." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["csv-to-json", "json-to-csv", "csv-random-sampler", "html-to-csv-converter"],
+  },
+  "mailing-label-printer": {
+    title: "Mailing Label Printer",
+    desc: "Addresses onto a real label sheet as SVG.",
+    icon: "🏷️",
+    category: CATEGORIES.generator,
+    seoTitle: "Mailing Label Printer — Avery Sheets",
+    seoDesc: "Turn a list of addresses into printable mailing labels: blank lines separate blocks, and the grid matches Avery 5160 or 5163 stock in your browser. No upload.",
+    seoKeywords: ["mailing label printer", "address labels", "avery 5160 template", "print labels from list", "label sheet"],
+    description:
+      "The only thing that matters with labels is the geometry: if the grid is off by two millimetres, every label on the sheet drifts. This draws a real page at real point sizes, so a test print lands where the label stock expects it." +
+      "Addresses are pasted as blocks separated by a blank line, which is how they arrive from a spreadsheet paste or an email. A part-used sheet is handled by the skip box, so you can start at label 28 and not waste a page." +
+      "The output is vector SVG rather than a bitmap, which is what keeps small type crisp on a laser printer. The dashed outlines are preview guides only and do not appear on the label stock.",
+    howToUse: [
+      { heading: "Paste the addresses", text: "Blank line between each block." },
+      { heading: "Pick the stock", text: "5160 is 3 × 10, 5163 is 2 × 5." },
+      { heading: "Set the skip", text: "Start on the first unused label." },
+      { heading: "Download and print", text: "Choose 100% scale, not fit-to-page." },
+    ],
+    useCases: [
+      { title: "Wedding invitations", text: "Print guest addresses from a list." },
+      { title: "Small mailings", text: "Direct mail without a mail-merge tool." },
+      { title: "Return labels", text: "One block repeated down the sheet." },
+    ],
+    faq: [
+      { q: "Will it line up with my labels?", a: "It matches Avery 5160 and 5163 margins closely; print one sheet on plain paper and hold it against the stock before committing." },
+      { q: "Why does the PDF look shifted?", a: "The print dialog is usually scaling. Set scale to 100% or actual size." },
+      { q: "Can I use a custom label size?", a: "Not yet — the two supported stocks cover most sheets sold." },
+      { q: "How many lines fit?", a: "Five per label; a sixth line would sit outside the printable area." },
+      { q: "Is my address list uploaded?", a: "No." },
+    ],
+    relatedTools: ["classroom-seating-chart-maker", "wedding-seating-chart-maker", "csv-to-html-table-converter", "random-date-generator"],
+  },
+  "classroom-seating-chart-maker": {
+    title: "Classroom Seating Chart",
+    desc: "Roster onto a desk grid, front row first.",
+    icon: "🏫",
+    category: CATEGORIES.generator,
+    seoTitle: "Classroom Seating Chart Maker",
+    seoDesc: "Paste a class list and get a printable desk grid in the browser: front row first, blank seats kept as gaps, and anyone who does not fit named below. No upload.",
+    seoKeywords: ["classroom seating chart", "seating plan generator", "desk layout", "teacher seating chart", "class roster layout"],
+    description:
+      "A seating chart is read from the front of the room, so this fills the front row first and works back. The list order is preserved, which means a shuffled roster becomes a deliberately arranged room." +
+      "Blank seats are kept as gaps instead of being filled, because a teacher usually wants an aisle or a gap next to the door. Leave a blank line in the list and that seat stays empty on the chart." +
+      "Students who do not fit are named under the diagram. That is the number that decides whether to add a column, and it is the detail most seating tools drop.",
+    howToUse: [
+      { heading: "Paste the roster", text: "One name per line, in the order you want." },
+      { heading: "Set rows and columns", text: "Match the real desk layout." },
+      { heading: "Leave gaps", text: "An empty line keeps a seat free." },
+      { heading: "Download the SVG", text: "Print or drop into a lesson plan." },
+    ],
+    useCases: [
+      { title: "New term seating", text: "Re-seat a class in a minute." },
+      { title: "Substitute teachers", text: "Hand over a chart that matches the room." },
+      { title: "Exam layouts", text: "Spread students out with gaps." },
+    ],
+    faq: [
+      { q: "How do I leave a seat empty?", a: "Put an empty line where that student would be. Trailing names shift back one seat." },
+      { q: "Does it randomise?", a: "No. Shuffle the list first if you want random placement — keeping it deterministic means the chart is reproducible." },
+      { q: "Is there a size limit?", a: "Up to 20 rows by 20 columns, which is far past a normal classroom." },
+      { q: "Can I mark the teacher's desk?", a: "The bar at the top is the front of the room; no separate teacher desk is drawn." },
+      { q: "Is the roster uploaded?", a: "No." },
+    ],
+    relatedTools: ["wedding-seating-chart-maker", "mailing-label-printer", "venn-diagram-maker", "csv-to-html-table-converter"],
+  },
+  "csv-to-ofx-converter": {
+    title: "CSV to OFX",
+    desc: "Bank transactions CSV into an OFX 1.0.2 file.",
+    icon: "🏦",
+    category: CATEGORIES.converter,
+    seoTitle: "CSV to OFX Converter — Bank Import",
+    seoDesc: "Turn a transactions CSV into an OFX 1.0.2 statement a bank or accounting app will import, with account fields you set, right in your browser. No upload.",
+    seoKeywords: ["csv to ofx", "ofx converter", "bank statement import", "ofx 1.0.2", "convert csv ofx"],
+    description:
+      "OFX is the format banks and accounting tools accept for a manual statement import, and it is fiddly to write by hand: unclosed SGML leaves, a fixed header block, and dates as YYYYMMDD with no separators." +
+      "This builds the whole document from a CSV with Date and Amount columns. Description and Memo are picked up when present, and amounts with currency symbols, thousands separators or parentheses for debits are read correctly." +
+      "Rows that cannot be parsed are listed under the file rather than skipped silently, so the transaction count in the output can be checked against the CSV before importing.",
+    howToUse: [
+      { heading: "Export transactions", text: "Any CSV with Date and Amount columns." },
+      { heading: "Set the account", text: "Account id, routing number, currency." },
+      { heading: "Build the OFX", text: "Skipped rows are listed below." },
+      { heading: "Import into the bank", text: "Most banks accept OFX 1.0.2." },
+    ],
+    useCases: [
+      { title: "Small-business bookkeeping", text: "Move a CSV export into an app that wants OFX." },
+      { title: "Bank imports", text: "Feed a statement into a bank portal." },
+      { title: "Data migration", text: "Standardise exports from different tools." },
+    ],
+    faq: [
+      { q: "Which OFX version is written?", a: "1.0.2 SGML, the most widely accepted. XML (2.x) is not written." },
+      { q: "How are debits marked?", a: "A negative amount becomes TRNTYPE DEBIT; a positive one becomes CREDIT." },
+      { q: "What dates work?", a: "ISO, 2024/01/15, 01/15/2024 and 15.01.2024." },
+      { q: "Are FITIDs unique?", a: "They are built from the date plus the row index, which is unique within one file." },
+      { q: "Is my statement uploaded?", a: "No." },
+    ],
+    relatedTools: ["ofx-to-csv-converter", "csv-to-json", "json-to-csv", "csv-to-html-table-converter"],
+  },
+  "ofx-to-csv-converter": {
+    title: "OFX to CSV",
+    desc: "Read an OFX statement into CSV rows.",
+    icon: "📊",
+    category: CATEGORIES.converter,
+    seoTitle: "OFX to CSV Converter — Read Statements",
+    seoDesc: "Read an OFX statement — 1.x SGML or 2.x XML — into CSV rows with date, amount, type, payee and memo, plus the account header, in your browser. No upload.",
+    seoKeywords: ["ofx to csv", "convert ofx", "ofx parser", "bank statement csv", "ofx sgml"],
+    description:
+      "OFX 1.x is not XML: the leaf tags are unclosed, which is why most XML parsers reject a perfectly valid statement. The tokenizer here reads the flat tag stream, so the same code handles 1.x and 2.x files." +
+      "The output starts with two comment lines carrying the account, currency, balance and transaction count, because a bare CSV loses exactly the context an accountant asks for first." +
+      "Tags the reader does not recognise are listed at the end of the file instead of being dropped, so a section like investment positions is visible as unhandled rather than silently absent.",
+    howToUse: [
+      { heading: "Open the statement", text: "A .ofx or .qfx file from your bank." },
+      { heading: "Convert", text: "Every STMTTRN becomes one row." },
+      { heading: "Check the count", text: "The header line states the total." },
+      { heading: "Download the CSV", text: "Open in Excel or Sheets." },
+    ],
+    useCases: [
+      { title: "Expense review", text: "Get statement rows into a spreadsheet." },
+      { title: "Bookkeeping", text: "Prepare an import for accounting software." },
+      { title: "Audit sampling", text: "Filter a year of transactions by amount." },
+    ],
+    faq: [
+      { q: "Does it read QFX?", a: "Yes — Quicken's QFX is OFX with the same structure." },
+      { q: "Why are some rows missing?", a: "A transaction without a TRNAMT is not a transaction; malformed amounts are skipped rather than turned into zero." },
+      { q: "Are dates converted?", a: "Yes, to YYYY-MM-DD, with the timezone suffix stripped." },
+      { q: "Does it handle credit cards?", a: "Yes, CCSTMT blocks use the same STMTTRN elements." },
+      { q: "Is my statement uploaded?", a: "No, parsing is local." },
+    ],
+    relatedTools: ["csv-to-ofx-converter", "csv-to-json", "json-to-csv", "csv-random-sampler"],
+  },
   // ---- B11 batch 18: seating chart, dead pixel, GPU info, gradient test ----
   "wedding-seating-chart-maker": {
     title: "Wedding Seating Chart Maker",

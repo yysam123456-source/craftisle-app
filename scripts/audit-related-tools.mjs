@@ -159,7 +159,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 400 → 403。B11 批次 16：Venn 图、DOT 预览、ER 图。
 // 2026-12-22: 403 → 408。B11 批次 17：BPMN 查看/编辑/导 PDF、依赖树、语法树。
 // 2026-12-22: 408 → 412。B11 批次 18：婚宴排桌、坏点检测、GPU 信息、渐变测试。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 412);
+// 2026-12-22: 412 → 417。B5 批次 19：Shopify CSV 校验、邮寄标签、教室排座、CSV↔OFX。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 417);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

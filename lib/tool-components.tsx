@@ -410,6 +410,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B5 batch 19: Shopify CSV, mailing labels, classroom, CSV<->OFX ----
+  "shopify-product-csv-validator": () => import("@/components/tools/ShopifyProductCsvValidatorTool"),
+  "mailing-label-printer": () => import("@/components/tools/MailingLabelPrinterTool"),
+  "classroom-seating-chart-maker": () => import("@/components/tools/ClassroomSeatingChartMakerTool"),
+  "csv-to-ofx-converter": () => import("@/components/tools/CsvToOfxConverterTool"),
+  "ofx-to-csv-converter": () => import("@/components/tools/OfxToCsvConverterTool"),
   // ---- B11 batch 18: seating chart, dead pixel, GPU info, gradient test ----
   "wedding-seating-chart-maker": () => import("@/components/tools/WeddingSeatingChartTool"),
   "dead-pixel-test": () => import("@/components/tools/DeadPixelTestTool"),
