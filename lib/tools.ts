@@ -2052,6 +2052,135 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B11 batch 18: seating chart, dead pixel, GPU info, gradient test ----
+  "wedding-seating-chart-maker": {
+    title: "Wedding Seating Chart Maker",
+    desc: "Seat guests at round tables, groups kept together.",
+    icon: "🪑",
+    category: CATEGORIES.utility,
+    seoTitle: "Wedding Seating Chart Maker — Round Tables",
+    seoDesc: "Paste a guest list with family groups, set tables and seats per table, and get a round-table seating chart plus a printable plan, in your browser. No upload.",
+    seoKeywords: ["wedding seating chart", "seating plan maker", "reception table plan", "guest list seating", "round table chart"],
+    description:
+      "The hard part of a seating chart is not the drawing, it is keeping a family at one table without leaving a table half empty. This plans in group blocks, largest first, and only cuts a group when it is bigger than one table." +
+      "Every guest that does not fit is listed by name under the plan. That is the number that decides whether you book another table, and it is the one a chart silently loses if the tool stops placing people." +
+      "The diagram is a grid of round tables with seats on the rim, so a printed copy can be marked up by hand during the venue walk-through.",
+    howToUse: [
+      { heading: "Paste the guest list", text: "One name per line, add a group after a comma." },
+      { heading: "Set tables and capacity", text: "Venues usually cap a round table at eight or ten." },
+      { heading: "Read the overflow", text: "Anyone unseated is listed, never dropped." },
+      { heading: "Download the SVG", text: "Or print the text plan for the caterer." },
+    ],
+    useCases: [
+      { title: "Reception planning", text: "Re-seat a family and see the tables rebalance." },
+      { title: "Venue walk-through", text: "Carry a plan that matches the room." },
+      { title: "Any grouped event", text: "Classrooms, workshops, team offsites." },
+    ],
+    faq: [
+      { q: "How do I mark a family?", a: "Write `张伟, 张家`. Everything after the comma is the group name." },
+      { q: "Can one table hold two groups?", a: "Yes, if both fit. The planner only skips a table when the next group would not fit whole." },
+      { q: "What if a group is larger than a table?", a: "It is split across adjacent tables and called out in the plan, rather than quietly broken." },
+      { q: "Is there a head table?", a: "No. Every table is a round table of the same capacity." },
+      { q: "Is my guest list uploaded?", a: "No." },
+    ],
+    relatedTools: ["venn-diagram-maker", "er-diagram-editor", "graphviz-dot-previewer", "csv-to-html-table-converter"],
+  },
+  "dead-pixel-test": {
+    title: "Dead Pixel Test",
+    desc: "Full-screen colour sweep for stuck pixels.",
+    icon: "🔎",
+    category: CATEGORIES.device,
+    seoTitle: "Dead Pixel Test — Full-Screen Colour Sweep",
+    seoDesc: "Check a monitor for dead and stuck pixels with a full-screen sweep of ten solid colours, plus a single-colour mode, right in your browser. Nothing is uploaded.",
+    seoKeywords: ["dead pixel test", "stuck pixel check", "monitor test", "screen test", "pixel checker"],
+    description:
+      "A stuck pixel is invisible against most content and obvious against one colour. The sweep goes black, white, the three primaries and their complements, then two greys, because each channel needs its own pass." +
+      "Black shows lit pixels and backlight bleed, white shows dark spots and colour casts, and red, green and blue isolate one subpixel each. Two greys catch what a pure black-and-white pass misses: uneven backlighting and colour temperature shifts." +
+      "The overlay covers the whole viewport and hides the site chrome while it runs. Click, tap or press space to advance one colour, the left arrow to go back, and Esc to leave.",
+    howToUse: [
+      { heading: "Start the sweep", text: "The page fills with the first colour." },
+      { heading: "Advance colour by colour", text: "Click, tap or press space." },
+      { heading: "Look close", text: "Keep the screen at normal brightness." },
+      { heading: "Leave with Esc", text: "Nothing is stored." },
+    ],
+    useCases: [
+      { title: "Buying a used monitor", text: "Run the sweep before paying." },
+      { title: "Warranty claim", text: "Confirm a spot is real and where it sits." },
+      { title: "New laptop check", text: "Do it inside the return window." },
+    ],
+    faq: [
+      { q: "Dead or stuck pixel?", a: "A dark spot on every colour is dead. A spot that shows on one colour only is stuck on a subpixel." },
+      { q: "How many are normal?", a: "Many makers allow a few before replacing; check your panel policy, usually stated as a pixel defect class." },
+      { q: "Does this work on a phone?", a: "Yes. The browser hides its address bar after the first scroll." },
+      { q: "Can I test one colour?", a: "Yes, pick any swatch below the start button." },
+      { q: "Is anything uploaded?", a: "No, it only paints colours." },
+    ],
+    relatedTools: ["gpu-information", "monitor-gradient-test", "refresh-rate-test", "multitouch-test"],
+  },
+  "gpu-information": {
+    title: "GPU Information",
+    desc: "Read WebGL vendor, renderer and limits.",
+    icon: "🖥️",
+    category: CATEGORIES.device,
+    seoTitle: "GPU Information — WebGL Vendor & Limits",
+    seoDesc: "See the GPU your browser reports, the unmasked renderer when available, and the WebGL limits a bug report needs, all read locally in your browser. No upload.",
+    seoKeywords: ["gpu information", "webgl renderer", "check graphics card", "gpu test online", "webgl limits"],
+    description:
+      "Browsers expose two versions of the GPU name: a generic one and, when the driver allows it, the real one through WEBGL_debug_renderer_info. This page shows both, so it is clear when you are looking at a masked value." +
+      "The useful part for a bug report is the limit list: maximum texture size, renderbuffer size, viewport, vertex attributes, varying vectors and uniform counts. A driver that silently caps one of these explains a rendering bug far more often than the model name does." +
+      "The tier is inferred from those numbers alone. Names are spoofed by privacy settings and by virtual machines; texture and varying limits are what the API actually enforces.",
+    howToUse: [
+      { heading: "Open the page", text: "Reading happens on load, nothing to click." },
+      { heading: "Read both names", text: "Unmasked first, then the raw values." },
+      { heading: "Copy the report", text: "Paste it into the bug ticket." },
+      { heading: "Compare two machines", text: "Same page, two browsers, diff the limits." },
+    ],
+    useCases: [
+      { title: "Bug reports", text: "Attach the exact renderer and limits." },
+      { title: "Hardware acceleration check", text: "A generic renderer often means acceleration is off." },
+      { title: "Driver comparisons", text: "Diff limits before and after an update." },
+    ],
+    faq: [
+      { q: "Why is my GPU name generic?", a: "Firefox, Safari and browsers with strict fingerprinting protection return a generic string, so the unmasked value is unavailable." },
+      { q: "Does this measure performance?", a: "No. It reads declared limits, not frame rates — use a rendering benchmark for speed." },
+      { q: "Does it work without a GPU?", a: "It needs a WebGL context. Without one, the page says so." },
+      { q: "Is anything sent anywhere?", a: "No, the values are read and displayed locally." },
+      { q: "Can sites see this too?", a: "Yes, WebGL exposes it to any page that asks, which is why some browsers restrict it." },
+    ],
+    relatedTools: ["dead-pixel-test", "monitor-gradient-test", "refresh-rate-test", "device-information"],
+  },
+  "monitor-gradient-test": {
+    title: "Monitor Gradient Test",
+    desc: "Find banding with a step-count gradient.",
+    icon: "🌈",
+    category: CATEGORIES.device,
+    seoTitle: "Monitor Gradient Test — Find Banding",
+    seoDesc: "Draw horizontal and vertical gradients and see the exact 8-bit step size, so banding from a short colour ramp is separated from a display fault. Nothing leaves.",
+    seoKeywords: ["monitor gradient test", "banding test", "colour banding", "gradient steps", "display test"],
+    description:
+      "Banding has two unrelated causes: a gradient built from too few colours, and a panel or driver that cannot render smooth transitions. This page separates them by telling you the step size before you look." +
+      "The step size is the largest per-channel jump in 8-bit levels. Two or fewer is invisible on a normal monitor, three to eight shows up in dark areas, and anything above eight reads as stripes. That number is computed from the colours, not guessed from the render." +
+      "The flat-band mode draws each stop as its own rectangle. If the steps are obvious there but smooth in gradient mode, the display is fine and the ramp was short — the opposite result points at the panel or the colour profile.",
+    howToUse: [
+      { heading: "Pick two colours", text: "Dark to light is the hardest case." },
+      { heading: "Lower the steps", text: "Watch the computed jump rise." },
+      { heading: "Toggle flat bands", text: "Rectangles make the steps countable." },
+      { heading: "Export a PNG", text: "Attach it to a warranty ticket." },
+    ],
+    useCases: [
+      { title: "Colour grading", text: "Check a monitor before trusting a gradient." },
+      { title: "Screenshot debugging", text: "Prove banding is in the source image." },
+      { title: "Panel comparison", text: "Same ramp, two screens." },
+    ],
+    faq: [
+      { q: "Why does my gradient band in one browser only?", a: "Colour management differs per browser. Compare the same stop count in both before blaming the panel." },
+      { q: "What step size should I use?", a: "64 or more for a smooth ramp. Fewer steps are deliberate, to make banding visible." },
+      { q: "Does it test 10-bit output?", a: "No. The canvas is 8-bit per channel, so the numbers describe sRGB ramps only." },
+      { q: "Can I use my own colours?", a: "Yes, both ends are free colour pickers." },
+      { q: "Is anything uploaded?", a: "No, the canvas is drawn locally." },
+    ],
+    relatedTools: ["dead-pixel-test", "gpu-information", "gradient-generator", "color-contrast"],
+  },
   // ---- B11 batch 17: BPMN viewer/editor/PDF, dependency tree, syntax tree ----
   "bpmn-viewer": {
     title: "BPMN Viewer",

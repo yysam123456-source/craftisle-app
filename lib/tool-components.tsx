@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B11 batch 18: seating chart, dead pixel, GPU info, gradient test ----
+  "wedding-seating-chart-maker": () => import("@/components/tools/WeddingSeatingChartTool"),
+  "dead-pixel-test": () => import("@/components/tools/DeadPixelTestTool"),
+  "gpu-information": () => import("@/components/tools/GpuInformationTool"),
+  "monitor-gradient-test": () => import("@/components/tools/MonitorGradientTestTool"),
   // ---- B11 batch 17: BPMN viewer/editor/PDF, dependency tree, syntax tree ----
   "bpmn-viewer": () => import("@/components/tools/BpmnViewerTool"),
   "bpmn-editor": () => import("@/components/tools/BpmnEditorTool"),
