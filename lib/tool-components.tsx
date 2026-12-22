@@ -410,6 +410,9 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B5 batch 20: CBOR/MessagePack, binary plist ----
+  "cbor-messagepack-converter": () => import("@/components/tools/CborMessagepackConverterTool"),
+  "binary-plist-json-converter": () => import("@/components/tools/BinaryPlistJsonConverterTool"),
   // ---- B5 batch 19: Shopify CSV, mailing labels, classroom, CSV<->OFX ----
   "shopify-product-csv-validator": () => import("@/components/tools/ShopifyProductCsvValidatorTool"),
   "mailing-label-printer": () => import("@/components/tools/MailingLabelPrinterTool"),

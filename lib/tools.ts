@@ -2052,6 +2052,71 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B5 batch 20: CBOR/MessagePack, binary plist ----
+  "cbor-messagepack-converter": {
+    title: "CBOR / MessagePack",
+    desc: "Encode and decode CBOR or MessagePack from JSON.",
+    icon: "🧬",
+    category: CATEGORIES.converter,
+    seoTitle: "CBOR & MessagePack Converter — JSON",
+    seoDesc: "Convert JSON to CBOR or MessagePack hex and back in the browser, with tag, ext and 64-bit limits stated instead of quietly changed. Every byte stays local.",
+    seoKeywords: ["cbor converter", "messagepack decoder", "json to cbor", "msgpack hex", "binary json"],
+    description:
+      "CBOR and MessagePack both compress the JSON data model into bytes, and both are common in IoT payloads, calendar feeds and message brokers. This converts either one from and to JSON, in hex, so a captured packet can be read without a library." +
+      "Unsupported constructs are named rather than approximated. A CBOR tag becomes a $tag key, a byte string becomes $bytes, and a 64-bit integer past the safe range raises an error instead of losing digits — a silent change is worse than a refusal when the value is a checksum." +
+      "The format is always a choice. The same first byte is valid in both formats, so guessing would be wrong roughly half the time on short payloads; pick the format and the decoder reads it exactly.",
+    howToUse: [
+      { heading: "Pick the format", text: "CBOR or MessagePack." },
+      { heading: "Choose a direction", text: "JSON to hex, or hex to JSON." },
+      { heading: "Run", text: "Errors name the byte offset." },
+      { heading: "Copy the hex", text: "Paste it into a packet or test." },
+    ],
+    useCases: [
+      { title: "IoT payloads", text: "Read a CBOR sensor frame." },
+      { title: "Protocol testing", text: "Produce exact bytes for an assertion." },
+      { title: "Message queues", text: "Check what a broker actually forwarded." },
+    ],
+    faq: [
+      { q: "Which CBOR tags are supported?", a: "None are interpreted. A tag is returned as a $tag number key so the value and the tag both survive." },
+      { q: "Why does a big integer fail?", a: "JavaScript numbers are doubles; beyond 2^53 the digits would change silently, so the decoder raises instead." },
+      { q: "Is stdin binary supported?", a: "Input and output are hex text, which survives copy and paste in every editor." },
+      { q: "Does it handle indefinite-length items?", a: "Not yet; an indefinite array or map is rejected with a message rather than half-read." },
+      { q: "Is my data uploaded?", a: "No." },
+    ],
+    relatedTools: ["json-formatter", "json-validator", "json-to-csv", "binary-plist-json-converter"],
+  },
+  "binary-plist-json-converter": {
+    title: "Binary plist ↔ JSON",
+    desc: "Read and write bplist00 as JSON.",
+    icon: "🍎",
+    category: CATEGORIES.converter,
+    seoTitle: "Binary plist to JSON Converter",
+    seoDesc: "Read an Apple binary plist (bplist00) as JSON or write one back, with the object table and trailer handled correctly, entirely in your browser. No upload.",
+    seoKeywords: ["binary plist to json", "bplist00", "plist converter", "decode plist", "plist editor"],
+    description:
+      "A binary plist is not a tree on disk: it is a flat object table plus an offset table and a 32-byte trailer, and dict values reference objects by index. That layout is why a text editor shows gibberish and why naive parsers fail on nested keys." +
+      "This reader follows the index table properly, so nested dictionaries, keys shared between entries and the extended-length forms used by long strings all decode. Dates come out as ISO strings, which is the only sensible JSON representation." +
+      "Writing goes the other way: objects are deduplicated, two-byte references are used throughout, and the trailer records the true table offset. The result is a file macOS and iOS tools accept, not just something this page can re-read.",
+    howToUse: [
+      { heading: "Get the bytes", text: "`xxd -p Info.plist` in a terminal, or paste hex." },
+      { heading: "Read as JSON", text: "Nested dicts and arrays come out as objects." },
+      { heading: "Edit the JSON", text: "Change a version string or a flag." },
+      { heading: "Write it back", text: "Paste the hex over the original file." },
+    ],
+    useCases: [
+      { title: "Inspect an app bundle", text: "Read Info.plist without Xcode." },
+      { title: "Edit a preference", text: "Change one value and write a valid file." },
+      { title: "Fixture building", text: "Generate a plist for a unit test." },
+    ],
+    faq: [
+      { q: "Does it read XML plists?", a: "No — XML plists are already text; open them in any editor. This tool is for the binary form." },
+      { q: "Are UIDs and sets supported?", a: "UIDs decode as numbers; sets decode as arrays. Writing always produces arrays and dicts." },
+      { q: "Will macOS accept the output?", a: "Yes, the header, offset table and trailer are written in the documented order. plutil -lint is a good final check." },
+      { q: "Do dates survive a round trip?", a: "As ISO strings, not as native date objects — JSON has no date type." },
+      { q: "Is the file uploaded?", a: "No, and you paste hex rather than a file, so nothing leaves the tab." },
+    ],
+    relatedTools: ["cbor-messagepack-converter", "json-formatter", "json-to-csv", "xml-to-json-converter"],
+  },
   // ---- B5 batch 19: Shopify CSV, mailing labels, classroom, CSV<->OFX ----
   "shopify-product-csv-validator": {
     title: "Shopify CSV Validator",
