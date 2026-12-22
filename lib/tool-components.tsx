@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B5 batch 14: XPath, JMESPath, schema diff, XML<->JSON, XSD, HTML tables ----
+  "jmespath-tester": () => import("@/components/tools/JmespathTesterTool"),
+  "json-schema-diff": () => import("@/components/tools/JsonSchemaDiffTool"),
+  "xpath-tester": () => import("@/components/tools/XpathTesterTool"),
+  "xml-to-json-converter": () => import("@/components/tools/XmlToJsonConverterTool"),
+  "xml-schema-validator": () => import("@/components/tools/XmlSchemaValidatorTool"),
+  "html-to-csv-converter": () => import("@/components/tools/HtmlToCsvConverterTool"),
   // ---- B11: device and display testers ----
   "device-information": () => import("@/components/tools/DeviceInformationTool"),
   "screen-size-ppi-calculator": () => import("@/components/tools/ScreenPpiCalculatorTool"),

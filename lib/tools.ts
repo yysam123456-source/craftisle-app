@@ -2052,6 +2052,199 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B5 batch 14: XPath, JMESPath, schema diff, XML<->JSON, XSD, HTML tables ----
+  "jmespath-tester": {
+    title: "JMESPath Tester",
+    desc: "Query JSON with JMESPath and see the result.",
+    icon: "🔍",
+    category: CATEGORIES.json,
+    seoTitle: "JMESPath Tester — Query JSON Online",
+    seoDesc: "Test JMESPath expressions against JSON in the browser: filters, wildcards, pipes, flatten and the common functions, with results shown live in your browser.",
+    seoKeywords: ["jmespath tester", "jmespath online", "jmespath filter", "aws cli query", "json query language"],
+    description:
+      "JMESPath is the query language behind <code>aws --query</code> and a dozen JSON APIs, and the fastest way to learn it is to run an expression and look at the shape that comes back. This page does exactly that: paste a document, type an expression, read the result as JSON." +
+      "Filters are where expressions usually go wrong, so they behave the way the specification defines them: <code>reservations[?state=='active']</code> keeps whole objects, and a following <code>.name</code> projects over what is left. Numeric comparisons need JSON literals in backticks, so <code>[?price &gt; `10`]</code> is the working form and a bare 10 is rejected." +
+      "The subset is printed on the page rather than implied. Multi-select hashes, expression references and the sorting functions are not implemented, and asking for one produces a message naming the gap instead of an empty result that looks like a bug in your data.",
+    howToUse: [
+      { heading: "Paste the document", text: "The sample is a small reservation list." },
+      { heading: "Type an expression", text: "Start with a name, then dots, brackets or a filter." },
+      { heading: "Read the JSON result", text: "Null means the path exists but the member does not." },
+      { heading: "Try the examples", text: "Five chips replace the expression with a common shape." },
+    ],
+    useCases: [
+      { title: "AWS CLI queries", text: "Build the --query expression before running the command." },
+      { title: "API payload triage", text: "Pull one field out of a nested response." },
+      { title: "Learning the syntax", text: "See what a filter projects without guessing." },
+    ],
+    faq: [
+      { q: "Why did a number in a filter fail?", a: "JMESPath needs a JSON literal in backticks: [?price > `10`]. A bare number is not a literal." },
+      { q: "What does null mean?", a: "The expression was valid but the member is absent — different from an error." },
+      { q: "Are functions supported?", a: "length, keys, type, contains, starts_with, ends_with and to_string. The rest of the library is not implemented." },
+      { q: "Does it match AWS exactly?", a: "For the documented subset, yes. If an expression uses an unimplemented feature you get an error, never a different answer." },
+      { q: "Is my document uploaded?", a: "No, evaluation runs in this tab." },
+    ],
+    relatedTools: ["jsonpath-tester", "json-formatter", "json-validator", "json-schema-diff"],
+  },
+  "json-schema-diff": {
+    title: "JSON Schema Diff",
+    desc: "Compare two schemas and flag breaking changes.",
+    icon: "🪢",
+    category: CATEGORIES.json,
+    seoTitle: "JSON Schema Diff — Breaking Changes",
+    seoDesc: "Compare two draft-07 JSON Schemas in the browser and list every breaking or compatible change: types, required, enums, constraints and the overall structure.",
+    seoKeywords: ["json schema diff", "schema compare", "breaking change schema", "api contract diff", "schema evolution"],
+    description:
+      "A schema change is breaking when a payload that used to validate can now fail, and that is a question you cannot answer by reading a diff of two JSON files. This page walks both schemas together and labels every difference as breaking or compatible from the consumer's side." +
+      "The rules are the useful ones in practice: removing a property or a type is always breaking, gaining a required property is breaking, tightening a bound is breaking while loosening it is not, and adding an enum member is compatible. Each line names the JSON pointer and the before/after values, so a review comment can quote it." +
+      "Descriptions and examples are ignored on purpose — they do not change validation, and including them would bury the two or three lines that matter under formatting noise.",
+    howToUse: [
+      { heading: "Paste the old schema", text: "The version your consumers validate against today." },
+      { heading: "Paste the new schema", text: "In the panel below the output." },
+      { heading: "Compare", text: "Breaking changes are listed first, each with a JSON pointer." },
+      { heading: "Quote the report", text: "Each line is ready for a pull-request comment." },
+    ],
+    useCases: [
+      { title: "API reviews", text: "Check a schema PR for breaking changes before merge." },
+      { title: "Version bumps", text: "Decide whether the change needs a major version." },
+      { title: "Contract tests", text: "Explain exactly what a fixture must now include." },
+    ],
+    faq: [
+      { q: "What counts as breaking?", a: "Anything that can make a previously valid document invalid: removed property, removed type, new required field, tighter bound, new pattern, closed additionalProperties." },
+      { q: "Why is a removed property breaking?", a: "Consumers may still send it, and a schema that no longer declares it can reject it once additionalProperties is false." },
+      { q: "Does it compare descriptions?", a: "No, only structure and constraints." },
+      { q: "Which draft is assumed?", a: "Draft-07 keywords are understood; newer keywords are reported as structure changes when they differ." },
+      { q: "Are schemas uploaded?", a: "No." },
+    ],
+    relatedTools: ["json-schema-validator", "json-schema-generator", "json-schema-example-generator", "json-formatter"],
+  },
+  "xpath-tester": {
+    title: "XPath Tester",
+    desc: "Run XPath against XML and list every match.",
+    icon: "🧭",
+    category: CATEGORIES.dev,
+    seoTitle: "XPath Tester — Evaluate XPath Online",
+    seoDesc: "Test XPath expressions against XML in the browser: paths, //, attributes, text nodes and predicates, printing each match's absolute path in your browser.",
+    seoKeywords: ["xpath tester", "xpath online", "evaluate xpath", "xml query", "xpath examples"],
+    description:
+      "XPath errors are quiet: a path that selects nothing looks the same as a path that is wrong. This tester prints every match with its absolute path, so three results tell you exactly which three nodes were chosen and where they sit." +
+      "Predicates are the part worth testing interactively. Position, <code>last()</code>, attribute equality, child existence and numeric comparison on a child's text all work here, which covers the expressions people actually write against feeds, sitemaps and configuration files." +
+      "The limits are stated on the page: child and descendant traversal only, no other axes, no namespace resolution, and no <code>count()</code>/<code>string()</code> style functions. An expression that needs one of those is refused with a message rather than silently returning the wrong nodes.",
+    howToUse: [
+      { heading: "Paste the XML", text: "A feed, a config file or the sample catalogue." },
+      { heading: "Type an expression", text: "Absolute, relative or with // for any depth." },
+      { heading: "Read the matches", text: "Each line is a path, an equals sign and the value." },
+      { heading: "Try the examples", text: "Attribute, position and comparison chips are provided." },
+    ],
+    useCases: [
+      { title: "Feed debugging", text: "Check the path that pulls item titles." },
+      { title: "Config audits", text: "Find every node with a given attribute." },
+      { title: "Scraper setup", text: "Confirm a path before wiring it into code." },
+    ],
+    faq: [
+      { q: "Which XPath version is this?", a: "A documented subset of XPath 1.0 paths: child and descendant steps, attributes, text(), and predicates on position, attributes, child text and string functions contains/starts-with." },
+      { q: "Why is my namespace path empty?", a: "Namespace prefixes are matched literally on the tag name; there is no prefix-to-URI resolution." },
+      { q: "Can I use count()?", a: "No, and the tester says so instead of returning zero." },
+      { q: "Are paths reusable?", a: "Yes, results carry absolute paths with an index when a name repeats." },
+      { q: "Is the XML uploaded?", a: "No." },
+    ],
+    relatedTools: ["xml-to-json-converter", "xml-schema-validator", "jmespath-tester", "jsonpath-tester"],
+  },
+  "xml-to-json-converter": {
+    title: "XML to JSON Converter",
+    desc: "Convert XML to JSON with visible mapping rules.",
+    icon: "🔄",
+    category: CATEGORIES.converter,
+    seoTitle: "XML to JSON Converter — Free Online",
+    seoDesc: "Convert XML to JSON in the browser with clear rules for attributes, repeated elements and mixed text, plus an optional type conversion toggle in your browser.",
+    seoKeywords: ["xml to json", "convert xml to json", "xml json converter", "cdata to json", "xml parser online"],
+    description:
+      "Every XML-to-JSON converter makes choices, and the usual problem is that the choices are invisible. This page states them above the output: attributes become <code>@name</code> keys, repeated siblings become arrays, and an element with only text becomes a string — the mapping is predictable enough to code against." +
+      "Mixed content is where most converters lose data. An element that has both text and child elements keeps its own text under <code>#text</code> here, so a paragraph with inline markup does not silently drop its words." +
+      "Type conversion is a toggle, off by default. Numbers and booleans stay strings unless you ask for coercion, because <code>007</code> is an identifier in some feeds and a number in others and only you know which.",
+    howToUse: [
+      { heading: "Paste the XML", text: "Any well-formed document, CDATA included." },
+      { heading: "Pick an attribute prefix", text: "@ by default; an empty prefix drops attributes." },
+      { heading: "Toggle coercion", text: "Off keeps every value a string." },
+      { heading: "Copy the JSON", text: "The footer reports the element count and text length." },
+    ],
+    useCases: [
+      { title: "Feeds to JSON", text: "Turn an RSS or sitemap sample into something readable." },
+      { title: "Legacy API responses", text: "Convert SOAP-era payloads for debugging." },
+      { title: "Test fixtures", text: "Produce a JSON fixture from a real XML example." },
+    ],
+    faq: [
+      { q: "Why do my attributes have an @ sign?", a: "It separates attributes from child elements with the same name. Set the prefix to empty to drop them instead." },
+      { q: "Why is a value a string?", a: "Type coercion is off by default. Turn it on to convert numbers and booleans." },
+      { q: "What happens to comments?", a: "They are dropped; they carry no data for a JSON consumer." },
+      { q: "Is CDATA handled?", a: "Yes, its content becomes text exactly as written." },
+      { q: "Is the XML uploaded?", a: "No, the conversion runs in this tab." },
+    ],
+    relatedTools: ["xpath-tester", "xml-schema-validator", "json-formatter", "csv-to-json"],
+  },
+  "xml-schema-validator": {
+    title: "XML Schema Validator",
+    desc: "Validate XML against an XSD subset.",
+    icon: "🧾",
+    category: CATEGORIES.dev,
+    seoTitle: "XSD Validator — Validate XML Online",
+    seoDesc: "Validate XML against an XSD in the browser: element order, allowed children, minOccurs and maxOccurs, required attributes, datatypes and enumerations.",
+    seoKeywords: ["xsd validator", "xml schema validation", "validate xml online", "xsd checker", "xml validation"],
+    description:
+      "An XSD failure usually comes with a line number and very little else, which is why people give up and validate by eye. This page reports every problem as a path plus a sentence: which element, which attribute, what the schema expected and what the document contains." +
+      "The checks that catch real bugs are all here: an element that is not allowed in a sequence, a required attribute missing, a value outside an enumeration, a number that is not a number, and one occurrence too many for a <code>maxOccurs</code> of 1. Each one names the schema rule that was broken." +
+      "The subset is listed on the page. Imports and includes, substitution groups and identity constraints are not implemented; a schema using them still validates what this build understands, and the report names the parts that were skipped so a passing verdict is never overstated.",
+    howToUse: [
+      { heading: "Paste the XML", text: "The document you want to check." },
+      { heading: "Paste the XSD", text: "In the panel under the output." },
+      { heading: "Validate", text: "The report starts with a one-line verdict." },
+      { heading: "Fix by path", text: "Each line gives the path and the broken rule." },
+    ],
+    useCases: [
+      { title: "Feed compliance", text: "Check an export against the partner's schema." },
+      { title: "Integration debugging", text: "See which element the service rejected." },
+      { title: "Schema review", text: "Confirm a sample actually satisfies your own XSD." },
+    ],
+    faq: [
+      { q: "Which parts of XSD are supported?", a: "Global elements and types, sequence/all/choice, occurrence bounds, attributes with use=required, and simple types with enumeration, pattern, length and inclusive bounds." },
+      { q: "Why does an unknown attribute only warn?", a: "Many real documents carry extension attributes; a warning keeps the verdict usable while still naming them." },
+      { q: "Does it resolve xs:import?", a: "No. Types from an imported schema are reported as not declared." },
+      { q: "Is whitespace trimmed?", a: "Element text is trimmed before type checks, which matches how most people read a value." },
+      { q: "Is my document uploaded?", a: "No." },
+    ],
+    relatedTools: ["xpath-tester", "xml-to-json-converter", "json-schema-validator", "json-validator"],
+  },
+  "html-to-csv-converter": {
+    title: "HTML to CSV Converter",
+    desc: "Turn HTML tables into CSV, spans included.",
+    icon: "📊",
+    category: CATEGORIES.converter,
+    seoTitle: "HTML Table to CSV — Free Online",
+    seoDesc: "Extract HTML tables into CSV in the browser, with colspan and rowspan expanded, entities decoded and a choice of comma, semicolon or tab, in your browser.",
+    seoKeywords: ["html to csv", "table to csv", "convert html table", "scrape table csv", "excel from html"],
+    description:
+      "Copying a table out of a web page usually produces a mess of merged cells, and that mess is what a CSV reader then misaligns. This converter expands <code>colspan</code> and <code>rowspan</code> into a real grid first, so every row has the same number of columns and the header lines up with the data." +
+      "Cell text is cleaned the way a person would: tags removed, entities decoded, whitespace collapsed. A cell that contains a nested table is kept as its outer text instead of being flattened into the parent, which is the difference between a usable table and a scrambled one." +
+      "Delimiters matter more than they look: Excel in a European locale expects semicolons, and a tab is what most clipboard pipelines want. All three are offered, and the CSV is quoted per RFC 4180 so commas inside a cell survive.",
+    howToUse: [
+      { heading: "Paste the markup", text: "The table element, or a whole page containing tables." },
+      { heading: "Pick a table", text: "All tables, or one by its caption." },
+      { heading: "Choose a delimiter", text: "Comma, semicolon or tab." },
+      { heading: "Copy the CSV", text: "Each table starts with a comment line naming its size." },
+    ],
+    useCases: [
+      { title: "Spreadsheet imports", text: "Get a page's price table into Excel intact." },
+      { title: "Data collection", text: "Turn a published table into a working dataset." },
+      { title: "Report building", text: "Convert saved HTML reports into CSV for analysis." },
+    ],
+    faq: [
+      { q: "Why are some cells empty?", a: "A rowspan from an earlier row occupies that slot, so the value belongs to the row above." },
+      { q: "Are nested tables merged?", a: "No, the outer cell keeps its own text and the nested table is skipped." },
+      { q: "What about links and images?", a: "Only their text is kept; URLs and alt text are not included." },
+      { q: "Is there a size limit?", a: "The work happens in this tab, so keep the markup to a few megabytes." },
+      { q: "Is the page uploaded?", a: "No." },
+    ],
+    relatedTools: ["csv-to-json", "json-to-csv", "jsonl-to-csv-converter", "json-formatter"],
+  },
   // ---- B11: device and display testers ----
   "device-information": {
     title: "Device Information",
