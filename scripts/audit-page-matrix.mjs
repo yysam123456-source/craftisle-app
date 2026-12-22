@@ -146,6 +146,10 @@ const ORPHAN_BASELINE = new Set([
   "UniqueTool", "UnwrapTool", "WrapTool", "TimestampTool", "image-compare",
   "FileBar", "UniversalDrop", "NextStepsPanel", "SavedToolsList",
   "FreeAiApiFinderRecentChanges", "PdfRedactCanvas",
+  // C 类 1 个（2026-12-22 追加）—— 工具族共享外壳：
+  //   DataConverterTool 是 json-to-toml / toml-to-json / toml-to-yaml /
+  //   yaml-to-toml 四个薄页共用的双栏界面，本身不是独立工具，也不该有 slug。
+  "DataConverterTool",
 ]);
 
 const orphans = allComps
@@ -161,11 +165,11 @@ const orphans = allComps
 const newOrphans = orphans.filter((n) => !ORPHAN_BASELINE.has(n));
 const knownOrphans = orphans.filter((n) => ORPHAN_BASELINE.has(n));
 if (newOrphans.length) {
-  P1.push(`新增孤儿组件（不在 2026-12-22 锁定的 16 个基线内，需接上或说明）：${newOrphans.join(", ")}`);
+  P1.push(`新增孤儿组件（不在 2026-12-22 锁定的 17 个基线内，需接上或说明）：${newOrphans.join(", ")}`);
 }
 if (knownOrphans.length) {
   INFO.push(
-    `孤儿基线 ${knownOrphans.length}/16（已裁定不接：旧版重复实现/坏桩/需 props 子组件/页面级共享 UI）：${knownOrphans.join(", ")}`
+    `孤儿基线 ${knownOrphans.length}/17（已裁定不接：旧版重复实现/坏桩/需 props 子组件/页面级共享 UI）：${knownOrphans.join(", ")}`
   );
 }
 

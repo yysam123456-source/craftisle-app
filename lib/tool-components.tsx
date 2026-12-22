@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B5 batch 11: data format converters ----
+  "json-to-toml-converter": () => import("@/components/tools/JsonToTomlConverterTool"),
+  "toml-to-json-converter": () => import("@/components/tools/TomlToJsonConverterTool"),
+  "toml-to-yaml-converter": () => import("@/components/tools/TomlToYamlConverterTool"),
+  "yaml-to-toml-converter": () => import("@/components/tools/YamlToTomlConverterTool"),
+  "json-jsonl-converter": () => import("@/components/tools/JsonJsonlConverterTool"),
+  "jsonl-to-csv-converter": () => import("@/components/tools/JsonlToCsvConverterTool"),
   // ---- B7 network (batch 10): OpenPGP key generation ----
   "pgp-key-generator": () => import("@/components/tools/PgpKeyGeneratorTool"),
   // ---- B7 network (batch 9): OpenPGP signature verification ----

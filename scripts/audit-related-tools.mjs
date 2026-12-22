@@ -151,7 +151,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 364 → 365. B7 批次 8·SSH 密钥生成（Web Crypto 三型，openssh-key-v1 容器由 ssh-keygen -y 与 -Y sign/verify 实测通过）。
 // 2026-12-22: 365 → 366。新增 openpgp-signature-verifier（真实工具页，已注册 toolMeta + loader）。
 // 2026-12-22: 366 → 367。新增 pgp-key-generator（同上）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 367);
+// 2026-12-22: 367 → 373。B5 批次 11：六个数据格式转换器（json↔toml / toml↔yaml / json↔jsonl / jsonl→csv）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 373);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

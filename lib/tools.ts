@@ -2052,6 +2052,199 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B5 batch 11: data format converters ----
+  "json-to-toml-converter": {
+    title: "JSON to TOML Converter",
+    desc: "Turn a JSON object into TOML, nulls reported.",
+    icon: "📝",
+    category: CATEGORIES.converter,
+    seoTitle: "JSON to TOML Converter — Free Online",
+    seoDesc: "Convert JSON to TOML in the browser: tables, nested tables and arrays of tables, with every dropped null listed by path. Runs in your browser, no upload.",
+    seoKeywords: ["json to toml", "convert json to toml", "toml converter", "toml config", "json2toml"],
+    description:
+      "<p>Paste a JSON object and read back TOML that a config loader will accept. Scalars come first, then sub-tables, then arrays of tables, because that is the order TOML requires once a table header appears — a writer that emits keys after a table header is what makes hand-made files fail.</p>" +
+      "<p>TOML has no null, so every JSON null has to go somewhere. This page drops the key and lists its path instead of quietly turning it into an empty string, which is the difference between a config loader seeing nothing and a loader seeing a value it will act on.</p>" +
+      "<p>Dates stay the strings they were in the JSON. TOML would accept a real date literal, but guessing at time zones and offsets on the way through is how a converter turns a timestamp into an hour it never was.</p>",
+    howToUse: [
+      { heading: "Paste the JSON", text: "An object at the top level; arrays of objects become arrays of tables." },
+      { heading: "Convert", text: "Nulls are dropped and reported, other values convert as they are." },
+      { heading: "Check the dropped list", text: "Each path there is a key the TOML file will not have." },
+      { heading: "Copy or download", text: "Paste into your config loader or commit it." },
+    ],
+    useCases: [
+      { title: "Cargo and project config", text: "Turn an existing JSON fixture into Cargo.toml or pyproject.toml settings." },
+      { title: "Hugo and static sites", text: "Move theme settings from JSON to TOML." },
+      { title: "Teaching the format", text: "See exactly how JSON structures map onto TOML syntax." },
+    ],
+    faq: [
+      { q: "Why did some keys disappear?", a: "They were null. TOML has no null, so the key is dropped and its path is listed." },
+      { q: "Can it convert an array at the top level?", a: "No. TOML documents are tables, so the top level has to be an object." },
+      { q: "What happens to dates?", a: "They stay strings. Write a real TOML date by hand if your loader needs one." },
+      { q: "Are comments preserved?", a: "There are none in JSON to preserve, and the output has none." },
+      { q: "Is my data uploaded?", a: "No, the conversion runs in the page." },
+    ],
+    relatedTools: ["toml-to-json-converter", "toml-to-yaml-converter", "yaml-to-toml-converter", "json-formatter"],
+  },
+  "toml-to-json-converter": {
+    title: "TOML to JSON Converter",
+    desc: "Read a TOML document into JSON.",
+    icon: "📄",
+    category: CATEGORIES.converter,
+    seoTitle: "TOML to JSON Converter — Free Online",
+    seoDesc: "Parse TOML into JSON in the browser — tables, arrays of tables, dotted keys and comments — with a clear error when a line is wrong. Runs in your browser.",
+    seoKeywords: ["toml to json", "convert toml to json", "toml parser", "toml2json", "parse cargo toml"],
+    description:
+      "<p>Paste a TOML document and get the JSON equivalent: table headers become nested objects, arrays of tables become arrays of objects, and dotted keys are expanded. Comments and formatting disappear, since JSON has nowhere to put them.</p>" +
+      "<p>The parser follows TOML 1.0 where it matters for config files: basic, literal and multi-line strings, integers in decimal, hex, octal and binary, floats, booleans, arrays that span lines, and inline tables. A value it cannot read produces a message naming the line, not a half-parsed document.</p>" +
+      "<p>Dates and times come out as the ISO strings they were written as. JSON has no date type, and turning them into Date objects would drop the UTC offset — which is exactly the detail a scheduler config cares about.</p>",
+    howToUse: [
+      { heading: "Paste the TOML", text: "The whole document, comments included if you like." },
+      { heading: "Convert", text: "Tables, arrays of tables and dotted keys become JSON objects." },
+      { heading: "Read the error if any", text: "A bad line is reported by its message, not silently skipped." },
+      { heading: "Copy the JSON", text: "Ready for a JSON consumer or a diff." },
+    ],
+    useCases: [
+      { title: "Reading configs in code", text: "Turn Cargo.toml or a Hugo config into JSON you can inspect." },
+      { title: "Comparing two configs", text: "JSON diffs are easier to read than TOML diffs." },
+      { title: "Checking syntax", text: "Find the line that breaks a hand-edited TOML file." },
+    ],
+    faq: [
+      { q: "Why are dates strings?", a: "JSON has no date type; keeping the written string keeps the offset intact." },
+      { q: "Are comments kept?", a: "No. JSON cannot hold them." },
+      { q: "Does it support arrays of tables?", a: "Yes, [[section]] entries become an array of objects." },
+      { q: "What about dotted keys?", a: "a.b = 1 becomes { a: { b: 1 } }." },
+      { q: "Is anything uploaded?", a: "No, parsing happens in the page." },
+    ],
+    relatedTools: ["json-to-toml-converter", "toml-to-yaml-converter", "yaml-to-toml-converter", "json-formatter"],
+  },
+  "toml-to-yaml-converter": {
+    title: "TOML to YAML Converter",
+    desc: "Rewrite a TOML document as YAML.",
+    icon: "🔁",
+    category: CATEGORIES.converter,
+    seoTitle: "TOML to YAML Converter — Free Online",
+    seoDesc: "Convert TOML to YAML in the browser — tables, arrays of tables and typed scalars — with block style output and no anchors. Runs in your browser, no upload.",
+    seoKeywords: ["toml to yaml", "convert toml to yaml", "config converter", "toml2yaml", "kubernetes config"],
+    description:
+      "<p>TOML and YAML describe the same shapes with different syntax, so the conversion is mostly a re-indentation: table headers become mappings, arrays of tables become sequences of mappings, and scalars keep their type.</p>" +
+      "<p>The output is block style with long lines left alone, because the folded and flow styles are what make generated YAML hard to review. Anchors are never introduced, so the file stays valid for tools that do not support them.</p>" +
+      "<p>Dates survive as ISO strings, which is what both formats end up storing in practice once a parser has read them. If your consumer needs a YAML timestamp type, quote or unquote it deliberately rather than relying on inference.</p>",
+    howToUse: [
+      { heading: "Paste the TOML", text: "Any config file: Cargo, Hugo, pyproject." },
+      { heading: "Convert", text: "Tables and arrays of tables become mappings and sequences." },
+      { heading: "Review the indentation", text: "Block style only, so nesting is visible." },
+      { heading: "Copy or download", text: "Use it wherever YAML is expected." },
+    ],
+    useCases: [
+      { title: "Moving to Kubernetes", text: "Rewrite tool config as YAML manifests." },
+      { title: "CI configuration", text: "Convert TOML settings into a YAML pipeline file." },
+      { title: "Readability", text: "YAML for people who find TOML headers noisy." },
+    ],
+    faq: [
+      { q: "Are anchors added?", a: "No, the output is plain block style." },
+      { q: "Do dates stay dates?", a: "They stay ISO strings, which both parsers read." },
+      { q: "Is key order kept?", a: "Yes, in the order the TOML file defined them." },
+      { q: "Can YAML represent everything in TOML?", a: "Yes for tables, arrays and scalars; comments are lost." },
+      { q: "Is it uploaded?", a: "No." },
+    ],
+    relatedTools: ["toml-to-json-converter", "yaml-to-toml-converter", "json-to-toml-converter", "yaml-formatter"],
+  },
+  "yaml-to-toml-converter": {
+    title: "YAML to TOML Converter",
+    desc: "Turn YAML mappings into TOML tables.",
+    icon: "🔀",
+    category: CATEGORIES.converter,
+    seoTitle: "YAML to TOML Converter — Free Online",
+    seoDesc: "Convert YAML to TOML in the browser — mappings become tables, sequences become arrays — with nulls and unsupported shapes reported. Runs in your browser.",
+    seoKeywords: ["yaml to toml", "convert yaml to toml", "config converter", "yaml2toml", "toml config"],
+    description:
+      "<p>YAML is a superset of JSON with indentation instead of braces, so the same rules apply as for JSON: mappings become tables, sequences of mappings become arrays of tables, and scalars become TOML values.</p>" +
+      "<p>Two things need care. Nulls have no TOML equivalent and are dropped with their paths listed. Timestamps: YAML infers them, and this page writes them back as quoted strings rather than TOML date literals, because guessing the intended offset is worse than keeping the text.</p>" +
+      "<p>Multi-document YAML files are rejected rather than quietly truncated — a TOML file holds one document, and silently keeping the first one would look like a successful conversion of a file you did not see.</p>",
+    howToUse: [
+      { heading: "Paste the YAML", text: "A single document; multi-document files are refused." },
+      { heading: "Convert", text: "Mappings and sequences become tables and arrays." },
+      { heading: "Check dropped keys", text: "Each null is listed by path." },
+      { heading: "Copy or download", text: "Feed it to a TOML loader." },
+    ],
+    useCases: [
+      { title: "Pipelines to Cargo", text: "Move CI settings into a TOML config." },
+      { title: "Ansible values", text: "Turn a vars file into TOML for a tool that wants it." },
+      { title: "Comparing shapes", text: "See how the same data looks in the two formats." },
+    ],
+    faq: [
+      { q: "Why is my multi-document file refused?", a: "TOML holds one document; splitting it silently would hide the rest." },
+      { q: "Where did nulls go?", a: "They are dropped and listed, since TOML has no null." },
+      { q: "Do timestamps stay timestamps?", a: "They become strings; write a TOML date by hand if you need one." },
+      { q: "Are comments carried over?", a: "No, TOML output has none." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["toml-to-yaml-converter", "json-to-toml-converter", "toml-to-json-converter", "yaml-formatter"],
+  },
+  "json-jsonl-converter": {
+    title: "JSON to JSONL Converter",
+    desc: "Convert between a JSON array and JSON Lines.",
+    icon: "📚",
+    category: CATEGORIES.json,
+    seoTitle: "JSON to JSONL Converter — Free Online",
+    seoDesc: "Convert a JSON array to JSON Lines and back in the browser: one record per line, blank lines ignored, bad lines named. Runs in your browser, no upload.",
+    seoKeywords: ["json to jsonl", "jsonl converter", "json lines", "ndjson converter", "json array to lines"],
+    description:
+      "<p>JSON Lines is a stream format: one JSON value per line, no commas, no enclosing array. That is what makes it appendable and what makes a single bad record cost one line instead of the whole file.</p>" +
+      "<p>Converting an array to lines is straightforward; converting back has one decision, which is what to do with a malformed line. This page names the line and stops, rather than dropping it and returning a shorter array that looks complete.</p>" +
+      "<p>Blank lines are ignored in both directions, because trailing newlines and pretty-printed streams both leave them. Records keep their key order, so a diff between input and output only shows the framing change.</p>",
+    howToUse: [
+      { heading: "Pick a direction", text: "Array to lines, or lines to array." },
+      { heading: "Paste the data", text: "A JSON array, or one value per line." },
+      { heading: "Convert", text: "Blank lines are skipped, records keep their order." },
+      { heading: "Copy or download", text: "Use the result in a stream consumer or a JSON tool." },
+    ],
+    useCases: [
+      { title: "Log ingestion", text: "Turn an exported array into a line-oriented file." },
+      { title: "Streaming APIs", text: "Convert a batch response into lines for a pipeline." },
+      { title: "Inspection", text: "Turn a large JSONL dump into something a formatter can read." },
+    ],
+    faq: [
+      { q: "What is JSONL?", a: "JSON Lines: one valid JSON value per line, conventionally .jsonl." },
+      { q: "What happens to a bad line?", a: "It is reported with its number; nothing is silently dropped." },
+      { q: "Is a single object allowed?", a: "Yes, it becomes a one-line file." },
+      { q: "Do keys stay in order?", a: "Yes, as written." },
+      { q: "Is it uploaded?", a: "No." },
+    ],
+    relatedTools: ["jsonl-to-csv-converter", "json-formatter", "json-validator", "json-to-csv"],
+  },
+  "jsonl-to-csv-converter": {
+    title: "JSONL to CSV Converter",
+    desc: "Flatten JSON Lines into a CSV table.",
+    icon: "🧾",
+    category: CATEGORIES.json,
+    seoTitle: "JSONL to CSV Converter — Free Online",
+    seoDesc: "Turn JSON Lines into CSV in the browser: the header is the union of keys in first-seen order, nested values stay JSON. Runs in your browser, no upload.",
+    seoKeywords: ["jsonl to csv", "json lines to csv", "ndjson to csv", "convert jsonl", "log to spreadsheet"],
+    description:
+      "<p>Log exports and stream dumps are usually JSON Lines, and a spreadsheet is usually what someone wants next. This page builds the header from the union of keys across all records, in the order they first appear, so a field that only shows up in the last record still gets a column.</p>" +
+      "<p>Records are ragged by nature: a missing key becomes an empty cell rather than a shifted row. Nested objects and arrays are written as compact JSON inside their cell, which keeps them recoverable instead of flattening them into names nobody can reconstruct.</p>" +
+      "<p>Values are quoted only when they need to be — a comma, a quote or a newline — and embedded quotes are doubled, so the file opens cleanly in Excel, Numbers and pandas alike.</p>",
+    howToUse: [
+      { heading: "Paste the JSON Lines", text: "One record per line; blank lines are ignored." },
+      { heading: "Convert", text: "The header is the union of keys, in first-seen order." },
+      { heading: "Check the column list", text: "It is printed under the table so nothing is a surprise." },
+      { heading: "Download the CSV", text: "Opens directly in a spreadsheet." },
+    ],
+    useCases: [
+      { title: "Log triage", text: "Turn an incident export into a filterable spreadsheet." },
+      { title: "Analytics hand-off", text: "Give an analyst a CSV instead of a stream." },
+      { title: "Data checks", text: "Compare rows side by side in a grid." },
+    ],
+    faq: [
+      { q: "Why does my column list include fields from one row?", a: "The header is the union of all keys, so nothing is lost." },
+      { q: "How are nested objects handled?", a: "As compact JSON inside one cell, so they can be parsed back." },
+      { q: "What about commas and quotes?", a: "Cells are quoted and escaped per RFC 4180." },
+      { q: "Can I keep the original order?", a: "Rows keep their order; columns follow first appearance." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["json-jsonl-converter", "json-to-csv", "csv-to-json", "json-formatter"],
+  },
   // ---- B7 batch 10: OpenPGP key generation ----
   "pgp-key-generator": {
     title: "PGP Key Generator",
