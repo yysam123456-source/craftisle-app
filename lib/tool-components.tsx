@@ -410,6 +410,15 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B5 batch 15: ID, postal, coordinate and date generators; CSV sample and HTML table ----
+  "isbn-generator": () => import("@/components/tools/IsbnGeneratorTool"),
+  "upc-generator": () => import("@/components/tools/UpcGeneratorTool"),
+  "vin-generator": () => import("@/components/tools/VinGeneratorTool"),
+  "postal-code-generator": () => import("@/components/tools/PostalCodeGeneratorTool"),
+  "random-coordinate-generator": () => import("@/components/tools/CoordinateGeneratorTool"),
+  "random-date-generator": () => import("@/components/tools/RandomDateGeneratorTool"),
+  "csv-random-sampler": () => import("@/components/tools/CsvRandomSamplerTool"),
+  "csv-to-html-table-converter": () => import("@/components/tools/CsvToHtmlTableTool"),
   // ---- B5 batch 14: XPath, JMESPath, schema diff, XML<->JSON, XSD, HTML tables ----
   "jmespath-tester": () => import("@/components/tools/JmespathTesterTool"),
   "json-schema-diff": () => import("@/components/tools/JsonSchemaDiffTool"),

@@ -2052,6 +2052,263 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B5 batch 15: ID, postal, coordinate and date generators; CSV sample and HTML table ----
+  "isbn-generator": {
+    title: "ISBN Generator",
+    desc: "Generate valid ISBN-10 and ISBN-13 numbers.",
+    icon: "📚",
+    category: CATEGORIES.generator,
+    seoTitle: "ISBN Generator — Valid ISBN-10 & ISBN-13",
+    seoDesc: "Generate valid ISBN-10 and ISBN-13 numbers in the browser: real check digits, optional hyphen grouping and a seed that reproduces the same list. No upload.",
+    seoKeywords: ["isbn generator", "fake isbn", "isbn 13 generator", "isbn check digit", "test isbn numbers"],
+    description:
+      "A fake ISBN that fails the check digit is worse than no ISBN: a scanner rejects it and the bug surfaces in the wrong place. Every value here is computed the way the standard defines it — the mod-11 weighted sum for ISBN-10, the mod-10 alternating weights for ISBN-13 — so a formatted number passes validation." +
+      "Hyphenation follows the common five-group shape (<code>978-0-306-40615-7</code>) and can be switched off when you need the raw digits for a database column. Titles with 979 prefixes come up too, because both bookland ranges are in use." +
+      "The seed field makes the output reproducible. Two testers with the same seed get the same list, which is what you want for a shared fixture; change the seed for a fresh set.",
+    howToUse: [
+      { heading: "Pick the format", text: "ISBN-10 for older systems, ISBN-13 for anything current." },
+      { heading: "Set the count", text: "Up to 500 values in one run." },
+      { heading: "Choose grouping", text: "Hyphenated for display, plain for storage." },
+      { heading: "Copy or download", text: "One value per line, ready for a fixture." },
+    ],
+    useCases: [
+      { title: "Test fixtures", text: "Fill a book table with numbers that pass validation." },
+      { title: "Barcode checks", text: "Verify a scanner and a parser against valid input." },
+      { title: "Form testing", text: "Exercise ISBN validation rules with correct values." },
+    ],
+    faq: [
+      { q: "Are these real ISBNs?", a: "No. They are correctly formed but not assigned, so they will not resolve to a book." },
+      { q: "Why does one ISBN-10 end in X?", a: "The mod-11 check can produce 10, which is written as X." },
+      { q: "Can I convert ISBN-10 to ISBN-13?", a: "Not here — this page generates new values. The conversion is a prefix change plus a new check digit." },
+      { q: "Does the seed guarantee uniqueness?", a: "Values within one run are deduplicated; across runs a repeat is possible but rare." },
+      { q: "Is anything uploaded?", a: "No, generation happens in this tab." },
+    ],
+    relatedTools: ["isbn-validator", "upc-generator", "random-string", "uuid"],
+  },
+  "upc-generator": {
+    title: "UPC / EAN Generator",
+    desc: "Generate UPC-A, EAN-8, EAN-13 and GTIN-14 codes.",
+    icon: "🏷️",
+    category: CATEGORIES.generator,
+    seoTitle: "UPC & EAN Generator — Valid Check Digits",
+    seoDesc: "Generate UPC-A, EAN-8, EAN-13 and GTIN-14 barcodes with correct mod-10 check digits in the browser, in seeded batches you can reproduce. No upload, ever.",
+    seoKeywords: ["upc generator", "ean 13 generator", "gtin 14", "barcode number generator", "upc check digit"],
+    description:
+      "Retail barcodes all share one rule: the last digit is a mod-10 check over the others, with weights alternating 3 and 1 from the right. Generate a code by hand and you will eventually get that wrong, which is why every value on this page is computed rather than typed." +
+      "Four lengths are covered because four are in real use: UPC-A for North American retail units, EAN-8 for small packages, EAN-13 for everything else on a shelf, and GTIN-14 for cases and pallets. The check digit rule is identical, only the length changes." +
+      "Company prefixes are synthetic. Nothing produced here collides with a registered GS1 range, so the codes are safe for test data and unsuitable for a real product label.",
+    howToUse: [
+      { heading: "Choose a barcode type", text: "UPC-A, EAN-8, EAN-13 or GTIN-14." },
+      { heading: "Set the count", text: "Up to 500 per run." },
+      { heading: "Keep or change the seed", text: "The same seed reproduces the batch." },
+      { heading: "Copy or download", text: "One code per line." },
+    ],
+    useCases: [
+      { title: "POS testing", text: "Feed a scanner and a lookup service plausible codes." },
+      { title: "Catalogue imports", text: "Fill a product import with valid GTINs." },
+      { title: "Label mockups", text: "Get a correct number before rendering a barcode image." },
+    ],
+    faq: [
+      { q: "Are these registered codes?", a: "No. The prefix ranges are synthetic, so a real scanner will read them but no database will know them." },
+      { q: "Which length should I use?", a: "UPC-A for US retail units, EAN-13 elsewhere, EAN-8 for tiny packages, GTIN-14 for cases." },
+      { q: "Can I render the barcode image?", a: "Not on this page — it produces numbers. Use a barcode renderer for the graphic." },
+      { q: "Why do some codes lead with 978?", a: "The EAN-13 option uses the bookland prefix, which is what books carry." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["isbn-generator", "barcode", "qrcode", "uuid"],
+  },
+  "vin-generator": {
+    title: "VIN Generator",
+    desc: "Generate 17-character VINs with valid check digits.",
+    icon: "🚗",
+    category: CATEGORIES.generator,
+    seoTitle: "VIN Generator — Valid 17-Character VINs",
+    seoDesc: "Generate 17-character VINs in the browser with the correct ISO 3779 check digit, a model year you choose and a seed that reproduces the batch. No upload.",
+    seoKeywords: ["vin generator", "fake vin", "vin check digit", "vehicle identification number", "vin decoder test"],
+    description:
+      "A VIN is not a random string: position 9 is a check digit computed from the other sixteen characters through a transliteration table and a fixed weight sequence, and every VIN validator on the web applies exactly that rule. Values here pass it." +
+      "Position 10 encodes the model year, so the year range you pick actually appears in the output. That matters when you are testing a decoder or a listings page that filters by year — a generator that ignores the field hands you data your own filters reject." +
+      "Letters I, O and Q never appear, because they are too easy to confuse with 1 and 0. Manufacturer codes are synthetic, so nothing generated here belongs to a real vehicle.",
+    howToUse: [
+      { heading: "Set the count", text: "Up to 200 VINs at a time." },
+      { heading: "Pick a model year range", text: "The year code on position 10 follows it." },
+      { heading: "Change the seed for a new batch", text: "Same seed, same list." },
+      { heading: "Validate the output", text: "Each value passes the ISO 3779 check." },
+    ],
+    useCases: [
+      { title: "Decoder testing", text: "Check a VIN parser against values with the right shape." },
+      { title: "Inventory demos", text: "Fill a vehicle table without real plates." },
+      { title: "Validator QA", text: "Confirm the check-digit rule is actually applied." },
+    ],
+    faq: [
+      { q: "Is the check digit correct?", a: "Yes — position 9 is computed from the other characters with the standard weights, and X appears when the remainder is ten." },
+      { q: "Why is there no I, O or Q?", a: "The standard excludes them to avoid confusion with 1 and 0." },
+      { q: "Do these belong to real cars?", a: "No. The manufacturer and plant codes are synthetic." },
+      { q: "What does position 10 mean?", a: "The model year, encoded in a 30-year cycle of letters and digits." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["vin-validator", "isbn-generator", "uuid", "random-string"],
+  },
+  "postal-code-generator": {
+    title: "Postal Code Generator",
+    desc: "Generate postal codes in nine country formats.",
+    icon: "📮",
+    category: CATEGORIES.generator,
+    seoTitle: "Postal Code Generator — 9 Country Formats",
+    seoDesc: "Generate postal codes for the US, Canada, UK, Germany, France, Japan, Australia and the Netherlands in the browser, in seeded batches. No upload, ever, at all.",
+    seoKeywords: ["postal code generator", "zip code generator", "fake postcode", "random zip", "address test data"],
+    description:
+      "A ZIP code field that only accepts five digits breaks the moment a Canadian or Dutch address arrives, and that bug is easy to miss when every fixture is American. This generator produces the shape each country actually uses, so a test set can cover them all." +
+      "The formats are the real ones: five digits for the US and Germany, ZIP+4 with a hyphen, the Canadian letter-digit alternation (which never starts with D, F, I, O, Q or U), the UK outward-plus-inward pair, Japan's 3+4 split and the Dutch four-digits-plus-two-letters form." +
+      "Codes are syntactically valid but not looked up, so a generated code may simply not exist. For address testing that is what you want — the point is the shape, not a real delivery route.",
+    howToUse: [
+      { heading: "Pick a country", text: "Nine formats, from ZIP to Dutch postcodes." },
+      { heading: "Set the count", text: "Up to 500 codes per run." },
+      { heading: "Keep the seed for repeatability", text: "Same seed, same list." },
+      { heading: "Copy or download", text: "One code per line." },
+    ],
+    useCases: [
+      { title: "International forms", text: "Test address validation with non-US shapes." },
+      { title: "Checkout QA", text: "Cover every country your store ships to." },
+      { title: "Seed data", text: "Fill an addresses table with plausible values." },
+    ],
+    faq: [
+      { q: "Are the codes real?", a: "They are valid in shape and may not exist. Nothing is looked up." },
+      { q: "Why does Canada skip some letters?", a: "Canada Post excludes D, F, I, O, Q and U from the first position; this generator follows that." },
+      { q: "Can I get a full address?", a: "No, only the postal code. Street and city data are separate generators." },
+      { q: "Which countries are covered?", a: "US (ZIP and ZIP+4), Canada, UK, Germany, France, Japan, Australia and the Netherlands." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["random-date-generator", "postal-code-generator", "uuid", "random-string"],
+  },
+  "random-coordinate-generator": {
+    title: "Coordinate Generator",
+    desc: "Random latitude and longitude in a bounding box.",
+    icon: "🗺️",
+    category: CATEGORIES.generator,
+    seoTitle: "Random Coordinate Generator — Lat/Long",
+    seoDesc: "Generate random latitude and longitude pairs inside any bounding box, in decimal degrees or degrees-minutes-seconds, with a reproducible seed. No upload.",
+    seoKeywords: ["random coordinates", "lat long generator", "gps coordinate generator", "dms converter", "map test points"],
+    description:
+      "Map tests need points where you want them, not points scattered over the ocean. Set the bounding box and every value lands inside it — a city, a country, a single km of coastline." +
+      "Both notations are offered because both appear in real data: decimal degrees for APIs and GeoJSON, degrees-minutes-seconds for printed coordinates and survey notes. The conversion keeps the hemisphere letter, so a negative longitude comes out as W rather than a minus sign." +
+      "Points are uniform over the box. That is honest about what the tool does: a globe-sized box over-samples the poles by area, so narrow the bounds when you need even density on the ground.",
+    howToUse: [
+      { heading: "Set the bounding box", text: "Latitude and longitude minimum and maximum." },
+      { heading: "Choose decimals", text: "Six decimals is about 11 cm on the ground." },
+      { heading: "Pick a notation", text: "Decimal degrees or DMS." },
+      { heading: "Copy or download", text: "One pair per line, ready for a CSV." },
+    ],
+    useCases: [
+      { title: "Map fixtures", text: "Place pins inside a city for a demo." },
+      { title: "Geofence tests", text: "Generate inside and outside points for a boundary." },
+      { title: "GPS parsing", text: "Exercise a DMS parser with plausible values." },
+    ],
+    faq: [
+      { q: "Are these real places?", a: "They are valid coordinates, so they sit somewhere — often water. The tool does not check land." },
+      { q: "How precise is six decimals?", a: "About 11 cm at the equator, plenty for anything short of surveying." },
+      { q: "Why is my box rejected?", a: "Latitude must stay within -90 to 90, longitude within -180 to 180, and min must not exceed max." },
+      { q: "Can I generate a track?", a: "No, this produces independent points, not a path." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["random-date-generator", "postal-code-generator", "uuid", "random-string"],
+  },
+  "random-date-generator": {
+    title: "Random Date Generator",
+    desc: "Random dates inside a range, in four formats.",
+    icon: "📅",
+    category: CATEGORIES.generator,
+    seoTitle: "Random Date Generator — Seeded & In Range",
+    seoDesc: "Generate random dates between any two days in the browser: ISO, US or European format, with an optional time and a seed that repeats the batch. No upload.",
+    seoKeywords: ["random date generator", "random date between", "date test data", "fake dates", "date fixture generator"],
+    description:
+      "Test data with dates clustered on one day hides timezone and month-boundary bugs. This generator spreads values evenly across the range you give it, so a two-year window produces dates from both years." +
+      "Format matters as much as the value: ISO for APIs, US month-first for one set of spreadsheets, day-first for another, and an optional time component when the field is a timestamp rather than a date. Each format is produced directly rather than reformatted from a locale string, so nothing shifts by a day." +
+      "The list comes back sorted, which makes it usable as a fixture, and the seed still controls which days were drawn — change the range or the seed for a fresh set.",
+    howToUse: [
+      { heading: "Set the range", text: "Both end dates are included." },
+      { heading: "Choose a format", text: "ISO, US, European, or ISO with a time." },
+      { heading: "Set the count", text: "Up to 500 dates per run." },
+      { heading: "Copy or download", text: "One value per line." },
+    ],
+    useCases: [
+      { title: "Fixture data", text: "Fill a created_at column with realistic spread." },
+      { title: "Report testing", text: "Check month and quarter groupings." },
+      { title: "Reminder tests", text: "Generate dates around a fixed “now” for scheduling checks." },
+    ],
+    faq: [
+      { q: "Is the range inclusive?", a: "Yes, both the start and the end day can be drawn." },
+      { q: "Why are results sorted?", a: "So the output is usable as a fixture; the seed still decides which days were picked." },
+      { q: "Which timezone do times use?", a: "UTC. A date-only value has no timezone at all." },
+      { q: "Can I exclude weekends?", a: "Not yet — every day in the range has the same chance." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["random-coordinate-generator", "postal-code-generator", "uuid", "time-between-dates"],
+  },
+  "csv-random-sampler": {
+    title: "CSV Random Sampler",
+    desc: "Pull a reproducible random sample of CSV rows.",
+    icon: "🎲",
+    category: CATEGORIES.converter,
+    seoTitle: "CSV Random Sampler — Seeded Row Sample",
+    seoDesc: "Take a random sample of rows from a CSV in the browser: choose the size and a seed, get reproducible rows with the header kept and quotes intact. No upload.",
+    seoKeywords: ["csv random sample", "sample csv rows", "reservoir sample csv", "csv subset", "random rows csv"],
+    description:
+      "Sampling a spreadsheet by eye biases towards whatever is at the top. This tool draws rows without replacement using a seeded shuffle, so every row has the same chance and the order that comes back is shuffled rather than the file's original order." +
+      "The parser is a real CSV reader, not a line split: quoted fields with commas, doubled quotes and embedded newlines all survive. The header is kept but never sampled, and the output uses the delimiter you picked." +
+      "The seed is the point. Two reviewers with the same seed work on exactly the same rows, which turns “spot check 200 of these” into something reproducible instead of something nobody can repeat next week.",
+    howToUse: [
+      { heading: "Paste the CSV", text: "Header in the first row, or turn the header off." },
+      { heading: "Choose how many rows", text: "More than the file holds is clamped, not an error." },
+      { heading: "Set the seed", text: "The same seed returns the same rows." },
+      { heading: "Copy or download", text: "A CSV with the header and the sampled rows." },
+    ],
+    useCases: [
+      { title: "Review samples", text: "Pick 50 of 4000 rows for a QA pass." },
+      { title: "Trimming fixtures", text: "Shrink a large export to a small test file." },
+      { title: "Spot checks", text: "Give two reviewers the same reproducible subset." },
+    ],
+    faq: [
+      { q: "Is the sample random?", a: "Yes — a seeded Fisher–Yates shuffle with the same probability for every row, without replacement." },
+      { q: "Why did the row order change?", a: "The sample is shuffled. Keeping the original order would only sample the top of the file." },
+      { q: "Are quoted fields handled?", a: "Yes, including embedded delimiters and newlines." },
+      { q: "What if I ask for more rows than exist?", a: "You get every row, shuffled, and the footer reports the real counts." },
+      { q: "Is my file uploaded?", a: "No, sampling runs in this tab." },
+    ],
+    relatedTools: ["csv-to-html-table-converter", "csv-to-json", "json-to-csv", "find-incomplete-csv"],
+  },
+  "csv-to-html-table-converter": {
+    title: "CSV to HTML Table",
+    desc: "Turn CSV rows into clean HTML table markup.",
+    icon: "🧱",
+    category: CATEGORIES.converter,
+    seoTitle: "CSV to HTML Table Converter — Free",
+    seoDesc: "Convert CSV into HTML table markup in the browser: scoped header cells, escaped text, an optional class and caption, and ragged rows rejected. No upload.",
+    seoKeywords: ["csv to html table", "csv to html", "html table generator", "csv table markup", "csv to table online"],
+    description:
+      "Pasting a CSV into a page by hand is how broken tables get shipped: a column count that drifts, an ampersand that ends the cell, a header row that is a `<td>` and impossible to style. This converter emits the structure the browser and a screen reader both expect — `<thead>`, `<tbody>` and a `scope` attribute on every header cell." +
+      "Cell text is escaped, so `<` and `&` survive as characters instead of starting markup. A row whose cell count does not match the header is refused with its row number rather than silently padded, because a padded row is a data bug that hides until a client notices a shifted column." +
+      "An optional class and caption make the output usable as-is: paste it into a template, style the class, and the table is keyboard- and reader-navigable without a JS table library.",
+    howToUse: [
+      { heading: "Paste the CSV", text: "The first row becomes the header by default." },
+      { heading: "Pick the delimiter", text: "Comma, semicolon, tab or pipe." },
+      { heading: "Set class and caption", text: "Both optional, both escaped." },
+      { heading: "Copy the markup", text: "Paste it straight into a template." },
+    ],
+    useCases: [
+      { title: "Static pages", text: "Publish a data table without a JS grid." },
+      { title: "Email templates", text: "Get simple, escaped table markup." },
+      { title: "Docs", text: "Turn a CSV excerpt into a readable table." },
+    ],
+    faq: [
+      { q: "Why was my row rejected?", a: "Its cell count differs from the first row. Fix the CSV rather than letting the table shift a column." },
+      { q: "Is the output escaped?", a: "Yes — cells are HTML-escaped, so no CSV content can inject markup." },
+      { q: "Does it add CSS?", a: "No, only a class name you choose. Styling stays in your stylesheet." },
+      { q: "Can I convert back?", a: "Yes, the HTML-to-CSV tool goes the other way, spans included." },
+      { q: "Is my file uploaded?", a: "No." },
+    ],
+    relatedTools: ["html-to-csv-converter", "csv-random-sampler", "csv-to-json", "json-to-csv"],
+  },
   // ---- B5 batch 14: XPath, JMESPath, schema diff, XML<->JSON, XSD, HTML tables ----
   "jmespath-tester": {
     title: "JMESPath Tester",

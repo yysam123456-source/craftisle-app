@@ -155,7 +155,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 373 → 379。B5 批次 12：JSONPath / JSON Patch / JSON 脱敏 / Schema 生成 / Schema 示例 / JSONL 查看。
 // 2026-12-22: 379 → 386。B11：设备与显示测试 7 条（设备信息 / PPI / 刷新率 / 鼠标 / 多点触控 / 尺子 / 手柄）。
 // 2026-12-22: 386 → 392。B5 批次 14：JMESPath / Schema diff / XPath / XML→JSON / XSD 校验 / HTML 表格→CSV。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 392);
+// 2026-12-22: 392 → 400。B5 批次 15：ISBN / UPC-EAN / VIN / 邮编 / 坐标 / 日期生成器，CSV 抽样与 CSV→HTML 表格。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 400);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
