@@ -2052,6 +2052,39 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 9: OpenPGP signature verification ----
+  "openpgp-signature-verifier": {
+    title: "OpenPGP Signature Verifier",
+    desc: "Check a detached PGP signature against a public key.",
+    icon: "🛡️",
+    category: CATEGORIES.encryption,
+    seoTitle: "OpenPGP Signature Verifier — Free Online",
+    seoDesc: "Verify a detached PGP signature against an ASCII-armored public key — RSA, ECDSA P-256 or EdDSA — and read the signing key id. Runs in your browser, no upload.",
+    seoKeywords: ["openpgp signature verifier", "pgp signature check", "verify .sig file", "gpg --verify alternative", "detached signature", "pgp public key armor"],
+    description:
+      "<p>Paste the signed text, the detached signature and the signer’s public key, and this page recomputes the hash the signature commits to and checks it against the key. It reads the packets itself: the public-key block, the user id, the signature packet, the hashed subpackets and the digest the signature was made over.</p>" +
+      "<p>RSA, ECDSA P-256 and EdDSA Ed25519 keys are all handled. The verification is done the way OpenPGP defines it, which is slightly unusual: the signature covers the message plus the signature packet’s own hashed fields, so a plain <code>sha256(message)</code> check will never match — the trailer with the packet length has to be included, and that is the step most hand-rolled scripts get wrong.</p>" +
+      "<p>A valid result means the message and this key belong together and neither has changed since signing. It does not mean the key belongs to the person you think it does: compare the key id and fingerprint with a channel you already trust, because anyone can generate a key with the same user id text.</p>",
+    howToUse: [
+      { heading: "Paste the message", text: "The exact bytes that were signed, including the final newline." },
+      { heading: "Paste the signature", text: "The detached .sig or .asc block, not a clearsigned message." },
+      { heading: "Paste the public key", text: "The signer’s ASCII-armored public key block." },
+      { heading: "Read the verdict", text: "Valid or not, with the key id and the digest that was checked." },
+    ],
+    useCases: [
+      { title: "Release checksums", text: "Confirm a downloaded file’s signature before you run anything from it." },
+      { title: "Email and patch review", text: "Check that a patch really came from the key it claims." },
+      { title: "Learning the format", text: "See which key and digest a signature actually names." },
+    ],
+    faq: [
+      { q: "Why does my own SHA-256 check fail?", a: "OpenPGP hashes the message plus the signature packet’s hashed fields and a six-byte trailer; hashing only the message cannot match." },
+      { q: "Does it verify clearsigned messages?", a: "No. Extract the signature and the body from the clearsigned block first, then verify them here as a detached pair." },
+      { q: "What does a valid signature prove?", a: "That the message and this key were together at signing time. Key ownership is a separate check against the fingerprint." },
+      { q: "Which hash algorithms work?", a: "SHA-256, SHA-512 and SHA-1, which covers what current and older GnuPG builds emit." },
+      { q: "Is anything uploaded?", a: "No. Packets are parsed and verified inside the page." },
+    ],
+    relatedTools: ["ssh-key-generator", "csr-generator", "certificate-public-key-parser", "x509-certificate-chain-analyzer"],
+  },
   // ---- B7 batch 8: SSH key generation ----
   "ssh-key-generator": {
     title: "SSH Key Generator",
