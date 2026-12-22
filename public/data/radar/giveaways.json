@@ -1,14 +1,23 @@
 {
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "items": [
     {
-      "id": "giveawayoftheday:eeeedc08df9f",
-      "title": "Display Fonts Collection",
-      "url": "https://www.giveawayoftheday.com/display-fonts-collection/",
+      "id": "giveawayoftheday:662ab42fcc4d",
+      "title": "MobiKin Assistant for Android 5.4.67",
+      "url": "https://www.giveawayoftheday.com/mobikin-assistant-for-android-5-4-67/",
       "source": "giveawayoftheday",
       "sourceName": "Giveaway of the Day",
-      "publishedAt": "2026-12-20",
-      "expiresAt": "2026-12-20"
+      "publishedAt": "2026-12-21",
+      "expiresAt": "2026-12-21"
+    },
+    {
+      "id": "sharewareonsale:3fcb8d759a24",
+      "title": "AI Automator",
+      "url": "https://sharewareonsale.com/s/free-ai-automator-100-discount",
+      "source": "sharewareonsale",
+      "sourceName": "SharewareOnSale",
+      "publishedAt": "2026-12-21",
+      "expiresAt": null
     },
     {
       "id": "sharewareonsale:5114f1c6a40f",
@@ -45,15 +54,6 @@
       "sourceName": "TickCoupon",
       "publishedAt": "2026-12-18",
       "expiresAt": "2027-01-04"
-    },
-    {
-      "id": "sharewareonsale:ad68d083fce2",
-      "title": "Ashampoo UnInstaller 16",
-      "url": "https://sharewareonsale.com/s/free-ashampoo-uninstaller-16-100-discount",
-      "source": "sharewareonsale",
-      "sourceName": "SharewareOnSale",
-      "publishedAt": "2026-12-18",
-      "expiresAt": null
     },
     {
       "id": "tickcoupon:673765ea566e",

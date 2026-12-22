@@ -6,7 +6,7 @@
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 349,
+      "count": 350,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3651,6 +3651,17 @@
           "url": "https://www.producthunt.com/r/JRWSE26L5I6KEJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "description": "Your always-on software factory. You approve what ships.",
           "dateAdded": "2026-12-19",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1367462",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Inflow AI",
+          "url": "https://www.producthunt.com/r/VBQVGKCTMHSFBN?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Bring AI to every text field for context aware output",
+          "dateAdded": "2026-12-21",
           "source": "producthunt"
         }
       ]
