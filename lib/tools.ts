@@ -2052,6 +2052,131 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 3: mail headers, DMARC reports, zone file, torrents ----
+  "email-header-analyzer": {
+    title: "Email Header Analyzer",
+    desc: "Unfold a mail header, trace the hops and read the auth verdicts.",
+    icon: "📮",
+    category: CATEGORIES.network,
+    seoTitle: "Email Header Analyzer — Free Online",
+    seoDesc: "Read a mail header block: unfolded fields, Received hops, SPF/DKIM/DMARC verdicts and address mismatches. Runs in your browser — no upload.",
+    seoKeywords: ["email header analyzer", "received header explained", "spf dkim dmarc results", "reply-to mismatch", "phishing header check", "message-id inspector"],
+    description:
+      "<p>Paste the header block from a message's source view and read it back as a trace. Folded continuation lines are unfolded first, because half the confusion in a raw header comes from a value broken across three lines.</p>" +
+      "<p>The <code>Received</code> fields become a hop list, newest first, with the <code>from</code>, <code>by</code> and address of each relay. <code>Authentication-Results</code> is read for the spf, dkim and dmarc verdicts a receiver recorded, and every <code>DKIM-Signature</code> contributes its signing domain so you can see whether it matches the visible <code>From</code>.</p>" +
+      "<p>Two mismatches are worth the trip on their own: a <code>Reply-To</code> on a different domain from <code>From</code>, the standard business-email-compromise shape, and a batch of signatures on a domain the From address does not use. Both are reported as observations rather than verdicts — legitimate senders do this too, and the tool says so.</p>",
+    howToUse: [
+      { heading: "Copy the header block", text: "In most clients, Show original or View source." },
+      { heading: "Paste and analyse", text: "Everything above the first blank line is enough." },
+      { heading: "Read the hops", text: "The list runs newest first, from the mailbox backwards." },
+      { heading: "Check warnings", text: "Duplicated From fields and missing Date or Message-ID." },
+    ],
+    useCases: [
+      { title: "Suspicious invoice", text: "See whether Reply-To quietly leaves the domain." },
+      { title: "Delivery failures", text: "Find which relay added the delay." },
+      { title: "Auth debugging", text: "Check which mechanism a receiver marked as failing." },
+    ],
+    faq: [
+      { q: "Does it verify DKIM signatures?", a: "No. It reads the verdicts a receiver already recorded and the signing domains; checking a signature needs the public key and the full body." },
+      { q: "Why does the envelope sender differ from From?", a: "That is normal. SPF is checked against the envelope, DMARC alignment compares the two." },
+      { q: "Is my message uploaded?", a: "No. Parsing happens in the page." },
+      { q: "Can it read a .eml file?", a: "Not in this tool; open the .eml as text and paste the header block." },
+    ],
+    relatedTools: ["dmarc-report-viewer", "spf-record-validator", "dmarc-record-generator", "mime-type-lookup"],
+  },
+  "dmarc-report-viewer": {
+    title: "DMARC Report Viewer",
+    desc: "Summarise a DMARC aggregate report by source, disposition and alignment.",
+    icon: "📊",
+    category: CATEGORIES.network,
+    seoTitle: "DMARC Report Viewer — Free Online",
+    seoDesc: "Summarise a DMARC aggregate report: messages by source IP, quarantine and reject counts, alignment failures. Runs in your browser — no upload.",
+    seoKeywords: ["dmarc report viewer", "rua report parser", "dmarc aggregate xml", "dmarc fail sources", "spf dkim alignment report", "email authentication reporting"],
+    description:
+      "<p>A DMARC aggregate report is an XML attachment that arrives daily and is unreadable by hand. Paste one here and get the part that matters: how many messages came from each source, how many were delivered untouched, quarantined or rejected, and how many failed each check.</p>" +
+      "<p>The distinction between raw and aligned failure is kept, because they answer different questions. A sender can pass SPF for its own domain and still fail DMARC alignment, which is exactly the case that matters when you are deciding whether a source is really yours.</p>" +
+      "<p>Sources are ranked by volume and a source that failed both alignment checks is called out by name, since that is the record to look at before moving a policy from <code>none</code> to <code>quarantine</code>. A reporting window longer than a day is flagged too — some receivers send multi-day reports, and the counts then are not daily figures.</p>",
+    howToUse: [
+      { heading: "Open the XML", text: "The attachment is usually .xml or .zip; unzip first." },
+      { heading: "Paste the text", text: "One report per run." },
+      { heading: "Read by source", text: "Volume and full-failure counts per IP." },
+      { heading: "Check the warnings", text: "Mixed header-from domains and long windows." },
+    ],
+    useCases: [
+      { title: "Before tightening policy", text: "Confirm no legitimate sender sits in the failing bucket." },
+      { title: "Spot a spoofing source", text: "Rank sources by volume and alignment." },
+      { title: "Vendor onboarding", text: "See the new sender appear in the next day's report." },
+    ],
+    faq: [
+      { q: "What is the difference between raw and aligned?", a: "Raw is the mechanism verdict. Aligned is that verdict after comparing the domain with the From domain." },
+      { q: "Why do my counts not match the dashboard?", a: "A report covers one reporter's view; dashboards merge many reporters." },
+      { q: "Does it read forensic reports?", a: "No. This reads aggregate RUA reports only." },
+      { q: "Is the report uploaded?", a: "No, it is parsed locally." },
+    ],
+    relatedTools: ["dmarc-record-generator", "spf-record-validator", "email-header-analyzer", "dns-zone-file-parser"],
+  },
+  "dns-zone-file-parser": {
+    title: "DNS Zone File Parser",
+    desc: "Turn a BIND zone file into a record inventory with warnings.",
+    icon: "🗂️",
+    category: CATEGORIES.network,
+    seoTitle: "DNS Zone File Parser — Free Online",
+    seoDesc: "Parse a BIND zone file into a record inventory with type counts and warnings for CNAME clashes or bad addresses. Runs in your browser — no upload.",
+    seoKeywords: ["dns zone file parser", "bind zone checker", "zone file reader", "cname and a conflict", "ttl missing zone", "dns record inventory"],
+    description:
+      "<p>Paste a zone file and get its inventory: every record with line number, owner name, effective TTL, type and data, plus a count by record type. The parser follows the file's own rules — <code>$ORIGIN</code>, <code>$TTL</code>, parentheses that continue a record over several lines, and all three ways of writing an inherited owner name.</p>" +
+      "<p>Structural problems are reported instead of being dropped: a CNAME sharing its name with an A or MX record (forbidden by RFC 1034), a CNAME pointing at itself, an A record whose data is not an IPv4 address, an MX without a preference, a record with no TTL in force, and a zone missing its SOA or NS records.</p>" +
+      "<p><code>$INCLUDE</code> is flagged rather than followed, since the included file is not in the text you pasted. Nothing is looked up: the file is parsed as text, so unannounced zones and internal names stay inside the page.</p>",
+    howToUse: [
+      { heading: "Paste the zone", text: "The text of the zone file as saved by your nameserver." },
+      { heading: "Parse", text: "Records appear in file order with line numbers." },
+      { heading: "Read the type counts", text: "A quick check that every expected type is present." },
+      { heading: "Fix the warnings", text: "CNAME clashes and malformed addresses come with line numbers." },
+    ],
+    useCases: [
+      { title: "Zone review", text: "Inventories before a nameserver migration." },
+      { title: "CNAME hygiene", text: "Catch a CNAME that shadows an A record." },
+      { title: "DNS debugging", text: "See the TTL each record actually inherits." },
+    ],
+    faq: [
+      { q: "Does it resolve anything?", a: "No. It reads the text; no query is made." },
+      { q: "Are $INCLUDE files read?", a: "No; the directive is reported so you know records are missing." },
+      { q: "Which record types are recognised?", a: "The common set: A, AAAA, CNAME, MX, TXT, NS, SOA, SRV, PTR, CAA, DS, DNSKEY, TLSA, HTTPS and a few more." },
+      { q: "Why is a TTL shown as a dash?", a: "Neither the record nor a $TTL above it declares one." },
+    ],
+    relatedTools: ["spf-record-validator", "dmarc-record-generator", "http-cache-header-analyzer", "email-header-analyzer"],
+  },
+  "torrent-file-viewer": {
+    title: "Torrent File Viewer",
+    desc: "Read a .torrent file: name, size, pieces, files and trackers.",
+    icon: "📦",
+    category: CATEGORIES.network,
+    seoTitle: "Torrent File Viewer — Free Online",
+    seoDesc: "Open a .torrent file to see its name, total size, piece count, file list, trackers and metadata warnings. Runs in your browser — no upload.",
+    seoKeywords: ["torrent file viewer", "open torrent file", "bencode decoder", "torrent info hash", "torrent tracker list", "metainfo file reader"],
+    description:
+      "<p>Drop a <code>.torrent</code> file to see what is in it without starting a client: the display name, the declared total size, piece length and piece count, every file in a multi-file torrent, the tracker tiers, web seeds and the private flag.</p>" +
+      "<p>The metadata is decoded from bencode directly, and consistency is checked rather than assumed. A piece table whose hash count does not match the size, a torrent carrying both a single length and a file list, or a missing piece length all mean the file is malformed and a client will reject it or misbehave.</p>" +
+      "<p>Decoding happens with <code>File.arrayBuffer()</code> in this tab. The file is not uploaded, and no tracker is contacted — this shows what the metadata claims, which is not proof that a swarm exists.</p>",
+    howToUse: [
+      { heading: "Drop the file", text: "One .torrent, up to 8 MiB." },
+      { heading: "Read the summary", text: "Name, size, piece count and the private flag." },
+      { heading: "Check the file list", text: "First 200 entries are listed with sizes." },
+      { heading: "Look at warnings", text: "Inconsistent piece tables and missing trackers." },
+    ],
+    useCases: [
+      { title: "Before opening a client", text: "See the real file list and total size." },
+      { title: "Broken downloads", text: "Check whether the metadata itself is malformed." },
+      { title: "Archive review", text: "Inventory what a torrent actually contains." },
+    ],
+    faq: [
+      { q: "Does it show the info hash?", a: "No. That needs a SHA-1 over the raw info dictionary; the magnet viewer compares hashes instead." },
+      { q: "Is the file uploaded?", a: "No, it is read locally." },
+      { q: "Why are piece hashes not shown?", a: "They are 20-byte binary values; the count is shown instead." },
+      { q: "Can it open a magnet link?", a: "Use the magnet link viewer for that." },
+    ],
+    relatedTools: ["magnet-link-viewer", "base64", "hash", "mime-type-lookup"],
+  },
   // ---- B7 batch 2: cache headers, SPF/DMARC, magnet ----
   "http-cache-header-analyzer": {
     title: "Cache-Control Analyzer",

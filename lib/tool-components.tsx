@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B7 network (batch 3): mail headers, DMARC reports, zone file, torrent ----
+  "email-header-analyzer": () => import("@/components/tools/EmailHeaderAnalyzerTool"),
+  "dmarc-report-viewer": () => import("@/components/tools/DmarcReportViewerTool"),
+  "dns-zone-file-parser": () => import("@/components/tools/DnsZoneFileParserTool"),
+  "torrent-file-viewer": () => import("@/components/tools/TorrentFileViewerTool"),
   // ---- B7 network (batch 2): cache headers, SPF/DMARC, magnet ----
   "http-cache-header-analyzer": () => import("@/components/tools/HttpCacheHeaderAnalyzerTool"),
   "spf-record-validator": () => import("@/components/tools/SpfRecordValidatorTool"),
