@@ -410,6 +410,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B11 batch 16: Venn, DOT preview, ER diagram ----
+  "venn-diagram-maker": () => import("@/components/tools/VennDiagramMakerTool"),
+  "graphviz-dot-previewer": () => import("@/components/tools/GraphvizDotPreviewerTool"),
+  "er-diagram-editor": () => import("@/components/tools/ErDiagramEditorTool"),
   // ---- B5 batch 15: ID, postal, coordinate and date generators; CSV sample and HTML table ----
   "isbn-generator": () => import("@/components/tools/IsbnGeneratorTool"),
   "upc-generator": () => import("@/components/tools/UpcGeneratorTool"),

@@ -2052,6 +2052,103 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B11 batch 16: Venn, DOT preview, ER diagram ----
+  "venn-diagram-maker": {
+    title: "Venn Diagram Maker",
+    desc: "Draw a 2- or 3-set Venn diagram from item lists.",
+    icon: "⭕",
+    category: CATEGORIES.utility,
+    seoTitle: "Venn Diagram Maker — 2 or 3 Sets",
+    seoDesc: "Make a Venn diagram from your own item lists in the browser: real overlap counts, exclusive regions listed, and a downloadable SVG with an accessible table.",
+    seoKeywords: ["venn diagram maker", "venn diagram generator", "3 circle venn", "set overlap", "venn chart"],
+    description:
+      "Most Venn tools let you drag circles and type numbers, which is how diagrams end up claiming an overlap of six when the lists share four items. Here you paste the items and the counts are computed from membership, so the overlap can never contradict the lists." +
+      "Each region is labelled with its count and the exclusive regions are spelled out underneath, which is the part a reader actually needs: what is only in A, what is only in B, what they share. The same information is printed as text under the picture for anyone who cannot see it." +
+      "Two or three sets. Four circles stop being readable long before four sets of real data are interesting, so the tool refuses the fourth and says why instead of drawing something illegible.",
+    howToUse: [
+      { heading: "Write one set per line", text: "“Name = item, item, item” — two or three lines." },
+      { heading: "Watch the counts", text: "Every region number comes from the lists themselves." },
+      { heading: "Read the table", text: "The text under the diagram lists each region and its items." },
+      { heading: "Download the SVG", text: "Vector output that scales and opens in any editor." },
+    ],
+    useCases: [
+      { title: "Skill overlap", text: "Compare what two or three teams can do." },
+      { title: "Feature comparison", text: "Show what two products share." },
+      { title: "Survey analysis", text: "Overlap of people who picked several options." },
+    ],
+    faq: [
+      { q: "Why can't I drag the circles?", a: "The layout is fixed so the counts stay consistent with the lists. Editing items is the input that matters." },
+      { q: "How are counts calculated?", a: "Every item gets a bitmask of the sets that contain it, and each mask is one region." },
+      { q: "Is the match case-sensitive?", a: "Yes — “SQL” and “sql” are different items, which matches how most data sets behave." },
+      { q: "Can I use four sets?", a: "No. Four-set diagrams are unreadable without a different visual, so the tool stops at three." },
+      { q: "Is my data uploaded?", a: "No, the diagram is drawn in this tab." },
+    ],
+    relatedTools: ["er-diagram-editor", "graphviz-dot-previewer", "random-string", "uuid"],
+  },
+  "graphviz-dot-previewer": {
+    title: "Graphviz DOT Previewer",
+    desc: "Preview DOT graphs with a layered layout.",
+    icon: "🕸️",
+    category: CATEGORIES.dev,
+    seoTitle: "Graphviz DOT Preview — Layered Layout",
+    seoDesc: "Preview Graphviz DOT source in the browser: nodes, edges, chains, labels and rankdir rendered as a clean layered SVG, with unsupported features named.",
+    seoKeywords: ["graphviz online", "dot preview", "graphviz viewer", "dot language", "dependency graph"],
+    description:
+      "Writing DOT by hand is fast; checking it without installing Graphviz is not. Paste a graph and see a layered drawing immediately — enough to confirm the edges point where you meant and the labels land on the right arrow." +
+      "The layout is longest-path layering rather than a spring model. That sounds like a limitation and is actually the point for dependency, build and flow graphs: the same source always produces the same picture, so a diff of two renders means something." +
+      "The subset is stated rather than implied. Clusters, subgraphs, ports, record shapes and splines are not drawn, and the preview says so instead of pretending it rendered them — a silently dropped cluster is the failure mode that wastes an afternoon.",
+    howToUse: [
+      { heading: "Paste DOT source", text: "Start with digraph or graph." },
+      { heading: "Pick a direction", text: "rankdir=TB stacks layers, rankdir=LR reads left to right." },
+      { heading: "Check the drawing", text: "Layered boxes with labelled arrows." },
+      { heading: "Download the SVG", text: "Vector output for a doc or a slide." },
+    ],
+    useCases: [
+      { title: "Build pipelines", text: "Confirm job dependencies before committing the CI file." },
+      { title: "Service maps", text: "Sketch which service calls which." },
+      { title: "Teaching", text: "Show a graph without installing anything." },
+    ],
+    faq: [
+      { q: "Is this real Graphviz?", a: "No. It parses the DOT syntax and applies its own layered layout, so positions differ from `dot`." },
+      { q: "Why is the layout always the same?", a: "Longest-path layering is deterministic — a stable picture makes two renders comparable." },
+      { q: "What is not supported?", a: "Clusters, subgraphs, ports, HTML labels, record shapes and splines. The footnote names any it met." },
+      { q: "Do cycles break it?", a: "No — the cycle is detected and broken, and the preview says so." },
+      { q: "Is my source uploaded?", a: "No." },
+    ],
+    relatedTools: ["venn-diagram-maker", "er-diagram-editor", "json-formatter", "xpath-tester"],
+  },
+  "er-diagram-editor": {
+    title: "ER Diagram Editor",
+    desc: "Draw entity-relationship diagrams from a schema DSL.",
+    icon: "🗃️",
+    category: CATEGORIES.dev,
+    seoTitle: "ER Diagram Editor — Schema to Diagram",
+    seoDesc: "Turn a schema into an ER diagram in the browser: tables, fields, primary and foreign keys, unique flags and relations, all from a small, committed text DSL.",
+    seoKeywords: ["er diagram", "entity relationship diagram online", "database diagram", "schema diagram", "erd maker"],
+    description:
+      "Drawing an ER diagram by hand drifts from the schema within a week. Here the diagram is generated from a small text block, so the picture and the definition stay in one file you can commit next to the migration." +
+      "Keys are marked rather than guessed: `pk`, `unique` and `null` flags become PK, UQ and nullable styling, and a `-> other.field` reference becomes a real FK edge. A table you reference but never declare still appears, as a one-field stub — a silently missing relation is exactly the mistake this previewer exists to catch." +
+      "Everything is local and the output is plain SVG, so a diagram can be dropped into a design doc without a screenshot. A text listing of the same schema sits under the picture for review comments.",
+    howToUse: [
+      { heading: "Write table blocks", text: "`table name {` … fields … `}`." },
+      { heading: "Flag the keys", text: "Add pk, unique or null after the type." },
+      { heading: "Reference other tables", text: "`team_id int -> teams.id` draws the FK edge." },
+      { heading: "Download the SVG", text: "Paste into a design doc or a slide." },
+    ],
+    useCases: [
+      { title: "Schema review", text: "Show the shape of a migration in a pull request." },
+      { title: "Onboarding", text: "Explain a database without a tool install." },
+      { title: "Design docs", text: "Keep a diagram that matches the DDL." },
+    ],
+    faq: [
+      { q: "Does it read SQL DDL?", a: "Not yet. The input is a small DSL that mirrors CREATE TABLE closely." },
+      { q: "Why does a table I never declared appear?", a: "Something references it. It is shown as a stub so the missing definition is visible." },
+      { q: "How are relations routed?", a: "Orthogonal lines from the source box to the target box; there is no obstacle avoidance." },
+      { q: "Can I change the layout?", a: "Set the column count (1–3) above the diagram." },
+      { q: "Is my schema uploaded?", a: "No." },
+    ],
+    relatedTools: ["venn-diagram-maker", "graphviz-dot-previewer", "csv-to-json", "json-formatter"],
+  },
   // ---- B5 batch 15: ID, postal, coordinate and date generators; CSV sample and HTML table ----
   "isbn-generator": {
     title: "ISBN Generator",
