@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B7 network (batch 6): MAC family ----
+  "mac-address-lookup": () => import("@/components/tools/MacAddressLookupTool"),
+  "mac-address-vendor-lookup": () => import("@/components/tools/MacAddressVendorLookupTool"),
+  "mac-address-block-lookup": () => import("@/components/tools/MacAddressBlockLookupTool"),
+  "mac-address-to-ipv6-link-local-address-converter": () => import("@/components/tools/MacToIpv6LinkLocalTool"),
   // ---- B7 network (batch 5): X.509 and SSH keys ----
   "certificate-public-key-parser": () => import("@/components/tools/CertificatePublicKeyParserTool"),
   "x509-certificate-chain-analyzer": () => import("@/components/tools/X509CertificateChainAnalyzerTool"),

@@ -2052,6 +2052,132 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B7 batch 6: MAC address family ----
+  "mac-address-lookup": {
+    title: "MAC Address Lookup",
+    desc: "Read a MAC: canonical form, OUI split, address bits, vendor.",
+    icon: "🏷️",
+    category: CATEGORIES.network,
+    seoTitle: "MAC Address Lookup — Free Online",
+    seoDesc: "Read a MAC address and see its canonical form, OUI and NIC split, group and local bits, the registration block and vendor. Runs in your browser, no upload.",
+    seoKeywords: ["mac address lookup", "oui lookup", "mac address format", "locally administered bit", "randomised mac address", "mac address reader"],
+    description:
+      "<p>Paste a MAC in any of the usual notations — colons, dashes, four-digit groups or bare hex — and get the same address in canonical form, split into the 24-bit OUI and the 24-bit NIC part, with the two bits that change an address’s meaning named.</p>" +
+      "<p>The locally-administered bit is the practical one. A virtual machine, a phone’s private Wi-Fi feature and a randomising client all set it, so an address that looks like a vendor prefix but carries the bit is not a vendor assignment. The tool says which software uses the prefix when it recognises one, rather than printing a confident-looking vendor name.</p>" +
+      "<p>The vendor column reads from a curated table of common prefixes, each checked against a vendor lookup service when it was added. A miss is reported as “not in this table”, because claiming no vendor exists would be a guess.</p>",
+    howToUse: [
+      { heading: "Paste the address", text: "Colons, dashes, dots or bare hex all parse." },
+      { heading: "Read the split", text: "OUI first, then the NIC portion that identifies the card." },
+      { heading: "Check the bits", text: "Group means multicast; local means assigned by software." },
+      { heading: "Read the block", text: "The registration type and the range it covers." },
+    ],
+    useCases: [
+      { title: "Inventory cleanup", text: "Spot virtual and randomised addresses in an exported device list." },
+      { title: "Device identification", text: "Confirm a prefix belongs to the vendor you expect." },
+      { title: "Duplicate hunting", text: "Normalise notation before comparing two lists." },
+    ],
+    faq: [
+      { q: "Why is there no vendor for a known device?", a: "The table is curated, not complete. A miss means the prefix is not in it, not that no assignment exists." },
+      { q: "What does locally administered mean?", a: "The address was assigned by software rather than burned into the hardware, which is the normal case for virtual adapters." },
+      { q: "Does it accept EUI-64?", a: "No. A 64-bit identifier is rejected with a note: strip the inserted ff:fe and flip the bit to get the 48-bit MAC." },
+      { q: "Is anything uploaded?", a: "No. The address is parsed in the page." },
+      { q: "Why does a valid address show a warning?", a: "The group bit marks multicast, and the local bit marks software assignment; both are worth knowing before you trust the vendor column." },
+    ],
+    relatedTools: ["mac-address-vendor-lookup", "mac-address-block-lookup", "mac-to-ipv6-eui-64-converter", "ipv6-address-to-mac-address-converter"],
+  },
+  "mac-address-vendor-lookup": {
+    title: "OUI Vendor Lookup",
+    desc: "Find every matching prefix for a vendor name or an OUI.",
+    icon: "🔎",
+    category: CATEGORIES.network,
+    seoTitle: "OUI Vendor Lookup — Free Online",
+    seoDesc: "Search a vendor name or an OUI prefix and see every matching registration with its block type and address count. Runs in your browser, no upload, no API call.",
+    seoKeywords: ["oui vendor lookup", "mac vendor search", "oui list search", "mac prefix to vendor", "network inventory vendor", "virtual mac prefix"],
+    description:
+      "<p>Two ways in: type a vendor name and see every prefix the table holds for it, or paste the leading hex digits of an address and see what matches. Each row carries its registration type and how many addresses that block covers, which is what tells a single-device assignment apart from a shared one.</p>" +
+      "<p>The count column is the part people skip and later need. A 24-bit registration owns 16,777,216 addresses, a 28-bit block 1,048,576 and a 36-bit block 4,096, so a prefix that looks like one vendor’s can actually be a shared pool with sixteen holders.</p>" +
+      "<p>Prefixes without an IEEE assignment are labelled as such rather than hidden: the virtualisation prefixes used by QEMU and VirtualBox are locally administered, which is exactly why a registry lookup refuses them, and the tool says so instead of inventing a holder.</p>",
+    howToUse: [
+      { heading: "Enter a name or prefix", text: "One per line for a batch of lookups." },
+      { heading: "Read the matches", text: "Prefix, registration type and address count." },
+      { heading: "Note the count", text: "Shared blocks are the ones that surprise people in audits." },
+      { heading: "Check the registry for gaps", text: "A miss here is not proof that no assignment exists." },
+    ],
+    useCases: [
+      { title: "Inventory reconciliation", text: "Group devices by registered prefix instead of by hostname." },
+      { title: "Vendor footprint", text: "See how many prefixes a vendor holds in the table." },
+      { title: "Virtual machine triage", text: "Recognise the prefixes that mean a VM, not a physical box." },
+    ],
+    faq: [
+      { q: "How many prefixes are covered?", a: "A curated set of common vendors plus the usual virtualisation prefixes, counted in the footer." },
+      { q: "Why do two devices share a prefix?", a: "They may sit inside one MA-M or MA-S block, or one of them may be an address the software generated." },
+      { q: "Does it query the registry?", a: "No. It reads a local table, so no request leaves the page." },
+      { q: "Can I search partial names?", a: "Yes, the vendor match is a substring search; six or more hex digits switch to prefix matching." },
+    ],
+    relatedTools: ["mac-address-lookup", "mac-address-block-lookup", "mime-type-lookup", "port-number-lookup"],
+  },
+  "mac-address-block-lookup": {
+    title: "MAC Block Lookup",
+    desc: "Which registration block does this MAC or prefix belong to?",
+    icon: "📐",
+    category: CATEGORIES.network,
+    seoTitle: "MAC Block Lookup — Free Online",
+    seoDesc: "Find a MAC address's registration block — MA-L, MA-M or MA-S — with the bit split, the covered address range and the holder. Runs in your browser, no upload.",
+    seoKeywords: ["mac block lookup", "ma-l ma-m ma-s", "oui block size", "mac address range", "ieee registration type", "shared oui"],
+    description:
+      "<p>The registry assigns address space in three shapes, and which one a prefix falls in decides how much of it a single customer owns: a 24-bit prefix is a classic OUI, 28 bits is shared by sixteen customers, 36 bits by four thousand and ninety-six.</p>" +
+      "<p>Paste a full address and the block follows from its prefix; paste a 6, 7 or 9 digit prefix and the block follows from its length. Either way you get the bit split, the number of addresses covered and the first and last address in the range — the numbers you need when reconciling a device list against a registry export.</p>" +
+      "<p>An unlisted prefix is reported as unknown rather than guessed, and the arithmetic is shown anyway, because the bit allocation is the part people actually need to check.</p>",
+    howToUse: [
+      { heading: "Paste an address or a prefix", text: "A full MAC, or 6, 7 or 9 hex digits." },
+      { heading: "Read the type", text: "MA-L, MA-M or MA-S, with the bit split." },
+      { heading: "Read the range", text: "First and last address the block covers." },
+      { heading: "Check unknown prefixes", text: "An unlisted prefix gets no type rather than a guess." },
+    ],
+    useCases: [
+      { title: "Registry reconciliation", text: "Match device lists against assignment exports." },
+      { title: "Capacity planning", text: "Understand how large one registration is before splitting it." },
+      { title: "Audit evidence", text: "Show the covered range for a prefix in a report." },
+    ],
+    faq: [
+      { q: "What is MA-S?", a: "The small block: 36 registry bits, leaving 12 for the customer, so 4,096 addresses." },
+      { q: "Why is my prefix unknown?", a: "It is not in the curated table. The registry lists every assignment; this table does not." },
+      { q: "How do I tell a shared block from a full OUI?", a: "By the prefix length: 24 bits is one holder, 28 or 36 is a pool." },
+      { q: "Is anything sent anywhere?", a: "No, the arithmetic runs in the page." },
+    ],
+    relatedTools: ["mac-address-lookup", "mac-address-vendor-lookup", "cidrs-merger-excluder", "ipv6-ula-generator"],
+  },
+  "mac-address-to-ipv6-link-local-address-converter": {
+    title: "MAC to IPv6 Link-Local",
+    desc: "Build fe80:: from a MAC, or recover the MAC from a link-local.",
+    icon: "🔗",
+    category: CATEGORIES.network,
+    seoTitle: "MAC to IPv6 Link-Local — Free Online",
+    seoDesc: "Turn a MAC address into its IPv6 link-local address, or recover the MAC from a MAC-derived EUI-64 identifier. Runs in your browser, no upload and no lookup.",
+    seoKeywords: ["mac to link local", "ipv6 link local from mac", "eui-64 interface identifier", "fe80 address calculator", "ipv6 to mac converter", "slaac identifier"],
+    description:
+      "<p>Two directions in one tool. A MAC becomes its EUI-64 interface identifier — the universal/local bit flipped, ff:fe inserted in the middle — and then a link-local address in fe80::/64; or a link-local address is walked back to the MAC that produced it.</p>" +
+      "<p>The reverse direction is the one to be careful about. It only works when the identifier was built from a MAC: privacy extensions and stable-privacy addressing deliberately produce identifiers with no MAC inside, so a plausible-looking answer there would be wrong. The tool says plainly when there is no EUI-64 mapping instead of inventing one.</p>" +
+      "<p>Addresses outside fe80::/10 are rejected rather than converted, because a global address built from a MAC is a different question and has its own tool here.</p>",
+    howToUse: [
+      { heading: "Choose a direction", text: "MAC to link-local, or link-local to MAC." },
+      { heading: "Paste one per line", text: "Batch conversion keeps every result labelled." },
+      { heading: "Read the EUI-64", text: "Shown alongside, so the bit flip is visible." },
+      { heading: "Watch the refusals", text: "Randomised identifiers have no MAC to recover." },
+    ],
+    useCases: [
+      { title: "Topology mapping", text: "Correlate a switch port MAC with an IPv6 node." },
+      { title: "Firewall rules", text: "Write the right fe80:: address for a host." },
+      { title: "Troubleshooting", text: "Check whether an address is MAC-derived at all." },
+    ],
+    faq: [
+      { q: "Why does it refuse some link-local addresses?", a: "They were not built from a MAC, so there is nothing to recover." },
+      { q: "Which prefix does a link-local use?", a: "fe80::/64 always; the interface identifier supplies the low 64 bits." },
+      { q: "What about a global address from a MAC?", a: "Use the MAC to EUI-64 tool, which takes the /64 you supply." },
+      { q: "Is anything uploaded?", a: "No, the conversion is local." },
+    ],
+    relatedTools: ["mac-to-ipv6-eui-64-converter", "ipv6-address-to-mac-address-converter", "mac-address-lookup", "ipv6-ula-generator"],
+  },
   // ---- B7 batch 5: X.509 and SSH keys ----
   "certificate-public-key-parser": {
     title: "X.509 Certificate Reader",

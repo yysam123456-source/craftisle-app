@@ -144,7 +144,10 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 //             四者互链并在 dmarc-record-generator、spf-record-validator 等既有页取得入站。
 //             入站宿主：四者在彼此 relatedTools 内互链，并挂到 http-status、base64、hash、mime-type-lookup 等既有页。
 // 下载耗时、IPv6 ULA、MAC↔EUI-64 双向、端口查询、MIME 查询、Punycode 转换）。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 358);
+// 2026-12-22: 358 → 362. B7 批次 6·MAC 地址族 4 条（地址读取 / OUI 厂商查询 / 注册块查询 /
+//             MAC↔IPv6 link-local）。厂商表逐条对权威查询服务核验后重建（95 条 MA-L + 2 条本地管理前缀），
+//             块类型改由前缀长度推导（24/28/36 位 → MA-L/MA-M/MA-S）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 362);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
