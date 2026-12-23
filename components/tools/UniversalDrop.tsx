@@ -8,6 +8,7 @@ import {
   RECOMMENDED_BY_TYPE,
   type InputType,
 } from "@/lib/tool-input-types";
+import type { InputTypeIndex } from "@/lib/tool-input-index";
 import { useFileStore } from "@/lib/file-store/context";
 import { nextSteps } from "@/lib/capabilities/planner";
 
@@ -17,6 +18,8 @@ interface Detected {
   type: InputType | null;
   mime: string;
   tools: string[];
+  /** 精选之外、同样吃这类输入的工具（来自输入类型反查索引）。 */
+  more: string[];
   targets: { mime: string; tools: string[] }[];
 }
 
@@ -41,8 +44,11 @@ export function UniversalDrop({
   /** `{ slug: title }` built on the server. Presence in this map is what makes
    *  a slug "known" — the component never imports lib/tools (see §2.9). */
   toolTitles = {},
+  inputTypeIndex = {},
 }: {
   toolTitles?: Record<string, string>;
+  /** `buildInputTypeIndex()` 的结果，服务端算好传进来（客户端不 import toolMeta）。 */
+  inputTypeIndex?: InputTypeIndex;
 }) {
   const { add } = useFileStore();
   const [dragging, setDragging] = useState(false);
@@ -67,12 +73,19 @@ export function UniversalDrop({
       const fallback = type ? RECOMMENDED_BY_TYPE[type].filter((s) => Boolean(toolTitles[s])) : [];
       const finalTools = uniqueTools.length ? uniqueTools : fallback.slice(0, 5);
 
+      // 「更多」= 同类输入的全量反查，去掉上面已经推荐过的。
+      const shown = new Set(finalTools);
+      const more = type
+        ? (inputTypeIndex[type] ?? []).filter((s) => !shown.has(s) && Boolean(toolTitles[s])).slice(0, 8)
+        : [];
+
       setDetected({
         name: file.name,
         size: formatSize(file.size),
         type,
         mime,
         tools: finalTools,
+        more,
         targets: steps.slice(0, 8).map((s) => ({ mime: s.mime, tools: s.tools })),
       });
     } finally {
@@ -160,6 +173,24 @@ export function UniversalDrop({
                   </Link>
                 ))}
               </div>
+              {detected.more.length > 0 && (
+                <div className="mt-3">
+                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    More tools that take this file
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {detected.more.map((slug) => (
+                      <Link
+                        key={slug}
+                        href={`/tools/${slug}`}
+                        className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                      >
+                        {toolTitles[slug] || slug}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
               {detected.targets.length > 0 && (
                 <div className="mt-3">
                   <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">

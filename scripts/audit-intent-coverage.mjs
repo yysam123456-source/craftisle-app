@@ -56,6 +56,7 @@ const { RECOMMENDED_BY_TYPE, getInputTypes } = await load("lib/tool-input-types.
   "RECOMMENDED_BY_TYPE",
   "getInputTypes",
 ]);
+const { buildInputTypeIndex } = await load("lib/tool-input-index.ts", ["buildInputTypeIndex"]);
 const { RELATED_TOOLS, mergeRelatedTools } = await load("lib/related-tools.ts", ["RELATED_TOOLS", "mergeRelatedTools"]);
 // 落地页只取「指向 /tools/<slug> 的内链」，用源码正则即可：
 // 把 landing-pages.ts 整包 bundle 会连带 alternative-links 的数据集，慢且无必要。
@@ -103,12 +104,16 @@ if (dangling.size > 0) {
 }
 
 // ── 2. 关联覆盖 ────────────────────────────────────────────────────────────
+const typeIndex = buildInputTypeIndex();
+const typeIndexTools = new Set(Object.values(typeIndex).flat());
 const coverage = [];
 for (const id of ids) {
   const meta = toolMeta[id];
   const channels = [];
   if (edgeTools.has(id)) channels.push("edge");
-  if (recommendedTools.has(id)) channels.push("drop");
+  // drop 通道 = 精选推荐 ∪ 能力图边上的工具 ∪ 「同类输入全部工具」反查，
+  // 三者都在 Universal Drop 面板里真实出现（第三项是折叠区）。
+  if (recommendedTools.has(id) || typeIndexTools.has(id)) channels.push("drop");
   // 页面真正渲染的是 mergeRelatedTools（手配 + 同分类兜底），所以这里也按它算，
   // 否则会把「只有兜底互链」的页面误判成零入口。
   if ((mergeRelatedTools?.(id, meta.relatedTools ?? [], 6) ?? []).length > 0) channels.push("related-out");
@@ -121,10 +126,16 @@ for (const id of ids) {
 const real = coverage.filter((row) => row.channels.some((c) => ["edge", "drop", "related-out", "related-in", "landing"].includes(c)));
 const orphans = coverage.filter((row) => row.channels.length === 0);
 const thin = coverage.filter((row) => row.channels.length === 1);
+// 情景化入口 = 用户没在搜索框里打字时的那几条路：拖拽面板、能力图、手配内链、落地页。
+// 剩下的工具靠「搜索 + 分类/类型筛选 + 同分类互链」抵达，属于结构上正确的另一条路。
+const contextual = coverage.filter((row) =>
+  row.channels.some((c) => ["edge", "drop", "related-in", "landing"].includes(c)),
+);
 
 console.log(`  · 至少一条意图入口：${real.length}/${ids.length}`);
 console.log(`  · 完全无入口（孤儿）：${orphans.length}`);
-console.log(`  · 仅一条入口（脆弱）：${thin.length}`);
+console.log(`  · 情景化入口（拖拽 / 能力图 / 手配内链 / 落地页）：${contextual.length}/${ids.length}`);
+console.log(`  · 仅同分类互链一条路：${thin.length}`);
 if (orphans.length > 0) {
   fail(`  ✗ 孤儿工具（任何意图路径都到不了）：${orphans.map((row) => row.id).join(", ")}`);
 }
@@ -150,6 +161,23 @@ for (const id of ids) {
   if (!ok) searchMisses.push({ id, probes: probes.slice(0, 2) });
 }
 console.log(`  · 搜索可达（标题/首关键词 → 前 3）：${ids.length - searchMisses.length}/${ids.length}`);
+
+if (AS_JSON) {
+  // 机读出口：给「哪些工具只有一条入口」做清单，供人工补内链 / 补能力图。
+  const histogram = {};
+  for (const row of coverage) {
+    const key = [...row.channels].sort().join("+") || "none";
+    histogram[key] = (histogram[key] ?? 0) + 1;
+  }
+  // thin 分两类：①真正该有拖拽/能力图入口却没有的（file-fed gap）；
+  // ②本身不吃文件的计算器/生成器（lorem-ipsum、nanoid、base32…），
+  // 它们的入口天然就是搜索 + 分类页 + 互链，不需要拖拽面板。
+  const thin = coverage.filter((row) => row.channels.length <= 1);
+  const thinNoChips = thin.filter((row) => row.chips === 0).map((row) => row.id);
+  const thinWithChips = thin.filter((row) => row.chips > 0).map((row) => row.id);
+  console.log(JSON.stringify({ histogram, thin, thinNoChips, thinWithChips }, null, 2));
+  process.exit(0);
+}
 if (searchMisses.length > 0) {
   console.log(`  ! ${searchMisses.length} 条搜不到自己，前 12 条：`);
   for (const miss of searchMisses.slice(0, 12)) console.log(`      ${miss.id}  probes=${JSON.stringify(miss.probes)}`);

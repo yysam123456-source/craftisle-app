@@ -27,6 +27,7 @@ import { FeaturedTools } from "@/components/home/featured-tools";
 import { FeaturedSites } from "@/components/home/featured-sites";
 import { getResolvedMetaAsync } from "@/lib/seo/page-meta";
 import { UniversalDrop } from "@/components/tools/UniversalDrop";
+import { buildInputTypeIndex } from "@/lib/tool-input-index";
 import { buildToolTitles } from "@/lib/tool-slim";
 import { toolMeta } from "@/lib/tools";
 
@@ -342,7 +343,7 @@ export default function IndexPage() {
 
             {/* Universal Drop — 拖文件直接找工具（JellyKit 核心交互对齐） */}
             <div className="mx-auto mt-10 max-w-2xl">
-              <UniversalDrop toolTitles={buildToolTitles(Object.keys(toolMeta))} />
+              <UniversalDrop toolTitles={buildToolTitles(Object.keys(toolMeta))} inputTypeIndex={buildInputTypeIndex()} />
             </div>
 
             {/* 快速入口标签 */}

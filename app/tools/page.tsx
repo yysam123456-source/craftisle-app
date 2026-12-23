@@ -13,6 +13,7 @@ import { CATEGORY_LANDING_SLUGS, LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { UniversalDrop } from "@/components/tools/UniversalDrop";
+import { buildInputTypeIndex } from "@/lib/tool-input-index";
 import { buildSlimTools, buildToolTitles } from "@/lib/tool-slim";
 
 // 🔴 DEBT-25：原先是 `export const metadata = constructMetadata({ title: PAGE_META["/tools"].title })`。
@@ -123,7 +124,7 @@ export default async function ToolsPage() {
               Files stay in your browser. You&apos;ll land in a tool with the file already loaded.
             </p>
           </div>
-          <UniversalDrop toolTitles={buildToolTitles(toolDirs)} />
+          <UniversalDrop toolTitles={buildToolTitles(toolDirs)} inputTypeIndex={buildInputTypeIndex(toolDirs)} />
         </div>
       </section>
 

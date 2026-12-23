@@ -18,6 +18,7 @@
 
 import { toolMeta } from "@/lib/tools";
 import { imageToolIds } from "@/lib/image-tools/ids";
+import { getInputTypes } from "@/lib/tool-input-types";
 
 // 构建 分类 -> 工具id[] 映射（用于无手配时的兜底互链）
 const ALL_TOOL_IDS = Array.from(
@@ -175,15 +176,40 @@ export const RELATED_TOOLS: Record<string, string[]> = {
  * 注意：这里只给「候选来源」，去重/过滤/截断由 mergeRelatedTools 完成，
  * 因为它需要把 meta.relatedTools 一起合并进来。
  */
+/** slug 拆词（`csv-to-json` → csv / to / json，去掉单字符块）。 */
+function slugTokens(id: string): string[] {
+  return id
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length > 1);
+}
+
 export function getRelatedTools(toolId: string, limit = 6): string[] {
   const manual = RELATED_TOOLS[toolId];
   if (manual && manual.length > 0) return manual;
 
-  const cat = toolMeta[toolId]?.category;
+  const meta = toolMeta[toolId];
+  const cat = meta?.category;
   if (!cat) return [];
+
+  // 兜底不再「按分类顺序取前 6 个」——那会让同一分类里的每个页面都挂着几乎
+  // 一样的一组链接（读者看到的是「一坨」，不是「相邻的几件事」）。改为按相关性
+  // 排序：共享词根（image / pdf / csv…）多的优先，其次同输入类型，最后看星级。
+  const ownTokens = new Set(slugTokens(toolId));
+  const ownTypes = new Set(getInputTypes(toolId, cat));
+
   return (CATEGORY_TOOLS[cat] || [])
-    .filter((id) => id !== toolId)
-    .slice(0, limit);
+    .filter((id) => id !== toolId && toolMeta[id])
+    .map((id) => {
+      const tokens = slugTokens(id);
+      const shared = tokens.filter((token) => ownTokens.has(token)).length;
+      const sameType = getInputTypes(id, toolMeta[id]!.category).some((type) => ownTypes.has(type)) ? 1 : 0;
+      return { id, score: shared * 3 + sameType, stars: toolMeta[id]!.stars ?? 0 };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || b.stars - a.stars || a.id.localeCompare(b.id))
+    .slice(0, limit)
+    .map((entry) => entry.id);
 }
 
 /**
