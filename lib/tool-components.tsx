@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B9 batch 37: dockerfile, compose, kmap, modbus ----
+  "dockerfile-checker": () => import("@/components/tools/DockerfileCheckerTool"),
+  "docker-run-to-compose-converter": () => import("@/components/tools/DockerRunToComposeTool"),
+  "karnaugh-map-solver": () => import("@/components/tools/KarnaughMapSolverTool"),
+  "modbus-rtu-decoder": () => import("@/components/tools/ModbusRtuDecoderTool"),
   // ---- B9 batch 36: chmod, env, gs1, intel hex, binary diff ----
   "chmod-calculator": () => import("@/components/tools/ChmodCalculatorTool"),
   "env-converter": () => import("@/components/tools/EnvConverterTool"),

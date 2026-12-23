@@ -2434,6 +2434,134 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 37: dockerfile, compose, kmap, modbus ----
+  "dockerfile-checker": {
+    title: "Dockerfile Checker",
+    desc: "Static review before the build.",
+    icon: "🐳",
+    category: CATEGORIES.dev,
+    seoTitle: "Dockerfile Checker — Review Base Tags, USER, apt Cache and Secrets",
+    seoDesc: "Review a Dockerfile in the browser: floating or latest base tags, a missing USER, apt cache left behind, curl piped to sh, and secrets baked into a layer.",
+    seoKeywords: ["dockerfile checker", "dockerfile linter", "docker best practices", "dockerfile review", "docker image size"],
+    description:
+      "Layer mistakes are cheap to make and expensive to notice: a base image without a tag, an apt cache that never gets cleaned, a token passed as a build argument. The image still builds, so nothing complains until the registry bill or a scan does." +
+      "This page reads the file statically and groups instructions into stages, then reports what it finds with line numbers and a severity. The checks are the ones that change size, security or reproducibility — not style." +
+      "Nothing is built or pulled. The review is text in, findings out, which also means it works on a Dockerfile you are reviewing in a pull request rather than running.",
+    howToUse: [
+      { heading: "Paste the Dockerfile", text: "Whole file, comments included." },
+      { heading: "Read the stage list", text: "Each FROM with its alias and instruction count." },
+      { heading: "Work through the findings", text: "Errors first, then warnings, then notes." },
+      { heading: "Fix and re-run", text: "The text is yours to edit in place." },
+    ],
+    useCases: [
+      { title: "Review a pull request", text: "Catch a floating base tag before merge." },
+      { title: "Shrink an image", text: "Find the apt cache and the recommends." },
+      { title: "Check for leaked secrets", text: "See a token baked into ENV or ARG." },
+    ],
+    faq: [
+      { q: "Does it build the image?", a: "No. It only reads the text." },
+      { q: "Which base images does it know?", a: "It does not need a list — it checks whether a tag or digest is present." },
+      { q: "Is a warning always a problem?", a: "No. A root USER on a distroless image is expected; the finding is a prompt, not a verdict." },
+      { q: "Can it read a remote Dockerfile?", a: "No, paste the content." },
+      { q: "Does it check .dockerignore?", a: "No — that file is separate and not visible from here." },
+    ],
+    relatedTools: ["docker-run-to-compose-converter", "env-converter", "chmod-calculator"],
+  },
+  "docker-run-to-compose-converter": {
+    title: "docker run → compose",
+    desc: "From a long one-liner to a service.",
+    icon: "🧱",
+    category: CATEGORIES.dev,
+    seoTitle: "docker run to docker-compose Converter — Keep Ports, Volumes and Env",
+    seoDesc: "Turn a docker run command into a docker-compose service: ports, volumes, env and restart policy kept, flags it could not translate listed as comments.",
+    seoKeywords: ["docker run to compose", "compose converter", "docker compose yaml", "docker run flags", "container to service"],
+    description:
+      "Most compose files start life as a `docker run` someone copied from a README. Retyping ports and volumes into YAML is where the typos happen, and a mistake there shows up as an empty volume rather than an error." +
+      "Paste the command; the converter parses the quoted arguments properly, maps the flags it knows onto compose keys, and writes the service block. Ports keep their host:container form and a bare container port is expanded with a warning." +
+      "Flags outside the known set are not dropped — they are listed above the YAML as comments, because `--memory` and `--entrypoint` have compose equivalents that the parser will not guess at.",
+    howToUse: [
+      { heading: "Paste the docker run line", text: "Quotes are honoured." },
+      { heading: "Name the service", text: "Optional; --name or the image name is used otherwise." },
+      { heading: "Read the YAML", text: "Ports, volumes, environment, restart." },
+      { heading: "Move the comments across", text: "The flags that need a manual line." },
+    ],
+    useCases: [
+      { title: "Port a README command", text: "Get a service block in seconds." },
+      { title: "Document a deployment", text: "Turn a one-liner into a reviewable file." },
+      { title: "Check your own flags", text: "See which ones compose needs spelled differently." },
+    ],
+    faq: [
+      { q: "Does it run docker?", a: "No. It parses text only." },
+      { q: "Which flags are supported?", a: "Ports, volumes, env, name, restart, network, detach and rm; others are listed as comments." },
+      { q: "Why is my port expanded?", a: "A bare container port needs a host port; the converter uses the same number and warns." },
+      { q: "Does it handle volumes from a file?", a: "No, only inline -v and --volume." },
+    ],
+    relatedTools: ["dockerfile-checker", "env-converter", "chmod-calculator"],
+  },
+  "karnaugh-map-solver": {
+    title: "Karnaugh Map Solver",
+    desc: "Minterms in, minimal expression out.",
+    icon: "🟩",
+    category: CATEGORIES.dev,
+    seoTitle: "Karnaugh Map Solver — Minimise Boolean Functions with Quine-McCluskey",
+    seoDesc: "Minimise a Boolean function with Quine-McCluskey, inspect every prime implicant, and see the result on a Gray-code Karnaugh map. Two to five variables.",
+    seoKeywords: ["karnaugh map solver", "boolean minimizer", "quin mccluskey", "sop simplification", "logic function"],
+    description:
+      "Hand-drawing a Karnaugh map works until the function has five variables or the don't-cares make the grouping ambiguous. The algorithm does not get tired, so the same cell list always produces the same answer." +
+      "Enter the minterms as decimal cell numbers, optionally with don't-cares. The solver enumerates prime implicants by repeated merging, keeps the essential ones, then covers the rest greedily — and prints every term with the cells it covers so you can check the algebra." +
+      "The map below the result uses Gray-code ordering, so adjacent cells differ by one bit exactly as they would on paper. Ones are green, don't-cares amber.",
+    howToUse: [
+      { heading: "Pick the variable count", text: "Two to five, i.e. 4 to 32 cells." },
+      { heading: "Enter the minterms", text: "Decimal numbers, ranges like 5-7 allowed." },
+      { heading: "Add don't-cares", text: "Optional; they can only help." },
+      { heading: "Check the terms", text: "Each one lists the cells it covers." },
+    ],
+    useCases: [
+      { title: "Check homework", text: "Compare your grouping with the algorithm." },
+      { title: "Simplify a gate list", text: "Fewer terms means fewer gates." },
+      { title: "Handle don't-cares", text: "See which ones the minimal cover actually uses." },
+    ],
+    faq: [
+      { q: "Why not a real K-map for five variables?", a: "A 32-cell map is unreadable; the term list is the useful part at that size." },
+      { q: "Is the cover always optimal?", a: "Essential terms plus a greedy cover is optimal for most classroom functions but not guaranteed minimal in rare cases." },
+      { q: "Does it support product-of-sums?", a: "No, sum-of-products only." },
+      { q: "What does a dash in the pattern mean?", a: "That variable does not appear in the term." },
+      { q: "Can I rename variables?", a: "Not in the UI; the default names are A to E." },
+    ],
+    relatedTools: ["modbus-rtu-decoder", "binary-file-comparison", "chmod-calculator"],
+  },
+  "modbus-rtu-decoder": {
+    title: "Modbus RTU Decoder",
+    desc: "Read a frame without a serial port.",
+    icon: "🔌",
+    category: CATEGORIES.dev,
+    seoTitle: "Modbus RTU Decoder — CRC16, Function Codes and Payload",
+    seoDesc: "Decode a Modbus RTU frame in the browser: CRC16 check, slave address, function code, the register or coil payload, and the meaning of an exception byte.",
+    seoKeywords: ["modbus decoder", "modbus rtu crc", "modbus frame parser", "function code 03", "serial frame decode"],
+    description:
+      "A Modbus RTU frame is short and unforgiving: one wrong byte and the CRC fails, and the reply tells you nothing except that something is wrong. Decoding it by hand means computing the CRC twice and remembering which byte comes first." +
+      "Paste the frame in hex and the page reports the slave address, the function code with its name, and the payload fields for the common read and write operations. Register replies are grouped into 16-bit values; coil replies into bit strings." +
+      "The CRC is recomputed and compared, so a frame copied from a log with a dropped byte shows the expected value next to the bytes it received. Exception responses get their code explained.",
+    howToUse: [
+      { heading: "Paste the frame", text: "Hex with or without 0x and spaces." },
+      { heading: "Read the header", text: "Slave, function, request or response." },
+      { heading: "Check the CRC", text: "Frame value against the computed one." },
+      { heading: "Read the payload", text: "Registers, coils, or the exception meaning." },
+    ],
+    useCases: [
+      { title: "Debug a wiring check", text: "Confirm the frame the tool sent." },
+      { title: "Read a log capture", text: "Decode register values without a PLC." },
+      { title: "Explain an exception", text: "See what code 02 actually means." },
+    ],
+    faq: [
+      { q: "Does it talk to my device?", a: "No. This decodes text you paste; there is no serial access." },
+      { q: "Which function codes?", a: "01, 02, 03, 04, 05, 06, 0F, 10 plus exception responses." },
+      { q: "Why does it say response?", a: "Frame length is the tell: a reply carries a byte count instead of an address and quantity." },
+      { q: "Is the CRC low byte first?", a: "Yes, Modbus RTU sends the CRC low byte first, and this page expects that order." },
+      { q: "Can it build a frame?", a: "The library can, but the page only decodes." },
+    ],
+    relatedTools: ["karnaugh-map-solver", "binary-file-comparison", "chmod-calculator"],
+  },
   // ---- B9 batch 36: chmod, env, gs1, intel hex, binary diff ----
   "chmod-calculator": {
     title: "Chmod Calculator",
