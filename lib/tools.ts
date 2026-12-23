@@ -2434,6 +2434,71 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 44: compare excel workbooks, workbook splitter ----
+  "compare-excel-workbooks": {
+    title: "Workbook Diff",
+    desc: "Cell-level .xlsx comparison.",
+    icon: "🆚",
+    category: CATEGORIES.converter,
+    seoTitle: "Compare Excel Workbooks — Cell-Level Diff of Two .xlsx Files",
+    seoDesc: "Drop two .xlsx workbooks and see every changed cell by sheet and address, plus added and removed sheets, with a Markdown report you can attach to a review.",
+    seoKeywords: ["compare excel files", "xlsx diff", "excel compare two files", "spreadsheet diff", "workbook comparison"],
+    description:
+      "Two versions of the same workbook are the hardest kind of file to review: the numbers look identical at a glance, and the one cell that moved is three scrolls down in a sheet nobody opened. Excel's own compare wants a paid plan, and it merges rather than reports. " +
+      "Drop the older file and the newer one. Both are unzipped in the page, shared strings resolved, and every sheet that exists in both is compared cell by cell — not row by row — so insertions do not cascade into a thousand false differences. Each change is reported with its own address, B7 rather than row 7. " +
+      "The summary also names sheets that only exist on one side, because a deleted tab is a bigger change than any cell. Nothing is uploaded, no formulas are evaluated: the comparison is on the stored values, which is what a reviewer is looking at. ",
+    howToUse: [
+      { heading: "Prepare both files", text: "Two .xlsx workbooks, ideally from the same template." },
+      { heading: "Drop them in order", text: "Older first, newer second." },
+      { heading: "Read the table", text: "Sheet, cell address, old value, new value." },
+      { heading: "Download the report", text: "Markdown for a review comment or an audit trail." },
+    ],
+    useCases: [
+      { title: "Reviewing a return", text: "See exactly which cells a colleague edited." },
+      { title: "Version control for reports", text: "No git for spreadsheets; this is the diff you can attach." },
+      { title: "Checking an import", text: "Confirm a system export matches the source sheet." },
+    ],
+    faq: [
+      { q: "Are formulas compared?", a: "No, the stored values are; a formula change that keeps the same result will not show." },
+      { q: "What about .xls?", a: "Only .xlsx is read; save as .xlsx first." },
+      { q: "Does it handle large workbooks?", a: "Up to 50 MB per file, compared cell by cell in the page." },
+      { q: "Will inserted rows show as a change?", a: "Each cell stands alone, so an inserted row shows as blank-to-value on that row only." },
+      { q: "Are the files uploaded?", a: "No, both are parsed locally." },
+    ],
+    relatedTools: ["excel-workbook-splitter", "diff", "csv-studio"],
+  },
+  "excel-workbook-splitter": {
+    title: "Workbook Splitter",
+    desc: "One sheet into one file per value.",
+    icon: "✂️",
+    category: CATEGORIES.converter,
+    seoTitle: "Excel Workbook Splitter — One .xlsx per Value of a Column",
+    seoDesc: "Split an .xlsx sheet by any column into one workbook per distinct value, header repeated, all packed into a single ZIP with a manifest listing the row counts.",
+    seoKeywords: ["split excel by column", "excel split into multiple files", "workbook splitter", "split sheet by region", "xlsx split"],
+    description:
+      "A master sheet with a region, owner or month column is how most teams keep one list — until someone needs the East region's rows in their own file. Doing that by hand means filter, copy, new workbook, paste, repeat, and it goes wrong on the eleventh region. " +
+      "Drop the workbook and choose the column to split on. Every distinct value becomes its own .xlsx, with the header row repeated so each file stands alone, and the groups are named after the value with anything a file system dislikes replaced. " +
+      "The output is a single ZIP containing those workbooks plus a manifest.csv listing each group and its row count, so you can check the split before sending anything out. Blank key cells are grouped under a visible name rather than dropped. ",
+    howToUse: [
+      { heading: "Drop the workbook", text: ".xlsx, up to 50 MB." },
+      { heading: "Pick the sheet and column", text: "Column names come from the header row." },
+      { heading: "Check the preview", text: "Group values and row counts before exporting." },
+      { heading: "Download the ZIP", text: "One .xlsx per group plus manifest.csv." },
+    ],
+    useCases: [
+      { title: "Handing out regional lists", text: "One file per region without manual filtering." },
+      { title: "Splitting invoices by vendor", text: "Each vendor gets only their rows." },
+      { title: "Monthly packs", text: "One workbook per month from a year-long sheet." },
+    ],
+    faq: [
+      { q: "Is the header repeated?", a: "Yes, each split file starts with the header when you mark the first row as a header." },
+      { q: "What happens to blank values?", a: "They are grouped as (空) rather than silently discarded." },
+      { q: "Are formulas preserved?", a: "No, values are written as text; this is a redistribution tool, not a live copy." },
+      { q: "Does it split every sheet?", a: "You choose one sheet per run; run it again for another sheet." },
+      { q: "Is the workbook uploaded?", a: "No, it is read and split in the page." },
+    ],
+    relatedTools: ["compare-excel-workbooks", "merge-csv-files", "csv-studio"],
+  },
   // ---- B9 batch 43: dc circuit lab, logic simulator ----
   "dc-circuit-lab": {
     title: "DC Circuit Lab",
