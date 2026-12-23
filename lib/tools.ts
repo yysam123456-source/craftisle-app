@@ -2434,6 +2434,135 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B8 batch 35: ass preview, merger, speed changer, audio player ----
+  "ass-subtitle-preview": {
+    title: "ASS Subtitle Preview",
+    desc: "See the script as signed off.",
+    icon: "🎭",
+    category: CATEGORIES.utility,
+    seoTitle: "ASS Subtitle Preview — Render an ASS Script on Top of Video",
+    seoDesc: "Preview an .ass script on its video with the file's own resolution, font size, colours, outline and alignment. Burn it to WebM entirely in your browser.",
+    seoKeywords: ["ass preview", "ass subtitle render", "ssa preview", "check ass styling", "karaoke subtitle"],
+    description:
+      "Fansub scripts carry their look inside the file: resolution, style table, margin and alignment. A plain SRT preview shows none of that, so a script can look right in a text editor and wrong on screen." +
+      "This page reads the script's own numbers and scales them to the frame, then draws each active cue with its style — font, colour, outline width, shadow and the nine-point alignment grid. The preview updates while the video plays, so a wrong margin shows up immediately." +
+      "When the look is right, the same drawing loop records the canvas to WebM. Karaoke timing, positioning tags and animation are not interpreted; those need libass, and the panel says so rather than pretending.",
+    howToUse: [
+      { heading: "Drop the video and .ass", text: "Both files, any order." },
+      { heading: "Read the style chips", text: "Resolution, fonts and alignment per style." },
+      { heading: "Play the clip", text: "Cues appear with their real styling." },
+      { heading: "Record", text: "WebM with the styling baked in." },
+    ],
+    useCases: [
+      { title: "Check a fansub script", text: "See margins before shipping." },
+      { title: "Fix a bad sign", text: "Catch a style that fails on screen." },
+      { title: "Preview a karaoke job", text: "Check placement, not animation." },
+    ],
+    faq: [
+      { q: "Why is the text plain?", a: "Override tags are stripped; only the style's own look is drawn." },
+      { q: "Does it support \\pos?", a: "No. Position tags, rotation and animation need a full ASS renderer." },
+      { q: "Why is the font different?", a: "Rendering uses the font name from the style, so the font has to be installed." },
+      { q: "Is the video uploaded?", a: "No, everything is drawn in this tab." },
+      { q: "Can I export the preview?", a: "The record button writes a WebM of the whole clip." },
+    ],
+    relatedTools: ["burn-subtitles-into-video", "subtitle-converter", "subtitle-checker"],
+  },
+  "video-merger": {
+    title: "Video Merger",
+    desc: "Join clips on one canvas.",
+    icon: "🔗",
+    category: CATEGORIES.converter,
+    seoTitle: "Video Merger — Join Several Clips into One File in Browser",
+    seoDesc: "Play up to six clips back to back on one canvas and record them into a single WebM, letterboxed to the frame of the first clip. All local, nothing uploaded.",
+    seoKeywords: ["video merger", "join videos", "combine clips", "concat video online", "merge mp4 browser"],
+    description:
+      "Joining clips normally means re-encoding with ffmpeg, which is exactly what a browser cannot do. What it can do is play the clips in order onto a canvas and record that canvas, which produces one file with one continuous picture track." +
+      "The frame comes from the first clip; anything with a different shape is scaled to fit and centred with black bars rather than stretched. Order is the order you dropped them in, and the total duration is the sum of the parts." +
+      "Recording runs in real time — a four-minute join takes four minutes — and the output is WebM. Audio is not carried in this version: browsers can only record one audio source at a time, and switching between clips breaks it.",
+    howToUse: [
+      { heading: "Drop up to six clips", text: "Order is the merge order." },
+      { heading: "Check the list", text: "It mirrors the sequence." },
+      { heading: "Record", text: "Leave the tab visible." },
+      { heading: "Download", text: "One continuous WebM." },
+    ],
+    useCases: [
+      { title: "Assemble a reel", text: "Several takes into one file." },
+      { title: "Stitch screen recordings", text: "Parts of one walkthrough." },
+      { title: "Join evidence clips", text: "One file for a report." },
+    ],
+    faq: [
+      { q: "Is the audio included?", a: "No. Only the picture track is recorded; mix the audio separately." },
+      { q: "Why letterbox?", a: "To keep the first clip's frame without distorting the others." },
+      { q: "Can I reorder?", a: "Drop the files again in the order you want." },
+      { q: "How long can it be?", a: "As long as you are willing to wait; it records at playback speed." },
+      { q: "Is it a true concat?", a: "No. It is a canvas re-record, so it is one generation away from the sources." },
+    ],
+    relatedTools: ["video-compress", "video-speed-changer", "video-studio"],
+  },
+  "video-speed-changer": {
+    title: "Video Speed Changer",
+    desc: "Slow it down, speed it up.",
+    icon: "⏩",
+    category: CATEGORIES.converter,
+    seoTitle: "Video Speed Changer — Retime a Clip and Record It in Browser",
+    seoDesc: "Play a clip from 0.25× to 4× and record the result to WebM, with the sound retimed to match the picture and its pitch following like tape. Nothing uploaded.",
+    seoKeywords: ["video speed changer", "slow motion browser", "speed up video", "playback rate video", "retime clip"],
+    description:
+      "A player's speed control is a local setting — it does not travel with the file. To make a fast or slow copy you have to re-encode, which in a browser means drawing frames to a canvas and recording them." +
+      "Choose a factor between a quarter and four times, watch the clip at that speed, then record. The output length is the source length divided by the factor, and recording time matches it because encoding is real time." +
+      "Audio is retimed with the picture, so it rises or falls in pitch the way a tape does. If the pitch has to stay put, run the sound through the time-stretch tool first and bring it back.",
+    howToUse: [
+      { heading: "Drop the clip", text: "MP4 or WebM the browser decodes." },
+      { heading: "Set the factor", text: "0.25× to 4×." },
+      { heading: "Preview", text: "The player runs at the chosen speed." },
+      { heading: "Record and download", text: "WebM at the new duration." },
+    ],
+    useCases: [
+      { title: "Make a timelapse", text: "Compress a long screen recording." },
+      { title: "Slow a detail", text: "Quarter speed for a close look." },
+      { title: "Fit a slot", text: "Stretch or squeeze to a duration." },
+    ],
+    faq: [
+      { q: "Does the audio change pitch?", a: "Yes, like tape. Use time-stretch if the pitch must hold." },
+      { q: "Why is the output WebM?", a: "That is what browser recorders write." },
+      { q: "Is the quality lossless?", a: "No, it is a re-record; keep the source for anything final." },
+      { q: "Can it go past 4×?", a: "The player will not play faster than that reliably." },
+      { q: "Is my file uploaded?", a: "No, recording happens in this tab." },
+    ],
+    relatedTools: ["audio-speed-changer", "video-compress", "video-merger"],
+  },
+  "audio-file-player": {
+    title: "Audio File Player",
+    desc: "Waveform, A/B loop, speed.",
+    icon: "🎧",
+    category: CATEGORIES.utility,
+    seoTitle: "Audio File Player — Waveform Player with A/B Loop in Browser",
+    seoDesc: "Play any audio file with a clickable waveform, A/B loop points and speed control. Decoded and drawn in your browser; the file never leaves the machine.",
+    seoKeywords: ["audio player", "waveform player", "ab loop audio", "listen to audio online", "audio practice loop"],
+    description:
+      "Sometimes you do not need to edit a file, you need to listen to one part of it twenty times. A waveform you can click, two loop marks and a speed slider cover that better than any editor." +
+      "The waveform is a peak envelope over the whole file, so silence, clipping and a stray click are visible before playback starts. Clipping shows up as a flat top; a click shows as a single tall line in an otherwise even stretch." +
+      "A/B marks define the loop: set A where the phrase starts, B where it ends, and playback returns to A each time it passes B. Speed uses the player's resampling, so pitch follows — useful for transcribing, useless for pitch matching.",
+    howToUse: [
+      { heading: "Drop the audio", text: "WAV, MP3, M4A, OGG or Opus." },
+      { heading: "Click the waveform", text: "Playback jumps to that point." },
+      { heading: "Mark A and B", text: "The loop runs between them." },
+      { heading: "Set the speed", text: "Slower for dictation practice." },
+    ],
+    useCases: [
+      { title: "Transcribe a phrase", text: "Loop four seconds at 0.7×." },
+      { title: "Find a click", text: "See the spike, jump to it." },
+      { title: "Check a mix", text: "Scan for silence and clipping." },
+    ],
+    faq: [
+      { q: "Does it save anything?", a: "No. The file is played from a local blob and the waveform is drawn in memory." },
+      { q: "Why is my file unsupported?", a: "Browsers decode a fixed set of codecs; FLAC and ALAC vary by platform." },
+      { q: "Can I export the loop?", a: "Not here. Use the audio splitter for that." },
+      { q: "Does speed keep pitch?", a: "No, it resamples." },
+      { q: "How precise are the marks?", a: "To the current playback position, which is fine for practice." },
+    ],
+    relatedTools: ["audio-speed-changer", "audio-spectrum-analyzer", "audio-studio"],
+  },
   // ---- B8 batch 34: av sync, mp4/mkv subtitles, burn subs, watermark ----
   "audio-video-sync-test": {
     title: "Audio Video Sync Test",

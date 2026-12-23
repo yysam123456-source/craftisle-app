@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 35: ass preview, merger, speed changer, audio player ----
+  "ass-subtitle-preview": () => import("@/components/tools/AssSubtitlePreviewTool"),
+  "video-merger": () => import("@/components/tools/VideoMergerTool"),
+  "video-speed-changer": () => import("@/components/tools/VideoSpeedChangerTool"),
+  "audio-file-player": () => import("@/components/tools/AudioFilePlayerTool"),
   // ---- B8 batch 34: av sync, mp4/mkv subtitles, burn subs, watermark ----
   "audio-video-sync-test": () => import("@/components/tools/AudioVideoSyncTestTool"),
   "mp4-subtitle-extractor": () => import("@/components/tools/Mp4SubtitleExtractorTool"),
