@@ -410,6 +410,14 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 29: subtitle QC, timecode, spectrum, mic, recorder ----
+  "subtitle-checker": () => import("@/components/tools/SubtitleCheckerTool"),
+  "subtitle-drift-fixer": () => import("@/components/tools/SubtitleDriftFixerTool"),
+  "timecode-calculator": () => import("@/components/tools/TimecodeCalculatorTool"),
+  "audio-spectrum-analyzer": () => import("@/components/tools/AudioSpectrumAnalyzerTool"),
+  "microphone-test": () => import("@/components/tools/MicrophoneTestTool"),
+  "audio-recorder": () => import("@/components/tools/AudioRecorderTool"),
+
   // ---- B8 batch 28: signal generators, channel surgery, id3 ----
   "white-noise-generator": () => import("@/components/tools/WhiteNoiseGeneratorTool"),
   "audio-test-signal-generator": () => import("@/components/tools/AudioTestSignalGeneratorTool"),

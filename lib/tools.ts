@@ -2239,6 +2239,201 @@ export const toolMeta: Record<string, ToolMeta> = {
     ],
     relatedTools: ["audio-studio", "audio-reverser", "stereo-to-mono"],
   },
+  // ---- B8 batch 29: subtitle QC, timecode, spectrum, mic, recorder ----
+  "subtitle-checker": {
+    title: "Subtitle Checker",
+    desc: "Find timing, speed and line-length problems in SRT or VTT.",
+    icon: "🔍",
+    category: CATEGORIES.text,
+    seoTitle: "Subtitle Checker — Validate SRT and VTT Timing",
+    seoDesc: "Check SRT and VTT subtitles for short cues, fast reading speed, long lines, overlaps and empty text, with a grouped issue list. Runs in your browser, no upload.",
+    seoKeywords: ["subtitle checker", "srt validator", "vtt checker", "subtitle timing check", "subtitle quality control"],
+    description:
+      "Most subtitle complaints are not translation problems. A cue that stays for 400 ms, a line that needs 24 characters per second to read, or two cues overlapping by a frame all look like sloppy work even when the words are right, and none of them are visible in a text editor." +
+      "The checker reads the cue list and flags nine issue types against thresholds you can change: duration too short or too long, characters per second, more than two lines, lines beyond 42 characters, overlaps, gaps under two frames, empty cues and negative durations. Each issue carries the cue number so you can jump straight to it." +
+      "Thresholds follow the usual broadcast conventions but stay editable, because a kids' programme reads slower than a news bulletin. Everything runs on the file in memory, which matters when the subtitles are under NDA.",
+    howToUse: [
+      { heading: "Drop the subtitle file", text: "SRT or VTT." },
+      { heading: "Adjust thresholds", text: "Reading speed is the one that matters most." },
+      { heading: "Read the issue list", text: "Grouped by type, with cue numbers." },
+      { heading: "Fix in your editor", text: "The tool reports, it does not rewrite." },
+    ],
+    useCases: [
+      { title: "Pre-delivery QC", text: "Catch the obvious before a client does." },
+      { title: "Translator review", text: "Same check for every language." },
+      { title: "Archive cleanup", text: "Find the 20 ms cues." },
+    ],
+    faq: [
+      { q: "What reading speed is normal?", a: "Around 17 characters per second for adults; 12 to 14 for children's content." },
+      { q: "Why is my file flagged for 42 characters?", a: "That is the classic line-length limit for broadcast; on mobile vertical video the practical limit is closer to 32." },
+      { q: "Does it fix anything automatically?", a: "No. Automatic retiming guesses, and guessing is what put the drift there. Use the drift fixer for a global shift." },
+      { q: "Are ASS or SSA supported?", a: "The checker reads SRT and VTT; convert first if you have ASS." },
+      { q: "Is the file uploaded?", a: "No, it is parsed in the page." },
+    ],
+    relatedTools: ["subtitle-converter", "subtitle-drift-fixer", "video-studio"],
+  },
+
+  "subtitle-drift-fixer": {
+    title: "Subtitle Drift Fixer",
+    desc: "Shift subtitles by a fixed offset, or stretch between two anchors.",
+    icon: "🎯",
+    category: CATEGORIES.text,
+    seoTitle: "Subtitle Drift Fixer — Fix SRT and VTT Sync",
+    seoDesc: "Correct subtitle drift by a fixed offset or by stretching between two anchors, then download the retimed SRT or VTT. Runs locally in your browser, no upload.",
+    seoKeywords: ["subtitle sync", "fix subtitle drift", "srt shift", "retime subtitles", "subtitle offset"],
+    description:
+      "Drift comes in two shapes. A constant offset — every cue a second late because the subtitle file belongs to a different master — is fixed by adding a number. A progressive drift — the first cue lands and the last one is four seconds out — means the frame rate or the runtime differs, and no single offset can repair it." +
+      "The stretch mode takes two anchors: where a cue currently sits and where it should sit. Every cue between them is remapped linearly, keeping order and relative spacing, which is exactly what happens when 25 fps material is played at 23.976." +
+      "Cues are rounded to whole milliseconds and clamped so no cue ends before it starts. The original file is never modified; the retimed file downloads alongside it.",
+    howToUse: [
+      { heading: "Drop the subtitle file", text: "SRT or VTT." },
+      { heading: "Choose offset or stretch", text: "One number, or two anchors." },
+      { heading: "Check the preview", text: "First and last cue after retiming." },
+      { heading: "Download", text: "Retimed SRT or VTT." },
+    ],
+    useCases: [
+      { title: "Different frame rate", text: "23.976 versus 25 fps." },
+      { title: "Late master", text: "Everything off by one offset." },
+      { title: "Re-cut intro", text: "The first minute shifted only." },
+    ],
+    faq: [
+      { q: "How do I find the right offset?", a: "Read the first cue's time off the player and the file, then subtract." },
+      { q: "When do I need stretch instead of offset?", a: "When the error grows through the file. If it is constant at the start and the end, an offset is enough." },
+      { q: "Does it handle drop-frame?", a: "No. Subtitles store milliseconds, not frames; the drift fixer works in milliseconds only." },
+      { q: "Can it fix individual cues?", a: "No, this is a global retime. Per-cue repair belongs in an editor." },
+    ],
+    relatedTools: ["subtitle-checker", "subtitle-converter", "video-studio"],
+  },
+
+  "timecode-calculator": {
+    title: "Timecode Calculator",
+    desc: "SMPTE timecode, drop-frame included.",
+    icon: "⏱️",
+    category: CATEGORIES.time,
+    seoTitle: "Timecode Calculator — SMPTE Add, Subtract, Convert",
+    seoDesc: "Add, subtract and convert SMPTE timecode with correct 29.97 and 59.94 drop-frame handling, plus frame and second conversion. Works offline, no upload.",
+    seoKeywords: ["timecode calculator", "smpte timecode", "drop frame calculator", "frames to timecode", "timecode converter"],
+    description:
+      "Drop-frame timecode exists because 29.97 fps is not 30. Counting frames as if it were 30 drifts by about 3.6 seconds an hour, so the labels skip two frame numbers every minute except every tenth minute. Getting that arithmetic wrong by one frame is invisible in a two-minute clip and fatal in a broadcast master." +
+      "This calculator solves the mapping properly: frames to timecode goes through the drop-frame rule, and timecode back to frames uses a fixed-point inversion rather than the closed-form shortcut that is off by two frames at some minute boundaries." +
+      "The two-input mode adds or subtracts a pair of timecodes and reports the result in both timecode and seconds, which is the quickest way to answer how long a segment really is when the slate says 01:00:00;00 and the cut lands at 01:04:37;12.",
+    howToUse: [
+      { heading: "Pick a frame rate", text: "29.97 and 59.94 offer drop-frame." },
+      { heading: "Enter two timecodes", text: "Separator ; means drop-frame." },
+      { heading: "Read add and subtract", text: "Both in frames and seconds." },
+      { heading: "Convert frames or seconds", text: "Round trip either way." },
+    ],
+    useCases: [
+      { title: "Slate to cut length", text: "How long is this segment?" },
+      { title: "Conform checks", text: "Verify an EDL against a reference." },
+      { title: "Frame-accurate handoff", text: "Give the editor a frame number." },
+    ],
+    faq: [
+      { q: "Why does my hour show 00:59:56?", a: "Non-drop counting on 29.97 material drifts by 3.6 seconds an hour. Use drop-frame labels." },
+      { q: "Is any frame actually dropped?", a: "No. Only the labels skip numbers; the video has every frame." },
+      { q: "Which rates have drop-frame?", a: "29.97 and 59.94, plus their 23.976 family in some workflows; 25 and 50 never do." },
+      { q: "Does it handle 23.976?", a: "Yes, as a fractional rate with no drop-frame labels." },
+    ],
+    relatedTools: ["video-studio", "subtitle-converter", "audio-studio"],
+  },
+
+  "audio-spectrum-analyzer": {
+    title: "Audio Spectrum Analyzer",
+    desc: "See which frequencies a file contains.",
+    icon: "📊",
+    category: CATEGORIES.utility,
+    seoTitle: "Audio Spectrum Analyzer — FFT, Peak Frequency, Bands",
+    seoDesc: "Plot the spectrum of an audio file on a log frequency axis and read the peak frequency, nearest note and octave band levels. Decoded locally, no upload.",
+    seoKeywords: ["audio spectrum analyzer", "fft audio", "frequency analyzer online", "spectrum plot", "find frequency of audio"],
+    description:
+      "A spectrum answers questions a waveform cannot: is that 60 Hz hum or a bass note, is the hiss broadband or a single whine, does the mix really have anything above 12 kHz. The waveform shows the sum of everything; the spectrum splits it apart." +
+      "This tool takes one block of the file at a position you choose and runs a real FFT on it, with a Hann window to stop the block edges from smearing energy across the spectrum. The peak is refined by parabolic interpolation across neighbouring bins, so a 440 Hz tone reads near 440 Hz instead of landing on whichever bin is closest." +
+      "The octave bands give the coarse picture a mastering engineer would look at first: if the 4 kHz band sits 15 dB above its neighbours, something is harsh, and no amount of EQ guesswork fixes it before you know that.",
+    howToUse: [
+      { heading: "Drop an audio file", text: "MP3, WAV, M4A, OGG or FLAC." },
+      { heading: "Pick FFT size and position", text: "8192 for bass detail." },
+      { heading: "Read the peak", text: "Frequency, note and cents." },
+      { heading: "Compare bands", text: "Ten octave bands at a glance." },
+    ],
+    useCases: [
+      { title: "Find a hum", text: "50 or 60 Hz and its harmonics." },
+      { title: "Check a mic", text: "Is it rolling off above 10 kHz?" },
+      { title: "Tune an instrument", text: "Cents off the nearest note." },
+    ],
+    faq: [
+      { q: "Why does the plot stop at 20 kHz?", a: "That is the limit of hearing and of most content; above it is empty or filter noise." },
+      { q: "Why is the peak not exactly 440 Hz?", a: "Bin spacing limits the raw peak. Parabolic interpolation gets within a fraction of a bin, not to the last decimal." },
+      { q: "Can it show a spectrogram over time?", a: "Not here. This reads one block; a full spectrogram is a different view." },
+      { q: "Is loudness measured?", a: "No. dBFS per bin is a level, not LUFS." },
+    ],
+    relatedTools: ["audio-test-signal-generator", "audio-studio", "microphone-test"],
+  },
+
+  "microphone-test": {
+    title: "Microphone Test",
+    desc: "Check level, peaks and clipping before you record.",
+    icon: "🎤",
+    category: CATEGORIES.device,
+    seoTitle: "Microphone Test — Live Level Meter in Your Browser",
+    seoDesc: "Test a microphone in your browser with a live level meter, peak hold, clipping counter and waveform. Nothing is recorded or uploaded. Pick any input device.",
+    seoKeywords: ["microphone test", "mic test online", "test my mic", "microphone level meter", "mic not working"],
+    description:
+      "Before blaming the app, check the input. A microphone that is muted at the OS level, set as a stereo pair when it is mono, or running at 100 percent gain will fail in every application, and the browser is the fastest place to see it." +
+      "The meter shows RMS for perceived loudness, instantaneous peak for transients, and a held peak you reset yourself — the held value is what tells you whether a single laugh clipped the take. The clipping counter increments on any frame that touches 0.99 full scale, because at that point the waveform is already flat-topped and the distortion is in the file." +
+      "Nothing is recorded and no audio leaves the page. The stream is opened for the level meter and closed the moment you press stop, which is also why this is safe to use on a machine you do not own.",
+    howToUse: [
+      { heading: "Allow microphone access", text: "The browser asks once." },
+      { heading: "Pick a device", text: "Only after permission are names visible." },
+      { heading: "Speak normally", text: "Aim for -18 to -6 dBFS." },
+      { heading: "Watch the clip counter", text: "Any count means reduce gain." },
+    ],
+    useCases: [
+      { title: "Before a call", text: "Is the mic alive at all?" },
+      { title: "Before a recording", text: "Set gain without clipping." },
+      { title: "Debug a headset", text: "Which input is actually selected." },
+    ],
+    faq: [
+      { q: "Why are device names hidden at first?", a: "Browsers hide labels until permission is granted, to stop fingerprinting." },
+      { q: "What level should speech hit?", a: "Peaks around -6 dBFS with RMS near -18 keeps headroom for emphasis." },
+      { q: "Is my audio being sent anywhere?", a: "No. The stream is analysed in the page and stopped when you press stop." },
+      { q: "Why does it not work in an iframe?", a: "Microphone access needs a permission policy that most embeds do not grant." },
+    ],
+    relatedTools: ["audio-recorder", "audio-spectrum-analyzer", "audio-studio"],
+  },
+
+  "audio-recorder": {
+    title: "Audio Recorder",
+    desc: "Record a take and get a WAV.",
+    icon: "⏺️",
+    category: CATEGORIES.device,
+    seoTitle: "Audio Recorder — Record and Download WAV in Browser",
+    seoDesc: "Record from your microphone in the browser, watch the level while you speak, then download the take as 16-bit WAV converted on your device. No upload.",
+    seoKeywords: ["online audio recorder", "record audio in browser", "voice recorder online", "record to wav", "microphone recorder"],
+    description:
+      "Browsers record to WebM or MP4 depending on the platform, and handing someone a WebM is a good way to get a file they cannot open. This recorder captures with MediaRecorder, decodes the result on the device and writes a plain 16-bit WAV, which every editor, phone and player reads." +
+      "The level meter runs during the take so you can see clipping while it happens rather than after. The peak is held until you reset it, and each take keeps its own player and download buttons, so a second attempt does not overwrite the first." +
+      "Everything stays in memory: the stream is closed when you stop, and the recording disappears with the tab. That is the right trade for a quick voice note — nothing to sign up for, nothing stored on a server.",
+    howToUse: [
+      { heading: "Allow the microphone", text: "The browser asks once." },
+      { heading: "Set a name prefix", text: "Used in the download filename." },
+      { heading: "Record", text: "Watch the meter, keep peaks below -6 dBFS." },
+      { heading: "Download", text: "WAV is written on your device." },
+    ],
+    useCases: [
+      { title: "Voice notes", text: "A take you can drop into an editor." },
+      { title: "Podcast scratch track", text: "Quick capture, then edit." },
+      { title: "Check a room", text: "Record ten seconds and listen back." },
+    ],
+    faq: [
+      { q: "Why WAV and not MP3?", a: "Browsers cannot encode MP3. WAV is lossless and opens everywhere; convert afterwards if size matters." },
+      { q: "How long can a take be?", a: "Limited by memory, not by the tool. An hour of mono 48 kHz 16-bit is about 330 MB in memory once decoded." },
+      { q: "Can I record system audio?", a: "Not from this page; a microphone is the only input." },
+      { q: "Where is my recording stored?", a: "In the tab's memory. Close the page and it is gone, so download first." },
+      { q: "Does it work on a phone?", a: "Yes, though the browser may pause the microphone when the screen locks." },
+    ],
+    relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
+  },
+
   // ---- B6 batch 27: bookmark editor ----
   "pdf-bookmark-editor": {
     title: "PDF Bookmark Editor",

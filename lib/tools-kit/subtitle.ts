@@ -360,3 +360,146 @@ export function convertSubtitles(source: string, options: ConvertOptions): ToolO
     skipped: 0,
   });
 }
+
+// ---------------------------------------------------------------------------
+// Quality checks and two-point retiming
+// ---------------------------------------------------------------------------
+
+export interface CheckOptions {
+  /** Characters per second above which a cue is considered unreadable. */
+  maxCps?: number;
+  /** Maximum characters on one line. */
+  maxLineLength?: number;
+  maxLines?: number;
+  minDurationMs?: number;
+  maxDurationMs?: number;
+  /** Flag gaps shorter than this between consecutive cues. 0 disables. */
+  minGapMs?: number;
+}
+
+export type CheckLevel = "error" | "warning";
+
+export interface CueIssue {
+  level: CheckLevel;
+  /** 1-based cue ordinal the issue belongs to. */
+  cue: number;
+  code: string;
+  message: string;
+}
+
+/**
+ * Find the things that actually annoy viewers: unreadable density, cues that
+ * flash past, lines that overflow the safe area, and overlaps. Thresholds are
+ * exposed because a 12-character Japanese cue and a 42-character German cue are
+ * both "normal" and a single hard-coded number would flag one of them wrongly.
+ */
+export function checkCues(cues: Cue[], options: CheckOptions = {}): CueIssue[] {
+  const maxCps = options.maxCps ?? 21;
+  const maxLineLength = options.maxLineLength ?? 42;
+  const maxLines = options.maxLines ?? 2;
+  const minDuration = options.minDurationMs ?? 700;
+  const maxDuration = options.maxDurationMs ?? 7000;
+  const minGap = options.minGapMs ?? 0;
+  const issues: CueIssue[] = [];
+
+  for (const cue of cues) {
+    const duration = cue.endMs - cue.startMs;
+    if (duration <= 0) {
+      issues.push({ level: "error", cue: cue.index, code: "negative-duration", message: `第 ${cue.index} 条结束时间不晚于开始时间。` });
+    } else {
+      if (duration < minDuration) {
+        issues.push({ level: "warning", cue: cue.index, code: "short-duration", message: `第 ${cue.index} 条只显示 ${duration} ms，短于 ${minDuration} ms。` });
+      }
+      if (duration > maxDuration) {
+        issues.push({
+          level: "warning",
+          cue: cue.index,
+          code: "long-duration",
+          message: `第 ${cue.index} 条停留 ${(duration / 1000).toFixed(1)} s，超过 ${(maxDuration / 1000).toFixed(1)} s。`,
+        });
+      }
+      const chars = cue.text.replace(/\s+/g, "").length;
+      const cps = chars / (duration / 1000);
+      if (cps > maxCps) {
+        issues.push({
+          level: "warning",
+          cue: cue.index,
+          code: "reading-speed",
+          message: `第 ${cue.index} 条 ${cps.toFixed(1)} 字/秒，超过 ${maxCps}（${chars} 字 / ${(duration / 1000).toFixed(2)} s）。`,
+        });
+      }
+    }
+
+    if (!cue.text.trim()) {
+      issues.push({ level: "error", cue: cue.index, code: "empty-text", message: `第 ${cue.index} 条没有任何文字。` });
+    }
+    const lines = cue.text.split("\n");
+    if (lines.length > maxLines) {
+      issues.push({ level: "warning", cue: cue.index, code: "too-many-lines", message: `第 ${cue.index} 条有 ${lines.length} 行，超过 ${maxLines} 行。` });
+    }
+    lines.forEach((line, position) => {
+      if (line.length > maxLineLength) {
+        issues.push({
+          level: "warning",
+          cue: cue.index,
+          code: "line-too-long",
+          message: `第 ${cue.index} 条第 ${position + 1} 行 ${line.length} 字符，超过 ${maxLineLength}。`,
+        });
+      }
+    });
+  }
+
+  // Sort a copy: an unsorted file must still report the overlaps it contains.
+  const sorted = [...cues].sort((a, b) => a.startMs - b.startMs);
+  for (let index = 1; index < sorted.length; index += 1) {
+    const previous = sorted[index - 1];
+    const current = sorted[index];
+    const gap = current.startMs - previous.endMs;
+    if (gap < 0) {
+      issues.push({
+        level: "error",
+        cue: current.index,
+        code: "overlap",
+        message: `第 ${current.index} 条与第 ${previous.index} 条重叠 ${-gap} ms。`,
+      });
+    } else if (minGap > 0 && gap < minGap) {
+      issues.push({
+        level: "warning",
+        cue: current.index,
+        code: "short-gap",
+        message: `第 ${current.index} 条与第 ${previous.index} 条只隔 ${gap} ms，容易看成一条。`,
+      });
+    }
+  }
+
+  return issues;
+}
+
+/**
+ * Two-point linear remap: whatever was at `sourceA` must end up at `targetA`,
+ * and likewise for B. A constant offset cannot fix a track timed for a different
+ * frame rate or a different cut, because the error grows across the timeline;
+ * two anchors turn that into a scale plus offset.
+ */
+export function linearRemap(cues: Cue[], sourceA: number, targetA: number, sourceB: number, targetB: number): Cue[] {
+  if (sourceA === sourceB) throw new Error("两个参考时间点不能相同。");
+  const scale = (targetB - targetA) / (sourceB - sourceA);
+  const map = (value: number) => Math.max(0, Math.round(targetA + (value - sourceA) * scale));
+  return cues.map((cue) => {
+    const startMs = map(cue.startMs);
+    const endMs = Math.max(startMs + 1, map(cue.endMs));
+    return { ...cue, startMs, endMs };
+  });
+}
+
+/** Total time covered by cues, ignoring overlaps. */
+export function totalCueDurationMs(cues: Cue[]): number {
+  return cues.reduce((sum, cue) => sum + Math.max(0, cue.endMs - cue.startMs), 0);
+}
+
+/** Characters per second for one cue, the number the readability check uses. */
+export function cueCps(cue: Cue): number {
+  const duration = cue.endMs - cue.startMs;
+  if (duration <= 0) return Number.POSITIVE_INFINITY;
+  return cue.text.replace(/\s+/g, "").length / (duration / 1000);
+}
