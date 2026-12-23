@@ -2434,6 +2434,196 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 36: chmod, env, gs1, intel hex, binary diff ----
+  "chmod-calculator": {
+    title: "Chmod Calculator",
+    desc: "Read a Unix mode, octal or symbolic.",
+    icon: "🔐",
+    category: CATEGORIES.dev,
+    seoTitle: "Chmod Calculator — Octal, Symbolic and Umask Without the Guesswork",
+    seoDesc: "Convert 755 to rwxr-xr-x and back, apply u+x style changes to a base mode, work out what a umask does to new files, and copy a ready chmod line. Runs locally.",
+    seoKeywords: ["chmod calculator", "octal to symbolic", "rwxr-xr-x", "umask calculator", "file permission converter"],
+    description:
+      "Unix modes are three bits per class, plus three special bits that hide in the execute slot. `755` is easy to type and hard to picture; `rwxr-xr-x` is the opposite. This page shows both at once and spells out what each class can actually do." +
+      "The symbolic editor applies real chmod semantics: `u+x` adds, `g-w` removes, `o=r` replaces, and `a` covers all three classes. The umask row answers the other half of the question — what a new file or directory ends up with when the process mask is 022." +
+      "Everything is computed from the bits. The page also warns about the shapes people regret later: world-writable files, an owner who cannot read but everyone else can, and setuid binaries.",
+    howToUse: [
+      { heading: "Type a mode", text: "Octal like 755, or ls-style like -rwxr-xr-x." },
+      { heading: "Apply a change", text: "Optional, e.g. u+x,g-w against the base mode." },
+      { heading: "Add a umask", text: "See the effective mode for files or directories." },
+      { heading: "Copy the chmod line", text: "One click, ready for the shell." },
+    ],
+    useCases: [
+      { title: "Fix a broken deploy script", text: "Confirm the mode a chmod line really sets." },
+      { title: "Review permissions", text: "Spot a 777 or a stray setuid bit." },
+      { title: "Understand umask", text: "See why a new file lands at 644." },
+    ],
+    faq: [
+      { q: "Does it change my files?", a: "No. It only computes; nothing touches the filesystem." },
+      { q: "What does setuid do?", a: "The program runs as its owner, not as the caller. It is blocked on most modern mounts." },
+      { q: "Why is my sticky bit a capital T?", a: "Capital means the execute bit is off. `t` needs the execute bit set." },
+      { q: "Can it read ACLs?", a: "No. POSIX ACLs and SELinux labels are separate from the mode bits." },
+      { q: "What is a umask?", a: "A mask subtracted from the default 666 or 777 when a file is created." },
+    ],
+    relatedTools: ["intel-hex-to-bin", "binary-file-comparison", "json-formatter"],
+  },
+  "env-converter": {
+    title: "Env File Converter",
+    desc: "One .env, four output shapes.",
+    icon: "🧾",
+    category: CATEGORIES.dev,
+    seoTitle: "Env Converter — Turn a .env File into JSON, Shell, YAML or Compose",
+    seoDesc: "Turn a .env file into JSON, shell exports, YAML or a docker-compose list while keeping quotes, comments and duplicate keys visible. Secrets get flagged. Local.",
+    seoKeywords: ["env to json", "dotenv converter", "env to yaml", "docker compose env", "env file parser"],
+    description:
+      "A .env file is not quite shell, not quite YAML, and every tool reads it a little differently. Rather than hand-retyping it into a compose file, paste it here and pick the shape you need." +
+      "The parser keeps what it saw: single and double quotes, inline comments, `export` prefixes, empty values and repeated keys. That means the report can tell you when a value has a space without quotes, or when a key appears twice and the last one wins." +
+      "Keys that look like credentials — anything matching SECRET, TOKEN, PASSWORD, API_KEY, PRIVATE or DSN — are listed above the output, because converting is the moment before a paste into a repository.",
+    howToUse: [
+      { heading: "Paste the .env", text: "Or drag the file's text in." },
+      { heading: "Pick a target", text: "JSON, shell exports, YAML or compose entries." },
+      { heading: "Read the warnings", text: "Duplicates, unquoted spaces and secret-looking names." },
+      { heading: "Copy or download", text: "The output is plain text, ready to commit." },
+    ],
+    useCases: [
+      { title: "Move to docker-compose", text: "Get the environment list without retyping." },
+      { title: "Load config in Node", text: "JSON with the same values as the .env." },
+      { title: "Audit a leaked file", text: "See which names look like secrets." },
+    ],
+    faq: [
+      { q: "Are quotes preserved?", a: "In the report yes; the outputs use the value itself, quoted as the target format needs." },
+      { q: "What about multiline values?", a: "Double-quoted `\\n` is expanded to a newline. Unquoted multiline is not valid dotenv." },
+      { q: "Which duplicate wins?", a: "The last one, matching dotenv and docker-compose." },
+      { q: "Is my file uploaded?", a: "No, the parse happens in this tab." },
+      { q: "Does it support variable expansion?", a: "Not yet. `${VAR}` is kept literally so nothing changes silently." },
+    ],
+    relatedTools: ["chmod-calculator", "json-formatter", "json-validator"],
+  },
+  "gs1-check-digit-calculator": {
+    title: "GS1 Check Digit Calculator",
+    desc: "The mod-10 digit, with both GTIN lengths.",
+    icon: "🔢",
+    category: CATEGORIES.utility,
+    seoTitle: "GS1 Check Digit Calculator — GTIN-8, 12, 13, 14 and SSCC",
+    seoDesc: "Compute the GS1 mod-10 check digit for GTIN-8, 12, 13 and 14 or an SSCC, see the padded 13 and 14 digit forms, and confirm a finished number in your browser.",
+    seoKeywords: ["gs1 check digit", "gtin check digit", "upc check digit calculator", "sscc check digit", "ean 13 calculator"],
+    description:
+      "Every GS1 number ends in a check digit computed from the digits before it. The rule is mod 10 with alternating weights of 3 and 1 counted from the right — which is why the same body can produce different digits at different lengths." +
+      "This page takes the body without the check digit, prints the digit, and shows the finished number in both retail and carton forms: GTIN-13 as-is, GTIN-14 with a leading zero. A 12-digit result is flagged as UPC-A." +
+      "Paste a complete number and the last row verifies it instead. That is the useful direction when a supplier sends a barcode that a scanner keeps rejecting.",
+    howToUse: [
+      { heading: "Enter the body", text: "Digits only, without the check digit." },
+      { heading: "Read the digit", text: "Plus the padded 13 and 14 digit forms." },
+      { heading: "Verify a full number", text: "Paste all digits, including the last one." },
+      { heading: "Copy the result", text: "Use the finished number in the label file." },
+    ],
+    useCases: [
+      { title: "Build a label", text: "Get the digit before printing." },
+      { title: "Check a supplier barcode", text: "Confirm a scanner rejection is real." },
+      { title: "Convert GTIN lengths", text: "See the 13 and 14 digit forms of one number." },
+    ],
+    faq: [
+      { q: "Why does the digit change with length?", a: "The weights are applied from the right, so shifting the start changes every weight." },
+      { q: "Does it work for SSCC?", a: "Yes — an 18-digit SSCC body is computed the same way." },
+      { q: "Is this a barcode generator?", a: "No. It only does the arithmetic; no image is produced." },
+      { q: "Can it read a barcode photo?", a: "No. Use the GS1 parser for a scanned element string." },
+    ],
+    relatedTools: ["gs1-barcode-parser", "chmod-calculator", "json-validator"],
+  },
+  "gs1-barcode-parser": {
+    title: "GS1 Barcode Parser",
+    desc: "Turn an element string back into fields.",
+    icon: "🏷️",
+    category: CATEGORIES.dev,
+    seoTitle: "GS1 Barcode Parser — Read (01)(10)(17) Element Strings",
+    seoDesc: "Read a GS1 element string back into fields: GTIN, batch, dates, serial and weights, in either the bracketed or the raw scan form, with the check digit verified.",
+    seoKeywords: ["gs1 parser", "gs1 128 decoder", "element string parser", "ai 01 10 17", "gs1 barcode reader"],
+    description:
+      "A GS1-128 label is a run of application identifiers packed together. Humans read `(01)09501101530003(10)AB123`; a scanner emits the same thing with a group separator after every variable-length field." +
+      "This page accepts both. Fixed-length identifiers are sliced by their known length, variable ones stop at the separator, and each field is labelled with what it actually means — batch, production date, expiry date, serial, weight." +
+      "Dates are also shown as ISO dates for readability, and the GTIN check digit is recomputed. Anything outside the common retail and logistics table is listed raw with a warning rather than silently dropped.",
+    howToUse: [
+      { heading: "Paste the string", text: "Bracketed form or raw scan output." },
+      { heading: "Read the field list", text: "Each AI with its meaning and value." },
+      { heading: "Check the dates", text: "YYMMDD is also shown as YYYY-MM-DD." },
+      { heading: "Fix what is flagged", text: "A wrong check digit or an impossible month." },
+    ],
+    useCases: [
+      { title: "Debug a scanner", text: "See why a field landed in the wrong place." },
+      { title: "Verify a receiving label", text: "Check GTIN and expiry before booking in." },
+      { title: "Document a label spec", text: "Turn a sample into a field list." },
+    ],
+    faq: [
+      { q: "Why is my batch cut short?", a: "In the raw form a variable field must end with GS (0x1D), or use the bracketed form." },
+      { q: "Which AIs are supported?", a: "The common retail and logistics set; unknown ones are listed as-is." },
+      { q: "Does it verify the GTIN?", a: "Yes, the mod-10 digit is recomputed." },
+      { q: "Can it decode an image?", a: "No. This reads text, not pixels." },
+    ],
+    relatedTools: ["gs1-check-digit-calculator", "json-formatter", "chmod-calculator"],
+  },
+  "intel-hex-to-bin": {
+    title: "Intel HEX to Binary",
+    desc: "Firmware .hex → flashable .bin.",
+    icon: "⚙️",
+    category: CATEGORIES.converter,
+    seoTitle: "Intel HEX to Binary — Verify Checksums and Export a .bin",
+    seoDesc: "Convert Intel HEX firmware to a flashable .bin, each record checksum verified, address segments and the entry point decoded, gaps filled with 0xFF. No upload.",
+    seoKeywords: ["intel hex to bin", "hex to binary converter", "firmware hex file", "ihex parser", "avr hex to bin"],
+    description:
+      "Intel HEX is a text format: one record per line, each with a length, an address, a type, the data and a checksum. Converting it to a binary image means honouring the address records and filling the holes in between." +
+      "Every record is checked before it is used, so a file truncated by a bad copy shows the exact line that fails instead of producing a silently broken image. Type 02 and 04 records move the base address; type 03 and 05 record the entry point." +
+      "The output is one contiguous image from the lowest to the highest address, with unused gaps filled by 0xFF — what a blank flash reads as. The memory map above the button shows which ranges were actually written.",
+    howToUse: [
+      { heading: "Drop the .hex", text: ".hex, .ihx or .mcs." },
+      { heading: "Read the report", text: "Record count, data bytes, ranges, entry point." },
+      { heading: "Check the errors", text: "Any failing record is named by line." },
+      { heading: "Download the .bin", text: "Filled with 0xFF outside the written ranges." },
+    ],
+    useCases: [
+      { title: "Flash with a generic tool", text: "Produce the .bin an esptool or avrdude step expects." },
+      { title: "Check a broken download", text: "Find the line whose checksum fails." },
+      { title: "Inspect a firmware image", text: "See the address ranges before flashing." },
+    ],
+    faq: [
+      { q: "Does it keep gaps?", a: "No — the image spans the whole range, gaps filled with 0xFF." },
+      { q: "What about multiple segments far apart?", a: "They become one large image; the report lists each segment separately." },
+      { q: "Is the original file modified?", a: "No, only read." },
+      { q: "Can it go the other way?", a: "Not yet; binary to HEX is a separate job." },
+      { q: "Why does it warn about a missing end record?", a: "Some programmers refuse a file without a type 01 record." },
+    ],
+    relatedTools: ["binary-file-comparison", "chmod-calculator", "json-validator"],
+  },
+  "binary-file-comparison": {
+    title: "Binary File Comparison",
+    desc: "Where exactly do two files differ?",
+    icon: "🧮",
+    category: CATEGORIES.dev,
+    seoTitle: "Binary File Comparison — Byte Diff with Offsets and Hex",
+    seoDesc: "Compare two files byte by byte: identical or not, the first offset that differs, every differing range in hex and text, plus the size gap. Any file, no upload.",
+    seoKeywords: ["binary diff", "compare two files", "byte comparison", "hex diff", "file difference checker"],
+    description:
+      "Text diff tools give up on binaries and say `binary files differ`. That is true and useless: what you need is the offset, the bytes on each side, and whether the sizes even match." +
+      "This page compares two files byte by byte, then groups nearby differences into ranges so one edited string shows as one row instead of forty. Each range gets its offset, its length, the hex on both sides and a printable rendering." +
+      "A size difference is reported as its own trailing row, because a truncated download and an edited byte are different problems. Nothing is uploaded — both files are read in the tab and compared in memory.",
+    howToUse: [
+      { heading: "Pick two files", text: "Any type, up to the size limit." },
+      { heading: "Run the comparison", text: "Identical or not, plus the first offset." },
+      { heading: "Read the ranges", text: "Offset, length, hex and printable text." },
+      { heading: "Check the size gap", text: "A trailing row when the lengths differ." },
+    ],
+    useCases: [
+      { title: "Verify a download", text: "Confirm a copied file matches the original." },
+      { title: "Inspect a firmware change", text: "See which region a patch touched." },
+      { title: "Compare two exports", text: "Find the byte that makes them differ." },
+    ],
+    faq: [
+      { q: "Does it show every byte?", a: "Only the differing ranges, with up to 200 ranges listed." },
+      { q: "Why are nearby differences merged?", a: "A single edit usually touches a short run; merging keeps the table readable." },
+      { q: "Is there a size limit?", a: "150 MB per file, because both are held in memory." },
+      { q: "Can it compare text nicely?", a: "No. For readable line diffs, a text diff is the better tool." },
+    ],
+    relatedTools: ["intel-hex-to-bin", "chmod-calculator", "json-validator"],
+  },
   // ---- B8 batch 35: ass preview, merger, speed changer, audio player ----
   "ass-subtitle-preview": {
     title: "ASS Subtitle Preview",

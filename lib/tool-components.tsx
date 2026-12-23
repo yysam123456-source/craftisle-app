@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B9 batch 36: chmod, env, gs1, intel hex, binary diff ----
+  "chmod-calculator": () => import("@/components/tools/ChmodCalculatorTool"),
+  "env-converter": () => import("@/components/tools/EnvConverterTool"),
+  "gs1-check-digit-calculator": () => import("@/components/tools/Gs1CheckDigitCalculatorTool"),
+  "gs1-barcode-parser": () => import("@/components/tools/Gs1BarcodeParserTool"),
+  "intel-hex-to-bin": () => import("@/components/tools/IntelHexToBinaryTool"),
+  "binary-file-comparison": () => import("@/components/tools/BinaryFileComparisonTool"),
   // ---- B8 batch 35: ass preview, merger, speed changer, audio player ----
   "ass-subtitle-preview": () => import("@/components/tools/AssSubtitlePreviewTool"),
   "video-merger": () => import("@/components/tools/VideoMergerTool"),
