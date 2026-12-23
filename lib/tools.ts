@@ -2434,6 +2434,167 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 42: sbom diff, license report, translation checker, op-amp, bode ----
+  "sbom-diff": {
+    title: "SBOM Diff",
+    desc: "Two SBOMs, one change list.",
+    icon: "📦",
+    category: CATEGORIES.dev,
+    seoTitle: "SBOM Diff — Compare Two CycloneDX or SPDX Bills of Materials",
+    seoDesc: "Drop two SBOMs and see the added, removed, version-bumped and licence-changed components. CycloneDX and SPDX can be mixed; matching is by purl, then by name.",
+    seoKeywords: ["sbom diff", "compare sbom", "cyclonedx diff", "spdx diff", "dependency change"],
+    description:
+      "An SBOM is only useful as a baseline: the interesting question is what changed between the one you shipped last month and the one you are shipping now. Doing that by eye across a thousand components is not realistic, and most generators only print the current state. " +
+      "Drop the old document and the new one and this page normalises both into the same component shape — CycloneDX uses components with licenses[].license.id, SPDX uses packages with licenseDeclared and a purl externalRef — then matches them by purl, falling back to the package name when one side has no purl. " +
+      "The result is four lists plus a count of untouched components: what was added, what was removed, which versions moved, and which licences changed while the version stayed the same. That last one is the quiet supply-chain risk, because a patch release can relicense a dependency without any version bump you would notice. ",
+    howToUse: [
+      { heading: "Prepare both documents", text: "CycloneDX JSON or SPDX 2.x JSON." },
+      { heading: "Drop them in order", text: "Older file first, newer second." },
+      { heading: "Read the counters", text: "Added, removed, version and licence changes." },
+      { heading: "Download the report", text: "A Markdown summary for the PR or the audit trail." },
+    ],
+    useCases: [
+      { title: "Release review", text: "Show what a dependency bump actually pulled in." },
+      { title: "Supply-chain audit", text: "Trace when a copyleft licence first appeared." },
+      { title: "Vendor hand-off", text: "Compare your SBOM with a supplier's claim." },
+    ],
+    faq: [
+      { q: "Are the files uploaded?", a: "No, both are parsed in the page." },
+      { q: "What if one document has no purls?", a: "Components are matched by name instead, which still catches most pairs." },
+      { q: "Does it detect vulnerabilities?", a: "No. It compares component identity, version and licence, not CVE data." },
+      { q: "Can I diff CycloneDX against SPDX?", a: "Yes, both are normalised before comparing." },
+      { q: "Why is a component listed as removed and added?", a: "Its purl changed — usually a different package source or namespace." },
+    ],
+    relatedTools: ["sbom-license-report", "openapi-diff", "binary-file-comparison"],
+  },
+  "sbom-license-report": {
+    title: "License Report",
+    desc: "SBOM to licence roll-up.",
+    icon: "⚖️",
+    category: CATEGORIES.dev,
+    seoTitle: "SBOM License Report — Group Dependencies by Licence and Copyleft Risk",
+    seoDesc: "Turn a CycloneDX or SPDX file into a licence report: components per licence, copyleft risk buckets, undeclared packages and a Markdown summary to download.",
+    seoKeywords: ["sbom license report", "license compliance", "copyleft", "spdx license", "dependency licenses"],
+    description:
+      "Licence questions arrive as one sentence — can we ship this — and the answer is buried in a thousand component records. What you actually need is a roll-up: which licences are present, how many components each covers, and whether any of them would force you to publish source. " +
+      "Drop the SBOM and the page groups components per licence identifier, sorting strong copyleft first: GPL and AGPL at the top, LGPL and MPL below them, permissive licences last, and packages with no licence field in their own bucket because silence is not permission. " +
+      "SPDX expressions are split into identifiers, so (MIT OR Apache-2.0) counts as both, and the report lists the affected component names so you can go straight to the ones that matter. The download is plain Markdown, ready to paste into a release checklist. ",
+    howToUse: [
+      { heading: "Drop the SBOM", text: "CycloneDX or SPDX JSON." },
+      { heading: "Scan the headline", text: "Copyleft licences and undeclared components." },
+      { heading: "Read the table", text: "Each licence with its risk bucket and component names." },
+      { heading: "Download the report", text: "Markdown, for a review or a customer questionnaire." },
+    ],
+    useCases: [
+      { title: "Release sign-off", text: "Confirm nothing copyleft slipped into a closed product." },
+      { title: "Customer questionnaire", text: "Answer what licences the dependency tree carries." },
+      { title: "Triage an audit", text: "Start from the handful of components that need review." },
+    ],
+    faq: [
+      { q: "Is this legal advice?", a: "No. It classifies identifiers by their usual obligations; the actual call is for your counsel." },
+      { q: "How are dual licences handled?", a: "SPDX OR expressions count under each identifier, so both appear." },
+      { q: "What about missing licences?", a: "They are grouped as undeclared rather than assumed permissive." },
+      { q: "Does it read licence text?", a: "No, only identifiers and names, which is what an SBOM carries." },
+      { q: "Is the SBOM uploaded?", a: "No, it is parsed in the page." },
+    ],
+    relatedTools: ["sbom-diff", "openapi-viewer", "json-to-csv"],
+  },
+  "xliff-po-translation-checker": {
+    title: "Translation Checker",
+    desc: "XLIFF or PO, four defect checks.",
+    icon: "🌐",
+    category: CATEGORIES.dev,
+    seoTitle: "XLIFF / PO Translation Checker — Placeholders, Tags, Untranslated Strings",
+    seoDesc: "Check an .xliff or .po file before shipping: empty targets, strings identical to the source, dropped or duplicated placeholders and moved inline tags.",
+    seoKeywords: ["xliff checker", "po file checker", "translation qa", "placeholder mismatch", "untranslated strings"],
+    description:
+      "Translation bugs mostly are not grammar problems. They are a translation that never arrived, a string that was copied through untranslated, a %s that disappeared and now crashes a formatter, or an inline tag that moved and breaks the layout in one language only. " +
+      "Drop an .xliff, .xlf or .po file and this page parses the units, then checks each one against its source: empty target, target identical to source, placeholder multiset mismatch (printf, {0}, {{name}}, %VAR% and ${expr} styles are all recognised), inline tag mismatch, and leading or trailing whitespace that would join words wrongly. " +
+      "Results are counted per defect and listed by unit id, so you can hand the list straight back to the translator. PO files keep their fuzzy flag, which by default counts as an issue because gettext will not publish a fuzzy string. ",
+    howToUse: [
+      { heading: "Drop the file", text: ".xliff, .xlf, .po or .pot." },
+      { heading: "Read the counters", text: "Untranslated, placeholder, tag, identical, fuzzy." },
+      { heading: "Adjust the two toggles", text: "Whether fuzzy counts, and whether identical is allowed." },
+      { heading: "Download the report", text: "A Markdown checklist keyed by unit id." },
+    ],
+    useCases: [
+      { title: "Catch a broken build", text: "A dropped %s usually crashes at runtime, not at compile time." },
+      { title: "Hand back a fix list", text: "Per-unit ids instead of a vague 'some strings are missing'." },
+      { title: "Pre-release sweep", text: "Confirm coverage before tagging a release." },
+    ],
+    faq: [
+      { q: "Is the file uploaded?", a: "No, it stays in the page." },
+      { q: "Does it translate anything?", a: "No. It only verifies structure; the text itself is untouched." },
+      { q: "Why flag identical targets?", a: "Brand names are fine, but a copied sentence usually means the string was skipped." },
+      { q: "Does it handle XLIFF 2.0?", a: "Yes, unit/segment documents are read as well as 1.2 trans-units." },
+      { q: "What about plural forms?", a: "PO plurals are read through their first form, which is enough for the structural checks." },
+    ],
+    relatedTools: ["json-to-yaml", "text-diff", "sbom-license-report"],
+  },
+  "op-amp-gain-calculator": {
+    title: "Op-Amp Gain",
+    desc: "Stage gain and output swing.",
+    icon: "🔺",
+    category: CATEGORIES.dev,
+    seoTitle: "Op-Amp Gain Calculator — Inverting, Non-Inverting, Buffer and Difference",
+    seoDesc: "Work out the gain and the output voltage of an op-amp stage from R1, R2 and Vin, with a dB figure and warnings for rail limits and gain-bandwidth trade-offs.",
+    seoKeywords: ["op amp gain calculator", "non-inverting gain", "inverting amplifier", "voltage follower", "differential amplifier"],
+    description:
+      "Four op-amp configurations cover almost every stage you will build, and each has one formula you can never quite remember at the bench: 1 + R2/R1 for non-inverting, −R2/R1 for inverting, exactly 1 for a follower, and R2/R1 for a difference amp with the other input grounded. " +
+      "Pick the configuration, type the resistors the way you read them off the part — 10k, 4.7k, 1M — and the input voltage; the page returns the gain, the gain in dB, and the resulting output voltage. It also flags the two mistakes that bite in practice. " +
+      "The first is asking for more output than the supply can deliver: anything past roughly ±15 V on a typical split supply will clip, and no amount of gain maths fixes that. The second is a gain high enough that the gain-bandwidth product limits the usable bandwidth — a 1 MHz part at a gain of 100 passes about 10 kHz, not the 1 MHz on the datasheet. ",
+    howToUse: [
+      { heading: "Pick the circuit", text: "Inverting, non-inverting, buffer or difference." },
+      { heading: "Enter the resistors", text: "R1 and R2; suffixes k, M and m are understood." },
+      { heading: "Enter the input", text: "Volts, e.g. 0.1 or 500m." },
+      { heading: "Read the result", text: "Gain, dB, output swing and any warning." },
+    ],
+    useCases: [
+      { title: "Bench sanity check", text: "Confirm a feedback network before soldering." },
+      { title: "Sensor front end", text: "Match a small signal to an ADC range." },
+      { title: "Teaching", text: "See how each topology changes the formula." },
+    ],
+    faq: [
+      { q: "Is this an ideal model?", a: "Yes: infinite open-loop gain and input impedance. Real parts add offset, bias current and bandwidth limits." },
+      { q: "Why does a follower ignore the resistors?", a: "Its gain is 1 by definition; the resistors only matter if you add a divider." },
+      { q: "What does the dB figure mean?", a: "20·log10 of the magnitude, so a gain of 10 reads 20 dB." },
+      { q: "Does it model single-supply rails?", a: "It warns above ±15 V; for a 3.3 V rail, treat anything above that as clipped." },
+      { q: "Can I enter microvolts?", a: "Yes, use the m or u suffix, e.g. 5m for 5 mV." },
+    ],
+    relatedTools: ["rc-rlc-bode-plot", "karnaugh-map-solver", "modbus-rtu-decoder"],
+  },
+  "rc-rlc-bode-plot": {
+    title: "Bode Plot",
+    desc: "RC / RL / RLC response chart.",
+    icon: "📈",
+    category: CATEGORIES.dev,
+    seoTitle: "RC / RL / RLC Bode Plot — Magnitude and Phase in the Browser",
+    seoDesc: "Plot the frequency response of an RC or RL first-order filter, or a series RLC band-pass: magnitude in dB, phase in degrees, corner frequency, PNG export.",
+    seoKeywords: ["bode plot", "rc filter calculator", "cutoff frequency", "rlc resonance", "frequency response"],
+    description:
+      "A first-order filter is one resistor and one reactive part, but the shape of its response — where it starts rolling off, how fast, and how the phase lags — is easier to see than to compute. A Bode plot is that picture. " +
+      "Choose the network (RC low-pass, RC high-pass, RL low-pass, RL high-pass, or a series RLC band-pass taken across the resistor), enter the parts in the notation you already use — 1k, 100n, 10m — and the page samples the transfer function logarithmically over two decades around the corner and draws magnitude and phase on one canvas. " +
+      "The −3 dB line is marked so the corner is visible rather than implied, and the caption states the corner or resonant frequency in engineering notation. Export gives you a 1× or 2× PNG for a report or a lab notebook. ",
+    howToUse: [
+      { heading: "Choose the network", text: "RC, RL or the series RLC band-pass." },
+      { heading: "Enter the parts", text: "R in Ω, C in F, L in H, with k / n / u / m suffixes." },
+      { heading: "Read the caption", text: "Corner or resonant frequency, and the plotted span." },
+      { heading: "Export", text: "PNG at 1× or 2× for documentation." },
+    ],
+    useCases: [
+      { title: "Choosing a cutoff", text: "See how the corner moves as you change C." },
+      { title: "Checking resonance", text: "Confirm Q and the peak of an RLC stage." },
+      { title: "Lab reports", text: "Export a clean plot without a spice run." },
+    ],
+    faq: [
+      { q: "Is this a full circuit simulator?", a: "No. It plots the ideal transfer function of these five topologies only." },
+      { q: "Why is the phase negative for a low-pass?", a: "The output lags the input, reaching −45° at the corner and −90° a decade above." },
+      { q: "What is the plotted span?", a: "Two decades centred on the corner or resonant frequency." },
+      { q: "Does it include ESR or winding resistance?", a: "No, parts are ideal; add the loss to R if you need it." },
+      { q: "Can I export a vector?", a: "The export is PNG; the on-screen canvas is already high enough for most documents." },
+    ],
+    relatedTools: ["op-amp-gain-calculator", "karnaugh-map-solver", "dc-circuit-lab"],
+  },
   // ---- B9 batch 41: sqlite to sql, provisioning profile, ipa metadata ----
   "sqlite-to-sql": {
     title: "SQLite to SQL",

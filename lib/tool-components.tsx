@@ -414,6 +414,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B9 batch 42: sbom diff, license report, translation checker, op-amp, bode ----
+  "sbom-diff": () => import("@/components/tools/SbomDiffTool"),
+  "sbom-license-report": () => import("@/components/tools/SbomLicenseReportTool"),
+  "xliff-po-translation-checker": () => import("@/components/tools/XliffPoTranslationCheckerTool"),
+  "op-amp-gain-calculator": () => import("@/components/tools/OpAmpGainCalculatorTool"),
+  "rc-rlc-bode-plot": () => import("@/components/tools/RcRlcBodePlotTool"),
   // ---- B9 batch 41: sqlite to sql, provisioning profile, ipa metadata ----
   "sqlite-to-sql": () => import("@/components/tools/SqliteToSqlTool"),
   "ios-provisioning-profile-viewer": () => import("@/components/tools/IosProvisioningProfileViewerTool"),
