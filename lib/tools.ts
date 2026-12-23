@@ -2052,6 +2052,193 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  "white-noise-generator": {
+    title: "White Noise Generator",
+    desc: "Make white, pink or brown noise as a WAV file.",
+    icon: "🌫️",
+    category: CATEGORIES.generator,
+    seoTitle: "White Noise Generator — Pink and Brown Noise, Download WAV",
+    seoDesc: "Generate white, pink or brown noise as a WAV file at any length, level and sample rate, and get the same bytes every time for a given seed. No upload.",
+    seoKeywords: ["white noise generator", "pink noise generator", "brown noise download", "white noise wav", "noise for sleep"],
+    description:
+      "Three colours cover three different jobs. White is flat per frequency and masks speech best; pink falls 3 dB per octave and is the reference signal used for room tuning because it matches how hearing weights octaves; brown falls 6 dB per octave and sounds like traffic." +
+      "Lengths run to two hours, and the same seed always produces the same file byte for byte. That matters if you use the file as a reference noise floor: a different random stream each download would make measurements incomparable." +
+      "Peak level is set in dBFS and the noise is normalised to it, so you can generate a -20 dBFS bed for a podcast without measuring afterwards. Stereo uses an independent stream per side; identical channels would collapse to mono in any player that sums them.",
+    howToUse: [
+      { heading: "Pick a colour", text: "Pink is the safe default." },
+      { heading: "Set length and level", text: "Minutes and dBFS." },
+      { heading: "Generate", text: "Built in memory." },
+      { heading: "Download", text: "16-bit WAV." },
+    ],
+    useCases: [
+      { title: "Sleep and focus", text: "A steady bed that hides traffic." },
+      { title: "Room measurement", text: "Pink noise plus a mic." },
+      { title: "Dither bed", text: "Low-level noise under a mix." },
+    ],
+    faq: [
+      { q: "Why is pink noise the reference?", a: "Music and speech have roughly pink spectra, so pink noise excites every octave with similar energy." },
+      { q: "Can I get a looping file?", a: "Yes. Pick the seed, keep the length, and the same file is regenerated each time." },
+      { q: "Does it record from my speakers?", a: "No. The samples are computed, not captured." },
+      { q: "How big is a five-minute file?", a: "About 52 MB at 44.1 kHz stereo in 16-bit, which is why 22.05 kHz is offered." },
+    ],
+    relatedTools: ["audio-test-signal-generator", "audio-studio", "stereo-to-mono"],
+  },
+  "audio-test-signal-generator": {
+    title: "Audio Test Signal Generator",
+    desc: "Reference tones, sweeps and channel checks.",
+    icon: "🔊",
+    category: CATEGORIES.generator,
+    seoTitle: "Audio Test Signal Generator — Sine, Sweep, Channel Check",
+    seoDesc: "Create reference sine tones, log sweeps and single-channel tests at a chosen level and sample rate, then download WAV. Runs in your browser, no upload.",
+    seoKeywords: ["audio test tone", "1khz test tone download", "sine wave generator", "frequency sweep wav", "speaker test tone"],
+    description:
+      "A 1 kHz tone at a known dBFS is the cheapest way to check a signal path: if the meter reads -6 dBFS at the file and -20 dB at the desk, something in between is losing 14 dB. Every preset here states its level rather than leaving you to guess." +
+      "The sweep is logarithmic, 20 Hz to 20 kHz by default. A linear sweep spends most of its time above 10 kHz, where hearing is least sensitive and most drivers are least linear, so a log sweep reveals resonances you would otherwise skip past." +
+      "The channel test puts a 440 Hz tone in the left channel only. Swapped wiring, a dead tweeter and a mono-summed mixer all show up immediately, which no stereo file can tell you.",
+    howToUse: [
+      { heading: "Choose a mode", text: "Tone, sweep or channel." },
+      { heading: "Set level and rate", text: "-6 dBFS is a safe start." },
+      { heading: "Generate", text: "Computed locally." },
+      { heading: "Download or listen", text: "Turn the volume down first." },
+    ],
+    useCases: [
+      { title: "Check a signal chain", text: "Known level in, measure out." },
+      { title: "Find room resonances", text: "Sweep with a mic open." },
+      { title: "Verify channel wiring", text: "Left, then right." },
+    ],
+    faq: [
+      { q: "Why -6 dBFS by default?", a: "It leaves headroom so a misconfigured chain cannot clip the tone and look like distortion." },
+      { q: "Is a loud tone dangerous?", a: "At high volume yes, especially above 2 kHz. Turn the volume down before playing." },
+      { q: "Why not 44.1 kHz only?", a: "Video work is 48 kHz; a tone at the wrong rate plays at the wrong pitch after import." },
+      { q: "Can it test both channels?", a: "The channel mode plays left only, which is the point: one side at a time." },
+    ],
+    relatedTools: ["white-noise-generator", "audio-studio", "stereo-channel-splitter"],
+  },
+  "stereo-to-mono": {
+    title: "Stereo to Mono Converter",
+    desc: "Downmix stereo to one channel.",
+    icon: "🎚️",
+    category: CATEGORIES.converter,
+    seoTitle: "Stereo to Mono — Downmix Audio in Your Browser",
+    seoDesc: "Downmix a stereo track to mono by averaging both channels, with a clear phase-cancellation warning before you export the file. Converts locally, no upload.",
+    seoKeywords: ["stereo to mono", "mono converter", "downmix audio", "convert mp3 to mono", "mono wav"],
+    description:
+      "Averaging rather than summing is the difference between a clean downmix and a clipped one. Summing two channels mastered near full scale overflows immediately; averaging keeps the level where it was and halves anything identical in both channels, which is exactly right for a mono recording stored as stereo." +
+      "The tool measures both channels first and warns when they are close to inverted. Averaging an inverted pair produces near silence, and the usual cause is a mis-wired cable or a polarity flip in a plugin — worth fixing rather than mixing away." +
+      "Output is 16-bit WAV because browsers cannot encode MP3. If you need MP3 back, the WAV drops into any encoder without a second lossy generation.",
+    howToUse: [
+      { heading: "Drop the file", text: "MP3, WAV, M4A, OGG or FLAC." },
+      { heading: "Read the levels", text: "Peak per channel." },
+      { heading: "Downmix", text: "Both channels averaged." },
+      { heading: "Download", text: "Mono WAV." },
+    ],
+    useCases: [
+      { title: "Radio and phone systems", text: "One channel only." },
+      { title: "Voiceover beds", text: "No stereo width needed." },
+      { title: "Fix a phase problem", text: "See the warning first." },
+    ],
+    faq: [
+      { q: "Why is my mono file so quiet?", a: "If the channels were inverted, averaging cancels them. The warning flags this before export." },
+      { q: "Does it keep the sample rate?", a: "Yes, only the channel count changes." },
+      { q: "Can it go back to stereo?", a: "No, and there is nothing to recover: the second channel is gone." },
+      { q: "Is the file uploaded?", a: "No, decoding and mixing happen on this device." },
+    ],
+    relatedTools: ["stereo-channel-splitter", "audio-reverser", "audio-studio"],
+  },
+  "audio-reverser": {
+    title: "Audio Reverser",
+    desc: "Play any audio file backwards.",
+    icon: "⏪",
+    category: CATEGORIES.converter,
+    seoTitle: "Reverse Audio Online — Backwards MP3, WAV, M4A",
+    seoDesc: "Reverse an MP3, WAV or M4A so it plays backwards, sample-exact and without touching the original file. Everything runs in your browser; never uploaded.",
+    seoKeywords: ["reverse audio", "backwards audio", "reverse mp3", "audio reverser", "reverse sound effect"],
+    description:
+      "Reversal is a pure index operation: sample zero becomes sample n-1. No resampling, no filtering, no level change, so a reversed file measures identically to the original in every respect except direction." +
+      "It is a real tool, not only an effect. Reversing a speech clip makes hidden crosstalk audible, reversing a reverb tail gives the swell used in trailers, and reversing a melody shows whether a motif is a palindrome." +
+      "Lossy sources stay lossy: the decoder reconstructs an approximation of the original waveform, and reversing that approximation does not recover anything. Output is WAV to avoid a second generation of MP3 artefacts.",
+    howToUse: [
+      { heading: "Drop the file", text: "Any format the browser decodes." },
+      { heading: "Check the summary", text: "Duration and rate." },
+      { heading: "Reverse", text: "Samples flipped in memory." },
+      { heading: "Download or preview", text: "WAV, 16-bit." },
+    ],
+    useCases: [
+      { title: "Reverse reverb swell", text: "A tail that grows instead of decaying." },
+      { title: "Inspect hidden speech", text: "Backmasked clips become intelligible." },
+      { title: "Palindrome check", text: "Mirror a motif." },
+    ],
+    faq: [
+      { q: "Does it change the pitch?", a: "No. Only the order of samples changes." },
+      { q: "Can it reverse a video?", a: "Not here; this handles audio only." },
+      { q: "Why WAV output?", a: "Browsers cannot encode MP3, and re-encoding would add artefacts." },
+      { q: "Is my file uploaded?", a: "No. It is decoded and reversed in this tab." },
+    ],
+    relatedTools: ["stereo-to-mono", "audio-studio", "stereo-channel-splitter"],
+  },
+  "stereo-channel-splitter": {
+    title: "Stereo Channel Splitter",
+    desc: "One mono file per channel.",
+    icon: "🎛️",
+    category: CATEGORIES.converter,
+    seoTitle: "Split Stereo into Left and Right — Mono WAV Files",
+    seoDesc: "Split a stereo or multichannel audio file into separate mono WAV files, with a peak reading per channel. All decoding happens in your browser, no upload.",
+    seoKeywords: ["split stereo", "left right channel extract", "split audio channels", "mono stems", "extract vocal channel"],
+    description:
+      "Splitting gives you stems, not a remix. Each channel becomes its own mono file at the original sample rate, so a vocal panned hard left can be pulled out, checked, or replaced without touching the other side." +
+      "Peak level per channel is shown before you split. A channel reading silence is usually a mono file stored in a stereo container, or a cable that was never plugged in — both worth knowing before you spend an hour editing an empty track." +
+      "Multichannel files work too: 5.1 sources yield six monos, labelled in standard order. Everything is decoded in the tab, so unreleased material never leaves the machine.",
+    howToUse: [
+      { heading: "Drop the file", text: "MP3, WAV, M4A, OGG or FLAC." },
+      { heading: "Read per-channel peaks", text: "Spot a dead side." },
+      { heading: "Split", text: "One file per channel." },
+      { heading: "Download each", text: "Mono WAV with L/R names." },
+    ],
+    useCases: [
+      { title: "Isolate a hard-panned part", text: "Guitar or vocal on one side." },
+      { title: "Check a recording", text: "Which mic is dead?" },
+      { title: "Build mono stems", text: "For a broadcast mix." },
+    ],
+    faq: [
+      { q: "Does it remove the other channel?", a: "Yes. Each output contains one channel only." },
+      { q: "What about mid/side?", a: "Not supported; this is a straight channel split." },
+      { q: "Why is one file silent?", a: "The source was mono in a stereo container, or that channel was never recorded." },
+      { q: "Are files uploaded?", a: "No, decoding runs locally." },
+    ],
+    relatedTools: ["stereo-to-mono", "audio-reverser", "audio-studio"],
+  },
+  "mp3-tag-editor": {
+    title: "MP3 Tag Editor",
+    desc: "Edit ID3 tags without re-encoding.",
+    icon: "🏷️",
+    category: CATEGORIES.utility,
+    seoTitle: "MP3 Tag Editor — Edit ID3 Tags, Keep the Audio",
+    seoDesc: "Edit MP3 title, artist, album and track tags without re-encoding the audio, written back as a clean ID3v2.4 UTF-8 tag. Runs in your browser; nothing uploaded.",
+    seoKeywords: ["mp3 tag editor", "edit id3 tags", "change mp3 artist", "mp3 metadata editor", "fix mp3 title"],
+    description:
+      "An ID3 tag is a block sitting in front of the first audio frame, so editing it touches no audio at all. The file keeps its exact bitrate and waveform, and the edit finishes instantly even on a two-hour DJ set." +
+      "Tags are rewritten as ID3v2.4 with UTF-8 text, which is the only version where UTF-8 is legal. Older v2.3 files store Chinese as UTF-16 and often come out as mojibake when retagged by naive tools; reading here handles v2.2, v2.3 and v2.4, plus the 128-byte v1 block at the end." +
+      "Writing clears the old tag and the old v1 trailer rather than stacking a second header, because players disagree about which of two tags wins. A kilobyte of padding is added so a later edit can grow in place.",
+    howToUse: [
+      { heading: "Drop an MP3", text: "Existing tags are read." },
+      { heading: "Edit the fields", text: "Empty removes a field." },
+      { heading: "Review the size", text: "Audio bytes unchanged." },
+      { heading: "Download", text: "New file with the tag." },
+    ],
+    useCases: [
+      { title: "Fix mojibake titles", text: "Chinese shown as garbage." },
+      { title: "Batch-prep a release", text: "Consistent artist and album." },
+      { title: "Strip bad tags", text: "Start from a clean file." },
+    ],
+    faq: [
+      { q: "Does this re-encode the audio?", a: "No. Only the tag block before the first frame is rewritten." },
+      { q: "Will Chinese survive?", a: "Yes. Output is UTF-8 in a v2.4 tag, which every current player reads." },
+      { q: "Can it add cover art?", a: "Reading counts existing pictures; writing them is not supported yet." },
+      { q: "Why did the file grow?", a: "A fresh tag plus 1 KB of padding is added so future edits fit in place." },
+      { q: "Is my file uploaded?", a: "No, it is read and rewritten on this device." },
+    ],
+    relatedTools: ["audio-studio", "audio-reverser", "stereo-to-mono"],
+  },
   // ---- B6 batch 27: bookmark editor ----
   "pdf-bookmark-editor": {
     title: "PDF Bookmark Editor",

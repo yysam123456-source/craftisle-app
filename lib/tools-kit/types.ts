@@ -60,6 +60,11 @@ export const MAX_BYTES = {
   image: 30 * 1024 * 1024,
   /** Plain text pasted or dropped into a textarea. */
   text: 10 * 1024 * 1024,
+  /**
+   * Audio inputs. Web Audio decodes to float32 stereo in memory, i.e. ~10 MB per
+   * minute at 44.1 kHz, so 150 MB of MP3 is already close to a gigabyte decoded.
+   */
+  audio: 150 * 1024 * 1024,
 } as const;
 
 /** Build a successful outcome. */

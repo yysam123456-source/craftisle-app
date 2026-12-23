@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 28: signal generators, channel surgery, id3 ----
+  "white-noise-generator": () => import("@/components/tools/WhiteNoiseGeneratorTool"),
+  "audio-test-signal-generator": () => import("@/components/tools/AudioTestSignalGeneratorTool"),
+  "stereo-to-mono": () => import("@/components/tools/StereoToMonoTool"),
+  "audio-reverser": () => import("@/components/tools/AudioReverserTool"),
+  "stereo-channel-splitter": () => import("@/components/tools/StereoChannelSplitterTool"),
+  "mp3-tag-editor": () => import("@/components/tools/Mp3TagEditorTool"),
   // ---- B6 batch 27: bookmark editor ----
   "pdf-bookmark-editor": () => import("@/components/tools/PdfBookmarkEditorTool"),
   // ---- gap fill 26: pdf-merge, svg-to-png (dangling related refs) ----
