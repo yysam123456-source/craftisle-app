@@ -2434,6 +2434,131 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B3 batch 59: abc and musicxml to image and pdf ----
+  "abc-notation-to-image-converter": {
+    title: "ABC to Image",
+    desc: "Tune text, engraved.",
+    icon: "🎼",
+    category: CATEGORIES.converter,
+    seoTitle: "ABC Notation to Image Converter — Engrave a Tune as PNG or SVG",
+    seoDesc: "Paste ABC notation and get real engraved staves: clef, key, time signature, stems and beams, then export a 2× PNG or a scalable SVG file, all offline.",
+    seoKeywords: ["abc notation to image", "abc to png", "engrave abc", "folk tune sheet", "abc svg"],
+    description:
+      "ABC notation is how folk musicians have written tunes down since the eighties: a few header lines and a body of letters where case and commas carry the octave. It is perfect for typing and useless on a session handout. " +
+      "Paste a tune and the page engraves it with VexFlow, the library behind several browser-based notation editors. That means real noteheads, stems, beams, accidentals, the key signature from K: and the time signature from M: rather than a row of glyphs. " +
+      "The export is a PNG at twice the display resolution for a chat message, or an SVG whose notes stay sharp at any size for print. Nothing leaves the browser: the tune and the engraving both stay in the tab. ",
+    howToUse: [
+      { heading: "Paste the ABC", text: "X:, T:, M:, L:, K: then the body." },
+      { heading: "Press Engrave", text: "Layout redraws on blur." },
+      { heading: "Tune the layout", text: "Measures per line and width." },
+      { heading: "Download", text: "PNG for sharing, SVG for print." },
+    ],
+    useCases: [
+      { title: "Session handouts", text: "A tune as a clean A4 image." },
+      { title: "Songbooks", text: "SVG that stays sharp in print." },
+      { title: "Teaching", text: "Show what a mode change does." },
+    ],
+    faq: [
+      { q: "Which ABC features work?", a: "Notes, rests, accidentals, octave marks, length modifiers, bars, M:, L:, K: and clef hints." },
+      { q: "What is not supported?", a: "One voice only; chords, tuplets, lyrics and slurs are skipped and listed as warnings." },
+      { q: "Does it upload my tune?", a: "No, parsing and engraving run in the page." },
+      { q: "Why 2× PNG?", a: "So the staves stay crisp on high-density displays." },
+    ],
+    relatedTools: ["abc-notation-to-pdf-converter", "musicxml-to-image-converter", "bpm-detector"],
+  },
+  "abc-notation-to-pdf-converter": {
+    title: "ABC to PDF",
+    desc: "Tune text, on paper.",
+    icon: "📜",
+    category: CATEGORIES.converter,
+    seoTitle: "ABC Notation to PDF Converter — Turn an ABC Tune into a Printable Score",
+    seoDesc: "Convert ABC notation into a PDF score engraved with VexFlow, its page trimmed to the music and the title set in the metadata, ready to print or email.",
+    seoKeywords: ["abc to pdf", "abc notation pdf", "print abc tune", "sheet music pdf", "engrave abc pdf"],
+    description:
+      "A PDF is what a printer, a choir folder and an email attachment all understand. Typing a tune in ABC is quick; turning it into that PDF usually means installing a notation program and learning its dialogs. " +
+      "This page engraves the tune in the browser and wraps the result in a PDF page trimmed to the music, so there is no empty margin and no second page holding one stray bar. Title and composer from the T: and C: fields go into the document properties as well, which keeps a folder of exports sortable. " +
+      "The engraving is a 2× raster inside the page, which keeps the file small and renders identically everywhere. Take the PNG or SVG export instead when the score has to stay vector-sharp at poster size. ",
+    howToUse: [
+      { heading: "Paste the ABC", text: "Headers first, then the body." },
+      { heading: "Engrave", text: "Check bars and beaming." },
+      { heading: "Set the width", text: "Wider pages mean fewer line breaks." },
+      { heading: "Download the PDF", text: "Trimmed to the music." },
+    ],
+    useCases: [
+      { title: "Print a handout", text: "One page per tune." },
+      { title: "Email a score", text: "Small file, opens anywhere." },
+      { title: "Archive a set list", text: "Title in the PDF metadata." },
+    ],
+    faq: [
+      { q: "Is the page A4?", a: "It is trimmed to the engraved music, so long tunes get a longer page instead of a second one." },
+      { q: "Is the text selectable?", a: "No, the score is rasterised inside the PDF." },
+      { q: "Can I get vectors?", a: "Use the SVG export from the image version of this tool." },
+      { q: "Are chords engraved?", a: "No, melody lines only." },
+    ],
+    relatedTools: ["abc-notation-to-image-converter", "musicxml-to-pdf-converter", "pdf-merge"],
+  },
+  "musicxml-to-image-converter": {
+    title: "MusicXML to Image",
+    desc: "Score files, rendered.",
+    icon: "🎵",
+    category: CATEGORIES.converter,
+    seoTitle: "MusicXML to Image Converter — Render a Score File as PNG or SVG",
+    seoDesc: "Load a MusicXML score and engrave its first part as a PNG or SVG: pitches, accidentals, durations, rests, key and time signature, all inside the browser.",
+    seoKeywords: ["musicxml to image", "musicxml to png", "render musicxml", "score to picture", "musicxml svg"],
+    description:
+      "MusicXML is the interchange format every notation program exports, and it is verbose XML: divisions, attributes, measures, note elements with step, alter and octave. Useful for software, unreadable for a person who just wants to see the tune. " +
+      "Drop a .musicxml and the first part is engraved with VexFlow: pitches, accidentals from alter, durations from the divisions value, rests, plus the key and time signature from the attributes block. The header reports the measure count, total beats and the detected clef, which is the quickest way to spot a file that parsed oddly. " +
+      "Export a 2× PNG for a chat or a document, or the SVG when the image has to scale. Files up to 8 MB open, and everything is parsed locally. ",
+    howToUse: [
+      { heading: "Drop the file", text: "score-partwise MusicXML." },
+      { heading: "Read the header", text: "Measures, beats, clef." },
+      { heading: "Adjust the layout", text: "Measures per line, width." },
+      { heading: "Download the image", text: "PNG or SVG." },
+    ],
+    useCases: [
+      { title: "Preview an export", text: "See what a notation app wrote." },
+      { title: "Share a snippet", text: "An image instead of XML." },
+      { title: "Check a conversion", text: "Compare before and after." },
+    ],
+    faq: [
+      { q: "Which part is rendered?", a: "The first one; a warning appears when the file has more." },
+      { q: "Are chords handled?", a: "Chord notes are merged into a single line, which suits a lead sheet." },
+      { q: "What about lyrics and slurs?", a: "They are not engraved." },
+      { q: "Is there a size limit?", a: "8 MB per file, far above normal scores." },
+    ],
+    relatedTools: ["musicxml-to-pdf-converter", "abc-notation-to-image-converter", "image-convert"],
+  },
+  "musicxml-to-pdf-converter": {
+    title: "MusicXML to PDF",
+    desc: "Score files, printed.",
+    icon: "🎶",
+    category: CATEGORIES.converter,
+    seoTitle: "MusicXML to PDF Converter — Print a MusicXML Score as a Trimmed PDF",
+    seoDesc: "Turn a MusicXML file into a PDF score in the browser: the first part engraved with VexFlow, the page trimmed to the music and the title kept in the metadata.",
+    seoKeywords: ["musicxml to pdf", "musicxml print", "score pdf", "convert musicxml", "sheet pdf"],
+    description:
+      "Sending MusicXML to someone without a notation program is sending them a file they cannot open. A PDF ends that argument, and it is what a printer, a rehearsal folder and a publisher all expect. " +
+      "The page reads the first part, engraves it with VexFlow and places the result on a page trimmed to the music so there is no white space to trim afterwards. The movement title and composer from the file end up as the PDF title and author, which matters once you have a folder of exports to sort. " +
+      "Everything happens locally: the XML is parsed in the tab and the PDF is assembled with pdf-lib. Take the SVG export when the score has to stay vector-sharp at a larger size. ",
+    howToUse: [
+      { heading: "Load the MusicXML", text: "Drop it or paste the XML." },
+      { heading: "Engrave", text: "Check the first system." },
+      { heading: "Set width and bars", text: "Fewer bars per line for dense music." },
+      { heading: "Download the PDF", text: "Trimmed, titled, ready to print." },
+    ],
+    useCases: [
+      { title: "Print a rehearsal copy", text: "No notation app needed." },
+      { title: "Deliver to a publisher", text: "A format everyone opens." },
+      { title: "Archive parts", text: "Metadata keeps the folder tidy." },
+    ],
+    faq: [
+      { q: "Is the score vector?", a: "No, it is a 2× raster on a trimmed page; use the SVG export for vectors." },
+      { q: "Can I choose the part?", a: "Only the first part is engraved, with a warning when there are more." },
+      { q: "Are page breaks supported?", a: "The page grows with the music instead of breaking." },
+      { q: "Does it upload anything?", a: "No, parsing and PDF assembly are local." },
+    ],
+    relatedTools: ["musicxml-to-image-converter", "abc-notation-to-pdf-converter", "pdf-merge"],
+  },
   // ---- B3 batch 58: image to excel, lut preview, textgrid editor ----
   "image-to-excel-converter": {
     title: "Image to Excel",

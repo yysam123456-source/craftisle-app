@@ -414,6 +414,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B3 batch 59: abc and musicxml to image and pdf ----
+  "abc-notation-to-image-converter": () => import("@/components/tools/AbcNotationToImageConverterTool"),
+  "abc-notation-to-pdf-converter": () => import("@/components/tools/AbcNotationToPdfConverterTool"),
+  "musicxml-to-image-converter": () => import("@/components/tools/MusicxmlToImageConverterTool"),
+  "musicxml-to-pdf-converter": () => import("@/components/tools/MusicxmlToPdfConverterTool"),
   // ---- B3 batch 58: image to excel, lut preview, textgrid editor ----
   "image-to-excel-converter": () => import("@/components/tools/ImageToExcelConverterTool"),
   "lut-preview": () => import("@/components/tools/LutPreviewTool"),
