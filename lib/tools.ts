@@ -2434,6 +2434,162 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 54: ofx to excel, excel to ofx, depth of field, online protractor, image histogram ----
+  "ofx-to-excel": {
+    title: "OFX to Excel",
+    desc: "Statement to a spreadsheet.",
+    icon: "📑",
+    category: CATEGORIES.converter,
+    seoTitle: "OFX to Excel — Convert a Bank OFX or QFX Export into a Spreadsheet",
+    seoDesc: "Drop an OFX or QFX statement and get an .xlsx workbook with the account header, every transaction row and the parsed dates, without uploading anything.",
+    seoKeywords: ["ofx to excel", "qfx to xlsx", "bank statement to spreadsheet", "ofx converter", "accounting import"],
+    description:
+      "Accounting tools import OFX, but the reconciliation work usually happens in a spreadsheet. Moving the transactions across by hand is where a sign error or a dropped row gets introduced. " +
+      "Drop the file and the parser reads the statement: bank and account identifiers, the currency, the balance if present, and each transaction with its date, amount, type, name, memo and fit id. Amounts keep their sign, so a debit stays negative. " +
+      "The workbook is written in the browser with one sheet. It opens directly in Excel, Numbers, LibreOffice and online suites, and the transaction count plus the net total are shown before you download so a wrong file is obvious immediately. ",
+    howToUse: [
+      { heading: "Drop the file", text: "OFX or QFX from internet banking." },
+      { heading: "Parse", text: "The account header and rows appear." },
+      { heading: "Check the net", text: "Count and total are shown." },
+      { heading: "Download the .xlsx", text: "One row per transaction." },
+    ],
+    useCases: [
+      { title: "Bookkeeping", text: "Get bank rows into a sheet." },
+      { title: "Reconciliation", text: "Match statements to the ledger." },
+      { title: "Audit prep", text: "A plain workbook to hand over." },
+    ],
+    faq: [
+      { q: "Which OFX versions?", a: "The SGML and XML variants both parse; the file must contain an OFX header or an OFX root." },
+      { q: "Are split transactions handled?", a: "Each OFX transaction becomes one row." },
+      { q: "Is the file uploaded?", a: "No, parsing happens in the page." },
+      { q: "Can I get CSV instead?", a: "Use the OFX to CSV tool." },
+    ],
+    relatedTools: ["ofx-to-csv-converter", "csv-to-ofx-converter", "excel-to-ofx-converter"],
+  },
+  "excel-to-ofx-converter": {
+    title: "Excel to OFX",
+    desc: "Spreadsheet to a bank statement.",
+    icon: "🏦",
+    category: CATEGORIES.converter,
+    seoTitle: "Excel to OFX Converter — Build an OFX 1.0.2 Statement from Spreadsheet Rows",
+    seoDesc: "Read the first worksheet of an .xlsx workbook, map its date and amount columns, and write an OFX 1.0.2 statement that the bank accepts for manual import.",
+    seoKeywords: ["excel to ofx", "xlsx to qfx", "ofx generator", "bank import file", "statement conversion"],
+    description:
+      "Some banks accept a manual statement import and nothing else. If the transactions live in a spreadsheet, the missing piece is a correctly formed OFX file with a sign convention the importer recognises. " +
+      "Drop the workbook and the first sheet is read. Columns are matched by header name, with date and amount required and description and memo optional; amounts may carry a currency symbol, thousands separators or parentheses for debits. " +
+      "The OFX is generated with the account number and currency you supply, one statement transaction per row and a fit id derived from the date and row number. A preview of the file is shown before download, because a bank rejection is easier to diagnose from the text than from a message. ",
+    howToUse: [
+      { heading: "Drop the .xlsx", text: "The first sheet is used." },
+      { heading: "Check the header", text: "Date and amount columns by name." },
+      { heading: "Fill in the account", text: "Number and currency code." },
+      { heading: "Generate and download", text: "OFX 1.0.2, ready to import." },
+    ],
+    useCases: [
+      { title: "Banks that need OFX", text: "Manual import only." },
+      { title: "Bulk entry", text: "Prepared rows become a statement." },
+      { title: "Bookkeeping exports", text: "Move data into a bank format." },
+    ],
+    faq: [
+      { q: "Which columns are required?", a: "Date and amount; description and memo are optional." },
+      { q: "Are debits negative?", a: "Yes, a minus sign or parentheses both read as a debit." },
+      { q: "Can I choose the sheet?", a: "The first sheet is used, so put the data there." },
+      { q: "Does it validate against a bank?", a: "No, it writes standard OFX 1.0.2; each bank has quirks." },
+    ],
+    relatedTools: ["csv-to-ofx-converter", "ofx-to-excel", "ofx-to-csv-converter"],
+  },
+  "depth-of-field-simulator": {
+    title: "Depth of Field",
+    desc: "Near, far and hyperfocal.",
+    icon: "🎯",
+    category: CATEGORIES.utility,
+    seoTitle: "Depth of Field Calculator — Near and Far Limits, Hyperfocal Distance",
+    seoDesc: "Enter focal length, aperture, focus distance and a circle of confusion to get the near and far limits, the total depth, the hyperfocal distance and the split.",
+    seoKeywords: ["depth of field calculator", "hyperfocal distance", "dof", "circle of confusion", "focus zone"],
+    description:
+      "Depth of field is the range that looks sharp enough, and what counts as sharp enough depends on how the image will be viewed. That last part is the circle of confusion, and it is why two calculators disagree. " +
+      "Enter the focal length, f-number, focus distance, and pick a circle of confusion for the sensor. The page returns the near and far limits in metres, the total depth, the hyperfocal distance and the magnification at that focus distance. " +
+      "It also states how the depth splits around the focus point, which is usually about a third in front and two thirds behind — useful when a landscape needs both a foreground rock and a ridge, and the focus ring should sit past the middle distance rather than on it. ",
+    howToUse: [
+      { heading: "Enter the lens", text: "Focal length and f-number." },
+      { heading: "Set the focus distance", text: "In metres." },
+      { heading: "Pick the sensor", text: "Which sets the circle of confusion." },
+      { heading: "Read the split", text: "Focus between the two thirds." },
+    ],
+    useCases: [
+      { title: "Landscape", text: "Find the hyperfocal focus point." },
+      { title: "Portraits", text: "See how thin f/1.4 really is." },
+      { title: "Macro", text: "Why depth collapses at close range." },
+    ],
+    faq: [
+      { q: "Why do two calculators differ?", a: "Different circles of confusion for the same sensor." },
+      { q: "What is hyperfocal?", a: "The focus distance beyond which the far limit is infinity." },
+      { q: "Does it model diffraction?", a: "No, only geometry." },
+      { q: "Is the near limit exact?", a: "It is the thin-lens approximation; close focus differs slightly in practice." },
+    ],
+    relatedTools: ["focal-length-simulator", "exposure-triangle-practice", "photo-contact-sheet-generator"],
+  },
+  "online-protractor": {
+    title: "Online Protractor",
+    desc: "Click three points, read the angle.",
+    icon: "📐",
+    category: CATEGORIES.utility,
+    seoTitle: "Online Protractor — Measure an Angle from Three Points on Screen",
+    seoDesc: "Click a vertex and two arms on a grid to read the angle to two decimals, its classification as acute, right, obtuse or straight, and the supplementary angle.",
+    seoKeywords: ["online protractor", "measure angle", "angle finder", "screen protractor", "geometry tool"],
+    description:
+      "A plastic protractor needs the paper to sit still. Measuring an angle you can see on screen — a photo, a drawing, a joint in a frame — is easier with three clicks. " +
+      "Click the vertex first, then a point on each arm. The angle is computed from the two vectors with the arccosine of the normalised dot product, printed to two decimals, classified as acute, right, obtuse or straight, and paired with its supplement. " +
+      "Further clicks move the second arm and keep the vertex, which is how a sequence of angles around one corner is measured. The grid is 40 units square, so a click in the middle of a cell is reproducible by hand if the same reference is measured again later. ",
+    howToUse: [
+      { heading: "Click the vertex", text: "The corner of the angle." },
+      { heading: "Click arm one", text: "Any point along the first side." },
+      { heading: "Click arm two", text: "Any point along the second." },
+      { heading: "Re-click to remeasure", text: "The vertex stays put." },
+    ],
+    useCases: [
+      { title: "Photo measurement", text: "Angle of a roof or a shadow." },
+      { title: "Drafting check", text: "Confirm a join is square." },
+      { title: "Homework", text: "Measure a printed diagram." },
+    ],
+    faq: [
+      { q: "Is the angle rounded?", a: "It is shown to two decimals, computed in full precision." },
+      { q: "Can I measure reflex angles?", a: "The tool returns the interior angle, so up to 180 degrees." },
+      { q: "Does it snap to the grid?", a: "Coordinates are rounded to whole units; grid corners are exact." },
+      { q: "Is the canvas saved?", a: "No, the points are only in the page." },
+    ],
+    relatedTools: ["protractor-printable", "triangle-calculator", "slope-calculator"],
+  },
+  "image-histogram": {
+    title: "Image Histogram",
+    desc: "Tonal spread and clipping.",
+    icon: "📊",
+    category: CATEGORIES.image,
+    seoTitle: "Image Histogram — 256-Bin Channel Curves, Clipping and Mean Luminance",
+    seoDesc: "Drop a photo to see its red, green, blue and luminance histograms, the share of clipped highlights and crushed shadows, and whether the tones sit in range.",
+    seoKeywords: ["image histogram", "clipping check", "exposure check", "rgb histogram", "photo analysis"],
+    description:
+      "A histogram does not say whether a photograph is good, but it says whether the tones survived the exposure: where they pile up, and whether either end has been flattened. " +
+      "Drop an image and the page samples it at up to 800 pixels on the long edge, counts each channel into 256 bins and plots the four curves together. Luminance uses the Rec. 709 weights, which match how the eye distributes brightness across the primaries. " +
+      "Two clipping figures come with it: the share of pixels at or above 250 in every channel, and the share at or below four. A couple of percent at the highlight end is normal for specular detail; ten percent means white detail is gone and no slider brings it back. ",
+    howToUse: [
+      { heading: "Drop an image", text: "JPEG, PNG, WebP, HEIC where supported." },
+      { heading: "Compute", text: "The curves and the numbers appear." },
+      { heading: "Check the ends", text: "Look at both clipping shares." },
+      { heading: "Read the verdict", text: "A sentence says whether the tones are in range." },
+    ],
+    useCases: [
+      { title: "Exposure review", text: "Before editing, after capture." },
+      { title: "Scan quality", text: "Check a flatbed capture is not clipped." },
+      { title: "Batch sanity", text: "Spot a badly exposed frame." },
+    ],
+    faq: [
+      { q: "Does it upload the photo?", a: "No, the pixels are counted in the page." },
+      { q: "Why sample at 800 pixels?", a: "The shape is identical and the page stays responsive." },
+      { q: "Are the curves normalised?", a: "Each is scaled to its own peak so the shape is visible." },
+      { q: "Does it handle CMYK?", a: "No, the browser decodes to RGB first." },
+    ],
+    relatedTools: ["lut-preview", "photo-contact-sheet-generator", "image-color-extractor"],
+  },
   // ---- B10 batch 53: radio timecode, payout reconciliation, debt to income, csv to sqlite, exposure triangle, focal length ----
   "radio-timecode": {
     title: "Radio Timecode",

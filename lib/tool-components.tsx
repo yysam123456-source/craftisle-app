@@ -414,6 +414,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 54: ofx to excel, excel to ofx, depth of field, online protractor, image histogram ----
+  "ofx-to-excel": () => import("@/components/tools/OfxToExcelTool"),
+  "excel-to-ofx-converter": () => import("@/components/tools/ExcelToOfxTool"),
+  "depth-of-field-simulator": () => import("@/components/tools/DepthOfFieldTool"),
+  "online-protractor": () => import("@/components/tools/OnlineProtractorTool"),
+  "image-histogram": () => import("@/components/tools/ImageHistogramTool"),
   // ---- B10 batch 53: radio timecode, payout reconciliation, debt to income, csv to sqlite, exposure triangle, focal length ----
   "radio-timecode": () => import("@/components/tools/RadioTimecodeTool"),
   "stripe-payout-reconciliation": () => import("@/components/tools/StripePayoutReconciliationTool"),
