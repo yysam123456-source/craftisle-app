@@ -414,6 +414,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B9 batch 41: sqlite to sql, provisioning profile, ipa metadata ----
+  "sqlite-to-sql": () => import("@/components/tools/SqliteToSqlTool"),
+  "ios-provisioning-profile-viewer": () => import("@/components/tools/IosProvisioningProfileViewerTool"),
+  "ipa-metadata-viewer": () => import("@/components/tools/IpaMetadataViewerTool"),
   // ---- B9 batch 40: r8 retrace, timing diagram, apk manifest, apk permission diff ----
   "android-r8-retrace": () => import("@/components/tools/AndroidR8RetraceTool"),
   "timing-diagram-editor": () => import("@/components/tools/TimingDiagramTool"),

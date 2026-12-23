@@ -2434,6 +2434,103 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 41: sqlite to sql, provisioning profile, ipa metadata ----
+  "sqlite-to-sql": {
+    title: "SQLite to SQL",
+    desc: "Database file to .sql dump.",
+    icon: "🗄️",
+    category: CATEGORIES.converter,
+    seoTitle: "SQLite to SQL — Dump a .db File to CREATE and INSERT Statements in the Browser",
+    seoDesc: "Drop a .db or .sqlite file and get a runnable dump: the CREATE statements from sqlite_master, INSERTs with real value types, views, indexes, no engine.",
+    seoKeywords: ["sqlite to sql", "sqlite dump", "sqlite to insert", "convert db to sql", "sqlite browser"],
+    description:
+      "A .db file is a single binary document with no readable schema, so recovering the data normally means a sqlite3 CLI or a desktop browser. That is heavy for the usual reason people open one: they want to see what is in it, or move it somewhere else. " +
+      "Drop the file and this page reads the format directly — header, page size, the sqlite_master table, then every ordinary table's b-tree pages. It writes back a .sql file that starts with a transaction, contains the original CREATE statements, then batches of INSERTs with values typed correctly: integers and reals as numbers, text quoted with the inner quotes doubled, blobs as X'...', NULL as NULL. " +
+      "Large values are rebuilt from overflow pages rather than truncated, which is what a naive reader gets wrong on any row holding a long text or blob. Views and indexes are emitted after the data, so the file replays cleanly; a virtual table is skipped with a comment, because its rows come from an extension that a plain database cannot reproduce. ",
+    howToUse: [
+      { heading: "Drop the database", text: ".db, .sqlite, .sqlite3 or .db3, up to 50 MB." },
+      { heading: "Read the summary", text: "Tables, views, indexes, row counts, page size." },
+      { heading: "Check the preview", text: "The first 20 KB of the dump, inline." },
+      { heading: "Download the .sql", text: "Load it with sqlite3 new.db < dump.sql." },
+    ],
+    useCases: [
+      { title: "Moving a mobile app database", text: "Take the rows out without shipping an engine." },
+      { title: "Inspecting a backup", text: "Read the schema before restoring anything." },
+      { title: "Reproducing a bug report", text: "Attach a small dump instead of a binary file." },
+    ],
+    faq: [
+      { q: "Is the file uploaded?", a: "No. The pages are read in the browser, which is the point for a local app database." },
+      { q: "What about WAL mode?", a: "Data still in a -wal sidecar file is not in the main file; checkpoint it first." },
+      { q: "Are indexes and triggers kept?", a: "Indexes and views are emitted; triggers are not, since they rarely matter for a copy." },
+      { q: "Why is a table missing?", a: "Virtual tables are skipped, and tables whose rows live in overflow or a corrupted page are reported." },
+      { q: "Does it handle UTF-16 databases?", a: "Yes, the header encoding decides how text is decoded." },
+    ],
+    relatedTools: ["csv-to-sql-insert", "json-to-csv", "yaml-to-json"],
+  },
+  "ios-provisioning-profile-viewer": {
+    title: "Provisioning Profile",
+    desc: "App ID, expiry, entitlements.",
+    icon: "📱",
+    category: CATEGORIES.dev,
+    seoTitle: "iOS Provisioning Profile Viewer — App ID, Team, Expiry and Entitlements",
+    seoDesc: "Drop a .mobileprovision to read its App ID, team, expiry, device count, certificates and entitlements — everything behind a failed install, in the page.",
+    seoKeywords: ["mobileprovision viewer", "provisioning profile", "ios app id", "provisioning profile expires", "entitlements"],
+    description:
+      "A .mobileprovision looks like an opaque blob because it is a CMS signature wrapper, but the useful part inside is a plain XML plist: App ID, team, expiry, the device list and the entitlements the build is allowed to claim. Xcode hides it, and double-clicking only offers to install it. " +
+      "Drop the file and the page extracts that plist and prints the fields that decide whether a build installs: the application identifier, the team, when it expires (and how many days are left), whether devices are limited and how many, how many signing certificates it carries, and every entitlement as a key/value row. " +
+      "It also names the distribution type from those facts rather than guessing from the file name: no device list with get-task-allow is development, a device list without it is Ad Hoc, ProvisionsAllDevices is enterprise, and neither is App Store. ",
+    howToUse: [
+      { heading: "Drop the profile", text: ".mobileprovision from your developer account." },
+      { heading: "Read the status line", text: "Expired, expiring soon, or valid." },
+      { heading: "Check the App ID", text: "Wildcard or explicit, and which team owns it." },
+      { heading: "Scan the entitlements", text: "Push, keychain groups, associated domains." },
+    ],
+    useCases: [
+      { title: "Diagnosing an install failure", text: "An expired profile or a mismatched App ID explains most of them." },
+      { title: "Auditing what a profile grants", text: "Entitlements are visible without opening Xcode." },
+      { title: "Planning a renewal", text: "See the expiry date before the build stops working." },
+    ],
+    faq: [
+      { q: "Is the profile uploaded?", a: "No, and no keychain access is involved — the plist is read from the bytes you drop." },
+      { q: "Can it verify the signature?", a: "No. It reads the plist inside the envelope; the CMS signature is not checked." },
+      { q: "Why does it say there is no plist?", a: "Some exports are binary or stripped; re-export with security cms -D and drop that file." },
+      { q: "Does it show the private key?", a: "Never — a profile contains certificates, not private keys." },
+      { q: "What does get-task-allow mean?", a: "The build may be debugged; it is a development entitlement, not for the store." },
+    ],
+    relatedTools: ["ipa-metadata-viewer", "apk-manifest-viewer", "json-formatter"],
+  },
+  "ipa-metadata-viewer": {
+    title: "IPA Metadata",
+    desc: "Bundle, version, signing notes.",
+    icon: "🍏",
+    category: CATEGORIES.dev,
+    seoTitle: "IPA Metadata Viewer — Read Info.plist, Frameworks and Embedded Profile",
+    seoDesc: "Drop an .ipa to read the bundle id, version, minimum iOS version, device families and frameworks, and to check the embedded profile against the bundle id.",
+    seoKeywords: ["ipa viewer", "ipa metadata", "info.plist viewer", "ipa bundle id", "ipa provisioning"],
+    description:
+      "An .ipa is a zip, and the facts people need from it live in two places: Payload/App.app/Info.plist for identity and version, and the embedded provisioning profile for whether it will install on a given device. Unzipping by hand means finding the binary plist and a CMS blob, which is where most people stop. " +
+      "Drop the file and the page reads both: bundle identifier, display name, version and build, minimum iOS, device families, platform, executable name, the framework and dylib list, and how many entries the archive holds. The Info.plist is read in either dialect, so a shipping app's binary plist is handled the same as an XML one. " +
+      "Then it checks the things that actually block an install: a profile that has expired or is about to, a profile whose App ID does not match the bundle (wildcards included), get-task-allow on something meant for distribution, and a profile tied to a device list. A package with no embedded profile is called out as an App Store or re-signed build. ",
+    howToUse: [
+      { heading: "Drop the .ipa", text: "Any build from Xcode or a CI artefact." },
+      { heading: "Read the identity block", text: "Bundle id, version, build, minimum iOS." },
+      { heading: "Read the notes", text: "Expiry, App ID match, debug entitlement." },
+      { heading: "Check the frameworks", text: "What was bundled, and any embedded dylib." },
+    ],
+    useCases: [
+      { title: "Checking a TestFlight build", text: "Confirm the version and the minimum iOS." },
+      { title: "Explaining an install failure", text: "App ID mismatch or an expired profile." },
+      { title: "Auditing a third-party ipa", text: "See frameworks and entitlements without a device." },
+    ],
+    faq: [
+      { q: "Is the ipa uploaded?", a: "No, the archive is read in the page." },
+      { q: "Does it verify code signing?", a: "No. It reads the plist and the profile, not the signature blobs." },
+      { q: "Why is the profile missing?", a: "App Store builds often strip it; a re-signed build may too." },
+      { q: "Can it read binary Info.plist?", a: "Yes, bplist00 is decoded directly." },
+      { q: "Does it work on a .app folder?", a: "No, it expects an .ipa zip; zip the Payload folder first." },
+    ],
+    relatedTools: ["ios-provisioning-profile-viewer", "apk-manifest-viewer", "binary-file-comparison"],
+  },
   // ---- B9 batch 40: r8 retrace, timing diagram, apk manifest, apk permission diff ----
   "android-r8-retrace": {
     title: "R8 Retrace",
