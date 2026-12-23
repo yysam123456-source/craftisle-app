@@ -2434,6 +2434,162 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 47: amortization, auto loan, irr, npv, hourly to salary ----
+  "loan-amortization-calculator": {
+    title: "Amortization",
+    desc: "Monthly payment and full schedule.",
+    icon: "🏠",
+    category: CATEGORIES.utility,
+    seoTitle: "Loan Amortization Calculator — Monthly Payment and Full Schedule",
+    seoDesc: "Enter a loan amount, rate and term for the monthly payment, total interest and a month-by-month schedule with the balance after each payment, exportable as CSV.",
+    seoKeywords: ["loan amortization calculator", "mortgage payment calculator", "amortization schedule", "monthly payment", "total interest"],
+    description:
+      "A payment figure on its own hides the interesting part: how much of it is interest in year one, and when the balance finally starts to fall faster. An amortisation schedule shows both, row by row. " +
+      "Enter the amount, the annual rate and the term in years. The page computes the equal payment, then builds the schedule from that same payment, so the last row lands on zero instead of drifting by rounding. The final row absorbs the odd cents, which is what a real lender does. " +
+      "Totals come with the schedule: interest paid, total repaid, and interest as a share of principal. A zero rate is handled as an even split rather than dividing by zero, which is what a family loan or an interest-free promotion needs. ",
+    howToUse: [
+      { heading: "Enter the loan", text: "Amount, annual rate, term in years; 1.5 means 18 months." },
+      { heading: "Read the summary", text: "Payment, interest total, interest as a share of principal." },
+      { heading: "Scroll the schedule", text: "Interest falls and principal rises as the balance drops." },
+      { heading: "Export CSV", text: "The whole schedule, for a spreadsheet or a comparison." },
+    ],
+    useCases: [
+      { title: "Mortgage comparison", text: "Same amount, different rates and terms." },
+      { title: "Early repayment planning", text: "See how much interest sits in the first years." },
+      { title: "Client handouts", text: "A schedule the buyer can read without a spreadsheet." },
+    ],
+    faq: [
+      { q: "Is this equal payment or equal principal?", a: "Equal payment (annuity); the interest column shows the split each month." },
+      { q: "What about fees and insurance?", a: "Not included; add them to the rate or the amount to approximate." },
+      { q: "Why does the last payment differ?", a: "It absorbs rounding so the balance ends at exactly zero." },
+      { q: "Is my data private?", a: "Yes, everything is computed in the page." },
+    ],
+    relatedTools: ["auto-loan-calculator", "npv-calculator", "irr-calculator"],
+  },
+  "auto-loan-calculator": {
+    title: "Auto Loan",
+    desc: "Car payment after trade-in and tax.",
+    icon: "🚗",
+    category: CATEGORIES.utility,
+    seoTitle: "Auto Loan Calculator — Car Payment with Trade-In, Down Payment and Tax",
+    seoDesc: "Work out a car payment from price, trade-in, down payment, tax rate and term, and see what is really financed, the tax bill and the interest before signing.",
+    seoKeywords: ["auto loan calculator", "car payment calculator", "trade in value", "car finance calculator", "dealer payment"],
+    description:
+      "Dealers quote a monthly figure that quietly folds in tax, the trade-in and a longer term. Working backwards from that number is hard; working forwards from the price is not. " +
+      "Enter the price, the trade-in credit, the cash down, the tax rate and the term. The page taxes price minus trade-in, subtracts the down payment, and finances the rest, then reports the payment, the tax, the drive-away total and the interest you will pay over the term. " +
+      "The result also shows what share of the price you are covering up front, because a payment that looks low usually means a small down payment rather than a good deal. Zero-rate promotions run through the same schedule without special cases. ",
+    howToUse: [
+      { heading: "Enter the price and trade-in", text: "The trade-in reduces the taxable amount." },
+      { heading: "Add cash down and tax", text: "Tax rate as a percentage of price minus trade-in." },
+      { heading: "Set rate and term", text: "Term in months, 6 to 120." },
+      { heading: "Compare", text: "Change the term and watch the interest total move." },
+    ],
+    useCases: [
+      { title: "Dealer quote check", text: "Reconstruct the payment from the numbers that matter." },
+      { title: "Trade-in decision", text: "See how much a higher trade-in actually saves per month." },
+      { title: "Budget planning", text: "Find the term that keeps the payment inside a limit." },
+    ],
+    faq: [
+      { q: "Does it include insurance or registration?", a: "No; add those to the price to approximate the financed amount." },
+      { q: "Is tax charged on the trade-in?", a: "No, the taxable base is price minus trade-in." },
+      { q: "What if the down payment covers everything?", a: "The page says no loan is needed and shows the drive-away total." },
+      { q: "Is anything uploaded?", a: "No, it all runs locally." },
+    ],
+    relatedTools: ["loan-amortization-calculator", "hourly-to-salary-calculator", "npv-calculator"],
+  },
+  "irr-calculator": {
+    title: "IRR Calculator",
+    desc: "Return rate from cash flows.",
+    icon: "📈",
+    category: CATEGORIES.utility,
+    seoTitle: "IRR Calculator — Internal Rate of Return from a Cash Flow Series",
+    seoDesc: "Paste a cash flow series, one number per line, to get the internal rate of return, NPV at three rates and payback, with a clear reason when it cannot solve.",
+    seoKeywords: ["irr calculator", "internal rate of return", "cash flow return", "investment return calculator", "irr formula"],
+    description:
+      "The internal rate of return is the discount rate that makes a project break even in present-value terms. It is the one number that lets two projects of different sizes be compared, and it is also the number people most often miscompute in a spreadsheet. " +
+      "Paste the flows with the initial investment first and negative. The page solves for the rate by bisection over NPV, which cannot diverge and cannot land on a complex root the way a naive Newton iteration can; the answer agrees with Excel's IRR to three decimals on ordinary series. " +
+      "It also reports NPV at 5, 10 and 15 percent, the undiscounted payback period, and the net total. Series that never cross zero — all positive, or a single flow — return a reason instead of a fabricated rate, because no such rate exists. ",
+    howToUse: [
+      { heading: "Paste the flows", text: "One per line, or comma separated; the investment is negative." },
+      { heading: "Read the IRR", text: "Shown as a nominal annual compound rate." },
+      { heading: "Check the NPV rows", text: "Sanity-check the sign at nearby rates." },
+      { heading: "Read the payback", text: "Fractional periods to recover the outflow." },
+    ],
+    useCases: [
+      { title: "Project comparison", text: "Compare two capital plans on the same footing." },
+      { title: "Checking a model", text: "Confirm a spreadsheet IRR against an independent solve." },
+      { title: "Teaching finance", text: "Show how NPV crosses zero exactly at the IRR." },
+    ],
+    faq: [
+      { q: "What if there are several sign changes?", a: "This returns the first crossing found in the search range; multiple IRRs are a real ambiguity." },
+      { q: "Why can it fail?", a: "If NPV never changes sign between -99.99% and 1000%, no rate exists." },
+      { q: "How does it differ from NPV?", a: "NPV depends on the rate you choose; IRR is the rate at which NPV is zero." },
+      { q: "Is my data sent anywhere?", a: "No, everything is local." },
+    ],
+    relatedTools: ["npv-calculator", "loan-amortization-calculator", "auto-loan-calculator"],
+  },
+  "npv-calculator": {
+    title: "NPV Calculator",
+    desc: "Present value at your rate.",
+    icon: "💹",
+    category: CATEGORIES.utility,
+    seoTitle: "NPV Calculator — Net Present Value with a Discount Rate Sensitivity Table",
+    seoDesc: "Paste a cash flow series and a discount rate to get the net present value, pick whether the first flow is at period zero or one, and see NPV across seven rates.",
+    seoKeywords: ["npv calculator", "net present value", "discount rate calculator", "present value cash flow", "dcf"],
+    description:
+      "Net present value answers one question honestly: at the return you require, is this series of cash flows worth more than nothing? Everything else — payback, IRR — is a restatement of that. " +
+      "Paste the flows and set the discount rate. The page lets you choose whether the first flow sits at period zero (undiscounted, the usual convention for an investment) or at period one (deferred, common for annuity-style income), because mixing those two up shifts the answer by a full period. " +
+      "A sensitivity row shows NPV at 0, 2, 5, 8, 10, 15 and 20 percent, which is usually enough to see where the sign flips, and the IRR is printed underneath so the cross-check is immediate. ",
+    howToUse: [
+      { heading: "Paste the flows", text: "One per line, first flow usually negative." },
+      { heading: "Set the discount rate", text: "Your required return, as a percentage." },
+      { heading: "Pick the timing", text: "Period zero for a normal investment, period one for deferred income." },
+      { heading: "Read the table", text: "The rate where NPV changes sign is near the IRR." },
+    ],
+    useCases: [
+      { title: "Investment screening", text: "Reject anything negative at the hurdle rate." },
+      { title: "Lease versus buy", text: "Discount both series at the same rate." },
+      { title: "Budget cases", text: "Test a plan at several hurdle rates at once." },
+    ],
+    faq: [
+      { q: "Which timing convention should I use?", a: "Period zero for an up-front investment; period one if the first cash arrives a period later." },
+      { q: "Can the rate be negative?", a: "Yes, above -100%; a negative rate discounts future money upward." },
+      { q: "Do I need an IRR too?", a: "It is printed for reference; NPV at your rate is the decision rule." },
+      { q: "Is anything uploaded?", a: "No, all computation is local." },
+    ],
+    relatedTools: ["irr-calculator", "loan-amortization-calculator", "auto-loan-calculator"],
+  },
+  "hourly-to-salary-calculator": {
+    title: "Hourly to Salary",
+    desc: "Annual pay from an hourly rate.",
+    icon: "⏱️",
+    category: CATEGORIES.utility,
+    seoTitle: "Hourly to Salary Calculator — Annual Pay with Unpaid Weeks Counted",
+    seoDesc: "Convert an hourly rate into annual, monthly, biweekly and weekly pay, with unpaid weeks subtracted so the annual figure matches what the payslip shows.",
+    seoKeywords: ["hourly to salary", "hourly wage calculator", "annual salary from hourly", "pay conversion", "take home estimate"],
+    description:
+      "Multiplying the hourly rate by 2080 is the standard shortcut, and it is wrong for anyone with unpaid leave, a seasonal shutdown or a contract that only pays 46 weeks. The shortcut overstates the year and then the first payslip looks like an error. " +
+      "Enter the rate, the weekly hours and how many weeks are actually paid. The annual figure is rate times hours times paid weeks, and the unpaid weeks are subtracted explicitly rather than assumed to be zero. " +
+      "Monthly, biweekly and weekly figures come from the same base, and the last row converts back to an effective hourly rate over the full year — the number to compare when one offer pays more per hour but fewer weeks. ",
+    howToUse: [
+      { heading: "Enter the hourly rate", text: "Contract or offer rate, before tax." },
+      { heading: "Set weekly hours", text: "Part-time and overtime shapes both work." },
+      { heading: "Subtract unpaid weeks", text: "Unpaid leave, shutdowns, school holidays." },
+      { heading: "Compare the effective rate", text: "The full-year conversion is the fair comparison." },
+    ],
+    useCases: [
+      { title: "Offer comparison", text: "A higher rate with fewer paid weeks can pay less." },
+      { title: "Contract negotiation", text: "Show the annual equivalent of an hourly proposal." },
+      { title: "Freelance planning", text: "Convert a day rate into a year with realistic downtime." },
+    ],
+    faq: [
+      { q: "Does it deduct tax?", a: "No; it is gross pay arithmetic, tax and social insurance depend on where you live." },
+      { q: "Why 52 weeks?", a: "A year has 52 weeks plus a day or two; most contracts use 52." },
+      { q: "What about overtime?", a: "Enter the blended hourly rate, or add the overtime weeks to the paid weeks." },
+      { q: "Is my data private?", a: "Yes, everything runs in the page." },
+    ],
+    relatedTools: ["auto-loan-calculator", "loan-amortization-calculator", "npv-calculator"],
+  },
   // ---- B10 batch 46: iban, bic, card, eu vat validators ----
   "iban-validator": {
     title: "IBAN Validator",

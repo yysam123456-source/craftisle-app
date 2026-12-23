@@ -414,6 +414,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 47: amortization, auto loan, irr, npv, hourly to salary ----
+  "loan-amortization-calculator": () => import("@/components/tools/LoanAmortizationCalculatorTool"),
+  "auto-loan-calculator": () => import("@/components/tools/AutoLoanCalculatorTool"),
+  "irr-calculator": () => import("@/components/tools/IrrCalculatorTool"),
+  "npv-calculator": () => import("@/components/tools/NpvCalculatorTool"),
+  "hourly-to-salary-calculator": () => import("@/components/tools/HourlyToSalaryCalculatorTool"),
   // ---- B10 batch 46: iban, bic, card, eu vat validators ----
   "iban-validator": () => import("@/components/tools/IbanValidatorTool"),
   "bic-swift-validator": () => import("@/components/tools/BicValidatorTool"),
