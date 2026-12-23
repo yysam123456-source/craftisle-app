@@ -14,6 +14,13 @@ import { prisma } from "@/lib/db";
  * 用 `CREATE TABLE IF NOT EXISTS` 而不是 Prisma migration：线上库已存在
  * 且承载 auth/meta 等表，跑 migrate deploy 的风险高于收益；本表结构简单，
  * 幂等建表足够。
+ *
+ * 2026-12-23 补充：这张表已正式声明在 prisma/schema.prisma（model
+ * DirectorySubmission）。此前它不在 schema 里，被构建期的
+ * `prisma db push --accept-data-loss` 当成孤儿表，每次部署都 DROP 一次，
+ * 全靠这里这行 IF NOT EXISTS 自动重建 —— 数据每次清零重来。
+ * 那行 db push 已从 vercel.json 移除；这里的建表语句保留作为新库自愈兜底，
+ * 字段定义必须与 schema 同步修改。
  */
 
 export interface DirectorySubmissionInput {
