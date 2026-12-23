@@ -414,6 +414,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B3 batch 60: image to pdf and heic to jpg/png ----
+  "image-to-pdf": () => import("@/components/tools/ImageToPdfTool"),
+  "heic-to-jpg": () => import("@/components/tools/HeicToJpgTool"),
+  "heic-to-png": () => import("@/components/tools/HeicToPngTool"),
   // ---- B3 batch 59: abc and musicxml to image and pdf ----
   "abc-notation-to-image-converter": () => import("@/components/tools/AbcNotationToImageConverterTool"),
   "abc-notation-to-pdf-converter": () => import("@/components/tools/AbcNotationToPdfConverterTool"),

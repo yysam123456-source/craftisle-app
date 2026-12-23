@@ -27,8 +27,31 @@ export type InputType = (typeof INPUT_TYPES)[number];
 
 /** 一组「识别到的输入类型 → 推荐工具 slug」，用于 Universal Drop。 */
 export const RECOMMENDED_BY_TYPE: Record<InputType, string[]> = {
-  Image: ["image-resize", "image-compress", "image-convert", "remove-bg", "image-color-adjust"],
-  PDF: ["pdf-workbench", "pdf-tools", "image-to-pdf"],
+  Image: [
+    "image-resize",
+    "image-compress",
+    "image-convert",
+    "remove-bg",
+    "image-crop",
+    "image-rotate",
+    "image-upscale",
+    "image-watermark",
+    "image-to-pdf",
+    "heic-to-jpg",
+    "image-base64",
+  ],
+  PDF: [
+    "pdf-workbench",
+    "pdf-tools",
+    "pdf-merge",
+    "pdf-image-extractor",
+    "image-to-pdf",
+    "pdf-text-extractor",
+    "pdf-to-grayscale",
+    "pdf-crop",
+    "pdf-metadata-remover",
+    "pdf-bookmark-editor",
+  ],
   CSV: ["csv-json", "csv-to-tsv", "csv-to-xml", "find-incomplete-csv", "transpose-csv"],
   JSON: ["json-formatter", "json-minify", "json-validator", "json-comparison", "json-to-csv"],
   Text: ["text-formatter", "case-converter", "remove-duplicate-lines", "text-replacer", "string-statistic"],

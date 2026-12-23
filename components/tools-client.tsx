@@ -52,6 +52,7 @@ import { useFavorites } from "@/hooks/use-favorites";
 import { StarButton } from "@/components/star-button";
 import { getInputTypes, INPUT_TYPES, type InputType } from "@/lib/tool-input-types";
 import { isLocalTool } from "@/lib/tool-privacy";
+import { buildIntentIndex, matchTools } from "@/lib/tool-intent";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
 
 type SortMode = "Recommended" | "Popular" | "Recently used" | "A–Z";
@@ -283,18 +284,51 @@ export function ToolsClient({
     return TOOL_STYLE_MAP[toolId] || { from: "#6366f1", to: "#a855f7", icon: Cpu };
   }
 
+  /**
+   * 意图索引 —— 594 个工具一次性建好（slug/标题/关键词/描述四层词面）。
+   *
+   * 旧实现只有 `includes` 子串匹配：用户搜 "heic"、"脱敏"、"pixelate" 这类
+   * 只出现在关键词里的说法时，结果页给的是空的。现在两条路并存 ——
+   * 子串命中（用户输入的就是工具名片段，最直觉）∪ 词面匹配（同义词、词序、
+   * 格式对如 "png to webp"），并让词面匹配的分数参与排序。
+   */
+  const intentIndex = useMemo(
+    () =>
+      buildIntentIndex(
+        toolDirs
+          .filter((dirName) => Boolean(slimTools[dirName]))
+          .map((dirName) => {
+            const meta = slimTools[dirName];
+            return {
+              id: dirName,
+              title: meta.title,
+              desc: meta.desc,
+              keywords: meta.kw ? [meta.kw] : [],
+            };
+          })
+      ),
+    [toolDirs, slimTools]
+  );
+
   const filtered = useMemo(() => {
     const pinned = ["pdf-tools", "file-viewer", ...imageToolIds];
+    const query = search.trim();
+    const scores = new Map<string, number>();
+    if (query) {
+      for (const hit of matchTools(query, intentIndex, 80)) scores.set(hit.id, hit.score);
+    }
     return toolDirs
       .filter((dirName) => {
         const meta = slimTools[dirName];
         if (!meta) return false;
 
         const matchesSearch =
-          !search ||
-          meta.title.toLowerCase().includes(search.toLowerCase()) ||
-          meta.desc.toLowerCase().includes(search.toLowerCase()) ||
-          dirName.toLowerCase().includes(search.toLowerCase());
+          !query ||
+          scores.has(dirName) ||
+          meta.title.toLowerCase().includes(query.toLowerCase()) ||
+          meta.desc.toLowerCase().includes(query.toLowerCase()) ||
+          dirName.toLowerCase().includes(query.toLowerCase()) ||
+          (meta.kw ?? "").toLowerCase().includes(query.toLowerCase());
 
         const matchesCategory =
           !activeCategory || meta.category === activeCategory;
@@ -315,6 +349,13 @@ export function ToolsClient({
         const bFav = isFavorited(b);
         if (aFav && !bFav) return -1;
         if (!aFav && bFav) return 1;
+
+        // 搜索态下先按意图分数排，其余排序规则只做同分内的稳定次序。
+        if (query) {
+          const as = scores.get(a) ?? 0;
+          const bs = scores.get(b) ?? 0;
+          if (as !== bs) return bs - as;
+        }
 
         if (sortMode === "A–Z") return a.localeCompare(b);
         if (sortMode === "Recently used") {
@@ -338,7 +379,7 @@ export function ToolsClient({
         if (bIdx !== -1) return 1;
         return a.localeCompare(b);
       });
-  }, [toolDirs, search, activeCategory, showFavoritesOnly, activeInputType, localOnly, isFavorited, sortMode, recent]);
+  }, [toolDirs, intentIndex, search, activeCategory, showFavoritesOnly, activeInputType, localOnly, isFavorited, sortMode, recent]);
 
   const categoryCounts: Record<string, number> = {};
   const inputTypeCounts: Partial<Record<InputType, number>> = {};

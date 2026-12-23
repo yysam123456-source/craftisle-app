@@ -2434,6 +2434,103 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B3 batch 60: image to pdf and heic to jpg/png ----
+  "image-to-pdf": {
+    title: "Image to PDF",
+    desc: "Photos into one PDF.",
+    icon: "🖼️",
+    category: CATEGORIES.converter,
+    seoTitle: "Image to PDF Converter — Combine Photos into One PDF, Free",
+    seoDesc: "Combine JPG, PNG, WebP, AVIF or HEIC photos into a single PDF in your browser. Drag to reorder pages, fit the page to each image, 100% in your browser.",
+    seoKeywords: ["image to pdf", "jpg to pdf", "png to pdf", "photos to pdf", "combine images into pdf", "picture to pdf converter"],
+    description:
+      "Scanners went away and phone cameras replaced them, which is why the most common document in the world is now a folder of photos that someone has to send as one file. A PDF is the format every form, portal and email client accepts. " +
+      "Drop the images, drag them into the order you want, and the page assembles the PDF with pdf-lib. In the default mode each page hugs its image so there is no white border to crop out later; switch to A4 when the document has to look like something that came out of a printer, with the image centred and a one-centimetre margin. " +
+      "PNG and JPG are embedded untouched, so they stay as sharp as the original. WebP, AVIF and HEIC are re-encoded to PNG in the page first, which is what lets an iPhone folder and a screenshot folder go into the same document. Nothing is uploaded: the file is built in the tab and saved straight to disk. ",
+    howToUse: [
+      { heading: "Drop the images", text: "JPG, PNG, WebP, AVIF, HEIC. Up to 60 files." },
+      { heading: "Set the order", text: "Use the arrows to move a page up or down." },
+      { heading: "Pick the page mode", text: "Fit the image, or A4 with margins." },
+      { heading: "Download the PDF", text: "Built locally, saved instantly." },
+    ],
+    useCases: [
+      { title: "Scan with a phone", text: "Turn receipt or contract photos into one document." },
+      { title: "Portfolio and homework", text: "Several screenshots as a single PDF attachment." },
+      { title: "Forms and portals", text: "Portals that accept PDF only, from images." },
+    ],
+    faq: [
+      { q: "Is the image quality reduced?", a: "No for JPG and PNG, they are embedded as-is. WebP, AVIF and HEIC are converted to PNG losslessly before embedding." },
+      { q: "Can I reorder the pages?", a: "Yes, with the up and down arrows before generating; the list order is the page order." },
+      { q: "What page size is used?", a: "Either the image's own size (no border) or A4, portrait or landscape, with a 1 cm margin." },
+      { q: "Can I mix formats in one PDF?", a: "Yes, and mixed orientations are fine in A4 mode with automatic orientation." },
+      { q: "Is there a file limit?", a: "60 images and 25 MB each, which is far beyond a normal scan batch." },
+    ],
+    relatedTools: ["pdf-merge", "pdf-tools", "image-convert", "heic-to-jpg"],
+  },
+  "heic-to-jpg": {
+    title: "HEIC to JPG",
+    desc: "iPhone photos, web-ready.",
+    icon: "📷",
+    category: CATEGORIES.converter,
+    seoTitle: "HEIC to JPG Converter — Free, Batch, No Upload",
+    seoDesc: "Convert iPhone HEIC and HEIF photos to JPG right in the browser. Batch convert, choose the JPEG quality and a max edge, then download a ZIP or single files.",
+    seoKeywords: ["heic to jpg", "heic converter", "convert heic to jpeg", "iphone photo to jpg", "heif to jpg", "heic jpg batch"],
+    description:
+      "An iPhone saves photos as HEIC: half the size of JPEG at the same quality, which is great on the phone and useless everywhere else. Upload forms, older Windows machines and plenty of websites simply refuse the file. " +
+      "The decoder runs in the page through heic2any, so the photo never leaves the device. For JPEG the page also exposes the two controls that actually matter: a quality slider, because 88 percent is visually identical to 100 at a third of the size, and a max-edge field, because a 4032-pixel iPhone still is rarely something you need to email. " +
+      "Batch conversion is the default. Each result shows the before and after size, downloads individually, or comes back as one ZIP when you are moving a whole album. ",
+    howToUse: [
+      { heading: "Drop the HEIC files", text: "Straight from the iPhone or iCloud download." },
+      { heading: "Set quality", text: "88 percent is a good default for photos." },
+      { heading: "Optionally cap the longest edge", text: "2048 px is plenty for a form or a chat." },
+      { heading: "Download", text: "One by one, or the whole batch as a ZIP." },
+    ],
+    useCases: [
+      { title: "Uploading to a portal", text: "Forms that only accept JPG." },
+      { title: "Sharing on a laptop", text: "Open iPhone photos in Windows apps." },
+      { title: "Shrinking an album", text: "Quality and resize in one pass." },
+    ],
+    faq: [
+      { q: "Why does my phone produce HEIC?", a: "Apple's High Efficiency setting; keep it and convert on demand, or switch the camera to Most Compatible to shoot JPEG." },
+      { q: "Is the photo uploaded?", a: "No. Decoding and encoding both run in the page, which matters because photos carry location metadata." },
+      { q: "Does it keep EXIF?", a: "The re-encode drops EXIF, including GPS. That is usually what you want before posting a photo publicly." },
+      { q: "What if a file fails?", a: "Encrypted HEIC and burst sequences (.heics) cannot be decoded in the browser; the page lists them instead of failing silently." },
+      { q: "Can I convert many at once?", a: "Yes, up to 40 files per batch, with a ZIP download." },
+    ],
+    relatedTools: ["heic-to-png", "image-convert", "image-compress", "image-resize"],
+  },
+  "heic-to-png": {
+    title: "HEIC to PNG",
+    desc: "iPhone photos, lossless.",
+    icon: "🖼️",
+    category: CATEGORIES.converter,
+    seoTitle: "HEIC to PNG Converter — Free, Lossless, No Upload",
+    seoDesc: "Convert iPhone HEIC and HEIF photos to PNG in the browser. Lossless output, batch conversion, optional resize, ZIP download. Nothing leaves your device.",
+    seoKeywords: ["heic to png", "heic png converter", "convert heif to png", "iphone photo png", "heic lossless", "heic batch png"],
+    description:
+      "PNG is the safe answer when the next step is editing rather than sharing: no generation loss, no chroma subsampling, and every editor on every platform opens it. HEIC is the opposite end of that trade-off, efficient on the phone and awkward everywhere else. " +
+      "This page decodes HEIC in the browser and encodes PNG, so the only loss is the one already baked into the original by the phone. That makes it the right pick before a crop, a retouch, or an OCR pass, where repeated JPEG re-encoding would slowly smear text and edges. " +
+      "Batch conversion, per-file size report and a ZIP download are all here; the max-edge field is optional, since PNG is already the larger format and downscaling is a deliberate choice rather than a default. ",
+    howToUse: [
+      { heading: "Drop the HEIC files", text: "From the phone, iCloud or a synced folder." },
+      { heading: "Leave resize at 0 for full size", text: "Set an edge only when you need it smaller." },
+      { heading: "Convert", text: "Each file reports its before and after size." },
+      { heading: "Download", text: "Individually, or the batch as a ZIP." },
+    ],
+    useCases: [
+      { title: "Editing a photo", text: "PNG before retouching, no repeat loss." },
+      { title: "OCR and text capture", text: "Clean edges read better than JPEG artefacts." },
+      { title: "Design handoff", text: "A format every editor and slide deck accepts." },
+    ],
+    faq: [
+      { q: "Is PNG really lossless here?", a: "The PNG encode is lossless; the HEIC source was already compressed by the phone, and that is the only loss." },
+      { q: "Why is the PNG so large?", a: "PNG is uncompressed by design. Use HEIC to JPG when size matters more than editing headroom." },
+      { q: "Does it preserve transparency?", a: "Phone photos have none, but the PNG container does, so the output is usable as an overlay." },
+      { q: "Is EXIF kept?", a: "No, the re-encode strips it, including GPS location." },
+      { q: "How many files at once?", a: "40 per batch, each up to 25 MB." },
+    ],
+    relatedTools: ["heic-to-jpg", "image-convert", "image-to-pdf", "image-resize"],
+  },
   // ---- B3 batch 59: abc and musicxml to image and pdf ----
   "abc-notation-to-image-converter": {
     title: "ABC to Image",
@@ -14703,7 +14800,7 @@ export const toolMeta: Record<string, ToolMeta> = {
   // ==================== P0-3 PDF Workbench (local, full-featured) ====================
   "pdf-workbench": {
     title: "PDF Workbench",
-    desc: "Rearrange pages, merge, Bates-number, fill forms, sign and truly redact PDFs locally",
+    desc: "Rearrange, rotate, delete and extract pages, merge, sign and redact PDFs locally",
     icon: "🗂️",
     badge: "Studio",
     category: CATEGORIES.converter,

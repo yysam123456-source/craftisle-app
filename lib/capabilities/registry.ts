@@ -44,7 +44,7 @@ export const EDGES: CapabilityEdge[] = [
     from: "application/pdf",
     to: ["image/png", "image/jpeg"],
     engine: "pdfjs",
-    tools: ["pdf-to-jpg", "pdf-workbench"],
+    tools: ["pdf-image-extractor", "pdf-workbench"],
   },
   {
     id: "heic-to-raster",
