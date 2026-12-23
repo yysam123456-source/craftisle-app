@@ -2434,6 +2434,135 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 38: openapi viewer, diff, ts, code shot, yaml->json? ----
+  "openapi-viewer": {
+    title: "OpenAPI Viewer",
+    desc: "Spec in, endpoint list out.",
+    icon: "📘",
+    category: CATEGORIES.dev,
+    seoTitle: "OpenAPI Viewer — Read Endpoints, Parameters and Responses from a Spec",
+    seoDesc: "Paste an OpenAPI 3 or Swagger 2 JSON file and read every endpoint with its parameters, request body, response codes, tag groups and the usual schema warnings.",
+    seoKeywords: ["openapi viewer", "swagger viewer", "openapi json reader", "api endpoint list", "swagger 2 viewer"],
+    description:
+      "A spec file is the source of truth for an API and the worst possible thing to read raw: to answer what does POST /orders need, you scroll through several hundred lines of nested JSON. " +
+      "Paste the document and this page walks the paths, printing each operation with its method, path, operationId, summary, parameters (with location, type and whether they are required), whether it takes a body, and every response code with its description. " +
+      "It also reports what is usually wrong with a spec: operations without an operationId, duplicate operationIds, a missing servers block, a missing title, nothing under paths. Switching to the group view folds the list by tag when the document has them.",
+    howToUse: [
+      { heading: "Paste the JSON", text: "OpenAPI 3 and Swagger 2 are both read; YAML must be converted first." },
+      { heading: "Read the summary", text: "Version, server, path and operation counts, plus warnings." },
+      { heading: "Pick a view", text: "By path for detail, by group for a tag-level outline." },
+      { heading: "Copy what you need", text: "The list downloads as plain text." },
+    ],
+    useCases: [
+      { title: "Onboarding onto an API", text: "See everything it exposes on one page." },
+      { title: "Reviewing a spec change", text: "Spot a missing operationId before codegen." },
+      { title: "Answering a client question", text: "Which codes can a call return?" },
+    ],
+    faq: [
+      { q: "Does it read YAML?", a: "No. Only JSON — convert the YAML with any tool first; the page says so instead of half-parsing." },
+      { q: "Does it call the API?", a: "No. It only reads the document." },
+      { q: "What about $ref parameters?", a: "Parameter objects that hide behind a $ref show as type — dash; the schema section is not fully resolved." },
+      { q: "Is Swagger 2 supported?", a: "Yes, the definitions and host/basePath fields are read the same way." },
+      { q: "Does it validate the spec?", a: "It checks the practical things — operationIds, servers, empty paths — not the full JSON Schema." },
+    ],
+    relatedTools: ["openapi-diff", "openapi-to-typescript-converter", "json-formatter"],
+  },
+  "openapi-diff": {
+    title: "OpenAPI Diff",
+    desc: "Breaking changes before release.",
+    icon: "🔀",
+    category: CATEGORIES.dev,
+    seoTitle: "OpenAPI Diff — Compare Two Spec Versions and List Breaking Changes",
+    seoDesc: "Compare two OpenAPI or Swagger specs: removed operations, new required parameters, changed types, dropped response codes and narrowed models, marked breaking.",
+    seoKeywords: ["openapi diff", "swagger diff", "api breaking change", "spec comparison", "api version compare"],
+    description:
+      "Shipping a spec change is easy; knowing whether it breaks existing clients is not. A parameter that became required, a field that changed from number to string, a response code that disappeared — each is a one-line diff and a production incident. " +
+      "Paste the old and new documents side by side and the comparison runs over operations, parameters, request bodies, response codes and schema fields. Anything that could break a caller is marked with a warning: removals, required-ification, type changes, dropped codes. " +
+      "Additions are listed too, in a quieter form, because a new endpoint or a new response code still matters for the release notes. The counts at the top summarise how many changes were found and how many of them are potentially breaking.",
+    howToUse: [
+      { heading: "Paste the old spec", text: "Left side, JSON." },
+      { heading: "Paste the new spec", text: "Right side, or swap the two with one click." },
+      { heading: "Compare", text: "Changes grouped as removed, changed and added." },
+      { heading: "Read the warnings", text: "Anything marked with a triangle can break a client." },
+    ],
+    useCases: [
+      { title: "Review a spec PR", text: "See the client impact before merge." },
+      { title: "Write release notes", text: "The added list is the changelog." },
+      { title: "Audit a vendor upgrade", text: "Check what their new version dropped." },
+    ],
+    faq: [
+      { q: "What counts as breaking?", a: "Removed operations, removed response codes, new required parameters or bodies, type changes, removed schema fields and fields that became required." },
+      { q: "Does it compare descriptions?", a: "No. Wording changes do not affect clients, so they are ignored." },
+      { q: "Can it compare YAML?", a: "Convert to JSON first; the parser only accepts JSON." },
+      { q: "Does it handle Swagger 2?", a: "Yes — schemas are read from definitions instead of components." },
+      { q: "Is the result downloadable?", a: "Yes, as a text report." },
+    ],
+    relatedTools: ["openapi-viewer", "openapi-to-typescript-converter", "json-validator"],
+  },
+  "openapi-to-typescript-converter": {
+    title: "OpenAPI → TypeScript",
+    desc: "Types from the schema section.",
+    icon: "🧩",
+    category: CATEGORIES.converter,
+    seoTitle: "OpenAPI to TypeScript — Generate Interfaces from a Spec's Schemas",
+    seoDesc: "Turn OpenAPI or Swagger schemas into TypeScript interfaces or type aliases, with refs, enums, arrays, unions, nullable fields and per-operation request types.",
+    seoKeywords: ["openapi to typescript", "swagger to typescript", "generate types from openapi", "api types generator", "openapi interfaces"],
+    description:
+      "Types generated from the spec stay true to the API; types written by hand drift the moment a field is renamed. The catch with most generators is that they want a CLI, a config file and a build step for what is often a one-off. " +
+      "Paste the document and each object under components.schemas or definitions becomes an interface, with required fields unmarked and the rest optional. Nested objects become inline shapes, $ref becomes the referenced type name, and enums become literal unions, which is what you want for a status field. " +
+      "Optionally the page also emits one request and one response type per operation, named from the operationId and filled from the JSON body schema. Names that are not valid identifiers are quoted rather than silently renamed, so nothing compiles to a lie.",
+    howToUse: [
+      { heading: "Paste the JSON spec", text: "OpenAPI 3 or Swagger 2." },
+      { heading: "Choose interface or type", text: "interface for objects, type for everything else." },
+      { heading: "Keep or drop operation types", text: "Request and response aliases per operationId." },
+      { heading: "Download the file", text: "Save as .ts and review before committing." },
+    ],
+    useCases: [
+      { title: "Type a fetch client", text: "One interface per endpoint instead of any." },
+      { title: "Skip the codegen setup", text: "No CLI, no config, one paste." },
+      { title: "Check a schema's shape", text: "See what the spec really declares." },
+    ],
+    faq: [
+      { q: "Does it read YAML?", a: "No, JSON only — convert first." },
+      { q: "Are allOf and oneOf handled?", a: "allOf becomes an intersection, oneOf and anyOf become unions. allOf schemas are emitted as type aliases." },
+      { q: "What about additionalProperties?", a: "Mapped to Record<string, T>; a bare object becomes Record<string, unknown>." },
+      { q: "Does it emit request bodies?", a: "Yes when the operation has a JSON body, as <operationId>Request." },
+      { q: "Is the output ready to commit?", a: "It is valid TypeScript, but check names against your conventions first." },
+    ],
+    relatedTools: ["openapi-viewer", "openapi-diff", "json-to-typescript"],
+  },
+  "code-screenshot-generator": {
+    title: "Code Screenshot",
+    desc: "A snippet as a clean PNG.",
+    icon: "🖼️",
+    category: CATEGORIES.generator,
+    seoTitle: "Code Screenshot Generator — Turn a Snippet into a Clean PNG Card",
+    seoDesc: "Render code as a shareable PNG card: rounded frame, window dots, line numbers, light or dark theme, colouring picked from the file name, and a 1x or 2x export.",
+    seoKeywords: ["code screenshot", "code to image", "snippet image", "carbon alternative", "share code png"],
+    description:
+      "Pasting code into a chat window loses indentation and half the meaning; photographing a screen loses the rest. A code card — plain background, monospace, a little colour — is the format that survives being forwarded. " +
+      "Type or paste the snippet, name the file so the highlighter knows the language, and pick a theme and size. The card sizes itself to the longest line and the number of rows, draws line numbers in a muted gutter, and previews exactly what will be exported. " +
+      "Export gives a PNG at 1× or 2× for retina screens. Everything runs on the canvas in this tab: the snippet is not uploaded, which matters when the code is not public yet.",
+    howToUse: [
+      { heading: "Paste the snippet", text: "Tabs are expanded to two spaces." },
+      { heading: "Name the file", text: "The extension picks the language for colouring." },
+      { heading: "Pick theme and size", text: "Dark or light, 13 to 24 px, line numbers on or off." },
+      { heading: "Export the PNG", text: "1× for docs, 2× for retina and slides." },
+    ],
+    useCases: [
+      { title: "Post a fix in a chat", text: "A readable card beats a text dump." },
+      { title: "Slide or doc illustration", text: "2× export stays sharp when scaled." },
+      { title: "Share before publishing", text: "Nothing leaves the browser." },
+    ],
+    faq: [
+      { q: "Is my code uploaded?", a: "No. The drawing happens on a canvas in the page." },
+      { q: "Which languages are coloured?", a: "TypeScript, JavaScript, JSON, Python, shell, SQL, CSS and HTML, chosen by file extension." },
+      { q: "Can I set a background colour?", a: "Two themes are offered: dark and light." },
+      { q: "Why is my long line cut off?", a: "The card is capped at 2400 px wide; break the line to keep it readable." },
+      { q: "Does it support transparent backgrounds?", a: "No, the card is opaque so it reads on any surface." },
+    ],
+    relatedTools: ["json-formatter", "image-convert", "svg-to-png-converter"],
+  },
   // ---- B9 batch 37: dockerfile, compose, kmap, modbus ----
   "dockerfile-checker": {
     title: "Dockerfile Checker",

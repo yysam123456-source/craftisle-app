@@ -410,6 +410,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  "openapi-viewer": () => import("@/components/tools/OpenapiViewerTool"),
+  "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
+  "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
+  "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
   // ---- B9 batch 37: dockerfile, compose, kmap, modbus ----
   "dockerfile-checker": () => import("@/components/tools/DockerfileCheckerTool"),
   "docker-run-to-compose-converter": () => import("@/components/tools/DockerRunToComposeTool"),
