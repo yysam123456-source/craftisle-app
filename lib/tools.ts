@@ -2434,6 +2434,193 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 51: group expenses, debt payoff, stock profit, rental yield, meeting planner, printable calendar ----
+  "group-expense-calculator": {
+    title: "Group Expenses",
+    desc: "Who owes whom, in fewest transfers.",
+    icon: "👥",
+    category: CATEGORIES.utility,
+    seoTitle: "Group Expense Splitter — Settle Shared Costs with the Fewest Transfers",
+    seoDesc: "Log shared expenses with a payer and the people who shared each one, then get every member's balance and the smallest set of transfers that clears them all.",
+    seoKeywords: ["group expense calculator", "split expenses", "who owes whom", "trip expenses", "shared costs"],
+    description:
+      "Trip money goes wrong when each expense is split by hand and nobody tracks who has paid what. The result is three group chats and a spreadsheet that disagrees with itself. " +
+      "Enter the people, then each expense with who paid and who shared it. The page totals every person's outlay and their fair share, and the difference is a single balance: positive means the group owes them, negative means they owe the group. " +
+      "Those balances are then cleared with the fewest possible transfers by matching the largest debtor to the largest creditor repeatedly. An expense shared by only two people is handled the same way, and anyone who paid but was not in the sharing list still gets credited. ",
+    howToUse: [
+      { heading: "List the people", text: "Separated by comma or enumeration comma." },
+      { heading: "Add each expense", text: "Payer, amount, and who shares it." },
+      { heading: "Read the balances", text: "Paid, owed, and the difference per person." },
+      { heading: "Follow the transfers", text: "Pay exactly these amounts and everyone is square." },
+    ],
+    useCases: [
+      { title: "Group trips", text: "Hotels and meals paid by different people." },
+      { title: "Share houses", text: "Monthly bills with unequal shares." },
+      { title: "Team lunches", text: "One payer, several absentees." },
+    ],
+    faq: [
+      { q: "Are shares always equal?", a: "Yes, per head among the people you tick." },
+      { q: "What about someone paying for a non-member?", a: "Add them to the member list first." },
+      { q: "Why fewer transfers than pairs?", a: "Debtors are matched to creditors directly instead of netting pairs." },
+      { q: "Is the data saved?", a: "No, it lives in the page." },
+    ],
+    relatedTools: ["bill-splitter", "unit-price-calculator", "monthly-budget-calculator"],
+  },
+  "debt-payoff-calculator": {
+    title: "Debt Payoff Plan",
+    desc: "Avalanche against snowball.",
+    icon: "🧯",
+    category: CATEGORIES.utility,
+    seoTitle: "Debt Payoff Calculator — Avalanche vs Snowball Order and Interest Saved",
+    seoDesc: "List several debts with balances, rates and minimums to compare the avalanche and snowball payoff orders, the months each takes, and the interest each costs.",
+    seoKeywords: ["debt payoff calculator", "debt avalanche", "debt snowball", "payoff order", "credit card debt"],
+    description:
+      "With several debts, the interesting question is not the total but the order. Avalanche sends extra money to the highest rate and minimises interest; snowball sends it to the smallest balance and produces the first visible win sooner. " +
+      "Enter each debt's balance, rate and minimum payment, plus whatever extra you can add monthly. The simulation runs month by month, accrues interest, pays minimums on everything, then throws the remainder at the target debt according to the chosen strategy, rolling freed minimums forward. " +
+      "Both plans print the clearing order, the months to debt-free and the total interest, with a line comparing against paying minimums only. Where the two are close, the plan you will actually keep paying is the better one — the arithmetic rarely disagrees by enough to override that. ",
+    howToUse: [
+      { heading: "List the debts", text: "Balance, annual rate, minimum payment." },
+      { heading: "Add the extra", text: "What you can put in beyond minimums." },
+      { heading: "Compare the orders", text: "Avalanche and snowball side by side." },
+      { heading: "Read the baseline", text: "Minimums only, for the savings figure." },
+    ],
+    useCases: [
+      { title: "Card plus loan", text: "Decide which to attack first." },
+      { title: "Consolidation checks", text: "See what the current plan really costs." },
+      { title: "Motivation planning", text: "Snowball when a quick win matters." },
+    ],
+    faq: [
+      { q: "Which method saves more?", a: "Avalanche, usually, but the gap is often small." },
+      { q: "Does it handle new borrowing?", a: "No, the debts are fixed." },
+      { q: "What if minimums do not cover interest?", a: "The plan is reported as not feasible." },
+      { q: "Are fees modelled?", a: "No, only interest." },
+    ],
+    relatedTools: ["loan-payoff-calculator", "loan-comparison-calculator", "monthly-budget-calculator"],
+  },
+  "stock-profit-calculator": {
+    title: "Stock Profit",
+    desc: "Net result after fees and tax.",
+    icon: "📈",
+    category: CATEGORIES.utility,
+    seoTitle: "Stock Profit Calculator — Net Gain After Fees, Dividends and Tax",
+    seoDesc: "Enter buy and sell prices, the share count, fees, dividends and a tax rate to get gross and net profit, the return on total cost, and the break-even sell price.",
+    seoKeywords: ["stock profit calculator", "share sale profit", "capital gains", "break even price", "roi on shares"],
+    description:
+      "A trade that looks like a ten percent gain is often eight after commission, stamp duty and tax. The number that matters is what lands in the account, and it needs the fees entered rather than assumed. " +
+      "Enter the buy and sell prices, the share count, both fees, any dividend received while holding, and the tax rate that applies. The page returns gross and net profit, the return on total cost, and the break-even price — the sell price at which the position nets exactly zero after the sell-side fee. " +
+      "A small table repeats the calculation at zero to thirty percent price gains, which is the honest way to see how much of a modest rise the fixed costs eat. On a small position, the fee can be larger than the entire gain, and that is worth knowing before placing the order. ",
+    howToUse: [
+      { heading: "Enter the trade", text: "Buy price, sell price, share count." },
+      { heading: "Add both fees", text: "Commission, duty, platform charges." },
+      { heading: "Add dividends and tax", text: "Dividends received and the applicable rate." },
+      { heading: "Check the break-even", text: "The price below which you lose money." },
+    ],
+    useCases: [
+      { title: "Trade review", text: "What a round trip actually earned." },
+      { title: "Position sizing", text: "See how fees scale with size." },
+      { title: "Tax estimates", text: "Set aside the right amount." },
+    ],
+    faq: [
+      { q: "Are losses taxed?", a: "No, the calculator charges tax only on a positive gain." },
+      { q: "Is the tax rate jurisdiction specific?", a: "Yes, you supply the rate." },
+      { q: "Does it include currency conversion?", a: "No, enter figures in one currency." },
+      { q: "Is anything uploaded?", a: "No, all local." },
+    ],
+    relatedTools: ["npv-calculator", "irr-calculator", "rental-yield-calculator"],
+  },
+  "rental-yield-calculator": {
+    title: "Rental Yield",
+    desc: "Gross and net yield, cash flow.",
+    icon: "🏠",
+    category: CATEGORIES.utility,
+    seoTitle: "Rental Yield Calculator — Gross and Net Yield with Vacancy and Mortgage",
+    seoDesc: "Enter a property price, rent, annual costs, vacancy weeks and mortgage payment to get gross yield, net yield, monthly cash flow and the payback period.",
+    seoKeywords: ["rental yield calculator", "gross yield", "net rental yield", "property cash flow", "buy to let"],
+    description:
+      "Gross yield is a marketing number: annual rent divided by price, with the empty weeks, the repairs and the mortgage left out. Net yield and cash flow are the numbers that decide whether the property pays for itself. " +
+      "Enter the price, the monthly rent, the annual costs, how many weeks a year it sits empty, and the mortgage payment if there is one. The page returns gross yield, net yield, monthly and annual cash flow, and a payback period based on net income rather than on rent. " +
+      "A strip shows net yield as rent moves twenty percent either way. When the net yield falls below the mortgage rate, leverage is amplifying a loss rather than a gain, and no amount of price appreciation fixes a monthly shortfall you cannot fund. ",
+    howToUse: [
+      { heading: "Enter price and rent", text: "Purchase price and achievable monthly rent." },
+      { heading: "Add annual costs", text: "Service charge, repairs, insurance, tax." },
+      { heading: "Set vacancy", text: "Weeks per year the unit is empty." },
+      { heading: "Add the mortgage", text: "Monthly payment, or zero if bought outright." },
+    ],
+    useCases: [
+      { title: "Buy-to-let screening", text: "Compare net yields across listings." },
+      { title: "Rent review", text: "What a higher rent does to yield." },
+      { title: "Leverage checks", text: "Yield against mortgage rate." },
+    ],
+    faq: [
+      { q: "Why is net yield lower?", a: "Costs and vacancy are deducted from the rent." },
+      { q: "Is appreciation included?", a: "No, yield is income only." },
+      { q: "What counts as annual costs?", a: "Anything recurring: service charge, maintenance, insurance, tax." },
+      { q: "Does it model tax on rent?", a: "No, include it in annual costs." },
+    ],
+    relatedTools: ["loan-amortization-calculator", "net-worth-calculator", "depreciation-calculator"],
+  },
+  "meeting-time-planner": {
+    title: "Meeting Time Planner",
+    desc: "Find the hour everyone can take.",
+    icon: "🕰️",
+    category: CATEGORIES.time,
+    seoTitle: "Meeting Time Planner — Cross-Time-Zone Slot Finder for Work Hours",
+    seoDesc: "Pick the participants cities and a window to see the next seven days of candidate slots, each shown in every local clock with the cost of the compromise.",
+    seoKeywords: ["meeting time planner", "time zone meeting", "find overlap", "scheduling across zones", "world meeting"],
+    description:
+      "Scheduling across continents is a search, not a conversion. Knowing that London is eight hours behind Beijing does not tell you which hour is tolerable for all three parties, and the answer changes with the season. " +
+      "Choose the time zones involved and a comfort window, for example nine to six. The planner scans the next seven days in half-hour steps, reads each zone's local clock at every candidate instant from the platform time-zone database, and ranks slots by how far outside their window each participant would be. " +
+      "Slots where everyone lands inside the window are shown in green and usually appear within a day or two of scanning. When no such slot exists, the table shows the least-bad options and states the deviation in hours, which is the number to take into the negotiation. ",
+    howToUse: [
+      { heading: "Pick the zones", text: "One chip per city involved." },
+      { heading: "Set the window", text: "The hours you consider civilised." },
+      { heading: "Read the top rows", text: "Green means no one is inconvenienced." },
+      { heading: "Negotiate from the cost", text: "The deviation column is the trade-off." },
+    ],
+    useCases: [
+      { title: "Distributed teams", text: "Weekly sync across three regions." },
+      { title: "Client calls", text: "Find the least painful hour." },
+      { title: "Interview scheduling", text: "Two zones, one slot." },
+    ],
+    faq: [
+      { q: "Is daylight saving handled?", a: "Yes, offsets come from each instant's real local clock." },
+      { q: "Why does the duration not change the slots?", a: "Arrival time is what is scored; length is a separate check." },
+      { q: "What does 次日 mean?", a: "That city's clock has rolled into the next day." },
+      { q: "Can I add a city not listed?", a: "The list is fixed, but it covers the common business zones." },
+    ],
+    relatedTools: ["world-clock", "work-hours-calculator", "iso-week-number-calculator"],
+  },
+  "printable-monthly-calendar": {
+    title: "Printable Calendar",
+    desc: "Monday-first month, print ready.",
+    icon: "🗓️",
+    category: CATEGORIES.time,
+    seoTitle: "Printable Monthly Calendar — Monday-First Grid with Blank Day Boxes",
+    seoDesc: "Generate a clean month grid for any year from 1900 to 2200, Monday first, with weekend columns marked and day boxes left empty so you can write in them.",
+    seoKeywords: ["printable monthly calendar", "blank calendar", "month grid", "monday start calendar", "calendar pdf"],
+    description:
+      "Printable calendars are usually cluttered with holidays from someone else's country and boxes too small to write in. This one is a grid and nothing else: the month, the weekdays, and empty cells. " +
+      "Pick a year between 1900 and 2200 and a month. The grid starts on Monday, marks the weekend columns, and highlights today when you are looking at the current month. Every cell is tall enough for handwriting a couple of appointments. " +
+      "The print button hands the page to the browser, which drops the controls and the borders. Nothing is uploaded and nothing is stored; the grid is computed from the calendar date you chose, so a leap year is handled without a lookup table. ",
+    howToUse: [
+      { heading: "Pick year and month", text: "Any year from 1900 to 2200." },
+      { heading: "Check the weekday start", text: "Monday is the first column." },
+      { heading: "Print", text: "The button opens the browser print dialog." },
+      { heading: "Write in the cells", text: "Boxes are sized for handwriting." },
+    ],
+    useCases: [
+      { title: "Wall planner", text: "A month to fill in by hand." },
+      { title: "Shift planning", text: "Print and mark rotations." },
+      { title: "Classroom sheets", text: "Blank calendars for exercises." },
+    ],
+    faq: [
+      { q: "Can I start on Sunday?", a: "Not here; the grid is Monday first." },
+      { q: "Are holidays included?", a: "No, the grid is blank by design." },
+      { q: "Does it handle leap years?", a: "Yes, February length comes from the date arithmetic." },
+      { q: "Is it a PDF?", a: "It prints to PDF through the browser dialog." },
+    ],
+    relatedTools: ["iso-week-number-calculator", "printable-weekly-schedule", "meeting-time-planner"],
+  },
   // ---- B10 batch 50: loan comparison, loan payoff, retirement, monthly budget, net worth ----
   "loan-comparison-calculator": {
     title: "Loan Comparison",

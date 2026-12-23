@@ -414,6 +414,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 51: group expenses, debt payoff, stock profit, rental yield, meeting planner, printable calendar ----
+  "group-expense-calculator": () => import("@/components/tools/GroupExpenseCalculatorTool"),
+  "debt-payoff-calculator": () => import("@/components/tools/DebtPayoffCalculatorTool"),
+  "stock-profit-calculator": () => import("@/components/tools/StockProfitCalculatorTool"),
+  "rental-yield-calculator": () => import("@/components/tools/RentalYieldCalculatorTool"),
+  "meeting-time-planner": () => import("@/components/tools/MeetingTimePlannerTool"),
+  "printable-monthly-calendar": () => import("@/components/tools/PrintableMonthlyCalendarTool"),
   // ---- B10 batch 50: loan comparison, loan payoff, retirement, monthly budget, net worth ----
   "loan-comparison-calculator": () => import("@/components/tools/LoanComparisonCalculatorTool"),
   "loan-payoff-calculator": () => import("@/components/tools/LoanPayoffCalculatorTool"),
