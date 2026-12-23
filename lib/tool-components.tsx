@@ -414,6 +414,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 48: iso week, work hours, world clock, playback speed, running pace ----
+  "iso-week-number-calculator": () => import("@/components/tools/IsoWeekNumberCalculatorTool"),
+  "work-hours-calculator": () => import("@/components/tools/WorkHoursCalculatorTool"),
+  "world-clock": () => import("@/components/tools/WorldClockTool"),
+  "playback-speed-calculator": () => import("@/components/tools/PlaybackSpeedCalculatorTool"),
+  "running-pace-calculator": () => import("@/components/tools/RunningPaceCalculatorTool"),
   // ---- B10 batch 47: amortization, auto loan, irr, npv, hourly to salary ----
   "loan-amortization-calculator": () => import("@/components/tools/LoanAmortizationCalculatorTool"),
   "auto-loan-calculator": () => import("@/components/tools/AutoLoanCalculatorTool"),

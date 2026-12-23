@@ -186,9 +186,10 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 521 → 526。B10 批次 45：ICS 查看/转换/合并、事件生成、RRULE 展开。
 // 2026-12-23: 526 → 530。B10 批次 46：IBAN、BIC、卡号、欧盟增值税号校验。
 // 2026-12-23: 530 → 535。B10 批次 47：等额本息还款表、车贷、IRR、NPV、时薪年化。
+// 2026-12-23: 535 → 540。B10 批次 48：ISO 周次、工时、世界时钟、播放速度、跑步配速。
 // 2026-12-23: 497 → 501。B9 批次 38：OpenAPI 查看、规格差异、转 TypeScript、代码截图。
 // 2026-12-23: 493 → 497。B9 批次 37：Dockerfile 审查、docker run 转 compose、卡诺图化简、Modbus RTU 解码。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 535);
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 540);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

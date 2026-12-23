@@ -2434,6 +2434,162 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 48: iso week, work hours, world clock, playback speed, running pace ----
+  "iso-week-number-calculator": {
+    title: "ISO Week Number",
+    desc: "Week number and week range.",
+    icon: "🗓️",
+    category: CATEGORIES.time,
+    seoTitle: "ISO Week Number Calculator — Week Number and Monday-to-Sunday Range",
+    seoDesc: "Pick a date to get its ISO 8601 week number and year, the weekday, the Monday-to-Sunday range of that week, and whether that year has 52 or 53 ISO weeks.",
+    seoKeywords: ["iso week number", "week number calculator", "what week is it", "iso 8601 week", "calendar week"],
+    description:
+      "Payroll, logistics and factory schedules run on week numbers, and every January someone asks which week it is and gets two different answers. ISO 8601 has one answer, and it is not the same as the week counting in your spreadsheet. " +
+      "Pick a date. The page returns the ISO week and year, the weekday number where Monday is one, and the Monday-to-Sunday span of that week. The year rule is the part people trip on: the week containing the first Thursday is week one, so 30 December can already be week one of the next year. " +
+      "It also states how many ISO weeks the year has, 52 or 53, because a 53-week year shifts every downstream report by a week and deserves to be flagged before it happens rather than after. ",
+    howToUse: [
+      { heading: "Pick a date", text: "Any date in the week you care about." },
+      { heading: "Read the week", text: "Formatted as 2026-W01 so it sorts correctly." },
+      { heading: "Check the range", text: "Monday and Sunday dates for that week." },
+      { heading: "Note the year length", text: "53-week years shift schedules." },
+    ],
+    useCases: [
+      { title: "Payroll periods", text: "Confirm which week a shift falls into." },
+      { title: "Logistics planning", text: "Week numbers on delivery schedules." },
+      { title: "Report headers", text: "A week stamp that everyone reads the same way." },
+    ],
+    faq: [
+      { q: "Why is 1 January sometimes week 52 or 53?", a: "ISO weeks belong to the year that owns their Thursday." },
+      { q: "Does it use local time?", a: "The calendar date you pick is used as-is, no zone conversion." },
+      { q: "Which years have 53 weeks?", a: "Years where 1 January is Thursday, or a leap year starting Wednesday." },
+      { q: "Is anything uploaded?", a: "No, the arithmetic is local." },
+    ],
+    relatedTools: ["work-hours-calculator", "world-clock", "printable-monthly-calendar"],
+  },
+  "work-hours-calculator": {
+    title: "Work Hours",
+    desc: "Billable time between two stamps.",
+    icon: "⏰",
+    category: CATEGORIES.time,
+    seoTitle: "Work Hours Calculator — Billable Hours with Breaks and Weekends",
+    seoDesc: "Enter a start and end time for net working hours with weekends and a daily break deducted, an optional daily cap, and a per-day breakdown you can audit.",
+    seoKeywords: ["work hours calculator", "billable hours", "hours between times", "timesheet calculator", "work duration"],
+    description:
+      "A timesheet entry that spans a weekend, or a contract that says eight hours a day no matter how long the session ran, breaks the naive subtraction. Working out the billable number by hand is where disputes start. " +
+      "Enter the start and end stamps. The page splits the range by calendar day, then applies the rules you choose: skip Saturday and Sunday, deduct a break once per day that actually has hours, and cap each day at a maximum. " +
+      "Every day is listed with the hours it contributed or the note that it was skipped, so the total can be audited line by line instead of trusted. Overnight and multi-day ranges work through the same path — a Friday-night to Monday-morning shift shows the weekend it crossed. ",
+    howToUse: [
+      { heading: "Enter both stamps", text: "YYYY-MM-DD HH:MM, local time." },
+      { heading: "Choose the weekend rule", text: "Skip or count Saturday and Sunday." },
+      { heading: "Set the break and cap", text: "Break minutes per working day, optional daily ceiling." },
+      { heading: "Check the day list", text: "Each date shows what it added." },
+    ],
+    useCases: [
+      { title: "Timesheet reconciliation", text: "Show why 40 hours became 37." },
+      { title: "Contractor invoicing", text: "Billable hours with a documented break rule." },
+      { title: "Overnight shifts", text: "Ranges that cross midnight and weekends." },
+    ],
+    faq: [
+      { q: "Are public holidays handled?", a: "No; pick dates manually or subtract them afterwards." },
+      { q: "Does it understand time zones?", a: "No, both stamps are read as the same local clock." },
+      { q: "What does the daily cap do?", a: "It trims any day longer than the cap before summing." },
+      { q: "Is the data uploaded?", a: "No, it stays in the page." },
+    ],
+    relatedTools: ["iso-week-number-calculator", "world-clock", "hourly-to-salary-calculator"],
+  },
+  "world-clock": {
+    title: "World Clock",
+    desc: "Local times plus work overlap.",
+    icon: "🌍",
+    category: CATEGORIES.time,
+    seoTitle: "World Clock with Work-Hour Overlap — Times and Shared Hours by City",
+    seoDesc: "See the current time in sixteen cities, each with its UTC offset and date, and how many hours its 09:00–17:00 day overlaps with a chosen base city workday.",
+    seoKeywords: ["world clock", "time zone converter", "meeting overlap", "world time", "utc offset"],
+    description:
+      "A list of city times is easy; the question behind it is whether a call can happen before someone's evening. That needs two numbers per city: the current time and the overlap with your own working day. " +
+      "The clock reads the browser's IANA time-zone database, so offsets follow daylight saving instead of a fixed table that is wrong for half the year. Each row shows the local time, the date with a 明天 or 昨天 marker where the date line matters, and the UTC offset. " +
+      "The last column computes how many hours that city's 09:00–17:00 window shares with the base city's, updated every second. Choose a different base and the overlaps recompute, which is the whole point of the table. ",
+    howToUse: [
+      { heading: "Read the times", text: "All sixteen zones at the current instant." },
+      { heading: "Pick your base", text: "Overlap is measured against that city's workday." },
+      { heading: "Check the date column", text: "Tomorrow or yesterday is flagged." },
+      { heading: "Plan the call", text: "Use the overlap column, not the time difference." },
+    ],
+    useCases: [
+      { title: "Scheduling across regions", text: "Find the hour both sides are awake and at work." },
+      { title: "Support rotas", text: "See what midnight looks like for the on-call team." },
+      { title: "Travel planning", text: "Confirm the offset before booking a call." },
+    ],
+    faq: [
+      { q: "Is daylight saving included?", a: "Yes, offsets come from the IANA database via Intl." },
+      { q: "Can I add my own city?", a: "Sixteen common zones are listed; the data is real, just a fixed set." },
+      { q: "What counts as overlap?", a: "Shared hours between both cities' 09:00–17:00 windows, breaks not deducted." },
+      { q: "Does it need a server?", a: "No, the clock runs in the page." },
+    ],
+    relatedTools: ["work-hours-calculator", "iso-week-number-calculator", "meeting-time-planner"],
+  },
+  "playback-speed-calculator": {
+    title: "Playback Speed",
+    desc: "Runtime at 1.5× and beyond.",
+    icon: "🎧",
+    category: CATEGORIES.time,
+    seoTitle: "Playback Speed Calculator — New Runtime and Time Saved per Hour",
+    seoDesc: "Enter a podcast or lecture length and a speed to get the new runtime, the time saved, and a table of what the same content takes at eight common speeds.",
+    seoKeywords: ["playback speed calculator", "podcast speed", "time saved 1.5x", "video duration at speed", "listen faster"],
+    description:
+      "A forty-hour audiobook at 1.5× is not twenty-six hours and forty minutes by instinct, and the difference matters when you are deciding whether a course fits in a weekend. " +
+      "Enter the original runtime and pick a speed. The page gives the new duration to the second, the time saved, how many minutes each hour yields, and what share of the original you are skipping. " +
+      "The table underneath repeats the calculation at 0.75× to 3×, which is the honest way to see the diminishing return: going from 1× to 1.5× saves twenty minutes an hour, while 2× to 2.5× saves only twelve — and comprehension drops faster than the number does. ",
+    howToUse: [
+      { heading: "Enter the runtime", text: "Minutes at normal speed." },
+      { heading: "Pick a speed", text: "0.75× to 3×, the range players offer." },
+      { heading: "Read the new duration", text: "Given as h:mm:ss." },
+      { heading: "Compare the table", text: "Marginal savings shrink as speed rises." },
+    ],
+    useCases: [
+      { title: "Course planning", text: "Decide whether a lecture series fits the week." },
+      { title: "Audiobook estimates", text: "Convert a 12-hour title at 1.75×." },
+      { title: "Meeting recordings", text: "Know the review time before starting." },
+    ],
+    faq: [
+      { q: "Is pitch correction assumed?", a: "Yes; this is duration arithmetic, not audio processing." },
+      { q: "Does it work for video too?", a: "Any content with a fixed runtime." },
+      { q: "Why cap at 3×?", a: "Most players stop there; higher speeds are rarely usable." },
+      { q: "Is anything uploaded?", a: "No, it is a multiplication." },
+    ],
+    relatedTools: ["running-pace-calculator", "work-hours-calculator", "world-clock"],
+  },
+  "running-pace-calculator": {
+    title: "Pace Calculator",
+    desc: "Pace, speed and splits.",
+    icon: "🏃",
+    category: CATEGORIES.time,
+    seoTitle: "Running Pace Calculator — Min per Km, Speed and Cumulative Splits",
+    seoDesc: "Enter a distance and a finish time to get pace per kilometre and per mile, average speed, and the cumulative clock time at every kilometre split along the way.",
+    seoKeywords: ["running pace calculator", "pace per km", "marathon pace", "split times", "running speed"],
+    description:
+      "Race plans are built from pace, and pace is the one number that converts a finish time into a training target. Doing it in your head at kilometre eleven is not the moment to start. " +
+      "Enter the distance in kilometres and the time as hours, minutes and seconds. The page returns pace per kilometre in the familiar m:ss form, the same pace per mile, and average speed — three ways of saying one thing, because race calculators differ in which they ask for. " +
+      "It also lists the cumulative time at each whole kilometre for an even split, which is what a pacing band is written from. Distances with a fraction, like a 21.1 km half marathon, keep the final partial split with its real distance. ",
+    howToUse: [
+      { heading: "Enter the distance", text: "Kilometres; 21.1 for a half marathon." },
+      { heading: "Enter the finish time", text: "Hours, minutes and seconds separately." },
+      { heading: "Read the pace", text: "Per km and per mile, plus km/h." },
+      { heading: "Use the splits", text: "Cumulative times for an even pace." },
+    ],
+    useCases: [
+      { title: "Race pacing", text: "Write a split band from a target time." },
+      { title: "Training zones", text: "Convert a long run into a target pace." },
+      { title: "Treadmill conversion", text: "Match a speed setting to an outdoor pace." },
+    ],
+    faq: [
+      { q: "Is elevation considered?", a: "No; it is flat-course arithmetic." },
+      { q: "Why do splits not match my watch?", a: "This assumes a perfectly even pace; real runs vary." },
+      { q: "Can I use miles?", a: "Enter 1.609 km per mile, or read the per-mile pace column." },
+      { q: "Is my data private?", a: "Yes, everything is local." },
+    ],
+    relatedTools: ["playback-speed-calculator", "work-hours-calculator", "world-clock"],
+  },
   // ---- B10 batch 47: amortization, auto loan, irr, npv, hourly to salary ----
   "loan-amortization-calculator": {
     title: "Amortization",
