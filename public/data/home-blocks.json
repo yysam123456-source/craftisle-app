@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-22T22:36:16.607Z",
+  "lastUpdated": "2026-12-23T22:23:29.888Z",
   "totalResources": 19591,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/22/2026)",
+      "subtitle": "Top tools by GitHub stars (12/23/2026)",
       "type": "resource-list",
       "resources": [
         {
@@ -398,6 +398,58 @@
           "tags": []
         },
         {
+          "id": "misc-14882",
+          "name": "MAS",
+          "description": "Windows & Office Activation , [2](https://discord.gg/j2yFsV5ZVC)",
+          "url": "https://rentry.co/FMHYB64#mas",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 204235,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "misc-15167",
+          "name": "Excalidraw",
+          "description": "Whiteboard",
+          "url": "https://excalidraw.com/",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 137884,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "misc-14692",
+          "name": "RustDesk",
+          "description": "** / All Platforms",
+          "url": "https://rustdesk.com/",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 136989,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "misc-15055",
+          "name": "Whisper",
+          "description": "Audio Transcription / Windows, macOS, Linux , [2](https://ggml.ai/whisper.cpp/)",
+          "url": "https://github.com/openai/whisper",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 115352,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "misc-09287",
           "name": "⁠Scrapling",
           "description": "Web Scraper",
@@ -411,6 +463,19 @@
           "tags": []
         },
         {
+          "id": "misc-14677",
+          "name": "Windows Terminal",
+          "description": ", [Tabby](https://tabby.sh/) , [MobaXterm](https://mobaxterm.mobatek.net/) or [WezTerm](https://wezfurlong.org/wezterm/) - Terminal Emulators / Windows",
+          "url": "https://www.microsoft.com/store/productId/9N0DX20HK701",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 105737,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "misc-09293",
           "name": "Crawl4AI",
           "description": "LLM-Friendly Scraper / Crawler",
@@ -418,71 +483,6 @@
           "category": "Misc",
           "categoryName": "Misc",
           "githubStars": 89238,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-08432",
-          "name": "tesseract",
-          "description": "CLI OCR / Windows, macOS, Linux",
-          "url": "https://github.com/tesseract-ocr/tesseract",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 78006,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-08624",
-          "name": "VaultWarden",
-          "description": "Self-Hosted",
-          "url": "https://github.com/dani-garcia/vaultwarden",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 72938,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-08590",
-          "name": "Pake",
-          "description": "Turn Webpages into Desktop Apps",
-          "url": "https://github.com/tw93/Pake",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 64614,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-08437",
-          "name": "Umi-OCR",
-          "description": "/ Windows, Linux",
-          "url": "https://github.com/hiroi-sora/Umi-OCR/blob/main/README_en.md",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 49609,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-08726",
-          "name": "RSSHub",
-          "description": "/ [GitHub](https://github.com/DIYgod/RSSHub)",
-          "url": "https://docs.rsshub.app/",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 47731,
           "icon": null,
           "isFree": false,
           "isOpenSource": false,
