@@ -2434,6 +2434,71 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 43: dc circuit lab, logic simulator ----
+  "dc-circuit-lab": {
+    title: "DC Circuit Lab",
+    desc: "Nodal analysis of a netlist.",
+    icon: "🔌",
+    category: CATEGORIES.dev,
+    seoTitle: "DC Circuit Lab — Solve Node Voltages, Branch Currents and Power from a Netlist",
+    seoDesc: "Type a small netlist of resistors and sources and get the DC operating point: every node voltage, each branch current and its power, solved by nodal analysis.",
+    seoKeywords: ["dc circuit solver", "nodal analysis", "netlist solver", "voltage divider calculator", "circuit calculator"],
+    description:
+      "A resistor network is easy to draw and annoying to solve: three nodes already means a linear system, and a divider question quickly turns into node voltages you have to keep straight. " +
+      "This page takes a small netlist — R1 a b 1k, V1 a b 5, I1 a b 1m — builds the modified nodal matrix, and solves it with Gaussian elimination with partial pivoting. Node 0 or GND is the reference, values accept SPICE-style suffixes (1k, 4.7k, 100n, 2.2Meg), and the answer lists every node voltage, the current through each element and the power it absorbs. " +
+      "The power column doubles as a check: resistors sum to what the sources deliver, so a total near zero means the solution is consistent. A singular matrix is reported as such rather than printed as nonsense — usually a node with no DC path to ground, or two ideal sources fighting each other. ",
+    howToUse: [
+      { heading: "Write the netlist", text: "One element per line, node 0 as ground." },
+      { heading: "Solve", text: "Node voltages, currents and power appear together." },
+      { heading: "Read the power balance", text: "The total should be close to zero." },
+      { heading: "Download", text: "A Markdown operating point for a lab report." },
+    ],
+    useCases: [
+      { title: "Checking a divider", text: "Confirm the loaded output, not just the unloaded ratio." },
+      { title: "Sensor bias networks", text: "See the node voltages before building it." },
+      { title: "Teaching nodal analysis", text: "Compare your hand solution with the matrix result." },
+    ],
+    faq: [
+      { q: "Does it handle capacitors or inductors?", a: "No. At DC they are open and short, so this tool covers resistive networks only." },
+      { q: "Are the sources ideal?", a: "Yes; a real supply's internal resistance can be added as a series resistor." },
+      { q: "What does a singular matrix mean?", a: "The network has no unique solution — usually a floating node or two conflicting ideal sources." },
+      { q: "Which direction is positive current?", a: "From node a to node b through the element, as written on the line." },
+      { q: "Is anything uploaded?", a: "No, the solve happens in the page." },
+    ],
+    relatedTools: ["rc-rlc-bode-plot", "op-amp-gain-calculator", "logic-circuit-simulator"],
+  },
+  "logic-circuit-simulator": {
+    title: "Logic Simulator",
+    desc: "Gates in, truth table out.",
+    icon: "🔀",
+    category: CATEGORIES.dev,
+    seoTitle: "Combinational Logic Simulator — Gates to a Full Truth Table",
+    seoDesc: "Describe a gate netlist and get the complete truth table: AND, OR, NOT, NAND, NOR, XOR, XNOR and BUF, multi-level nets, cycle detection and TSV export.",
+    seoKeywords: ["logic simulator", "truth table generator", "combinational logic", "gate netlist", "boolean circuit"],
+    description:
+      "When a circuit is combinational, the whole specification fits in a truth table — and writing that table by hand for anything past two inputs is where mistakes breed. A gate-level netlist is a shorter, less error-prone way to say the same thing. " +
+      "Write the inputs, the gates and the outputs: IN a b, XOR s a b, AND c a b, OUT sum s. The page resolves gates in dependency order, so multi-level nets work without you sorting them, and it evaluates all 2^n input combinations when there are twelve or fewer inputs. " +
+      "Output is tab-separated, ready to paste into a spreadsheet or diff against a specification. Feedback loops are reported as loops rather than silently resolved to a value, because a combinational simulator that guesses is worse than one that refuses. ",
+    howToUse: [
+      { heading: "Declare inputs", text: "IN a b c" },
+      { heading: "Add gates", text: "XOR s a b — output name first, then its inputs." },
+      { heading: "Name the outputs", text: "OUT sum s" },
+      { heading: "Read or export the table", text: "TSV for a spreadsheet or a test bench fixture." },
+    ],
+    useCases: [
+      { title: "Spec a small circuit", text: "A truth table is the clearest possible documentation." },
+      { title: "Check a decoder", text: "Compare the generated table against the datasheet." },
+      { title: "Build test vectors", text: "Export TSV and drive a simulation from it." },
+    ],
+    faq: [
+      { q: "Does it handle sequential logic?", a: "No, it is combinational only; loops are reported rather than simulated." },
+      { q: "How many inputs can it enumerate?", a: "Twelve, i.e. 4096 rows." },
+      { q: "Can gates take more than two inputs?", a: "Not currently: the gates are strictly two-input (one for NOT and BUF)." },
+      { q: "Are gates evaluated in the order written?", a: "No, dependency order is resolved automatically, so order does not matter." },
+      { q: "Is the netlist uploaded?", a: "No, everything runs in the page." },
+    ],
+    relatedTools: ["truth-table-generator", "karnaugh-map-solver", "dc-circuit-lab"],
+  },
   // ---- B9 batch 42: sbom diff, license report, translation checker, op-amp, bode ----
   "sbom-diff": {
     title: "SBOM Diff",

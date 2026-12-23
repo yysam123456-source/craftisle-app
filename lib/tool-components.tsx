@@ -414,6 +414,9 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B9 batch 43: dc circuit lab, logic simulator ----
+  "dc-circuit-lab": () => import("@/components/tools/DcCircuitLabTool"),
+  "logic-circuit-simulator": () => import("@/components/tools/LogicCircuitSimulatorTool"),
   // ---- B9 batch 42: sbom diff, license report, translation checker, op-amp, bode ----
   "sbom-diff": () => import("@/components/tools/SbomDiffTool"),
   "sbom-license-report": () => import("@/components/tools/SbomLicenseReportTool"),
