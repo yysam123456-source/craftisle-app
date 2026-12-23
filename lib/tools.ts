@@ -2434,6 +2434,167 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B8 batch 34: av sync, mp4/mkv subtitles, burn subs, watermark ----
+  "audio-video-sync-test": {
+    title: "Audio Video Sync Test",
+    desc: "Measure lip-sync drift.",
+    icon: "🎬",
+    category: CATEGORIES.utility,
+    seoTitle: "Audio Video Sync Test — Measure Lip Sync Drift in Browser",
+    seoDesc: "Compare a clip's sound against its picture and get the offset in milliseconds, from loudness and brightness spikes. Measured in your browser, no upload.",
+    seoKeywords: ["av sync test", "lip sync check", "audio video delay", "sync offset", "clap test"],
+    description:
+      "Bad sync is easiest to hear and hardest to measure: a tenth of a second reads as a badly dubbed film. This page measures it instead of guessing — it builds a loudness curve from the decoded audio and a brightness curve from sampled frames, then slides one against the other until they line up." +
+      "Both curves only carry transients: claps, door slams, hard cuts. What matters is not the absolute shape but where the spikes sit relative to each other, so a positive lag means the picture trails the sound." +
+      "The clip is analysed in the first few seconds you choose, and only the audio and the pixels are read — nothing is uploaded, nothing is re-encoded.",
+    howToUse: [
+      { heading: "Drop the clip", text: "One with a clap, a door or a hard cut." },
+      { heading: "Pick a window", text: "Twenty seconds usually holds a few transients." },
+      { heading: "Read the offset", text: "Positive means the picture is late." },
+      { heading: "Fix and re-check", text: "Move the audio and run it again." },
+    ],
+    useCases: [
+      { title: "Check a transcode", text: "Confirm the delay survived the encode." },
+      { title: "Bluetooth drift", text: "Measure a lagging headphone path." },
+      { title: "Camera audio", text: "Line up a separately recorded track." },
+    ],
+    faq: [
+      { q: "How accurate is it?", a: "It works on forty-millisecond windows, so treat a few frames as noise." },
+      { q: "Why is the score low?", a: "The clip lacks sharp transients; a clap or a cut fixes that." },
+      { q: "Does it change the file?", a: "No. It reports a number and you apply it elsewhere." },
+      { q: "Why did the audio fail to decode?", a: "Some containers use codecs the browser will not open; MP4/AAC and WebM/Opus work." },
+      { q: "Is my footage uploaded?", a: "No, decoding and sampling happen in this tab." },
+    ],
+    relatedTools: ["subtitle-drift-fixer", "video-studio", "timecode-calculator"],
+  },
+  "mp4-subtitle-extractor": {
+    title: "MP4 Subtitle Extractor",
+    desc: "Pull the text track out.",
+    icon: "💬",
+    category: CATEGORIES.converter,
+    seoTitle: "MP4 Subtitle Extractor — Embedded Text Track to SRT",
+    seoDesc: "Read the embedded tx3g text track of an MP4, M4V or MOV and write it back out as SRT or VTT. Parsed sample by sample in your browser, nothing uploaded.",
+    seoKeywords: ["mp4 subtitle extractor", "extract srt from mp4", "tx3g to srt", "m4v subtitles", "hardcoded vs embedded"],
+    description:
+      "An MP4 can carry subtitles as a text track, separate from the picture. Players show them over the video and editors often cannot export them, which is why they get retyped by hand." +
+      "The track is ordinary sample data: a timing table says how long each sample shows, an offset table says where its bytes are, and each sample is a two-byte length followed by UTF-8 text. This page walks those tables, pulls the text out and writes an SRT." +
+      "Nothing is decoded and nothing is re-muxed, so a 2 GB file takes as long as reading its tables plus the sample bytes. If the film has burned-in subtitles instead of a track, the report says so rather than inventing text.",
+    howToUse: [
+      { heading: "Drop the MP4", text: "MOV and M4V use the same tables." },
+      { heading: "Read the track list", text: "Format, language and sample count." },
+      { heading: "Check the preview", text: "First sixty cues on screen." },
+      { heading: "Download", text: "SRT or VTT, ready for the editor." },
+    ],
+    useCases: [
+      { title: "Recover lost subtitles", text: "Pull the track before re-encoding." },
+      { title: "Translate a film", text: "Get the source text to work from." },
+      { title: "Audit a delivery", text: "Confirm the subtitle track exists at all." },
+    ],
+    faq: [
+      { q: "Why no cues?", a: "The file has burned-in subtitles, or the track is WebVTT-in-MP4 (wvtt), which stores no plain text." },
+      { q: "Does it support styled subtitles?", a: "Text comes out plain; colours and positions are in side boxes this reader skips." },
+      { q: "Is the language tag reliable?", a: "It comes from mdhd and is often wrong or missing." },
+      { q: "Will the timings be exact?", a: "They come from the sample table, so they match what the player shows." },
+      { q: "Is my video uploaded?", a: "No. Only the tables and text samples are read, in this tab." },
+    ],
+    relatedTools: ["subtitle-converter", "mkv-track-extractor", "subtitle-checker"],
+  },
+  "mkv-track-extractor": {
+    title: "MKV Track Extractor",
+    desc: "List tracks, pull subtitles.",
+    icon: "📼",
+    category: CATEGORIES.converter,
+    seoTitle: "MKV Track Extractor — List Tracks and Export Text Subtitles",
+    seoDesc: "List every track in an MKV or WebM file and export the text subtitle stream as SRT. Only the EBML structure is read, in your browser, nothing uploaded.",
+    seoKeywords: ["mkv track extractor", "mkv subtitles to srt", "webm tracks", "matroska subtitle export", "ebml reader"],
+    description:
+      "Matroska files are a tree of elements, each with a length, so a tool can walk the structure and skip the gigabytes of video without decoding a frame. That is exactly what this page does: it reads the track list, then the subtitle blocks." +
+      "Subtitles live in blocks inside clusters. Each block carries a track number, a timecode relative to its cluster and the payload — plain UTF-8 for S_TEXT/UTF8, or ASS dialogue fields (without the keyword) for S_TEXT/ASS. Both are converted to cues here." +
+      "End times are not always written down. When the file provides a block duration it is used; otherwise a cue ends where the next one starts, which is what players do too.",
+    howToUse: [
+      { heading: "Drop the MKV", text: "WebM works the same way." },
+      { heading: "Read the track list", text: "Type, codec, language per track." },
+      { heading: "Pick a text track", text: "Only text tracks can leave as SRT." },
+      { heading: "Download", text: "One SRT per track." },
+    ],
+    useCases: [
+      { title: "Archive a series", text: "Keep subtitles as text, not bitmaps." },
+      { title: "Check a release", text: "See whether a subtitle track is even inside." },
+      { title: "Re-time a dub", text: "Start from the original text." },
+    ],
+    faq: [
+      { q: "Why no subtitle button?", a: "The track is bitmap (S_VOBSUB or PGS), which needs OCR, not parsing." },
+      { q: "Why does the codec say S_TEXT/ASS?", a: "Those blocks are ASS dialogue lines; the reader strips the eight style fields." },
+      { q: "Does it extract audio or video?", a: "No. Pulling those needs a muxer; this page is for structure and text." },
+      { q: "Are end times approximate?", a: "Only when the file omits block durations." },
+      { q: "Is my file uploaded?", a: "No, the EBML is walked in this tab." },
+    ],
+    relatedTools: ["mp4-subtitle-extractor", "subtitle-converter", "video-studio"],
+  },
+  "burn-subtitles-into-video": {
+    title: "Burn Subtitles Into Video",
+    desc: "Hardcode captions, locally.",
+    icon: "🔥",
+    category: CATEGORIES.converter,
+    seoTitle: "Burn Subtitles Into Video — Hardcode SRT Captions in Browser",
+    seoDesc: "Draw an SRT or VTT caption onto every frame and record the result as WebM. No ffmpeg, no upload — the canvas and the recorder do it inside your browser tab.",
+    seoKeywords: ["burn subtitles", "hardcode subtitles", "srt to video", "hardsub video online", "caption video"],
+    description:
+      "Some platforms ignore sidecar subtitles and some viewers leave them off, which is why people hardcode captions into the picture. The usual way is ffmpeg; this page does it with a canvas and the browser's own recorder." +
+      "Each animation frame is drawn to a canvas — the current video frame, then the caption that is active at that moment — and the canvas stream is recorded. Because browsers encode in real time, a three-minute clip takes three minutes, with no upload and no queue." +
+      "Caption layout follows broadcast habits: a translucent box, three lines at most, sitting above the bottom edge so it clears player controls. The output is WebM/VP9, which plays everywhere a modern browser does.",
+    howToUse: [
+      { heading: "Drop the video and subtitles", text: "SRT or VTT, auto-detected." },
+      { heading: "Set the caption size", text: "Pixels, relative to the frame." },
+      { heading: "Record", text: "Keep the tab in front while it runs." },
+      { heading: "Download the result", text: "WebM with the text baked in." },
+    ],
+    useCases: [
+      { title: "Social uploads", text: "Platforms that strip sidecar captions." },
+      { title: "Client previews", text: "Files that play captions anywhere." },
+      { title: "Archive copies", text: "One file that carries its own text." },
+    ],
+    faq: [
+      { q: "Can it output MP4?", a: "Only where the browser exposes an MP4 recorder; otherwise WebM." },
+      { q: "Is the audio kept?", a: "When the browser allows capturing the video element's audio track." },
+      { q: "Can I style the captions?", a: "Font size and position are adjustable; per-word styling is not." },
+      { q: "Why is it slow?", a: "Recording runs at playback speed because encoding is real time." },
+      { q: "Is anything uploaded?", a: "No, the whole pipeline is local." },
+    ],
+    relatedTools: ["subtitle-converter", "video-watermark", "subtitle-checker"],
+  },
+  "video-watermark": {
+    title: "Video Watermark",
+    desc: "Stamp text onto a clip.",
+    icon: "💧",
+    category: CATEGORIES.converter,
+    seoTitle: "Video Watermark — Add a Text Watermark to a Clip in Browser",
+    seoDesc: "Stamp a line of text onto every frame with adjustable position, size and opacity, previewed on a still frame and then recorded to WebM locally, no upload.",
+    seoKeywords: ["video watermark", "add watermark to video", "text overlay video", "brand a clip", "watermark opacity"],
+    description:
+      "A watermark turns a clip into something you can hand out: it says who made it and where it came from, and it survives re-uploads that strip metadata. This page draws the text frame by frame and records the canvas." +
+      "The workflow is still-first: scrub to a frame, run the preview, and look at whether the text fights the picture. Corner placement with a soft shadow reads on almost anything; the centre is for previews you expect to be stolen." +
+      "Output is WebM, recorded in real time, with the audio track attached when the browser allows it. The source file is untouched.",
+    howToUse: [
+      { heading: "Drop the clip", text: "Any video the browser decodes." },
+      { heading: "Type the text", text: "A handle, a domain, a name." },
+      { heading: "Preview the still", text: "Check it against the busiest frame." },
+      { heading: "Record and download", text: "WebM with the mark baked in." },
+    ],
+    useCases: [
+      { title: "Client review copies", text: "Mark drafts before sending." },
+      { title: "Portfolio clips", text: "Attach a handle to every share." },
+      { title: "Internal previews", text: "Discourage leaks with a visible name." },
+    ],
+    faq: [
+      { q: "Can I use an image logo?", a: "Not in this version; text only." },
+      { q: "Can I move the mark over time?", a: "No, it stays put for the whole clip." },
+      { q: "Why is the output WebM?", a: "That is what the browser's recorder writes." },
+      { q: "Does it remove the mark again?", a: "No. Keep the original; the output is a new file." },
+      { q: "Is the file uploaded?", a: "No, drawing and recording happen locally." },
+    ],
+    relatedTools: ["video-compress", "burn-subtitles-into-video", "video-studio"],
+  },
   // ---- B8 batch 33: pixelation, scopes, cue player, storyboard, dcp check ----
   "video-pixelation": {
     title: "Video Pixelation",

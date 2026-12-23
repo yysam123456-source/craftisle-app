@@ -410,6 +410,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 34: av sync, mp4/mkv subtitles, burn subs, watermark ----
+  "audio-video-sync-test": () => import("@/components/tools/AudioVideoSyncTestTool"),
+  "mp4-subtitle-extractor": () => import("@/components/tools/Mp4SubtitleExtractorTool"),
+  "mkv-track-extractor": () => import("@/components/tools/MkvTrackExtractorTool"),
+  "burn-subtitles-into-video": () => import("@/components/tools/BurnSubtitlesTool"),
+  "video-watermark": () => import("@/components/tools/VideoWatermarkTool"),
   // ---- B8 batch 33: pixelation, scopes, cue player, storyboard, dcp check ----
   "video-pixelation": () => import("@/components/tools/VideoPixelationTool"),
   "video-waveform-vectorscope": () => import("@/components/tools/VideoWaveformVectorscopeTool"),
