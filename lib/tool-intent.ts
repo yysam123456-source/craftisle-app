@@ -40,6 +40,11 @@ export const QUERY_SYNONYMS: Record<string, string[]> = {
   转成: ["convert", "to"],
   变成: ["convert"],
   压缩: ["compress", "compressor", "shrink"],
+  压小: ["compress", "shrink"],
+  变小: ["compress", "resize", "shrink"],
+  减小: ["compress", "reduce"],
+  瘦身: ["compress", "optimize", "shrink"],
+  优化: ["optimize", "compress"],
   解压: ["zip", "extract", "unzip"],
   打包: ["zip", "archive"],
   合并: ["merge", "join", "combine"],
@@ -351,10 +356,55 @@ export function buildIntentIndex(tools: IntentTool[]): IntentIndex {
  * 规则（按权重）：slug 全等 100；格式对命中 60；slug 含全部词 40；标题含全部词 30；
  * 每个词在 slug 命中 +12、标题 +10、关键词 +8、描述 +3。至少命中一个词才进结果。
  */
+/**
+ * 从索引里归纳「格式词」：在 ≥2 个工具的 (源,目标) 两端出现过的 token。
+ * 用来判断用户话里的 excel / json / gif 到底是格式约束，还是随口一提。
+ */
+/**
+ * 「泛媒体词」——它们出现在格式对的某一端（image / pdf / video…），但并不构成
+ * 格式约束。搜「照片改小尺寸」时，svg→image 这类工具的 image 端匹配不该被当成
+ * 「就是这把工具」，否则任何带 image 的转换器都能压过 image-resize。
+ */
+const GENERIC_MEDIA = new Set([
+  "image",
+  "photo",
+  "picture",
+  "video",
+  "audio",
+  "text",
+  "pdf",
+  "file",
+  "document",
+  "doc",
+  "data",
+  "string",
+  "table",
+  "sheet",
+]);
+
+const formatTokenCache = new WeakMap<IntentIndex, Set<string>>();
+function getFormatTokens(index: IntentIndex): Set<string> {
+  const cached = formatTokenCache.get(index);
+  if (cached) return cached;
+  const counts = new Map<string, number>();
+  for (const tool of index) {
+    if (!tool.pair) continue;
+    for (const end of tool.pair) {
+      const token = normalizeToken(end);
+      counts.set(token, (counts.get(token) ?? 0) + 1);
+    }
+  }
+  const set = new Set<string>();
+  for (const [token, count] of counts) if (count >= 2) set.add(token);
+  formatTokenCache.set(index, set);
+  return set;
+}
+
 export function matchTools(query: string, index: IntentIndex, limit = 12): IntentHit[] {
   const terms = queryTerms(query);
   if (terms.length === 0) return [];
   const wanted = formatPair(query);
+  const formatTokens = getFormatTokens(index);
   const hits: IntentHit[] = [];
 
   for (const tool of index) {
@@ -377,6 +427,14 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
       else if (titleSet.has(term)) best = action ? 15 : 10;
       else if (keywordSet.has(term)) best = action ? 12 : 8;
       else if (descSet.has(term)) best = action ? 6 : 3;
+      else {
+        // -converter / -extractor / -resizer 这类类别后缀：是弱信号。
+        // 注意不能把后缀直接归一进索引——否则每个 *-converter 都会吃到「转」的
+        // 动作加权，把真正吃这种格式的工具挤下去（excel 转 json 会命中 xml-to-json）。
+        const derived = [`${term}er`, `${term}or`];
+        if (derived.some((variant) => slugSet.has(variant))) best = 7;
+        else if (derived.some((variant) => titleSet.has(variant))) best = 5;
+      }
       if (best > 0) {
         matchedTerms += 1;
         score += best;
@@ -384,6 +442,20 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
     }
 
     if (matchedTerms === 0) continue;
+
+    // 介质别搞错：用户说 pdf，就别把 video-compress 摆到前面。
+    // 只排除「slug 明确写了另一种介质、而且标题/描述里连提都没提用户那种介质」的工具；
+    // 完全没写介质词的通用工具（如 rename、hash）不受影响。
+    const queryMedia = terms.filter((term) => GENERIC_MEDIA.has(term));
+    if (queryMedia.length > 0) {
+      const slugMedia = tool.slugTokens.filter((token) => GENERIC_MEDIA.has(token));
+      const mentionsWanted = queryMedia.some(
+        (token) => slugSet.has(token) || titleSet.has(token) || descSet.has(token),
+      );
+      if (slugMedia.length > 0 && !slugMedia.some((token) => queryMedia.includes(token)) && !mentionsWanted) {
+        continue;
+      }
+    }
 
     // 覆盖度加成：命中的查询词越多越可信。「删除pdf页面」里 remove-*-lines 只
     // 命中 remove，而 pdf-workbench 同时命中 pdf / page / delete，后者才是答案。
@@ -401,6 +473,29 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
     if (wanted && tool.pair && tool.pair[0].startsWith(wanted[0]) && tool.pair[1].startsWith(wanted[1])) {
       score += 60;
       reasons.push("format-pair");
+    } else if (tool.pair) {
+      // 中文口语很少写出 "mp4 to gif"，但同义词层已经把「视频」映射成 video/mp4，
+      // 所以只要工具本身的 (源,目标) 两端都在查询词里，就说明这就是那条格式链路。
+      const termSet = new Set(terms);
+      const source = normalizeToken(tool.pair[0]);
+      const target = normalizeToken(tool.pair[1]);
+      const sourceHit = termSet.has(source);
+      const targetHit = termSet.has(target);
+      if (sourceHit && targetHit) {
+        score += 55;
+        reasons.push("pair-terms");
+      } else if (targetHit && !GENERIC_MEDIA.has(target)) {
+        // 只撞上目标格式时给弱加分，且要求「查询里没有别的格式词被这个工具无视」：
+        // 搜「excel 转 json」时 xml-to-json 的目标端虽然是 json，但用户明明说了 excel，
+        // 这个工具吃不了 excel，就不该因为一个 json 排到最前。
+        const misaligned = [...termSet].some(
+          (term) => term !== target && term !== source && formatTokens.has(term),
+        );
+        if (!misaligned) {
+          score += 20;
+          reasons.push("target-format");
+        }
+      }
     }
     if (terms.length > 1 && terms.every((term) => slugSet.has(term))) {
       score += 40;

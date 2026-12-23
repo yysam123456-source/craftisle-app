@@ -233,6 +233,17 @@ const CASES = [
   ["图片转 excel", "image-to-excel-converter"],
   ["字体转 woff2", "font-to-woff2"],
   ["手机号 身份证 脱敏", "censor"],
+  // 以下是「真人把它当搜索框敲」的长句，来自真实口语样本：带废话、带动词、带单位。
+  // 这类句子以前一条都命不中，现在是主要流量形态，必须钉死。
+  ["我要把heic照片转成jpg", "heic-to-jpg"],
+  ["给身份证打码", "censor"],
+  ["把excel转json", ["csv-json", "csv-to-json"]],
+  ["提取pdf里的文字", "pdf-text-extractor"],
+  ["手机上拍的照片改小尺寸", "image-resize"],
+  // 站点目前没有「压缩 pdf」「视频转 gif」的工具，先钉住"最接近的那个入口"，
+  // 等以后补了对应工具，这两条会自然被更好的结果替换，届时再改期望值。
+  ["pdf太大帮我压小一点", "pdf-tools"],
+  ["视频转成gif", ["apng-to-gif-converter", "create-gif", "video-studio"]],
 ];
 
 const caseMisses = [];
