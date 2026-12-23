@@ -2434,6 +2434,135 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 40: r8 retrace, timing diagram, apk manifest, apk permission diff ----
+  "android-r8-retrace": {
+    title: "R8 Retrace",
+    desc: "Obfuscated stack to real names.",
+    icon: "🧩",
+    category: CATEGORIES.dev,
+    seoTitle: "R8 / ProGuard Retrace — Turn an Obfuscated Stack Trace Back Into Real Names",
+    seoDesc: "Paste mapping.txt and an obfuscated crash stack: the page restores class names, method names and line numbers, and clearly flags the frames it cannot map.",
+    seoKeywords: ["r8 retrace", "proguard retrace", "mapping.txt", "deobfuscate stack trace", "android crash"],
+    description:
+      "A release build of an Android app reports a crash as at a.a.b(SourceFile:15). The names were stripped on purpose, and the only thing that can put them back is the mapping.txt that build produced — which is exactly the file most teams keep next to the build and open once. " +
+      "Paste the mapping file and the stack. Every frame whose class is in the mapping is rewritten with the original class, method and line, and the original line range is interpolated instead of guessed. Frames that belong to the framework, or to a class the mapping does not know, are left exactly as they were and dimmed, so nothing false sneaks into the report. " +
+      "Each rewritten frame carries a note: the mapping range it came from, whether the line fell inside a range, and whether the method was found at all. That matters because a partial match — the class is mapped but the method is not — looks like success until you read the note. ",
+    howToUse: [
+      { heading: "Paste mapping.txt", text: "The file from build/outputs/mapping/release, unmodified." },
+      { heading: "Paste the stack", text: "The logcat or Play Console text, including the leading at." },
+      { heading: "Read the frames", text: "Dimmed frames are untouched, so they stay honest." },
+      { heading: "Copy or download", text: "The whole rewritten stack, ready for the bug ticket." },
+    ],
+    useCases: [
+      { title: "Triaging a release-only crash", text: "R8 names mean nothing; the real method usually does." },
+      { title: "Confirming a line range", text: "See whether the frame is the method body or a lambda." },
+      { title: "Checking a crash report", text: "Validate a third-party report before filing a bug." },
+    ],
+    faq: [
+      { q: "Is the mapping uploaded?", a: "No. It is parsed in the page, which matters because it reveals the source layout." },
+      { q: "Which trace format is read?", a: "Java/Kotlin style frames: at pkg.Class.method(File:line)." },
+      { q: "Why is a frame left as is?", a: "Its class is not in the mapping — usually framework code or a library you did not obfuscate." },
+      { q: "What if the method is missing?", a: "The class is restored and the method is flagged in the note, so you know it is a partial match." },
+      { q: "Does it need matching line numbers?", a: "For ranged entries the original line is interpolated inside the range, not invented outside it." },
+    ],
+    relatedTools: ["binary-file-comparison", "apk-manifest-viewer", "intel-hex-to-bin"],
+  },
+  "timing-diagram-editor": {
+    title: "Timing Diagram",
+    desc: "Text DSL to waveform PNG.",
+    icon: "⏱️",
+    category: CATEGORIES.generator,
+    seoTitle: "Timing Diagram Editor — Draw Digital Waveforms from Plain Text and Export PNG",
+    seoDesc: "Describe a digital timing diagram one character per clock, check bus and clock alignment, then export a clean PNG with 0/1/x/z levels and a shared grid.",
+    seoKeywords: ["timing diagram", "digital waveform", "clock diagram", "spi timing", "waveform generator"],
+    description:
+      "Explaining a bus protocol in prose is slower than showing four lines of waveform. Drawing it in a vector editor is slower still, and the result drifts the moment someone edits the sequence. " +
+      "This page takes a text description instead: one line per signal, one character per clock cell, with an underscore repeating the previous level so a long flat stretch stays readable. Levels are 0, 1, x (unknown, drawn as a hatched band) and z (high impedance, drawn dashed). The renderer puts every signal on the same grid, numbers the cells and exports the canvas at 1x or 2x. " +
+      "It also complains about the mistakes that make a diagram lie: rows of different length, a repeat marker with nothing before it, an unknown character. Those get reported line by line instead of silently shifting on the picture. ",
+    howToUse: [
+      { heading: "Write the signals", text: "One per line, name then colon then the levels." },
+      { heading: "Use repeat markers", text: "An underscore or dot repeats the previous level." },
+      { heading: "Fix the warnings", text: "Rows must be the same number of cells." },
+      { heading: "Export the PNG", text: "Rename the title first; the file is named after it." },
+    ],
+    useCases: [
+      { title: "Documenting an SPI frame", text: "Show clock, MOSI, MISO and CS aligned." },
+      { title: "Reviewing an I2C sequence", text: "Mark the ACK bit and the repeated start." },
+      { title: "Explaining a bus error", text: "Draw the cell where the slave drove z." },
+    ],
+    faq: [
+      { q: "What does x mean?", a: "Unknown or not driven to a defined level; it is drawn as a hatched band." },
+      { q: "And z?", a: "High impedance — drawn as a dashed midline, the usual way a released bus is shown." },
+      { q: "Can rows have different lengths?", a: "No, that would misalign the grid; the page lists the rows that differ." },
+      { q: "Is the export transparent?", a: "No, it is a white PNG at 1x or 2x for pasting into docs." },
+      { q: "Does it simulate the circuit?", a: "No. It only draws what you describe." },
+    ],
+    relatedTools: ["karnaugh-map-solver", "dc-circuit-lab", "modbus-rtu-decoder"],
+  },
+  "apk-manifest-viewer": {
+    title: "APK Manifest",
+    desc: "Package, SDK, permissions.",
+    icon: "📦",
+    category: CATEGORIES.dev,
+    seoTitle: "APK Manifest Viewer — Read Package, SDK Levels, Permissions and Components",
+    seoDesc: "Drop an APK and read its binary AndroidManifest.xml in the browser: package name, version, minSdk and targetSdk, permissions, components and native libs.",
+    seoKeywords: ["apk manifest viewer", "androidmanifest.xml", "axml decoder", "apk permissions", "targetsdk"],
+    description:
+      "The AndroidManifest.xml inside an APK is not text — it is a binary chunk format with a string pool, so unzipping the APK and opening the file gives you noise. The values you actually want to check before shipping are in there: package name, version, minSdk, targetSdk, permissions and which components are exported. " +
+      "Drop the APK and this page unzips it, inflates the compressed entries, decodes the binary XML and prints those fields. It also lists whether the build is debuggable, what allowBackup says, how many dex files it carries and which native libraries ship for which ABI. " +
+      "Nothing is uploaded: the archive is read with the browser's own inflate, so a signed release build never leaves the machine. It reads standard zip APKs; bundles (.aab) are a different container and are rejected with a message rather than half-parsed. ",
+    howToUse: [
+      { heading: "Drop the APK", text: "Standard zip-based APK, not an .aab bundle." },
+      { heading: "Read the header fields", text: "Package, version, minSdk and targetSdk." },
+      { heading: "Check the permissions", text: "Names are shown without the android.permission prefix." },
+      { heading: "Scan the components", text: "Exported activities and services are highlighted." },
+    ],
+    useCases: [
+      { title: "Pre-release sanity check", text: "Confirm targetSdk before a store upload." },
+      { title: "Auditing a third-party APK", text: "See what it asks for without installing." },
+      { title: "Checking an exported component", text: "Spot an activity with no exported flag but an intent filter." },
+    ],
+    faq: [
+      { q: "Does it work on .aab?", a: "No, that is a different container; export a universal APK from the bundle first." },
+      { q: "Is the file uploaded?", a: "No, the unzip and the AXML decode both run in the page." },
+      { q: "Why is the app label a number?", a: "Labels often point at a string resource; the reference is shown as is." },
+      { q: "Are signatures verified?", a: "No, only the manifest is read." },
+      { q: "What about APKs using ZIP64?", a: "They are rejected with a clear message instead of being misread." },
+    ],
+    relatedTools: ["apk-permission-comparison", "android-r8-retrace", "binary-file-comparison"],
+  },
+  "apk-permission-comparison": {
+    title: "APK Permission Diff",
+    desc: "What the new build asks for.",
+    icon: "🛡️",
+    category: CATEGORIES.dev,
+    seoTitle: "APK Permission Comparison — Diff Two Builds' Manifests Before Release",
+    seoDesc: "Drop the old and the new APK to see exactly which permissions and components were added or removed, plus any SDK level change from one build to the next.",
+    seoKeywords: ["apk permission diff", "compare apk manifests", "android permissions", "app update review", "apk comparison"],
+    description:
+      "A new app version that quietly adds a permission is the kind of change that gets an update flagged in review, and reading two manifests side by side is how you catch it before the store does. " +
+      "Drop both APKs. The page decodes each manifest, then lists the union of permissions with a have/does-not-have column for each build and a change label, so added permissions stand out immediately. Package name, version and minSdk/targetSdk changes are shown above the table. " +
+      "Component counts are compared as well, which catches the other common surprise: an activity or service that became exported in the new build. If the package name changed, that is called out — the store treats it as a different app entirely. ",
+    howToUse: [
+      { heading: "Drop both builds", text: "Old first, new second; order only affects the column labels." },
+      { heading: "Check the permission table", text: "Added rows are highlighted." },
+      { heading: "Read the SDK line", text: "A targetSdk jump changes runtime behaviour." },
+      { heading: "Re-compare", text: "Clear and drop a different pair." },
+    ],
+    useCases: [
+      { title: "Reviewing an update", text: "Explain to a client why the store asked about a permission." },
+      { title: "Watching a dependency", text: "A library bump can add permissions silently." },
+      { title: "Auditing a vendor build", text: "Compare what they shipped against what they promised." },
+    ],
+    faq: [
+      { q: "How many files?", a: "Two; the third file replaces the oldest." },
+      { q: "Does order matter?", a: "Only for which column is labelled old and which new." },
+      { q: "Are permissions normalised?", a: "They are compared as full strings, with the android.permission prefix hidden in the table." },
+      { q: "Does it check signature changes?", a: "No, only the manifest contents." },
+      { q: "Is anything uploaded?", a: "No, both APKs are read in the page." },
+    ],
+    relatedTools: ["apk-manifest-viewer", "android-r8-retrace", "binary-file-comparison"],
+  },
   // ---- B9 batch 39: compose, k8s, graphql, hid ----
   "docker-compose-validator": {
     title: "Compose Validator",

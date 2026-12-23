@@ -414,6 +414,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B9 batch 40: r8 retrace, timing diagram, apk manifest, apk permission diff ----
+  "android-r8-retrace": () => import("@/components/tools/AndroidR8RetraceTool"),
+  "timing-diagram-editor": () => import("@/components/tools/TimingDiagramTool"),
+  "apk-manifest-viewer": () => import("@/components/tools/ApkManifestViewerTool"),
+  "apk-permission-comparison": () => import("@/components/tools/ApkPermissionComparisonTool"),
   // ---- B9 batch 39: compose, k8s, graphql, hid ----
   "docker-compose-validator": () => import("@/components/tools/DockerComposeValidatorTool"),
   "kubernetes-yaml-validator": () => import("@/components/tools/KubernetesYamlValidatorTool"),
