@@ -2052,6 +2052,167 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B6 batch 22: crop, resize, bleed audit, owner password, booklet ----
+  "pdf-crop": {
+    title: "Crop PDF",
+    desc: "Trim equal margins off every page.",
+    icon: "✂️",
+    category: CATEGORIES.converter,
+    seoTitle: "Crop PDF — Trim Margins on Every Page",
+    seoDesc: "Crop a PDF by the same margins on every page, in millimetres, to cut white borders off a scan or trim a page down to its content, in your browser. No upload.",
+    seoKeywords: ["crop pdf", "trim pdf margins", "remove white border pdf", "pdf crop box", "cut pdf page"],
+    description:
+      "Scanned pages carry a white frame from the scanner bed, and photocopied pages carry a shadow. Cropping removes them without re-encoding anything, because the crop box simply tells readers which part of the page is the page." +
+      "Margins are in millimetres and applied to every page from the current visible area, so a file that was already cropped shrinks further instead of jumping back to its full sheet." +
+      "The content outside the box is hidden, not deleted — that is what a crop box is. If you need the removed material gone from the file as well, rebuild the page instead of cropping it.",
+    howToUse: [
+      { heading: "Measure the border", text: "A typical scan leaves 5–15 mm of white." },
+      { heading: "Set four margins", text: "Same value on all sides is common." },
+      { heading: "Crop", text: "The result keeps every page's layout." },
+      { heading: "Check the size", text: "The tool reports the new page size." },
+    ],
+    useCases: [
+      { title: "Scan cleanup", text: "Remove the scanner bed frame." },
+      { title: "Slide decks", text: "Trim an oversized export to 16:9." },
+      { title: "Printing", text: "Fit a page inside a binder margin." },
+    ],
+    faq: [
+      { q: "Does cropping delete content?", a: "No, the crop box hides it. Most viewers honour it; some print dialogs offer to print the full page anyway." },
+      { q: "Can I crop different margins per page?", a: "Not in one pass; split the file or run it per page group." },
+      { q: "Will text reflow?", a: "No. A crop changes the visible area only, never the layout." },
+      { q: "Why did my page get smaller than expected?", a: "Margins come off the visible area, so cropping twice compounds. Reload the original file to start over." },
+      { q: "Is the file uploaded?", a: "No, it is cropped in this tab." },
+    ],
+    relatedTools: ["pdf-info-viewer", "resize-pdf-pages", "pdf-tiler", "pdf-merge"],
+  },
+  "resize-pdf-pages": {
+    title: "Resize PDF Pages",
+    desc: "Put every page on one standard sheet size.",
+    icon: "📄",
+    category: CATEGORIES.converter,
+    seoTitle: "Resize PDF Pages — A4, Letter, A3",
+    seoDesc: "Resize every PDF page to A4, Letter or A3, keeping the aspect ratio or stretching to fill, with portrait or landscape output, all in your browser. No upload.",
+    seoKeywords: ["resize pdf pages", "pdf page size converter", "a4 pdf", "letter to a4", "scale pdf page"],
+    description:
+      "A bundle that mixes A4 and Letter prints badly and binds worse. This rebuilds each page on one sheet size, centred, so the stack is uniform when it comes out of the printer." +
+      "Fit keeps the aspect ratio and leaves margins, which is what nearly every document wants; fill stretches to the sheet rectangle, which suits forms and drawings where the page edge matters more than proportion." +
+      "Scaling up is flagged rather than blocked, because a vector page enlarges cleanly while a scanned bitmap gains nothing but blur.",
+    howToUse: [
+      { heading: "Pick the sheet", text: "A4 for most of the world, Letter for the US." },
+      { heading: "Choose fit or fill", text: "Fit preserves proportion." },
+      { heading: "Pick orientation", text: "Landscape rotates the sheet, not the content." },
+      { heading: "Download", text: "Pages keep their order and count." },
+    ],
+    useCases: [
+      { title: "Print uniformity", text: "Make a mixed bundle printable." },
+      { title: "Submission portals", text: "Many demand A4 exactly." },
+      { title: "Printing booklets", text: "Uniform pages fold predictably." },
+    ],
+    faq: [
+      { q: "Does it rotate landscape pages?", a: "No. Orientation sets the sheet; content that was already landscape keeps its own rotation, scaled to fit." },
+      { q: "Why is the file bigger?", a: "Each page is embedded into a new document, so shared resources are copied rather than referenced." },
+      { q: "Will links survive?", a: "No. The pages are redrawn as content, so annotations and links are not carried over." },
+      { q: "Is text still selectable?", a: "Yes — scaling an embedded page keeps its text and vectors." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-crop", "pdf-info-viewer", "pdf-tiler", "pdf-merge"],
+  },
+  "pdf-bleed-checker": {
+    title: "PDF Bleed Checker",
+    desc: "Report trim, bleed and media boxes per page.",
+    icon: "📏",
+    category: CATEGORIES.utility,
+    seoTitle: "PDF Bleed Checker — Trim & Bleed Report",
+    seoDesc: "Check whether a PDF really has print bleed: read each page's trim, bleed and media boxes in millimetres and see which sides fall short of 3 mm. No upload.",
+    seoKeywords: ["pdf bleed check", "trim box", "bleed box", "print ready pdf", "preflight bleed"],
+    description:
+      "Bleed is the artwork that runs past the trim line, so a guillotine that cuts a millimetre off leaves colour rather than a white sliver. A print-ready file declares a trim box and a bleed box; an office export declares neither." +
+      "This reads all three boxes per page and reports the margin on each side in millimetres. A page whose trim box equals its media box has no bleed at all, which is the commonest reason a job comes back from the printer." +
+      "It reports rather than repairs: adding bleed means extending the artwork, which no tool can invent. Use the numbers to decide whether to fix the source or ask the printer for a tolerance.",
+    howToUse: [
+      { heading: "Set the requirement", text: "3 mm is the European norm, 0.125 in in the US." },
+      { heading: "Drop the PDF", text: "Every page is measured." },
+      { heading: "Read the table", text: "Red cells are sides below the limit." },
+      { heading: "Export the JSON", text: "Attach it to a printer ticket." },
+    ],
+    useCases: [
+      { title: "Preflight", text: "Catch a missing bleed before upload." },
+      { title: "Print quotes", text: "Give the printer real numbers." },
+      { title: "Template audit", text: "Check a supplied template complies." },
+    ],
+    faq: [
+      { q: "My file says no TrimBox — is it wrong?", a: "Not wrong, just not a print file. Office and screen exports rarely declare one; the printer then assumes the page edge is the trim." },
+      { q: "Can this tool add bleed?", a: "No. Bleed is artwork beyond the page; it has to come from the design file or be generated by scaling the page." },
+      { q: "What does a negative number mean?", a: "The box cuts inside the trim line, which usually means a mis-set box rather than an intentional crop." },
+      { q: "Is a 3 mm bleed always right?", a: "For offset and digital print it is the usual default; large-format and packaging often ask for more." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-crop", "pdf-info-viewer", "pdf-tiler", "tuck-end-box-dieline-generator"],
+  },
+  "remove-pdf-owner-password": {
+    title: "Remove PDF Owner Password",
+    desc: "Save a copy without permission flags.",
+    icon: "🔓",
+    category: CATEGORIES.utility,
+    seoTitle: "Remove PDF Owner Password — Unlock Printing",
+    seoDesc: "Remove an owner password from a PDF you can already open, so printing, copying and editing flags stop blocking you, without uploading the file. No upload.",
+    seoKeywords: ["remove pdf owner password", "unlock pdf printing", "pdf permission remover", "pdf restrictions", "allow copy pdf"],
+    description:
+      "There are two kinds of PDF password. A user password is needed to open the file; an owner password only sets permissions — printing, copying, editing — while the file opens freely. The second kind is what blocks a document you already have every right to read." +
+      "This rewrites such a file without its encryption dictionary, so the permission flags disappear. It cannot open a file that demands a user password, and it says so instead of failing vaguely." +
+      "Only use it on documents you are entitled to use. The permission flags exist to express a licence, and removing them does not change the licence.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "One you can open without a password." },
+      { heading: "Unlock", text: "Pages are rewritten unencrypted." },
+      { heading: "Download", text: "Print and copy now work." },
+      { heading: "Check with the Info Viewer", text: "It should no longer report encryption." },
+    ],
+    useCases: [
+      { title: "Your own archive", text: "Old exports that block printing." },
+      { title: "Purchased documents", text: "Where the licence allows personal printing." },
+      { title: "Form filling", text: "When a locked form must be typed into." },
+    ],
+    faq: [
+      { q: "Does it crack passwords?", a: "No. A file that needs a password to open cannot be decrypted here; this only removes permission-only encryption." },
+      { q: "Is this legal?", a: "For documents you are licensed to use, removing a technical restriction on your own copy is normally fine; redistributing them is not." },
+      { q: "Will the quality change?", a: "No. Pages are copied as they are." },
+      { q: "Why did it say nothing was restricted?", a: "The file was never encrypted — the block you hit may be a form field lock instead." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-info-viewer", "pdf-metadata-remover", "pdf-crop", "pdf-merge"],
+  },
+  "pdf-booklet-pages-per-sheet": {
+    title: "PDF Booklet Imposition",
+    desc: "Two pages per side, ordered for folding.",
+    icon: "📖",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF Booklet — 2-Up Saddle Stitch",
+    seoDesc: "Impose a PDF as a folded booklet: two pages per side in saddle-stitch order, padded with blanks, with the sheet size and print settings spelled out. No upload.",
+    seoKeywords: ["pdf booklet", "saddle stitch imposition", "2 up pdf", "booklet printing", "impose pdf"],
+    description:
+      "A booklet is printed on sheets holding four pages — two on the front, two on the back — and folded once. The pages cannot stay in reading order: the outside of the sheet carries the first and last page, so the middle of the document lands in the middle of the stack." +
+      "This computes that order, padded to a multiple of four with blanks, and sizes the sheet from the largest page so nothing is scaled down. The table shows exactly which page goes where, so a duplex mistake is visible before you print 50 sheets." +
+      "Two pages per side is the version that folds by hand and staples on the spine; four-up signatures need a bindery and are not offered here.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Up to 200 pages." },
+      { heading: "Impose", text: "Sheets gain the fold order." },
+      { heading: "Print double-sided", text: "Flip on the short edge." },
+      { heading: "Fold and staple", text: "Along the centre line." },
+    ],
+    useCases: [
+      { title: "Zines and programmes", text: "A5 booklet from A4 pages." },
+      { title: "Meeting handouts", text: "Fewer sheets, tidier stack." },
+      { title: "Manuals", text: "Fold a short guide." },
+    ],
+    faq: [
+      { q: "Why flip on the short edge?", a: "The sheet is landscape, so its short edge is the one that keeps both sides upright after the flip; long-edge flipping prints the back upside down." },
+      { q: "What if my page count is not a multiple of four?", a: "Blank pages are added at the end so the fold works; the table marks them." },
+      { q: "Can I get four pages per side?", a: "Not here. Four-up signatures are for a bindery; this tool does the hand-foldable 2-up version." },
+      { q: "Will my A4 pages print full size?", a: "Yes — the sheet is twice the page width, so you need A3 paper for an A4 booklet." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-tiler", "pdf-merge", "pdf-info-viewer", "pdf-crop"],
+  },
   // ---- B6 batch 21: paper, dielines, PDF inspection/tiling/metadata ----
   "graph-paper-generator": {
     title: "Graph Paper Generator",

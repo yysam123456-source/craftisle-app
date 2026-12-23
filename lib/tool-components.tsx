@@ -410,6 +410,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B6 batch 22: crop, resize, bleed audit, owner password, booklet ----
+  "pdf-crop": () => import("@/components/tools/PdfCropTool"),
+  "resize-pdf-pages": () => import("@/components/tools/ResizePdfPagesTool"),
+  "pdf-bleed-checker": () => import("@/components/tools/PdfBleedCheckerTool"),
+  "remove-pdf-owner-password": () => import("@/components/tools/RemovePdfOwnerPasswordTool"),
+  "pdf-booklet-pages-per-sheet": () => import("@/components/tools/PdfBookletPagesPerSheetTool"),
   // ---- B6 batch 21: paper, dielines, PDF inspection/tiling/metadata ----
   "graph-paper-generator": () => import("@/components/tools/GraphPaperGeneratorTool"),
   "lined-paper-generator": () => import("@/components/tools/LinedPaperGeneratorTool"),
