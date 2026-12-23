@@ -2052,6 +2052,105 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B6 batch 24: attachments, notebook, fillable forms ----
+  "extract-pdf-attachments": {
+    title: "PDF Attachment Extractor",
+    desc: "The files embedded inside a PDF, listed and pulled out.",
+    icon: "📎",
+    category: CATEGORIES.converter,
+    seoTitle: "Extract PDF Attachments — Files Inside a PDF",
+    seoDesc: "List every file embedded inside a PDF and pull any of them out byte-for-byte, so a report's hidden CSV or XML is not lost. Runs in your browser, no upload.",
+    seoKeywords: ["pdf attachments", "extract pdf attachments", "embedded files pdf", "pdf embedded files", "pdf attachment extractor"],
+    description:
+      "A PDF can carry whole files inside it: the CSV behind a chart, an XML invoice, a font, a signed contract annex. They sit in the catalog's name tree and a viewer that only draws pages never mentions them, which is why people conclude the attachment was stripped." +
+      "The list shows each file's name and size before anything is written to disk, and extraction returns the original bytes rather than a re-encode, so a checksum still matches what the sender attached." +
+      "Name trees come in two shapes, a flat array and a nested Kids tree, and both are handled; a stream that is Flate-compressed is decoded. Files with one attachment are common, but nothing here assumes a single entry.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Up to 100 MB." },
+      { heading: "List", text: "Names and sizes, nothing written yet." },
+      { heading: "Pick one", text: "Download it byte-for-byte." },
+      { heading: "Nothing uploads", text: "It all stays in this tab." },
+    ],
+    useCases: [
+      { title: "Recover a lost CSV", text: "Get the data behind a chart back out." },
+      { title: "Check an e-invoice", text: "Pull the XML out of a PDF/A invoice." },
+      { title: "Audit a submission", text: "See what a supplier really attached." },
+    ],
+    faq: [
+      { q: "Why does my viewer show no paperclip?", a: "Most browsers' built-in viewers ignore embedded files entirely. The file is still there." },
+      { q: "Does extraction change the bytes?", a: "No. The stream is decoded and written as-is, so the checksum matches the original." },
+      { q: "Can it handle several attachments?", a: "Yes, every entry in the name tree is listed, including nested ones." },
+      { q: "What if a file is encrypted?", a: "A PDF with an owner password still opens for reading here; a user password cannot be bypassed." },
+      { q: "Is the PDF uploaded?", a: "No, parsing happens in this tab." },
+    ],
+    relatedTools: ["pdf-info-viewer", "pdf-metadata-remover", "pdf-viewer", "pdf-tools"],
+  },
+
+  "ipynb-to-pdf-converter": {
+    title: "Notebook to PDF",
+    desc: "A .ipynb rendered as a printable PDF.",
+    icon: "📓",
+    category: CATEGORIES.converter,
+    seoTitle: "Notebook to PDF — Print a Jupyter .ipynb",
+    seoDesc: "Convert a Jupyter notebook to PDF in your browser: code in a monospace face, output beneath it, long lines wrapped, so the result prints and shares cleanly.",
+    seoKeywords: ["ipynb to pdf", "jupyter notebook to pdf", "convert ipynb", "print jupyter notebook", "notebook pdf export"],
+    description:
+      "Printing a notebook from the browser usually means the code runs off the right edge and the output lands on its own page. This lays the cells out itself: code in a monospace face, wrapped to the page width, with stream and text output kept under the cell that produced it." +
+      "Notebook JSON stores a cell's source either as one string or as an array of lines, and exports use both, so both are joined the same way. Empty cells are counted and skipped rather than padded into blank pages." +
+      "Images, HTML tables and rich display data are not in this text version; code, Markdown and plain text output are. That is stated on the page instead of quietly dropped.",
+    howToUse: [
+      { heading: "Drop the .ipynb", text: "The JSON file, as saved." },
+      { heading: "Convert", text: "Cells are laid out top to bottom." },
+      { heading: "Check the count", text: "Cells, pages, skipped blanks." },
+      { heading: "Download", text: "A4 PDF, ready to print." },
+    ],
+    useCases: [
+      { title: "Hand in a lab report", text: "A printable copy of the analysis." },
+      { title: "Review a notebook", text: "Read it on paper, away from a kernel." },
+      { title: "Attach to a ticket", text: "One file instead of a zip." },
+    ],
+    faq: [
+      { q: "Are outputs included?", a: "Stream and text/plain output are, under their cell. Images are not." },
+      { q: "Why is my code wrapped?", a: "A PDF line has a fixed width. Wrapping keeps the whole line visible instead of cutting it off." },
+      { q: "Are markdown tables rendered?", a: "No, they appear as source text with pipes, which stays readable." },
+      { q: "Does it run the notebook?", a: "Never. Nothing is executed and nothing is uploaded." },
+      { q: "Which notebook version?", a: "nbformat 4, which every current Jupyter writes." },
+    ],
+    relatedTools: ["pdf-viewer", "pdf-to-markdown-converter", "pdf-text-extractor", "pdf-tools"],
+  },
+
+  "create-fillable-pdf": {
+    title: "Fillable PDF Creator",
+    desc: "Type the fields, get a real form.",
+    icon: "🧾",
+    category: CATEGORIES.generator,
+    seoTitle: "Create a Fillable PDF — Type the Fields",
+    seoDesc: "Build a fillable PDF by typing labels and field types instead of dragging boxes: text fields, checkboxes and dropdowns, as real form fields, in your browser.",
+    seoKeywords: ["create fillable pdf", "fillable pdf form", "make pdf form", "pdf form creator", "fillable form generator"],
+    description:
+      "Dragging form boxes in a word processor produces a PDF that looks like a form but cannot be typed into. This writes actual AcroForm fields, so any reader — Acrobat, Preview, a browser — lets the recipient click and fill." +
+      "Fields are declared one per line as label, type and options, which keeps names consistent and makes a twenty-field form a paragraph of text rather than twenty drag operations. Field names are enforced unique because they are the keys the form stores values under." +
+      "Layout is A4 with one field per row and automatic page breaks. The built-in fonts cover Western characters only, so a Chinese or Japanese label still exists as a field name but has no printed caption — that is reported rather than hidden.",
+    howToUse: [
+      { heading: "Describe the fields", text: "One per line: label, type, options." },
+      { heading: "Pick types", text: "text, checkbox or choice." },
+      { heading: "Generate", text: "Real AcroForm fields, A4." },
+      { heading: "Download", text: "Fill it in any reader." },
+    ],
+    useCases: [
+      { title: "Onboarding form", text: "Name, email, team, consent." },
+      { title: "Inspection checklist", text: "Checkboxes with an inspector name." },
+      { title: "Order request", text: "A dropdown of products plus notes." },
+    ],
+    faq: [
+      { q: "Will the fields work in Preview?", a: "Yes. They are standard AcroForm fields, read by Acrobat, Preview, Chrome and Firefox." },
+      { q: "Why is my Chinese label missing?", a: "The bundled fonts are Western-only. The field name is kept, the caption is not printed, and the page lists which labels were affected." },
+      { q: "Can I add a signature field?", a: "Not in this version; signature fields need a certificate workflow." },
+      { q: "Can it read an existing form?", a: "Not here — that is the form-to-CSV job. This tool writes new forms." },
+      { q: "Does anything get uploaded?", a: "No, the PDF is built in this tab." },
+    ],
+    relatedTools: ["pdf-viewer", "pdf-info-viewer", "pdf-tools", "pdf-text-extractor"],
+  },
   // ---- B6 batch 23: text extraction, viewer, page images, text diff ----
   "pdf-text-extractor": {
     title: "PDF Text Extractor",

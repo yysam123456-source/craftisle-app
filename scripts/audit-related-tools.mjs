@@ -164,7 +164,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-22: 419 → 426。B6 批次 21：方格/横线/打印机测试纸、插舌盒刀模、PDF 信息/切块/去元数据。
 // 2026-12-23: 426 → 431。B6 批次 22：PDF 裁剪、统一页面尺寸、出血检查、解除权限限制、小册子拼版。
 // 2026-12-23: 431 → 435。B6 批次 23：PDF 文字提取、本地阅读器、页面转图、文字层比对。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 435);
+// 2026-12-23: 435 → 438。B6 批次 24：PDF 内嵌附件提取、笔记本转 PDF、可填写表单生成。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 438);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

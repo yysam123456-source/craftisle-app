@@ -410,6 +410,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B6 batch 24: attachments, notebook, fillable forms ----
+  "extract-pdf-attachments": () => import("@/components/tools/ExtractPdfAttachmentsTool"),
+  "ipynb-to-pdf-converter": () => import("@/components/tools/IpynbToPdfConverterTool"),
+  "create-fillable-pdf": () => import("@/components/tools/CreateFillablePdfTool"),
   // ---- B6 batch 23: text extraction, viewer, page images, text diff ----
   "pdf-text-extractor": () => import("@/components/tools/PdfTextExtractorTool"),
   "pdf-viewer": () => import("@/components/tools/PdfViewerTool"),
