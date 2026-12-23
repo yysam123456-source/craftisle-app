@@ -2434,6 +2434,193 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 52: lunar calendar, online clock, online alarm, weekly schedule, habit tracker, shift roster ----
+  "chinese-lunar-calendar-converter": {
+    title: "Lunar Date Converter",
+    desc: "Solar to lunar, with festivals.",
+    icon: "🌙",
+    category: CATEGORIES.time,
+    seoTitle: "Chinese Lunar Calendar Converter — Gregorian to Lunar Date and Back",
+    seoDesc: "Convert any Gregorian date to the Chinese lunar date with month and day names, the zodiac animal and the festival label, and convert a lunar date back.",
+    seoKeywords: ["lunar calendar converter", "chinese calendar", "solar to lunar", "农历转换", "mid autumn date"],
+    description:
+      "Birthdays, festivals and contract dates in Chinese documents are often lunar, and converting by hand means finding a table that only covers a few decades. " +
+      "Enter a Gregorian date to see the lunar year, month and day with the traditional names, the zodiac animal, and a festival label where the date is one, plus the weekday and day of the year for the same date. " +
+      "The same page lists that lunar year's fixed festivals with their Gregorian dates, which is the practical way to answer when next year's new year falls. The reverse box takes a lunar date and returns the Gregorian one, and says so plainly when the date does not exist because of a short month or a leap month. ",
+    howToUse: [
+      { heading: "Pick a Gregorian date", text: "The converter updates as you type." },
+      { heading: "Read the lunar date", text: "Month and day names appear in the traditional form." },
+      { heading: "Scan the festival table", text: "Gregorian dates for the whole lunar year." },
+      { heading: "Convert back", text: "Enter year, month and day, ticking the leap box for a leap month." },
+    ],
+    useCases: [
+      { title: "Lunar birthdays", text: "Find this year's Gregorian date." },
+      { title: "Festival planning", text: "When is mid-autumn next year." },
+      { title: "Document dates", text: "Read a lunar date in a contract." },
+    ],
+    faq: [
+      { q: "Which years are supported?", a: "The browser's calendar data covers a wide range; the tool is tested from 1900 onward." },
+      { q: "Why does a lunar date not exist?", a: "Months alternate 29 and 30 days, and some years repeat a month as a leap month." },
+      { q: "Are solar terms included?", a: "No, only the twelve lunar months and fixed festivals." },
+      { q: "Is the zodiac the lunar year or the solar year?", a: "The lunar year, which is why January dates can belong to the previous animal." },
+    ],
+    relatedTools: ["printable-monthly-calendar", "iso-week-number-calculator", "printable-weekly-schedule"],
+  },
+  "online-clock": {
+    title: "Online Clock",
+    desc: "Live clock with zones and epoch.",
+    icon: "⏱️",
+    category: CATEGORIES.time,
+    seoTitle: "Online Clock — Live Local Time with UTC, Epoch and ISO Week",
+    seoDesc: "A large live clock reading your system time, with the weekday, the ISO week number, the day of the year, the Unix timestamp, UTC, and six business time zones.",
+    seoKeywords: ["online clock", "what time is it", "live clock", "utc now", "unix timestamp now"],
+    description:
+      "You need the exact time in front of you, not a page that asks for a login or shows an advertisement over the seconds. This is a clock and the numbers that usually sit beside it. " +
+      "The large digits tick every second from your system clock. Below them sit the date with the weekday, the resolved time zone, the ISO week number, the day of the year, the Unix timestamp and UTC, which is what you need when filing a ticket or reading a log line. " +
+      "A table adds six business zones, each with its local time, its date and its offset from UTC, flagged when the date has rolled over. Offsets come from the browser's time-zone database, so daylight saving is handled without a table that goes stale. ",
+    howToUse: [
+      { heading: "Read the big clock", text: "It follows your system time." },
+      { heading: "Toggle the size", text: "Useful on a second screen." },
+      { heading: "Copy the timestamp", text: "Unix seconds for logs and tickets." },
+      { heading: "Check the zone table", text: "Six common business zones." },
+    ],
+    useCases: [
+      { title: "Log correlation", text: "Match a local time to UTC and epoch." },
+      { title: "Second screen", text: "A clock that is actually readable." },
+      { title: "Meeting prep", text: "What time it is for the other side." },
+    ],
+    faq: [
+      { q: "Does it correct a wrong system clock?", a: "No, it shows what your device believes." },
+      { q: "Why is the offset not a round hour?", a: "Some zones use half-hour offsets, and daylight saving shifts others." },
+      { q: "Does it need network access?", a: "No, everything is computed locally." },
+      { q: "Can I add a zone?", a: "The six are fixed; the world clock tool covers more." },
+    ],
+    relatedTools: ["world-clock", "meeting-time-planner", "work-hours-calculator"],
+  },
+  "online-alarm-clock": {
+    title: "Online Alarm",
+    desc: "Countdown that beeps in the tab.",
+    icon: "⏰",
+    category: CATEGORIES.time,
+    seoTitle: "Online Alarm Clock — Countdown to a Chosen Time with Weekday Repeat",
+    seoDesc: "Set a time and optional weekdays, watch the countdown to the next occurrence, and let the tab play a short beep when it arrives; nothing is installed.",
+    seoKeywords: ["online alarm clock", "set alarm", "countdown timer", "wake up", "reminder beep"],
+    description:
+      "A browser alarm is a compromise: it cannot wake a sleeping laptop, but it is the right tool when you are at the desk and need to be pulled out of something in forty minutes. " +
+      "Choose the hour and minute, optionally tick weekdays for a repeating alarm, and arm it. The page counts down to the next matching instant, computed from the current time so an alarm set for seven in the morning is tomorrow if it is already past seven today. " +
+      "When the countdown reaches zero the tab plays a short tone through the audio device. Keep the tab open and audible; browsers throttle background timers, so the tone can arrive late if the tab has been suspended. ",
+    howToUse: [
+      { heading: "Pick the time", text: "Hour and minute, in your local zone." },
+      { heading: "Choose weekdays", text: "Leave all unticked for a daily alarm." },
+      { heading: "Arm it", text: "The countdown starts immediately." },
+      { heading: "Keep the tab audible", text: "Muted tabs cannot beep." },
+    ],
+    useCases: [
+      { title: "Meeting prep", text: "A nudge before the hour." },
+      { title: "Tea and timers", text: "Short waits at the desk." },
+      { title: "Stand-up reminders", text: "Repeat on weekdays." },
+    ],
+    faq: [
+      { q: "Will it wake me if the laptop sleeps?", a: "No, a sleeping machine cannot run the timer." },
+      { q: "Can I use my own sound?", a: "No, the tone is generated in the page." },
+      { q: "Does it survive a refresh?", a: "No, arming is per page load." },
+      { q: "Does it need permission?", a: "Audio starts on the click that arms the alarm." },
+    ],
+    relatedTools: ["online-clock", "world-clock", "meeting-time-planner"],
+  },
+  "printable-weekly-schedule": {
+    title: "Weekly Schedule",
+    desc: "Print a blank week grid.",
+    icon: "🗒️",
+    category: CATEGORIES.time,
+    seoTitle: "Printable Weekly Schedule — Blank Seven-Day Grid with Hourly Rows",
+    seoDesc: "Build a Monday-to-Sunday grid with hourly or half-hourly rows between the hours you choose, mark the weekend columns, and print it as a blank planner.",
+    seoKeywords: ["printable weekly schedule", "weekly planner", "blank timetable", "week grid", "print calendar"],
+    description:
+      "A weekly planner is only useful if the boxes are big enough to write in and the hours match your day. Templates rarely do both, and the ones that do carry a logo you did not ask for. " +
+      "Set the start hour, the end hour and the row height, and the grid is rebuilt with the dates of the week you chose. The weekend columns are shaded and Sunday is the last column, so a Monday-first week reads the same way it does in a diary. " +
+      "Printing drops the controls and the borders and keeps the table and the week label, which fits one A4 sheet in landscape at an hour per row. Move week by week with the arrows if you want the following week ready in advance. ",
+    howToUse: [
+      { heading: "Pick the week", text: "Previous, this, next." },
+      { heading: "Set the hours", text: "From and to, whole hours." },
+      { heading: "Choose the row height", text: "Half-hour, hour or two hours." },
+      { heading: "Print", text: "The browser print dialog opens." },
+    ],
+    useCases: [
+      { title: "Desk planner", text: "A week on one sheet." },
+      { title: "Shift handover", text: "Print and pencil in changes." },
+      { title: "Study timetable", text: "Half-hour rows for a term week." },
+    ],
+    faq: [
+      { q: "Can rows start at half past?", a: "No, the grid starts on the hour; choose the row height instead." },
+      { q: "Is it saved as a PDF?", a: "Print to PDF from the browser dialog." },
+      { q: "Can I start the week on Sunday?", a: "Not here; the grid is Monday first." },
+      { q: "Do the dates update?", a: "Yes, they follow the week you selected." },
+    ],
+    relatedTools: ["printable-monthly-calendar", "rotating-shift-schedule-generator", "habit-tracker"],
+  },
+  "habit-tracker": {
+    title: "Habit Tracker",
+    desc: "Month grid, streaks, local only.",
+    icon: "✅",
+    category: CATEGORIES.time,
+    seoTitle: "Habit Tracker — Monthly Grid with Current and Longest Streaks",
+    seoDesc: "Track one habit on a month grid, click days to mark them, and see the current streak, the longest run and the monthly count, stored only in your browser.",
+    seoKeywords: ["habit tracker", "streak counter", "daily habit", "month grid", "routine tracker"],
+    description:
+      "Habit apps ask for an account before they show a grid. A month of ticked boxes is enough for most people, and it does not need a login. " +
+      "Type the habit name, pick the month, and click the days you did it. The counters show how many days this month, the current run, and the longest run recorded for that habit, so a lapse reads as a number rather than a feeling. " +
+      "Several habits can live side by side; each keeps its own set of days and you switch between them with the chips. Everything is stored in this browser's local storage, which means it survives a refresh and does not survive clearing site data. ",
+    howToUse: [
+      { heading: "Name the habit", text: "Anything short, such as reading." },
+      { heading: "Click the days", text: "Click again to unmark." },
+      { heading: "Watch the streak", text: "Current and longest runs." },
+      { heading: "Switch habits", text: "Chips under the grid." },
+    ],
+    useCases: [
+      { title: "Daily reading", text: "A month of boxes." },
+      { title: "Exercise", text: "See the longest run." },
+      { title: "Practice", text: "Guitar, language, writing." },
+    ],
+    faq: [
+      { q: "Is it synced across devices?", a: "No, storage is per browser." },
+      { q: "What happens if I clear site data?", a: "The record is gone; there is no account to restore from." },
+      { q: "Can I track several habits?", a: "Yes, one chip each." },
+      { q: "Does a missed day break the streak?", a: "Yes, the current run restarts at the next marked day." },
+    ],
+    relatedTools: ["printable-weekly-schedule", "printable-monthly-calendar", "online-clock"],
+  },
+  "rotating-shift-schedule-generator": {
+    title: "Shift Roster",
+    desc: "Repeat a pattern from a date.",
+    icon: "🔄",
+    category: CATEGORIES.time,
+    seoTitle: "Rotating Shift Schedule Generator — Repeat a Pattern from Any Start Date",
+    seoDesc: "Enter a shift pattern such as early, late, night, off, choose a start date and length, and get a dated roster with weekday names, counts and a CSV copy.",
+    seoKeywords: ["shift schedule generator", "rotating roster", "shift pattern", "4 on 4 off", "roster template"],
+    description:
+      "A rotating roster is a short pattern repeated for months. Written out by hand, one mistyped cell shifts every following day and nobody notices until the pay query. " +
+      "Enter the pattern in order, give the date the first shift applies, and the roster is generated day by day from that anchor, wrapping around the pattern. Weekends are dimmed, each shift is tallied, and a filter shows only the days you are on one particular shift. " +
+      "The CSV button copies the whole list with dates and weekdays, which pastes into a spreadsheet or a message without reformatting. Changing the anchor date re-dates everything, so a roster can be regenerated when the cycle is moved. ",
+    howToUse: [
+      { heading: "Write the pattern", text: "Comma, spaces or a middle dot separate the shifts." },
+      { heading: "Set the start date", text: "The day the first shift applies." },
+      { heading: "Choose the length", text: "Up to a year." },
+      { heading: "Copy the CSV", text: "Paste into a sheet or chat." },
+    ],
+    useCases: [
+      { title: "Nursing rosters", text: "Early, late, night, off." },
+      { title: "Factory shifts", text: "Four-on four-off cycles." },
+      { title: "Support rotas", text: "Weekly rotation among a team." },
+    ],
+    faq: [
+      { q: "Does it skip weekends?", a: "No, the pattern runs every day; weekends are only dimmed." },
+      { q: "Can shifts have different lengths?", a: "The generator assigns one label per day." },
+      { q: "What if two people share a rota?", a: "Offset the start date by the phase difference." },
+      { q: "Is the roster saved?", a: "No, copy the CSV to keep it." },
+    ],
+    relatedTools: ["printable-weekly-schedule", "work-hours-calculator", "printable-monthly-calendar"],
+  },
   // ---- B10 batch 51: group expenses, debt payoff, stock profit, rental yield, meeting planner, printable calendar ----
   "group-expense-calculator": {
     title: "Group Expenses",

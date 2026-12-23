@@ -414,6 +414,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 52: lunar calendar, online clock, online alarm, weekly schedule, habit tracker, shift roster ----
+  "chinese-lunar-calendar-converter": () => import("@/components/tools/ChineseLunarCalendarTool"),
+  "online-clock": () => import("@/components/tools/OnlineClockTool"),
+  "online-alarm-clock": () => import("@/components/tools/OnlineAlarmClockTool"),
+  "printable-weekly-schedule": () => import("@/components/tools/PrintableWeeklyScheduleTool"),
+  "habit-tracker": () => import("@/components/tools/HabitTrackerTool"),
+  "rotating-shift-schedule-generator": () => import("@/components/tools/RotatingShiftScheduleTool"),
   // ---- B10 batch 51: group expenses, debt payoff, stock profit, rental yield, meeting planner, printable calendar ----
   "group-expense-calculator": () => import("@/components/tools/GroupExpenseCalculatorTool"),
   "debt-payoff-calculator": () => import("@/components/tools/DebtPayoffCalculatorTool"),
