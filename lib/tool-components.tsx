@@ -410,6 +410,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B6 batch 23: text extraction, viewer, page images, text diff ----
+  "pdf-text-extractor": () => import("@/components/tools/PdfTextExtractorTool"),
+  "pdf-viewer": () => import("@/components/tools/PdfViewerTool"),
+  "pdf-image-extractor": () => import("@/components/tools/PdfImageExtractorTool"),
+  "compare-pdf": () => import("@/components/tools/ComparePdfTool"),
   // ---- B6 batch 22: crop, resize, bleed audit, owner password, booklet ----
   "pdf-crop": () => import("@/components/tools/PdfCropTool"),
   "resize-pdf-pages": () => import("@/components/tools/ResizePdfPagesTool"),

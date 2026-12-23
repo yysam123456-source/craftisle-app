@@ -2052,6 +2052,135 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B6 batch 23: text extraction, viewer, page images, text diff ----
+  "pdf-text-extractor": {
+    title: "PDF Text Extractor",
+    desc: "The text layer, in reading order, per page.",
+    icon: "📄",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF Text Extractor — Copy Text, No Upload",
+    seoDesc: "Extract the text layer from a PDF in reading order, page by page, then copy or save it as TXT or Markdown, with scanned pages reported honestly. No upload.",
+    seoKeywords: ["pdf text extractor", "copy text from pdf", "pdf to text", "pdf to markdown", "extract pdf text"],
+    description:
+      "A PDF stores text as positioned glyph runs, not lines, so copying from a viewer often yields one word per line or a paragraph in the wrong order. This rebuilds lines from the baseline and sorts each line left to right, which is what makes the output usable in an editor." +
+      "Page ranges accept what people type: 1-3,5,8- . Pages past the end are reported rather than silently dropped, and a page with no text layer is named as a scan instead of returning an empty box that looks like a bug." +
+      "Two-column layouts can still interleave — that is a limitation of the text layer itself, not of the extraction — and fonts with broken Unicode maps produce gibberish that no extractor can fix.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Up to 100 MB." },
+      { heading: "Choose pages", text: "Blank means every page." },
+      { heading: "Extract", text: "Lines are rebuilt for reading." },
+      { heading: "Copy or save", text: "TXT or Markdown, with page breaks." },
+    ],
+    useCases: [
+      { title: "Quoting a report", text: "Copy a paragraph without retyping." },
+      { title: "Data capture", text: "Get a table's text into a sheet." },
+      { title: "Translation prep", text: "Export clean source text." },
+    ],
+    faq: [
+      { q: "Why is my output empty?", a: "The page is a scan: an image with no text layer. It needs OCR, which is a different job." },
+      { q: "Why do some characters come out wrong?", a: "The font's character map is broken or subset without Unicode. Copying in a desktop reader shows the same defect." },
+      { q: "Are page breaks preserved?", a: "Yes, as form feeds between pages, with optional page headings." },
+      { q: "Does it keep columns?", a: "Not reliably. Reading order is by baseline, so two columns can interleave." },
+      { q: "Is the file uploaded?", a: "No, extraction happens in this tab." },
+    ],
+    relatedTools: ["pdf-to-markdown-converter", "extract-pdf-tables", "compare-pdf", "pdf-viewer"],
+  },
+  "pdf-viewer": {
+    title: "PDF Viewer",
+    desc: "Read a PDF in the tab, never uploaded.",
+    icon: "👀",
+    category: CATEGORIES.utility,
+    seoTitle: "PDF Viewer — Open a PDF Without Uploading",
+    seoDesc: "Open and read a PDF right here: page through it, zoom in, and keep every byte on this device, which matters for contracts and medical letters. No upload.",
+    seoKeywords: ["pdf viewer", "open pdf online", "private pdf reader", "read pdf browser", "pdf without upload"],
+    description:
+      "Every other online PDF viewer uploads your file to a server and hands back images. This one renders in the tab with pdf.js, so the file never leaves the machine — the difference matters when the document is a contract, a diagnosis or an ID." +
+      "Paging is one page at a time on purpose: rendering all pages up front is what makes browser viewers hang on a 300-page file, and the page you are reading is the only one that needs pixels." +
+      "It is a viewer, not an editor. Links, form fields and comments are drawn but not interactive; those need a full reader with an annotation model.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Any size up to 100 MB." },
+      { heading: "Page through", text: "One page is rendered at a time." },
+      { heading: "Zoom", text: "40% to 300%, sharp at any level." },
+      { heading: "Nothing uploads", text: "Close the tab and it is gone." },
+    ],
+    useCases: [
+      { title: "A contract on a shared PC", text: "Read it without leaving a copy." },
+      { title: "A quick look", text: "Check a download before opening it." },
+      { title: "Sensitive scans", text: "Medical or ID documents." },
+    ],
+    faq: [
+      { q: "Can I search inside the document?", a: "No. Use the PDF Text Extractor to get searchable text." },
+      { q: "Are form fields usable?", a: "No, they are drawn only. Filling a form needs a real PDF reader." },
+      { q: "Why does it render slowly on huge pages?", a: "A page is rasterised at the zoom you chose; a large drawing at 300% is a lot of pixels." },
+      { q: "Does it work offline?", a: "Yes, once the worker is cached — the parsing is local." },
+      { q: "Is the file uploaded?", a: "No. There is no upload path in the code." },
+    ],
+    relatedTools: ["pdf-text-extractor", "pdf-info-viewer", "pdf-crop", "pdf-image-extractor"],
+  },
+  "pdf-image-extractor": {
+    title: "PDF Image Extractor",
+    desc: "Render pages to PNG or JPEG at any DPI.",
+    icon: "🖼️",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF to Image — PNG or JPEG at Any DPI",
+    seoDesc: "Render PDF pages to PNG or JPEG at 36 to 600 dpi for slides, thumbnails or previews, with a pixel cap so a large page cannot crash the tab. No upload.",
+    seoKeywords: ["pdf to image", "pdf to png", "pdf to jpeg", "pdf page image", "render pdf dpi"],
+    description:
+      "Half the time you do not need the PDF, you need a picture of one page: a slide, a chat preview, a thumbnail. This renders the pages you pick at the resolution you pick and hands back files named in page order." +
+      "The resolution is capped by pixel count, not by dpi alone, because a 600 dpi A0 page would need a 4.5 GB canvas that no browser will allocate. When the cap bites, the report says so instead of quietly producing a blurry page." +
+      "It renders rather than unpacks: a photograph embedded in the PDF is not recovered at its original resolution. Unpacking image objects is a different tool and a different set of failure modes.",
+    howToUse: [
+      { heading: "Pick pages", text: "Blank means every page." },
+      { heading: "Set dpi", text: "150 for screens, 300 for print." },
+      { heading: "Choose a format", text: "PNG for text, JPEG for photos." },
+      { heading: "Download", text: "Files are numbered in page order." },
+    ],
+    useCases: [
+      { title: "Slide from a report", text: "One chart, 300 dpi, PNG." },
+      { title: "Chat preview", text: "A thumbnail at 96 dpi." },
+      { title: "Print handout", text: "A page as a 300 dpi JPEG." },
+    ],
+    faq: [
+      { q: "Does it extract the original photos?", a: "No. Pages are drawn, so an embedded image comes out at the resolution you asked for." },
+      { q: "Why did the dpi not apply?", a: "The pixel cap reduced it — a huge page at high dpi exceeds what a canvas can hold." },
+      { q: "Can I get all pages as one file?", a: "Not here. Use the PDF Tiler to rearrange pages, or ZIP them outside the browser." },
+      { q: "Is JPEG or PNG better?", a: "PNG for text and line art, JPEG for photographs, at roughly a tenth of the size." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-viewer", "pdf-text-extractor", "pdf-tiler", "image-convert"],
+  },
+  "compare-pdf": {
+    title: "Compare PDF",
+    desc: "Line diff of two PDFs' text layers.",
+    icon: "🔀",
+    category: CATEGORIES.utility,
+    seoTitle: "Compare Two PDFs — Text Level Diff",
+    seoDesc: "Compare two versions of a PDF at the text level: line-by-line additions and deletions with line numbers on both sides, plus a saveable diff. No upload.",
+    seoKeywords: ["compare pdf", "pdf diff", "pdf version compare", "what changed pdf", "text diff"],
+    description:
+      "Two exports of the same document differ in object numbering and compression even when not one character changed, so comparing bytes is noise. Comparing text is what a reviewer actually wants: which sentences appeared, which disappeared." +
+      "Both files are reduced to their text layers, rebuilt into lines, then diffed with a longest-common-subsequence pass. The result keeps line numbers on both sides, so a change can be pointed at in either version." +
+      "The honest limit: if the text is identical, the report says so — a changed logo, a moved paragraph or a new font will not appear, because none of those live in the text layer.",
+    howToUse: [
+      { heading: "Drop two files", text: "Old first, new second." },
+      { heading: "Set context", text: "How many unchanged lines to show." },
+      { heading: "Compare", text: "Green adds, red deletions." },
+      { heading: "Save the diff", text: "Unified format for a ticket." },
+    ],
+    useCases: [
+      { title: "Contract revisions", text: "Find the clause that changed." },
+      { title: "Report versions", text: "Confirm only numbers moved." },
+      { title: "Translation QA", text: "Spot lines that lost text." },
+    ],
+    faq: [
+      { q: "Why does it say no changes when the layout clearly changed?", a: "Only text is compared. Layout, images and fonts are outside the text layer." },
+      { q: "Can it compare scans?", a: "No — a scan has no text layer. OCR it first, then compare the text." },
+      { q: "What is the line limit?", a: "3000 lines per side; beyond that the comparison is truncated and says so." },
+      { q: "Does it handle page reordering?", a: "It compares the text stream, so a moved page shows as a large deletion plus a large addition." },
+      { q: "Are my files uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-text-extractor", "pdf-info-viewer", "pdf-metadata-remover", "pdf-merge"],
+  },
   // ---- B6 batch 22: crop, resize, bleed audit, owner password, booklet ----
   "pdf-crop": {
     title: "Crop PDF",
