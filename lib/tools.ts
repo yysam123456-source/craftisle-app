@@ -2434,6 +2434,167 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B8 batch 33: pixelation, scopes, cue player, storyboard, dcp check ----
+  "video-pixelation": {
+    title: "Video Pixelation",
+    desc: "Mosaic faces and plates.",
+    icon: "🩹",
+    category: CATEGORIES.converter,
+    seoTitle: "Video Pixelation — Blur or Mosaic a Clip in Browser",
+    seoDesc: "Blur faces, plates or account names: preview the mosaic on one frame, then re-record the whole clip through a canvas. Nothing is uploaded; output is WebM.",
+    seoKeywords: ["video pixelation", "blur faces in video", "mosaic video online", "redact plate number", "censor video"],
+    description:
+      "Before publishing footage with bystanders, screens or license plates, the image has to change — and it has to change in the video, not just in a screenshot. This page pushes every frame through a canvas, replaces blocks of pixels with their average colour, and records the result." +
+      "The workflow is preview-then-commit on purpose. You scrub to the frame you care about, adjust the block size until the identity is gone but the scene still reads, then run the whole clip. The still frame can be saved as a PNG for a thumbnail or a review." +
+      "Recording happens in real time because browsers encode video as it plays, so a two-minute clip takes two minutes. Output is WebM/VP9: no browser can encode H.264, and the MP4 remux job belongs to a desktop tool.",
+    howToUse: [
+      { heading: "Load the clip", text: "MP4 or WebM the browser can decode." },
+      { heading: "Scrub to a frame", text: "Pick the worst case for privacy." },
+      { heading: "Set the block size", text: "16 px hides a face at 640 px wide." },
+      { heading: "Re-record", text: "Leave the tab in front so it keeps encoding." },
+    ],
+    useCases: [
+      { title: "Publish footage", text: "Remove bystanders before upload." },
+      { title: "Client review", text: "Hide account names on screen." },
+      { title: "Evidence clips", text: "Redact plates and documents." },
+    ],
+    faq: [
+      { q: "Why is the output WebM?", a: "MediaRecorder is the only encoder a browser offers, and it writes WebM or MP4/AAC depending on platform." },
+      { q: "Can I move the mosaic?", a: "Not in this version: the whole frame is mosaicked uniformly." },
+      { q: "Why is the audio sometimes missing?", a: "Audio capture from a video element is not available in every browser; the picture track always records." },
+      { q: "Is the original file changed?", a: "No. You download a new file and the source stays untouched." },
+      { q: "Is the mosaic reversible?", a: "Averaging throws pixel detail away, but a very coarse block size over a small region is still not the same as a proper redaction. Cover, do not blur, when it matters." },
+    ],
+    relatedTools: ["video-compress", "video-studio", "video-contact-sheet"],
+  },
+  "video-waveform-vectorscope": {
+    title: "Video Waveform & Vectorscope",
+    desc: "Read exposure and colour.",
+    icon: "🎛️",
+    category: CATEGORIES.utility,
+    seoTitle: "Video Waveform and Vectorscope — Read Exposure in Browser",
+    seoDesc: "Sample frames from a clip and read its luma waveform, luma range and vectorscope without a grading suite. Measured in your browser, pixel by pixel, no upload.",
+    seoKeywords: ["video waveform", "vectorscope online", "check exposure", "luma clipping", "white balance check"],
+    description:
+      "A grade can look fine on one monitor and wrong on another, which is why every colour suite has a waveform. This page builds the same picture from real frames: horizontal position is the frame's x-axis, vertical position is brightness, and the density shows how much of the image sits at each level." +
+      "The vectorscope is the companion reading: greys collect in the centre, saturated colours sit toward the edge, and a cast shows up as the whole cloud leaning to one side. Together they catch the two things eyeballing misses — a lifted black point and a clipped highlight." +
+      "Frames are sampled evenly and the scopes are summed, so one bright cut does not dominate. Everything is read from a canvas in the page; the file never leaves the machine.",
+    howToUse: [
+      { heading: "Load the clip", text: "Any video the browser decodes." },
+      { heading: "Choose a sample count", text: "Six frames is enough for a short cut." },
+      { heading: "Read the waveform", text: "Flat tops at the bottom mean crushed blacks." },
+      { heading: "Check the vectorscope", text: "A lopsided cloud means a cast." },
+    ],
+    useCases: [
+      { title: "Before delivery", text: "Confirm nothing clips on the client's screen." },
+      { title: "Match two cameras", text: "Compare their scope shapes." },
+      { title: "Debug a cast", text: "See which direction the colour leans." },
+    ],
+    faq: [
+      { q: "Why does it look noisy?", a: "The scopes are sampled at reduced resolution to stay fast; the shape is right, the detail is not." },
+      { q: "Does it read log footage?", a: "Yes, but the numbers follow the encoded values, not scene-linear light." },
+      { q: "What is a normal luma average?", a: "Roughly 90 to 130 in 8-bit terms for typical footage." },
+      { q: "Can I export the scopes?", a: "Take a screenshot; the canvases are plain pixels." },
+      { q: "Does it change my file?", a: "No, it only reads frames." },
+    ],
+    relatedTools: ["video-contact-sheet", "audio-spectrum-analyzer", "video-studio"],
+  },
+  "bin-cue-player": {
+    title: "BIN/CUE Player",
+    desc: "Split one file into tracks.",
+    icon: "📀",
+    category: CATEGORIES.utility,
+    seoTitle: "BIN CUE Player — Audition Tracks From a CUE Sheet",
+    seoDesc: "Load a .cue and its single audio file to audition tracks and export the track table as CSV. Times use the 75 frames per second of the format. Local only.",
+    seoKeywords: ["cue player", "cue sheet split", "bin cue", "flac cue tracks", "cue to csv"],
+    description:
+      "A rip of a CD is usually one long audio file and a small text file that says where each track begins. This page reads that text file, resolves the timecodes, and jumps to each track inside the single file so you can check the split before committing to it." +
+      "Timecodes in CUE are minutes:seconds:frames with 75 frames per second — an artefact of CD sectors, not video. INDEX 00 is the two-second gap some rips leave in front of a track; INDEX 01 is where the track actually starts, and that is what this reader uses." +
+      "The export is a track table in CSV: number, title, performer, start, end, duration. It is the input most splitting tools want, and it is a readable record of what the rip actually contains.",
+    howToUse: [
+      { heading: "Drop the .cue", text: "The matching audio file too, if you have it." },
+      { heading: "Read the table", text: "Start, end and duration per track." },
+      { heading: "Audition a track", text: "Playback starts at the track's offset." },
+      { heading: "Export", text: "CSV for the next tool in the chain." },
+    ],
+    useCases: [
+      { title: "Verify a rip", text: "Check track boundaries before splitting." },
+      { title: "Build a playlist", text: "Get exact timings for a cue list." },
+      { title: "Archive metadata", text: "Keep a readable track table." },
+    ],
+    faq: [
+      { q: "Why 75 frames?", a: "CUE times come from CD sectors: 75 per second, regardless of video frame rate." },
+      { q: "Can it split the file?", a: "No. This page auditions and documents; splitting needs frame-accurate encoding." },
+      { q: "What if there is no INDEX 01?", a: "The track falls back to its first index line, and the table flags it." },
+      { q: "Does it read FLAC?", a: "The table works from the CUE alone; playback depends on whether your browser decodes the audio." },
+      { q: "Is anything uploaded?", a: "No, the file is played from a local blob URL." },
+    ],
+    relatedTools: ["audio-recorder", "audio-studio", "lossless-audio-converter"],
+  },
+  "storyboard-editor": {
+    title: "Storyboard Editor",
+    desc: "Images plus captions, one sheet.",
+    icon: "🗂️",
+    category: CATEGORIES.image,
+    seoTitle: "Storyboard Editor — Images and Captions into One PNG",
+    seoDesc: "Turn a handful of images plus one caption per row into a single storyboard sheet with durations, exported as a PNG. Layout runs in your browser, no upload.",
+    seoKeywords: ["storyboard maker", "storyboard template", "shot sheet from images", "film previs", "commercial storyboard"],
+    description:
+      "A storyboard is a communication device: the client needs to see the sequence, and the crew needs to see the timing. Dropping stills into a grid and captioning each one covers both without opening a design app." +
+      "Images are drawn cover-fit — scaled to fill the tile and centre-cropped — so a vertical phone photo and a horizontal frame sit in the same grid without stretching. Captions wrap to two lines and are truncated with an ellipsis rather than running into the next cell, and an optional duration is printed at the right edge." +
+      "The sheet is rendered at tile resolution, not screen resolution, so it stays sharp when the client zooms in on a phone. Everything happens in the page; the images are never uploaded.",
+    howToUse: [
+      { heading: "Drop the images", text: "Order matters: they fill the grid in order." },
+      { heading: "Write captions", text: "One line per image, optional | seconds." },
+      { heading: "Choose the grid", text: "Three columns suits a 16:9 deck." },
+      { heading: "Download the PNG", text: "Rendered at full tile size." },
+    ],
+    useCases: [
+      { title: "Pitch a spot", text: "Six frames and the client gets the idea." },
+      { title: "Shoot plan", text: "One page the crew can carry." },
+      { title: "Previs for a reel", text: "Sequence before shooting." },
+    ],
+    faq: [
+      { q: "Can I reorder images?", a: "Drop them again in the order you want; the grid follows the file order." },
+      { q: "Why is my vertical photo cropped?", a: "Cover-fit keeps the grid even; crop matters less than a consistent shape." },
+      { q: "Is there a limit?", a: "Twelve images per sheet, which is about one printed page." },
+      { q: "Can I add a title?", a: "Not in this version; the caption row is the only text." },
+      { q: "Does it upload my images?", a: "No. They are drawn to a canvas in this tab." },
+    ],
+    relatedTools: ["shot-list-editor", "video-contact-sheet", "image-convert"],
+  },
+  "dcp-package-checker": {
+    title: "DCP Package Checker",
+    desc: "Catch a broken DCP early.",
+    icon: "🎞️",
+    category: CATEGORIES.utility,
+    seoTitle: "DCP Package Checker — Validate ASSETMAP and CPL",
+    seoDesc: "Check an unzipped DCP before it reaches the cinema: missing ASSETMAP, asset ids that are not in the map, silent reels or odd edit rates. Runs locally.",
+    seoKeywords: ["dcp checker", "assetmap validation", "cpl check", "digital cinema package", "dcp errors"],
+    description:
+      "A DCP that fails at the server is expensive: the slot is booked, the audience is seated and the projectionist is looking at an error code. Most of those failures are structural and visible in the two XML files that ship with every package." +
+      "ASSETMAP lists the files and their UUIDs; the CPL says which of those UUIDs make up each reel's picture and sound. The checks here are the ones that actually bite: an id in the CPL that is not in the map, a reel with no picture, a reel with no sound, an edit rate that is not a standard value, a package with no MXF at all." +
+      "It reads three files and prints what it found, with errors separated from warnings. MXF essence, JPEG2000 bitrate and certificate chains are out of scope — this is the pre-flight, not the full QC.",
+    howToUse: [
+      { heading: "Unzip the DCP", text: "Folders are fine; pick the files inside." },
+      { heading: "Drop ASSETMAP, CPL, PKL", text: "Up to forty files at once." },
+      { heading: "Read the errors", text: "Anything red stops playback." },
+      { heading: "Fix and re-run", text: "Repeat until only warnings remain." },
+    ],
+    useCases: [
+      { title: "Before sending to a festival", text: "Catch a broken map at home." },
+      { title: "After a transcode", text: "Confirm ids still line up." },
+      { title: "Teaching DCP structure", text: "The report is the lesson." },
+    ],
+    faq: [
+      { q: "Can it read a zipped DCP?", a: "Unzip first; this reads files, not archives." },
+      { q: "Does it check the MXF?", a: "No. Essence validation needs a full DCP toolchain." },
+      { q: "What edit rates are normal?", a: "24, 25, 30, 48, 50 and 60, written as a fraction like 24 1." },
+      { q: "Is my package uploaded?", a: "No, the XML is parsed in the page." },
+      { q: "Why does it want PKL?", a: "The packing list is optional for playback but required by most servers' ingest checks." },
+    ],
+    relatedTools: ["video-metadata-cleaner", "video-studio", "shot-list-editor"],
+  },
   // ---- B8 batch 32: mp4 metadata, spectrogram, WSOLA speed, pitch, shot list ----
   "video-metadata-cleaner": {
     title: "Video Metadata Cleaner",

@@ -173,7 +173,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 456 → 462。B8 批次 30：EDL 转表、RT60 估算、双语字幕合流、按点切音频、播客章节、BPM 检测。
 // 2026-12-23: 462 → 468。B8 批次 31：浏览器编解码能力矩阵、提词器、加性合成器、无损转 AIFF/WAV、视频缩略图总览、频谱门降噪。
 // 2026-12-23: 468 → 473。B8 批次 32：MP4 元数据清理、频谱图、WSOLA 变速、移调、分镜表。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 473);
+// 2026-12-23: 473 → 478。B8 批次 33：视频马赛克、波形/矢量示波器、CUE 分段试听、分镜板、DCP 包检查。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 478);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

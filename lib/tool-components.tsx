@@ -410,6 +410,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 33: pixelation, scopes, cue player, storyboard, dcp check ----
+  "video-pixelation": () => import("@/components/tools/VideoPixelationTool"),
+  "video-waveform-vectorscope": () => import("@/components/tools/VideoWaveformVectorscopeTool"),
+  "bin-cue-player": () => import("@/components/tools/BinCuePlayerTool"),
+  "storyboard-editor": () => import("@/components/tools/StoryboardEditorTool"),
+  "dcp-package-checker": () => import("@/components/tools/DcpPackageCheckerTool"),
   // ---- B8 batch 32: mp4 metadata, spectrogram, WSOLA speed, pitch, shot list ----
   "video-metadata-cleaner": () => import("@/components/tools/VideoMetadataCleanerTool"),
   "audio-spectrogram": () => import("@/components/tools/AudioSpectrogramTool"),
