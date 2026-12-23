@@ -2434,6 +2434,165 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B8 batch 32: mp4 metadata, spectrogram, WSOLA speed, pitch, shot list ----
+  "video-metadata-cleaner": {
+    title: "Video Metadata Cleaner",
+    desc: "Drop names and dates from an MP4.",
+    icon: "🪪",
+    category: CATEGORIES.converter,
+    seoTitle: "Video Metadata Cleaner — Strip MP4 Metadata in Browser",
+    seoDesc: "Strip device names, software strings, creation dates and XMP from an MP4 or MOV without re-encoding a single frame. Done in your browser, nothing uploaded.",
+    seoKeywords: ["remove video metadata", "strip mp4 metadata", "gps in video", "remove xmp", "clean video before sharing"],
+    description:
+      "Handing a clip to a client should not hand over the phone model, the editing app, the creation timestamp and, on some cameras, GPS. Those live in separate boxes inside the file, and they can come out without touching the video itself." +
+      "The tool walks the box tree, drops udta, meta and uuid-XMP atoms, rewrites the enclosing sizes and subtracts the removed bytes from every chunk offset so the samples still line up. Nothing is transcoded, so the picture is bit-identical and a two-gigabyte file takes about a second." +
+      "It prints what it found first: brands, duration, creation date, and each tag with its value. If a file has no metadata boxes the page says so rather than claiming a cleanup that did not happen.",
+    howToUse: [
+      { heading: "Drop the MP4 or MOV", text: "Everything is read locally." },
+      { heading: "Read the report", text: "Brands, duration, tags found." },
+      { heading: "Clear and download", text: "Only the container is rewritten." },
+      { heading: "Play the result", text: "Check it opens before sending." },
+    ],
+    useCases: [
+      { title: "Client delivery", text: "No internal tooling names in the file." },
+      { title: "Public posting", text: "Remove shot dates before upload." },
+      { title: "Archive copies", text: "Keep one clean master." },
+    ],
+    faq: [
+      { q: "Does this lower the quality?", a: "No. Video and audio samples are copied byte for byte; only metadata boxes are removed." },
+      { q: "Why does my phone still show a location?", a: "That would be a GPS track inside the video stream itself, which is not standard for MP4." },
+      { q: "Will it work on a WebM?", a: "No. This is an MP4/MOV box editor; WebM uses a different container." },
+      { q: "Can I keep the creation date?", a: "Not in this version: the cleanup removes udta entirely." },
+      { q: "Is the original file changed?", a: "No, you get a new download and your file stays as it was." },
+    ],
+    relatedTools: ["video-compress", "video-studio", "video-contact-sheet"],
+  },
+  "audio-spectrogram": {
+    title: "Audio Spectrogram",
+    desc: "See where the energy sits.",
+    icon: "📶",
+    category: CATEGORIES.utility,
+    seoTitle: "Audio Spectrogram — Frequency View of Any Audio File",
+    seoDesc: "See where the energy sits in your audio: time across, frequency up, brightness for level. Export the spectrogram as a PNG. Rendered in your browser, no upload.",
+    seoKeywords: ["audio spectrogram", "frequency spectrum image", "spectrogram png", "find hum frequency", "speech analysis"],
+    description:
+      "A waveform shows when something happened; a spectrogram shows what it was. The file is decoded, cut into overlapping windows, transformed and drawn as a grid where the horizontal axis is time, the vertical axis is frequency and brightness is level." +
+      "It is the fastest way to answer practical questions: is that hum at 50 or 60 Hz, where do the sibilants sit, is the 静音 between sentences actually silent, is the file low-passed at 16 kHz because it came from a phone call. The window size is fixed at 1024 samples, which resolves about 43 Hz per row at 44.1 kHz." +
+      "The PNG is written at native resolution, one pixel per frame and per bin, so nothing is smoothed away by the display. Zoom it in an image viewer rather than in the page.",
+    howToUse: [
+      { heading: "Load the audio", text: "Any format the browser decodes." },
+      { heading: "Read the picture", text: "Bright bands are energy." },
+      { heading: "Check the axis", text: "Rows run 0 to half the sample rate." },
+      { heading: "Download the PNG", text: "Native resolution, no smoothing." },
+    ],
+    useCases: [
+      { title: "Find a hum", text: "A straight line at 50 or 60 Hz." },
+      { title: "Check a codec", text: "Look for the cutoff frequency." },
+      { title: "Teach acoustics", text: "Harmonics become visible instantly." },
+    ],
+    faq: [
+      { q: "Why is the top half empty?", a: "The file is band-limited, typically by a lossy codec or a phone microphone." },
+      { q: "Can I zoom into a time range?", a: "Not here; export the PNG and crop it, or trim the audio first." },
+      { q: "What do the bright vertical stripes mean?", a: "Transients: clicks, plosives, drum hits." },
+      { q: "Is the colour scale absolute?", a: "It is dBFS, scaled between the file's floor and peak." },
+    ],
+    relatedTools: ["audio-spectrum-analyzer", "audio-noise-reduction", "microphone-test"],
+  },
+  "audio-speed-changer": {
+    title: "Audio Speed Changer",
+    desc: "Faster or slower, same pitch.",
+    icon: "⏩",
+    category: CATEGORIES.converter,
+    seoTitle: "Audio Speed Changer — Change Tempo, Keep the Pitch",
+    seoDesc: "Speed a track up or slow it down from 0.25x to 4x while keeping the original pitch, using WSOLA in your browser. Exports a 16-bit WAV, nothing uploaded.",
+    seoKeywords: ["change audio speed", "speed up podcast", "slow down audio without pitch change", "tempo changer", "wsola"],
+    description:
+      "Playing a lecture at 1.5x is a habit now, but the built-in speed control of a player rarely gives you a file. This does: pick a rate, get a WAV that runs at that speed with the voices still sounding like themselves." +
+      "The method is waveform-similarity overlap-add. Frames are taken at one spacing and laid down at another, and each frame is nudged to the position where it best matches what is already there, which keeps the waveform periodic instead of phasey. Pitch is untouched because nothing is resampled." +
+      "Extremes have a cost, and the page says so: past about 2x, drum transients smear and consonants start to blur, because the algorithm is repeating and skipping material rather than inventing it.",
+    howToUse: [
+      { heading: "Load the file", text: "WAV, MP3, M4A, OGG or FLAC." },
+      { heading: "Pick a rate", text: "1.25x is a comfortable listening speed." },
+      { heading: "Process", text: "WSOLA runs over the decoded PCM." },
+      { heading: "Download", text: "Export is 16-bit WAV." },
+    ],
+    useCases: [
+      { title: "Podcast editing", text: "Trim a segment to fit a slot." },
+      { title: "Language practice", text: "Slow a passage to 0.75x." },
+      { title: "Fit music to picture", text: "Stretch a cue without key change." },
+    ],
+    faq: [
+      { q: "Why does it sound metallic at 3x?", a: "The algorithm is dropping material; beyond 2x the artefacts dominate." },
+      { q: "Does it keep stereo?", a: "Yes, each channel is stretched separately with the same positions." },
+      { q: "Can I export MP3?", a: "No browser encodes MP3; the WAV is lossless and converts cleanly later." },
+      { q: "What about the pitch?", a: "It stays the same. For pitch changes use the pitch shifter." },
+      { q: "How long can the file be?", a: "Memory-bound; a ten-minute stereo track is fine on a laptop." },
+    ],
+    relatedTools: ["audio-pitch-changer", "audio-studio", "lossless-audio-converter"],
+  },
+  "audio-pitch-changer": {
+    title: "Audio Pitch Changer",
+    desc: "Transpose without changing length.",
+    icon: "🎚️",
+    category: CATEGORIES.converter,
+    seoTitle: "Audio Pitch Changer — Transpose Audio by Semitones",
+    seoDesc: "Shift a recording up or down by up to twelve semitones without changing its length. Resampling and overlap-add run in your browser, exported as 16-bit WAV.",
+    seoKeywords: ["pitch shifter", "change key of audio", "transpose semitones", "lower voice pitch", "pitch shift online"],
+    description:
+      "Transposing a take is two operations in sequence: resample to move every frequency by the same ratio, then stretch back to the original duration. Resampling alone would also change the speed, which is why naive pitch changers make the file shorter." +
+      "The ratio comes straight from semitones: two to the power of n over twelve, so twelve semitones is exactly double and seven is a fifth. The stretch half uses the same WSOLA engine as the speed changer, so it does not introduce the phasing of an FFT shifter." +
+      "Formants are not preserved. That is the honest limit of the method: an octave up sounds like a cartoon voice rather than a different singer, because the vocal tract resonances move with the pitch. Within a few semitones, which is where most corrections live, it is fine.",
+    howToUse: [
+      { heading: "Load the audio", text: "Voice, instrument or noise." },
+      { heading: "Set the interval", text: "One semitone is a half step; seven is a fifth." },
+      { heading: "Process", text: "Resample, then stretch back." },
+      { heading: "Compare", text: "Length matches the original." },
+    ],
+    useCases: [
+      { title: "Match a key", text: "Move a sample into the song's key." },
+      { title: "Thicken a vocal", text: "Duplicate, shift, blend." },
+      { title: "Fix a recording", text: "Nudge a flat take up a semitone." },
+    ],
+    faq: [
+      { q: "Why does my voice sound like a chipmunk?", a: "Formants shift with the pitch; below about five semitones it is less obvious." },
+      { q: "Does the duration change?", a: "No, that is the point of the second stage." },
+      { q: "What is the maximum shift?", a: "Twelve semitones each way; more than that and the artefacts are the main event." },
+      { q: "Can I shift only part of the file?", a: "Trim it first, then process the excerpt." },
+      { q: "Is it sample-accurate?", a: "Within a few milliseconds, which is fine for music and speech." },
+    ],
+    relatedTools: ["audio-speed-changer", "audio-studio", "bpm-detector"],
+  },
+  "shot-list-editor": {
+    title: "Shot List Editor",
+    desc: "Totals, table and clean export.",
+    icon: "🎬",
+    category: CATEGORIES.utility,
+    seoTitle: "Shot List Editor — Running Time and Clean Export",
+    seoDesc: "Paste a shot list and get running time, per-shot totals and a movement breakdown, then export clean CSV or Markdown. Everything stays in your browser.",
+    seoKeywords: ["shot list template", "shot list csv", "storyboard timing", "running time calculator", "film shot list"],
+    description:
+      "A shot list is a spreadsheet with a clock attached, and the clock is the part people get wrong. This page reads a pasted table, adds the durations, and shows the result before you send it to anyone." +
+      "It accepts CSV or tab-separated rows, with or without a header, in English or Chinese: number, description, lens, movement, seconds, notes. Header names are matched by meaning, so 镜号 / 时长 / 备注 line up with number / seconds / notes." +
+      "Two exports: a CSV for the spreadsheet and a Markdown table for the treatment document. Both are generated from the parsed rows, and the row count plus total running time is printed at the top so a mistake is visible immediately.",
+    howToUse: [
+      { heading: "Paste the table", text: "Header optional, comma or tab." },
+      { heading: "Check the totals", text: "Row count and running time." },
+      { heading: "Fix the flagged rows", text: "Missing durations are listed." },
+      { heading: "Export", text: "CSV for sheets, Markdown for docs." },
+    ],
+    useCases: [
+      { title: "Pre-production", text: "Confirm a scene fits its slot." },
+      { title: "Client review", text: "A table they can read in a mail." },
+      { title: "Editing notes", text: "Track what was actually shot." },
+    ],
+    faq: [
+      { q: "What if my durations are in frames?", a: "Convert to seconds first; 25 fps means divide by 25." },
+      { q: "Does it validate the shots?", a: "Only durations: missing or zero is flagged per row." },
+      { q: "Can I reorder rows?", a: "Yes, edit the text and the table follows." },
+      { q: "Is anything uploaded?", a: "No, the parse runs in the page." },
+    ],
+    relatedTools: ["video-contact-sheet", "video-studio", "edit-list-to-csv"],
+  },
   // ---- B8 batch 31: codec matrix, teleprompter, additive synth, AIFF, contact sheet, denoise ----
   "browser-media-codec-test": {
     title: "Browser Codec Test",

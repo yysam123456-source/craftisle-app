@@ -410,6 +410,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 32: mp4 metadata, spectrogram, WSOLA speed, pitch, shot list ----
+  "video-metadata-cleaner": () => import("@/components/tools/VideoMetadataCleanerTool"),
+  "audio-spectrogram": () => import("@/components/tools/AudioSpectrogramTool"),
+  "audio-speed-changer": () => import("@/components/tools/AudioSpeedChangerTool"),
+  "audio-pitch-changer": () => import("@/components/tools/AudioPitchChangerTool"),
+  "shot-list-editor": () => import("@/components/tools/ShotListEditorTool"),
   // ---- B8 batch 31: codec matrix, teleprompter, additive synth, AIFF, contact sheet, denoise ----
   "browser-media-codec-test": () => import("@/components/tools/MediaCodecTestTool"),
   "online-teleprompter": () => import("@/components/tools/TeleprompterTool"),
