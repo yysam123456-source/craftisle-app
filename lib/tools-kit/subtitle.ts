@@ -503,3 +503,62 @@ export function cueCps(cue: Cue): number {
   if (duration <= 0) return Number.POSITIVE_INFINITY;
   return cue.text.replace(/\s+/g, "").length / (duration / 1000);
 }
+
+export interface MergeOptions {
+  /** Which language goes on the top line. */
+  primaryFirst?: boolean;
+  /** Keep cues from the secondary track that no primary cue overlaps. */
+  keepUnmatched?: boolean;
+}
+
+function overlapMs(a: Cue, b: Cue): number {
+  return Math.min(a.endMs, b.endMs) - Math.max(a.startMs, b.startMs);
+}
+
+/**
+ * Combine two subtitle tracks into one bilingual track.
+ *
+ * Alignment is by overlap, not by index: translated files routinely have one
+ * extra cue where the original had a line break, and pairing by position then
+ * shifts every following line by one. A primary cue keeps its own timing and
+ * takes the secondary text of whichever cue overlaps it most.
+ */
+export function mergeBilingual(primary: Cue[], secondary: Cue[], options: MergeOptions = {}): Cue[] {
+  const { primaryFirst = true, keepUnmatched = false } = options;
+  const used = new Set<number>();
+  const merged: Cue[] = [];
+
+  primary.forEach((cue, index) => {
+    let bestIndex = -1;
+    let bestOverlap = 0;
+    secondary.forEach((candidate, candidateIndex) => {
+      if (used.has(candidateIndex)) return;
+      const overlap = overlapMs(cue, candidate);
+      if (overlap > bestOverlap) {
+        bestOverlap = overlap;
+        bestIndex = candidateIndex;
+      }
+    });
+
+    const lines = [cue.text.trim()];
+    if (bestIndex >= 0) {
+      used.add(bestIndex);
+      const other = secondary[bestIndex].text.trim();
+      if (other) lines[primaryFirst ? "push" : "unshift"](other);
+    }
+    merged.push({ ...cue, index: index + 1, text: lines.filter(Boolean).join("\n") });
+  });
+
+  if (keepUnmatched) {
+    secondary.forEach((cue, index) => {
+      if (used.has(index)) return;
+      merged.push({ ...cue, index: merged.length + 1 });
+    });
+    merged.sort((left, right) => left.startMs - right.startMs);
+    merged.forEach((cue, index) => {
+      cue.index = index + 1;
+    });
+  }
+
+  return merged;
+}

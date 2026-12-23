@@ -170,7 +170,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 443 → 444。B6 批次 27：PDF 书签读写（大纲按扁平列表重建）。
 // 2026-12-23: 444 → 450。B8 批次 28：WAV/信号/声道/ID3 六件（白噪声、测试信号、混单声道、倒放、声道拆分、MP3 标签）。
 // 2026-12-23: 450 → 456。B8 批次 29：字幕质检、字幕漂移修正、时间码换算、频谱分析、麦克风检测、录音转 WAV。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 456);
+// 2026-12-23: 456 → 462。B8 批次 30：EDL 转表、RT60 估算、双语字幕合流、按点切音频、播客章节、BPM 检测。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 462);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

@@ -2434,6 +2434,199 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B8 batch 30: EDL, RT60, bilingual subs, cue split, chapters, BPM ----
+  "edit-list-to-csv": {
+    title: "Edit List to CSV",
+    desc: "Turn a CMX 3600 EDL into a table.",
+    icon: "📋",
+    category: CATEGORIES.converter,
+    seoTitle: "EDL to CSV — Convert CMX 3600 Edit Lists",
+    seoDesc: "Convert a CMX 3600 edit list into a CSV table with clip names, transitions, and per-event durations in frames and seconds. Runs in your browser, no upload.",
+    seoKeywords: ["edl to csv", "cmx 3600", "edit list converter", "edl parser", "edl duration"],
+    description:
+      "An edit list is the only place the decisions of a cut are written down, and it is a text format designed for machines, not people. Reading which shot landed where, how long the dissolve was and what the source reel was, by eye, across two hundred events, is not a reasonable thing to do." +
+      "This converter reads the list and emits one row per event with the four timecodes, the clip name from the associated comment, and the duration computed in both frames and seconds at the frame rate you pick. Transition type is normalised, so a D with a duration and a plain C are distinguishable at a glance." +
+      "Parsing is by shape rather than by column position, because exporters disagree: some write the dissolve length, some omit it on cuts, and comments sit between events. Anything that does not fit is reported instead of being silently dropped.",
+    howToUse: [
+      { heading: "Paste the EDL", text: "Or load a sample first." },
+      { heading: "Set the frame rate", text: "It changes every duration." },
+      { heading: "Read the summary", text: "Event count, cuts, dissolves, total." },
+      { heading: "Download the CSV", text: "Opens in any spreadsheet." },
+    ],
+    useCases: [
+      { title: "Shot lists for a producer", text: "One row per cut." },
+      { title: "Conform checks", text: "Compare against the online list." },
+      { title: "Archive records", text: "Durations without opening the NLE." },
+    ],
+    faq: [
+      { q: "Which EDL dialects work?", a: "CMX 3600, which is what Resolve, Avid and Premiere all export." },
+      { q: "Why is my duration off by one frame?", a: "EDLs are out-exclusive in some exporters and inclusive in others; the tool subtracts, which matches the majority." },
+      { q: "Does it handle drop-frame?", a: "Yes, timecodes with a semicolon are counted with the drop-frame rule." },
+      { q: "Can it read AAF or XML?", a: "No, those are binary or structured formats; this reads the flat list." },
+    ],
+    relatedTools: ["timecode-calculator", "subtitle-converter", "video-studio"],
+  },
+
+  "reverberation-time-calculator": {
+    title: "Reverberation Time Calculator",
+    desc: "RT60 from room size and surfaces.",
+    icon: "🏛️",
+    category: CATEGORIES.utility,
+    seoTitle: "RT60 Calculator — Sabine and Eyring Reverberation",
+    seoDesc: "Estimate reverberation time from room dimensions and surface materials, with per-octave-band results and the absorption still needed. Runs in your browser.",
+    seoKeywords: ["rt60 calculator", "reverberation time", "sabine formula", "room acoustics calculator", "acoustic treatment"],
+    description:
+      "Reverberation time is the single number that decides whether a room works for speech. Under 0.4 seconds and a classroom sounds dead; over 0.9 and the back row stops hearing consonants, which no amount of microphone placement repairs." +
+      "This calculator takes the room volume and a list of surfaces with their materials, then computes RT60 per octave band with the Sabine formula, or Eyring when the average absorption climbs past what Sabine handles well. The mid-band average is what you compare against the target for the room's purpose." +
+      "The output also states how much absorption is still missing and what that means in square metres of a typical 50 mm fibreglass panel, which turns an abstract coefficient into a purchase order.",
+    howToUse: [
+      { heading: "Enter the room size", text: "Length, width, height." },
+      { heading: "List the surfaces", text: "Area and material each." },
+      { heading: "Pick the room purpose", text: "Sets the target range." },
+      { heading: "Read the gap", text: "Extra absorption in m² of panel." },
+    ],
+    useCases: [
+      { title: "Meeting room treatment", text: "Speech clarity first." },
+      { title: "Home studio", text: "Control room versus live room." },
+      { title: "Hall survey", text: "Sanity check before a measurement." },
+    ],
+    faq: [
+      { q: "Sabine or Eyring?", a: "Sabine up to about 0.4 average absorption, Eyring above that." },
+      { q: "Why is 125 Hz always off?", a: "Statistical formulas assume a diffuse field, and low frequencies are never diffuse in a small room. Trust the mid bands, measure the low end." },
+      { q: "Does furniture count?", a: "Only as an average absorption; add it as a surface with a soft material and a generous area." },
+      { q: "Is this a substitute for measuring?", a: "No. It is a planning tool; a measurement with a sweep tells you what the room actually does." },
+    ],
+    relatedTools: ["audio-spectrum-analyzer", "audio-studio", "microphone-test"],
+  },
+
+  "bilingual-subtitle-merger": {
+    title: "Bilingual Subtitle Merger",
+    desc: "Combine two subtitle files into one.",
+    icon: "🌐",
+    category: CATEGORIES.text,
+    seoTitle: "Bilingual Subtitles — Merge Two SRT or VTT Files",
+    seoDesc: "Merge two subtitle files into one bilingual track, aligned by time overlap rather than row order, and export SRT or WebVTT. Runs in your browser, no upload.",
+    seoKeywords: ["bilingual subtitles", "merge srt files", "dual language subtitles", "subtitle merger", "srt combine"],
+    description:
+      "Hard-coded bilingual subtitles are the norm in Chinese and Japanese distribution, and the usual way to build them is to paste one file under the other in a text editor. That works only while both files have identical cue counts and identical timing — which translated files rarely do." +
+      "This merger aligns by overlap: each cue in the primary file takes the text of whichever secondary cue covers the most of its span. When a translator split one source line into two, the extra cue does not shift everything after it, which is exactly the failure that makes the paste method unusable." +
+      "Order is a switch, so the same pair can produce original-first or translation-first output, and unmatched secondary cues can either be dropped or kept with their own timing.",
+    howToUse: [
+      { heading: "Load two files", text: "Primary sets the timeline." },
+      { heading: "Pick the order", text: "Original on top or below." },
+      { heading: "Decide about orphans", text: "Keep or drop extra lines." },
+      { heading: "Download", text: "SRT or WebVTT." },
+    ],
+    useCases: [
+      { title: "Chinese and English release", text: "Both languages in one track." },
+      { title: "Festival subtitles", text: "Original plus local language." },
+      { title: "Language learning", text: "Source above translation." },
+    ],
+    faq: [
+      { q: "What if the cue counts differ?", a: "That is the case this tool is built for; alignment is by time, not by index." },
+      { q: "Which file decides timing?", a: "The primary one. Its timings are kept unchanged." },
+      { q: "Can it merge three languages?", a: "Two at a time; merge the result with the third file afterwards." },
+      { q: "Is anything uploaded?", a: "No, both files are parsed in the page." },
+    ],
+    relatedTools: ["subtitle-checker", "subtitle-drift-fixer", "subtitle-converter"],
+  },
+
+  "cue-audio-splitter": {
+    title: "Cue Audio Splitter",
+    desc: "Cut one audio file into chapters.",
+    icon: "✂️",
+    category: CATEGORIES.device,
+    seoTitle: "Split Audio by Cue Points — Chapter Cutter",
+    seoDesc: "Split an audio file into separate WAV segments at cue points from a timestamp list, with optional padding and batch download. Runs locally in your browser.",
+    seoKeywords: ["split audio by chapters", "audiobook splitter", "cue point splitter", "split mp3 into tracks", "chapter cutter"],
+    description:
+      "Splitting a long recording by hand means scrubbing to each boundary, cutting, naming, exporting, and repeating. With forty chapters that is an afternoon, and every cut lands a few milliseconds off because nobody can place a cursor on a waveform to the sample." +
+      "This tool cuts on exact sample frames: you paste the timestamp list, it converts each time to a frame index, and the slices share nothing but boundaries, so there is no rounding error accumulating through the file. Padding widens each segment by a set number of milliseconds on both sides when you want the tail of a room to survive the cut." +
+      "Segments download as 16-bit WAV, which is what an audiobook distributor wants anyway, and the file names come from the chapter titles with illegal characters replaced.",
+    howToUse: [
+      { heading: "Load the audio", text: "MP3, WAV, M4A, OGG or FLAC." },
+      { heading: "Paste the cue list", text: "One timestamp and title per line." },
+      { heading: "Set padding", text: "Zero is fine for music." },
+      { heading: "Download segments", text: "One by one or all at once." },
+    ],
+    useCases: [
+      { title: "Audiobook chapters", text: "One file per chapter." },
+      { title: "Podcast segments", text: "Cut an episode into clips." },
+      { title: "Lecture recordings", text: "Split by topic." },
+    ],
+    faq: [
+      { q: "Can it split MP3 without re-encoding?", a: "No. Decoding and re-writing as WAV avoids a second lossy generation, which is the better trade." },
+      { q: "What if a cue is past the end?", a: "It is clamped to the file length and the empty segment is dropped." },
+      { q: "Do I get ID3 tags on the segments?", a: "No, the file names carry the chapter titles; tag them afterwards if you need metadata." },
+      { q: "How precise are the cuts?", a: "To the sample, which is better than any manual cut." },
+    ],
+    relatedTools: ["audio-recorder", "audio-studio", "podcast-chapter-generator"],
+  },
+
+  "podcast-chapter-generator": {
+    title: "Podcast Chapter Generator",
+    desc: "Chapters for show notes, ffmetadata and ID3.",
+    icon: "🎙️",
+    category: CATEGORIES.generator,
+    seoTitle: "Podcast Chapter Generator — Show Notes, ffmetadata, ID3",
+    seoDesc: "Turn a timestamp list into podcast chapters as show notes, ffmetadata or ID3 CHAP frames written into your MP3. Nothing is uploaded, everything is local.",
+    seoKeywords: ["podcast chapters", "chapter markers mp3", "ffmetadata generator", "podcast show notes chapters", "id3 chap"],
+    description:
+      "Chapters are the difference between a listener finding the part they came for and giving up. Every platform reads them from a different place: Spotify and Apple want them inside the file as ID3 CHAP frames, ffmpeg wants an ffmetadata sidecar, and the web player wants a plain timestamp list in the description." +
+      "This generator keeps one list and emits all three. The ID3 path writes real CHAP and CTOC frames into the MP3 with a matching parent table, so the chapter menu appears in players that support it instead of being ignored." +
+      "Chapter ends are inferred from the next start, and the last one runs to the file duration when you load the audio — which also means the tool tells you when a timestamp falls past the end of the file.",
+    howToUse: [
+      { heading: "Paste the chapter list", text: "One timestamp and title per line." },
+      { heading: "Load the MP3", text: "Optional, needed for ID3 and duration." },
+      { heading: "Fill the title and author", text: "Written into the tag." },
+      { heading: "Export", text: "Notes, ffmetadata, JSON or tagged MP3." },
+    ],
+    useCases: [
+      { title: "Episode release", text: "Chapters in the file and in the notes." },
+      { title: "Re-mux in ffmpeg", text: "ffmetadata sidecar." },
+      { title: "Web player", text: "Plain timestamp list." },
+    ],
+    faq: [
+      { q: "Where do chapters actually show up?", a: "Apple Podcasts, Overcast and Pocket Casts read ID3 CHAP; Spotify reads its own format; the web needs the text list." },
+      { q: "Why is my last chapter short?", a: "Without the audio the tool cannot know the end; load the file and it fills to the real duration." },
+      { q: "Can I edit chapters in place?", a: "The output is a new file with the chapters written; the original is untouched." },
+      { q: "Does it need ffmpeg?", a: "No. ffmpeg is only one of the delivery routes." },
+    ],
+    relatedTools: ["cue-audio-splitter", "mp3-tag-editor", "audio-studio"],
+  },
+
+  "bpm-detector": {
+    title: "BPM Detector",
+    desc: "Estimate the tempo of a track.",
+    icon: "🥁",
+    category: CATEGORIES.utility,
+    seoTitle: "BPM Detector — Find the Tempo of Any Track",
+    seoDesc: "Estimate a track's tempo from its onset envelope by autocorrelation, with candidate tempos, a confidence figure and a manual tap-tempo cross-check. No upload.",
+    seoKeywords: ["bpm detector", "find tempo of song", "beat detection", "bpm counter", "tap tempo"],
+    description:
+      "Knowing the tempo is the first step in any edit that has to sit on the beat: cutting a montage to a track, quantising a loop, or setting a delay to a musical value instead of a round number of milliseconds." +
+      "The detector builds an onset envelope from frame energy rises, then autocorrelates it across the lag range that corresponds to 40 to 240 BPM. Autocorrelation peaks at multiples of the beat as well as at the beat, so the winner is folded into the 70 to 180 range where people actually count." +
+      "Confidence is the margin over the next distinct peak, which is the honest way to say how sure this is: a four-on-the-floor house track scores high, a rubato piano piece scores low and you should trust the tap button instead.",
+    howToUse: [
+      { heading: "Load the audio", text: "Any format the browser decodes." },
+      { heading: "Read the estimate", text: "Tempo and beat length." },
+      { heading: "Check the candidates", text: "Half and double time appear here." },
+      { heading: "Tap along", text: "Confirm by hand if unsure." },
+    ],
+    useCases: [
+      { title: "Cut a montage to music", text: "Find the beat grid first." },
+      { title: "Set a delay", text: "Musical time from BPM." },
+      { title: "Check a DJ edit", text: "Verify the stated tempo." },
+    ],
+    faq: [
+      { q: "Why does it say half the tempo I expected?", a: "Half and double time are both defensible; the candidate list shows both, and the tap tempo settles it." },
+      { q: "Does it work on classical music?", a: "Rarely. Free tempo has no single autocorrelation peak, which is what the low confidence figure is telling you." },
+      { q: "Is the audio uploaded?", a: "No, decoding and analysis both happen in the page." },
+      { q: "Can it find the key too?", a: "No, that is a different analysis and needs a chroma estimate." },
+    ],
+    relatedTools: ["audio-spectrum-analyzer", "audio-test-signal-generator", "audio-studio"],
+  },
+
   // ---- B6 batch 27: bookmark editor ----
   "pdf-bookmark-editor": {
     title: "PDF Bookmark Editor",

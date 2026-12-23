@@ -193,6 +193,91 @@ export function writeId3(bytes: Uint8Array, fields: Id3Fields): Uint8Array {
   return concat([header, ...frames, padding, audio]);
 }
 
+export type Chapter = { startMs: number; endMs: number; title: string };
+
+/**
+ * Write ID3v2.4 with CHAP/CTOC chapters.
+ *
+ * Podcast players read chapters from these frames, not from a sidecar file, so
+ * generating them here is what makes the chapter list survive a re-download.
+ */
+export function writeId3WithChapters(bytes: Uint8Array, fields: Id3Fields, chapters: Chapter[]): Uint8Array {
+  const audio = stripId3(bytes);
+  const frames: Uint8Array[] = [];
+
+  for (const [name, frameId] of Object.entries(NAME_TO_V24)) {
+    const raw = (fields[name] ?? "").trim();
+    if (!raw) continue;
+    if (frameId === "COMM") {
+      const body = concat([new Uint8Array([3]), new Uint8Array([0, 0, 0]), new Uint8Array([0]), encodeUtf8(raw)]);
+      frames.push(buildFrame(frameId, body));
+    } else {
+      frames.push(buildFrame(frameId, concat([new Uint8Array([3]), encodeUtf8(raw)])));
+    }
+  }
+
+  const ordered = chapters
+    .filter((chapter) => chapter.endMs > chapter.startMs)
+    .slice()
+    .sort((left, right) => left.startMs - right.startMs);
+
+  const childIds: string[] = [];
+  ordered.forEach((chapter, index) => {
+    const id = `ch${index + 1}`;
+    childIds.push(id);
+    const titleFrame = buildFrame("TIT2", concat([new Uint8Array([3]), encodeUtf8(chapter.title || `Chapter ${index + 1}`)]));
+    const head = new Uint8Array(4 * 4 + id.length + 1);
+    let cursor = 0;
+    for (const char of id) head[cursor++] = char.charCodeAt(0);
+    cursor += 1; // NUL terminator after the element id
+    const write32 = (offset: number, value: number) => {
+      head[offset] = (value >>> 24) & 0xff;
+      head[offset + 1] = (value >>> 16) & 0xff;
+      head[offset + 2] = (value >>> 8) & 0xff;
+      head[offset + 3] = value & 0xff;
+    };
+    const base = id.length + 1;
+    write32(base, chapter.startMs);
+    write32(base + 4, chapter.endMs);
+    // Offsets are unknown until the audio is written; 0xFFFFFFFF is the
+    // documented placeholder and players fall back to the time values.
+    write32(base + 8, 0xffffffff);
+    write32(base + 12, 0xffffffff);
+    frames.push(buildFrame("CHAP", concat([head, titleFrame])));
+  });
+
+  if (childIds.length > 0) {
+    const topId = "toc";
+    const parts: Uint8Array[] = [];
+    const header = new Uint8Array(topId.length + 1 + 2);
+    let cursor = 0;
+    for (const char of topId) header[cursor++] = char.charCodeAt(0);
+    cursor += 1;
+    header[cursor++] = 0x03; // top level + ordered
+    header[cursor++] = childIds.length & 0xff;
+    parts.push(header);
+    for (const id of childIds) {
+      const encoded = new Uint8Array(id.length + 1);
+      for (let index = 0; index < id.length; index += 1) encoded[index] = id.charCodeAt(index);
+      parts.push(encoded);
+    }
+    parts.push(buildFrame("TIT2", concat([new Uint8Array([3]), encodeUtf8("Chapters")])));
+    frames.push(buildFrame("CTOC", concat(parts)));
+  }
+
+  if (frames.length === 0) return audio;
+
+  const bodySize = frames.reduce((sum, frame) => sum + frame.length, 0);
+  const padding = new Uint8Array(1024);
+  const header = new Uint8Array(10);
+  header[0] = 0x49;
+  header[1] = 0x44;
+  header[2] = 0x33;
+  header[3] = 4;
+  writeSyncSafe(header, 6, bodySize + padding.length);
+  return concat([header, ...frames, padding, audio]);
+}
+
 function collectFrame(tag: Id3Tag, bytes: Uint8Array, name: string, body: Uint8Array, major: number): void {
   if (body.length === 0) return;
   if (name === "APIC" || name === "PIC") {

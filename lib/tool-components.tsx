@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 30: EDL, RT60, bilingual subs, cue split, chapters, BPM ----
+  "edit-list-to-csv": () => import("@/components/tools/EdlToCsvTool"),
+  "reverberation-time-calculator": () => import("@/components/tools/ReverberationTimeCalculatorTool"),
+  "bilingual-subtitle-merger": () => import("@/components/tools/BilingualSubtitleMergerTool"),
+  "cue-audio-splitter": () => import("@/components/tools/CueAudioSplitterTool"),
+  "podcast-chapter-generator": () => import("@/components/tools/PodcastChapterGeneratorTool"),
+  "bpm-detector": () => import("@/components/tools/BpmDetectorTool"),
   // ---- B8 batch 29: subtitle QC, timecode, spectrum, mic, recorder ----
   "subtitle-checker": () => import("@/components/tools/SubtitleCheckerTool"),
   "subtitle-drift-fixer": () => import("@/components/tools/SubtitleDriftFixerTool"),
