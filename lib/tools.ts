@@ -2434,7 +2434,163 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
-  // ---- B10 batch 49: iso week, work hours, world clock, playback speed, running pace ----
+  // ---- B10 batch 50: loan comparison, loan payoff, retirement, monthly budget, net worth ----
+  "loan-comparison-calculator": {
+    title: "Loan Comparison",
+    desc: "Two offers, real interest gap.",
+    icon: "🏦",
+    category: CATEGORIES.utility,
+    seoTitle: "Loan Comparison Calculator — Monthly Payment and Total Interest Side by Side",
+    seoDesc: "Put several loan offers side by side with the same principal, compare monthly payment and total interest, and see which one costs least over the whole term.",
+    seoKeywords: ["loan comparison calculator", "compare loan offers", "total interest comparison", "mortgage comparison", "loan payment"],
+    description:
+      "A lower monthly payment is the easiest number to sell and the least informative. Shortening or stretching the term moves the payment one way and the total interest the other, so two offers rarely rank the same on both. " +
+      "Enter each offer's principal, rate and term. The table computes the payment and the total interest for each, marks the cheapest by total interest, and states the gap between the best and the worst in money rather than in percentages. " +
+      "Offers with different principals should not be compared here — this compares financing terms for the same amount. If the principals differ, compare the rates first and come back. ",
+    howToUse: [
+      { heading: "Enter each offer", text: "Name, principal, annual rate and term in years." },
+      { heading: "Read the payment", text: "What leaves your account monthly." },
+      { heading: "Read the interest", text: "The number that decides the cheaper offer." },
+      { heading: "Check the gap", text: "The difference between best and worst, in money." },
+    ],
+    useCases: [
+      { title: "Mortgage shopping", text: "Two banks, same amount, different terms." },
+      { title: "Car finance", text: "Dealer rate against bank rate." },
+      { title: "Refinancing", text: "Whether the new term is genuinely cheaper." },
+    ],
+    faq: [
+      { q: "Is the cheapest offer always the best?", a: "On interest yes; fees and flexibility are not modelled." },
+      { q: "Can the principals differ?", a: "Technically yes, but the comparison then mixes two questions." },
+      { q: "Does it include fees?", a: "No, rate and term only." },
+      { q: "Is my data stored?", a: "No, it stays in the browser." },
+    ],
+    relatedTools: ["loan-amortization-calculator", "loan-payoff-calculator", "auto-loan-calculator"],
+  },
+  "loan-payoff-calculator": {
+    title: "Loan Payoff",
+    desc: "Months left at your payment.",
+    icon: "⏳",
+    category: CATEGORIES.utility,
+    seoTitle: "Loan Payoff Calculator — Months to Clear a Balance and Interest Saved",
+    seoDesc: "Enter a balance, an interest rate and your monthly payment to see how many months remain, the interest still to be paid, and what a larger payment would save.",
+    seoKeywords: ["loan payoff calculator", "how long to pay off", "early repayment", "interest saved", "debt payoff"],
+    description:
+      "The statement gives a balance and a payment and lets you infer the rest. The two things you actually want — how long this lasts and how much interest is still coming — are one amortisation away. " +
+      "Enter the balance, the rate and the payment. The page runs the schedule month by month and reports the payoff time, the remaining interest, and interest as a share of the balance. If the payment cannot cover the monthly interest, it says so instead of pretending the balance will ever fall. " +
+      "A second table multiplies the payment by 1.1, 1.25, 1.5 and 2. The first step is usually the one worth taking: on a typical balance, ten percent extra removes years and a visible slice of interest, while doubling it mostly buys time you may not need to buy. ",
+    howToUse: [
+      { heading: "Enter the balance", text: "From the latest statement." },
+      { heading: "Enter the rate", text: "The annual rate on the loan." },
+      { heading: "Enter the payment", text: "What you actually pay each month." },
+      { heading: "Read the table", text: "Bigger payments, shorter terms, less interest." },
+    ],
+    useCases: [
+      { title: "Early repayment", text: "Decide whether to overpay." },
+      { title: "Credit card clearing", text: "See how long the minimum lasts." },
+      { title: "Refinance checks", text: "Compare against a new rate." },
+    ],
+    faq: [
+      { q: "Why does it say the loan never clears?", a: "The payment is at or below the monthly interest." },
+      { q: "Are extra fees included?", a: "No, interest only." },
+      { q: "Does the payment stay fixed?", a: "Yes; the table shows fixed alternative payments." },
+      { q: "Can I model a lump sum?", a: "Subtract it from the balance first." },
+    ],
+    relatedTools: ["loan-amortization-calculator", "loan-comparison-calculator", "debt-payoff-calculator"],
+  },
+  "retirement-calculator": {
+    title: "Retirement",
+    desc: "Corpus, safe income, the gap.",
+    icon: "🌤️",
+    category: CATEGORIES.utility,
+    seoTitle: "Retirement Calculator — Projected Corpus, Safe Income and the Funding Gap",
+    seoDesc: "Project the corpus you hold at retirement from savings and monthly contributions, then compare the income a withdrawal rate supports against planned spending.",
+    seoKeywords: ["retirement calculator", "retirement corpus", "safe withdrawal rate", "pension gap", "retirement planning"],
+    description:
+      "Retirement arithmetic has three inputs people conflate: what you have, what you add each month, and what return you assume. Change the return by one point over thirty years and the answer moves by more than most people's annual savings. " +
+      "The calculator compounds the current balance and the monthly contributions to the retirement date, then applies a withdrawal rate to that corpus. The output separates the corpus, the income it supports, the corpus your spending actually requires, and the funded ratio — the single number that says whether the plan closes. " +
+      "A table repeats the run at five retirement ages, which is the honest way to see what one more working year is worth: usually a full year of contributions plus a year of compounding, and occasionally the difference between a gap and no gap. ",
+    howToUse: [
+      { heading: "Enter ages", text: "Current age and target retirement age." },
+      { heading: "Add savings and contributions", text: "Balance today, amount per month." },
+      { heading: "Pick a return", text: "Long-run nominal return, not last year's." },
+      { heading: "Set spending and withdrawal", text: "Annual spending and the withdrawal rate." },
+    ],
+    useCases: [
+      { title: "Pension gap checks", text: "Whether the plan funds the lifestyle." },
+      { title: "Retirement age trade-offs", text: "Cost of retiring five years earlier." },
+      { title: "Contribution sizing", text: "What a bigger monthly deposit changes." },
+    ],
+    faq: [
+      { q: "What withdrawal rate should I use?", a: "Four percent is the common planning default, not a guarantee." },
+      { q: "Is inflation modelled?", a: "Not directly; use a real return if you want today's money." },
+      { q: "Does it include state pensions?", a: "No; subtract them from spending before entering it." },
+      { q: "Why is the required corpus so large?", a: "It is annual spending divided by the withdrawal rate." },
+    ],
+    relatedTools: ["savings-goal-calculator", "npv-calculator", "monthly-budget-calculator"],
+  },
+  "monthly-budget-calculator": {
+    title: "Monthly Budget",
+    desc: "Needs, wants, savings split.",
+    icon: "📊",
+    category: CATEGORIES.utility,
+    seoTitle: "Monthly Budget Calculator — Needs, Wants and Savings Against Income",
+    seoDesc: "List monthly expenses as needs, wants or savings to see the total against take-home income, what is left over, and the share each of the three buckets takes.",
+    seoKeywords: ["monthly budget calculator", "50 30 20 budget", "budget planner", "expense split", "take home pay"],
+    description:
+      "A budget fails at categorisation, not at arithmetic. Rent is a need, a subscription you forgot about is a want, and a transfer to savings is neither spending nor available — mixing the three is how a plan that adds up still feels impossible. " +
+      "Enter take-home income and each line with a bucket: needs, wants or savings. The page totals each bucket, shows the split as a bar and as percentages, and states what is left. Over-budget plans say so plainly rather than showing a negative in a neutral colour. " +
+      "The 50/30/20 split is offered as a reference, not a rule. A city rent can put needs above fifty percent on its own, and the honest response is to look at what the wants bucket is doing, not to reclassify rent. ",
+    howToUse: [
+      { heading: "Enter take-home income", text: "After tax and deductions." },
+      { heading: "List the lines", text: "One row per expense or transfer." },
+      { heading: "Tag each bucket", text: "Need, want or savings." },
+      { heading: "Read the leftover", text: "Negative means the month does not close." },
+    ],
+    useCases: [
+      { title: "Household planning", text: "See where the month actually goes." },
+      { title: "Savings targets", text: "Check the savings share first." },
+      { title: "Cutting back", text: "Trim wants without touching needs." },
+    ],
+    faq: [
+      { q: "Is 50/30/20 required?", a: "No, it is a reference split." },
+      { q: "Where do debt payments go?", a: "Minimums are needs; overpayments behave like savings." },
+      { q: "Does it track actual spending?", a: "No, it is a plan, not a ledger." },
+      { q: "Is anything uploaded?", a: "No, everything stays in the page." },
+    ],
+    relatedTools: ["net-worth-calculator", "bill-splitter", "savings-goal-calculator"],
+  },
+  "net-worth-calculator": {
+    title: "Net Worth",
+    desc: "Assets, liabilities, concentration.",
+    icon: "🧮",
+    category: CATEGORIES.utility,
+    seoTitle: "Net Worth Calculator — Total Assets, Liabilities and Debt Ratio",
+    seoDesc: "List assets and liabilities to get total assets, total debt, net worth and debt ratio, plus which single holding dominates each side of the balance sheet.",
+    seoKeywords: ["net worth calculator", "assets and liabilities", "personal balance sheet", "debt ratio", "net worth tracker"],
+    description:
+      "Net worth is a subtraction, but the useful part is the shape of the two sides. A household with a large flat and a large mortgage has a very different position from one with the same net figure in cash, and only the concentration column shows it. " +
+      "List each item as an asset or a liability. The page totals both sides, computes net worth and the debt ratio, and marks the largest item on each side with its share. Each row also shows its weight inside its own side, so a single holding at seventy percent is visible before it becomes a problem. " +
+      "The note under the table is the part that matters for decisions: property-heavy sheets carry high net worth and low liquidity, and that net figure cannot pay for a repair next month. No growth or depreciation is assumed; this is a snapshot. ",
+    howToUse: [
+      { heading: "List assets", text: "Cash, investments, property, anything with resale value." },
+      { heading: "List liabilities", text: "Mortgage balance, loans, card balances." },
+      { heading: "Read the net", text: "Assets minus liabilities." },
+      { heading: "Check concentration", text: "One holding dominating is a risk, not a win." },
+    ],
+    useCases: [
+      { title: "Annual review", text: "A number to compare against last year." },
+      { title: "Loan applications", text: "A clean assets-and-debts summary." },
+      { title: "Liquidity checks", text: "Separate property wealth from spendable cash." },
+    ],
+    faq: [
+      { q: "Should I include my home?", a: "Yes, at a realistic resale value, with the mortgage as a liability." },
+      { q: "Is pension included?", a: "Only if you can value it; otherwise leave it out and note why." },
+      { q: "Does it appreciate assets?", a: "No, it is a snapshot of today." },
+      { q: "Is my sheet saved?", a: "No, it lives in the page." },
+    ],
+    relatedTools: ["monthly-budget-calculator", "depreciation-calculator", "retirement-calculator"],
+  },
+  // ---- B10 batch 49: bill split, depreciation, electricity, fuel, savings goal, unit price ----
   "bill-splitter": {
     title: "Bill Splitter",
     desc: "Split a bill with tax and tip.",

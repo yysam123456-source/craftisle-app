@@ -414,7 +414,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
-  // ---- B10 batch 49: iso week, work hours, world clock, playback speed, running pace ----
+  // ---- B10 batch 50: loan comparison, loan payoff, retirement, monthly budget, net worth ----
+  "loan-comparison-calculator": () => import("@/components/tools/LoanComparisonCalculatorTool"),
+  "loan-payoff-calculator": () => import("@/components/tools/LoanPayoffCalculatorTool"),
+  "retirement-calculator": () => import("@/components/tools/RetirementCalculatorTool"),
+  "monthly-budget-calculator": () => import("@/components/tools/MonthlyBudgetCalculatorTool"),
+  "net-worth-calculator": () => import("@/components/tools/NetWorthCalculatorTool"),
+  // ---- B10 batch 49: bill split, depreciation, electricity, fuel, savings goal, unit price ----
   "bill-splitter": () => import("@/components/tools/BillSplitterTool"),
   "depreciation-calculator": () => import("@/components/tools/DepreciationCalculatorTool"),
   "electricity-cost-calculator": () => import("@/components/tools/ElectricityCostCalculatorTool"),
