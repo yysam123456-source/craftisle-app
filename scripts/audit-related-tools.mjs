@@ -165,7 +165,9 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 426 → 431。B6 批次 22：PDF 裁剪、统一页面尺寸、出血检查、解除权限限制、小册子拼版。
 // 2026-12-23: 431 → 435。B6 批次 23：PDF 文字提取、本地阅读器、页面转图、文字层比对。
 // 2026-12-23: 435 → 438。B6 批次 24：PDF 内嵌附件提取、笔记本转 PDF、可填写表单生成。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 438);
+// 2026-12-23: 438 → 441。B6 批次 25：表单字段转 xlsx、彩色转灰度、页面文字盖章。
+// 2026-12-23: 441 → 443。补缺口：pdf-merge（博客与 7 处 related 一直指向它）与 svg-to-png-converter。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 443);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

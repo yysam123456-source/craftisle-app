@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- gap fill 26: pdf-merge, svg-to-png (dangling related refs) ----
+  "pdf-merge": () => import("@/components/tools/PdfMergeTool"),
+  "svg-to-png-converter": () => import("@/components/tools/SvgToPngConverterTool"),
+  // ---- B6 batch 25: form fields to xlsx, grayscale, text stamps ----
+  "pdf-form-to-excel": () => import("@/components/tools/PdfFormToExcelTool"),
+  "pdf-to-grayscale": () => import("@/components/tools/PdfToGrayscaleTool"),
+  "annotate-pdf": () => import("@/components/tools/AnnotatePdfTool"),
   // ---- B6 batch 24: attachments, notebook, fillable forms ----
   "extract-pdf-attachments": () => import("@/components/tools/ExtractPdfAttachmentsTool"),
   "ipynb-to-pdf-converter": () => import("@/components/tools/IpynbToPdfConverterTool"),

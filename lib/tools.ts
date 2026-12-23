@@ -2052,6 +2052,171 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- gap fill 26: pdf-merge, svg-to-png (dangling related refs) ----
+  "pdf-merge": {
+    title: "PDF Merge",
+    desc: "Join PDFs in the order you choose.",
+    icon: "🧩",
+    category: CATEGORIES.converter,
+    seoTitle: "Merge PDF Files — Free, Private, No Upload",
+    seoDesc: "Merge several PDFs into one in the order you choose, with pages copied rather than re-encoded, so text stays selectable and images keep quality. No upload.",
+    seoKeywords: ["merge pdf", "pdf merge", "combine pdf files", "join pdf", "pdf merger free"],
+    description:
+      "Merging is a page copy, not a conversion: each page object is lifted from its source document into a new one, so the text layer, links and image compression all survive untouched. A merge that re-renders pages is a merge that quietly destroys them." +
+      "The list is an ordered queue — move a file up or down before merging, because the most common complaint about every other merger is that chapters ended up in the wrong order and had to be redone." +
+      "A file that cannot be read is reported by name and left out, instead of failing the whole run: one password-protected attachment in a twenty-file batch should not cost you the other nineteen.",
+    howToUse: [
+      { heading: "Drop the PDFs", text: "Up to 30 files, 100 MB each." },
+      { heading: "Order them", text: "Move up or down." },
+      { heading: "Merge", text: "Pages are copied, not re-encoded." },
+      { heading: "Download", text: "One PDF, in your order." },
+    ],
+    useCases: [
+      { title: "Assemble a report", text: "Chapters exported one by one." },
+      { title: "Combine scans", text: "Several passes of one document." },
+      { title: "Bundle invoices", text: "One file for the accountant." },
+    ],
+    faq: [
+      { q: "Does merging lower quality?", a: "No. Pages are copied as objects; nothing is rasterised or recompressed." },
+      { q: "Does it keep bookmarks?", a: "Bookmarks that belong to a page come along; a document-level outline is not rebuilt." },
+      { q: "What about form fields?", a: "Fields move with their pages. Two files with the same field name end up sharing one field." },
+      { q: "Can I merge password-protected files?", a: "Owner-password files open; a file that needs a user password is skipped and named." },
+      { q: "Is anything uploaded?", a: "No, the merge runs in this tab." },
+    ],
+    relatedTools: ["pdf-info-viewer", "pdf-tools", "pdf-booklet-pages-per-sheet", "pdf-crop"],
+  },
+
+  "svg-to-png-converter": {
+    title: "SVG to PNG",
+    desc: "Rasterise an SVG at a size you pick.",
+    icon: "🖼️",
+    category: CATEGORIES.converter,
+    seoTitle: "SVG to PNG — Rasterise at Any Size",
+    seoDesc: "Convert an SVG to PNG in your browser at 1× to 4× its intrinsic size, with a transparent or white background, and see where the size came from. No upload.",
+    seoKeywords: ["svg to png", "convert svg to png", "svg png converter", "rasterize svg", "svg to transparent png"],
+    description:
+      "An SVG has no pixels until something decides how many. Width and height win when present; otherwise the viewBox supplies the aspect and a default supplies the scale — and a tool that guesses differently is why the same icon exports at 24 px in one place and 4000 px in another. This page says which of the three it used." +
+      "Rendering happens through the browser's own SVG engine, so gradients, masks, filters and CSS inside the file come out as they look on screen, without a rasteriser dependency." +
+      "Two limits worth knowing: text uses the fonts installed on your machine, so a design that relies on a webfont can shift slightly, and an SVG that references external images or fonts must have them inlined first, because a local file cannot fetch them.",
+    howToUse: [
+      { heading: "Drop the SVG", text: "One file." },
+      { heading: "Pick a scale", text: "1× to 4× intrinsic size." },
+      { heading: "Choose background", text: "Transparent or white." },
+      { heading: "Download", text: "PNG at the size shown." },
+    ],
+    useCases: [
+      { title: "Export an icon", text: "A crisp 512 px PNG for an app." },
+      { title: "Social preview", text: "Rasterise a logo for a card." },
+      { title: "Docs and slides", text: "Where SVG is not accepted." },
+    ],
+    faq: [
+      { q: "Why is the output size unexpected?", a: "The file either declared a size, only a viewBox, or neither — the result line names which one was used." },
+      { q: "Are fonts embedded?", a: "No. Your installed fonts are used, so text may differ slightly from the designer's screen." },
+      { q: "Why is my image blank?", a: "Usually an external reference the file cannot load, or white artwork on a transparent background." },
+      { q: "Does it keep transparency?", a: "Yes, unless you pick the white background." },
+      { q: "Is the file uploaded?", a: "No, it is rasterised in this tab." },
+    ],
+    relatedTools: ["image-convert", "image-to-pixel", "pdf-image-extractor", "pdf-tools"],
+  },
+  // ---- B6 batch 25: form fields to xlsx, grayscale, text stamps ----
+  "pdf-form-to-excel": {
+    title: "PDF Form to Excel",
+    desc: "A filled form's fields, as a workbook.",
+    icon: "📊",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF Form to Excel — Field Values as .xlsx",
+    seoDesc: "Read a filled PDF form and list every field with its value in a real .xlsx workbook you can sort and filter, so a stack of forms becomes one table. No upload.",
+    seoKeywords: ["pdf form to excel", "pdf form data to spreadsheet", "extract pdf form fields", "pdf acroform to xlsx", "pdf field values csv"],
+    description:
+      "Two hundred returned application forms are two hundred PDFs with the same fields, and reading them one by one is the slowest possible way to build a table. Here the field names become columns and the values rows, in a workbook Excel, Numbers and LibreOffice all open." +
+      "Values are read as stored, not as displayed: a checkbox reports on or off, a date reports the string the filler's reader wrote. That keeps the output honest about what the file actually contains rather than reformatting a date into something it never said." +
+      "A scanned or flattened form has no fields at all, and that reads as an empty result rather than a bug — the page says which of the two happened, because the fix is different: OCR, or asking for the original file.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "One filled form." },
+      { heading: "Read fields", text: "Names, types, current values." },
+      { heading: "Check blanks", text: "See which fields came back empty." },
+      { heading: "Download", text: "A real .xlsx, not CSV renamed." },
+    ],
+    useCases: [
+      { title: "Aggregate responses", text: "Turn a batch of forms into rows." },
+      { title: "QA a submission", text: "Confirm required fields are filled." },
+      { title: "Archive records", text: "Keep values searchable." },
+    ],
+    faq: [
+      { q: "Why is the sheet empty?", a: "The PDF has no AcroForm fields: it is a scan, or the form was flattened before sending." },
+      { q: "Is the download really .xlsx?", a: "Yes, a ZIP of SpreadsheetML parts written in the tab; openpyxl, Excel and LibreOffice read it." },
+      { q: "Can it merge many PDFs?", a: "One file per run today. Convert each, then append the rows in your spreadsheet." },
+      { q: "Does it read checkbox states?", a: "Yes, as on or empty, which is how a checkbox stores its value." },
+      { q: "Is my form uploaded?", a: "No, field values never leave this device." },
+    ],
+    relatedTools: ["create-fillable-pdf", "pdf-info-viewer", "pdf-text-extractor", "pdf-tools"],
+  },
+
+  "pdf-to-grayscale": {
+    title: "PDF to Grayscale",
+    desc: "Colour pages, rendered and rebuilt in grey.",
+    icon: "🌗",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF to Grayscale — Smaller, Cheaper to Print",
+    seoDesc: "Convert a colour PDF to grey or black-and-white in your browser at a chosen resolution, cutting file size and toner use, with the text loss stated up front.",
+    seoKeywords: ["pdf to grayscale", "convert pdf to black and white", "grayscale pdf", "pdf greyscale converter", "print pdf without colour"],
+    description:
+      "A colour brochure costs four times the toner of the same page in grey, and a 40 MB scan of a colour document is mostly noise. Rasterising each page at a sane resolution and rebuilding it in grey typically cuts the file by an order of magnitude." +
+      "Conversion uses Rec. 709 luma rather than an average of the three channels, because the eye is far more sensitive to green: an average turns a red heading and a blue heading into the same grey and loses the hierarchy the layout relied on." +
+      "The honest cost is the text layer. Rewriting colours inside the content stream is a renderer's job, so pages become images: nothing is selectable or searchable afterwards. The page says this before you download, and offers a binarised preset for documents that only need to be legible.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Up to 100 MB." },
+      { heading: "Pick a preset", text: "Lean, screen, print or ink-saving." },
+      { heading: "Convert", text: "Page by page, with progress." },
+      { heading: "Download", text: "Grey PDF, usually far smaller." },
+    ],
+    useCases: [
+      { title: "Cheaper printing", text: "Handouts and internal drafts." },
+      { title: "Shrink a scan", text: "Colour noise becomes grey." },
+      { title: "Archive copy", text: "Grey stays readable for decades." },
+    ],
+    faq: [
+      { q: "Can I keep the text?", a: "Not with this route. Recolouring text in place needs a content-stream rewrite; the original file keeps its text." },
+      { q: "Why is my file sometimes bigger?", a: "A short vector PDF can grow when rasterised. Compare the sizes shown before downloading." },
+      { q: "What does the ink preset do?", a: "It thresholds each page to pure black and white, which prints cheaply and suits text-only scans." },
+      { q: "Does it change page size?", a: "No. Each page keeps its original dimensions in points." },
+      { q: "Is anything uploaded?", a: "No, rendering happens on this device." },
+    ],
+    relatedTools: ["pdf-image-extractor", "pdf-info-viewer", "pdf-viewer", "pdf-tools"],
+  },
+
+  "annotate-pdf": {
+    title: "Annotate PDF",
+    desc: "Stamp a line of text onto chosen pages.",
+    icon: "🔖",
+    category: CATEGORIES.converter,
+    seoTitle: "Annotate PDF — Stamp Text on Pages",
+    seoDesc: "Stamp text onto a PDF — a status line, a signature block or a diagonal watermark — on the pages you pick, drawn into the page so it prints and cannot be hidden.",
+    seoKeywords: ["annotate pdf", "add watermark to pdf", "stamp pdf", "pdf text stamp", "confidential watermark pdf"],
+    description:
+      "A watermark that is a PDF annotation can be hidden by the next viewer, and a status line typed into a text box is not part of the page. This draws the text into the content stream, so it prints, survives conversion to images and appears in every reader." +
+      "The controls are the four corners, centre, or a 45-degree band across the middle, with size, grey level and opacity. A diagonal band at low opacity reads as a watermark; the same string in a corner at full opacity reads as a stamp — one tool, two intents." +
+      "Text is Latin-1 only: pdf-lib's standard fonts cannot encode Chinese, so a CJK stamp is refused with that reason instead of drawing empty boxes. Page ranges accept the usual 1-3,5,last shorthand.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Up to 100 MB." },
+      { heading: "Type the line", text: "Latin characters only." },
+      { heading: "Choose pages", text: "all, 1, 1-3, last." },
+      { heading: "Download", text: "Grey band or corner stamp." },
+    ],
+    useCases: [
+      { title: "Mark a draft", text: "DRAFT across every page." },
+      { title: "Confidentiality", text: "A faint diagonal band." },
+      { title: "Sign-off line", text: "A date and initials in a corner." },
+    ],
+    faq: [
+      { q: "Why does my Chinese text fail?", a: "The bundled fonts are Western-only. A Latin translation of the stamp works today." },
+      { q: "Can the recipient remove it?", a: "No. It is drawn into the page, not stored as a removable annotation." },
+      { q: "Does it cover existing text?", a: "It is drawn on top, so an opaque stamp will hide what is under it. Lower the opacity for a watermark." },
+      { q: "Can I stamp a signature image?", a: "Not in this tool; it handles one line of text." },
+      { q: "Is the PDF uploaded?", a: "No, it is rewritten on this device." },
+    ],
+    relatedTools: ["pdf-metadata-remover", "pdf-viewer", "pdf-info-viewer", "pdf-tools"],
+  },
   // ---- B6 batch 24: attachments, notebook, fillable forms ----
   "extract-pdf-attachments": {
     title: "PDF Attachment Extractor",
