@@ -410,6 +410,14 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B6 batch 21: paper, dielines, PDF inspection/tiling/metadata ----
+  "graph-paper-generator": () => import("@/components/tools/GraphPaperGeneratorTool"),
+  "lined-paper-generator": () => import("@/components/tools/LinedPaperGeneratorTool"),
+  "printer-test-page-generator": () => import("@/components/tools/PrinterTestPageGeneratorTool"),
+  "tuck-end-box-dieline-generator": () => import("@/components/tools/TuckEndBoxDielineGeneratorTool"),
+  "pdf-info-viewer": () => import("@/components/tools/PdfInfoViewerTool"),
+  "pdf-tiler": () => import("@/components/tools/PdfTilerTool"),
+  "pdf-metadata-remover": () => import("@/components/tools/PdfMetadataRemoverTool"),
   // ---- B5 batch 20: CBOR/MessagePack, binary plist ----
   "cbor-messagepack-converter": () => import("@/components/tools/CborMessagepackConverterTool"),
   "binary-plist-json-converter": () => import("@/components/tools/BinaryPlistJsonConverterTool"),

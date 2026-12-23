@@ -2052,6 +2052,231 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B6 batch 21: paper, dielines, PDF inspection/tiling/metadata ----
+  "graph-paper-generator": {
+    title: "Graph Paper Generator",
+    desc: "Printable grid, dot and isometric paper at exact millimetres.",
+    icon: "📐",
+    category: CATEGORIES.generator,
+    seoTitle: "Graph Paper Generator — Print at Exact mm",
+    seoDesc: "Make graph, dot or isometric paper at an exact millimetre pitch and print it at 100%, so a ruler on the sheet matches the grid you chose. Nothing is uploaded.",
+    seoKeywords: ["graph paper generator", "printable grid paper", "dot grid pdf", "isometric paper", "mm grid"],
+    description:
+      "Printable paper is only useful if the squares are the size you asked for. This draws the grid from a millimetre pitch and the real page geometry of A4, A3, A5 or Letter, so a 5 mm grid measures 5 mm once printed at 100%." +
+      "Three styles cover different work: ruled squares for plotting and layout maths, dots for sketching where lines would fight the drawing, and isometric for 3D and technical illustration where the axes sit at 30 degrees." +
+      "Every major line lands on the same lattice as the fine ones, which is what keeps a heavy grid from drifting a half millimetre away from the minor grid after a hundred squares.",
+    howToUse: [
+      { heading: "Pick a sheet", text: "A4 for home printers, A3 for drafting." },
+      { heading: "Set the pitch", text: "5 mm for general use, 10 mm for large plots." },
+      { heading: "Choose a weight", text: "Every fourth line heavier helps counting." },
+      { heading: "Print at 100%", text: "Fit-to-page rescales the grid." },
+    ],
+    useCases: [
+      { title: "Maths and plotting", text: "A grid for hand-drawn graphs." },
+      { title: "Wireframing", text: "Squares keep spacing honest." },
+      { title: "Technical sketching", text: "Isometric axes for 3D ideas." },
+    ],
+    faq: [
+      { q: "Why does my printed grid measure wrong?", a: "The printer scaled the page. Choose actual size or 100%, and turn off any fit-to-page setting." },
+      { q: "Can I get bigger squares?", a: "Yes, up to 20 mm. Beyond that the sheet fills with very few cells and drawing paper is the better choice." },
+      { q: "Is this a PDF?", a: "The sheet is SVG, which prints sharply at any size; your browser's print dialog produces the PDF." },
+      { q: "Which paper is best for pen?", a: "Any; dot grid hides ink bleed better than full lines." },
+      { q: "Does anything get uploaded?", a: "No, the sheet is drawn in your browser." },
+    ],
+    relatedTools: ["lined-paper-generator", "printer-test-page-generator", "tuck-end-box-dieline-generator", "image-to-pixel"],
+  },
+  "lined-paper-generator": {
+    title: "Lined Paper Generator",
+    desc: "Ruled sheets with a real baseline spacing and margin rule.",
+    icon: "📝",
+    category: CATEGORIES.generator,
+    seoTitle: "Lined Paper Generator — Any Line Spacing",
+    seoDesc: "Print ruled paper at the baseline spacing you need, with an optional margin rule and a practice midline, all drawn in your browser. Nothing is uploaded.",
+    seoKeywords: ["lined paper generator", "ruled paper printable", "handwriting lines", "print lined paper", "baseline spacing"],
+    description:
+      "Handwriting practice, letter drafting and notebook refills all need a specific baseline distance, and shop paper comes in one or two spacings. This draws the rules at whatever millimetre spacing you set and stops where the page ends." +
+      "The red margin line and the dashed midline are optional, because a practice sheet for a child and a refill for a leather notebook want different things from the same page." +
+      "Rules run from the top margin to the bottom margin and never crowd the edge, so a printer's non-printable border does not clip the last line.",
+    howToUse: [
+      { heading: "Pick a preset", text: "8 mm wide rule, 7 mm standard, 5 mm for grids." },
+      { heading: "Adjust to taste", text: "Line spacing is exact, not approximated." },
+      { heading: "Add a margin", text: "A red rule marks the writing start." },
+      { heading: "Print at 100%", text: "So the spacing survives the printer." },
+    ],
+    useCases: [
+      { title: "Handwriting practice", text: "Wide rules plus a midline." },
+      { title: "Letter drafting", text: "Guidelines under tracing paper." },
+      { title: "Notebook refill", text: "Match an existing notebook." },
+    ],
+    faq: [
+      { q: "What spacing should I choose?", a: "8 mm suits adult handwriting, 10–12 mm suits learners, 7 mm matches most commercial notebooks." },
+      { q: "Why is there a gap at the bottom?", a: "The last rule stops at the margin rather than running into the printer's unprintable edge." },
+      { q: "Can I remove the red line?", a: "Set the margin rule to zero and only the baselines remain." },
+      { q: "Is the output a PDF?", a: "It is SVG; print or save as PDF from the browser at 100%." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["graph-paper-generator", "printer-test-page-generator", "tuck-end-box-dieline-generator", "color-contrast"],
+  },
+  "printer-test-page-generator": {
+    title: "Printer Test Page",
+    desc: "Colour bars, grey steps, hairlines and alignment marks.",
+    icon: "🖨️",
+    category: CATEGORIES.generator,
+    seoTitle: "Printer Test Page Generator — Colour & Align",
+    seoDesc: "Print a test page with colour bars, a ten-step grey wedge, hairline rules and five alignment crosses to spot a clogged head or a drifting paper feed. No upload.",
+    seoKeywords: ["printer test page", "print head check", "colour test print", "alignment test", "nozzle check"],
+    description:
+      "A test page is a diagnostic, so each element has to answer one question. Colour bars show whether a cartridge fires at all, the grey wedge shows whether the midtones survive, hairline rules show whether the head is partially clogged, and the crosshairs show whether the paper feed drifts." +
+      "The wedge is ten equal steps of grey, which is the range where most cheap printers compress first. If the last two squares merge, toner or ink density is short before any banding appears in real documents." +
+      "Alignment crosses sit at the four corners and the centre, so a skew of a single millimetre is visible against a ruler rather than hidden in a photo.",
+    howToUse: [
+      { heading: "Print one copy", text: "Plain paper, normal quality." },
+      { heading: "Check colour first", text: "A missing bar means a dead channel." },
+      { heading: "Read the wedge", text: "Merged dark squares mean low density." },
+      { heading: "Measure the crosses", text: "All five should be equidistant." },
+    ],
+    useCases: [
+      { title: "New cartridge", text: "Confirm it fires on every channel." },
+      { title: "After a long idle", text: "Find a clogged nozzle quickly." },
+      { title: "Feed calibration", text: "Check skew before a long job." },
+    ],
+    faq: [
+      { q: "Why ten grey steps?", a: "Ten steps is the smallest count that still separates density loss from tone curve drift." },
+      { q: "Should I print in colour or greyscale?", a: "Both. Colour mode reveals a dead channel; greyscale reveals density." },
+      { q: "What if the hairlines vanish?", a: "The finest rule is 0.2 pt, near the limit of a 300 dpi laser; losing it means clean the head or raise the resolution." },
+      { q: "Does this test ink usage?", a: "No, it is small on purpose so it can be run whenever a print looks off." },
+      { q: "Is anything uploaded?", a: "No, the page is generated locally." },
+    ],
+    relatedTools: ["graph-paper-generator", "lined-paper-generator", "pdf-info-viewer", "screen-size-ppi-calculator"],
+  },
+  "tuck-end-box-dieline-generator": {
+    title: "Tuck-End Box Dieline",
+    desc: "A carton net from length, width and height, in millimetres.",
+    icon: "📦",
+    category: CATEGORIES.generator,
+    seoTitle: "Tuck End Box Dieline Generator — mm",
+    seoDesc: "Generate a tuck-end carton dieline from length, width and height in millimetres, with fold lines, a glue tab and a tuck flap scaled to the box. No upload.",
+    seoKeywords: ["box dieline generator", "tuck end box template", "carton net", "packaging dieline", "box template mm"],
+    description:
+      "A dieline is a manufacturing drawing: cut lines where the knife goes, fold lines where the creaser goes, and dimensions that add up to the box you described. This builds a straight tuck-end carton from three numbers in millimetres." +
+      "The tuck flap is scaled to the box rather than copied from a template, because a flap that fits a 60 mm box will not hold a 300 mm one closed, and a fixed template quietly produces both." +
+      "The flat sheet size is reported alongside the net, which is what you need before sending a quote to a printer or checking whether the sheet fits the press.",
+    howToUse: [
+      { heading: "Enter the box size", text: "Length, width and height inside the box." },
+      { heading: "Set the glue tab", text: "12 mm is standard for small cartons." },
+      { heading: "Check the sheet size", text: "It must fit the press and the board." },
+      { heading: "Add bleed", text: "Three millimetres per edge for print." },
+    ],
+    useCases: [
+      { title: "Packaging prototype", text: "Cut and fold one in card stock." },
+      { title: "Print quote", text: "Give the printer a flat-sheet size." },
+      { title: "Product mockup", text: "Wrap artwork on a real net." },
+    ],
+    faq: [
+      { q: "Are these outside or inside dimensions?", a: "Inside dimensions — the space the product occupies. Board thickness is added by the converter." },
+      { q: "Why is the flap depth capped?", a: "Tuck flaps scale with width but are limited to 8–20 mm, the range that holds without tearing the board." },
+      { q: "Does it include bleed and marks?", a: "No; the net shows cut and fold geometry only. Add 3 mm bleed in your artwork." },
+      { q: "Can I get a glued (crash-lock) base?", a: "Not yet — this is a straight tuck-end base, which is the version that folds by hand." },
+      { q: "Is anything uploaded?", a: "No." },
+    ],
+    relatedTools: ["graph-paper-generator", "printer-test-page-generator", "pdf-tiler", "svg-to-png-converter"],
+  },
+  "pdf-info-viewer": {
+    title: "PDF Info Viewer",
+    desc: "Page count, sheet sizes, rotation and the metadata dictionary.",
+    icon: "🔍",
+    category: CATEGORIES.utility,
+    seoTitle: "PDF Info Viewer — Pages, Size & Metadata",
+    seoDesc: "Inspect a PDF in your browser: page count, each page's sheet size and rotation, and the full title, author and producer metadata, with no upload. No upload.",
+    seoKeywords: ["pdf info viewer", "pdf metadata viewer", "pdf page size", "inspect pdf", "pdf properties"],
+    description:
+      "Before printing, imposing or filing a PDF you usually need three facts: how many pages, what size each one is, and who or what wrote it. This reads all three from the file structure rather than guessing from the first page." +
+      "Mixed page sizes are common in scanned bundles and are easy to miss: the viewer lists every page with a standard name when it matches one, and millimetres when it does not." +
+      "Encrypted files are reported as encrypted instead of being rejected, because knowing a file is protected is the answer half the time.",
+    howToUse: [
+      { heading: "Drop a PDF", text: "One file, up to 100 MB." },
+      { heading: "Read the summary", text: "Page count and file size first." },
+      { heading: "Check page sizes", text: "Mixed sizes show per page." },
+      { heading: "Copy the report", text: "Plain text for a ticket or email." },
+    ],
+    useCases: [
+      { title: "Print check", text: "Confirm every page is A4 before a run." },
+      { title: "Privacy audit", text: "See what the metadata reveals." },
+      { title: "Filing", text: "Verify a scan bundle is complete." },
+    ],
+    faq: [
+      { q: "Does it show the text content?", a: "No. Reading text needs a full parser; this reads structure and metadata only." },
+      { q: "Why does it say encrypted?", a: "The file has an encryption dictionary. Page information still reads, but extracting content may be blocked." },
+      { q: "Can it remove the metadata?", a: "Yes — the PDF Metadata Remover rewrites the file without it." },
+      { q: "Is the file uploaded?", a: "No, it is parsed in this tab." },
+      { q: "Why is a page 595.3 pt wide?", a: "That is A4 in points: 210 mm at 72 points per inch." },
+    ],
+    relatedTools: ["pdf-metadata-remover", "pdf-tiler", "pdf-merge", "extract-pdf-tables"],
+  },
+  "pdf-tiler": {
+    title: "PDF Tiler",
+    desc: "Split each page into a grid of pages, keeping vectors.",
+    icon: "🧩",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF Tiler — Split Pages into a Grid",
+    seoDesc: "Cut every PDF page into a grid of pages for tiled printing, keeping text and vectors intact, with optional overlap so no edge is lost at the seam. No upload.",
+    seoKeywords: ["pdf tiler", "tile pdf for printing", "poster split pdf", "pdf page grid", "large format print"],
+    description:
+      "A2 poster, A4 printer: the only honest route is printing in pieces and joining them. This cuts each page into a chosen grid and puts every tile on its own page, in reading order, so the sheets assemble predictably." +
+      "Each tile is a cropped embedding of the original page, not a screenshot, so text stays text and hairlines stay sharp at any print resolution." +
+      "A small overlap is available because the printer's unprintable margin eats a couple of millimetres at each edge; with overlap, the seam has material to trim against instead of a gap.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Posters, drawings, oversized forms." },
+      { heading: "Choose the grid", text: "2 × 2 for A2 on A4." },
+      { heading: "Add overlap", text: "4 pt covers a typical border." },
+      { heading: "Download and print", text: "Then trim and join." },
+    ],
+    useCases: [
+      { title: "Poster printing", text: "A2 artwork on a home printer." },
+      { title: "Technical drawings", text: "A1 plans on A4 sheets." },
+      { title: "Wall charts", text: "Enlarge a table across four pages." },
+    ],
+    faq: [
+      { q: "Does it rasterise the pages?", a: "No — tiles are embedded page regions, so vectors and text survive." },
+      { q: "What grid do I need?", a: "A2 on A4 is 2 × 2, A1 is 2 × 2 on A3, A0 on A4 is 4 × 4. Keep the aspect ratio the same." },
+      { q: "Why overlap?", a: "Printers cannot print to the edge, so adjacent sheets lose a millimetre or two; overlap gives you material to trim." },
+      { q: "Are form fields preserved?", a: "No; tiles are page content, so interactive fields become static." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-info-viewer", "pdf-merge", "pdf-metadata-remover", "printer-test-page-generator"],
+  },
+  "pdf-metadata-remover": {
+    title: "PDF Metadata Remover",
+    desc: "Rewrite a PDF without title, author or producer.",
+    icon: "🕶️",
+    category: CATEGORIES.converter,
+    seoTitle: "PDF Metadata Remover — Strip Author Info",
+    seoDesc: "Remove title, author, keywords, creator and producer metadata from a PDF by rewriting the document, so the old info dictionary is gone for good. No upload.",
+    seoKeywords: ["remove pdf metadata", "pdf author remover", "strip pdf properties", "pdf privacy", "sanitize pdf"],
+    description:
+      "A PDF carries its author, the software that made it and often the original file path in two places: the document info dictionary and an XMP packet. Clearing one leaves the other, which is why editing a field in a viewer rarely removes everything." +
+      "This rewrites the document instead: pages are copied into a fresh file, so the old dictionary, the XMP metadata and the per-object identifiers are all gone rather than blanked." +
+      "What it does not do is change the page content — a name printed in the header is still there. For that, use a redaction tool; this is the metadata layer only.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "One file at a time." },
+      { heading: "Read what it found", text: "Title, author and producer." },
+      { heading: "Clear it", text: "Pages are rebuilt into a new file." },
+      { heading: "Download", text: "Verify with the Info Viewer." },
+    ],
+    useCases: [
+      { title: "Sharing a draft", text: "Remove an internal author name." },
+      { title: "Publishing", text: "Drop the producer string of an old suite." },
+      { title: "Client delivery", text: "Strip file paths from a scan." },
+    ],
+    faq: [
+      { q: "Is the visible text removed?", a: "No. Metadata only — for visible text use redaction, which paints over the content itself." },
+      { q: "Why rewrite instead of blanking?", a: "Blank fields still leave an empty dictionary and the XMP copy; a rebuilt document has neither." },
+      { q: "Does it keep the pages identical?", a: "Pages are copied as-is, so layout and quality are unchanged." },
+      { q: "Will bookmarks survive?", a: "No; the outline is not copied into the new document." },
+      { q: "Is the file uploaded?", a: "No." },
+    ],
+    relatedTools: ["pdf-info-viewer", "pdf-tiler", "pdf-merge", "extract-pdf-tables"],
+  },
   // ---- B5 batch 20: CBOR/MessagePack, binary plist ----
   "cbor-messagepack-converter": {
     title: "CBOR / MessagePack",
