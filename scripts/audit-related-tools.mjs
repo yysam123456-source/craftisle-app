@@ -195,9 +195,10 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 569 → 574。B10 批次 54：OFX 转 Excel、Excel 转 OFX、景深、量角器、图像直方图。
 // 2026-12-23: 574 → 578。B10 批次 55：截图遮盖、照片联系表、被子布局、科研多面板图。
 // 2026-12-23: 578 → 582。B3 批次 56：十字绣图、拼豆图、针织配色图、图像取点。
+// 2026-12-23: 582 → 587。B8 批次 57：房间模态、BIP39 助记词、BIN/CUE 转 ISO、MDF 转 ISO、tldr。
 // 2026-12-23: 497 → 501。B9 批次 38：OpenAPI 查看、规格差异、转 TypeScript、代码截图。
 // 2026-12-23: 493 → 497。B9 批次 37：Dockerfile 审查、docker run 转 compose、卡诺图化简、Modbus RTU 解码。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 582);
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 587);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

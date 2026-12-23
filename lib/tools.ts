@@ -2434,6 +2434,162 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B8 batch 57: room modes, bip39 mnemonic, bin cue to iso, mdf to iso, tldr ----
+  "room-mode-calculator": {
+    title: "Room Modes",
+    desc: "Axial modes and clashes.",
+    icon: "🔊",
+    category: CATEGORIES.utility,
+    seoTitle: "Room Mode Calculator — Axial, Tangential and Oblique Modes with Clash Detection",
+    seoDesc: "Enter a room's dimensions to see every mode up to a chosen frequency, which ones stack within 3%, the axial fundamentals and the room's Schroeder frequency.",
+    seoKeywords: ["room mode calculator", "axial mode", "standing wave calculator", "schroeder frequency", "studio acoustics"],
+    description:
+      "Every box of air has resonances, and below a few hundred hertz they are far apart enough to be heard as individual booms and nulls. Where they land depends only on the dimensions and the speed of sound. " +
+      "Enter length, width and height, pick a ceiling frequency and an air temperature. The page computes f = (c/2)·√((nx/L)² + (ny/W)² + (nz/H)²) for every order up to that ceiling, labels each mode axial, tangential or oblique, and lists them in ascending frequency with their wavelengths. " +
+      "The part that matters is the pile-up: pairs closer than three percent are heard as one thick peak, and the table flags them. It also reports the Schroeder frequency, above which the room stops behaving like a set of resonances and treatment rather than geometry becomes the lever. ",
+    howToUse: [
+      { heading: "Enter the dimensions", text: "Metric, in metres." },
+      { heading: "Set the ceiling", text: "300 Hz covers the modal region." },
+      { heading: "Read the fundamentals", text: "The three axial modes come first." },
+      { heading: "Check the clashes", text: "Within 3% is where the boom lives." },
+    ],
+    useCases: [
+      { title: "Home studio layout", text: "Check a room before buying treatment." },
+      { title: "Speaker placement", text: "Avoid the 25% and 50% nulls." },
+      { title: "New build", text: "Compare proportions before the walls go up." },
+    ],
+    faq: [
+      { q: "Why 3%?", a: "Modes that close are not resolved by the ear as separate peaks; three percent is a common practical threshold." },
+      { q: "What is the Schroeder frequency?", a: "2000·√(RT60/V) — above it the modal picture stops being useful." },
+      { q: "Do I need RT60?", a: "Only for the Schroeder figure; the modes themselves need just the dimensions." },
+      { q: "Is a cube bad?", a: "Yes: all three fundamentals land on the same frequency, which is why square rooms boom." },
+    ],
+    relatedTools: ["audio-spectrum-analyzer", "audio-spectrogram", "bpm-detector"],
+  },
+  "bip39-mnemonic-generator": {
+    title: "BIP-39 Mnemonic",
+    desc: "Generate and verify seed words.",
+    icon: "🔑",
+    category: CATEGORIES.encryption,
+    seoTitle: "BIP-39 Mnemonic Generator — Offline Seed Words with Checksum Verification",
+    seoDesc: "Generate 12 to 24 BIP-39 words from the browser's own random source, verify a phrase's checksum, and derive the 64-byte seed locally, with nothing uploaded.",
+    seoKeywords: ["bip39 mnemonic generator", "seed phrase", "recovery phrase", "crypto wallet words", "checksum verify"],
+    description:
+      "A BIP-39 phrase is 128 to 256 bits of entropy plus a checksum, written as 12 to 24 words from a fixed list of 2,048. Getting one wrong is unrecoverable, so the checksum and the word order deserve a check before anything is funded. " +
+      "Generate with the browser's random source: the entropy never leaves the tab, and no request is made. Or paste an existing phrase to verify it: the page recomputes the checksum from SHA-256 of the entropy and names the failure when a word is wrong or out of order. " +
+      "The seed section derives the 64-byte BIP-39 seed with PBKDF2-HMAC-SHA512 at 2,048 rounds, salt mnemonic plus your optional passphrase. That derivation is deterministic, which is why the same words plus the same passphrase always open the same wallet. ",
+    howToUse: [
+      { heading: "Pick a length", text: "12 words is 128 bits, 24 is 256." },
+      { heading: "Generate", text: "Entropy comes from the browser." },
+      { heading: "Write them down", text: "Paper or a password manager, not a chat." },
+      { heading: "Verify before funding", text: "The checksum catches transcription slips." },
+    ],
+    useCases: [
+      { title: "New wallet setup", text: "Generate words with a known source." },
+      { title: "Restore check", text: "Verify a phrase before wiping a device." },
+      { title: "Backup audit", text: "Confirm a written copy is exact." },
+    ],
+    faq: [
+      { q: "Is this safe to use for real funds?", a: "The generation is local and standard, but a hardware wallet's own generator is the safer default for large amounts." },
+      { q: "What is the 25th word?", a: "An optional passphrase that changes the seed without changing the words." },
+      { q: "Why did my phrase fail?", a: "A word outside the list, the wrong word count, or a broken checksum." },
+      { q: "Do you store anything?", a: "No: nothing is logged, and closing the tab clears it." },
+    ],
+    relatedTools: ["hash", "hmac-generator", "password-strength"],
+  },
+  "bin-cue-to-iso-converter": {
+    title: "BIN/CUE to ISO",
+    desc: "Raw sectors to ISO data.",
+    icon: "💿",
+    category: CATEGORIES.converter,
+    seoTitle: "BIN/CUE to ISO Converter — Strip Raw Sector Headers in the Browser",
+    seoDesc: "Drop a cue and bin pair to convert a raw 2352-byte disc dump into a plain ISO: sync and error-correction bytes stripped, tracks listed, nothing uploaded.",
+    seoKeywords: ["bin cue to iso", "convert bin to iso", "cue sheet parser", "disc image converter", "raw sector"],
+    description:
+      "A .bin from a CD rip is not the same thing as an ISO. Each 2352-byte raw sector carries a 12-byte sync pattern, a header and hundreds of bytes of error-correction data around its 2048 bytes of real content. " +
+      "Drop the .cue and the .bin together. The cue is parsed for its track list and INDEX 01 times, the sync pattern identifies the sector layout, and the conversion keeps only the user data of each sector in order. " +
+      "The result downloads as an .iso that ordinary tools and virtual drives open. Multi-track discs with audio cannot be flattened into one ISO — the audio stays in the .bin — and the page says so rather than producing a broken file. ",
+    howToUse: [
+      { heading: "Drop both files", text: "The .cue and its .bin." },
+      { heading: "Read the track list", text: "INDEX 01 gives each start." },
+      { heading: "Convert", text: "Headers and ECC are stripped." },
+      { heading: "Download the ISO", text: "Standard 2048-byte sectors." },
+    ],
+    useCases: [
+      { title: "Old CD-ROMs", text: "Make an ISO a modern tool can mount." },
+      { title: "Emulator setups", text: "Convert redump-style images." },
+      { title: "Archive cleanup", text: "Reduce size by dropping ECC." },
+    ],
+    faq: [
+      { q: "Why is the ISO smaller?", a: "Each sector loses 304 bytes of sync, header and error correction." },
+      { q: "Does it work with audio tracks?", a: "No: audio sectors carry no ISO data. Only the data track converts." },
+      { q: "Is the file uploaded?", a: "No, the conversion runs in the tab." },
+      { q: "What if there is no ISO marker?", a: "The layout is still detected from the sync pattern and converted; the missing marker is reported." },
+    ],
+    relatedTools: ["mdf-to-iso-converter", "bin-cue-player", "hash"],
+  },
+  "mdf-to-iso-converter": {
+    title: "MDF to ISO",
+    desc: "Raw dump to plain ISO.",
+    icon: "🗄️",
+    category: CATEGORIES.converter,
+    seoTitle: "MDF to ISO Converter — Detect and Strip Raw Sectors, Download a Plain ISO",
+    seoDesc: "Convert an .mdf disc image to ISO: the sector layout is detected from the sync pattern, raw headers are stripped, and the result downloads as plain ISO data.",
+    seoKeywords: ["mdf to iso", "convert mdf", "disc image converter", "raw sector strip", "iso 9660"],
+    description:
+      "Most .mdf images are raw dumps: 2352 bytes per sector, of which only 2048 are the file system. Handing that to a tool that expects an ISO produces a file it cannot read. " +
+      "Drop the .mdf. The first sectors are inspected for the 00 FF … 00 sync pattern and the mode byte, which decides whether user data starts at byte 16 (MODE1) or byte 24 (MODE2 form 1). The ISO 9660 volume marker at sector 16 confirms the guess. " +
+      "Conversion keeps the user data of every sector in order and offers an .iso download. An .mds companion could describe a protected or mixed-mode disc; stripping sectors recovers the data track, not the protection. ",
+    howToUse: [
+      { heading: "Drop the .mdf", text: "Up to 1.5 GB per file." },
+      { heading: "Read the layout", text: "Mode, sector count, ISO marker." },
+      { heading: "Convert", text: "User data only, in order." },
+      { heading: "Download the .iso", text: "Open it in any ISO tool." },
+    ],
+    useCases: [
+      { title: "Old game discs", text: "Get a mountable image." },
+      { title: "Software archives", text: "Normalise to ISO for storage." },
+      { title: "Emulator prep", text: "Feed an ISO instead of a raw dump." },
+    ],
+    faq: [
+      { q: "What if the file is already an ISO?", a: "It passes through byte-for-byte." },
+      { q: "Does it handle copy protection?", a: "No; protection is not removed, and the converted ISO may still refuse to run." },
+      { q: "Why MODE2 offset 24?", a: "MODE2 form 1 has an eight-byte subheader before the data." },
+      { q: "Is my file uploaded?", a: "No, everything happens in the tab." },
+    ],
+    relatedTools: ["bin-cue-to-iso-converter", "bin-cue-player", "hash"],
+  },
+  "tldr": {
+    title: "tldr Pages",
+    desc: "Command examples, not man pages.",
+    icon: "📖",
+    category: CATEGORIES.dev,
+    seoTitle: "tldr — Practical Command Examples Fetched from the tldr-pages Project",
+    seoDesc: "Look up the handful of invocations people actually use for tar, ffmpeg, rsync and hundreds more, straight from the community-maintained tldr-pages repository.",
+    seoKeywords: ["tldr", "command examples", "cheat sheet", "man page alternative", "cli help"],
+    description:
+      "A man page documents every flag; a tldr page shows the five invocations that cover most of the work. When the question is how do I extract a tarball again, that is the page you want. " +
+      "Type a command and the page fetches the Markdown from the tldr-pages repository on GitHub, trying the platform you chose first and falling back to the others. Hyphenated pages such as git-rebase work the same way. " +
+      "Nothing is proxied through this site and nothing is cached: the page shows whatever the project has published today, and says so plainly when a page does not exist or the network is blocked. ",
+    howToUse: [
+      { heading: "Type a command", text: "tar, rsync, git-rebase." },
+      { heading: "Choose a platform", text: "common, linux, osx or windows." },
+      { heading: "Read the examples", text: "Each line is one job." },
+      { heading: "Copy the page", text: "Keep it beside the terminal." },
+    ],
+    useCases: [
+      { title: "Forgotten flags", text: "The common form of a command." },
+      { title: "New tools", text: "See idiomatic usage first." },
+      { title: "Teaching", text: "Short examples beat full manuals." },
+    ],
+    faq: [
+      { q: "Where does the content come from?", a: "The tldr-pages repository, fetched live from GitHub." },
+      { q: "Why does a page 404?", a: "Page names are the tool plus a subcommand, hyphenated: git-rebase, not git rebase." },
+      { q: "Does it work offline?", a: "No; it needs to reach GitHub, and it says when it cannot." },
+      { q: "Are the examples safe to run?", a: "They are community-written; check destructive ones against your own version." },
+    ],
+    relatedTools: ["json-formatter", "cron", "curl-to-code"],
+  },
   // ---- B3 batch 56: cross stitch, fuse beads, knit chart, plot digitizer ----
   "cross-stitch-pattern-maker": {
     title: "Cross-Stitch Chart",
@@ -2495,7 +2651,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "How many beads do I need?", a: "The table gives an exact count, with bags rounded up." },
       { q: "Can I mix bead sizes?", a: "Pick one pitch per project; the size shown follows the selection." },
     ],
-    relatedTools: ["cross-stitch-pattern-maker", "pixelate-image", "knitting-crochet-chart-maker"],
+    relatedTools: ["cross-stitch-pattern-maker", "image-to-pixel", "knitting-crochet-chart-maker"],
   },
   "knitting-crochet-chart-maker": {
     title: "Knit Chart",
@@ -2589,7 +2745,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can I move a box?", a: "Remove it and drag again." },
       { q: "Does the original change?", a: "No, a new PNG is written." },
     ],
-    relatedTools: ["image-histogram", "crop-image", "add-text-to-image"],
+    relatedTools: ["image-histogram", "image-crop", "censor"],
   },
   "photo-contact-sheet-generator": {
     title: "Contact Sheet",
@@ -2620,7 +2776,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can I have captions?", a: "Yes, the file name, truncated to fit." },
       { q: "How large can the output be?", a: "It grows with columns and cell size; very large sheets may exceed canvas limits." },
     ],
-    relatedTools: ["video-contact-sheet", "image-histogram", "image-resizer"],
+    relatedTools: ["video-contact-sheet", "image-histogram", "image-convert"],
   },
   "quilt-layout-designer": {
     title: "Quilt Layout",
@@ -2651,7 +2807,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can blocks be rectangular?", a: "Yes, width and height are separate." },
       { q: "Is the preview to scale?", a: "Yes, relative to the finished size." },
     ],
-    relatedTools: ["knitting-crochet-chart-maker", "cross-stitch-pattern-maker", "fabric-calculator"],
+    relatedTools: ["knitting-crochet-chart-maker", "cross-stitch-pattern-maker", "graph-paper-generator"],
   },
   "scientific-figure-panel-maker": {
     title: "Figure Panels",
@@ -2807,7 +2963,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Does it snap to the grid?", a: "Coordinates are rounded to whole units; grid corners are exact." },
       { q: "Is the canvas saved?", a: "No, the points are only in the page." },
     ],
-    relatedTools: ["protractor-printable", "triangle-calculator", "slope-calculator"],
+    relatedTools: ["image-histogram", "triangle-calculator", "slope-calculator"],
   },
   "image-histogram": {
     title: "Image Histogram",
@@ -2838,7 +2994,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Are the curves normalised?", a: "Each is scaled to its own peak so the shape is visible." },
       { q: "Does it handle CMYK?", a: "No, the browser decodes to RGB first." },
     ],
-    relatedTools: ["lut-preview", "photo-contact-sheet-generator", "image-color-extractor"],
+    relatedTools: ["image-color-adjust", "photo-contact-sheet-generator", "image-color-palette"],
   },
   // ---- B10 batch 53: radio timecode, payout reconciliation, debt to income, csv to sqlite, exposure triangle, focal length ----
   "radio-timecode": {
@@ -2870,7 +3026,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Are segments allowed to overlap?", a: "No, each starts where the previous ends." },
       { q: "Is the total wall-clock accurate?", a: "Yes at integer rates; the drop-frame variants run true to wall clock by design." },
     ],
-    relatedTools: ["timecode-calculator", "radio-timecode-calculator", "work-hours-calculator"],
+    relatedTools: ["timecode-calculator", "work-hours-calculator"],
   },
   "stripe-payout-reconciliation": {
     title: "Payout Reconciliation",
@@ -2901,7 +3057,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Is anything uploaded?", a: "No, everything runs in the page." },
       { q: "What about multiple currencies?", a: "Each currency is listed; totals mix them, so reconcile one currency at a time." },
     ],
-    relatedTools: ["invoice-total-calculator", "vat-calculator", "net-worth-calculator"],
+    relatedTools: ["invoice-studio", "eu-vat-number-validator", "net-worth-calculator"],
   },
   "debt-to-income-ratio-calculator": {
     title: "Debt-to-Income",
@@ -2963,7 +3119,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can I change the table name later?", a: "Edit the script; it is plain text." },
       { q: "What about huge files?", a: "The page handles modest exports; very large ones belong in a script or a CLI loader." },
     ],
-    relatedTools: ["csv-to-sql-insert", "csv-to-json-converter", "sql-formatter"],
+    relatedTools: ["sqlite-to-sql", "csv-to-json", "sql-formatter"],
   },
   "exposure-triangle-practice": {
     title: "Exposure Triangle",
@@ -4562,7 +4718,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Does it handle XLIFF 2.0?", a: "Yes, unit/segment documents are read as well as 1.2 trans-units." },
       { q: "What about plural forms?", a: "PO plurals are read through their first form, which is enough for the structural checks." },
     ],
-    relatedTools: ["json-to-yaml", "text-diff", "sbom-license-report"],
+    relatedTools: ["yaml-formatter", "diff", "sbom-license-report"],
   },
   "op-amp-gain-calculator": {
     title: "Op-Amp Gain",
@@ -4659,7 +4815,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Why is a table missing?", a: "Virtual tables are skipped, and tables whose rows live in overflow or a corrupted page are reported." },
       { q: "Does it handle UTF-16 databases?", a: "Yes, the header encoding decides how text is decoded." },
     ],
-    relatedTools: ["csv-to-sql-insert", "json-to-csv", "yaml-to-json"],
+    relatedTools: ["json-to-csv", "yaml-formatter"],
   },
   "ios-provisioning-profile-viewer": {
     title: "Provisioning Profile",
@@ -5078,7 +5234,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Does it emit request bodies?", a: "Yes when the operation has a JSON body, as <operationId>Request." },
       { q: "Is the output ready to commit?", a: "It is valid TypeScript, but check names against your conventions first." },
     ],
-    relatedTools: ["openapi-viewer", "openapi-diff", "json-to-typescript"],
+    relatedTools: ["openapi-viewer", "openapi-diff", "json-to-typescript-zod"],
   },
   "code-screenshot-generator": {
     title: "Code Screenshot",
@@ -7974,7 +8130,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Which countries are covered?", a: "US (ZIP and ZIP+4), Canada, UK, Germany, France, Japan, Australia and the Netherlands." },
       { q: "Is anything uploaded?", a: "No." },
     ],
-    relatedTools: ["random-date-generator", "postal-code-generator", "uuid", "random-string"],
+    relatedTools: ["random-date-generator", "uuid", "random-string"],
   },
   "random-coordinate-generator": {
     title: "Coordinate Generator",
@@ -14365,7 +14521,7 @@ export const toolMeta: Record<string, ToolMeta> = {
       { q: "Can it remove a PDF password?", a: "No. This workbench has no PDF encryption or decryption — it only reads documents that are already unlocked. Encrypting the file itself is available in File Toolbox." },
       { q: "What about scanned PDFs?", a: "Scanned pages have no text layer, so there is nothing to select as text — they are already images. Redaction still draws over them visually." },
     ],
-    relatedTools: ["pdf-tools", "signature-maker", "pdf-workbench", "image-convert", "extract-pdf-tables", "pdf-to-markdown-converter"],
+    relatedTools: ["pdf-tools", "signature-maker", "image-convert", "extract-pdf-tables", "pdf-to-markdown-converter"],
   },
 
   "pdf-tools": {
@@ -14384,6 +14540,7 @@ export const toolMeta: Record<string, ToolMeta> = {
     guideSlug: "pdf-merge",
     external: true,
     url: "https://pdf.craftisle.com",
+    relatedTools: ["pdf-merge", "pdf-crop", "pdf-info-viewer"],
   },
 
   // ==================== 2026-09-23 批次：剩余 14 个高价值纯前端缺口 ====================

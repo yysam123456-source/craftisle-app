@@ -414,6 +414,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B8 batch 57: room modes, bip39 mnemonic, bin cue to iso, mdf to iso, tldr ----
+  "room-mode-calculator": () => import("@/components/tools/RoomModeCalculatorTool"),
+  "bip39-mnemonic-generator": () => import("@/components/tools/Bip39MnemonicGeneratorTool"),
+  "bin-cue-to-iso-converter": () => import("@/components/tools/BinCueToIsoConverterTool"),
+  "mdf-to-iso-converter": () => import("@/components/tools/MdfToIsoConverterTool"),
+  "tldr": () => import("@/components/tools/TldrTool"),
   // ---- B3 batch 56: cross stitch, fuse beads, knit chart, plot digitizer ----
   "cross-stitch-pattern-maker": () => import("@/components/tools/CrossStitchPatternMakerTool"),
   "fuse-bead-pattern-maker": () => import("@/components/tools/FuseBeadPatternMakerTool"),
