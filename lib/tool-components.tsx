@@ -414,6 +414,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 46: iban, bic, card, eu vat validators ----
+  "iban-validator": () => import("@/components/tools/IbanValidatorTool"),
+  "bic-swift-validator": () => import("@/components/tools/BicValidatorTool"),
+  "credit-card-validator": () => import("@/components/tools/CreditCardValidatorTool"),
+  "eu-vat-number-validator": () => import("@/components/tools/EuVatValidatorTool"),
   // ---- B10 batch 45: ics viewer/converter/merger, event generator, rrule tester ----
   "ics-calendar-viewer": () => import("@/components/tools/IcsCalendarViewerTool"),
   "ics-csv-converter": () => import("@/components/tools/IcsCsvConverterTool"),

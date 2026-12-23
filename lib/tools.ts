@@ -2434,6 +2434,131 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 46: iban, bic, card, eu vat validators ----
+  "iban-validator": {
+    title: "IBAN Validator",
+    desc: "mod-97 check plus country length.",
+    icon: "🏦",
+    category: CATEGORIES.utility,
+    seoTitle: "IBAN Validator — Check an IBAN with mod-97 and Country Length",
+    seoDesc: "Paste one IBAN per line and check it with ISO 13616 mod-97 and its country's registry length, with the country, check digits and BBAN split out for review.",
+    seoKeywords: ["iban validator", "check iban", "iban checksum", "validate bank account", "iban format"],
+    description:
+      "A single mistyped digit in an IBAN is silent: the transfer leaves, the money comes back days later with a fee attached. The mod-97 check digit exists exactly to catch that, and it is easy to run before anything is sent. " +
+      "Paste one IBAN per line. Each is normalised, grouped in fours, and checked twice: the ISO 13616 mod-97 remainder must be 1, and the total length must match the country's registry entry. The number is also split into country, check digits and BBAN so you can compare it against what the customer wrote. " +
+      "Failure messages say which test failed — a length of 21 for Germany, or a remainder of 37 instead of 1 — rather than a bare no. Countries missing from the registry table are reported as unknown instead of being passed as fine. ",
+    howToUse: [
+      { heading: "Paste the IBANs", text: "One per line; spaces and dashes are ignored." },
+      { heading: "Run the check", text: "Each line is normalised and tested." },
+      { heading: "Read the block", text: "Country, expected length, check digits, BBAN, remainder." },
+      { heading: "Fix and re-run", text: "The message names the failing test." },
+    ],
+    useCases: [
+      { title: "Checking a supplier's details", text: "Catch a typo before the first payment." },
+      { title: "Cleaning a payout list", text: "Paste the whole column and see which rows fail." },
+      { title: "Teaching the check", text: "Show why the two check digits matter." },
+    ],
+    faq: [
+      { q: "Does it verify the bank exists?", a: "No; it verifies the number's own checksum and length, offline." },
+      { q: "Which countries are covered?", a: "About 80 with a registry entry; others are reported as unknown." },
+      { q: "Can I paste spaces?", a: "Yes, spaces and dashes are stripped first." },
+      { q: "Is the data uploaded?", a: "No, everything runs in the page." },
+    ],
+    relatedTools: ["bic-swift-validator", "eu-vat-number-validator", "credit-card-validator"],
+  },
+  "bic-swift-validator": {
+    title: "BIC Validator",
+    desc: "SWIFT code shape and country.",
+    icon: "🔑",
+    category: CATEGORIES.utility,
+    seoTitle: "BIC / SWIFT Validator — Check an 8 or 11 Character Bank Code",
+    seoDesc: "Check a BIC or SWIFT code: 8 or 11 characters, a real ISO country code, an optional branch, and a warning when the location code 00 marks a test entry.",
+    seoKeywords: ["bic validator", "swift code check", "validate bic", "swift bic format", "bank identifier code"],
+    description:
+      "A BIC looks simple until a payment fails on it. Four letters of bank, two of country, two of location, then optionally three of branch — and a code that is one character short is not a code at all. " +
+      "Paste one per line. Each is split into bank code, country, location and branch, with the shape checked against the ISO 9362 pattern and the country checked against the ISO 3166-1 list. An 8-character code is reported as a head office, an 11-character one keeps its branch. " +
+      "The one trap this tool calls out is the location code 00: it marks a test BIC used in certification, and payments to it go nowhere. That is a warning rather than a failure, because the shape is legal. ",
+    howToUse: [
+      { heading: "Paste the codes", text: "One BIC per line, spaces allowed." },
+      { heading: "Read the split", text: "Bank, country, location, branch." },
+      { heading: "Check the notes", text: "Shape errors, unknown country, test code." },
+      { heading: "Fix the source", text: "The failing part is named." },
+    ],
+    useCases: [
+      { title: "International transfer forms", text: "Confirm the code before submitting." },
+      { title: "Invoice checks", text: "Suppliers mix up 8 and 11 character codes." },
+      { title: "Cleaning master data", text: "Paste a column and spot the test codes." },
+    ],
+    faq: [
+      { q: "Does it confirm the bank exists?", a: "No; it checks shape and country only, without a bank directory." },
+      { q: "Is 11 characters required?", a: "No; 8 is valid and means the head office." },
+      { q: "Why is 00 flagged?", a: "Location code 00 is reserved for test BICs." },
+      { q: "Is anything uploaded?", a: "No, it runs locally." },
+    ],
+    relatedTools: ["iban-validator", "eu-vat-number-validator", "credit-card-validator"],
+  },
+  "credit-card-validator": {
+    title: "Card Validator",
+    desc: "Brand, length and Luhn, masked.",
+    icon: "💳",
+    category: CATEGORIES.utility,
+    seoTitle: "Credit Card Validator — Luhn Check and Brand Detection, Offline",
+    seoDesc: "Validate card numbers locally: brand from the number range, the brand's expected lengths, the Luhn checksum, and an echo masked down to the last four digits.",
+    seoKeywords: ["credit card validator", "luhn check", "card number check", "validate card number", "card brand detection"],
+    description:
+      "Card numbers carry their own check digit, and a payment form that accepts a mistyped number wastes a support ticket. Luhn catches any single wrong digit and most transpositions, which is what a test suite and a form both want. " +
+      "Paste one number per line. The page identifies the brand by its published number range, checks the length that brand allows, and runs Luhn across the digits. UnionPay is deliberately reported without a Luhn verdict, because that scheme does not require one. " +
+      "The echoed number keeps only the last four digits; everything else is masked. Nothing leaves the browser, and there is no request, no storage and no logging — but a real card number still should not be pasted into a machine you do not own. ",
+    howToUse: [
+      { heading: "Paste the numbers", text: "One per line; spaces and dashes are fine." },
+      { heading: "Read the verdict", text: "Brand, digit count, Luhn result." },
+      { heading: "Check the notes", text: "Length mismatch, unknown range, Luhn failure." },
+      { heading: "Copy the summary", text: "Masked output, safe to paste into a ticket." },
+    ],
+    useCases: [
+      { title: "Form QA", text: "Feed the published test numbers and confirm the validator agrees." },
+      { title: "Support triage", text: "Confirm a customer typo without asking for the full number." },
+      { title: "Test data", text: "Verify a generated card number really is Luhn-valid." },
+    ],
+    faq: [
+      { q: "Does it charge or authorise anything?", a: "No; it only computes checksums." },
+      { q: "Why does UnionPay pass without Luhn?", a: "That scheme does not mandate Luhn; the result says so." },
+      { q: "Are the numbers stored?", a: "No, nothing is kept or sent." },
+      { q: "Which brands are recognised?", a: "Visa, Mastercard, Amex, Discover, JCB, Diners, UnionPay and Maestro." },
+    ],
+    relatedTools: ["iban-validator", "bic-swift-validator", "eu-vat-number-validator"],
+  },
+  "eu-vat-number-validator": {
+    title: "EU VAT Validator",
+    desc: "Format plus check digit where public.",
+    icon: "🧾",
+    category: CATEGORIES.utility,
+    seoTitle: "EU VAT Number Validator — Format and Check Digit per Country",
+    seoDesc: "Check an EU VAT number against its country's format, and for DE, NL, IT and BE also run the published check digit, stating clearly which tests were run.",
+    seoKeywords: ["vat number validator", "eu vat check", "validate vat id", "ust id prüfen", "btw nummer check"],
+    description:
+      "An EU VAT number is only valid in its own country's format: nine digits in Germany, nine digits plus B and two more in the Netherlands, eleven digits in Italy. A form that accepts anything costs time on every invoice. " +
+      "Paste one number per line with its country prefix. The page matches the country's published pattern, and for Germany, the Netherlands, Italy and Belgium it also runs the national check digit — MOD 11,10, the BSN eleven-test, Luhn and the modulo-97 rule respectively. " +
+      "For the other member states only the format is public, and the result says 仅校格式 rather than claiming more. That distinction matters for accounting, where 看起来对 and 校验位对 are different statements. ",
+    howToUse: [
+      { heading: "Paste the numbers", text: "Include the country prefix, e.g. DE123456788." },
+      { heading: "Read the verdict", text: "Country, format, and whether a checksum ran." },
+      { heading: "Check the depth line", text: "It states plainly which check was performed." },
+      { heading: "Fix and re-run", text: "Format errors cite the expected shape." },
+    ],
+    useCases: [
+      { title: "Invoice checks", text: "Confirm a customer's VAT ID before a reverse-charge invoice." },
+      { title: "Onboarding", text: "Catch prefixes that are not EU at all." },
+      { title: "Batch review", text: "Paste a column and see which rows only passed the format." },
+    ],
+    faq: [
+      { q: "Does it confirm the number is registered?", a: "No; registration needs the EU VIES service, which this offline tool does not call." },
+      { q: "Why is Greece EL?", a: "The VAT prefix for Greece is EL, not GR." },
+      { q: "Which countries get a checksum?", a: "Germany, the Netherlands, Italy and Belgium." },
+      { q: "Is anything uploaded?", a: "No, all checks are local." },
+    ],
+    relatedTools: ["iban-validator", "bic-swift-validator", "credit-card-validator"],
+  },
   // ---- B10 batch 45: ics viewer/converter/merger, event generator, rrule tester ----
   "ics-calendar-viewer": {
     title: "Calendar Viewer",

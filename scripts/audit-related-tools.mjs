@@ -184,9 +184,10 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 517 → 519。B9 批次 43：直流电路求解、组合逻辑仿真。
 // 2026-12-23: 519 → 521。B9 批次 44：工作簿逐格比对、按列拆表。
 // 2026-12-23: 521 → 526。B10 批次 45：ICS 查看/转换/合并、事件生成、RRULE 展开。
+// 2026-12-23: 526 → 530。B10 批次 46：IBAN、BIC、卡号、欧盟增值税号校验。
 // 2026-12-23: 497 → 501。B9 批次 38：OpenAPI 查看、规格差异、转 TypeScript、代码截图。
 // 2026-12-23: 493 → 497。B9 批次 37：Dockerfile 审查、docker run 转 compose、卡诺图化简、Modbus RTU 解码。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 526);
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 530);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
