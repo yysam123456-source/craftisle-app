@@ -410,6 +410,8 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B6 batch 27: bookmark editor ----
+  "pdf-bookmark-editor": () => import("@/components/tools/PdfBookmarkEditorTool"),
   // ---- gap fill 26: pdf-merge, svg-to-png (dangling related refs) ----
   "pdf-merge": () => import("@/components/tools/PdfMergeTool"),
   "svg-to-png-converter": () => import("@/components/tools/SvgToPngConverterTool"),

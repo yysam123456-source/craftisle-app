@@ -2052,6 +2052,39 @@ export const toolMeta: Record<string, ToolMeta> = {
   },
 
   // ==================== Network Tools ====================
+  // ---- B6 batch 27: bookmark editor ----
+  "pdf-bookmark-editor": {
+    title: "PDF Bookmark Editor",
+    desc: "Read a PDF's outline, rewrite it as text.",
+    icon: "🔖",
+    category: CATEGORIES.utility,
+    seoTitle: "PDF Bookmark Editor — Read and Rewrite the Outline",
+    seoDesc: "Read a PDF's bookmarks and rewrite them as plain lines of title and page, or clear the outline entirely, with page content untouched. Runs in your browser.",
+    seoKeywords: ["pdf bookmark editor", "edit pdf bookmarks", "add bookmarks to pdf", "pdf outline editor", "remove pdf bookmarks"],
+    description:
+      "Bookmarks are the only navigation a PDF carries, and merging or exporting usually loses them. This shows the outline as a list of title and page, which is faster to rebuild than a drag-and-drop tree and works the same in every reader." +
+      "Writing is a flat list, one level deep. Nested sections exist in the format, but a two-level tree typed as text needs indentation rules that end up more confusing than a single list of chapters, so this tool stays flat and says so." +
+      "The page content is not touched: only /Outlines and the viewer's initial page mode change. Titles are stored as UTF-16 strings, so Chinese and accented headings display correctly rather than as mojibake.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Existing bookmarks are read first." },
+      { heading: "Edit the list", text: "One title and page per line." },
+      { heading: "Write", text: "The outline is replaced." },
+      { heading: "Download", text: "Panel opens with the file." },
+    ],
+    useCases: [
+      { title: "Rebuild a merged outline", text: "Chapters lost their bookmarks." },
+      { title: "Add a chapter list", text: "A scan with no navigation." },
+      { title: "Strip an outline", text: "Before sending a redacted draft." },
+    ],
+    faq: [
+      { q: "Why is only one level supported?", a: "A flat list is unambiguous to type. Nested outlines need indentation rules that invite mistakes." },
+      { q: "Will Chinese titles work?", a: "Yes. Titles are written as UTF-16 strings, which every current reader displays." },
+      { q: "Does it change the pages?", a: "No. Only the outline dictionary and the initial page mode are written." },
+      { q: "What happens to a page number past the end?", a: "It is clamped to the last page instead of writing a destination that goes nowhere." },
+      { q: "Is the file uploaded?", a: "No, it is read and rewritten on this device." },
+    ],
+    relatedTools: ["pdf-info-viewer", "pdf-merge", "pdf-viewer", "pdf-tools"],
+  },
   // ---- gap fill 26: pdf-merge, svg-to-png (dangling related refs) ----
   "pdf-merge": {
     title: "PDF Merge",

@@ -167,7 +167,8 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 435 → 438。B6 批次 24：PDF 内嵌附件提取、笔记本转 PDF、可填写表单生成。
 // 2026-12-23: 438 → 441。B6 批次 25：表单字段转 xlsx、彩色转灰度、页面文字盖章。
 // 2026-12-23: 441 → 443。补缺口：pdf-merge（博客与 7 处 related 一直指向它）与 svg-to-png-converter。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 443);
+// 2026-12-23: 443 → 444。B6 批次 27：PDF 书签读写（大纲按扁平列表重建）。
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 444);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
