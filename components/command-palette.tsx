@@ -18,7 +18,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
-import { buildIntentIndex, matchTools } from "@/lib/tool-intent";
+import { STARTER_INTENTS, buildIntentIndex, matchTools } from "@/lib/tool-intent";
 
 interface IndexRow {
   id: string;
@@ -30,6 +30,16 @@ interface IndexRow {
 }
 
 const RECENT_KEY = "craftisle:recent-intent";
+
+/** 意图匹配 miss 时的兜底：纯子串，保证「记得标题里两个字」也能找到。 */
+function substringFallback(rows: IndexRow[], q: string): IndexRow[] {
+  const needle = q.toLowerCase();
+  return rows
+    .filter((row) =>
+      `${row.title} ${row.desc} ${row.kw ?? ""} ${row.id}`.toLowerCase().includes(needle),
+    )
+    .slice(0, 12);
+}
 
 function readRecent(): string[] {
   try {
@@ -75,7 +85,9 @@ export function CommandPalette() {
     const q = query.trim();
     if (!q) return recent.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row)).slice(0, 6);
     const ids = matchTools(q, index, 12).map((hit) => hit.id);
-    return ids.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row));
+    const hits = ids.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row));
+    // 同义词表没覆盖到的生说法（比如某个专有名词），退回纯子串，别让用户觉得"没有"。
+    return hits.length > 0 ? hits : substringFallback(rows, q);
   }, [rows, query, index, byId, recent]);
 
   const load = useCallback(async () => {
@@ -135,12 +147,12 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-sm text-slate-600 shadow-lg backdrop-blur transition hover:text-slate-900 md:flex"
+        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-600 shadow-lg backdrop-blur transition hover:text-slate-900 sm:bottom-5 sm:right-5 sm:px-4 sm:text-sm"
         aria-label="Open the tool finder"
       >
         <Search className="h-4 w-4" />
         找工具
-        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
+        <kbd className="hidden rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] sm:inline">⌘K</kbd>
       </button>
     );
   }
@@ -189,17 +201,56 @@ export function CommandPalette() {
           {!rows ? (
             <p className="px-4 py-6 text-sm text-slate-500">正在加载工具索引…</p>
           ) : results.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-slate-500">
-              没找到匹配的工具。换个说法试试，或者去{" "}
-              <a href="/tools" className="text-blue-600 underline">
-                工具目录
+            <div className="px-4 py-5">
+              <p className="text-sm text-slate-500">
+                没找到「{query.trim()}」。换个说法试试，比如：
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {STARTER_INTENTS.slice(0, 6).map((intent) => (
+                  <button
+                    key={intent}
+                    type="button"
+                    onClick={() => {
+                      setQuery(intent);
+                      setActive(0);
+                    }}
+                    className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                  >
+                    {intent}
+                  </button>
+                ))}
+              </div>
+              <a href="/tools" className="mt-3 inline-block text-xs text-blue-600 underline">
+                或者按分类翻工具目录 →
               </a>
-              。
-            </p>
+            </div>
           ) : (
             <ul>
               {!query.trim() ? (
-                <li className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">最近用过</li>
+                <>
+                  {results.length > 0 ? (
+                    <li className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">最近用过</li>
+                  ) : null}
+                  <li className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    {results.length > 0 ? "试试这些" : "想做什么"}
+                  </li>
+                  <li className="flex flex-wrap gap-1.5 px-4 pb-2">
+                    {STARTER_INTENTS.map((intent) => (
+                      <button
+                        key={intent}
+                        type="button"
+                        onClick={() => {
+                          setQuery(intent);
+                          setActive(0);
+                          inputRef.current?.focus();
+                        }}
+                        className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
+                      >
+                        {intent}
+                      </button>
+                    ))}
+                  </li>
+                </>
               ) : null}
               {results.map((row, position) => (
                 <li key={row.id}>

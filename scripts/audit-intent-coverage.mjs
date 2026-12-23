@@ -66,7 +66,11 @@ const landingHrefs = new Set(
     (match) => match[1],
   ),
 );
-const { buildIntentIndex, matchTools } = await load("lib/tool-intent.ts", ["buildIntentIndex", "matchTools"]);
+const { buildIntentIndex, matchTools, STARTER_INTENTS } = await load("lib/tool-intent.ts", [
+  "buildIntentIndex",
+  "matchTools",
+  "STARTER_INTENTS",
+]);
 
 const ids = Object.keys(toolMeta);
 console.log(`audit:intent — toolMeta ${ids.length} 条（基线 ${BASELINE}）`);
@@ -198,6 +202,17 @@ try {
   }
 } catch {
   fail("  ✗ 缺少 public/data/tool-index.json（先跑 npm run build:index）");
+}
+
+// ── 3.6 ⌘K 空状态入口必须真的能搜出工具 ────────────────────────────────────
+const deadStarters = [];
+for (const intent of STARTER_INTENTS ?? []) {
+  if (matchTools(intent, index, 3).length === 0) deadStarters.push(intent);
+}
+if (deadStarters.length > 0) {
+  fail(`  ✗ ⌘K 空状态有 ${deadStarters.length} 个点了搜不到东西的标签：${deadStarters.join("、")}`);
+} else {
+  console.log(`  ✓ ⌘K 空状态 ${STARTER_INTENTS.length}/${STARTER_INTENTS.length} 个意图都能搜出工具`);
 }
 
 // ── 4. 中文/英文意图用例 ──────────────────────────────────────────────────

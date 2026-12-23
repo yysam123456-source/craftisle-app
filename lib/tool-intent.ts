@@ -55,6 +55,8 @@ export const QUERY_SYNONYMS: Record<string, string[]> = {
   去掉: ["remove", "strip"],
   调整: ["resize", "adjust"],
   缩放: ["resize", "scale"],
+  尺寸: ["resize", "size", "dimension"],
+  大小: ["size", "resize"],
   放大: ["upscale", "resize"],
   美化: ["beautify", "format", "pretty"],
   格式化: ["format", "formatter", "beautify"],
@@ -412,3 +414,20 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
     .sort((a, b) => b.score - a.score || a.id.length - b.id.length || a.id.localeCompare(b.id))
     .slice(0, limit);
 }
+
+/**
+ * ⌘K 面板空状态里的「常用意图」。
+ *
+ * 放在 lib 而不是组件里，是因为它必须被 audit:intent 断言为「每个都能真的搜出工具」——
+ * 装饰性标签一旦失效就成了死链，用户点一下发现"没有"，比没有这排标签更伤。
+ */
+export const STARTER_INTENTS = [
+  "图片压缩",
+  "pdf 转图片",
+  "heic 转 jpg",
+  "视频转 gif",
+  "打码",
+  "提取文字",
+  "改尺寸",
+  "生成二维码",
+] as const;
