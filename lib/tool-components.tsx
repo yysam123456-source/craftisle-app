@@ -414,6 +414,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B9 batch 39: compose, k8s, graphql, hid ----
+  "docker-compose-validator": () => import("@/components/tools/DockerComposeValidatorTool"),
+  "kubernetes-yaml-validator": () => import("@/components/tools/KubernetesYamlValidatorTool"),
+  "graphql-schema-explorer": () => import("@/components/tools/GraphqlSchemaExplorerTool"),
+  "hid-report-viewer": () => import("@/components/tools/HidReportViewerTool"),
   // ---- B9 batch 37: dockerfile, compose, kmap, modbus ----
   "dockerfile-checker": () => import("@/components/tools/DockerfileCheckerTool"),
   "docker-run-to-compose-converter": () => import("@/components/tools/DockerRunToComposeTool"),

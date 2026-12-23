@@ -2434,6 +2434,135 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B9 batch 39: compose, k8s, graphql, hid ----
+  "docker-compose-validator": {
+    title: "Compose Validator",
+    desc: "Catch what stops a start.",
+    icon: "🧾",
+    category: CATEGORIES.dev,
+    seoTitle: "docker-compose Validator — Ports, Volumes, networks and depends_on Checked",
+    seoDesc: "Validate a docker-compose file: untagged images, random host ports, undeclared volumes and networks, depends_on pointing nowhere, network_mode clashes.",
+    seoKeywords: ["docker compose validator", "docker-compose check", "compose yaml lint", "compose ports", "compose volumes"],
+    description:
+      "Most compose files fail for one of six reasons, and none of them are syntax errors: a service depends on one that was renamed, a named volume is used but never declared, a port maps to a container port that does not exist, network_mode and networks are both set. " +
+      "Paste the file. The parser reads the YAML, lists every service with its image or build context, then walks ports, volumes, networks, depends_on, restart and environment looking for the mismatches, each with the exact key path so you can jump to the line. " +
+      "Findings are graded: errors are things compose itself will reject or that break a volume at runtime, warnings are security or reproducibility problems such as an untagged image or a plaintext environment value, notes are style choices worth a look.",
+    howToUse: [
+      { heading: "Paste docker-compose.yml", text: "Either spec version; version is reported as deprecated." },
+      { heading: "Read the service list", text: "Image or build, ports, dependencies per service." },
+      { heading: "Work the errors first", text: "Each finding names the key path." },
+      { heading: "Download the review", text: "Plain text for the PR comment." },
+    ],
+    useCases: [
+      { title: "Before docker compose up", text: "See why a service cannot reach another." },
+      { title: "Review someone's PR", text: "Catch an undeclared volume." },
+      { title: "Audit a stack you inherited", text: "Find the latest tags and privileged services." },
+    ],
+    faq: [
+      { q: "Does it run docker compose?", a: "No. It parses the YAML in the browser; the compose CLI is not involved." },
+      { q: "Does it resolve extends or profiles?", a: "No. It reads the file as written, so an extends-based fragment is judged on its own." },
+      { q: "Why is my tag reported missing?", a: "nginx and nginx:latest both float; only an explicit version or digest pins the image." },
+      { q: "Does it check the Dockerfiles?", a: "No, that is a separate tool — the service's build context is only reported." },
+      { q: "Is my file uploaded?", a: "No, everything is parsed locally." },
+    ],
+    relatedTools: ["dockerfile-checker", "docker-run-to-compose-converter", "env-converter"],
+  },
+  "kubernetes-yaml-validator": {
+    title: "K8s Manifest Check",
+    desc: "Selector, probes, limits.",
+    icon: "⎈",
+    category: CATEGORIES.dev,
+    seoTitle: "Kubernetes YAML Validator — Selector Mismatch, Probes, Limits, Secrets",
+    seoDesc: "Check Kubernetes manifests: selector that misses its pod labels, latest image tags, missing probes and limits, plaintext secrets, namespaces on cluster kinds.",
+    seoKeywords: ["kubernetes yaml validator", "k8s manifest check", "deployment selector", "k8s probes", "k8s resources limits"],
+    description:
+      "A manifest can be perfectly valid YAML and still be rejected by the API server, or accepted and then behave badly: the selector does not match the pod template, the image floats on latest, there are no probes so a half-started pod takes traffic, no limits so one container can starve the node. " +
+      "Paste the bundle, with or without --- separators. Every document is listed by kind, name and namespace, then checked: required fields, selector against pod labels, replicas, Service ports, CronJob schedule, container images, resources, probes, security context, and password-like environment variables written in clear text. " +
+      "The checks are the ones that change whether a deploy succeeds or whether it survives a bad node. Nothing is applied anywhere: the file is parsed in the tab and the report is text you can paste into a review.",
+    howToUse: [
+      { heading: "Paste the YAML", text: "One object or many, split by ---." },
+      { heading: "Read the object list", text: "Kind, name, namespace per document." },
+      { heading: "Fix errors, then warnings", text: "Selector mismatches first — apply will refuse." },
+      { heading: "Download the report", text: "Plain text for the PR." },
+    ],
+    useCases: [
+      { title: "Before kubectl apply", text: "Catch the selector typo that would be rejected." },
+      { title: "Harden a workload", text: "See which probes and limits are missing." },
+      { title: "Review a Helm-rendered bundle", text: "Paste the rendered output and check it." },
+    ],
+    faq: [
+      { q: "Does it talk to a cluster?", a: "No. No kubeconfig, no API calls — parse and check only." },
+      { q: "Does it validate CRDs?", a: "Only the generic fields; custom resources have no schema here." },
+      { q: "Why is a single replica a warning?", a: "During node maintenance the pod is evicted and nothing serves traffic until it reschedules." },
+      { q: "Does it read Helm values?", a: "No, paste the rendered manifests." },
+      { q: "Is a missing namespace an error?", a: "No, a note: the object lands in whatever namespace the current context points at." },
+    ],
+    relatedTools: ["dockerfile-checker", "docker-compose-validator", "json-formatter"],
+  },
+  "graphql-schema-explorer": {
+    title: "GraphQL Schema",
+    desc: "Types, fields, mistakes.",
+    icon: "◈",
+    category: CATEGORIES.dev,
+    seoTitle: "GraphQL Schema Explorer — Read SDL Types, Fields and Schema Errors",
+    seoDesc: "Paste GraphQL SDL and read every type, field and argument, then see duplicate names, undefined type references, interface gaps and a missing Query root.",
+    seoKeywords: ["graphql schema viewer", "sdl explorer", "graphql types", "graphql schema validation", "graphql interface"],
+    description:
+      "SDL is readable until it is not: once a schema has forty types, answering what does this mutation return and which types implement Node means searching for braces instead of reading. " +
+      "This page parses the document and prints it grouped by kind — objects, interfaces, inputs, enums, unions, scalars — with each field's arguments and type, keeping the list and non-null markers so [Post!]! stays [Post!]!. " +
+      "Then it checks what a schema can get wrong without a server: a type name used but never defined, an object that claims to implement an interface but is missing a field or has it with the wrong type, a union member that does not exist, a duplicated enum value, a schema with no Query root at all.",
+    howToUse: [
+      { heading: "Paste the SDL", text: "Descriptions and directives are tolerated." },
+      { heading: "Pick a view", text: "All types, or just the entry points." },
+      { heading: "Read the checks", text: "Errors are things a server would refuse to start with." },
+      { heading: "Download the outline", text: "Plain text, useful as a PR summary." },
+    ],
+    useCases: [
+      { title: "Understand an unfamiliar schema", text: "Every type and field on one page." },
+      { title: "Check an interface contract", text: "See which implementers miss a field." },
+      { title: "Review a schema PR", text: "Catch a dangling type reference." },
+    ],
+    faq: [
+      { q: "Does it run a GraphQL server?", a: "No. It only parses the SDL text." },
+      { q: "Does it read introspection JSON?", a: "No, SDL only — convert with a printer first." },
+      { q: "Are directives checked?", a: "They are parsed past, not validated against their definitions." },
+      { q: "What about extend type?", a: "Extensions are parsed as separate definitions; the checks look at each block, not the merged type." },
+      { q: "Is Query required?", a: "A schema without a Query root cannot serve any query, so it is reported as an error." },
+    ],
+    relatedTools: ["openapi-viewer", "openapi-to-typescript-converter", "json-formatter"],
+  },
+  "hid-report-viewer": {
+    title: "HID Descriptor",
+    desc: "Reports, offsets, usages.",
+    icon: "🎛️",
+    category: CATEGORIES.dev,
+    seoTitle: "HID Report Descriptor Viewer — Reports, Bit Offsets and Usages Decoded",
+    seoDesc: "Decode a USB HID report descriptor from hex: report ids, bit offsets, sizes, counts, usage pages and the Data/Variable/Relative flag bits, plus warnings.",
+    seoKeywords: ["hid report descriptor", "usb hid parser", "hid descriptor decoder", "report id", "usage page"],
+    description:
+      "When a device sends a byte you did not expect, the answer is in its report descriptor: which report id, which bit offset, which usage. Reading the raw item stream by hand means decoding prefix bytes, and one wrong size nibble shifts everything after it. " +
+      "Paste the descriptor as hex. The decoder walks the items, tracks usage page, report size, report count and report id, follows Push and Pop, and prints every input, output and feature report with its bit offset, field width and the usages attached to it. " +
+      "It also reports what makes a descriptor suspicious: a collection that never ends, a descriptor that stops mid-item, a report size or count of zero, a logical maximum below the minimum, and a Pop without a matching Push.",
+    howToUse: [
+      { heading: "Paste the bytes", text: "Spaced, comma-separated or 0x-prefixed hex." },
+      { heading: "Read the report list", text: "Bytes per report id, per direction." },
+      { heading: "Check the field offsets", text: "Where each usage starts, in bits." },
+      { heading: "Read the warnings", text: "Structural problems shift every later field." },
+    ],
+    useCases: [
+      { title: "Parse an unknown gamepad", text: "See which bit is which button." },
+      { title: "Debug a custom keyboard", text: "Report id and modifier layout." },
+      { title: "Verify a firmware change", text: "Compare offsets before and after." },
+    ],
+    faq: [
+      { q: "Does it need the device?", a: "No. Paste the descriptor bytes; nothing is opened or connected." },
+      { q: "How do I get the descriptor?", a: "On Linux, usbhid-dump or lsusb -v; on Windows, a HID viewer utility." },
+      { q: "Are usage names complete?", a: "Common pages (Generic Desktop, Button) are named; others show the page and id in hex." },
+      { q: "Does it decode the reports themselves?", a: "No, only the descriptor — the layout, not the payload." },
+      { q: "Why is a field at the wrong offset?", a: "Usually a missing report id or a report size change; the warnings line points at the item." },
+    ],
+    relatedTools: ["intel-hex-to-bin", "binary-file-comparison", "modbus-rtu-decoder"],
+  },
   // ---- B9 batch 38: openapi viewer, diff, ts, code shot, yaml->json? ----
   "openapi-viewer": {
     title: "OpenAPI Viewer",

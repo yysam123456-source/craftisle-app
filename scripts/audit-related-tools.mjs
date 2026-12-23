@@ -177,9 +177,10 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 478 → 483。B8 批次 34：音画同步测量、MP4 字幕轨、MKV 轨道与字幕、烧字幕、视频水印。
 // 2026-12-23: 483 → 487。B8 批次 35：ASS 样式预览、视频拼接、视频变速、音频播放器。
 // 2026-12-23: 487 → 493。B9 批次 36：chmod 计算、env 转换、GS1 校验位、GS1 解析、Intel HEX 转 bin、二进制比对。
+// 2026-12-23: 501 → 505。B9 批次 39：compose 校验、K8s 清单校验、GraphQL schema、HID 描述符。
 // 2026-12-23: 497 → 501。B9 批次 38：OpenAPI 查看、规格差异、转 TypeScript、代码截图。
 // 2026-12-23: 493 → 497。B9 批次 37：Dockerfile 审查、docker run 转 compose、卡诺图化简、Modbus RTU 解码。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 501);
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 505);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(
