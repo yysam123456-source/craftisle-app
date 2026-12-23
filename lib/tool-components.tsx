@@ -414,6 +414,12 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 45: ics viewer/converter/merger, event generator, rrule tester ----
+  "ics-calendar-viewer": () => import("@/components/tools/IcsCalendarViewerTool"),
+  "ics-csv-converter": () => import("@/components/tools/IcsCsvConverterTool"),
+  "ics-merger": () => import("@/components/tools/IcsMergerTool"),
+  "ical-event-generator": () => import("@/components/tools/IcalEventGeneratorTool"),
+  "rrule-tester": () => import("@/components/tools/RruleTesterTool"),
   // ---- B9 batch 44: compare excel workbooks, workbook splitter ----
   "compare-excel-workbooks": () => import("@/components/tools/CompareExcelWorkbooksTool"),
   "excel-workbook-splitter": () => import("@/components/tools/ExcelWorkbookSplitterTool"),

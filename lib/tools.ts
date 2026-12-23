@@ -2434,6 +2434,162 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 45: ics viewer/converter/merger, event generator, rrule tester ----
+  "ics-calendar-viewer": {
+    title: "Calendar Viewer",
+    desc: "Read an .ics file as a table.",
+    icon: "📅",
+    category: CATEGORIES.time,
+    seoTitle: "ICS Calendar Viewer — Read a .ics File Without Importing It",
+    seoDesc: "Drop an .ics file and read every event as a table row: start, end, title, location, attendees, recurrence. Export the lot to CSV without importing anything.",
+    seoKeywords: ["ics viewer", "open ics file", "icalendar reader", "view calendar file", "ics to table"],
+    description:
+      "Someone sends you calendar.ics and importing it to find out what is inside means polluting your own calendar first. Every mail client will happily attach one of these, and none of them will show you what it contains before you accept. " +
+      "Drop the file and the events are parsed in the page: a table of start, end, title, location, attendees and recurrence, with counters for all-day and repeating events. Lines folded across two lines, escaped commas and Chinese attendee names all resolve to what the author meant. " +
+      "Anything the parser could not use is listed rather than hidden — an event with no DTSTART is reported by name, not silently dropped. If you do want it in a spreadsheet, there is a one-click CSV export using the same columns the rest of this toolkit reads. ",
+    howToUse: [
+      { heading: "Drop the .ics", text: "One file, up to 10 MB, straight from the sender or an export." },
+      { heading: "Read the table", text: "Start and end are the times written in the file, not converted." },
+      { heading: "Check the notices", text: "Events without a date are named here." },
+      { heading: "Export to CSV", text: "One click if you want to filter or sort in a sheet." },
+    ],
+    useCases: [
+      { title: "Checking an invite before importing", text: "See the whole series, not just the first event." },
+      { title: "Auditing a shared calendar", text: "Count recurring events and who is on them." },
+      { title: "Moving to a spreadsheet", text: "Turn a year of events into rows." },
+    ],
+    faq: [
+      { q: "Does it change time zones?", a: "No; times are shown as written, with UTC or TZID kept as a label." },
+      { q: "Are recurring events expanded?", a: "No, one row per event; the rule is shown and the RRULE tester expands it." },
+      { q: "Does it handle Outlook files?", a: "Yes, any RFC 5545 .ics with VEVENT components." },
+      { q: "Is the file uploaded?", a: "No, it is parsed in the browser." },
+    ],
+    relatedTools: ["ics-csv-converter", "ics-merger", "rrule-tester"],
+  },
+  "ics-csv-converter": {
+    title: "ICS CSV Converter",
+    desc: "Calendar file to spreadsheet and back.",
+    icon: "🔁",
+    category: CATEGORIES.converter,
+    seoTitle: "ICS to CSV Converter — Calendar Events to Spreadsheet Rows",
+    seoDesc: "Convert an iCalendar .ics file into a CSV table of events, or turn a CSV with start and title columns back into a valid .ics, both directions in one local page.",
+    seoKeywords: ["ics to csv", "csv to ics", "calendar to excel", "icalendar converter", "export events csv"],
+    description:
+      "Calendars and spreadsheets speak different languages, and the round trip usually loses something: a comma in a title becomes a broken column, an all-day event becomes midnight. This converter keeps one fixed column set so a file can go out to a sheet and come back intact. " +
+      "ICS to CSV writes the columns 开始, 结束, 全天, 标题, 地点, 组织者, 参与人, 重复规则, 状态, UID and escapes titles and locations the way a spreadsheet expects. CSV to ICS reads the same header, so you can edit rows in Excel and rebuild a calendar from them. " +
+      "Only two columns are required on the way back — 开始 and 标题 — everything else is optional. Times are written as the file states them; no zone conversion happens, which is what you want when the source and the audience are in the same place. ",
+    howToUse: [
+      { heading: "Pick the direction", text: "iCalendar → CSV, or CSV → iCalendar." },
+      { heading: "Paste the content", text: "The whole file text, or a table with a header row." },
+      { heading: "Convert", text: "The output appears on the right with copy and download." },
+      { heading: "Check the header note", text: "The required columns are listed under the output." },
+    ],
+    useCases: [
+      { title: "Bulk editing events", text: "Fix titles or locations in a sheet, then rebuild the .ics." },
+      { title: "Reporting attendance", text: "Filter and count attendees by location in a spreadsheet." },
+      { title: "Importing a schedule", text: "Turn a hand-made table into something a calendar accepts." },
+    ],
+    faq: [
+      { q: "Which columns are required?", a: "开始 and 标题; the rest are optional." },
+      { q: "What date format is accepted?", a: "2026-01-02 09:00 or 2026-01-02T09:00; a bare date makes an all-day event." },
+      { q: "Do repeating events survive?", a: "The RRULE text is carried through both directions unchanged." },
+      { q: "Is anything uploaded?", a: "No, the conversion runs in the page." },
+    ],
+    relatedTools: ["ics-calendar-viewer", "ics-merger", "csv-studio"],
+  },
+  "ics-merger": {
+    title: "ICS Merger",
+    desc: "Several calendars into one file.",
+    icon: "🧩",
+    category: CATEGORIES.utility,
+    seoTitle: "ICS Merger — Combine Several calendars into One .ics File",
+    seoDesc: "Drop several .ics files and get one merged calendar: sorted by start, duplicates removed by UID and time, with a list of exactly which events were dropped.",
+    seoKeywords: ["merge ics files", "combine calendars", "ical merger", "join calendar files", "dedupe events"],
+    description:
+      "A team calendar, a personal calendar and a conference schedule are three files, and every import tool wants one. Merging them by hand means importing twice and deleting the repeats nobody remembers adding. " +
+      "Drop up to twelve .ics files. Events are read from each, sorted by start time, and merged into a single calendar. A duplicate is the same UID at the same instant — the same meeting exported twice — and only one copy is kept; two genuinely different events that happen to share a title are both preserved. " +
+      "The report names each dropped duplicate, so the deduplication is auditable rather than magic, and the merged file is written with CRLF line endings and a proper header, ready to import anywhere. ",
+    howToUse: [
+      { heading: "Drop the files", text: "Two to twelve .ics files, any order." },
+      { heading: "Check the counters", text: "Read in, kept, and removed as duplicates." },
+      { heading: "Scan the preview", text: "Merged events in start order." },
+      { heading: "Download the .ics", text: "One file for the import dialog." },
+    ],
+    useCases: [
+      { title: "One calendar for a project", text: "Team, client and personal feeds in a single file." },
+      { title: "Conference planning", text: "Merge the programme with your own travel events." },
+      { title: "Cleaning a repeated export", text: "Same feed exported twice becomes one set." },
+    ],
+    faq: [
+      { q: "How are duplicates detected?", a: "UID plus start instant; a missing UID falls back to title plus start." },
+      { q: "Does it recurse into sub-calendars?", a: "No, one level of VEVENT per file." },
+      { q: "Which time zone wins?", a: "None is converted; each event keeps the stamp it had." },
+      { q: "Are files uploaded?", a: "No, everything is parsed locally." },
+    ],
+    relatedTools: ["ics-calendar-viewer", "ics-csv-converter", "ical-event-generator"],
+  },
+  "ical-event-generator": {
+    title: "Event Generator",
+    desc: "One event as an .ics file.",
+    icon: "🗓️",
+    category: CATEGORIES.generator,
+    seoTitle: "iCal Event Generator — Write a Single .ics Event Without a Calendar App",
+    seoDesc: "Fill in a title, start time and duration to get a valid single-event .ics file to download, with the exact text shown so you can paste it into an email instead.",
+    seoKeywords: ["create ics file", "ical event generator", "make calendar invite", "ics file creator", "calendar event text"],
+    description:
+      "Sending a meeting as text means the other side retypes it, and a shared calendar is overkill for one appointment. A tiny .ics file opens as a real event with the right start, end and location, in whatever calendar the receiver uses. " +
+      "Fill in the title, start, duration and optionally a place and organizer. The page assembles a complete VCALENDAR with one VEVENT — UID, DTSTAMP, DTSTART, DTEND, SUMMARY, LOCATION, DESCRIPTION and ORGANIZER — and shows the exact text above the download button. " +
+      "All-day events are supported: mark the switch and the stamp is written as a DATE value with no time, which is how a birthday or a deadline should look. The result is verified by reading it back before it is offered, so a file that downloads is a file that parses. ",
+    howToUse: [
+      { heading: "Fill the form", text: "Title and start are required; everything else is optional." },
+      { heading: "Choose timed or all-day", text: "All-day writes a DATE stamp and ignores the duration." },
+      { heading: "Read the summary", text: "Start, end and line count confirm what will be written." },
+      { heading: "Download the .ics", text: "Attach it, or paste the text shown below." },
+    ],
+    useCases: [
+      { title: "A one-off meeting invite", text: "A file the receiver can open in any calendar." },
+      { title: "Deadline reminders", text: "An all-day event for a date, not a time." },
+      { title: "Templates for a team", text: "Generate the same shape of event repeatedly." },
+    ],
+    faq: [
+      { q: "Does it repeat the event?", a: "No, use the RRULE tester to work out a rule, then add the RRULE line." },
+      { q: "Can I set a time zone?", a: "The stamp is written without one; most calendars read that as local time." },
+      { q: "Is the UID stable?", a: "No, each generation makes a fresh UID so calendars treat it as a new event." },
+      { q: "Is anything uploaded?", a: "No, the file is built in the page." },
+    ],
+    relatedTools: ["ics-calendar-viewer", "rrule-tester", "ics-merger"],
+  },
+  "rrule-tester": {
+    title: "RRULE Tester",
+    desc: "See what a recurrence rule expands to.",
+    icon: "🔂",
+    category: CATEGORIES.time,
+    seoTitle: "RRULE Tester — Expand a Recurrence Rule into Real Dates",
+    seoDesc: "Paste a DTSTART and an RRULE such as FREQ=WEEKLY;BYDAY=MO,WE;COUNT=6 and see every occurrence it produces, with the whole rule restated in plain language.",
+    seoKeywords: ["rrule tester", "recurrence rule", "ical rrule expander", "repeat rule check", "rrule generator"],
+    description:
+      "Recurrence rules are the least readable part of a calendar file: FREQ=MONTHLY;BYDAY=-1FR is the last Friday of the month, and there is no way to be sure without expanding it. Getting it wrong in a production schedule is worse than getting it wrong in a meeting invite. " +
+      "Paste the first occurrence and the rule. The page expands FREQ DAILY, WEEKLY, MONTHLY and YEARLY with INTERVAL, COUNT, UNTIL and BYDAY, lists the resulting dates, and restates the rule as a sentence like 每 2 周（周一），共 6 次. " +
+      "Month arithmetic follows the standard: a rule on the 31st simply skips months without one instead of rolling into the next month, and an UNTIL earlier than DTSTART produces a visible error rather than an empty list. Nothing is sent anywhere, so customer schedules stay in the browser. ",
+    howToUse: [
+      { heading: "Enter DTSTART", text: "The first occurrence, e.g. 2026-01-05 09:00." },
+      { heading: "Paste the RRULE", text: "With or without the RRULE: prefix." },
+      { heading: "Set the cap", text: "How many occurrences to list, up to 200." },
+      { heading: "Read the dates", text: "Count, first, last, day coverage and weekend load." },
+    ],
+    useCases: [
+      { title: "Scheduling a stand-up", text: "Confirm a Mon/Wed rule lands where you expect." },
+      { title: "Auditing a calendar export", text: "Check that a rule produces the intended number of sessions." },
+      { title: "Debugging an unusual rule", text: "See the dates rather than reading INTERVAL=3;BYDAY=TU." },
+    ],
+    faq: [
+      { q: "Which parts of RRULE are supported?", a: "FREQ, INTERVAL, COUNT, UNTIL and BYDAY for daily, weekly, monthly and yearly rules." },
+      { q: "What about BYSETPOS or BYMONTHDAY?", a: "Not supported; the tool says so instead of guessing a result." },
+      { q: "Are time zones handled?", a: "No, the wall-clock time is kept as written." },
+      { q: "Why fewer dates than COUNT?", a: "An UNTIL bound or the page cap can stop the expansion early." },
+    ],
+    relatedTools: ["ics-calendar-viewer", "ical-event-generator", "ics-csv-converter"],
+  },
   // ---- B9 batch 44: compare excel workbooks, workbook splitter ----
   "compare-excel-workbooks": {
     title: "Workbook Diff",
