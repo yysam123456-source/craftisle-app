@@ -10,6 +10,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ╔══════════════════════════════════════════════════════════════════════╗
+// ║  警告：本库由 craftisle-app 与 craftisle-draw 共用（同一个 Neon 库）  ║
+// ║                                                                      ║
+// ║  · 禁止在本仓库执行 `prisma db push`。它的语义是「让库追上这份       ║
+// ║    schema」，凡是不在本文件里声明的表都会被当成孤儿表 DROP 掉，      ║
+// ║    包括 draw 的白板表 `boards`。                                     ║
+// ║  · 2026-12-23 之前的 vercel.json buildCommand 就带着               ║
+// ║    `prisma db push --accept-data-loss`，等于每次构建都在删表，       ║
+// ║    已移除。                                                          ║
+// ║  · schema 变更流程：先 prisma migrate diff 出 SQL 人工确认，         ║
+// ║    再执行，绝不整段 push。                                           ║
+// ╚══════════════════════════════════════════════════════════════════════╝
+
 // ── 用户模型 ───────────────────────────────────────
 model User {
   id            String    @id @default(cuid())
@@ -417,4 +430,30 @@ model SeoDiagLog {
 
   @@index([ts])
   @@map("seo_diag_log")
+}
+
+/// 目录资源提交（2026-12-21 上线，2026-12-23 补进 schema）
+///
+/// 背景：实现见 lib/directory-submission.ts —— 当时判断「线上库已承载 auth/meta，
+///   跑 migrate deploy 风险高于收益」，改用 raw SQL + CREATE TABLE IF NOT EXISTS
+///   兜底建表。表建起来了，但没进 schema，于是它成了 db push 眼里的孤儿表，
+///   和 PageMetaOverride / SeoDiagLog 踩的是同一个坑（见上方两条注释）。
+///   2026-12-23 核实：主站 buildCommand 里的 db push 每次构建都会 DROP 这张表，
+///   库里当时有 10 条真实投稿（2026-12-22 提交）。
+///
+/// 现在补进来，让 migrate diff 不再试图删它。注意应用层那行
+///   CREATE TABLE IF NOT EXISTS directory_submission (...)
+/// 保留作为新库自愈兜底，两边字段定义必须同步修改。
+model DirectorySubmission {
+  id          String   @id
+  name        String
+  url         String
+  description String   @default("")
+  category    String   @default("Other")
+  githubUrl   String   @default("") @map("github_url")
+  email       String   @default("")
+  submittedAt DateTime @default(now()) @map("submitted_at") @db.Timestamptz()
+  status      String   @default("pending")
+
+  @@map("directory_submission")
 }
