@@ -16,6 +16,7 @@ import { AdLoader } from "@/components/AdLoader";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
 import { FileStoreProvider } from "@/lib/file-store/context";
 import { GlobalPasteHandler } from "@/lib/file-store/global-paste";
+import { CommandPalette } from "@/components/command-palette";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -117,6 +118,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <FileStoreProvider>
               <GlobalPasteHandler />
               <ModalProvider>{children}</ModalProvider>
+              {/* ⌘K：任何页面都能用一句话找到工具（数据在首次打开时才拉） */}
+              <CommandPalette />
             </FileStoreProvider>
             <Analytics />
             <WebVitalsReporter />

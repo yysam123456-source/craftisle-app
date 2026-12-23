@@ -18,6 +18,7 @@
  * 基线：AUDIT_INTENT_BASELINE（工具总数），默认 597。
  */
 
+import fs from "node:fs";
 import path from "node:path";
 import esbuild from "esbuild";
 
@@ -146,9 +147,9 @@ const index = buildIntentIndex(
     id,
     title: toolMeta[id].title,
     desc: toolMeta[id].desc,
-    // 只取前 2 个关键词：这才是 SlimTool 带进客户端的那部分词面，
+    // 只取前 3 个关键词：这才是 SlimTool / ⌘K 索引带进客户端的那部分词面，
     // 审计必须按「页面实际能搜到的词」判，不能拿全量关键词给自己放水。
-    keywords: (toolMeta[id].seoKeywords ?? []).slice(0, 2),
+    keywords: (toolMeta[id].seoKeywords ?? []).slice(0, 3),
     category: toolMeta[id].category,
   })),
 );
@@ -181,6 +182,22 @@ if (AS_JSON) {
 if (searchMisses.length > 0) {
   console.log(`  ! ${searchMisses.length} 条搜不到自己，前 12 条：`);
   for (const miss of searchMisses.slice(0, 12)) console.log(`      ${miss.id}  probes=${JSON.stringify(miss.probes)}`);
+}
+
+// ── 3.5 ⌘K 索引新鲜度 ────────────────────────────────────────────────────
+// public/data/tool-index.json 是构建产物；如果忘了跑 build:index，新工具在
+// 命令面板里就永远搜不到（页面能搜到、面板搜不到，最容易被忽略的那类漂移）。
+try {
+  const rows = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/tool-index.json"), "utf8"));
+  const paletteIds = new Set(rows.map((row) => row.id));
+  const missing = ids.filter((id) => !paletteIds.has(id));
+  if (missing.length > 0) {
+    fail(`  ✗ ⌘K 索引缺 ${missing.length} 条（先跑 npm run build:index）：${missing.slice(0, 8).join(", ")}`);
+  } else {
+    console.log(`  ✓ ⌘K 索引与 toolMeta 同步：${rows.length}/${ids.length}`);
+  }
+} catch {
+  fail("  ✗ 缺少 public/data/tool-index.json（先跑 npm run build:index）");
 }
 
 // ── 4. 中文/英文意图用例 ──────────────────────────────────────────────────

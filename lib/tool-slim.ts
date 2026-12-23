@@ -28,11 +28,14 @@ export interface SlimTool {
   /** Present only for tools that link out to another origin. */
   url?: string;
   /**
-   * 前 2 个 SEO 关键词，用空格拼接 —— 只为 /tools 的意图匹配提供词面。
+   * 前 3 个 SEO 关键词，用空格拼接 —— 只为意图匹配提供词面。
    *
-   * 用 2 个而不是全部（通常 5–15 个）：这一字段会随 594 条工具进入共享客户端
-   * chunk，取 2 个约 +35 KB 原始体积，换来的是一大批「关键词里才有的说法」
+   * 用 3 个而不是全部（通常 5–15 个）：这一字段会随 597 条工具进入共享客户端
+   * chunk，取 3 个约 +50 KB 原始体积，换来的是一大批「关键词里才有的说法」
    * （如 "heic to jpg"、"pixelate"）能在站内搜索命中。
+   *
+   * 必须与 `scripts/build-tool-index.mjs`（⌘K 面板的数据源）保持同一个数字，
+   * 否则会出现「面板搜得到、进 /tools 搜不到」。
    */
   kw?: string;
 }
@@ -58,7 +61,7 @@ export function slimTool(id: string): SlimTool | undefined {
     stars: meta.stars,
     external: meta.external,
     url: meta.url,
-    kw: (meta.seoKeywords ?? []).slice(0, 2).join(" ") || undefined,
+    kw: (meta.seoKeywords ?? []).slice(0, 3).join(" ") || undefined,
   };
 }
 

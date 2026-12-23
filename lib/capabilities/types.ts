@@ -14,7 +14,17 @@ export type EngineId =
   | "gif-encoder"
   | "sharp-node"      // 已废弃，仅历史兼容
   | "libreoffice-wasm"
-  | "ffmpeg-wasm";
+  | "ffmpeg-wasm"
+  // 2026-12-23：数据 / 矢量 / 字幕 / 字体 / OCR 这一类「纯浏览器解析」的边，
+  // 引擎各不相同但没有 wasm 下载成本，统一收在这里而不是继续挤用 canvas。
+  | "papaparse"       // CSV 解析
+  | "native-json"     // JSON / JSONL，结构化在内存里
+  | "js-yaml"         // YAML
+  | "domparser"       // XML
+  | "native-text"     // 纯文本类互相转换（字幕 SRT/VTT/ASS）
+  | "potrace-wasm"    // 位图描摹成 SVG
+  | "wawoff2"         // TTF/OTF ↔ WOFF2
+  | "tesseract";      // 图片文字识别
 
 export interface CapabilityLimits {
   /** 仅这些浏览器支持，如 ['Chrome','Firefox'] 表示 Safari 不支持 */

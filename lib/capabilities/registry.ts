@@ -187,6 +187,140 @@ export const EDGES: CapabilityEdge[] = [
     tools: ["universal-converter"],
     limits: { downloadBytes: 253_000_000 },
   },
+  // ─── 数据与表格：浏览器原生解析，全部在内存里做 ─────────────────
+  // 这些边的价值不在「格式多」，而在拖进一个 csv 时，用户看到的是
+  // 「还能变成 json / yaml / tsv」，而不是一个孤零零的转换页。
+  {
+    id: "tabular-to-structured",
+    from: "text/csv",
+    to: ["application/json", "text/yaml", "text/tab-separated-values", "application/xml"],
+    engine: "papaparse",
+    tools: ["csv-json", "csv-to-yaml", "csv-to-tsv", "csv-to-xml"],
+  },
+  {
+    id: "json-to-tabular",
+    from: "application/json",
+    to: ["text/csv", "text/yaml", "application/xml", "application/toml", "application/jsonl"],
+    engine: "native-json",
+    tools: ["json-to-csv", "json-to-xml", "json-to-toml-converter", "json-jsonl-converter", "jsonl-to-csv-converter"],
+  },
+  {
+    id: "yaml-to-others",
+    from: "text/yaml",
+    to: ["application/json", "application/toml", "text/csv"],
+    engine: "js-yaml",
+    tools: ["yaml-formatter", "yaml-to-toml-converter", "csv-to-yaml"],
+  },
+  {
+    id: "xml-to-others",
+    from: "application/xml",
+    to: ["application/json", "text/csv"],
+    engine: "domparser",
+    tools: ["xml-to-json-converter", "xml-beautifier"],
+  },
+  {
+    id: "jsonl-to-tabular",
+    from: "application/jsonl",
+    to: ["text/csv", "application/json"],
+    engine: "native-json",
+    tools: ["jsonl-to-csv-converter", "json-jsonl-converter", "jsonl-viewer"],
+  },
+
+  // ─── 矢量与动画：浏览器内编码 ───────────────────────────────────
+  {
+    id: "svg-to-raster",
+    from: "image/svg+xml",
+    to: ["image/png", "image/jpeg", "image/webp"],
+    engine: "canvas",
+    tools: ["svg-to-png-converter", "svg-to-image-converter"],
+  },
+  {
+    id: "raster-to-svg",
+    from: "image/png",
+    to: ["image/svg+xml"],
+    engine: "potrace-wasm",
+    tools: ["png-to-svg"],
+  },
+  {
+    id: "animated-to-webp",
+    from: "image/gif",
+    to: ["image/webp", "image/apng"],
+    engine: "gif-encoder",
+    tools: ["gif-to-animated-webp-converter", "apng-to-gif-converter", "animated-webp-maker"],
+  },
+  {
+    id: "apng-bridge",
+    from: "image/apng",
+    to: ["image/gif", "image/webp"],
+    engine: "gif-encoder",
+    tools: ["apng-to-gif-converter", "apng-to-animated-webp-converter"],
+  },
+  {
+    id: "animated-webp-to-raster",
+    from: "image/webp",
+    to: ["image/gif", "image/apng", "image/png"],
+    engine: "gif-encoder",
+    tools: ["animated-webp-to-gif-converter", "animated-webp-to-apng-converter", "image-convert"],
+  },
+
+  // ─── 字幕：文本类，零依赖 ─────────────────────────────────────
+  {
+    id: "video-to-subtitle",
+    from: "video/*",
+    to: ["text/vtt", "application/x-subrip"],
+    engine: "mediabunny",
+    tools: ["mp4-subtitle-extractor", "subtitle-converter"],
+    limits: { qualityNote: "Extracts embedded tracks only; no speech recognition." },
+  },
+  {
+    id: "subtitle-formats",
+    from: "text/vtt",
+    to: ["application/x-subrip", "text/x-ssa", "text/vtt"],
+    engine: "native-text",
+    tools: ["subtitle-converter", "bilingual-subtitle-merger", "subtitle-drift-fixer"],
+  },
+  {
+    id: "hardsub-video",
+    from: "video/mp4",
+    to: ["video/mp4"],
+    engine: "ffmpeg-wasm",
+    tools: ["burn-subtitles-into-video"],
+    limits: { downloadBytes: 7_240_000, qualityNote: "Re-encodes the video; expect a quality and size change." },
+  },
+
+  // ─── 字体：woff2 编解码 ───────────────────────────────────────
+  {
+    id: "font-to-webfont",
+    from: "font/ttf",
+    to: ["font/woff2", "font/woff"],
+    engine: "wawoff2",
+    tools: ["font-to-woff2", "font-subset-generator", "font-glyph-checker"],
+  },
+
+  // ─── PDF 的读取与重组：pdf-lib / pdfjs ────────────────────────
+  {
+    id: "pdf-to-text",
+    from: "application/pdf",
+    to: ["text/plain", "text/markdown", "text/csv"],
+    engine: "pdfjs",
+    tools: ["pdf-text-extractor", "pdf-to-markdown-converter", "pdf-form-to-excel"],
+  },
+  {
+    id: "pdf-recompose",
+    from: "application/pdf",
+    to: ["application/pdf"],
+    engine: "pdf-lib",
+    tools: ["pdf-merge", "pdf-crop", "pdf-workbench", "pdf-to-grayscale", "pdf-metadata-remover", "pdf-bookmark-editor"],
+  },
+  {
+    id: "image-to-sheet",
+    from: "image/*",
+    to: ["text/csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],
+    engine: "tesseract",
+    tools: ["image-to-excel-converter"],
+    limits: { qualityNote: "OCR accuracy depends on scan quality and language pack." },
+  },
+
   {
     id: "libreoffice-epub",
     from: "application/epub+zip",

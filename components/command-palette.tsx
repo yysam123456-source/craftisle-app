@@ -1,0 +1,245 @@
+"use client";
+
+/**
+ * Command palette —— ⌘K / Ctrl+K 唤起，按「意图」在 597 个工具里找工具。
+ *
+ * 为什么值得单独做一个组件：
+ *  - 站内的工具页是静态的，用户要么记得 slug，要么从分类里翻；
+ *  - `/tools` 的搜索框只在那个页面存在，而用户常常是在写文案、看文档时
+ *    突然需要「把这个 pdf 转成图片」——此时他并不在 /tools；
+ *  - 面板是唯一「任何页面、任意说法都能直达目标工具」的入口，所以它必须
+ *    和 /tools 用同一个匹配器（lib/tool-intent），而不是另写一套。
+ *
+ * 数据：首屏不加载任何东西，第一次 ⌘K 才 fetch `/data/tool-index.json`
+ * （597 条 / 128 KB，CDN 缓存后基本零成本）。文件由 scripts/build-tool-index.mjs
+ * 在构建时生成，与 /tools 的 SlimTool 同源。
+ */
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
+import { buildIntentIndex, matchTools } from "@/lib/tool-intent";
+
+interface IndexRow {
+  id: string;
+  title: string;
+  desc: string;
+  category: string;
+  icon: string;
+  kw?: string;
+}
+
+const RECENT_KEY = "craftisle:recent-intent";
+
+function readRecent(): string[] {
+  try {
+    const raw = localStorage.getItem(RECENT_KEY);
+    return raw ? (JSON.parse(raw) as string[]).slice(0, 4) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function CommandPalette() {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState<IndexRow[] | null>(null);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const [recent, setRecent] = useState<string[]>([]);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const index = useMemo(
+    () =>
+      rows
+        ? buildIntentIndex(
+            rows.map((row) => ({
+              id: row.id,
+              title: row.title,
+              desc: row.desc,
+              keywords: row.kw ? [row.kw] : [],
+            })),
+          )
+        : [],
+    [rows],
+  );
+
+  const byId = useMemo(() => {
+    const map = new Map<string, IndexRow>();
+    rows?.forEach((row) => map.set(row.id, row));
+    return map;
+  }, [rows]);
+
+  const results = useMemo(() => {
+    if (!rows) return [];
+    const q = query.trim();
+    if (!q) return recent.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row)).slice(0, 6);
+    const ids = matchTools(q, index, 12).map((hit) => hit.id);
+    return ids.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row));
+  }, [rows, query, index, byId, recent]);
+
+  const load = useCallback(async () => {
+    if (rows) return;
+    const response = await fetch("/data/tool-index.json", { cache: "force-cache" });
+    const data = (await response.json()) as IndexRow[];
+    setRows(data);
+  }, [rows]);
+
+  const go = useCallback(
+    (id: string) => {
+      setOpen(false);
+      setQuery("");
+      setActive(0);
+      try {
+        const next = [id, ...readRecent().filter((entry) => entry !== id)].slice(0, 8);
+        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+        setRecent(next);
+      } catch {
+        /* storage blocked — navigation still works */
+      }
+      router.push(`/tools/${id}`);
+    },
+    [router],
+  );
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const typingInField = /^(INPUT|TEXTAREA|SELECT)$/.test((event.target as HTMLElement)?.tagName ?? "") ||
+        (event.target as HTMLElement)?.isContentEditable;
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen((current) => !current);
+        return;
+      }
+      if (event.key === "/" && !typingInField) {
+        event.preventDefault();
+        setOpen(true);
+        return;
+      }
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    setRecent(readRecent());
+    void load();
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => window.clearTimeout(timer);
+  }, [open, load]);
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-sm text-slate-600 shadow-lg backdrop-blur transition hover:text-slate-900 md:flex"
+        aria-label="Open the tool finder"
+      >
+        <Search className="h-4 w-4" />
+        找工具
+        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
+      </button>
+    );
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/40 p-4 pt-[12vh] backdrop-blur-sm"
+      onClick={() => setOpen(false)}
+      role="presentation"
+    >
+      <div
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Find a tool"
+      >
+        <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
+          <Search className="h-4 w-4 shrink-0 text-slate-400" />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActive(0);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowDown") {
+                event.preventDefault();
+                setActive((current) => Math.min(current + 1, results.length - 1));
+              } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                setActive((current) => Math.max(current - 1, 0));
+              } else if (event.key === "Enter" && results[active]) {
+                event.preventDefault();
+                go(results[active].id);
+              }
+            }}
+            placeholder="想做什么？比如「图片压缩」「pdf 转图片」「heic」"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
+            aria-label="Search tools by intent"
+          />
+        </div>
+
+        <div className="max-h-[52vh] overflow-y-auto">
+          {!rows ? (
+            <p className="px-4 py-6 text-sm text-slate-500">正在加载工具索引…</p>
+          ) : results.length === 0 ? (
+            <p className="px-4 py-6 text-sm text-slate-500">
+              没找到匹配的工具。换个说法试试，或者去{" "}
+              <a href="/tools" className="text-blue-600 underline">
+                工具目录
+              </a>
+              。
+            </p>
+          ) : (
+            <ul>
+              {!query.trim() ? (
+                <li className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">最近用过</li>
+              ) : null}
+              {results.map((row, position) => (
+                <li key={row.id}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActive(position)}
+                    onClick={() => go(row.id)}
+                    className={`flex w-full items-center gap-3 px-4 py-2.5 text-left ${
+                      position === active ? "bg-slate-50" : ""
+                    }`}
+                  >
+                    <span className="text-lg" aria-hidden>
+                      {row.icon}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-slate-900">{row.title}</span>
+                      <span className="block truncate text-xs text-slate-500">{row.desc}</span>
+                    </span>
+                    <span className="shrink-0 text-[11px] text-slate-400">{row.category}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2 text-[11px] text-slate-400">
+          <span className="flex items-center gap-3">
+            <span className="flex items-center gap-1">
+              <ArrowUp className="h-3 w-3" />
+              <ArrowDown className="h-3 w-3" />
+              选择
+            </span>
+            <span className="flex items-center gap-1">
+              <CornerDownLeft className="h-3 w-3" />打开
+            </span>
+          </span>
+          <span>esc 关闭</span>
+        </div>
+      </div>
+    </div>
+  );
+}
