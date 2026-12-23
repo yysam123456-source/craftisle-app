@@ -2434,6 +2434,193 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 49: iso week, work hours, world clock, playback speed, running pace ----
+  "bill-splitter": {
+    title: "Bill Splitter",
+    desc: "Split a bill with tax and tip.",
+    icon: "🧾",
+    category: CATEGORIES.utility,
+    seoTitle: "Bill Splitter with Tax and Tip — Per-Head Share and the Odd Cent",
+    seoDesc: "Add tax and a tip to a bill, divide by the number of people, and see the per-head share to the cent plus who absorbs the leftover cent when it does not divide.",
+    seoKeywords: ["bill splitter", "split the bill", "tip calculator", "per person share", "restaurant bill"],
+    description:
+      "Splitting a bill goes wrong in one of two ways: the tip is applied to the total that already includes tax, or the division leaves a cent that nobody accounts for and the payer quietly eats it. " +
+      "This page computes tax and tip on the subtotal, adds them, then divides by the number of people and rounds the share to the cent. The leftover — usually one or two cents — is reported as an instruction rather than hidden: add it to the tip, or take it back from whoever put down the card. " +
+      "A small table shows the same bill at tip percentages from zero to twenty-five, which settles the argument about whether fifteen or eighteen percent changes anything at this size. It usually does, by one drink. ",
+    howToUse: [
+      { heading: "Enter the bill", text: "The subtotal before tax." },
+      { heading: "Set tax and tip", text: "Both are percentages of the subtotal." },
+      { heading: "Set the headcount", text: "Rounded down to whole people." },
+      { heading: "Read the leftover", text: "One line says who covers the odd cent." },
+    ],
+    useCases: [
+      { title: "Restaurant splits", text: "A share everyone can pay exactly." },
+      { title: "Group trips", text: "Shared dinners with a single payer." },
+      { title: "Tip experiments", text: "Compare totals at several percentages." },
+    ],
+    faq: [
+      { q: "Is the tip on the subtotal or the total?", a: "On the subtotal, which is the common convention." },
+      { q: "What if the share will not divide?", a: "The leftover cents are stated, not silently dropped." },
+      { q: "Can I weight the split?", a: "Not here; equal shares only." },
+      { q: "Is anything sent anywhere?", a: "No, all arithmetic is local." },
+    ],
+    relatedTools: ["group-expense-calculator", "unit-price-calculator", "savings-goal-calculator"],
+  },
+  "depreciation-calculator": {
+    title: "Depreciation",
+    desc: "Three methods, one schedule.",
+    icon: "📉",
+    category: CATEGORIES.utility,
+    seoTitle: "Depreciation Calculator — Straight Line, Declining Balance, Sum of Years",
+    seoDesc: "Enter an asset cost, salvage value and life to compare straight-line, double-declining and sum-of-years depreciation, with a year-by-year book value schedule.",
+    seoKeywords: ["depreciation calculator", "straight line depreciation", "declining balance", "sum of years digits", "book value"],
+    description:
+      "Which depreciation method you use changes the first year's expense and the tax bill that follows, and the three standard methods disagree by a lot on a five-year asset. " +
+      "Choose a method and the schedule is built year by year. Straight line spreads the depreciable base evenly; double declining applies twice the straight-line rate to the opening book value and stops at salvage; sum-of-years weights the early years by remaining life. " +
+      "The total is the same in all three cases — cost minus salvage — and the table shows that while making the timing difference visible. The declining method's final years are deliberately smaller because depreciation cannot push book value below salvage, which is why the headline first-year figure is the useful comparison. ",
+    howToUse: [
+      { heading: "Enter cost and salvage", text: "Salvage must be below cost." },
+      { heading: "Set the life", text: "1 to 50 years." },
+      { heading: "Pick a method", text: "Straight line, double declining, sum of years." },
+      { heading: "Read the schedule", text: "Each year's expense and closing book value." },
+    ],
+    useCases: [
+      { title: "Fixed-asset books", text: "Produce a year-by-year expense line." },
+      { title: "Tax planning", text: "Compare front-loaded against even methods." },
+      { title: "Equipment leases", text: "Estimate residual book value at exit." },
+    ],
+    faq: [
+      { q: "Which method is standard?", a: "Straight line for reporting, accelerated for tax in many places." },
+      { q: "Does it handle mid-year conventions?", a: "No; each row is a full year." },
+      { q: "Why is declining depreciation capped?", a: "Book value cannot fall below salvage." },
+      { q: "Is it currency specific?", a: "No, any currency works; no symbols are assumed." },
+    ],
+    relatedTools: ["loan-amortization-calculator", "npv-calculator", "electricity-cost-calculator"],
+  },
+  "electricity-cost-calculator": {
+    title: "Electricity Cost",
+    desc: "What an appliance costs to run.",
+    icon: "🔌",
+    category: CATEGORIES.utility,
+    seoTitle: "Electricity Cost Calculator — Appliance kWh and Monthly Running Cost",
+    seoDesc: "Enter an appliance's wattage, daily hours and your tariff to get kWh and cost for the period, per day, per month and per year, with common appliances compared.",
+    seoKeywords: ["electricity cost calculator", "kwh cost", "appliance running cost", "energy usage", "electric bill"],
+    description:
+      "The label says 2000 watts; the bill says nothing you can connect to it. The missing step is kilowatt-hours, and that is the whole calculation. " +
+      "Enter the draw in watts, the hours per day and the tariff per kWh. The page returns consumption and cost for the period you asked about, then projects a month at 30.44 days and a year at 365 — the two numbers that turn into an argument about whether the heater is the reason the bill doubled. " +
+      "A comparison strip runs the same hours and tariff across five common appliances, so the order of magnitude is obvious before you finish typing. It is a rated-power estimate: a fridge cycles, a laptop idles at a third of its charger, and neither is modelled. ",
+    howToUse: [
+      { heading: "Enter the wattage", text: "From the rating plate, not the charger label." },
+      { heading: "Set hours per day", text: "Average across the period." },
+      { heading: "Enter the tariff", text: "Price per kWh from your bill." },
+      { heading: "Read the projections", text: "Monthly and yearly costs are extrapolations." },
+    ],
+    useCases: [
+      { title: "Appliance audits", text: "Find what the space heater really costs." },
+      { title: "Landlord billing", text: "Estimate a sub-metered share." },
+      { title: "Solar sizing", text: "Convert daily consumption into load." },
+    ],
+    faq: [
+      { q: "Is 1 unit the same as 1 kWh?", a: "Yes, in most billing systems." },
+      { q: "Does it account for cycling?", a: "No; it assumes constant rated draw while on." },
+      { q: "Why 30.44 days per month?", a: "The average month length over a year." },
+      { q: "Is my tariff uploaded?", a: "No, it stays in the browser." },
+    ],
+    relatedTools: ["fuel-cost-calculator", "depreciation-calculator", "monthly-budget-calculator"],
+  },
+  "fuel-cost-calculator": {
+    title: "Fuel Cost",
+    desc: "Trip cost from litres per 100 km.",
+    icon: "⛽",
+    category: CATEGORIES.utility,
+    seoTitle: "Fuel Cost Calculator — Trip Cost, Litres and Cost per Kilometre",
+    seoDesc: "Enter a distance, your litres per 100 km and the pump price to get litres burned, fuel cost, cost per kilometre and cost per 100 km, one way or round trip.",
+    seoKeywords: ["fuel cost calculator", "trip cost", "petrol cost", "cost per km", "fuel consumption"],
+    description:
+      "Road-trip budgets are usually wrong in the same direction: distance is estimated from a map that measures the straight line, and consumption is remembered from a motorway run that the trip will not repeat. " +
+      "Enter the one-way distance, real consumption in litres per 100 km, and the price at the pump. The page returns litres burned, the fuel bill, cost per kilometre, and the cost of 100 km at that price — the last one being the figure that actually transfers between trips. " +
+      "Switch to round trip and the distance doubles before anything else is computed, so the return leg is not forgotten. Toll, parking and wear are not included; this is fuel only, and the note says so rather than quietly folding in an estimate. ",
+    howToUse: [
+      { heading: "Enter the distance", text: "One-way kilometres." },
+      { heading: "Enter real consumption", text: "From your own fill-ups, not the brochure." },
+      { heading: "Enter the pump price", text: "Per litre, current." },
+      { heading: "Choose one-way or round", text: "Round doubles the distance first." },
+    ],
+    useCases: [
+      { title: "Trip budgeting", text: "Know the fuel line before leaving." },
+      { title: "Commute costing", text: "Convert a daily drive into monthly money." },
+      { title: "Vehicle comparison", text: "Price the same route at two consumptions." },
+    ],
+    faq: [
+      { q: "Does it include tolls?", a: "No, fuel only." },
+      { q: "Can I use miles per gallon?", a: "Not directly; convert to litres per 100 km first." },
+      { q: "Why does round trip double the distance?", a: "The return leg consumes fuel too." },
+      { q: "Is the consumption realistic?", a: "Only if you enter your measured figure." },
+    ],
+    relatedTools: ["electricity-cost-calculator", "unit-price-calculator", "monthly-budget-calculator"],
+  },
+  "savings-goal-calculator": {
+    title: "Savings Goal",
+    desc: "Months to a target, or the deposit.",
+    icon: "🎯",
+    category: CATEGORIES.utility,
+    seoTitle: "Savings Goal Calculator — Months to Target and Required Monthly Deposit",
+    seoDesc: "Enter a target, what you already have, a monthly deposit and a return to see how many months it takes, or the deposit needed to hit a fixed deadline instead.",
+    seoKeywords: ["savings goal calculator", "how long to save", "monthly savings", "compound interest goal", "down payment"],
+    description:
+      "A savings goal answers one of two questions depending on the day: how long will this take, or what do I have to put in each month to make the date. The same arithmetic solves both, and this page shows both at once so you do not have to guess which one you wanted. " +
+      "Enter the target, the balance you already have, the monthly deposit and an annual return compounded monthly. The headline is the time to reach the goal, with contributions and interest separated, because a plan where most of the final balance is interest behaves very differently from one where it is all deposits. " +
+      "The second line takes a deadline instead: pick the number of months and it returns the deposit required, plus how far your current deposit is from that figure. If the current plan never reaches the target, the page says so rather than returning a very large month count. ",
+    howToUse: [
+      { heading: "Enter the target", text: "The number you are saving towards." },
+      { heading: "Add what you have", text: "Current balance, any amount." },
+      { heading: "Set the monthly deposit", text: "What you can actually put aside." },
+      { heading: "Pick a deadline", text: "The second block solves for the deposit." },
+    ],
+    useCases: [
+      { title: "House deposits", text: "See the months at a realistic deposit." },
+      { title: "Emergency funds", text: "Size the monthly transfer." },
+      { title: "Holiday planning", text: "Check whether the date is reachable." },
+    ],
+    faq: [
+      { q: "How is interest compounded?", a: "Monthly, at the annual rate divided by twelve." },
+      { q: "Does it include tax on interest?", a: "No; enter a net return if that matters." },
+      { q: "What if I deposit nothing?", a: "Only the opening balance grows, and the page says if it never arrives." },
+      { q: "Can the deadline be over five years?", a: "Yes, any whole number of months." },
+    ],
+    relatedTools: ["retirement-calculator", "bill-splitter", "loan-payoff-calculator"],
+  },
+  "unit-price-calculator": {
+    title: "Unit Price",
+    desc: "Which pack is actually cheaper.",
+    icon: "🛒",
+    category: CATEGORIES.utility,
+    seoTitle: "Unit Price Calculator — Compare Pack Sizes per Kg, Litre or Item",
+    seoDesc: "Add several packs with price, size and unit to get the price per kilogram, litre or item, see which is cheapest on the same base, and the percentage you save.",
+    seoKeywords: ["unit price calculator", "price per kg", "compare pack sizes", "cost per litre", "grocery value"],
+    description:
+      "The bigger pack is not always cheaper, and shelf-edge unit prices are printed per chain's own base — one per 100 grams, another per kilogram — which makes them useless side by side. " +
+      "Enter each option's price, pack size and unit. Grams and kilograms collapse to a price per kilogram, millilitres and litres to a price per litre, and counts to a price per item, so the comparison is on one scale. " +
+      "Rows are only compared inside the same base: a price per kilogram is never ranked against a price per litre, because that comparison has no meaning. The cheapest row in each group is marked, and the saving against the dearest option in that group is stated as a percentage. ",
+    howToUse: [
+      { heading: "Add a row per pack", text: "Name is for your own reference." },
+      { heading: "Enter price and size", text: "Size plus the unit it is sold in." },
+      { heading: "Read the unit price", text: "Normalised to kg, litre or item." },
+      { heading: "Check the winner", text: "Marked only against the same base." },
+    ],
+    useCases: [
+      { title: "Grocery shopping", text: "Settle large against small pack." },
+      { title: "Bulk buying", text: "Check whether bulk really is cheaper." },
+      { title: "Price checks", text: "Convert per-100g labels to per kg." },
+    ],
+    faq: [
+      { q: "Why are weights not compared with volumes?", a: "A kilogram and a litre measure different things." },
+      { q: "Does it handle multipacks?", a: "Enter the total size of the multipack." },
+      { q: "Are promotions considered?", a: "Enter the price you will actually pay." },
+      { q: "Is my list saved?", a: "No, it lives in the page until you close it." },
+    ],
+    relatedTools: ["bill-splitter", "group-expense-calculator", "fuel-cost-calculator"],
+  },
   // ---- B10 batch 48: iso week, work hours, world clock, playback speed, running pace ----
   "iso-week-number-calculator": {
     title: "ISO Week Number",

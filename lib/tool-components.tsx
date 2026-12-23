@@ -414,6 +414,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 49: iso week, work hours, world clock, playback speed, running pace ----
+  "bill-splitter": () => import("@/components/tools/BillSplitterTool"),
+  "depreciation-calculator": () => import("@/components/tools/DepreciationCalculatorTool"),
+  "electricity-cost-calculator": () => import("@/components/tools/ElectricityCostCalculatorTool"),
+  "fuel-cost-calculator": () => import("@/components/tools/FuelCostCalculatorTool"),
+  "savings-goal-calculator": () => import("@/components/tools/SavingsGoalCalculatorTool"),
+  "unit-price-calculator": () => import("@/components/tools/UnitPriceCalculatorTool"),
   // ---- B10 batch 48: iso week, work hours, world clock, playback speed, running pace ----
   "iso-week-number-calculator": () => import("@/components/tools/IsoWeekNumberCalculatorTool"),
   "work-hours-calculator": () => import("@/components/tools/WorkHoursCalculatorTool"),
