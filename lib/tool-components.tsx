@@ -414,6 +414,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 55: screenshot redactor, contact sheet, quilt layout, figure panels ----
+  "screenshot-redactor": () => import("@/components/tools/ScreenshotRedactorTool"),
+  "photo-contact-sheet-generator": () => import("@/components/tools/PhotoContactSheetTool"),
+  "quilt-layout-designer": () => import("@/components/tools/QuiltLayoutDesignerTool"),
+  "scientific-figure-panel-maker": () => import("@/components/tools/ScientificFigurePanelMakerTool"),
   // ---- B10 batch 54: ofx to excel, excel to ofx, depth of field, online protractor, image histogram ----
   "ofx-to-excel": () => import("@/components/tools/OfxToExcelTool"),
   "excel-to-ofx-converter": () => import("@/components/tools/ExcelToOfxTool"),

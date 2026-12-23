@@ -2434,6 +2434,131 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 55: screenshot redactor, contact sheet, quilt layout, figure panels ----
+  "screenshot-redactor": {
+    title: "Screenshot Redactor",
+    desc: "Black boxes, full-resolution export.",
+    icon: "⬛",
+    category: CATEGORIES.image,
+    seoTitle: "Screenshot Redactor — Hide Names and Numbers, Export a Clean PNG",
+    seoDesc: "Drag black boxes over anything private in a screenshot and export a PNG with the redaction burned in at full resolution, ready to share without leaks.",
+    seoKeywords: ["screenshot redactor", "blur sensitive data", "redact screenshot", "hide personal info", "censor image"],
+    description:
+      "Blurring is the wrong tool for a screenshot: the pixels are still there, and a filter that looks opaque on screen can be reversed from the file. Filling with solid black is what actually removes the information. " +
+      "Drop the image, then drag over each area to hide. Boxes are drawn as you move, can be removed one at a time, and are kept in image coordinates rather than preview coordinates so the export is exact. " +
+      "Export writes a PNG at the original resolution with the boxes filled in, not a screenshot of the preview. The original file is untouched, and nothing is uploaded, so a redacted image can be produced for a support ticket without the unredacted version leaving the machine. ",
+    howToUse: [
+      { heading: "Drop the screenshot", text: "PNG, JPEG, WebP." },
+      { heading: "Drag over each area", text: "Anything sensitive gets a box." },
+      { heading: "Undo if you overshoot", text: "The last box can be removed." },
+      { heading: "Export the PNG", text: "Boxes are burned in at full size." },
+    ],
+    useCases: [
+      { title: "Support tickets", text: "Hide account numbers and emails." },
+      { title: "Documentation", text: "Remove names from a UI capture." },
+      { title: "Posts and reviews", text: "Cover a licence plate or a child's face." },
+    ],
+    faq: [
+      { q: "Why black boxes instead of blur?", a: "Blur and pixelation can sometimes be reversed; solid fill cannot." },
+      { q: "Is the preview the export?", a: "No, the export is redrawn from the original image." },
+      { q: "Can I move a box?", a: "Remove it and drag again." },
+      { q: "Does the original change?", a: "No, a new PNG is written." },
+    ],
+    relatedTools: ["image-histogram", "crop-image", "add-text-to-image"],
+  },
+  "photo-contact-sheet-generator": {
+    title: "Contact Sheet",
+    desc: "Thumbnails on one PNG.",
+    icon: "🖼️",
+    category: CATEGORIES.image,
+    seoTitle: "Photo Contact Sheet Generator — One Grid PNG from Many Photos",
+    seoDesc: "Drop up to 36 photos, choose the columns, the cell size and the spacing, and get one contact sheet PNG with centre-cropped thumbnails and optional file names.",
+    seoKeywords: ["contact sheet generator", "photo grid", "thumbnail sheet", "proof sheet", "image collage"],
+    description:
+      "A folder of forty photographs is hard to review one by one, and a contact sheet is the old answer: everything on one page, at a size where the composition still reads. " +
+      "Pick the photos, set the columns, the cell size and the spacing, and the page lays out a grid of square cells, cropping each image from the centre so the sheet stays even regardless of aspect ratio. File names can be printed along the bottom of each cell. " +
+      "The output is a PNG at whatever size the grid works out to, shown before download. Everything is drawn on a canvas in the page, so a proof sheet of client work never leaves the machine. ",
+    howToUse: [
+      { heading: "Drop the photos", text: "Up to 36 at a time." },
+      { heading: "Set the grid", text: "Columns, cell size, spacing, margin." },
+      { heading: "Add captions", text: "File names along the bottom." },
+      { heading: "Download the PNG", text: "One sheet, ready to print or send." },
+    ],
+    useCases: [
+      { title: "Client proofs", text: "One sheet to review a shoot." },
+      { title: "Portfolio triage", text: "Choose the keepers quickly." },
+      { title: "Print planning", text: "See the set as a grid." },
+    ],
+    faq: [
+      { q: "Are images cropped?", a: "Yes, centre-cropped to square cells." },
+      { q: "Is the full resolution used?", a: "The thumbnail is drawn from the decoded image at cell size." },
+      { q: "Can I have captions?", a: "Yes, the file name, truncated to fit." },
+      { q: "How large can the output be?", a: "It grows with columns and cell size; very large sheets may exceed canvas limits." },
+    ],
+    relatedTools: ["video-contact-sheet", "image-histogram", "image-resizer"],
+  },
+  "quilt-layout-designer": {
+    title: "Quilt Layout",
+    desc: "Blocks, sashing, finished size.",
+    icon: "🧵",
+    category: CATEGORIES.utility,
+    seoTitle: "Quilt Layout Designer — Block Grid with Sashing, Borders and Fabric Estimate",
+    seoDesc: "Set the block size, the row and column count, the sashing and the border to see the finished quilt size, a to-scale preview and the strip fabric estimate.",
+    seoKeywords: ["quilt layout calculator", "quilt sashing", "finished quilt size", "block grid", "quilting planner"],
+    description:
+      "A quilt is a grid with two numbers that decide everything else: how big each block finishes, and how wide the strips between them are. Change the sashing and the whole size moves. " +
+      "Enter the block size, rows and columns, sashing width and border width. The page draws the layout to scale, alternating block colours so the grid reads, and reports the finished width and height, the block count and the total area of sashing. " +
+      "Fabric estimates are the part most often got wrong on paper: the strip area divided by a 42 inch usable width gives yards, and ten percent on top covers the seams and the straightening cuts. ",
+    howToUse: [
+      { heading: "Set the blocks", text: "Finished size, rows, columns." },
+      { heading: "Set the strips", text: "Sashing and border widths." },
+      { heading: "Check the preview", text: "Alternating colours show the grid." },
+      { heading: "Read the totals", text: "Finished size and fabric." },
+    ],
+    useCases: [
+      { title: "Bed quilts", text: "Fit a standard mattress size." },
+      { title: "Block of the month", text: "See a layout before cutting." },
+      { title: "Fabric buying", text: "Estimate strips before the shop." },
+    ],
+    faq: [
+      { q: "Are seam allowances included?", a: "Sizes are finished sizes; add a quarter inch per seam when cutting." },
+      { q: "Does it price fabric?", a: "No, only the area and yards at 42 inch width." },
+      { q: "Can blocks be rectangular?", a: "Yes, width and height are separate." },
+      { q: "Is the preview to scale?", a: "Yes, relative to the finished size." },
+    ],
+    relatedTools: ["knitting-crochet-chart-maker", "cross-stitch-pattern-maker", "fabric-calculator"],
+  },
+  "scientific-figure-panel-maker": {
+    title: "Figure Panels",
+    desc: "A/B/C grid exported as SVG.",
+    icon: "🔬",
+    category: CATEGORIES.image,
+    seoTitle: "Scientific Figure Panel Maker — Export a Labelled Multi-Panel Grid as SVG",
+    seoDesc: "Lay out two to eight panels in a labelled A, B, C grid at a real millimetre size, preview the arrangement and export an editable SVG for a paper or poster.",
+    seoKeywords: ["figure panel maker", "multi panel figure", "scientific figure layout", "panel labels", "svg figure"],
+    description:
+      "Journal figures are grids of panels with letters in the corner, and the layout is usually rebuilt by hand in a drawing program for every revision. The arithmetic is simple and repetitive. " +
+      "Choose the panel count and column count, the total size in millimetres, and the gap. The page computes even panels, places the labels in reading order at the top left of each, and previews the arrangement at scale. " +
+      "The export is an SVG in millimetres, so it drops into Illustrator, Inkscape or a LaTeX pipeline without resampling. The grey blocks are placeholders: keep the coordinates and swap in the artwork. ",
+    howToUse: [
+      { heading: "Set the count", text: "Two to eight panels, up to four columns." },
+      { heading: "Set the size", text: "Total width and height in millimetres." },
+      { heading: "Tune the gap", text: "Space between panels and labels." },
+      { heading: "Export the SVG", text: "Editable, true millimetre size." },
+    ],
+    useCases: [
+      { title: "Paper figures", text: "Consistent A/B/C panels." },
+      { title: "Posters", text: "Even grids at large sizes." },
+      { title: "Slides", text: "Reuse the same layout for talks." },
+    ],
+    faq: [
+      { q: "Are panels equal?", a: ".Yes, except a final odd panel, which keeps the column width." },
+      { q: "Can labels be moved?", a: ".Edit the SVG; the label sits in the panel's top left." },
+      { q: "Which font is used?", a: ".Helvetica with Arial as the fallback, bold." },
+      { q: "Is it rasterised?", a: ".No, the export is vector SVG." },
+    ],
+    relatedTools: ["image-histogram", "photo-contact-sheet-generator", "plot-digitizer"],
+  },
   // ---- B10 batch 54: ofx to excel, excel to ofx, depth of field, online protractor, image histogram ----
   "ofx-to-excel": {
     title: "OFX to Excel",
