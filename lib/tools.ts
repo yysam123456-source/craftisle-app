@@ -2434,6 +2434,193 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B10 batch 53: radio timecode, payout reconciliation, debt to income, csv to sqlite, exposure triangle, focal length ----
+  "radio-timecode": {
+    title: "Radio Timecode",
+    desc: "Airtime to SMPTE in and out points.",
+    icon: "📡",
+    category: CATEGORIES.time,
+    seoTitle: "Radio Timecode Generator — Airtime to SMPTE In and Out Points",
+    seoDesc: "Enter the start of a broadcast and a rundown of segment lengths to get SMPTE in and out points per segment, the total duration and the closing timecode.",
+    seoKeywords: ["radio timecode", "smpte timecode", "airtime calculator", "broadcast rundown", "in out points"],
+    description:
+      "A rundown is written in minutes and seconds, but the playout system logs SMPTE timecode. Converting each segment by hand invites a one-frame slip that compounds down the hour. " +
+      "Give the start of the broadcast and one duration per line. The page walks the list, converting each duration to frames at the chosen rate, printing the in and out point of every segment and the running total. " +
+      "Frame rates come from a fixed list including the 29.97 and 59.94 drop-frame variants. Drop-frame timecode skips labels rather than frames, which is why the count jumps at the minute mark for those rates only. ",
+    howToUse: [
+      { heading: "Set the start", text: "The airdate start in hours, minutes, seconds." },
+      { heading: "Pick the frame rate", text: "25 for PAL, 29.97 for NTSC." },
+      { heading: "Paste the durations", text: "One segment per line." },
+      { heading: "Read the in and out points", text: "Copy them into the playout log." },
+    ],
+    useCases: [
+      { title: "Radio rundowns", text: "Segment in and out points." },
+      { title: "Podcast editing", text: "Map a script to timecode." },
+      { title: "Playout logs", text: "Reconcile logged timecode with the running order." },
+    ],
+    faq: [
+      { q: "Why does the timecode jump at some minutes?", a: "That is drop-frame numbering at 29.97 or 59.94, not lost frames." },
+      { q: "Can I start at an arbitrary time?", a: "Yes, any valid hours, minutes, seconds." },
+      { q: "Are segments allowed to overlap?", a: "No, each starts where the previous ends." },
+      { q: "Is the total wall-clock accurate?", a: "Yes at integer rates; the drop-frame variants run true to wall clock by design." },
+    ],
+    relatedTools: ["timecode-calculator", "radio-timecode-calculator", "work-hours-calculator"],
+  },
+  "stripe-payout-reconciliation": {
+    title: "Payout Reconciliation",
+    desc: "Match a payout to its transactions.",
+    icon: "🧾",
+    category: CATEGORIES.utility,
+    seoTitle: "Stripe Payout Reconciliation — Match Balance Transactions to a Bank Payout",
+    seoDesc: "Paste a Stripe balance transaction export and the amount that reached the bank to see the gross, fees, net, the delta and whether the payout reconciles.",
+    seoKeywords: ["stripe payout reconciliation", "balance transactions", "payout difference", "fees total", "stripe export"],
+    description:
+      "The bank shows one number and Stripe shows hundreds of transactions. Reconciling means proving that the second adds up to the first, and finding the row that explains a gap of a few cents. " +
+      "Paste the export with amount, fee, net and currency columns, then type the amount that actually landed. The page sums each column, compares the net against the payout and reports the delta, plus the average fee as a percentage of gross. " +
+      "Columns are matched by header name, so a different column order still reads. A short CSV of the parsed rows can be downloaded for the working papers, and rows are capped in the preview while the totals always cover the whole file. ",
+    howToUse: [
+      { heading: "Export the transactions", text: "Stripe Dashboard, payments, export as CSV." },
+      { heading: "Paste it", text: "Headers are read, not positions." },
+      { heading: "Enter the bank amount", text: "The single number on the statement." },
+      { heading: "Read the delta", text: "Zero means the payout reconciles." },
+    ],
+    useCases: [
+      { title: "Monthly close", text: "Prove the payout before booking it." },
+      { title: "Fee checks", text: "Average fee rate per payout." },
+      { title: "Dispute tracing", text: "Refund and chargeback rows." },
+    ],
+    faq: [
+      { q: "Why is there a small difference?", a: "Currency conversion, refunds settled separately, or rows missing from the export." },
+      { q: "Does it need an API key?", a: "No, the CSV is enough." },
+      { q: "Is anything uploaded?", a: "No, everything runs in the page." },
+      { q: "What about multiple currencies?", a: "Each currency is listed; totals mix them, so reconcile one currency at a time." },
+    ],
+    relatedTools: ["invoice-total-calculator", "vat-calculator", "net-worth-calculator"],
+  },
+  "debt-to-income-ratio-calculator": {
+    title: "Debt-to-Income",
+    desc: "Front-end and back-end ratios.",
+    icon: "⚖️",
+    category: CATEGORIES.utility,
+    seoTitle: "Debt-to-Income Ratio Calculator — Front-End and Back-End DTI",
+    seoDesc: "Work out the front-end ratio on housing alone and the back-end ratio on all debt, see the monthly remainder and the payment room left before 36 and 43 percent.",
+    seoKeywords: ["debt to income ratio", "dti calculator", "front end ratio", "back end ratio", "mortgage affordability"],
+    description:
+      "Lenders do not ask whether the payment is comfortable, they ask what share of income it takes. Two ratios answer that question: housing alone, and housing plus every other instalment. " +
+      "Enter the monthly housing cost, the other monthly debt payments and the gross monthly income, including any stable second income. The page returns both ratios, the money left each month, and a plain band that says whether the profile is comfortable, tight or stretched. " +
+      "It also states the payment room that remains before the 36 and 43 percent lines, which is the number to bring to a conversation about a bigger loan. It is arithmetic, not an approval: lenders weight credit history, savings and income stability on top of it. ",
+    howToUse: [
+      { heading: "Enter housing", text: "Rent or the full mortgage payment." },
+      { heading: "Add other debt", text: "Car, cards, student loans." },
+      { heading: "Enter gross income", text: "Before tax, plus stable extras." },
+      { heading: "Read the room", text: "How much monthly payment is left." },
+    ],
+    useCases: [
+      { title: "Mortgage prep", text: "Know the ratio before applying." },
+      { title: "Refinance checks", text: "See whether a bigger payment fits." },
+      { title: "Budget honesty", text: "Housing as a share of income." },
+    ],
+    faq: [
+      { q: "Which ratio do lenders use?", a: "Both; 28 and 36 are common soft limits, 43 is a frequent hard one." },
+      { q: "Is gross or net income used?", a: "Gross, before tax." },
+      { q: "Do utilities count?", a: "No, only debt payments." },
+      { q: "Does rent count?", a: "Yes as housing when assessing a new mortgage." },
+    ],
+    relatedTools: ["loan-comparison-calculator", "monthly-budget-calculator", "loan-amortization-calculator"],
+  },
+  "csv-excel-to-sqlite": {
+    title: "CSV to SQLite",
+    desc: "CSV or Excel paste to a SQL script.",
+    icon: "🗄️",
+    category: CATEGORIES.converter,
+    seoTitle: "CSV to SQLite — Generate a CREATE TABLE and INSERT Script from Spreadsheet Data",
+    seoDesc: "Paste CSV or an Excel selection to get a ready-to-run SQLite script with inferred column types, quoted identifiers, escaped values and NULLs for blanks.",
+    seoKeywords: ["csv to sqlite", "excel to sqlite", "sql insert generator", "create table from csv", "sqlite import"],
+    description:
+      "Loading a spreadsheet into SQLite normally means a tool chain and a guess at column types. For a few thousand rows, a script is easier to inspect, edit and keep in version control. " +
+      "Paste the data with a header row, name the table, and the page emits a transaction-wrapped script: a DROP, a CREATE TABLE with types inferred from the values, and one INSERT per row. Identifiers are quoted, single quotes are doubled and empty cells become NULL. " +
+      "The type inference is deliberately simple — all integers means INTEGER, all decimals means REAL, anything else TEXT — because guessing dates and booleans produces surprises. Run the script with the sqlite3 command line, or open it in any SQLite client. ",
+    howToUse: [
+      { heading: "Paste the data", text: "Tab or comma separated, header on." },
+      { heading: "Name the table", text: "Letters, digits and underscores." },
+      { heading: "Download or copy the script", text: "It is plain SQL." },
+      { heading: "Load it", text: "sqlite3 my.db < data.sql" },
+    ],
+    useCases: [
+      { title: "Small imports", text: "A few thousand rows without ETL." },
+      { title: "Versioned seeds", text: "A script that reviews like code." },
+      { title: "Prototype databases", text: "Get to a schema in a minute." },
+    ],
+    faq: [
+      { q: "Is it a .db file?", a: "No, it is a script that creates the table when run." },
+      { q: "Are dates typed?", a: "No, they stay TEXT so nothing is silently reformatted." },
+      { q: "Can I change the table name later?", a: "Edit the script; it is plain text." },
+      { q: "What about huge files?", a: "The page handles modest exports; very large ones belong in a script or a CLI loader." },
+    ],
+    relatedTools: ["csv-to-sql-insert", "csv-to-json-converter", "sql-formatter"],
+  },
+  "exposure-triangle-practice": {
+    title: "Exposure Triangle",
+    desc: "EV from aperture, shutter and ISO.",
+    icon: "📷",
+    category: CATEGORIES.utility,
+    seoTitle: "Exposure Triangle Practice — EV Calculator with Equivalent Settings",
+    seoDesc: "Pick an aperture, shutter and ISO to see the exposure value at ISO 100 and at your chosen ISO, the kind of light that matches, and equivalent settings.",
+    seoKeywords: ["exposure triangle", "ev calculator", "equivalent exposure", "aperture shutter iso", "exposure value"],
+    description:
+      "The three settings trade against each other: open the aperture a stop and you halve the shutter time for the same brightness, at the cost of depth of field. Practising the arithmetic is how the trade becomes instinct. " +
+      "Choose the settings and the page reports the exposure value twice, once normalised to ISO 100 and once at the ISO you picked, because raising ISO lowers the light level the settings require. A short label says what kind of scene sits at that brightness. " +
+      "It then lists equivalent combinations at the other apertures in the standard series, with the shutter each one needs. Those are the pairs to rehearse: the same exposure, a different picture. ",
+    howToUse: [
+      { heading: "Pick an aperture", text: "Standard third-stop series." },
+      { heading: "Pick a shutter", text: "Down to eight seconds." },
+      { heading: "Pick an ISO", text: "Base to 12800." },
+      { heading: "Compare equivalents", text: "Same EV, different depth and motion." },
+    ],
+    useCases: [
+      { title: "Learning exposure", text: "See the arithmetic immediately." },
+      { title: "Setting up a shot", text: "Start from the scene brightness." },
+      { title: "Teaching", text: "Show why a faster lens helps indoors." },
+    ],
+    faq: [
+      { q: "What is EV 15?", a: "Roughly bright sun on snow; sunny outdoors is about 14 to 15." },
+      { q: "Why does ISO change the EV?", a: "The scene brightness is fixed; the EV shown is what the settings need at that ISO." },
+      { q: "Are the shutter numbers exact?", a: "They are the nominal series; real cameras use slightly rounded values." },
+      { q: "Does it model metering?", a: "No, it is the arithmetic of the triangle." },
+    ],
+    relatedTools: ["depth-of-field-simulator", "focal-length-simulator", "photo-contact-sheet-generator"],
+  },
+  "focal-length-simulator": {
+    title: "Focal Length",
+    desc: "Angle of view and 35mm equivalent.",
+    icon: "🔭",
+    category: CATEGORIES.utility,
+    seoTitle: "Focal Length Simulator — Angle of View and 35 mm Equivalent per Sensor",
+    seoDesc: "Enter a focal length and a sensor size for horizontal, vertical and diagonal angles of view, the crop factor, the 35 mm equivalent and the frame at a distance.",
+    seoKeywords: ["focal length simulator", "angle of view", "crop factor", "35mm equivalent", "field of view calculator"],
+    description:
+      "Fifty millimetres on a full-frame body and fifty on a crop body are not the same picture, and the difference is not a matter of taste: it is geometry, calculable from the sensor dimensions. " +
+      "Choose the sensor and the focal length to get the three angles of view, the crop factor against 36 by 24 and the equivalent focal length. A plain label classifies the view as ultra-wide, wide, standard, medium telephoto or telephoto. " +
+      "Add a subject distance and the page also reports the width and height the frame covers there, which is how you decide whether a group fits from across the room. The maths assumes rectilinear projection, so a fisheye will differ. ",
+    howToUse: [
+      { heading: "Choose the sensor", text: "Full frame, APS-C, MFT, one inch, medium format." },
+      { heading: "Enter the focal length", text: "In millimetres." },
+      { heading: "Add a distance", text: "Optional, for the frame size." },
+      { heading: "Read the classification", text: "Wide, standard or telephoto." },
+    ],
+    useCases: [
+      { title: "Lens buying", text: "Compare a crop-body kit lens to a full-frame prime." },
+      { title: "Framing a room", text: "Will the group fit at four metres." },
+      { title: "Location scouting", text: "Estimate the field of view on site." },
+    ],
+    faq: [
+      { q: "Why does the crop factor use the diagonal?", a: "It normalises different aspect ratios on one number." },
+      { q: "Is the horizontal angle the marketing figure?", a: "Often yes, but vertical and diagonal matter for portraits and interiors." },
+      { q: "Do zoom lenses differ?", a: "Only by the focal length set at the moment." },
+      { q: "Is distortion modelled?", a: "No, only the ideal rectilinear projection." },
+    ],
+    relatedTools: ["depth-of-field-simulator", "exposure-triangle-practice", "photo-contact-sheet-generator"],
+  },
   // ---- B10 batch 52: lunar calendar, online clock, online alarm, weekly schedule, habit tracker, shift roster ----
   "chinese-lunar-calendar-converter": {
     title: "Lunar Date Converter",

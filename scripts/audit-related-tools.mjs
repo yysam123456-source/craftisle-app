@@ -191,9 +191,10 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 546 → 551。B10 批次 50：贷款对比、提前还清、退休测算、月度预算、净资产。
 // 2026-12-23: 551 → 557。B10 批次 51：群账结清、债务顺序、股票收益、租金收益、会议时段、可打印月历。
 // 2026-12-23: 557 → 563。B10 批次 52：农历换算、在线时钟、在线闹钟、可打印周计划、习惯打卡、轮班表。
+// 2026-12-23: 563 → 569。B10 批次 53：电台时间码、结账对账、负债收入比、CSV 转 SQLite、曝光三角、焦距视角。
 // 2026-12-23: 497 → 501。B9 批次 38：OpenAPI 查看、规格差异、转 TypeScript、代码截图。
 // 2026-12-23: 493 → 497。B9 批次 37：Dockerfile 审查、docker run 转 compose、卡诺图化简、Modbus RTU 解码。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 563);
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 569);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

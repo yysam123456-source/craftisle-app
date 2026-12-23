@@ -414,6 +414,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B10 batch 53: radio timecode, payout reconciliation, debt to income, csv to sqlite, exposure triangle, focal length ----
+  "radio-timecode": () => import("@/components/tools/RadioTimecodeTool"),
+  "stripe-payout-reconciliation": () => import("@/components/tools/StripePayoutReconciliationTool"),
+  "debt-to-income-ratio-calculator": () => import("@/components/tools/DebtToIncomeCalculatorTool"),
+  "csv-excel-to-sqlite": () => import("@/components/tools/CsvToSqliteTool"),
+  "exposure-triangle-practice": () => import("@/components/tools/ExposureTriangleTool"),
+  "focal-length-simulator": () => import("@/components/tools/FocalLengthTool"),
   // ---- B10 batch 52: lunar calendar, online clock, online alarm, weekly schedule, habit tracker, shift roster ----
   "chinese-lunar-calendar-converter": () => import("@/components/tools/ChineseLunarCalendarTool"),
   "online-clock": () => import("@/components/tools/OnlineClockTool"),
