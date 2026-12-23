@@ -414,6 +414,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B3 batch 58: image to excel, lut preview, textgrid editor ----
+  "image-to-excel-converter": () => import("@/components/tools/ImageToExcelConverterTool"),
+  "lut-preview": () => import("@/components/tools/LutPreviewTool"),
+  "textgrid-editor": () => import("@/components/tools/TextgridEditorTool"),
   // ---- B8 batch 57: room modes, bip39 mnemonic, bin cue to iso, mdf to iso, tldr ----
   "room-mode-calculator": () => import("@/components/tools/RoomModeCalculatorTool"),
   "bip39-mnemonic-generator": () => import("@/components/tools/Bip39MnemonicGeneratorTool"),

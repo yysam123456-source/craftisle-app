@@ -2434,6 +2434,100 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B3 batch 58: image to excel, lut preview, textgrid editor ----
+  "image-to-excel-converter": {
+    title: "Image to Excel",
+    desc: "Photo as filled cells.",
+    icon: "🧮",
+    category: CATEGORIES.converter,
+    seoTitle: "Image to Excel Converter — Turn a Picture into a Grid of Filled Spreadsheet Cells",
+    seoDesc: "Convert an image into an .xlsx where every cell is a solid colour: set the columns, snap the palette, preview the grid and download an editable workbook.",
+    seoKeywords: ["image to excel", "picture to spreadsheet", "pixel grid xlsx", "mosaic planner", "crochet grid"],
+    description:
+      "A pixel grid is a spreadsheet with colours in the cells, and for pixel art, mosaic planning, crochet charts and simple floor plans the spreadsheet is the right editor. Getting the picture into one is the tedious part. " +
+      "Drop an image, choose the number of columns, and each cell becomes the average colour of the pixels it covers. Transparent areas stay empty. Snapping the colours to four, six or eight levels per channel collapses thousands of near-identical shades into a handful of fill styles, which keeps the workbook small. " +
+      "The download is a real .xlsx: filled cells, narrow columns so the grid looks square, and no text. Excel, Numbers and LibreOffice all open it, and you can recolour cells or print the grid as a chart. ",
+    howToUse: [
+      { heading: "Drop the image", text: "Photos, logos, pixel art." },
+      { heading: "Set the columns", text: "200 is the practical ceiling." },
+      { heading: "Snap the colours", text: "Fewer levels, fewer styles." },
+      { heading: "Download the .xlsx", text: "Then recolour or print." },
+    ],
+    useCases: [
+      { title: "Pixel art planning", text: "Block out a sprite in cells." },
+      { title: "Mosaic and tile layouts", text: "Count tiles per colour." },
+      { title: "Crochet colourwork", text: "One cell per stitch." },
+    ],
+    faq: [
+      { q: "Why does snapping help?", a: "Each distinct colour becomes a separate fill style; snapping reduces that count dramatically." },
+      { q: "Is text included?", a: "No, cells are fills only." },
+      { q: "How many columns?", a: "Up to 200 before Excel gets sluggish." },
+      { q: "Is anything uploaded?", a: "No, the workbook is built in the tab." },
+    ],
+    relatedTools: ["cross-stitch-pattern-maker", "image-to-pixel", "compare-excel-workbooks"],
+  },
+  "lut-preview": {
+    title: "LUT Preview",
+    desc: "Grade an image with a .cube.",
+    icon: "🎛️",
+    category: CATEGORIES.image,
+    seoTitle: "LUT Preview — Apply a .cube LUT to a Test Chart or Your Own Photo",
+    seoDesc: "Load a 3D .cube LUT and see it applied with trilinear interpolation: a strength slider, before and after split, the built-in test chart and a PNG export.",
+    seoKeywords: ["lut preview", "cube lut", "color grading preview", "3d lut viewer", "look preview"],
+    description:
+      "A .cube file is a lattice of colour samples, and what a look does to a mid-grey or a skin tone is the question that decides whether it is usable. Reading the numbers tells you nothing; seeing it on a chart tells you everything. " +
+      "Drop a .cube and the page grades a built-in chart: eleven grey steps, the saturated primaries and secondaries, and a row of skin tones. Add your own image and it grades that instead, scaled to 1280 pixels wide so the per-pixel loop stays quick. " +
+      "Sampling is trilinear between the eight surrounding lattice nodes, the same method the reference implementations use. The strength slider mixes back towards the original, and the split view puts the untouched left half next to the graded right half. ",
+    howToUse: [
+      { heading: "Drop a .cube", text: "Or a .cube plus an image." },
+      { heading: "Read the chart", text: "Grey ramp, primaries, skin." },
+      { heading: "Dial the strength", text: "Mix back towards neutral." },
+      { heading: "Export the PNG", text: "Keep it for a look book." },
+    ],
+    useCases: [
+      { title: "Shopping a look", text: "Judge a LUT before buying." },
+      { title: "Camera matching", text: "See a conversion on skin." },
+      { title: "Teaching grading", text: "Show what a LUT does." },
+    ],
+    faq: [
+      { q: "What interpolation is used?", a: "Trilinear between the eight surrounding nodes." },
+      { q: "Do 1D LUTs work?", a: "No; the page says so rather than guessing." },
+      { q: "Is the original modified?", a: "No, the PNG is a new file." },
+      { q: "Why scale large images?", a: "The pixel loop is JavaScript; 1280 px keeps the preview interactive." },
+    ],
+    relatedTools: ["image-color-adjust", "image-color-replacer", "image-histogram"],
+  },
+  "textgrid-editor": {
+    title: "TextGrid Editor",
+    desc: "Praat labels, edited.",
+    icon: "🗣️",
+    category: CATEGORIES.text,
+    seoTitle: "TextGrid Editor — Read, Edit and Rewrite Praat Annotation Files",
+    seoDesc: "Open a Praat .TextGrid, edit interval labels and boundaries, split or merge intervals, fill gaps, then download the file back or export the labels as CSV.",
+    seoKeywords: ["textgrid editor", "praat annotation", "interval tier", "phonetic labelling", "textgrid to csv"],
+    description:
+      "Praat's long-text TextGrid is the standard annotation format in phonetics: tiers of intervals, each with a start, an end and a label. Fixing a mistyped label or a boundary that is twenty milliseconds off usually means opening Praat and finding the file. " +
+      "Drop a .TextGrid and the tiers appear as tabs, with every interval's start, end and label editable in place. Split puts a boundary at the midpoint, merge joins an interval with the next one, and fill gaps adds empty intervals wherever time is unaccounted for. " +
+      "The download writes the long-text format back out with Praat's own indentation and quote escaping, so it reopens without complaint. The CSV export gives one row per interval for a spreadsheet or a stats script. ",
+    howToUse: [
+      { heading: "Drop the .TextGrid", text: "Short or long text format." },
+      { heading: "Pick a tier", text: "Interval and point tiers both open." },
+      { heading: "Edit labels or times", text: "Changes stay in the page." },
+      { heading: "Download the file", text: "Or export a CSV table." },
+    ],
+    useCases: [
+      { title: "Fixing typos", text: "Correct labels without Praat." },
+      { title: "Bulk review", text: "Read a whole annotation as a table." },
+      { title: "Hand-off", text: "Send a CSV to a collaborator." },
+    ],
+    faq: [
+      { q: "Does it handle point tiers?", a: "Yes, they are listed read-only alongside interval tiers." },
+      { q: "Will Praat accept the output?", a: "Yes, the writer follows the long-text format and escapes quotes." },
+      { q: "Can boundaries overlap?", a: "It will not stop you; run Fill gaps afterwards and check the result." },
+      { q: "Is the audio needed?", a: "No, labels are text." },
+    ],
+    relatedTools: ["bilingual-subtitle-merger", "ass-subtitle-preview", "diff"],
+  },
   // ---- B8 batch 57: room modes, bip39 mnemonic, bin cue to iso, mdf to iso, tldr ----
   "room-mode-calculator": {
     title: "Room Modes",
