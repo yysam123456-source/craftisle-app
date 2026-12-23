@@ -2434,6 +2434,131 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B3 batch 56: cross stitch, fuse beads, knit chart, plot digitizer ----
+  "cross-stitch-pattern-maker": {
+    title: "Cross-Stitch Chart",
+    desc: "Photo to counted chart.",
+    icon: "✂️",
+    category: CATEGORIES.image,
+    seoTitle: "Cross-Stitch Pattern Maker — Turn a Photo into a Counted Chart with a Floss Key",
+    seoDesc: "Drop a photo, set the stitch width and colour count, and get a counted cross-stitch chart with a symbol on every square, plus a floss key and stitch counts.",
+    seoKeywords: ["cross stitch pattern maker", "photo to cross stitch", "counted chart", "floss calculator", "stitch chart generator"],
+    description:
+      "Converting a picture into a cross-stitch chart means deciding how many stitches wide it is, which of those stitches map to a colour you can actually buy, and how much floss that adds up to. The arithmetic is easy and the bookkeeping is not. " +
+      "Drop a photo and set the chart width in stitches. The image is averaged down into a grid and each cell is snapped to the nearest floss colour; the palette is then trimmed to the N most-used colours and the whole grid is re-quantised against that short list, so no stitch ends up on a colour you decided to drop. " +
+      "The export is a chart PNG plus a key CSV that lists every colour with its symbol, stitch count and share, and the floss estimate for the heaviest colour. Squares carry their symbol, so the chart still works printed in black and white. ",
+    howToUse: [
+      { heading: "Drop the photo", text: "Any common image format." },
+      { heading: "Set the stitch width", text: "40 to 100 stitches covers most motifs." },
+      { heading: "Trim the palette", text: "Keep 8 to 14 colours for a sewable chart." },
+      { heading: "Export chart and key", text: "PNG for sewing, CSV for shopping." },
+    ],
+    useCases: [
+      { title: "Portrait keepsakes", text: "Turn a family photo into a hoop." },
+      { title: "Pet and house motifs", text: "Small charts with few colours." },
+      { title: "Stash planning", text: "Know the floss before you start." },
+    ],
+    faq: [
+      { q: "How is the floss estimated?", a: "Four passes of the stitch length per strand, plus 15%, at 14 count and two strands." },
+      { q: "Why do symbols matter?", a: "They keep the chart readable when colours print as similar greys." },
+      { q: "Can I use fewer colours?", a: "Yes, the palette is trimmed and re-quantised." },
+      { q: "Is a preview enough to sew from?", a: "The PNG is the chart; print it at 100% and check the grid lines." },
+    ],
+    relatedTools: ["fuse-bead-pattern-maker", "knitting-crochet-chart-maker", "quilt-layout-designer"],
+  },
+  "fuse-bead-pattern-maker": {
+    title: "Fuse-Bead Pattern",
+    desc: "Photo to peg grid.",
+    icon: "🔵",
+    category: CATEGORIES.image,
+    seoTitle: "Fuse Bead Pattern Maker — Photo to a Peg-by-Peg Bead Chart and Bead Count",
+    seoDesc: "Convert a photo into a fuse-bead pattern: one bead per peg, pegboard boundaries marked, and a bead count per colour plus the finished size in centimetres.",
+    seoKeywords: ["fuse bead pattern", "perler bead generator", "hama bead pattern", "pixel art beads", "bead count calculator"],
+    description:
+      "Fuse-bead art is pixel art with a hardware constraint: beads sit on a fixed grid, a square pegboard holds 29 pegs, and a colour you cannot buy is a colour you cannot use. " +
+      "Drop a photo and choose how many beads wide the piece should be. The image is averaged into a grid and snapped to a small bead-friendly palette, then the page draws each bead as a circle on its peg, with a dashed line every 29 pegs where one standard pegboard ends. " +
+      "You also get the total bead count, the count per colour with the number of 1,000-bead bags to buy, and the finished size at 5 mm midi, 2.6 mm mini or 10 mm maxi pitch. ",
+    howToUse: [
+      { heading: "Drop the photo", text: "Simple shapes and strong contrast work best." },
+      { heading: "Set the bead width", text: "30 to 60 beads is a typical project." },
+      { heading: "Pick the bead size", text: "Midi, mini or maxi pitch." },
+      { heading: "Check counts and size", text: "Buy beads before you start placing." },
+    ],
+    useCases: [
+      { title: "Coasters and keyrings", text: "Small motifs, few colours." },
+      { title: "Wall art panels", text: "Plan across several pegboards." },
+      { title: "Class projects", text: "Count beads for a whole group." },
+    ],
+    faq: [
+      { q: "Why 29 pegs?", a: "That is the size of a standard square pegboard; the dashed lines mark each board." },
+      { q: "Does ironing change the size?", a: "Slightly; beads fuse and the piece shrinks a little." },
+      { q: "How many beads do I need?", a: "The table gives an exact count, with bags rounded up." },
+      { q: "Can I mix bead sizes?", a: "Pick one pitch per project; the size shown follows the selection." },
+    ],
+    relatedTools: ["cross-stitch-pattern-maker", "pixelate-image", "knitting-crochet-chart-maker"],
+  },
+  "knitting-crochet-chart-maker": {
+    title: "Knit Chart",
+    desc: "Colourwork chart, row counts.",
+    icon: "🧶",
+    category: CATEGORIES.image,
+    seoTitle: "Knitting Chart Maker — Photo to a Colourwork Chart with Row Stitch Counts",
+    seoDesc: "Turn a motif into a colourwork chart: one square per stitch, rows numbered from the cast-on edge, stitch counts for every row and finished size from your gauge.",
+    seoKeywords: ["knitting chart maker", "colorwork chart", "fair isle chart", "stitch chart generator", "knitting gauge calculator"],
+    description:
+      "Colourwork charts are read bottom-up, right to left, two rows at a time, and a chart that numbers its rows top-down invites mistakes in the very first repeat. " +
+      "Drop a motif, choose the stitches across and a small colour count. The grid is drawn with rows numbered from the cast-on edge upward, alternate rows shaded in the gutter so the eye keeps its place, and an optional knit-stitch V on each square for colour printing. " +
+      "Below the chart you get the stitch count for every row and the finished size from your gauge: stitches per 10 cm and rows per 10 cm turn the grid into centimetres before you cast on rather than after. ",
+    howToUse: [
+      { heading: "Drop the motif", text: "Keep it high-contrast for colourwork." },
+      { heading: "Set stitches across", text: "Match the panel width you want." },
+      { heading: "Enter your gauge", text: "Stitches and rows per 10 cm." },
+      { heading: "Export the chart", text: "Print it and knit from the bottom up." },
+    ],
+    useCases: [
+      { title: "Sweater yokes", text: "Plan a repeating motif." },
+      { title: "Mittens and hats", text: "Small charts with three colours." },
+      { title: "Blanket squares", text: "Same motif across panels." },
+    ],
+    faq: [
+      { q: "Why are rows numbered from the bottom?", a: "Knitting is worked from the cast-on edge upward." },
+      { q: "Does the gauge change the chart?", a: "No, only the finished size in centimetres." },
+      { q: "Can I use this for crochet?", a: "Yes, one square per stitch, read right to left each round." },
+      { q: "How many colours should I use?", a: "Two to four keeps floats manageable." },
+    ],
+    relatedTools: ["cross-stitch-pattern-maker", "fuse-bead-pattern-maker", "quilt-layout-designer"],
+  },
+  "plot-digitizer": {
+    title: "Plot Digitizer",
+    desc: "Chart image to CSV numbers.",
+    icon: "📈",
+    category: CATEGORIES.utility,
+    seoTitle: "Plot Digitizer — Read Numbers Off a Chart Image and Export Them as CSV",
+    seoDesc: "Drop a scanned plot, click four axis reference points, then click along the curve to recover the data as a table and CSV, with an optional least-squares fit.",
+    seoKeywords: ["plot digitizer", "chart to csv", "graph reader", "extract data from image", "digitize graph"],
+    description:
+      "Old papers and reports hold data that only exists as ink: a curve on a scanned page, with axis numbers you can read but cannot copy. Rekeying values from the picture is slow and easy to get wrong. " +
+      "Drop the image, enter the value at each end of each axis, then click the four reference points — left and right end of x, bottom and top of y. That calibration maps pixels to numbers; every later click becomes a reading, and a misclick can be undone. " +
+      "The table updates as you click, and the CSV includes the least-squares slope, intercept and R squared for the points you collected. Everything runs on the canvas in the page, so an unpublished figure stays on your machine. ",
+    howToUse: [
+      { heading: "Drop the chart image", text: "Screenshots work as well as scans." },
+      { heading: "Enter the axis values", text: "The numbers at each end of each axis." },
+      { heading: "Click the four references", text: "Left, right, bottom, top." },
+      { heading: "Click along the curve", text: "Then export the CSV." },
+    ],
+    useCases: [
+      { title: "Literature data", text: "Recover points from a scanned figure." },
+      { title: "Report charts", text: "Get numbers out of a screenshot." },
+      { title: "Teaching", text: "Show how a fit is derived." },
+    ],
+    faq: [
+      { q: "Why four clicks?", a: "Two per axis define the linear mapping from pixels to values." },
+      { q: "Can I digitise several curves?", a: "Do one series, export, then reset and repeat." },
+      { q: "Is a fit included?", a: "Yes, slope, intercept and R squared in the CSV footer." },
+      { q: "What about log axes?", a: "Enter the values as plotted; the mapping is linear between them, so digitise one decade at a time." },
+    ],
+    relatedTools: ["image-histogram", "photo-contact-sheet-generator", "scientific-figure-panel-maker"],
+  },
   // ---- B10 batch 55: screenshot redactor, contact sheet, quilt layout, figure panels ----
   "screenshot-redactor": {
     title: "Screenshot Redactor",

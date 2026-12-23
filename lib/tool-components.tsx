@@ -414,6 +414,11 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "openapi-diff": () => import("@/components/tools/OpenapiDiffTool"),
   "openapi-to-typescript-converter": () => import("@/components/tools/OpenapiToTypescriptTool"),
   "code-screenshot-generator": () => import("@/components/tools/CodeScreenshotTool"),
+  // ---- B3 batch 56: cross stitch, fuse beads, knit chart, plot digitizer ----
+  "cross-stitch-pattern-maker": () => import("@/components/tools/CrossStitchPatternMakerTool"),
+  "fuse-bead-pattern-maker": () => import("@/components/tools/FuseBeadPatternMakerTool"),
+  "knitting-crochet-chart-maker": () => import("@/components/tools/KnittingCrochetChartMakerTool"),
+  "plot-digitizer": () => import("@/components/tools/PlotDigitizerTool"),
   // ---- B10 batch 55: screenshot redactor, contact sheet, quilt layout, figure panels ----
   "screenshot-redactor": () => import("@/components/tools/ScreenshotRedactorTool"),
   "photo-contact-sheet-generator": () => import("@/components/tools/PhotoContactSheetTool"),
