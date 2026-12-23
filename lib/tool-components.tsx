@@ -410,6 +410,13 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "mime-type-lookup": () => import("@/components/tools/MimeTypeLookupTool"),
   "port-number-lookup": () => import("@/components/tools/PortNumberLookupTool"),
   "unicode-punycode-converter": () => import("@/components/tools/UnicodePunycodeTool"),
+  // ---- B8 batch 31: codec matrix, teleprompter, additive synth, AIFF, contact sheet, denoise ----
+  "browser-media-codec-test": () => import("@/components/tools/MediaCodecTestTool"),
+  "online-teleprompter": () => import("@/components/tools/TeleprompterTool"),
+  "fourier-waveform-synthesizer": () => import("@/components/tools/FourierWaveformSynthesizerTool"),
+  "lossless-audio-converter": () => import("@/components/tools/LosslessAudioConverterTool"),
+  "video-contact-sheet": () => import("@/components/tools/VideoContactSheetTool"),
+  "audio-noise-reduction": () => import("@/components/tools/AudioNoiseReductionTool"),
   // ---- B8 batch 30: EDL, RT60, bilingual subs, cue split, chapters, BPM ----
   "edit-list-to-csv": () => import("@/components/tools/EdlToCsvTool"),
   "reverberation-time-calculator": () => import("@/components/tools/ReverberationTimeCalculatorTool"),

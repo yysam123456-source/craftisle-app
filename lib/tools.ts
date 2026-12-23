@@ -2434,6 +2434,195 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["microphone-test", "audio-spectrum-analyzer", "audio-studio"],
   },
 
+  // ---- B8 batch 31: codec matrix, teleprompter, additive synth, AIFF, contact sheet, denoise ----
+  "browser-media-codec-test": {
+    title: "Browser Codec Test",
+    desc: "See which codecs this browser really plays.",
+    icon: "🎞️",
+    category: CATEGORIES.dev,
+    seoTitle: "Browser Codec Test — Which Video and Audio Formats Play Here",
+    seoDesc: "Check which video and audio codecs this browser can play, which recording formats MediaRecorder supports, and whether Web Audio runs. Tested locally, no upload.",
+    seoKeywords: ["browser codec support", "canplaytype test", "mediarecorder support", "html5 video formats", "audio codec check"],
+    description:
+      "canPlayType is the only honest answer a browser gives before you hand it a file, and it comes in three values: probably, maybe and an empty string. This page asks it for the formats that matter — H.264, H.265, VP9, AV1, MP3, AAC, Opus, FLAC — and shows the raw verdict instead of rounding every maybe up to a tick." +
+      "The second table asks MediaRecorder, which is a different question: decoding a format and encoding it are separate capabilities, and the gap is where most recording bugs come from. Chrome and Firefox record WebM/Opus, Safari records MP4/AAC, and no browser encodes MP3 at all, which is why every audio tool here exports WAV." +
+      "The last block lists the runtime APIs that decide what a tool can promise in this tab: Web Audio for processing, WebAssembly for heavier decoders, SharedArrayBuffer for worker threads. Together they explain why a file that plays fine still fails to convert.",
+    howToUse: [
+      { heading: "Open the page", text: "Three tables fill in on load." },
+      { heading: "Read the verdict", text: "Probably means the browser will try." },
+      { heading: "Check recording", text: "Encoding support is a separate list." },
+      { heading: "Compare browsers", text: "Run it on the machine you actually edit on." },
+    ],
+    useCases: [
+      { title: "Debug a support ticket", text: "A user says the video will not play." },
+      { title: "Pick an export format", text: "Choose a codec the client can open." },
+      { title: "Before a screen recording", text: "Confirm the encoder exists." },
+    ],
+    faq: [
+      { q: "Why does it say maybe?", a: "Maybe means the browser found a matching codec label but cannot promise the specific profile or hardware path." },
+      { q: "Why is MKV listed as unsupported?", a: "The container is the problem, not the codec inside it; browsers do not parse Matroska." },
+      { q: "Does a green tick mean the file will play?", a: "It means the browser claims support. A corrupt file or an unusual profile can still fail." },
+      { q: "Can I record MP3 here?", a: "No browser encodes MP3. Record to WAV instead and compress afterwards if you need smaller files." },
+      { q: "Is anything sent to a server?", a: "No. Every check is a synchronous question to the local media engine." },
+    ],
+    relatedTools: ["video-studio", "audio-studio", "video-compress"],
+  },
+  "online-teleprompter": {
+    title: "Online Teleprompter",
+    desc: "Scroll a script at reading speed.",
+    icon: "🗣️",
+    category: CATEGORIES.utility,
+    seoTitle: "Online Teleprompter — Scroll Your Script in the Browser",
+    seoDesc: "Scroll your script at your own pace with adjustable font size, speed and mirror mode. Space starts and stops. Runs in your browser, no account, no upload.",
+    seoKeywords: ["online teleprompter", "free teleprompter", "scroll script", "mirror teleprompter", "video script reader"],
+    description:
+      "A teleprompter is a solved problem that most sites still charge for. This one is a scroll container with a requestAnimationFrame loop: you set the font size, the pixels per second, and whether the text should be mirrored for a beam-splitter rig, and it scrolls." +
+      "Movement is driven by elapsed time rather than by a fixed step per frame, so a slow tab does not make the script crawl and a fast one does not make it sprint. The padding at the bottom lets the final line reach the reading position at the top instead of stopping short." +
+      "The script never leaves the page. There is no account, no session, and no analytics on the text box, which matters when the thing you are reading is an unreleased announcement.",
+    howToUse: [
+      { heading: "Paste the script", text: "Keep line breaks where you want pauses." },
+      { heading: "Set size and speed", text: "44px at 60px/s suits a laptop at arm's length." },
+      { heading: "Mirror if needed", text: "For glass rigs, not for plain screens." },
+      { heading: "Press space", text: "Starts and pauses without leaving the page." },
+    ],
+    useCases: [
+      { title: "Record a video", text: "Read to camera without memorising lines." },
+      { title: "Rehearse a talk", text: "See how long a section really takes." },
+      { title: "Read a long quote", text: "Keep your eyes up instead of on paper." },
+    ],
+    faq: [
+      { q: "Does it work fullscreen?", a: "Yes, press the browser's fullscreen key first; the scroll area scales with the window." },
+      { q: "How fast should it scroll?", a: "Roughly 12 characters per second of speech, which is about 60px/s at 44px font." },
+      { q: "Can I use a remote?", a: "Any device that sends a space key works, including presentation clickers." },
+      { q: "Is my script uploaded?", a: "No, it stays in the textarea in this tab." },
+    ],
+    relatedTools: ["audio-recorder", "microphone-test", "video-studio"],
+  },
+  "fourier-waveform-synthesizer": {
+    title: "Fourier Waveform Synthesizer",
+    desc: "Build a wave from its harmonics.",
+    icon: "〰️",
+    category: CATEGORIES.generator,
+    seoTitle: "Fourier Waveform Synthesizer — Build Waves from Harmonics",
+    seoDesc: "Build saw, square, triangle or organ waveforms by setting each harmonic, preview the shape, then render a 44.1 kHz WAV on your device. No upload, no account.",
+    seoKeywords: ["fourier synthesis", "harmonic synthesizer", "build waveform", "sawtooth from sine", "additive synthesis online"],
+    description:
+      "Every periodic waveform is a sum of sines, and this page lets you build one that way: start from a preset, then edit the amplitude of the first through sixteenth harmonic and watch the shape change as you type." +
+      "The presets are the textbook series — sawtooth falls off as 1/n, square keeps only odd harmonics, triangle alternates sign and falls off as 1/n squared. Organ adds drawbar-style partials that are not integer multiples of the fundamental in a real instrument, but here they are, which keeps the result strictly periodic." +
+      "Harmonics above Nyquist are dropped rather than aliased, so a high fundamental thins the wave instead of folding it back into an audible whistle. Output is 44.1 kHz 16-bit mono WAV, rendered in the page.",
+    howToUse: [
+      { heading: "Pick a preset", text: "Saw, square, triangle, sine or organ." },
+      { heading: "Set the fundamental", text: "220 Hz is A3, 440 Hz is A4." },
+      { heading: "Edit harmonics", text: "Zero a partial to hear what it contributed." },
+      { heading: "Export the WAV", text: "Written in the browser, nothing uploaded." },
+    ],
+    useCases: [
+      { title: "Teach Fourier series", text: "Show the shape converge as terms are added." },
+      { title: "Test a filter", text: "Feed a known spectrum into a plugin." },
+      { title: "Make a synth patch", text: "Capture a raw oscillator for sampling." },
+    ],
+    faq: [
+      { q: "Why does the sawtooth look wobbly?", a: "Sixteen harmonics is not enough for the corner; add terms and the ripple shrinks." },
+      { q: "Why did the sound get quieter at 5 kHz?", a: "Harmonics above 22.05 kHz are skipped to avoid aliasing." },
+      { q: "Is this the same as FM synthesis?", a: "No, this is additive: sines summed in the frequency domain." },
+      { q: "Can I export 24-bit?", a: "Use the lossless converter on the resulting WAV." },
+    ],
+    relatedTools: ["audio-test-signal-generator", "audio-spectrum-analyzer", "white-noise-generator"],
+  },
+  "lossless-audio-converter": {
+    title: "Lossless Audio Converter",
+    desc: "Decode anything, write WAV or AIFF.",
+    icon: "💽",
+    category: CATEGORIES.converter,
+    seoTitle: "Lossless Audio Converter — MP3 to WAV or AIFF in Browser",
+    seoDesc: "Convert MP3, M4A, OGG or FLAC into an uncompressed WAV or AIFF at 16 or 24 bit, decoded on your device. Files are never uploaded and nothing is stored.",
+    seoKeywords: ["mp3 to wav", "m4a to wav", "wav to aiff", "24 bit wav converter", "lossless audio converter"],
+    description:
+      "An editor that refuses a WebM, a sampler that wants AIFF, a client who asks for 24-bit — those are the usual reasons to re-wrap audio, and none of them need a server. The file is decoded with the browser's own decoder, then written back out as uncompressed PCM." +
+      "Two container choices, two depths. WAV is the universal exchange format; AIFF is the same PCM in big-endian with a different header, and it is still the default in Pro Tools sessions. 24-bit keeps headroom for further processing, 16-bit is what a CD master wants." +
+      "The honest caveat is printed on the page: converting an MP3 does not restore what the encoder threw away. What it does give you is a file that will not be degraded again by the next lossy step, and one that every tool can open.",
+    howToUse: [
+      { heading: "Drop the file", text: "Anything the browser can decode." },
+      { heading: "Choose the format", text: "WAV or AIFF, 16 or 24 bit." },
+      { heading: "Convert", text: "Decoding and writing happen locally." },
+      { heading: "Download", text: "Samplerate is preserved as-is." },
+    ],
+    useCases: [
+      { title: "Deliver to a client", text: "Hand over WAV instead of WebM." },
+      { title: "Prep for Pro Tools", text: "AIFF 24-bit imports without conversion." },
+      { title: "Archive a voice memo", text: "One lossless copy, no re-encode." },
+    ],
+    faq: [
+      { q: "Does this improve quality?", a: "No. It prevents further loss; information already discarded by a lossy codec stays gone." },
+      { q: "Why is the output so large?", a: "Uncompressed stereo 44.1 kHz 24-bit is about 15 MB per minute." },
+      { q: "Can I change the sample rate?", a: "Not here: resampling is a different operation and would need a proper filter." },
+      { q: "Is there a file size limit?", a: "Only memory. The page warns above 150 MB before decoding." },
+    ],
+    relatedTools: ["audio-studio", "stereo-to-mono", "browser-media-codec-test"],
+  },
+  "video-contact-sheet": {
+    title: "Video Contact Sheet",
+    desc: "One PNG of frames with timecodes.",
+    icon: "🖼️",
+    category: CATEGORIES.converter,
+    seoTitle: "Video Contact Sheet — Frame Grid PNG with Timecodes",
+    seoDesc: "Pull frames from a video and export one PNG grid with timecodes — handy as a storyboard, client preview or thumbnail sheet. Frame grabs stay in your browser.",
+    seoKeywords: ["video contact sheet", "video thumbnail grid", "frame grab png", "video storyboard", "video preview sheet"],
+    description:
+      "A contact sheet answers a question a scrub bar cannot: what is in this file, and where. The video is seeked at evenly spaced points, each frame is drawn into a canvas tile, and the timecode is printed underneath." +
+      "The grid is configurable — frame count, tiles per row, tile width — and the layout keeps the source aspect ratio, so a vertical phone clip does not get letterboxed into a wide tile. The PNG is assembled at full tile resolution rather than screenshotting the preview." +
+      "Seeking is the slow part, so the page reports progress and stops at sixty frames. Nothing is uploaded: the video element reads the local blob, and the canvas is exported in the same tab.",
+    howToUse: [
+      { heading: "Drop a video", text: "MP4, WebM or MOV the browser can decode." },
+      { heading: "Set the grid", text: "12 frames in 4 columns is a good default." },
+      { heading: "Generate", text: "Each frame is seeked and drawn locally." },
+      { heading: "Save the PNG", text: "Full resolution, timecodes burned in." },
+    ],
+    useCases: [
+      { title: "Client preview", text: "One image that shows the whole cut." },
+      { title: "Pick a thumbnail", text: "Find the frame worth using." },
+      { title: "Audit a delivery", text: "Confirm the file has the right content." },
+    ],
+    faq: [
+      { q: "Why do some frames look identical?", a: "A static shot sampled twice; lower the frame count or trim the range." },
+      { q: "Why is it slow on long files?", a: "Every frame needs a seek; sixty seeks on a two-hour file takes a while." },
+      { q: "Can I get JPG instead?", a: "Convert the PNG afterwards; PNG avoids a second generation of compression." },
+      { q: "Does it work with HDR?", a: "Frames are drawn through the video element, so tone mapping follows the browser." },
+    ],
+    relatedTools: ["video-studio", "video-compress", "image-convert"],
+  },
+  "audio-noise-reduction": {
+    title: "Audio Noise Reduction",
+    desc: "Spectral gate for hiss and hum.",
+    icon: "🔇",
+    category: CATEGORIES.utility,
+    seoTitle: "Audio Noise Reduction — Remove Hiss and Hum in Browser",
+    seoDesc: "Cut hiss, fan and aircon noise with a spectral gate: per-bin noise floor, adjustable threshold and reduction depth. Processed locally, exported as WAV.",
+    seoKeywords: ["noise reduction online", "remove background noise", "denoise audio", "spectral gate", "hiss removal"],
+    description:
+      "The failure mode of free denoisers is the metallic warble left behind when a gate switches on and off between frames. This one estimates a noise floor per frequency bin from the quietest parts of the file, then attenuates with a soft knee instead of a hard switch." +
+      "Two controls matter. The threshold is how far above the floor a bin must sit to pass untouched — six to ten decibels is the usual range. The reduction depth is how far noise bins are pushed down; past about minus twenty-four decibels the artefacts become more audible than the noise was." +
+      "The floor estimate is a median over sampled frames, so a file that is loud throughout gives a pessimistic floor. Trimming the worst section first, or recording five seconds of room tone, produces a cleaner result than any setting here.",
+    howToUse: [
+      { heading: "Load the file", text: "WAV, MP3, M4A, OGG or FLAC." },
+      { heading: "Read the floor", text: "The page prints the estimated noise floor." },
+      { heading: "Set threshold", text: "Start at 6 dB above the floor." },
+      { heading: "Compare and export", text: "Listen back, then download WAV." },
+    ],
+    useCases: [
+      { title: "Podcast cleanup", text: "Remove room hiss before mixing." },
+      { title: "Phone interview", text: "Reduce street rumble in a voice memo." },
+      { title: "Field recording", text: "Tame air conditioning in a room take." },
+    ],
+    faq: [
+      { q: "Will it remove a siren?", a: "No. The gate targets steady broadband noise, not intermittent events." },
+      { q: "Why does my voice sound hollow?", a: "The reduction is too deep, or the threshold is eating consonants; lower both." },
+      { q: "Does it work on music?", a: "Badly by design: sustained cymbals and reverb tails look like noise to the estimator." },
+      { q: "Is the original modified?", a: "No, the page writes a new WAV and leaves your file alone." },
+      { q: "Why is the output WAV only?", a: "Browsers cannot encode MP3, and a lossy re-encode would undo the cleanup." },
+    ],
+    relatedTools: ["audio-recorder", "audio-spectrum-analyzer", "audio-studio"],
+  },
   // ---- B8 batch 30: EDL, RT60, bilingual subs, cue split, chapters, BPM ----
   "edit-list-to-csv": {
     title: "Edit List to CSV",
