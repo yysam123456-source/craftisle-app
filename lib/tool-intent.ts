@@ -20,6 +20,26 @@ export interface IntentTool {
   /** Optional: extra keywords from toolMeta.seoKeywords. */
   keywords?: string[];
   category?: string;
+  /** 这个工具吃哪些输入（Image / PDF / Video…），用于「手里有文件」这条非文本信号。 */
+  kinds?: string[];
+  /** 1–5 星，用于同分时的热度偏好。 */
+  stars?: number;
+}
+
+/**
+ * 非文本信号 —— 「用户想做什么」不只写在搜索框里：
+ *   kinds      他此刻手里拿着什么文件（拖进来 / 上传过）
+ *   category   他从哪个分类进来的（顺着这条线继续看）
+ *   recent     他刚用过什么（下一次多半是同一类活）
+ *   popularity 这个工具本身的口碑（同分时优先给 5 星的）
+ *
+ * 全部是软加权：文本命中为 0 的工具不会因为「手里有 PDF」被塞进结果。
+ */
+export interface IntentSignals {
+  kinds?: string[];
+  category?: string;
+  recent?: string[];
+  popularity?: Record<string, number>;
 }
 
 export interface IntentHit {
@@ -34,6 +54,54 @@ export interface IntentHit {
  * 左边是用户会打的词，右边是 slug/标题里真实存在的词（多个候选按顺序尝试）。
  */
 export const QUERY_SYNONYMS: Record<string, string[]> = {
+  // ── 英文口语（海外站的主流量：用户不会打 "convert"，他打 "turn my heic into jpg"）
+  shrink: ["compress", "shrink", "resize"],
+  reduce: ["compress", "reduce", "resize"],
+  squash: ["compress", "shrink"],
+  slim: ["compress", "shrink"],
+  squeeze: ["compress"],
+  smaller: ["compress", "resize", "shrink"],
+  trim: ["crop", "trim", "cut"],
+  chop: ["crop", "split", "cut"],
+  combine: ["merge", "join", "combine"],
+  stitch: ["merge", "join", "combine"],
+  rotate: ["rotate", "turn"],
+  strip: ["remove", "strip"],
+  wipe: ["remove", "clean", "erase"],
+  erase: ["remove", "erase", "clean"],
+  blur: ["blur"],
+  blackout: ["redact", "censor", "mask"],
+  cover: ["redact", "censor", "mask", "watermark"],
+  hide: ["redact", "hide", "mask"],
+  protect: ["encrypt", "password", "protect"],
+  unlock: ["decrypt", "remove"],
+  read: ["extract", "viewer", "ocr"],
+  grab: ["extract", "download"],
+  rip: ["extract", "convert"],
+  transcribe: ["transcribe", "subtitle"],
+  caption: ["subtitle", "caption"],
+  sort: ["sort"],
+  dedupe: ["dedupe", "duplicate", "unique"],
+  uniq: ["dedupe", "unique"],
+  prettify: ["beautify", "format", "pretty"],
+  minify: ["minify", "compress"],
+  validate: ["validate", "validator", "check"],
+  generate: ["generate", "generator", "maker"],
+  make: ["create", "maker"],
+  create: ["create", "generate", "maker"],
+  big: ["compress", "shrink", "resize"],
+  large: ["compress", "shrink", "resize"],
+  huge: ["compress", "shrink", "resize"],
+  heavy: ["compress", "shrink"],
+  turn: ["convert", "make"],
+  change: ["convert", "change"],
+  split: ["split"],
+  cut: ["crop", "split", "cut"],
+  join: ["merge", "join"],
+  scan: ["scan", "ocr"],
+  watermark: ["watermark"],
+  upscale: ["upscale"],
+  enlarge: ["upscale", "resize"],
   // 动作
   转换: ["convert", "converter"],
   转: ["convert", "to"],
@@ -186,7 +254,70 @@ export const QUERY_SYNONYMS: Record<string, string[]> = {
 };
 
 /** 查询里的虚词：不参与打分（"png to jpg" 的 to）。 */
-const STOPWORDS = new Set(["to", "the", "a", "an", "of", "for", "my", "in", "on", "with", "and", "or", "from", "into"]);
+const STOPWORDS = new Set([
+  "to",
+  "the",
+  "a",
+  "an",
+  "of",
+  "for",
+  "my",
+  "in",
+  "on",
+  "with",
+  "and",
+  "or",
+  "from",
+  "into",
+  "this",
+  "that",
+  "these",
+  "those",
+  "it",
+  "its",
+  "i",
+  "you",
+  "me",
+  "is",
+  "are",
+  "be",
+  "way",
+  "best",
+]);
+
+const MEDIA_CANON: Record<string, string> = {
+  photo: "image",
+  picture: "image",
+  pic: "image",
+  img: "image",
+  doc: "document",
+  spreadsheet: "sheet",
+  audio: "audio",
+  sound: "audio",
+  song: "audio",
+};
+const canonMedia = (token: string): string => MEDIA_CANON[token] ?? token;
+
+/** 同一个格式的不同写法，索引与查询两边都要归一，否则 "pdf to jpg" 找不到只说 JPEG 的页。 */
+const FORMAT_ALIAS: Record<string, string> = {
+  jpeg: "jpg",
+  jpe: "jpg",
+  tiff: "tif",
+  heif: "heic",
+  yml: "yaml",
+  htm: "html",
+  mpeg: "mp4",
+  m4v: "mp4",
+  text: "text",
+  txt: "text",
+  delete: "remove",
+  deleted: "remove",
+  erase: "remove",
+  erased: "remove",
+  del: "remove",
+};
+const canonFormat = (token: string): string => FORMAT_ALIAS[token] ?? token;
+
 
 /** 词形归一：只做能明显减少误判的后缀，不做完整词干化。 */
 export function normalizeToken(word: string): string {
@@ -205,8 +336,49 @@ const CJK = /[\u4e00-\u9fff]/;
  * 把查询拆成概念词：ASCII 词按空白/标点切；中文按同义词表做最长匹配，
  * 匹配不到的中文串整段保留（用于无词典时的降级匹配）。
  */
+/**
+ * 口语套话剥离 —— 海外用户是把搜索框当 ChatGPT 用的：
+ * "how do i make my pdf smaller please"、"i need to turn this heic into jpg"。
+ * 这些词对匹配零贡献，却会稀释覆盖度加分（matchedTerms / terms.length），
+ * 所以在分词前先剥掉。
+ */
+const SCAFFOLDS = [
+  /\bhow (do|can|would) (i|you)\b/g,
+  /\bhow to\b/g,
+  /\bi (want|need|would like|wanna) to\b/g,
+  /\bi (have|got) (a|an)\b/g,
+  /\b(can|could) you\b/g,
+  /\bplease\b/g,
+  /\bhelp me( to)?\b/g,
+  /\bis there (a|an)\b/g,
+  /\b(what('s| is) )?(the )?best (way|tool|app|site)?( to)?\b/g,
+  /\bonline\b/g,
+  /\bfor free\b/g,
+  /\bfree\b/g,
+  /\bwithout uploading\b/g,
+  /\bin the browser\b/g,
+  /我(需要|想要|要|想)/g,
+  /帮我/g,
+  /请问/g,
+  /(怎么|如何)(样)?/g,
+  /一下/g,
+  /一点/g,
+  /在线/g,
+  /免费/g,
+];
+
+export function stripScaffold(query: string): string {
+  let out = ` ${query.toLowerCase()} `;
+  for (const pattern of SCAFFOLDS) out = out.replace(pattern, " ");
+  // 标点不参与匹配，但会污染 formatPair 与 slug 全等判断，落后统一清掉。
+  return out
+    .replace(/[^\p{L}\p{N}+#.\s]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function queryTerms(query: string): string[] {
-  const lower = query.toLowerCase().trim();
+  const lower = stripScaffold(query);
   const terms: string[] = [];
   let buffer = "";
   let i = 0;
@@ -214,8 +386,15 @@ export function queryTerms(query: string): string[] {
   const flushLatin = () => {
     if (!buffer) return;
     for (const part of buffer.split(/[^a-z0-9+#.]+/)) {
-      const token = normalizeToken(part.trim());
-      if (token.length >= 1) terms.push(token);
+      const token = canonFormat(normalizeToken(part.trim()));
+      if (!token) continue;
+      // 英文口语词表同样要生效 —— 这行曾漏掉，导致 "smaller" / "shrink" / "make"
+      // 这些写在 QUERY_SYNONYMS 里的英文说法全成了死代码（只对中文生效）。
+      const mapped = QUERY_SYNONYMS[token] ?? QUERY_SYNONYMS[part.trim()];
+      // 映射是「替换」而不是「叠加」：把 smaller 展开成 compress/resize/shrink 后
+      // 再把 smaller 本身也塞进去，会让覆盖度分母虚高、同义词越多的工具越占便宜。
+      if (mapped) terms.push(...mapped.map((word) => canonFormat(normalizeToken(word))));
+      else terms.push(token);
     }
     buffer = "";
   };
@@ -253,7 +432,7 @@ export function queryTerms(query: string): string[] {
     }
   }
   flushLatin();
-  return [...new Set(terms.filter((term) => term && !STOPWORDS.has(term)))];
+  return [...new Set(terms.filter((term) => term && !STOPWORDS.has(term)).map((term) => MEDIA_CANON[canonFormat(term)] ?? canonFormat(term)))];
 }
 
 /** 从 "png to jpg" / "mp4转gif" / "image-convert" 里抽出格式对。 */
@@ -266,6 +445,11 @@ export function formatPair(text: string): [string, string] | null {
 
 interface IndexedTool {
   id: string;
+  /** 归一后的完整标题，用于「用户直接把工具名敲进来」的精确命中。 */
+  titleJoined: string;
+  category?: string;
+  kinds?: string[];
+  stars?: number;
   slugTokens: string[];
   titleTokens: string[];
   keywordTokens: string[];
@@ -279,7 +463,7 @@ function tokens(text: string): string[] {
   return text
     .toLowerCase()
     .split(/[^a-z0-9+#.]+/)
-    .map(normalizeToken)
+    .map((token) => canonFormat(normalizeToken(token)))
     .filter((token) => token.length > 1);
 }
 
@@ -341,11 +525,15 @@ export function buildIntentIndex(tools: IntentTool[]): IntentIndex {
     const slugTokens = tokens(tool.id.replace(/-/g, " "));
     return {
       id: tool.id,
+      titleJoined: stripScaffold(tool.title).replace(/[^a-z0-9]+/g, " ").trim(),
       slugTokens,
       titleTokens: tokens(tool.title),
       keywordTokens: (tool.keywords ?? []).flatMap((keyword) => tokens(keyword)),
       descTokens: tokens(tool.desc),
       pair: formatPair(tool.id.replace(/-/g, " ")),
+      category: tool.category,
+      kinds: tool.kinds,
+      stars: tool.stars,
     };
   });
 }
@@ -365,6 +553,30 @@ export function buildIntentIndex(tools: IntentTool[]): IntentIndex {
  * 格式约束。搜「照片改小尺寸」时，svg→image 这类工具的 image 端匹配不该被当成
  * 「就是这把工具」，否则任何带 image 的转换器都能压过 image-resize。
  */
+
+
+/** 造物类 slug：用户没说要"造"东西时不该占前排（"make my pdf smaller" ≠ 造一个可填 PDF）。 */
+const CREATION_SLUG = /^(create|generate|make|build|ai-|new-)/;
+const CREATION_TERMS = new Set(["create", "generate", "maker", "build", "new"]);
+/** 改造类动作：出现这些词时，"make my pdf smaller" 里的 make 只是口语助动词。 */
+const MODIFY_ACTIONS = new Set([
+  "compress",
+  "resize",
+  "crop",
+  "rotate",
+  "convert",
+  "merge",
+  "split",
+  "remove",
+  "extract",
+  "redact",
+  "encrypt",
+  "watermark",
+  "upscale",
+  "blur",
+  "format",
+]);
+
 const GENERIC_MEDIA = new Set([
   "image",
   "photo",
@@ -400,9 +612,15 @@ function getFormatTokens(index: IntentIndex): Set<string> {
   return set;
 }
 
-export function matchTools(query: string, index: IntentIndex, limit = 12): IntentHit[] {
+export function matchTools(
+  query: string,
+  index: IntentIndex,
+  limit = 12,
+  signals?: IntentSignals,
+): IntentHit[] {
   const terms = queryTerms(query);
   if (terms.length === 0) return [];
+  const heldKinds = (signals?.kinds ?? []).filter(Boolean);
   const wanted = formatPair(query);
   const formatTokens = getFormatTokens(index);
   const hits: IntentHit[] = [];
@@ -436,6 +654,8 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
         else if (derived.some((variant) => titleSet.has(variant))) best = 5;
       }
       if (best > 0) {
+        // 两字符的 token（id、qr、ai）几乎每个页面都有，区分度极低。
+        if (term.length <= 2) best = Math.max(3, Math.round(best * 0.5));
         matchedTerms += 1;
         score += best;
       }
@@ -446,12 +666,15 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
     // 介质别搞错：用户说 pdf，就别把 video-compress 摆到前面。
     // 只排除「slug 明确写了另一种介质、而且标题/描述里连提都没提用户那种介质」的工具；
     // 完全没写介质词的通用工具（如 rename、hash）不受影响。
-    const queryMedia = terms.filter((term) => GENERIC_MEDIA.has(term));
+    const queryMedia = terms.filter((term) => GENERIC_MEDIA.has(term)).map(canonMedia);
     if (queryMedia.length > 0) {
-      const slugMedia = tool.slugTokens.filter((token) => GENERIC_MEDIA.has(token));
-      const mentionsWanted = queryMedia.some(
-        (token) => slugSet.has(token) || titleSet.has(token) || descSet.has(token),
-      );
+      const slugMedia = tool.slugTokens.filter((token) => GENERIC_MEDIA.has(token)).map(canonMedia);
+      const mentionsWanted =
+        slugMedia.some((token) => queryMedia.includes(token)) ||
+        queryMedia.some(
+          (token) =>
+            slugSet.has(token) || titleSet.has(token) || descSet.has(token) || keywordSet.has(token),
+        );
       if (slugMedia.length > 0 && !slugMedia.some((token) => queryMedia.includes(token)) && !mentionsWanted) {
         continue;
       }
@@ -466,6 +689,11 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
       reasons.push("all-terms");
     }
 
+    const queryJoined = stripScaffold(query).replace(/[^a-z0-9]+/g, " ").trim();
+    if (tool.titleJoined && tool.titleJoined === queryJoined) {
+      score += 80;
+      reasons.push("title-exact");
+    }
     if (tool.id === query.trim().toLowerCase()) {
       score += 100;
       reasons.push("slug-exact");
@@ -484,7 +712,58 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
       if (sourceHit && targetHit) {
         score += 55;
         reasons.push("pair-terms");
-      } else if (targetHit && !GENERIC_MEDIA.has(target)) {
+      } else if (tool.pair && wanted) {
+      // 方向反了：搜 "pdf to jpg"，image-to-pdf 是镜像，罚下去。
+      const reverse =
+        normalizeToken(tool.pair[0]) === normalizeToken(wanted[1]) &&
+        normalizeToken(tool.pair[1]) === normalizeToken(wanted[0]);
+      if (reverse) {
+        score -= 45;
+        reasons.push("reverse-pair");
+      }
+    }
+    if (wanted && !(tool.pair && tool.pair[0].startsWith(wanted[0]) && tool.pair[1].startsWith(wanted[1]))) {
+      const reverse =
+        tool.pair &&
+        normalizeToken(tool.pair[0]) === normalizeToken(wanted[1]) &&
+        normalizeToken(tool.pair[1]) === normalizeToken(wanted[0]);
+      if (!reverse) {
+        const source = normalizeToken(wanted[0]);
+        const target = normalizeToken(wanted[1]);
+        const sourceInSlug = slugSet.has(source);
+        const targetInSlug = slugSet.has(target);
+        const targetElsewhere = titleSet.has(target) || keywordSet.has(target) || descSet.has(target);
+        const sourceElsewhere = titleSet.has(source) || keywordSet.has(source) || descSet.has(source);
+        if (sourceInSlug && targetInSlug && targetInSlug !== sourceInSlug) {
+          score += 45;
+          reasons.push("pair-slugs");
+        } else if (sourceInSlug && targetElsewhere) {
+          score += 35;
+          reasons.push("pair-source-slug");
+        } else if (targetInSlug && sourceElsewhere) {
+          score += 30;
+          reasons.push("pair-target-slug");
+        }
+      }
+    }
+    if (wanted) {
+      const source = normalizeToken(wanted[0]);
+      const target = normalizeToken(wanted[1]);
+      const mentionsSource =
+        slugSet.has(source) || titleSet.has(source) || keywordSet.has(source) || descSet.has(source);
+      const mentionsTarget =
+        slugSet.has(target) || titleSet.has(target) || keywordSet.has(target) || descSet.has(target);
+      if (mentionsSource && !mentionsTarget) {
+        score -= 20;
+        reasons.push("pair-half");
+      }
+      if (tool.pair && normalizeToken(tool.pair[1]) === source) {
+        // 这把工具的产出正是用户想转走的格式 —— 方向相反。
+        score -= 45;
+        reasons.push("opposite-output");
+      }
+    }
+    if (!wanted && tool.pair && targetHit && !GENERIC_MEDIA.has(target)) {
         // 只撞上目标格式时给弱加分，且要求「查询里没有别的格式词被这个工具无视」：
         // 搜「excel 转 json」时 xml-to-json 的目标端虽然是 json，但用户明明说了 excel，
         // 这个工具吃不了 excel，就不该因为一个 json 排到最前。
@@ -502,6 +781,39 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
       reasons.push("slug-all");
     }
 
+    // ── 非文本维度 ──────────────────────────────────────────────────────
+    if (heldKinds.length > 0 && tool.kinds && tool.kinds.length > 0) {
+      const overlap = tool.kinds.filter((kind) => heldKinds.includes(kind));
+      if (overlap.length > 0) {
+        // 手里就是这种文件：同一个查询，先给他能直接吃这个文件的工具。
+        score += 14 + Math.min(8, (overlap.length - 1) * 4);
+        reasons.push("file-kind");
+      } else {
+        // 吃不了他手里的东西，别占前排。
+        score -= 8;
+      }
+    }
+    const modificationAsked = terms.some((term) => MODIFY_ACTIONS.has(term));
+    if (CREATION_SLUG.test(tool.id)) {
+      const creationAsked = terms.some((term) => CREATION_TERMS.has(term));
+      // 用户明确在"改"东西（compress/convert/rotate…），而这是把造物工具：
+      // 只有当它自己也提供这种改造动作时才算相关（"make my pdf smaller" ≠ 造表单）。
+      const toolModifies = tool.slugTokens.some((token) => MODIFY_ACTIONS.has(token));
+      if (!creationAsked || (modificationAsked && !toolModifies)) score -= 12;
+      // 明确在"改"而不是"造"时，造物工具整体后退（"make my pdf smaller" 不该给表单生成器）。
+      if (modificationAsked && !toolModifies) score -= 6;
+    }
+    if (signals?.category && tool.category && tool.category === signals.category) {
+      score += 6;
+      reasons.push("same-category");
+    }
+    if (signals?.recent?.includes(tool.id)) {
+      score += 4;
+      reasons.push("recent");
+    }
+    const stars = signals?.popularity?.[tool.id] ?? tool.stars ?? 0;
+    if (stars > 0) score += Math.min(6, stars * 1.2);
+
     hits.push({ id: tool.id, score, reason: reasons.join("|") || "token" });
   }
 
@@ -517,12 +829,12 @@ export function matchTools(query: string, index: IntentIndex, limit = 12): Inten
  * 装饰性标签一旦失效就成了死链，用户点一下发现"没有"，比没有这排标签更伤。
  */
 export const STARTER_INTENTS = [
-  "图片压缩",
-  "pdf 转图片",
-  "heic 转 jpg",
-  "视频转 gif",
-  "打码",
-  "提取文字",
-  "改尺寸",
-  "生成二维码",
+  "compress image",
+  "pdf to jpg",
+  "heic to jpg",
+  "gif maker",
+  "redact ID",
+  "extract text",
+  "resize photo",
+  "qr code",
 ] as const;

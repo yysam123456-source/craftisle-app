@@ -10,15 +10,21 @@
  *  - 面板是唯一「任何页面、任意说法都能直达目标工具」的入口，所以它必须
  *    和 /tools 用同一个匹配器（lib/tool-intent），而不是另写一套。
  *
+ * 除了搜索框里的字，面板还读三个非文本信号（见 IntentSignals）：
+ *  - 手里已经拿着的文件（FileStore）→ 先给能直接吃这种文件的工具；
+ *  - 当前所在分类（/tools/<slug>）→ 顺着这条线继续；
+ *  - 最近用过的工具 → 同一类活多半再来一次。
+ *
  * 数据：首屏不加载任何东西，第一次 ⌘K 才 fetch `/data/tool-index.json`
- * （597 条 / 128 KB，CDN 缓存后基本零成本）。文件由 scripts/build-tool-index.mjs
+ * （597 条 / 约 144 KB，CDN 缓存后基本零成本）。文件由 scripts/build-tool-index.mjs
  * 在构建时生成，与 /tools 的 SlimTool 同源。
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
 import { STARTER_INTENTS, buildIntentIndex, matchTools } from "@/lib/tool-intent";
+import { useFileStoreSafe } from "@/lib/file-store/context";
 
 interface IndexRow {
   id: string;
@@ -27,19 +33,11 @@ interface IndexRow {
   category: string;
   icon: string;
   kw?: string;
+  stars?: number;
+  kinds?: string[];
 }
 
 const RECENT_KEY = "craftisle:recent-intent";
-
-/** 意图匹配 miss 时的兜底：纯子串，保证「记得标题里两个字」也能找到。 */
-function substringFallback(rows: IndexRow[], q: string): IndexRow[] {
-  const needle = q.toLowerCase();
-  return rows
-    .filter((row) =>
-      `${row.title} ${row.desc} ${row.kw ?? ""} ${row.id}`.toLowerCase().includes(needle),
-    )
-    .slice(0, 12);
-}
 
 function readRecent(): string[] {
   try {
@@ -50,8 +48,68 @@ function readRecent(): string[] {
   }
 }
 
+/** 意图匹配 miss 时的兜底：纯子串，保证「记得标题里两个字」也能找到。 */
+function substringFallback(rows: IndexRow[], q: string): IndexRow[] {
+  const needle = q.toLowerCase();
+  return rows
+    .filter((row) => `${row.title} ${row.desc} ${row.kw ?? ""} ${row.id}`.toLowerCase().includes(needle))
+    .slice(0, 12);
+}
+
+/** 扩展名 → 输入类型，和 lib/tool-input-types 的口径一致。 */
+const EXT_KINDS: Record<string, string> = {
+  jpg: "Image",
+  jpeg: "Image",
+  png: "Image",
+  webp: "Image",
+  avif: "Image",
+  heic: "Image",
+  heif: "Image",
+  bmp: "Image",
+  tif: "Image",
+  tiff: "Image",
+  ico: "Image",
+  svg: "SVG",
+  pdf: "PDF",
+  csv: "CSV",
+  tsv: "CSV",
+  json: "JSON",
+  jsonl: "JSON",
+  txt: "Text",
+  md: "Text",
+  log: "Text",
+  mp4: "Video",
+  mov: "Video",
+  webm: "Video",
+  mkv: "Video",
+  avi: "Video",
+  gif: "Video",
+  mp3: "Audio",
+  wav: "Audio",
+  m4a: "Audio",
+  ogg: "Audio",
+  flac: "Audio",
+  html: "HTML",
+  htm: "HTML",
+  xml: "HTML",
+  yaml: "HTML",
+  yml: "HTML",
+};
+
+function kindsOf(files: { name: string }[]): string[] {
+  const kinds = new Set<string>();
+  for (const file of files) {
+    const ext = file.name.toLowerCase().split(".").pop() ?? "";
+    const kind = EXT_KINDS[ext];
+    if (kind) kinds.add(kind);
+  }
+  return [...kinds];
+}
+
 export function CommandPalette() {
   const router = useRouter();
+  const pathname = usePathname();
+  const fileStore = useFileStoreSafe();
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<IndexRow[] | null>(null);
   const [query, setQuery] = useState("");
@@ -68,6 +126,9 @@ export function CommandPalette() {
               title: row.title,
               desc: row.desc,
               keywords: row.kw ? [row.kw] : [],
+              category: row.category,
+              kinds: row.kinds,
+              stars: row.stars,
             })),
           )
         : [],
@@ -80,15 +141,45 @@ export function CommandPalette() {
     return map;
   }, [rows]);
 
+  /** 手里有哪些文件（File 对象跨工具存活，所以这里能读到真实上下文）。 */
+  const heldKinds = useMemo(() => kindsOf(fileStore?.files ?? []), [fileStore?.files]);
+
+  /** 当前在哪个分类里 —— 顺着这条线继续看，而不是每次从零开始。 */
+  const currentCategory = useMemo(() => {
+    const match = /^\/tools\/([^/?#]+)/.exec(pathname ?? "");
+    if (!match) return undefined;
+    return byId.get(match[1])?.category;
+  }, [pathname, byId]);
+
+  const signals = useMemo(
+    () => ({ kinds: heldKinds, category: currentCategory, recent }),
+    [heldKinds, currentCategory, recent],
+  );
+
   const results = useMemo(() => {
     if (!rows) return [];
     const q = query.trim();
-    if (!q) return recent.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row)).slice(0, 6);
-    const ids = matchTools(q, index, 12).map((hit) => hit.id);
+    if (!q) {
+      // 没输入时：先给「能吃你手里这个文件」的工具，其次最近用过。
+      const byKind = heldKinds.length
+        ? rows
+            .filter((row) => (row.kinds ?? []).some((kind) => heldKinds.includes(kind)))
+            .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+            .slice(0, 5)
+        : [];
+      const seen = new Set(byKind.map((row) => row.id));
+      const recentRows = recent
+        .map((id) => byId.get(id))
+        .filter((row): row is IndexRow => Boolean(row))
+        .filter((row) => !seen.has(row.id))
+        .slice(0, byKind.length > 0 ? 3 : 6);
+      return [...byKind, ...recentRows];
+    }
+    const ids = matchTools(q, index, 12, signals).map((hit) => hit.id);
     const hits = ids.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row));
     // 同义词表没覆盖到的生说法（比如某个专有名词），退回纯子串，别让用户觉得"没有"。
     return hits.length > 0 ? hits : substringFallback(rows, q);
-  }, [rows, query, index, byId, recent]);
+  }, [rows, query, index, byId, recent, signals, heldKinds]);
 
   const load = useCallback(async () => {
     if (rows) return;
@@ -116,7 +207,8 @@ export function CommandPalette() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const typingInField = /^(INPUT|TEXTAREA|SELECT)$/.test((event.target as HTMLElement)?.tagName ?? "") ||
+      const typingInField =
+        /^(INPUT|TEXTAREA|SELECT)$/.test((event.target as HTMLElement)?.tagName ?? "") ||
         (event.target as HTMLElement)?.isContentEditable;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -148,10 +240,10 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-600 shadow-lg backdrop-blur transition hover:text-slate-900 sm:bottom-5 sm:right-5 sm:px-4 sm:text-sm"
-        aria-label="Open the tool finder"
+        aria-label="Find a tool by intent"
       >
         <Search className="h-4 w-4" />
-        找工具
+        Find a tool
         <kbd className="hidden rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] sm:inline">⌘K</kbd>
       </button>
     );
@@ -168,7 +260,7 @@ export function CommandPalette() {
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-label="Find a tool"
+        aria-label="Find a tool by intent"
       >
         <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
           <Search className="h-4 w-4 shrink-0 text-slate-400" />
@@ -191,7 +283,7 @@ export function CommandPalette() {
                 go(results[active].id);
               }
             }}
-            placeholder="想做什么？比如「图片压缩」「pdf 转图片」「heic」"
+            placeholder="What do you want to do? e.g. make my pdf smaller, heic to jpg"
             className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400"
             aria-label="Search tools by intent"
           />
@@ -199,11 +291,11 @@ export function CommandPalette() {
 
         <div className="max-h-[52vh] overflow-y-auto">
           {!rows ? (
-            <p className="px-4 py-6 text-sm text-slate-500">正在加载工具索引…</p>
+            <p className="px-4 py-6 text-sm text-slate-500">Loading tools…</p>
           ) : results.length === 0 ? (
             <div className="px-4 py-5">
               <p className="text-sm text-slate-500">
-                没找到「{query.trim()}」。换个说法试试，比如：
+                Nothing matched “{query.trim()}”. Try saying it differently, e.g.
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {STARTER_INTENTS.slice(0, 6).map((intent) => (
@@ -221,36 +313,38 @@ export function CommandPalette() {
                 ))}
               </div>
               <a href="/tools" className="mt-3 inline-block text-xs text-blue-600 underline">
-                或者按分类翻工具目录 →
+                Or browse all tools by category →
               </a>
             </div>
           ) : (
             <ul>
+              {!query.trim() && heldKinds.length > 0 ? (
+                <li className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                  Works with the {heldKinds.join(" / ")} you have open
+                </li>
+              ) : null}
               {!query.trim() ? (
-                <>
-                  {results.length > 0 ? (
-                    <li className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">最近用过</li>
-                  ) : null}
-                  <li className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                    {results.length > 0 ? "试试这些" : "想做什么"}
-                  </li>
-                  <li className="flex flex-wrap gap-1.5 px-4 pb-2">
-                    {STARTER_INTENTS.map((intent) => (
-                      <button
-                        key={intent}
-                        type="button"
-                        onClick={() => {
-                          setQuery(intent);
-                          setActive(0);
-                          inputRef.current?.focus();
-                        }}
-                        className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
-                      >
-                        {intent}
-                      </button>
-                    ))}
-                  </li>
-                </>
+                <li className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                  {recent.length > 0 ? "Try one of these" : "Start here"}
+                </li>
+              ) : null}
+              {!query.trim() ? (
+                <li className="flex flex-wrap gap-1.5 px-4 pb-2">
+                  {STARTER_INTENTS.map((intent) => (
+                    <button
+                      key={intent}
+                      type="button"
+                      onClick={() => {
+                        setQuery(intent);
+                        setActive(0);
+                        inputRef.current?.focus();
+                      }}
+                      className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
+                    >
+                      {intent}
+                    </button>
+                  ))}
+                </li>
               ) : null}
               {results.map((row, position) => (
                 <li key={row.id}>
@@ -282,13 +376,13 @@ export function CommandPalette() {
             <span className="flex items-center gap-1">
               <ArrowUp className="h-3 w-3" />
               <ArrowDown className="h-3 w-3" />
-              选择
+              select
             </span>
             <span className="flex items-center gap-1">
-              <CornerDownLeft className="h-3 w-3" />打开
+              <CornerDownLeft className="h-3 w-3" />open
             </span>
           </span>
-          <span>esc 关闭</span>
+          <span>esc to close</span>
         </div>
       </div>
     </div>

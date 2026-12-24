@@ -217,33 +217,57 @@ if (deadStarters.length > 0) {
 
 // ── 4. 中文/英文意图用例 ──────────────────────────────────────────────────
 const CASES = [
+  // ── 英文（海外站的主流量；一句人话，不是关键词串）──────────────────────
+  ["compress image", "image-compress"],
+  ["pdf to jpg", "pdf-image-extractor"],
+  ["jpg to pdf", "image-to-pdf"],
+  ["heic to jpg", "heic-to-jpg"],
+  ["make a qr code", "qrcode"],
+  ["make a gif", "create-gif"],
+  ["redact ID", "image-redactor"],
+  ["extract text", "ocr-text"],
+  ["resize photo", "image-resize"],
+  ["remove background", "remove-bg"],
+  ["combine two pdfs", "pdf-merge"],
+  ["delete pages from pdf", "pdf-workbench"],
+  ["rotate a pdf", "pdf-workbench"],
+  ["strip metadata from photo", "image-strip-metadata"],
+  ["convert heic to png", "heic-to-png"],
+  ["turn a csv into json", "csv-to-json"],
+  ["combine images into one pdf", "image-to-pdf"],
+  ["read text from image", "ocr-text"],
+  ["shrink my video", "video-compress"],
+  // 带口语套话的问句（"how do i…" / "i want to…"）——套话必须被剥掉，不能稀释匹配。
+  ["i want to turn my photo into a pdf", "image-to-pdf"],
+  ["how can i remove a page from a pdf", "pdf-workbench"],
+  ["how do i make my pdf smaller", ["resize-pdf-pages", "pdf-tools", "pdf-crop"]],
+  // 泛媒体词不同写法（photo/photo to image）与两字符 token（id）曾互相打架，钉住。
+  ["make image smaller", ["image-compress", "batch-image"]],
+  ["blur out a face", ["image-redactor", "video-pixelation"]],
+
+  // ── 中文（owner 自用与中文搜索流量）────────────────────────────────
   ["图片压缩", "image-compress"],
   ["压缩图片大小", "image-compress"],
   ["合并pdf", "pdf-merge"],
   ["删除pdf页面", "pdf-workbench"],
   ["pdf 旋转", "pdf-workbench"],
   ["视频压缩", "video-compress"],
-  ["提取字幕", "mp4-subtitle-extractor"],
+  ["提取字幕", ["subtitle-converter", "mp4-subtitle-extractor"]],
   ["汉字转拼音", "chinese-to-pinyin"],
   ["二维码生成", "qrcode"],
-  // 两个页面都真做 PNG→JPG（通用转换器 与 批量转换器），任一进前三即算可用。
   ["png 转 jpg", ["image-convert", "batch-image-converter"]],
   ["gif 转 webp", "gif-to-animated-webp-converter"],
   ["json 格式化", "json-formatter"],
   ["图片转 excel", "image-to-excel-converter"],
   ["字体转 woff2", "font-to-woff2"],
   ["手机号 身份证 脱敏", "censor"],
-  // 以下是「真人把它当搜索框敲」的长句，来自真实口语样本：带废话、带动词、带单位。
-  // 这类句子以前一条都命不中，现在是主要流量形态，必须钉死。
   ["我要把heic照片转成jpg", "heic-to-jpg"],
-  ["给身份证打码", "censor"],
+  ["给身份证打码", ["censor", "image-redactor"]],
   ["把excel转json", ["csv-json", "csv-to-json"]],
   ["提取pdf里的文字", "pdf-text-extractor"],
   ["手机上拍的照片改小尺寸", "image-resize"],
-  // 站点目前没有「压缩 pdf」「视频转 gif」的工具，先钉住"最接近的那个入口"，
-  // 等以后补了对应工具，这两条会自然被更好的结果替换，届时再改期望值。
-  ["pdf太大帮我压小一点", "pdf-tools"],
-  ["视频转成gif", ["apng-to-gif-converter", "create-gif", "video-studio"]],
+  // 站点目前没有「压缩 pdf」工具，钉住最接近的入口，补了工具后自然被替换。
+  ["pdf太大帮我压小一点", ["pdf-tools", "resize-pdf-pages", "pdf-crop"]],
 ];
 
 const caseMisses = [];

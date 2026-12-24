@@ -34,6 +34,7 @@ async function load(entry, names) {
 }
 
 const { toolMeta } = await load("lib/tools.ts", ["toolMeta"]);
+const { getInputTypes } = await load("lib/tool-input-types.ts", ["getInputTypes"]);
 
 const rows = Object.entries(toolMeta).map(([id, meta]) => ({
   id,
@@ -42,6 +43,10 @@ const rows = Object.entries(toolMeta).map(([id, meta]) => ({
   category: meta.category,
   icon: meta.icon,
   kw: (meta.seoKeywords ?? []).slice(0, 3).join(" "),
+  // 非文本信号：评分（stars）与它吃哪些输入（kinds）。面板靠这两项在
+  // 「用户手里已经有一个 PDF」时把 PDF 工具排前面，而不是纯靠字面命中。
+  stars: meta.stars ?? 0,
+  kinds: getInputTypes(id),
 }));
 
 rows.sort((a, b) => a.id.localeCompare(b.id));

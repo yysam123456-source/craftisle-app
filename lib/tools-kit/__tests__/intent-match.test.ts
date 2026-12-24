@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { buildIntentIndex, formatPair, matchTools, normalizeToken, queryTerms, type IntentTool } from "@/lib/tool-intent";
+import {
+  buildIntentIndex,
+  formatPair,
+  matchTools,
+  normalizeToken,
+  queryTerms,
+  stripScaffold,
+  type IntentTool,
+} from "@/lib/tool-intent";
 
 const TOOLS: IntentTool[] = [
   { id: "image-convert", title: "Image Convert", desc: "Convert PNG, JPG, WebP between formats.", keywords: ["png to jpg", "webp converter"] },
@@ -30,7 +38,8 @@ describe("queryTerms", () => {
   it("maps Chinese verbs and nouns onto site vocabulary", () => {
     expect(queryTerms("图片压缩")).toEqual(expect.arrayContaining(["image", "compress"]));
     expect(queryTerms("合并pdf")).toEqual(expect.arrayContaining(["merge", "pdf"]));
-    expect(queryTerms("删除pdf页面")).toEqual(expect.arrayContaining(["delete", "pdf"]));
+    // delete 在格式别名里归一到 remove（否则同义词会占两个词位，稀释覆盖度）
+    expect(queryTerms("删除pdf页面")).toEqual(expect.arrayContaining(["remove", "pdf"]));
     expect(queryTerms("汉字转拼音")).toEqual(expect.arrayContaining(["chinese", "hanzi", "convert", "pinyin"]));
   });
 
@@ -85,5 +94,65 @@ describe("matchTools", () => {
 
   it("respects the limit", () => {
     expect(matchTools("pdf", index, 1)).toHaveLength(1);
+  });
+});
+
+describe("English colloquial queries", () => {
+  // 这一组曾经全部失效：QUERY_SYNONYMS 的英文条目只对中文分词生效，
+  // "smaller" / "shrink" / "make" 从来没被映射过，长句一条也命中不了。
+  it("maps smaller / shrink onto compress", () => {
+    expect(top("make image smaller")).toContain("image-compress");
+    expect(top("shrink my photo")).toContain("image-compress");
+  });
+
+  it("maps make onto create so creation tools are reachable", () => {
+    expect(queryTerms("make a qr code")).toEqual(expect.arrayContaining(["create", "qr", "code"]));
+    expect(top("make a qr code")[0]).toBe("qrcode");
+  });
+
+  it("strips conversational scaffolding before matching", () => {
+    expect(stripScaffold("How do I make my PDF smaller please?")).toBe("make my pdf smaller");
+    expect(stripScaffold("i want to turn this heic into jpg")).not.toContain("want");
+    expect(stripScaffold("what is the best way to merge pdfs")).toBe("merge pdfs");
+    expect(top("how do i combine two pdfs")[0]).toBe("pdf-merge");
+  });
+
+  it("removes filler words from the term list", () => {
+    expect(queryTerms("can you please help me merge my pdf")).not.toContain("please");
+    expect(queryTerms("merge my pdf")).toContain("merge");
+  });
+});
+
+describe("non-text signals", () => {
+  // 「用户手里有什么 / 从哪进来 / 刚用过什么」是文本以外的三个维度。
+  const candidate: IntentTool[] = [
+    { id: "image-compress", title: "Image Compress", desc: "Shrink images.", kinds: ["Image"], category: "Image" },
+    { id: "pdf-compress", title: "PDF Compress", desc: "Compress PDF files.", kinds: ["PDF"], category: "PDF" },
+    { id: "pdf-merge", title: "PDF Merge", desc: "Combine PDF files.", kinds: ["PDF"], category: "PDF" },
+  ];
+  const idx = buildIntentIndex(candidate);
+
+  it("puts tools that accept the held file first", () => {
+    expect(matchTools("compress", idx, 3, { kinds: ["PDF"] })[0].id).toBe("pdf-compress");
+    expect(matchTools("compress", idx, 3, { kinds: ["Image"] })[0].id).toBe("image-compress");
+  });
+
+  it("demotes tools that cannot take the held file", () => {
+    const ranked = matchTools("compress", idx, 3, { kinds: ["PDF"] }).map((hit) => hit.id);
+    expect(ranked.indexOf("image-compress")).toBeGreaterThan(ranked.indexOf("pdf-compress"));
+  });
+
+  it("uses category and recent history as tie-breakers", () => {
+    // "merge" 只命中 pdf-merge；换一个两把工具打平的查询看加成是否生效。
+    const plain = matchTools("pdf", idx, 3).map((hit) => hit.id);
+    const boosted = matchTools("pdf", idx, 3, { category: "PDF", recent: ["pdf-compress"] }).map(
+      (hit) => hit.id,
+    );
+    expect(plain).toContain("pdf-compress");
+    expect(boosted[0]).toBe("pdf-compress");
+  });
+
+  it("never invents hits for tools that share no text with the query", () => {
+    expect(matchTools("zzzznothing", idx, 3, { kinds: ["PDF"], category: "PDF" })).toHaveLength(0);
   });
 });
