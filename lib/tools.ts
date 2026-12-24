@@ -7060,6 +7060,106 @@ export const toolMeta: Record<string, ToolMeta> = {
     relatedTools: ["pdf-image-extractor", "pdf-info-viewer", "pdf-viewer", "pdf-tools"],
   },
 
+  // ---- 2026-12-24: three gaps the intent audit kept pointing at ----
+  "compress-pdf": {
+    title: "Compress PDF",
+    desc: "A smaller PDF, by re-encoding scans or rewriting the file.",
+    icon: "🗜️",
+    category: CATEGORIES.converter,
+    seoTitle: "Compress PDF — Smaller File, No Upload",
+    seoDesc: "Shrink a PDF in your browser: re-encode a scan at a chosen resolution, or rewrite the file structure when the pages are real text.",
+    seoKeywords: ["compress pdf", "reduce pdf size", "make pdf smaller", "pdf compressor", "shrink pdf file"],
+    description:
+      "A PDF has no single dial for size. What is inside decides what can be won: a scan is a stack of photographs and compresses like one, while a page of real text is instructions a renderer draws, and rasterising it usually makes the file bigger." +
+      "So there are two routes. Auto probes the first pages, counts the text, and picks per file: scans get re-encoded page by page at a resolution you choose, born-digital documents get a container rewrite that keeps every character, font and link untouched." +
+      "The result screen always shows both sizes, and if the output is not smaller it says so and refuses to hand you a worse file. When pages are re-encoded the text layer is gone — that is stated before the download, not after.",
+    howToUse: [
+      { heading: "Drop the PDF", text: "Up to 100 MB, on this device." },
+      { heading: "Pick a target", text: "Screen, balanced or print." },
+      { heading: "Compress", text: "Auto chooses the route per file." },
+      { heading: "Compare the sizes", text: "Download only if it actually shrank." },
+    ],
+    useCases: [
+      { title: "Email a scan", text: "A phone-scanned contract down to a few hundred KB." },
+      { title: "Portal upload", text: "Meet a 2 MB limit without retyping the document." },
+      { title: "Keep text intact", text: "Rewrite the container, lose nothing." },
+    ],
+    faq: [
+      { q: "Why did my file grow?", a: "Usually a text PDF rasterised: real text is tiny, a picture of text is not. Auto avoids this by probing first; if the output is larger the download is disabled." },
+      { q: "Does it keep the text selectable?", a: "Only in the container route. Re-encoding pages turns them into images, so text, links and forms become pixels." },
+      { q: "What resolution should I choose?", a: "Screen for email and web, balanced for most documents, print when the page must stay sharp on paper." },
+      { q: "Is the file uploaded?", a: "No. Parsing, rendering and rebuilding all happen in this tab." },
+      { q: "Can it hit an exact size?", a: "Not reliably: the encoder's output depends on page content. Compress, check the number, and step down a preset if you need less." },
+    ],
+    relatedTools: ["pdf-to-grayscale", "pdf-crop", "pdf-merge", "image-compress", "pdf-tools"],
+  },
+
+  "video-to-gif": {
+    title: "Video to GIF",
+    desc: "A few seconds of video, replayed as a GIF.",
+    icon: "🎞️",
+    category: CATEGORIES.converter,
+    seoTitle: "Video to GIF — Capture a Clip in Your Browser",
+    seoDesc: "Turn a few seconds of video into a GIF on your device: choose the start point, length, frame rate and width, then encode it in the tab.",
+    seoKeywords: ["video to gif", "mp4 to gif", "make a gif from video", "convert video to gif", "gif maker"],
+    description:
+      "A GIF holds 256 colours per frame and no audio, so the format rewards small frames and short clips. The tool therefore asks for a window rather than converting a whole file: a start point, a length in seconds — three by default — a frame rate and a width." +
+      "Frames are taken by seeking a video element and drawing it to a canvas, then written by the same zero-dependency GIF89a encoder that powers the image-frame GIF maker. Nothing is uploaded and no wasm bundle is downloaded, so a 200 MB clip costs no transfer at all." +
+      "What you see is what you get: the preview is the encoded GIF, and the size is reported next to it. If a clip is too long or too wide, the honest answer is fewer frames or fewer pixels — the page shows the frame count before you start.",
+    howToUse: [
+      { heading: "Drop a video", text: "MP4, MOV or WebM, decoded by your browser." },
+      { heading: "Pick a window", text: "Start point and a few seconds." },
+      { heading: "Choose frames and width", text: "8–16 fps, 240–480 px." },
+      { heading: "Download the GIF", text: "Preview first, then save." },
+    ],
+    useCases: [
+      { title: "Chat reaction", text: "A two-second loop as a sticker." },
+      { title: "Docs and READMEs", text: "A short demo that plays anywhere, no plugin." },
+      { title: "Social posts", text: "A silent loop that autoplays." },
+    ],
+    faq: [
+      { q: "Why is the GIF bigger than the video?", a: "GIF stores every frame uncompressed before LZW, and drops to 256 colours. It is a convenience format, not a small one." },
+      { q: "Why does my video not load?", a: "The browser has to decode it. Some codecs — HEVC in particular — are not available in every browser, and the tool will say so rather than hang." },
+      { q: "Can I convert a whole movie?", a: "Not usefully: a 90-minute GIF would be gigabytes. Capture the interesting few seconds." },
+      { q: "Is the video uploaded?", a: "No. The file is read by a local video element; the GIF is encoded in the tab." },
+      { q: "Can I add captions?", a: "Not here. Burn them in first, or use the GIF frame maker to composite stills with text." },
+    ],
+    relatedTools: ["create-gif", "video-compress", "video-studio", "gif-to-animated-webp-converter", "apng-to-gif-converter"],
+  },
+
+  "excel-to-json": {
+    title: "Excel to JSON",
+    desc: "A workbook as JSON: records or raw rows.",
+    icon: "🧾",
+    category: CATEGORIES.converter,
+    seoTitle: "Excel to JSON — xlsx to Records or Rows",
+    seoDesc: "Convert an .xlsx workbook to JSON in your browser: header row as keys or raw rows, every sheet, with number coercion you can switch off.",
+    seoKeywords: ["excel to json", "xlsx to json", "convert spreadsheet to json", "sheet to json", "workbook json"],
+    description:
+      "APIs take JSON, and the data usually lives in a spreadsheet. The workbook is parsed in the tab — a shared ZIP and XML reader, no SheetJS and no upload — and flattened into one of two shapes that cover almost every request." +
+      "Records treats the first row as keys and emits one object per row, which is what an endpoint expects. Matrix keeps the raw rows, header included, which is the shape that survives duplicate or blank column names and is what a spreadsheety pipeline wants." +
+      "Number coercion is a switch, not an assumption: with it on, whole-cell numerics and true/false become JSON values; with it off every cell stays the string it displays. Dates stay as the serial numbers stored in the file, because guessing them would silently rewrite every date in the workbook.",
+    howToUse: [
+      { heading: "Drop the .xlsx", text: "Up to 50 MB." },
+      { heading: "Choose a sheet", text: "One, or all keyed by name." },
+      { heading: "Pick a shape", text: "Records or matrix." },
+      { heading: "Download the JSON", text: "Previewed before you save." },
+    ],
+    useCases: [
+      { title: "Seed an API", text: "Rows become objects with named keys." },
+      { title: "Data migration", text: "Every sheet in one JSON file." },
+      { title: "Quick inspection", text: "Read a sheet without opening Excel." },
+    ],
+    faq: [
+      { q: "Where did my leading zeros go?", a: "Turn off “Numbers & booleans”. An account number or postcode is text, and coercion is what strips the zero." },
+      { q: "Why do dates look like numbers?", a: "That is what the file stores — a serial number with a format on top. Guessing would corrupt workbooks with a non-standard epoch." },
+      { q: "What about .xls or .csv?", a: "This reads .xlsx only, the zipped XML format. Old binary .xls files need to be saved as .xlsx first; CSV has its own converter." },
+      { q: "Are formulas evaluated?", a: "No. Cached values written by Excel are read as text; a formula that was never calculated has no cached value to read." },
+      { q: "Is my workbook uploaded?", a: "No. Unzipping and parsing happen in this tab." },
+    ],
+    relatedTools: ["csv-to-json", "json-to-csv", "excel-workbook-splitter", "compare-excel-workbooks", "excel-to-ofx-converter"],
+  },
+
   "annotate-pdf": {
     title: "Annotate PDF",
     desc: "Stamp a line of text onto chosen pages.",

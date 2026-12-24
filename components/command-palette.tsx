@@ -21,10 +21,12 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
 import { STARTER_INTENTS, buildIntentIndex, matchTools } from "@/lib/tool-intent";
 import { useFileStoreSafe } from "@/lib/file-store/context";
+import { inputKindsOf } from "@/lib/tool-input-types";
 
 interface IndexRow {
   id: string;
@@ -38,6 +40,8 @@ interface IndexRow {
 }
 
 const RECENT_KEY = "craftisle:recent-intent";
+/** 本机点击计数：仅用于「最近常用的那类工具排前面」，不上报、不同步。 */
+const USAGE_KEY = "craftisle:usage";
 
 function readRecent(): string[] {
   try {
@@ -48,62 +52,44 @@ function readRecent(): string[] {
   }
 }
 
+function readUsage(): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(USAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const out: Record<string, number> = {};
+    for (const [id, count] of Object.entries(parsed)) {
+      if (typeof count === "number" && count > 0) out[id] = count;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** 点一次记一次，只留前 40 个 id，避免 localStorage 无限长。 */
+function bumpUsage(id: string): Record<string, number> {
+  const usage = readUsage();
+  usage[id] = (usage[id] ?? 0) + 1;
+  const trimmed = Object.fromEntries(
+    Object.entries(usage)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 40),
+  );
+  try {
+    localStorage.setItem(USAGE_KEY, JSON.stringify(trimmed));
+  } catch {
+    /* storage blocked — the ranking simply stays cold */
+  }
+  return trimmed;
+}
+
 /** 意图匹配 miss 时的兜底：纯子串，保证「记得标题里两个字」也能找到。 */
 function substringFallback(rows: IndexRow[], q: string): IndexRow[] {
   const needle = q.toLowerCase();
   return rows
     .filter((row) => `${row.title} ${row.desc} ${row.kw ?? ""} ${row.id}`.toLowerCase().includes(needle))
     .slice(0, 12);
-}
-
-/** 扩展名 → 输入类型，和 lib/tool-input-types 的口径一致。 */
-const EXT_KINDS: Record<string, string> = {
-  jpg: "Image",
-  jpeg: "Image",
-  png: "Image",
-  webp: "Image",
-  avif: "Image",
-  heic: "Image",
-  heif: "Image",
-  bmp: "Image",
-  tif: "Image",
-  tiff: "Image",
-  ico: "Image",
-  svg: "SVG",
-  pdf: "PDF",
-  csv: "CSV",
-  tsv: "CSV",
-  json: "JSON",
-  jsonl: "JSON",
-  txt: "Text",
-  md: "Text",
-  log: "Text",
-  mp4: "Video",
-  mov: "Video",
-  webm: "Video",
-  mkv: "Video",
-  avi: "Video",
-  gif: "Video",
-  mp3: "Audio",
-  wav: "Audio",
-  m4a: "Audio",
-  ogg: "Audio",
-  flac: "Audio",
-  html: "HTML",
-  htm: "HTML",
-  xml: "HTML",
-  yaml: "HTML",
-  yml: "HTML",
-};
-
-function kindsOf(files: { name: string }[]): string[] {
-  const kinds = new Set<string>();
-  for (const file of files) {
-    const ext = file.name.toLowerCase().split(".").pop() ?? "";
-    const kind = EXT_KINDS[ext];
-    if (kind) kinds.add(kind);
-  }
-  return [...kinds];
 }
 
 export function CommandPalette() {
@@ -115,6 +101,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
+  const [usage, setUsage] = useState<Record<string, number>>({});
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const index = useMemo(
@@ -142,7 +129,7 @@ export function CommandPalette() {
   }, [rows]);
 
   /** 手里有哪些文件（File 对象跨工具存活，所以这里能读到真实上下文）。 */
-  const heldKinds = useMemo(() => kindsOf(fileStore?.files ?? []), [fileStore?.files]);
+  const heldKinds = useMemo(() => inputKindsOf(fileStore?.files ?? []), [fileStore?.files]);
 
   /** 当前在哪个分类里 —— 顺着这条线继续看，而不是每次从零开始。 */
   const currentCategory = useMemo(() => {
@@ -151,9 +138,14 @@ export function CommandPalette() {
     return byId.get(match[1])?.category;
   }, [pathname, byId]);
 
+  /**
+   * popularity 用本机点击计数，而不是索引里的 stars：stars 是别人给某个工具的
+   * 一颗星，点击是我这一台机器上反复在做的那件活，后者对下一次搜索更有用。
+   * 两者都在 matchTools 里软加权，计数为 0 时回落到 stars。
+   */
   const signals = useMemo(
-    () => ({ kinds: heldKinds, category: currentCategory, recent }),
-    [heldKinds, currentCategory, recent],
+    () => ({ kinds: heldKinds, category: currentCategory, recent, popularity: usage }),
+    [heldKinds, currentCategory, recent, usage],
   );
 
   const results = useMemo(() => {
@@ -161,10 +153,14 @@ export function CommandPalette() {
     const q = query.trim();
     if (!q) {
       // 没输入时：先给「能吃你手里这个文件」的工具，其次最近用过。
+      // 同类型内部按「我用过几次 → stars」排，而不是纯按 stars。
       const byKind = heldKinds.length
         ? rows
-            .filter((row) => (row.kinds ?? []).some((kind) => heldKinds.includes(kind)))
-            .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+            .filter((row) => (row.kinds ?? []).some((kind) => (heldKinds as string[]).includes(kind)))
+            .sort(
+              (a, b) =>
+                (usage[b.id] ?? 0) - (usage[a.id] ?? 0) || (b.stars ?? 0) - (a.stars ?? 0),
+            )
             .slice(0, 5)
         : [];
       const seen = new Set(byKind.map((row) => row.id));
@@ -179,7 +175,7 @@ export function CommandPalette() {
     const hits = ids.map((id) => byId.get(id)).filter((row): row is IndexRow => Boolean(row));
     // 同义词表没覆盖到的生说法（比如某个专有名词），退回纯子串，别让用户觉得"没有"。
     return hits.length > 0 ? hits : substringFallback(rows, q);
-  }, [rows, query, index, byId, recent, signals, heldKinds]);
+  }, [rows, query, index, byId, recent, signals, heldKinds, usage]);
 
   const load = useCallback(async () => {
     if (rows) return;
@@ -200,6 +196,7 @@ export function CommandPalette() {
       } catch {
         /* storage blocked — navigation still works */
       }
+      setUsage(bumpUsage(id));
       router.push(`/tools/${id}`);
     },
     [router],
@@ -229,6 +226,7 @@ export function CommandPalette() {
   useEffect(() => {
     if (!open) return;
     setRecent(readRecent());
+    setUsage(readUsage());
     void load();
     const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
     return () => window.clearTimeout(timer);
@@ -323,6 +321,17 @@ export function CommandPalette() {
                   Works with the {heldKinds.join(" / ")} you have open
                 </li>
               ) : null}
+              {!query.trim() && heldKinds.length > 0 ? (
+                <li className="px-4 pb-1">
+                  <Link
+                    href={`/tools/input/${heldKinds[0].toLowerCase()}`}
+                    className="text-xs text-blue-600 underline underline-offset-2"
+                  >
+                    See all {rows.filter((row) => (row.kinds ?? []).includes(heldKinds[0] as string)).length}{" "}
+                    {heldKinds[0]} tools →
+                  </Link>
+                </li>
+              ) : null}
               {!query.trim() ? (
                 <li className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
                   {recent.length > 0 ? "Try one of these" : "Start here"}
@@ -370,6 +379,17 @@ export function CommandPalette() {
             </ul>
           )}
         </div>
+
+        {rows && heldKinds.length > 0 ? (
+          <div className="border-t border-slate-100 px-4 py-1.5 text-[11px]">
+            <Link
+              href={`/tools/input/${heldKinds[0].toLowerCase()}`}
+              className="text-blue-600 underline underline-offset-2"
+            >
+              All tools that take {heldKinds[0]} files →
+            </Link>
+          </div>
+        ) : null}
 
         <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2 text-[11px] text-slate-400">
           <span className="flex items-center gap-3">

@@ -191,6 +191,17 @@ export function UniversalDrop({
                   </div>
                 </div>
               )}
+              {detected.type && (
+                <p className="mt-2">
+                  <Link
+                    href={`/tools/input/${detected.type.toLowerCase()}`}
+                    className="text-xs text-blue-600 underline underline-offset-2"
+                  >
+                    All {inputTypeIndex[detected.type]?.length ?? detected.tools.length}{" "}
+                    {detected.type} tools →
+                  </Link>
+                </p>
+              )}
               {detected.targets.length > 0 && (
                 <div className="mt-3">
                   <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">

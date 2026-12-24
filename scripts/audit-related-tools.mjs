@@ -199,9 +199,10 @@ console.log(`audit:related — RELATED_TOOLS 配置条目 ${Object.keys(RELATED_
 // 2026-12-23: 587 → 590。B3 批次 58：图像转 Excel、LUT 预览、TextGrid 编辑器。
 // 2026-12-23: 590 → 594。B3 批次 59：ABC/MusicXML 转图片与 PDF（VexFlow 排版）。
 // 2026-12-23: 594 → 597。B3 批次 60：图片转 PDF、HEIC 转 JPG/PNG（补齐能力图悬空 slug）。
+// 2026-12-24: 597 → 600。compress-pdf / video-to-gif / excel-to-json（补齐意图审计的三个内容缺口）。
 // 2026-12-23: 497 → 501。B9 批次 38：OpenAPI 查看、规格差异、转 TypeScript、代码截图。
 // 2026-12-23: 493 → 497。B9 批次 37：Dockerfile 审查、docker run 转 compose、卡诺图化简、Modbus RTU 解码。
-const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 597);
+const BASELINE = Number(process.env.AUDIT_RELATED_BASELINE || 600);
 const actual = VALID.size;
 if (actual !== BASELINE) {
   fail(

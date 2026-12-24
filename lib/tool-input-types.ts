@@ -109,6 +109,37 @@ export function getInputTypes(toolId: string, category: string): InputType[] {
   return out.slice(0, 2);
 }
 
+/**
+ * 扩展名 → 输入类型。面板、拖拽落区、分类页横幅共用这一份映射：
+ * 三处各写一份必然漂移（此前面板与拖拽就各有一份）。
+ */
+export const EXTENSION_TYPES: Record<string, InputType> = {
+  jpg: "Image", jpeg: "Image", png: "Image", webp: "Image", avif: "Image",
+  heic: "Image", heif: "Image", bmp: "Image", tif: "Image", tiff: "Image",
+  ico: "Image",
+  svg: "SVG",
+  pdf: "PDF",
+  csv: "CSV", tsv: "CSV",
+  json: "JSON", jsonl: "JSON",
+  txt: "Text", md: "Text", log: "Text",
+  mp4: "Video", mov: "Video", webm: "Video", mkv: "Video", avi: "Video",
+  mp3: "Audio", wav: "Audio", m4a: "Audio", ogg: "Audio", flac: "Audio",
+  html: "HTML", htm: "HTML", xml: "HTML", yaml: "HTML", yml: "HTML",
+};
+
+/** 手里这些文件分别是什么输入类型（去重，按首次出现排序）。 */
+export function inputKindsOf(files: { name: string }[]): InputType[] {
+  const kinds: InputType[] = [];
+  for (const file of files) {
+    const ext = file.name.toLowerCase().split(".").pop() ?? "";
+    // A .gif is both: image tools open it, GIF-specific tools (encoder, →webp) are
+    // tagged Video because their output is motion. Both are true for the user.
+    const found: InputType[] = ext === "gif" ? ["Image", "Video"] : EXTENSION_TYPES[ext] ? [EXTENSION_TYPES[ext]] : [];
+    for (const kind of found) if (!kinds.includes(kind)) kinds.push(kind);
+  }
+  return kinds;
+}
+
 /** 浏览器 File → 输入类型。魔数优先，MIME 次之，扩展名兜底。 */
 export async function detectInputType(file: File): Promise<InputType | null> {
   const name = file.name.toLowerCase();

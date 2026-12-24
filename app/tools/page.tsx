@@ -14,6 +14,7 @@ import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { UniversalDrop } from "@/components/tools/UniversalDrop";
 import { buildInputTypeIndex } from "@/lib/tool-input-index";
+import { INPUT_TYPES } from "@/lib/tool-input-types";
 import { buildSlimTools, buildToolTitles } from "@/lib/tool-slim";
 
 // 🔴 DEBT-25：原先是 `export const metadata = constructMetadata({ title: PAGE_META["/tools"].title })`。
@@ -179,6 +180,30 @@ export default async function ToolsPage() {
                   className="text-primary underline underline-offset-2 hover:no-underline"
                 >
                   {p.phrase} Converter
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 输入类型入口：/tools/input/<type>
+          「我有这种文件，能拿它做什么」是拖拽推荐和 ⌘K 面板之后的下一步，
+          此前站内没有可点的落点（/tools 不读 searchParams 以保 ISR）。 */}
+      <section className="py-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-xl font-semibold">Have a particular kind of file?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Every tool that takes that input, grouped by category.
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            {INPUT_TYPES.map((type) => (
+              <li key={type}>
+                <Link
+                  href={`/tools/input/${type.toLowerCase()}`}
+                  className="text-primary underline underline-offset-2 hover:no-underline"
+                >
+                  {type} tools
                 </Link>
               </li>
             ))}

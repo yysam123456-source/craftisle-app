@@ -7,6 +7,7 @@ import { BLOG_CATEGORIES } from "@/config/blog";
 import { allPosts, allGuides } from "contentlayer/generated";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
+import { INPUT_TYPES } from "@/lib/tool-input-types";
 import { eligibleIds } from "@/lib/content-seo/eligibility";
 import { CONTENT_ROUTES } from "@/lib/content-seo/config";
 import { listTranslationLangs } from "@/lib/content-seo/loaders";
@@ -69,6 +70,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/presets`, priority: 0.7, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-image-tools`, priority: 0.8, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-dev-tools`, priority: 0.8, changeFreq: "weekly" as const },
+    // 2026-12-24：输入类型落地页 —— /tools/input/<type>，10 张静态页。
+    // 它们只从 ⌘K 面板、Universal Drop 和 /tools 底部的输入类型区入链，
+    // 不进 sitemap 就会重演 /l/* 的孤儿问题。
+    ...INPUT_TYPES.map((type) => ({
+      url: `${baseUrl}/tools/input/${type.toLowerCase()}`,
+      priority: 0.6,
+      changeFreq: "weekly" as const,
+    })),
     // 注：/tools/ai-image-editor、/tools/image-upscale、/tools/ocr-text 曾因
     // 「有静态路由但不在 toolMeta」而在此处手工补收（见 2026-09 提交）。
     // 2026-09-22 三者已补进 toolMeta 并删掉各自的静态 page.tsx（它们此前是

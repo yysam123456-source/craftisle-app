@@ -15,7 +15,7 @@
  *   4. 中文意图用例：一组真人会打的查询，期望工具必须进前 3。
  *
  * 用法：node scripts/audit-intent-coverage.mjs [--json]
- * 基线：AUDIT_INTENT_BASELINE（工具总数），默认 597。
+ * 基线：AUDIT_INTENT_BASELINE（工具总数），默认 600。
  */
 
 import fs from "node:fs";
@@ -23,7 +23,7 @@ import path from "node:path";
 import esbuild from "esbuild";
 
 const ROOT = process.cwd();
-const BASELINE = Number(process.env.AUDIT_INTENT_BASELINE || 597);
+const BASELINE = Number(process.env.AUDIT_INTENT_BASELINE || 600);
 const AS_JSON = process.argv.includes("--json");
 
 let failed = false;
@@ -240,7 +240,7 @@ const CASES = [
   // 带口语套话的问句（"how do i…" / "i want to…"）——套话必须被剥掉，不能稀释匹配。
   ["i want to turn my photo into a pdf", "image-to-pdf"],
   ["how can i remove a page from a pdf", "pdf-workbench"],
-  ["how do i make my pdf smaller", ["resize-pdf-pages", "pdf-tools", "pdf-crop"]],
+  ["how do i make my pdf smaller", "compress-pdf"],
   // 泛媒体词不同写法（photo/photo to image）与两字符 token（id）曾互相打架，钉住。
   ["make image smaller", ["image-compress", "batch-image"]],
   ["blur out a face", ["image-redactor", "video-pixelation"]],
@@ -263,11 +263,15 @@ const CASES = [
   ["手机号 身份证 脱敏", "censor"],
   ["我要把heic照片转成jpg", "heic-to-jpg"],
   ["给身份证打码", ["censor", "image-redactor"]],
-  ["把excel转json", ["csv-json", "csv-to-json"]],
+  ["把excel转json", "excel-to-json"],
   ["提取pdf里的文字", "pdf-text-extractor"],
   ["手机上拍的照片改小尺寸", "image-resize"],
-  // 站点目前没有「压缩 pdf」工具，钉住最接近的入口，补了工具后自然被替换。
-  ["pdf太大帮我压小一点", ["pdf-tools", "resize-pdf-pages", "pdf-crop"]],
+  // 2026-12-24：compress-pdf / video-to-gif / excel-to-json 三个缺口已补，口径收紧为真工具。
+  ["pdf太大帮我压小一点", "compress-pdf"],
+  ["视频转 gif", "video-to-gif"],
+  ["compress a pdf", "compress-pdf"],
+  ["turn my video into a gif", "video-to-gif"],
+  ["excel to json", "excel-to-json"],
 ];
 
 const caseMisses = [];

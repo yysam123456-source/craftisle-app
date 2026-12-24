@@ -6,6 +6,8 @@ import { CATEGORIES, CATEGORY_LIST, toolMeta, type ToolMeta } from "@/lib/tools"
 import { getFeatured } from "@/lib/tool-featured";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { constructMetadata } from "@/lib/utils";
+import { INPUT_TYPES, getInputTypes } from "@/lib/tool-input-types";
+import { HeldFileBanner } from "@/components/tools/HeldFileBanner";
 
 interface PageProps {
   params: Promise<{ key: string }>;
@@ -51,6 +53,17 @@ export default async function CategoryPage({ params }: PageProps) {
     .slice(0, 8);
   const all = [...ids].sort((a, b) => a.localeCompare(b));
 
+  // 「手里的文件」信号：本类目里每种输入类型各有多少工具。
+  // 客户端组件只读 FileStore，不把这个映射塞进全局状态。
+  const kindCounts: Record<string, number> = {};
+  for (const id of ids) {
+    for (const kind of getInputTypes(id, toolMeta[id].category)) {
+      kindCounts[kind] = (kindCounts[kind] ?? 0) + 1;
+    }
+  }
+  // INPUT_TYPES 只用来固定键顺序，避免序列化顺序影响 hydration。
+  const counts = Object.fromEntries(INPUT_TYPES.map((kind) => [kind, kindCounts[kind] ?? 0]));
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <nav aria-label="breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
@@ -65,6 +78,8 @@ export default async function CategoryPage({ params }: PageProps) {
       <p className="mt-3 text-lg text-muted-foreground">
         Edit, convert and explore {label.toLowerCase()} locally in your browser. {ids.length} tools, everything runs locally.
       </p>
+
+      <HeldFileBanner counts={counts} />
 
       {featured.length > 0 && (
         <section className="mt-10">

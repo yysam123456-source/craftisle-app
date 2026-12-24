@@ -602,6 +602,10 @@ const componentLoaders: Record<string, ComponentLoader> = {
   "pdf-merge": () => import("@/components/tools/PdfMergeTool"),
   "svg-to-png-converter": () => import("@/components/tools/SvgToPngConverterTool"),
   // ---- B6 batch 25: form fields to xlsx, grayscale, text stamps ----
+  // ---- 2026-12-24: the three gaps the intent audit kept flagging ----
+  "compress-pdf": () => import("@/components/tools/CompressPdfTool"),
+  "video-to-gif": () => import("@/components/tools/VideoToGifTool"),
+  "excel-to-json": () => import("@/components/tools/ExcelToJsonTool"),
   "pdf-form-to-excel": () => import("@/components/tools/PdfFormToExcelTool"),
   "pdf-to-grayscale": () => import("@/components/tools/PdfToGrayscaleTool"),
   "annotate-pdf": () => import("@/components/tools/AnnotatePdfTool"),
