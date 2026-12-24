@@ -28,6 +28,21 @@ const nextConfig = {
     "/tools/**/*": ["./node_modules/.prisma/client/**/*"],
     "/l/**/*": ["./node_modules/.prisma/client/**/*"],
   },
+
+  // 🔴 2026-12-24：宿主机函数体积限制 250 MB（Netlify）。
+  // 下列依赖全是「浏览器端执行 wasm」的包，服务端不需要它们：
+  // 客户端实际从 public/wasm 加载复制过的产物，见 scripts/copy-wasm-assets.mjs。
+  // 只因它们写在 dependencies 里 + output:'standalone' 全量追踪，才被打进 server function，
+  // 单次部署因此 400（@matbee 250M / @ffmpeg/core 62M / onnxruntime-node 288M / onnxruntime-web 93M）。
+  outputFileTracingExcludes: {
+    "*": [
+      "./node_modules/@matbee/**",
+      "./node_modules/@ffmpeg/core/**",
+      "./node_modules/onnxruntime-node/**",
+      "./node_modules/onnxruntime-web/**",
+      "./node_modules/onnxruntime-common/**",
+    ],
+  },
   
   // Disable the Next.js Dev Tools panel (bottom-left overlay in dev mode)
   devIndicators: false,
