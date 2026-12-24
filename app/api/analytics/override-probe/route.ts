@@ -48,7 +48,6 @@ const PROBE_DESC =
   "Turn any text into a smooth handwriting animation right in your browser. Choose a font, set the speed, and export a video — no sign-up, nothing uploaded.";
 
 function isAuthorized(req: NextRequest): boolean {
-  if (req.headers.get("x-vercel-cron")) return true;
   const auto = req.nextUrl.searchParams.get("autotune");
   if (auto && process.env.GROWTH_AUTOTUNE && auto === process.env.GROWTH_AUTOTUNE) return true;
   const secret = req.nextUrl.searchParams.get("secret");

@@ -13,7 +13,7 @@
  *     真正实现「工具类目长尾词」的 meta 重写（Q1=仅 meta，合规、零部署、当天生效）。
  *
  * 护栏：默认 dryRun 预览；仅 ?apply=1 才写库。PROTECTED_ROUTES 永远不清写。每日上限 40 路由。
- * 鉴权：x-vercel-cron 或 ?secret=<CRON_SECRET>。
+ * 鉴权：GROWTH_AUTOTUNE token 或 ?secret=<CRON_SECRET>。
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -156,7 +156,6 @@ async function revalidateOverrideRoutes(): Promise<{ revalidated: string[]; erro
 }
 
 function isAuthorized(req: NextRequest): boolean {
-  if (req.headers.get("x-vercel-cron")) return true;
   // 🔴 2026-10-15：GROWTH_AUTOTUNE 通道。
   // CRON_SECRET 是 Vercel 的 sensitive 变量，API 不回传明文
   //（GET /v9/projects/{id}/env/{envId}?decrypt=true 的 value 为空），

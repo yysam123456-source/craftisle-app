@@ -25,7 +25,6 @@ const CRON_SECRET = process.env.CRON_SECRET || "";
 const TREND_SOURCE = "suggest";
 
 function isAuthorized(request: Request): boolean {
-  if (request.headers.get("x-vercel-cron")) return true;
   const { searchParams } = new URL(request.url);
   const secret = searchParams.get("secret");
   return !!(CRON_SECRET && secret === CRON_SECRET);

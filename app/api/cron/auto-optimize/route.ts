@@ -2,7 +2,7 @@
  * Vercel Cron：自动优化器（分析 → 改站 → 写入数据库覆盖层）
  * ───────────────────────────────────────────────
  * 触发：vercel.json 中的周级 cron（在 pull-gsc-data 之后，确保 GSC 数据最新）。
- * 鉴权：Vercel Cron 自动带 x-vercel-cron 头；手动触发用 ?secret=<CRON_SECRET>。
+ * 鉴权：?secret=<CRON_SECRET>（由 GitHub Actions seo-cron.yml 每周一触发）。
  *
  * 为什么落地到数据库而不是回写仓库：
  *   GSC Service Account 密钥只配置在 Vercel（敏感、不可导出），「拉 GSC」必须发生在
@@ -32,7 +32,6 @@ export const dynamic = "force-dynamic";
 const CRON_SECRET = process.env.CRON_SECRET || "";
 
 function isAuthorized(req: NextRequest): boolean {
-  if (req.headers.get("x-vercel-cron")) return true;
   const secret = req.nextUrl.searchParams.get("secret");
   return !!(CRON_SECRET && secret === CRON_SECRET);
 }

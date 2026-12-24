@@ -121,13 +121,17 @@ export async function GET(request: Request) {
         // 请求出公网后绕回 Cloudflare，被机器人防护拦截（服务端请求没有浏览器特征头）。
         // 这正是 Vercel Cron 静默失效 12 天的根因：cron 请求同样被 Cloudflare 403，
         // 到不了函数，于是不产生任何日志，lastError 保持 null。
-        // 同进程调用可彻底绕开 Cloudflare，且比一次 HTTP 往返更快。
+        // 同进程调用可彻底绕开边缘层，且比一次 HTTP 往返更快。
+        // 🔴 2026-12-24（迁移 Netlify 后）：不再用 `x-vercel-cron` 头做内部标记。
+        //    该头过去由 Vercel 平台注入、外部伪造不了；Netlify 不剥离任何请求头，
+        //    保留它等于给 /api/cron/* 开了一个「任何人都能伪造」的鉴权旁路。
+        //    现改为内部调用直接带上 CRON_SECRET 查询参数，与外部调用同一鉴权路径。
         try {
           const { GET: pullGscData } = await import("@/app/api/cron/pull-gsc-data/route");
           const origin = new URL(request.url).origin;
-          const inner = new Request(`${origin}/api/cron/pull-gsc-data`, {
-            headers: { "x-vercel-cron": "1" },
-          });
+          const inner = new Request(
+            `${origin}/api/cron/pull-gsc-data?secret=${encodeURIComponent(process.env.CRON_SECRET || "")}`
+          );
           const res = await pullGscData(inner as any);
           heal.status = res.status;
           heal.ok = res.ok;
@@ -174,9 +178,9 @@ export async function GET(request: Request) {
         if (trendAgeDays > 7) {
           const { GET: pullTrends } = await import("@/app/api/cron/pull-trends/route");
           const res = await pullTrends(
-            new Request(`${origin}/api/cron/pull-trends`, {
-              headers: { "x-vercel-cron": "1" },
-            }) as any
+            new Request(
+              `${origin}/api/cron/pull-trends?secret=${encodeURIComponent(process.env.CRON_SECRET || "")}`
+            ) as any
           );
           catchup.push({
             job: "pull-trends",
@@ -201,9 +205,9 @@ export async function GET(request: Request) {
         if (now >= target && (!lastRun || lastRun < target)) {
           const { GET: autoOptimize } = await import("@/app/api/cron/auto-optimize/route");
           const res = await autoOptimize(
-            new NextRequest(`${origin}/api/cron/auto-optimize?apply=1`, {
-              headers: { "x-vercel-cron": "1" },
-            })
+            new NextRequest(
+              `${origin}/api/cron/auto-optimize?apply=1&secret=${encodeURIComponent(process.env.CRON_SECRET || "")}`
+            )
           );
           catchup.push({
             job: "auto-optimize",
