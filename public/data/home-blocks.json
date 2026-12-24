@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-23T22:23:29.888Z",
+  "lastUpdated": "2026-12-24T22:18:22.583Z",
   "totalResources": 19591,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/23/2026)",
+      "subtitle": "Top tools by GitHub stars (12/24/2026)",
       "type": "resource-list",
       "resources": [
         {
@@ -297,6 +297,19 @@
           "tags": []
         },
         {
+          "id": "misc-15937",
+          "name": "Shotcut",
+          "description": "Video Editor / Windows, macOS, Linux",
+          "url": "https://shotcut.org/",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 16033,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "misc-03035",
           "name": "3D Models / Modeling Tools",
           "description": "**",
@@ -360,19 +373,6 @@
           "isFree": false,
           "isOpenSource": false,
           "tags": []
-        },
-        {
-          "id": "adblock-00412",
-          "name": "Big Ass Data Broker Opt-Out List",
-          "description": ", [⁠f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers), [⁠Serus](https://www.serus.ai/) or [⁠Data Broker Watch](https://databrokerswatch.org/) - Data Broker Removal & Opt-Out Methods",
-          "url": "https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List",
-          "category": "Adblock",
-          "categoryName": "Adblock",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
         }
       ],
       "viewAllLink": "/directory/best/best-free-alternatives",
@@ -384,6 +384,19 @@
       "subtitle": "Tools gaining GitHub stars fast",
       "type": "resource-list",
       "resources": [
+        {
+          "id": "reading-05068",
+          "name": "Build your own X",
+          "description": "Advanced Coding Tutorials",
+          "url": "https://github.com/codecrafters-io/build-your-own-x",
+          "category": "Reading",
+          "categoryName": "Reading",
+          "githubStars": 570777,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
         {
           "id": "misc-10052",
           "name": "Awesome List Index",
@@ -398,6 +411,71 @@
           "tags": []
         },
         {
+          "id": "reading-03905",
+          "name": "EbookFoundation Courses",
+          "description": "Courses",
+          "url": "https://github.com/EbookFoundation/free-programming-books#free-online-courses",
+          "category": "Reading",
+          "categoryName": "Reading",
+          "githubStars": 404248,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "reading-05062",
+          "name": "Roadmap",
+          "description": "Developer Roadmaps",
+          "url": "https://roadmap.sh/",
+          "category": "Reading",
+          "categoryName": "Reading",
+          "githubStars": 374459,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "reading-05098",
+          "name": "Interview University",
+          "description": "Software Engineer Study Guides",
+          "url": "https://github.com/jwasham/coding-interview-university",
+          "category": "Reading",
+          "categoryName": "Reading",
+          "githubStars": 366082,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "reading-05058",
+          "name": "Project Based Learning",
+          "description": "Project Based Learning Resources",
+          "url": "https://github.com/practical-tutorials/project-based-learning",
+          "category": "Reading",
+          "categoryName": "Reading",
+          "githubStars": 292146,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "reading-05188",
+          "name": "⁠The Borr Project",
+          "description": "** or **[OSSU Comp Sci](https://github.com/ossu/computer-science)** - Computer Science Roadmap",
+          "url": "https://borr.dev/computer-science/",
+          "category": "Reading",
+          "categoryName": "Reading",
+          "githubStars": 213954,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "misc-14882",
           "name": "MAS",
           "description": "Windows & Office Activation , [2](https://discord.gg/j2yFsV5ZVC)",
@@ -405,84 +483,6 @@
           "category": "Misc",
           "categoryName": "Misc",
           "githubStars": 204235,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-15167",
-          "name": "Excalidraw",
-          "description": "Whiteboard",
-          "url": "https://excalidraw.com/",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 137884,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-14692",
-          "name": "RustDesk",
-          "description": "** / All Platforms",
-          "url": "https://rustdesk.com/",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 136989,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-15055",
-          "name": "Whisper",
-          "description": "Audio Transcription / Windows, macOS, Linux , [2](https://ggml.ai/whisper.cpp/)",
-          "url": "https://github.com/openai/whisper",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 115352,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-09287",
-          "name": "⁠Scrapling",
-          "description": "Web Scraper",
-          "url": "https://github.com/D4Vinci/Scrapling",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 110065,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-14677",
-          "name": "Windows Terminal",
-          "description": ", [Tabby](https://tabby.sh/) , [MobaXterm](https://mobaxterm.mobatek.net/) or [WezTerm](https://wezfurlong.org/wezterm/) - Terminal Emulators / Windows",
-          "url": "https://www.microsoft.com/store/productId/9N0DX20HK701",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 105737,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-09293",
-          "name": "Crawl4AI",
-          "description": "LLM-Friendly Scraper / Crawler",
-          "url": "https://github.com/unclecode/crawl4ai",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 89238,
           "icon": null,
           "isFree": false,
           "isOpenSource": false,
