@@ -19,6 +19,7 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import { fetchSuggestBreadth, TREND_SEED_QUERIES } from "@/lib/seo/trends-client";
+import { bulkUpsert } from "@/lib/seo/bulk-write";
 
 const prisma = new PrismaClient();
 const CRON_SECRET = process.env.CRON_SECRET || "";
@@ -58,6 +59,9 @@ export async function GET(request: Request) {
     let skippedNoProvider = 0;
     const failures: string[] = [];
 
+    // 2026-12-24：原为逐行 upsert（每行一次 DB 往返），在 Netlify 函数时限下同样会 504，
+    //   改为收集后单条 SQL 批量写入（语义不变）。
+    const trendRows: Array<Record<string, unknown>> = [];
     for (const row of rows) {
       if (row.provider === "none") {
         skippedNoProvider++;
@@ -69,22 +73,24 @@ export async function GET(request: Request) {
       const previousCount = comparable ? prevMap.get(row.seed)! : null;
       const growth = previousCount != null ? (row.breadth - previousCount) / (previousCount || 1) : null;
 
-      await prisma.searchTrend.upsert({
-        where: {
-          query_source_weekStart: { query: row.seed, source: TREND_SOURCE, weekStart: lastWeek },
-        },
-        create: {
-          query: row.seed,
-          source: TREND_SOURCE,
-          count: row.breadth,
-          previousCount,
-          growth,
-          weekStart: lastWeek,
-        },
-        update: { count: row.breadth, previousCount, growth },
+      trendRows.push({
+        query: row.seed,
+        source: TREND_SOURCE,
+        count: row.breadth,
+        previousCount,
+        growth,
+        weekStart: lastWeek,
       });
-      inserted++;
     }
+
+    await bulkUpsert(prisma, {
+      table: "SearchTrend",
+      columns: ["id", "query", "source", "count", "previousCount", "growth", "weekStart"],
+      conflictColumns: ["query", "source", "weekStart"],
+      updateColumns: ["count", "previousCount", "growth"],
+      rows: trendRows,
+    });
+    inserted = trendRows.length;
 
     console.log(
       `[Trends Cron] Inserted ${inserted} records (source=${TREND_SOURCE}, providers=${providers.join("/") || "none"}, skipped=${skippedNoProvider})`

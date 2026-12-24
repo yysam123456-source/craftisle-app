@@ -16,6 +16,7 @@ import { PrismaClient, Prisma } from "@prisma/client";
 import { fetchGscData, fetchGscPerformance, classifyQueryType } from "@/lib/seo/gsc-client";
 import { computeCompetitorCoverage, CompetitorCoverageRow } from "@/lib/seo/competitors";
 import { SITES, resolveSiteSlug } from "@/lib/seo/sites";
+import { bulkUpsert } from "@/lib/seo/bulk-write";
 
 const prisma = new PrismaClient();
 const CRON_SECRET = process.env.CRON_SECRET || "";
@@ -254,15 +255,25 @@ export async function GET(request: Request) {
       snapshotAt,
     }));
 
-    await prisma.$transaction(
-      searchQueries.map((sq) =>
-        prisma.searchQuery.upsert({
-          where: { query_country_device_snapshotAt: { query: sq.query, country: "global", device: "all", snapshotAt: sq.snapshotAt } },
-          create: sq,
-          update: { clicks: sq.clicks, impressions: sq.impressions, ctr: sq.ctr, position: sq.position },
-        })
-      )
-    );
+    // 批量写入 SearchQuery（country=global）
+    // 2026-12-24：原为 $transaction(逐行 upsert)，500 行 × 单次往返 ≈ 700ms ⇒ 必然超过
+    //   Netlify 函数时限（实测 504 Inactivity Timeout）。改为单条 SQL 批量 upsert。
+    await bulkUpsert(prisma, {
+      table: "SearchQuery",
+      columns: ["id", "query", "country", "device", "clicks", "impressions", "ctr", "position", "snapshotAt"],
+      conflictColumns: ["query", "country", "device", "snapshotAt"],
+      updateColumns: ["clicks", "impressions", "ctr", "position"],
+      rows: searchQueries.map((sq) => ({
+        query: sq.query,
+        country: "global",
+        device: "all",
+        clicks: sq.clicks,
+        impressions: sq.impressions,
+        ctr: sq.ctr,
+        position: sq.position,
+        snapshotAt: sq.snapshotAt,
+      })),
+    });
     results.queriesInserted = queries.length;
     console.log(`[GSC Cron] Inserted ${queries.length} global queries`);
 
@@ -301,15 +312,23 @@ export async function GET(request: Request) {
       runError = runError || countryRes.error;
     } else if (countryRes.rows.length > 0) {
       const countryRows = countryRes.rows.filter((r) => r.country && r.country !== "global");
-      await prisma.$transaction(
-        countryRows.map((r) =>
-          prisma.searchQuery.upsert({
-            where: { query_country_device_snapshotAt: { query: r.query, country: r.country, device: "all", snapshotAt } },
-            create: { query: r.query, country: r.country, device: "all", clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position, snapshotAt },
-            update: { clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position },
-          })
-        )
-      );
+      // 2026-12-24：国家维度最多 5000 行，原逐行 upsert 在 Netlify 上必定超时，改单条 SQL 批量写
+      await bulkUpsert(prisma, {
+        table: "SearchQuery",
+        columns: ["id", "query", "country", "device", "clicks", "impressions", "ctr", "position", "snapshotAt"],
+        conflictColumns: ["query", "country", "device", "snapshotAt"],
+        updateColumns: ["clicks", "impressions", "ctr", "position"],
+        rows: countryRows.map((r) => ({
+          query: r.query,
+          country: r.country,
+          device: "all",
+          clicks: r.clicks,
+          impressions: r.impressions,
+          ctr: r.ctr,
+          position: r.position,
+          snapshotAt,
+        })),
+      });
       results.countryRowsInserted = countryRows.length;
       console.log(`[GSC Cron] Inserted ${countryRows.length} country-segmented rows`);
     }
@@ -322,14 +341,23 @@ export async function GET(request: Request) {
       if (pageRes.error) {
         results.errors.push(`site-metrics: ${pageRes.error}`);
       } else if (pageRes.rows.length > 0) {
-        // 1) 确保 8 个站点都已存在
-        for (const s of SITES) {
-          await prisma.site.upsert({
-            where: { slug: s.slug },
-            create: { slug: s.slug, name: s.name, host: s.host, color: s.color, enabled: true },
-            update: { name: s.name, host: s.host, color: s.color, enabled: true },
-          });
-        }
+        // 1) 确保 8 个站点都已存在（2026-12-24：8 次串行 upsert 改为单条 SQL）
+        await bulkUpsert(prisma, {
+          table: "Site",
+          columns: ["id", "slug", "name", "host", "color", "enabled"],
+          conflictColumns: ["slug"],
+          updateColumns: ["name", "host", "color", "enabled"],
+          rows: SITES.map((s) => ({
+            slug: s.slug,
+            name: s.name,
+            host: s.host,
+            color: s.color,
+            enabled: true,
+          })),
+        });
+        // 一次性取回 slug → id，避免后续每站点一次 findUnique
+        const siteRows = await prisma.site.findMany({ select: { id: true, slug: true } });
+        const siteIdBySlug = new Map(siteRows.map((row) => [row.slug, row.id]));
         // 2) 按主机名归类聚合
         type Bucket = {
           impressions: number; clicks: number; posSumImpressionWeighted: number;
@@ -384,83 +412,81 @@ export async function GET(request: Request) {
             pb.queries.set(r.query, { impressions: r.impressions, clicks: r.clicks, position: r.position });
           }
         }
-        // 3) 写入 SiteMetric
-        let sitesWritten = 0;
+        // 3) 写入 SiteMetric（2026-12-24：逐站点 upsert → 单条 SQL）
+        const siteMetricRows: Array<Record<string, unknown>> = [];
         for (const [slug, b] of buckets) {
-          const site = await prisma.site.findUnique({ where: { slug } });
-          if (!site) continue;
+          const siteId = siteIdBySlug.get(slug);
+          if (!siteId) continue;
           const topQ = Array.from(b.queries.entries())
             .map(([query, v]) => ({ query, ...v }))
             .sort((a, c) => c.impressions - a.impressions)
             .slice(0, 10);
-          await prisma.siteMetric.upsert({
-            where: { siteId_weekStart: { siteId: site.id, weekStart: snapshotAt } },
-            create: {
-              siteId: site.id,
-              weekStart: snapshotAt,
-              impressions: b.impressions,
-              clicks: b.clicks,
-              avgPosition: b.impressions > 0 ? b.posSumImpressionWeighted / b.impressions : 0,
-              avgCtr: b.impressions > 0 ? b.ctrImpressionWeighted / b.impressions : 0,
-              queryCount: b.queryCount,
-              uniquePages: b.pages.size,
-              topQueries: JSON.stringify(topQ),
-            },
-            update: {
-              impressions: b.impressions,
-              clicks: b.clicks,
-              avgPosition: b.impressions > 0 ? b.posSumImpressionWeighted / b.impressions : 0,
-              avgCtr: b.impressions > 0 ? b.ctrImpressionWeighted / b.impressions : 0,
-              queryCount: b.queryCount,
-              uniquePages: b.pages.size,
-              topQueries: JSON.stringify(topQ),
-            },
+          siteMetricRows.push({
+            siteId,
+            weekStart: snapshotAt,
+            impressions: b.impressions,
+            clicks: b.clicks,
+            avgPosition: b.impressions > 0 ? b.posSumImpressionWeighted / b.impressions : 0,
+            avgCtr: b.impressions > 0 ? b.ctrImpressionWeighted / b.impressions : 0,
+            queryCount: b.queryCount,
+            uniquePages: b.pages.size,
+            topQueries: JSON.stringify(topQ),
+            updatedAt: new Date(),
           });
-          sitesWritten += 1;
         }
+        await bulkUpsert(prisma, {
+          table: "SiteMetric",
+          columns: [
+            "id", "siteId", "weekStart", "impressions", "clicks",
+            "avgPosition", "avgCtr", "queryCount", "uniquePages", "topQueries", "updatedAt",
+          ],
+          conflictColumns: ["siteId", "weekStart"],
+          updateColumns: [
+            "impressions", "clicks", "avgPosition", "avgCtr",
+            "queryCount", "uniquePages", "topQueries", "updatedAt",
+          ],
+          rows: siteMetricRows,
+        });
+        const sitesWritten = siteMetricRows.length;
         console.log(`[GSC Cron] SiteMetric written for ${sitesWritten} sub-sites`);
 
         // 🔴 2026-11-03：写页面级归因（PageMetric）。
         //   这是「有曝光页面数」之外的那一半数据 —— URL 列表 + 每个 URL 的曝光/点击/位次。
         //   没有它就只能知道「有 23 个页有曝光」，不知道是哪 23 个、更不知道谁在涨。
-        let pagesWritten = 0;
-        const siteIdsBySlug = new Map<string, string>();
-        for (const s of SITES) {
-          const row = await prisma.site.findUnique({ where: { slug: s.slug } });
-          if (row) siteIdsBySlug.set(s.slug, row.id);
-        }
+        // 2026-12-24：逐 URL upsert → 单条 SQL（页面维度可达数百行，逐条写入必超时）
+        const pageMetricRows: Array<Record<string, unknown>> = [];
         for (const [pk, pb] of pageBuckets) {
           const sep = pk.indexOf("||");
           const slug = pk.slice(0, sep);
           const page = pk.slice(sep + 2);
-          const siteId = siteIdsBySlug.get(slug);
+          const siteId = siteIdBySlug.get(slug);
           if (!siteId || !page) continue;
           const topQ = Array.from(pb.queries.entries())
             .map(([query, v]) => ({ query, ...v }))
             .sort((a, c) => c.impressions - a.impressions)
             .slice(0, 10);
-          await prisma.pageMetric.upsert({
-            where: { siteId_page_weekStart: { siteId, page, weekStart: snapshotAt } },
-            create: {
-              siteId,
-              page,
-              weekStart: snapshotAt,
-              impressions: pb.impressions,
-              clicks: pb.clicks,
-              position: pb.impressions > 0 ? pb.posSumImpressionWeighted / pb.impressions : 0,
-              queryCount: pb.queryCount,
-              topQueries: JSON.stringify(topQ),
-            },
-            update: {
-              impressions: pb.impressions,
-              clicks: pb.clicks,
-              position: pb.impressions > 0 ? pb.posSumImpressionWeighted / pb.impressions : 0,
-              queryCount: pb.queryCount,
-              topQueries: JSON.stringify(topQ),
-            },
+          pageMetricRows.push({
+            siteId,
+            page,
+            weekStart: snapshotAt,
+            impressions: pb.impressions,
+            clicks: pb.clicks,
+            position: pb.impressions > 0 ? pb.posSumImpressionWeighted / pb.impressions : 0,
+            queryCount: pb.queryCount,
+            topQueries: JSON.stringify(topQ),
           });
-          pagesWritten += 1;
         }
+        await bulkUpsert(prisma, {
+          table: "PageMetric",
+          columns: [
+            "id", "siteId", "page", "weekStart",
+            "impressions", "clicks", "position", "queryCount", "topQueries",
+          ],
+          conflictColumns: ["siteId", "page", "weekStart"],
+          updateColumns: ["impressions", "clicks", "position", "queryCount", "topQueries"],
+          rows: pageMetricRows,
+        });
+        const pagesWritten = pageMetricRows.length;
         console.log(`[GSC Cron] PageMetric written for ${pagesWritten} URLs`);
       }
     } catch (e: any) {
@@ -533,16 +559,23 @@ export async function GET(request: Request) {
       };
     });
 
-    const rankingResults = await Promise.all(
-      rankingOps.map((op) =>
-        prisma.rankingSnapshot.upsert({
-          where: { keyword_url_snapshotAt: { keyword: op.keyword, url: op.url, snapshotAt } },
-          create: op.snapshot,
-          update: { position: op.snapshot.position, previousPosition: op.snapshot.previousPosition, change: op.snapshot.change },
-        })
-      )
-    );
-    results.rankingsUpdated = rankingResults.length;
+    // 2026-12-24：100 条并发 upsert → 单条 SQL（并发在单连接池上仍是多次往返）
+    await bulkUpsert(prisma, {
+      table: "RankingSnapshot",
+      columns: ["id", "keyword", "url", "position", "previousPosition", "change", "source", "snapshotAt"],
+      conflictColumns: ["keyword", "url", "snapshotAt"],
+      updateColumns: ["position", "previousPosition", "change"],
+      rows: rankingOps.map((op) => ({
+        keyword: op.keyword,
+        url: op.url,
+        position: op.snapshot.position,
+        previousPosition: op.snapshot.previousPosition,
+        change: op.snapshot.change,
+        source: op.snapshot.source,
+        snapshotAt,
+      })),
+    });
+    results.rankingsUpdated = rankingOps.length;
 
     const alertOps = rankingOps.filter((op) => op.alert).map((op) => op.alert!);
     results.alertsCreated = await createAlertsIfAbsent(prisma, snapshotAt, alertOps);
@@ -624,13 +657,19 @@ async function aggregateSearchTrends(
     return { query: c.query, source: "gsc" as const, count: c.impressions, previousCount: prev?.impressions ?? null, growth, weekStart };
   });
 
-  await Promise.all(
-    trends.map((t) =>
-      prisma.searchTrend.upsert({
-        where: { query_source_weekStart: { query: t.query, source: t.source, weekStart } },
-        create: t,
-        update: { count: t.count, previousCount: t.previousCount, growth: t.growth },
-      })
-    )
-  );
+  // 2026-12-24：逐条 upsert → 单条 SQL
+  await bulkUpsert(prisma, {
+    table: "SearchTrend",
+    columns: ["id", "query", "source", "count", "previousCount", "growth", "weekStart"],
+    conflictColumns: ["query", "source", "weekStart"],
+    updateColumns: ["count", "previousCount", "growth"],
+    rows: trends.map((t) => ({
+      query: t.query,
+      source: t.source,
+      count: t.count,
+      previousCount: t.previousCount,
+      growth: t.growth,
+      weekStart: t.weekStart,
+    })),
+  });
 }
