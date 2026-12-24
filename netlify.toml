@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "npm run build; echo '=== STANDALONE SIZE ==='; du -sh .next/standalone 2>/dev/null; du -sh .next/standalone/node_modules 2>/dev/null; du -sh .next/standalone/node_modules/* 2>/dev/null | sort -hr | head -25; echo '=== END SIZE ==='; true"
   publish = ".next"
 
 [build.environment]
