@@ -348,13 +348,15 @@ export async function GET(request: Request) {
     } else if (runVsSuccessGapHours !== null && runVsSuccessGapHours > 0.5) {
       cronDiagnosis = `cron 已派发但执行失败：最近运行 ${new Date(lastRunAt).toISOString()} 比最后成功晚 ${runVsSuccessGapHours}h → 排查代码/依赖${lastError ? "" : "（注意 lastError 为 null，失败路径漏记了错误）"}`;
     } else {
-      // ⚠️ 别再把这条读成「Cloudflare 拦截」。
-      // 2026-09-22 查证：Vercel API 的 crons.definitions[].host 是 craftisle-*.vercel.app
-      // ⇒ cron 打的是部署自身域名、不走自定义域，CF 根本不在链路上；
-      // 且从外部带 ?secret 直调该端点实测 200。真相是**套餐限制**：
-      // Hobby 每天最多一次 + 时间不精确，而本项目的 cron 是每周一 / 每月 1+15 日，
-      // 因此「长时间无运行」通常只是还没到点，不等于故障。
-      cronDiagnosis = `cron 未派发：最近运行(${new Date(lastRunAt).toISOString()})即最后成功。注意本项目账号为 Hobby 套餐，cron 每天最多一次且不精确，而 vercel.json 配的是每周一/每月 1+15 日 ⇒ 长时间无运行多为「未到点」而非故障。若已过点仍无运行，再查 Vercel 项目 Crons 页签的注册状态（勿再怀疑 Cloudflare，CF 不在 cron 链路上）；补偿调度见 .github/workflows/seo-cron.yml`;
+      // ⚠️ 2026-12-24 更新：主站已从 Vercel 迁至 Netlify，Vercel 三项目已删除。
+      // 现在**不存在平台自带的 cron**，所有周期任务统一由 GitHub Actions 驱动：
+      //   · .github/workflows/seo-cron.yml  每日 UTC 05:10（门禁 + 拉数据 + 简报 + GEO 日审）
+      //   · .github/workflows/sync-data.yml 每日 UTC 18:00
+      //   · .github/workflows/generate-content.yml 每周日 UTC 19:00
+      // 因此「长时间无运行」的正确排查方向是 GitHub Actions 的运行记录，
+      // **不要再去 Vercel 项目 Crons 页签看**（项目已不存在），也不要怀疑 Cloudflare：
+      // craftisle.com 的 DNS 已指向 Netlify 且不经过 CF 代理，CF 不在链路上。
+      cronDiagnosis = `cron 未派发：最近运行(${new Date(lastRunAt).toISOString()})即最后成功。平台自带 cron 已随 Vercel 删除，周期任务现由 GitHub Actions 承担（seo-cron.yml 每日 UTC 05:10）⇒ 请查该仓库 Actions 页面的运行记录；若 workflow 被「60 天无提交自动停用」，点一次 Enable workflow 即可。`;
     }
 
     // 注：陈旧告警的生命周期处理已上移到 Promise.all 之前（见下方 heal 之后的告警块），

@@ -1,20 +1,26 @@
-name: SEO Cron (Vercel 补偿调度)
+name: SEO Cron (每日数据管道与门禁)
 
 # ── 为什么需要这个文件 ─────────────────────────────────────────────
-# Vercel 账号是 Hobby 套餐，cron 有两条硬限制：
-#   ① 每个 cron 每天最多触发一次（更频繁的表达式会让部署直接失败）
-#   ② 触发时间不精确（±59 分钟）
-# 而 vercel.json 里配的是「每周一 06:00Z / 每周一 07:00Z / 每月 1+15 日 08:00Z」，
-# 于是 GSC 数据最长会陈旧一周，热词更是半月才刷一次。
-# 本 workflow 用 GitHub Actions 免费调度补偿触发，不依赖 Vercel 套餐。
+# 本管道同时承担两件事，缺一不可：
+#   ① **质量门禁**（11 道）：JSON 合法性、页面矩阵对齐、sitemap、related、overrides、
+#      schema、手写清单、正文厚度、tsc 类型、lastmod 台账、IndexNow 提交。
+#      这些是纯仓库内检查，与托管平台无关。
+#   ② **数据采集触发**：打自己站点的 /api/cron/* 拉 GSC、拉热词、生成简报。
 #
-# ── 为什么优先打 *.vercel.app 而不是 craftisle.com ─────────────────
-# 2026-09-22 实测：GitHub 运行器（机房 IP）请求 https://craftisle.com/api/cron/*
-# 被 Cloudflare 机器人防护返回 **403**；而 Vercel cron 自己打的是部署域名
-# （crons.definitions[].host = craftisle-*.vercel.app），根本不经过 CF。
-# 所以这里按「Vercel 稳定生产别名 → 自定义域」顺序尝试，命中即用。
-# 注意：Vercel 每次部署后 crons 的 host 会换成新的部署域名，因此这里用
-# 项目级稳定别名 craftisle-app.vercel.app，而不是带 hash 的部署域名。
+# ── 2026-12-24 迁移：Vercel → Netlify ──────────────────────────────
+# 原动机是补 Vercel Hobby cron 的两条硬限制（每 cron 每天最多一次、±59 分钟不准）。
+# 现主站已迁至 Netlify，Vercel 三项目已删除，因此：
+#   · vercel.json 的 crons 已成死配置（已移除），其职能由本 workflow 承接，
+#     包括原先只在 vercel.json 里跑的 auto-optimize（周一）。
+#   · HOSTS 不再打 *.vercel.app（那些别名随项目删除已返回 402）。
+#
+# ── 为什么现在可以直接打 craftisle.com ────────────────────────────
+# 2026-09-22 曾有实测：GitHub 运行器请求 https://craftisle.com/api/cron/* 被
+# Cloudflare 机器人防护 403，故当时改打 *.vercel.app 绕开 CF。
+# 2026-12-24 起 craftisle.com 的 DNS 已改为指向 Netlify 且**不经过 CF 代理**
+# （A 记录 proxied=false），该 403 前提已消失，可直接打自定义域。
+# 仍保留 craftisle-app.netlify.app 作为兜底：自定义域证书续期/边缘传播期间
+# 出现过 curl 60（SNI 证书不匹配）导致全站 000，兜底域名可让管道继续跑。
 #
 # ── 维护提醒 ──────────────────────────────────────────────────────
 # GitHub 会在仓库连续 60 天无提交后停用定时 workflow；
@@ -42,7 +48,7 @@ jobs:
       contents: write
 
     env:
-      HOSTS: "craftisle-app.vercel.app craftisle-app-yysam123456-7242s-projects.vercel.app craftisle.com"
+      HOSTS: "craftisle.com craftisle-app.netlify.app"
 
     steps:
       # 🔴🔴 2026-10-20（DEBT-27）：**必须先 checkout + 装依赖，再跑任何 npm step。**
@@ -274,6 +280,41 @@ jobs:
             fi
           done
           [ "$ok" = "1" ] || { echo "::error::所有 host 均未返回 200"; exit 1; }
+
+      # ── auto-optimize（周一 · 不阻断）────────────────────────────────
+      # 2026-12-24 从 vercel.json 的 crons 迁入。原为 vercel.json 的
+      # `0 7 * * 1`（周一 07:00Z），排在 pull-gsc-data 之后，确保分析用的是最新
+      # GSC 数据；此处保持同样顺序与星期。
+      # 语义：读 GSC 找话题缺口 → 生成 meta 覆盖层 → upsert 进 Postgres，
+      # 页面经 page-meta.ts 的 PAGE_META Proxy 自动生效。默认 dryRun，
+      # 只有 ?apply=1 才真正写库。
+      # 不阻断的理由：这是「优化」不是「门禁」，且强依赖 GSC 服务账号密钥；
+      # 密钥缺失时应降级告警而非让整条数据管道失败（管道断过一次代价是 5 周）。
+      - name: 触发 auto-optimize（仅周一 · 不阻断）
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -uo pipefail
+          if [ "$(date -u +%u)" != "1" ]; then
+            echo "今天不是周一（UTC weekday=$(date -u +%u)），跳过 auto-optimize"
+            exit 0
+          fi
+          if [ -z "${CRON_SECRET:-}" ]; then
+            echo "::warning::缺少 CRON_SECRET，跳过 auto-optimize"
+            exit 0
+          fi
+          for h in $HOSTS; do
+            code=$(curl -sS --retry 2 --retry-delay 5 --retry-connrefused \
+              --max-time 300 -o /tmp/opt.json -w '%{http_code}' \
+              -H 'User-Agent: craftisle-gh-cron' \
+              "https://$h/api/cron/auto-optimize?apply=1&secret=${CRON_SECRET}") || code=000
+            echo "$h → HTTP $code"
+            if [ "$code" = "200" ]; then
+              head -c 600 /tmp/opt.json; echo
+              exit 0
+            fi
+          done
+          echo "::warning::auto-optimize 所有 host 均未返回 200（不阻断）"
 
       - name: 触发 pull-trends（仅周一）
         env:

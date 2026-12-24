@@ -3,6 +3,13 @@ name: Deploy to Netlify
 on:
   push:
     branches: [main]
+    # 2026-12-24 新增：免费层按 credits 计费，一次生产构建 15 credits（约 20 次/月）。
+    # 仅改 workflow 或参考文档不影响构建产物，跳过可省下一次构建额度。
+    # 注意：data/ 与 content/ **绝不能**忽略——它们直接驱动生成的静态页。
+    paths-ignore:
+      - '.github/**'
+      - 'docs/**'
+      - '**.md'
   workflow_dispatch:
 
 concurrency:
