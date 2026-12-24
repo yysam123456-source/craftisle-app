@@ -17,7 +17,10 @@
 
 import { randomUUID } from "node:crypto";
 
-const QUOTED_PARAM_LIMIT = 50000; // Postgres 参数上限 65535，留余量
+// ⚠️ Postgres 官方上限是 65535 个绑定变量，但 Neon（PgBouncer 事务池 + prepared statement）
+// 实测硬限 32767：超出即报 "too many bind variables in prepared statement"。
+// 这里按 30000 取整，留足余量（9 列 ⇒ 单条语句最多 3333 行）。
+const QUOTED_PARAM_LIMIT = 30000;
 
 export interface BulkUpsertOptions {
   /** 表名（Prisma 模型名，未使用 @@map，与库内表名一致） */
