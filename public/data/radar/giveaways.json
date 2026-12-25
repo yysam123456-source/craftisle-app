@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
   "items": [
     {
-      "id": "giveawayoftheday:5a23c7ff930c",
-      "title": "SnippyText 1.0.44",
-      "url": "https://www.giveawayoftheday.com/snippytext/",
+      "id": "giveawayoftheday:77f4d4721317",
+      "title": "Christmas Elf 3.6",
+      "url": "https://www.giveawayoftheday.com/christmas-elf-3-6/",
       "source": "giveawayoftheday",
       "sourceName": "Giveaway of the Day",
-      "publishedAt": "2026-12-24",
-      "expiresAt": "2026-12-24"
+      "publishedAt": "2026-12-25",
+      "expiresAt": "2026-12-25"
     },
     {
       "id": "sharewareonsale:b2ed476dbef2",
@@ -20,22 +20,13 @@
       "expiresAt": null
     },
     {
-      "id": "sharewareonsale:aa7f97239153",
-      "title": "VCap Downloader PRO",
-      "url": "https://sharewareonsale.com/s/free-vcap-downloader-pro-100-discount",
-      "source": "sharewareonsale",
-      "sourceName": "SharewareOnSale",
-      "publishedAt": "2026-12-22",
-      "expiresAt": null
-    },
-    {
       "id": "tickcoupon:706e1f67fe02",
       "title": "SoftOrbits Focus Stacking Software (Lifetime) – Merges A Bracketed Series Into One Image",
       "url": "https://giveaway.tickcoupon.com/softorbits-focus-stacking-software-free/",
       "source": "tickcoupon",
       "sourceName": "TickCoupon",
       "publishedAt": "2026-12-18",
-      "expiresAt": "2026-12-25"
+      "expiresAt": null
     },
     {
       "id": "tickcoupon:7ce885060071",
