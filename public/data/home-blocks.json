@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-24T22:18:22.583Z",
+  "lastUpdated": "2026-12-25T22:16:46.344Z",
   "totalResources": 19591,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/24/2026)",
+      "subtitle": "Top tools by GitHub stars (12/25/2026)",
       "type": "resource-list",
       "resources": [
         {
@@ -411,6 +411,19 @@
           "tags": []
         },
         {
+          "id": "reading-13562",
+          "name": "Free-Programming-Books",
+          "description": "Programming Book Index",
+          "url": "https://ebookfoundation.github.io/free-programming-books-search/",
+          "category": "Reading",
+          "categoryName": "Reading",
+          "githubStars": 404298,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "reading-03905",
           "name": "EbookFoundation Courses",
           "description": "Courses",
@@ -470,19 +483,6 @@
           "category": "Reading",
           "categoryName": "Reading",
           "githubStars": 213954,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "misc-14882",
-          "name": "MAS",
-          "description": "Windows & Office Activation , [2](https://discord.gg/j2yFsV5ZVC)",
-          "url": "https://rentry.co/FMHYB64#mas",
-          "category": "Misc",
-          "categoryName": "Misc",
-          "githubStars": 204235,
           "icon": null,
           "isFree": false,
           "isOpenSource": false,
