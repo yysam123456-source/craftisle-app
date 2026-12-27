@@ -138,34 +138,38 @@ function main() {
 }
 
 /**
- * best 变体：不再写 308 规则，改为让变体 URL 走真实 404（2026-12-27 改）。
+ * best 变体 308：把 563 个历史变体逐条指向 canonical 基址（2026-12-27 修正版）
  *
- * 原先的写法是把 563 个历史变体（{base}-2026 / {base}-tools / {base}-tools-2026）
- * 逐条写成 308 指向 canonical 基址。但实测 Cloudflare Pages 的 _redirects
- * 并不认文档写的「2,000 条静态规则」——逐条压测下来只生效约 120 条：
- *   规则 #100  → 308  ✅
- *   规则 #121  → 308  ✅
- *   规则 #151  → 404  ❌
- *   规则 #587  → 404  ❌
- * 555 条变体规则把配额占满，导致真正必要的规则（/directory/compare 的 301/308、
- * 以及文件前面那几组 /tools 的 301）被挤到失效区。这才是 compare 收敛后
- * 那三条规则在 preview 上能过、在生产域上过不了的真实原因。
+ * 【上一版错在哪】
+ * 上一版误判成「Cloudflare 只认约 120 条规则」，于是把 555 条变体 308 全删了、
+ * 让变体走硬 404。真实原因是顺序问题，不是条数上限：
  *
- * 重新判断这 555 条到底值不值：
- *   - 这 563 个变体 URL 是旧版自动生成的，GSC 实测点击 0；
- *   - 它们在旧版产物里本来就是 __next_error__ 空壳（HTTP 200，无内容），
- *     对 Google 是软 404，不是有价值的老页面；
- *   - 硬 404 是比 308 更正确的信号：明确告诉搜索引擎「这些 URL 不存在」，
- *     索引会自然衰减。308 只是把权重转过去，而它们本来没有权重。
+ *   workers-sdk 的 parseRedirects.ts 里，一行算「静态」必须同时满足三条：
+ *   ① 源没有 *   ② 源没有 :placeholder   ③ 它之前从未出现过动态行。
+ *   第一条动态行一出现，标志位永久打开 —— 之后哪怕 /old /new 301 这种
+ *   纯静态行也会被计入「动态」额度。动态额度只有 100 条，超了就打一行
+ *   "Skipping remaining N lines" 然后 break，后面全部静默消失，
+ *   而且只是 warning，build 依然是绿的。
  *
- * 所以：变体不生成页面、不写规则、直接 404。_redirects 回到约 56 条，
- * 全部落在 Cloudflare 实际生效的配额内。
+ *   我们为了收敛 compare 在第 54 行放了 /directory/compare/:paid/*，
+ *   后面 555 条变体静态规则因此全被算成动态，100 条用完即截断。
+ *   实测断点 #121 生效 / #151 失效，正好等于「动态行之后 100 条」。
  *
- * .best-variants.json 仍由页面在构建期导出 —— 它是一份精确的「变体→基址」
- * 映射，将来若迁到 Workers（可用代码做重定向）可以直接复用，成本只有一次写文件。
+ * 【现在的做法】
+ *   - public/_redirects 里所有静态规则在前，动态规则集中在文件末尾的
+ *     「动态规则分隔线」之下；
+ *   - 本函数把变体 308 插到那条分隔线之前（即静态区末尾），保证它们计入静态额度
+ *     （588 条 << 2,000）；
+ *   - 插入后立刻跑 scripts/check-redirects.mjs，用同一套 parser 逻辑复算，
+ *     一旦会被截断就让构建失败 —— 不允许「build 绿、线上静默失效」再发生。
+ *
+ * 影射来源优先 .best-variants.json（页面在 generateStaticParams 阶段导出的
+ * 精确映射，覆盖率 100%）；缺失时按历史后缀推演兜底。
  */
+const DYNAMIC_SECTION_MARKER = "# ── 动态规则：以下必须保持在本文件最末尾 ──";
+
 function buildBestVariantRedirects() {
-  console.log("\n=== 5/5 best 变体处理 ===");
+  console.log("\n=== 5/5 best 变体 308 ===");
   const dir = join(ROOT, "out", "directory", "best");
   if (!existsSync(dir)) {
     console.log("  无 best 产物，跳过");
@@ -174,31 +178,48 @@ function buildBestVariantRedirects() {
   const bases = readdirSync(dir)
     .filter((f) => f.endsWith(".html"))
     .map((f) => f.replace(/\.html$/, ""));
+  const baseSet = new Set(bases);
 
+  // 1) 生成「变体 → 基址」规则
+  const rules = [];
   const mapPath = join(ROOT, ".best-variants.json");
-  let variantCount = 0;
   if (existsSync(mapPath)) {
     const map = JSON.parse(readFileSync(mapPath, "utf8"));
-    variantCount = Object.keys(map).length;
+    for (const [variant, target] of Object.entries(map)) {
+      if (baseSet.has(variant)) continue; // 变体本身成了真实页面时不要覆盖
+      rules.push(`/directory/best/${variant}  /directory/best/${target}  308`);
+    }
+    console.log(`  映射来源: .best-variants.json（精确映射，${rules.length} 条）`);
+  } else {
+    for (const base of bases) {
+      for (const suffix of ["-2026", "-tools", "-tools-2026"]) {
+        const variant = base + suffix;
+        if (baseSet.has(variant)) continue;
+        if (variant.includes("-tools-tools")) continue;
+        rules.push(`/directory/best/${variant}  /directory/best/${base}  308`);
+      }
+    }
+    console.log(`  映射来源: 后缀推演（无 .best-variants.json，${rules.length} 条）`);
   }
 
+  // 2) 插到动态规则分隔线之前
   const redirPath = join(ROOT, "out", "_redirects");
   const existing = existsSync(redirPath) ? readFileSync(redirPath, "utf8") : "";
-  const marker = "# ── best 变体 308（构建期生成，勿手改）──";
-  if (existing.includes(marker)) {
-    // 清掉旧版遗留的变体规则段，避免规则数超限把后面的规则挤掉
-    writeFileSync(redirPath, `${existing.split(marker)[0].trimEnd()}\n`);
-    console.log("  已清除旧版遗留的 best 变体 308 段");
+  if (!existing.includes(DYNAMIC_SECTION_MARKER)) {
+    throw new Error(
+      `out/_redirects 里找不到动态规则分隔线「${DYNAMIC_SECTION_MARKER}」。\n` +
+        `变体 308 必须插在它之前才能计入静态额度，否则会被算进 100 条动态额度而静默失效。`
+    );
   }
+  const before = existing.split(DYNAMIC_SECTION_MARKER)[0].trimEnd();
+  const after = DYNAMIC_SECTION_MARKER + existing.split(DYNAMIC_SECTION_MARKER)[1];
+  const block =
+    "\n\n# ── best 变体 308（构建期生成，勿手改）──\n" + rules.join("\n") + "\n\n";
+  writeFileSync(redirPath, before + block + after);
+  console.log(`  已插入 ${rules.length} 条变体 308（位于动态规则分隔线之前）`);
 
-  const totalRules = (existsSync(redirPath) ? readFileSync(redirPath, "utf8") : "")
-    .split("\n")
-    .filter((l) => l.trim() && !l.trim().startsWith("#")).length;
-  console.log(`  基址 ${bases.length} 个，历史变体 ${variantCount} 个 → 不写 308，直接 404`);
-  console.log(`  _redirects 合计 ${totalRules} 条（Cloudflare 实测生效区间约 120 条内）`);
-  if (totalRules > 110) {
-    console.warn(`  ⚠️ _redirects 已 ${totalRules} 条，超过实测生效区间（约 120 条）就会有规则静默失效`);
-  }
+  // 3) 按 Cloudflare parser 逻辑自检，超限直接 fail
+  execSync("node scripts/check-redirects.mjs", { cwd: ROOT, stdio: "inherit" });
 }
 
 // Cloudflare Pages 免费层 20,000 文件/站点是硬上限。
