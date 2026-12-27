@@ -65,6 +65,15 @@
 /directory/compare              /directory/alternatives         301
 /directory/compare/             /directory/alternatives         301
 
+# ── docs 脚手架下线（2026-12-27）────────────────────────────────
+# 这 4 页是 SaaS 模板残留，最薄一篇只有 148 词、且标题直接写着 Not Implemented。
+# 已从静态构建排除，这里用精确静态规则把旧地址收口到 /tools（不占动态额度）。
+/docs                           /tools                          301
+/docs/index                     /tools                          301
+/docs/installation              /tools                          301
+/docs/configuration             /tools                          301
+/docs/in-progress               /tools                          301
+
 # ============================================================
 # ── 动态规则：以下必须保持在本文件最末尾 ──
 # 构建期 scripts/build-static.mjs 会把 best 变体 308（纯静态）

@@ -17,6 +17,7 @@
 import { existsSync, mkdirSync, renameSync, readFileSync, writeFileSync, rmSync, readdirSync, statSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join, relative } from "node:path";
+import { checkSitemapCoverage } from "./check-sitemap-coverage.mjs";
 
 const ROOT = process.cwd();
 const STASH = join(ROOT, ".static-stash");
@@ -31,6 +32,10 @@ const EXCLUDE = [
   "app/tools/regex-vis",
   // 调试路由：动态段无 generateStaticParams，output:'export' 下必然报错
   "app/test-seo",
+  // 脚手架文档：4 页（index / installation / configuration / in-progress="Not Implemented"），
+  // 中位 148 词，无任何已发布页面入链（唯一引用它的 components/i-tools/ClientLayout 未被使用）。
+  // 对 AdSense 只有「薄内容」负分，故不进静态站；旧 URL 由 public/_redirects 静态 301 收口。
+  "app/(docs)/docs",
   // 译文页：build-all-content 只产出扁平 <id>.json（无语言子目录），该路由枚举结果恒为空，
   // 而 output:'export' 不允许空 generateStaticParams，故静态站不提供译文 URL。
   "app/(marketing)/directory/resource/[id]/[lang]",
@@ -299,6 +304,13 @@ function trimOversizeAssets() {
 
 try {
   main();
+  // === 6/6 sitemap 覆盖自检（非阻断：只警告，不影响构建结果）===
+  console.log("\n=== 6/6 sitemap 覆盖自检 ===");
+  try {
+    checkSitemapCoverage();
+  } catch (e) {
+    console.log(`  ⚠ 自检异常（不影响构建）：${e?.message ?? e}`);
+  }
   console.log("\n✅ 静态构建完成，产物在 out/");
 } catch (e) {
   console.error("\n❌ 构建失败:", e?.message ?? e);
