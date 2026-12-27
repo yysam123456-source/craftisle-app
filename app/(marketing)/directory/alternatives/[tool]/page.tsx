@@ -108,8 +108,10 @@ function buildNaturalH1(entry: AlternativeEntry): string {
 export const revalidate = 86400; // ISR: 24小时重新生成
 
 export async function generateStaticParams() {
-  // 只预生成前10个最受欢迎的替代方案页面
-  return getAllAlternativeSlugs().slice(0, 10).map((slug) => ({ tool: slug }));
+  // 静态导出必须与 sitemap 完全一致：sitemap 收录 getAllAlternativeSlugs() 全量（约 147 个），
+  // 此前这里只预生成前 10 个，导致其余 137 个在 Cloudflare Pages 上返回 404
+  // （sitemap 里挂着 404 是 AdSense 审核的硬伤）。页面产物 5 个文件/页，增量完全在 2 万上限内。
+  return getAllAlternativeSlugs().map((slug) => ({ tool: slug }));
 }
 
 export async function generateMetadata({
