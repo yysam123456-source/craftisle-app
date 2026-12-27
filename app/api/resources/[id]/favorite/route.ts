@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "@/lib/api-compat";
+import { NextRequest, NextResponse } from "../../../../../lib/api-compat";
 
 /**
  * POST /api/resources/[id]/favorite

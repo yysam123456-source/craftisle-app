@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/db";
+import { prisma } from "./db";
 
 /**
  * 目录资源提交落库（2026-12-21）

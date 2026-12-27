@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "@/lib/api-compat";
+import { NextRequest, NextResponse } from "../../../../lib/api-compat";
 
 const API_BASE = process.env.NEXT_PUBLIC_MEDIA_DOWNLOADER_API_URL?.trim()
   || 'https://downloader-api.bhwa233.com';

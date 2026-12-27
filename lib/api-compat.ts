@@ -21,8 +21,12 @@
  *   headers()      —— 静态站没有 request context 隐式传递，调用方应改用 request.headers。
  */
 
-/** Next 的 route handler 签名里 request 就是标准 Request 的扩展，这里等价回去。 */
-export type NextRequest = Request;
+/**
+ * Next 的 route handler 签名里 request 就是标准 Request 的扩展。
+ * 差别只在一处：Next 额外挂了 `nextUrl`（URL 实例），业务代码用
+ * `req.nextUrl.searchParams.get(...)` 取查询参数。运行时由 attachNextUrl 补上。
+ */
+export type NextRequest = Request & { nextUrl: URL };
 
 /**
  * 同名值导出：route.ts 里写的是 `import { NextRequest, NextResponse }`（值导入），
@@ -31,16 +35,36 @@ export type NextRequest = Request;
  */
 export const NextRequest = globalThis.Request;
 
-/** `NextResponse.json(body, init)` 与 `Response.json(body, init)` 语义一致。 */
-export const NextResponse = {
-  json(body: unknown, init?: ResponseInit): Response {
+/**
+ * 给标准 Request 挂上 `nextUrl`。
+ * 在 Hono 中间件里对每个请求调一次即可；重复调用是幂等的。
+ */
+export function attachNextUrl(req: Request): NextRequest {
+  const r = req as NextRequest;
+  if (!r.nextUrl) {
+    Object.defineProperty(r, "nextUrl", {
+      value: new URL(req.url),
+      configurable: true,
+      enumerable: false,
+    });
+  }
+  return r;
+}
+
+/**
+ * `NextResponse` 既被当静态工具用（`NextResponse.json`），
+ * 也被当构造器用（`new NextResponse(body, { status })`），
+ * 所以这里必须是 class 而不能是普通对象字面量。
+ */
+export class NextResponse extends Response {
+  static json(body: unknown, init?: ResponseInit): Response {
     return Response.json(body, init);
-  },
+  }
   /** 少数路由可能用到，保持与 Next 一致的默认状态码。 */
-  redirect(url: string | URL, status = 307): Response {
+  static redirect(url: string | URL, status = 307): Response {
     return new Response(null, { status, headers: { Location: String(url) } });
-  },
-};
+  }
+}
 
 /**
  * 静态导出站点没有增量再生成，路径失效通知本身就是空操作。

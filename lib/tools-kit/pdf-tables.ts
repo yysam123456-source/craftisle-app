@@ -13,7 +13,7 @@
  * to /workers/pdf.worker.min.mjs. Never configure workerSrc anywhere else.
  */
 
-import { loadPdfjs, type PdfjsTextItem } from "@/lib/pdf-workbench";
+import { loadPdfjs, type PdfjsTextItem } from "../pdf-workbench";
 import { fail, ok, type ToolOutcome } from "./types";
 
 export interface PdfTextBlock {

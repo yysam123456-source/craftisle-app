@@ -9,9 +9,9 @@
  *  5. 主站份额 > 70% → 「网络分布失衡，建议给子站导量」
  */
 
-import { NextResponse } from "@/lib/api-compat";
-import { SITES } from "@/lib/seo/sites";
-import { prisma } from "@/lib/db";
+import { NextResponse } from "../../../../../lib/api-compat";
+import { SITES } from "../../../../../lib/seo/sites";
+import { prisma } from "../../../../../lib/db";
 
 
 export async function GET() {

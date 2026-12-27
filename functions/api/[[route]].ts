@@ -18,6 +18,7 @@
  * 让前端和监控能区分「还没搬」与「接口不存在」。
  */
 import { Hono } from "hono";
+import { attachNextUrl } from "../../lib/api-compat";
 import { setPrismaInstance } from "../../lib/db";
 import { getEdgePrisma, type EdgeEnv } from "../lib/prisma-edge";
 
@@ -30,6 +31,9 @@ const app = new Hono<{ Bindings: Bindings }>().basePath("/api");
  * 每个 isolate 内 getEdgePrisma 是缓存过的，这里只是替换引用，开销可忽略。
  */
 app.use("*", async (c, next) => {
+  // Next 的 route handler 用 req.nextUrl.searchParams 取查询参数，
+  // 标准 Request 没有这个属性 —— 这里补上，业务代码才不用改。
+  attachNextUrl(c.req.raw);
   if (c.env.DATABASE_URL) {
     setPrismaInstance(getEdgePrisma(c.env));
   }

@@ -7,7 +7,7 @@
  */
 
 import { PROVIDER_RULE, PROVIDER_DATA_FIELDS } from "./config";
-import type { Model, Provider } from "@/lib/free-ai-apis";
+import type { Model, Provider } from "../free-ai-apis";
 import type { EditorialEntry } from "./loaders";
 import { loadEditorial, loadEditorialManifest, loadModels, loadProviders } from "./loaders";
 import { countEditorialWords, countNotesWords } from "./word-count";

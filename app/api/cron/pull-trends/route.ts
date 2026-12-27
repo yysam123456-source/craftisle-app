@@ -16,10 +16,10 @@
  *   · 双源都不可达时返回 `degraded: true` 并写告警，而不是静悄悄写 0 条。
  */
 
-import { NextResponse } from "@/lib/api-compat";
-import { fetchSuggestBreadth, TREND_SEED_QUERIES } from "@/lib/seo/trends-client";
-import { bulkUpsert } from "@/lib/seo/bulk-write";
-import { prisma } from "@/lib/db";
+import { NextResponse } from "../../../../lib/api-compat";
+import { fetchSuggestBreadth, TREND_SEED_QUERIES } from "../../../../lib/seo/trends-client";
+import { bulkUpsert } from "../../../../lib/seo/bulk-write";
+import { prisma } from "../../../../lib/db";
 
 const CRON_SECRET = process.env.CRON_SECRET || "";
 const TREND_SOURCE = "suggest";

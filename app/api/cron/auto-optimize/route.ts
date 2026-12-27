@@ -13,18 +13,18 @@
  * 安全：默认 dryRun 预览；仅当 ?apply=1 且 applied>0 才写入数据库覆盖层。
  */
 
-import { NextRequest, NextResponse } from "@/lib/api-compat";
-import { fetchGscPerformance, isGscConfigured } from "@/lib/seo/gsc-client";
-import { analyzeTopicalGaps, QueryPageRow } from "@/lib/seo/topical-gaps";
+import { NextRequest, NextResponse } from "../../../../lib/api-compat";
+import { fetchGscPerformance, isGscConfigured } from "../../../../lib/seo/gsc-client";
+import { analyzeTopicalGaps, QueryPageRow } from "../../../../lib/seo/topical-gaps";
 import {
   buildOptimizationPlan,
   applyEditsToMeta,
   buildOverridesFromEdits,
   PROTECTED_ROUTES,
-} from "@/lib/seo/optimizer";
-import { PAGE_META_BASE } from "@/lib/seo/page-meta";
-import { saveOverrides, deleteOverrides } from "@/lib/seo/page-meta-db";
-import { revalidatePath } from "@/lib/api-compat";
+} from "../../../../lib/seo/optimizer";
+import { PAGE_META_BASE } from "../../../../lib/seo/page-meta";
+import { saveOverrides, deleteOverrides } from "../../../../lib/seo/page-meta-db";
+import { revalidatePath } from "../../../../lib/api-compat";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

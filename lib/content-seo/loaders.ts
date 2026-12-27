@@ -10,8 +10,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-import { toolMeta } from "@/lib/tools";
-import type { Model, Provider } from "@/lib/free-ai-apis";
+import { toolMeta } from "../tools";
+import type { Model, Provider } from "../free-ai-apis";
 import type { EvidenceStatus } from "./config";
 
 const ROOT = process.cwd();

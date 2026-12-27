@@ -26,15 +26,15 @@
  *   relcreationtime 保持很久以前 ⇒ 表一直在
  */
 
-import { NextRequest, NextResponse } from "@/lib/api-compat";
-import { revalidatePath } from "@/lib/api-compat";
-import { prisma } from "@/lib/db";
+import { NextRequest, NextResponse } from "../../../../lib/api-compat";
+import { revalidatePath } from "../../../../lib/api-compat";
+import { prisma } from "../../../../lib/db";
 import {
   refreshOverrides,
   getOverride,
   getOverrideAsync,
   lastLoadError,
-} from "@/lib/seo/page-meta-db";
+} from "../../../../lib/seo/page-meta-db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -130,7 +130,7 @@ async function handle(req: NextRequest) {
   // ── 模式 1：写探针 + 立刻回读（端到端自证）──
   if (req.nextUrl.searchParams.get("seed") === "1") {
     try {
-      const { saveOverrides, deleteOverrides } = await import("@/lib/seo/page-meta-db");
+      const { saveOverrides, deleteOverrides } = await import("../../../../lib/seo/page-meta-db");
       // 🔴🔴 DEBT-36（2026-10-21）：先读出原值，探针自证完成后**原样恢复**。
       //   旧版直接把固定探针文案 upsert 进生产表 ⇒ 生产覆盖层的真实内容
       //   被静默盖掉，症状是「线上标题变成探针文案」——
@@ -272,7 +272,7 @@ async function handle(req: NextRequest) {
   // 这里只读不写，把「页面那一侧」的真实读侧状态暴露出来。
   if (req.nextUrl.searchParams.get("diag") === "1") {
     try {
-      const { getDiagLog } = await import("@/lib/seo/page-meta-db");
+      const { getDiagLog } = await import("../../../../lib/seo/page-meta-db");
       const rows = await getDiagLog(30);
       return NextResponse.json({
         ok: true,

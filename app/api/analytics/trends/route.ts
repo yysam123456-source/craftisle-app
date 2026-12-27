@@ -3,8 +3,8 @@
  * 返回搜索词的趋势数据（按时间序列）
  */
 
-import { NextResponse } from "@/lib/api-compat";
-import { prisma } from "@/lib/db";
+import { NextResponse } from "../../../../lib/api-compat";
+import { prisma } from "../../../../lib/db";
 
 
 export async function GET(request: Request) {

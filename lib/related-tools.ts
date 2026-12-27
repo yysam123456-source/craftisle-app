@@ -16,9 +16,9 @@
 //   兜底（同分类 slice）因此从未产生任何内链。现由 ToolDetailSections 调用
 //   mergeRelatedTools()，合并 meta.relatedTools（精选，优先）与兜底（补位）。
 
-import { toolMeta } from "@/lib/tools";
-import { imageToolIds } from "@/lib/image-tools/ids";
-import { getInputTypes } from "@/lib/tool-input-types";
+import { toolMeta } from "./tools";
+import { imageToolIds } from "./image-tools/ids";
+import { getInputTypes } from "./tool-input-types";
 
 // 构建 分类 -> 工具id[] 映射（用于无手配时的兜底互链）
 const ALL_TOOL_IDS = Array.from(

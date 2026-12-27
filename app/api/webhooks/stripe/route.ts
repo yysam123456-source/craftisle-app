@@ -1,8 +1,8 @@
 import Stripe from "stripe";
 
-import { env } from "@/env.mjs";
-import { prisma } from "@/lib/db";
-import { stripe } from "@/lib/stripe";
+import { env } from "../../../../env.mjs";
+import { prisma } from "../../../../lib/db";
+import { stripe } from "../../../../lib/stripe";
 
 export async function POST(req: Request) {
   if (!env.STRIPE_WEBHOOK_SECRET) {

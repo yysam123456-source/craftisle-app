@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "@/lib/api-compat";
+import { NextRequest, NextResponse } from "../../../../lib/api-compat";
 
-import { insertDirectorySubmission } from "@/lib/directory-submission";
+import { insertDirectorySubmission } from "../../../../lib/directory-submission";
 
 /**
  * POST /api/directory/submit

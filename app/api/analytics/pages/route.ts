@@ -17,8 +17,8 @@
  * 「还没数据」和「查询失败」必须能区分开。
  */
 
-import { NextResponse } from "@/lib/api-compat";
-import { prisma } from "@/lib/db";
+import { NextResponse } from "../../../../lib/api-compat";
+import { prisma } from "../../../../lib/db";
 
 
 export async function GET(request: Request) {

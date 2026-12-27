@@ -6,7 +6,7 @@
  *
  * 匹配按小写名称精确匹配 + 关键词兜底，避免误伤。
  */
-import { toolMeta } from "@/lib/tools";
+import { toolMeta } from "./tools";
 
 export interface SoftwareToolMatch {
   slug: string;

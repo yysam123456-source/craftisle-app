@@ -13,9 +13,9 @@
  *   为此把「URL + 面包屑由调用方给、其余字段从 toolMeta 派生」的公共部分抽成
  *   buildAppJsonLd()，buildToolJsonLd() 退化为薄封装（对外签名与 4 级面包屑不变）。
  */
-import type { ToolMeta } from "@/lib/tools";
-import { CATEGORY_LIST } from "@/lib/tools";
-import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb-schema";
+import type { ToolMeta } from "./tools";
+import { CATEGORY_LIST } from "./tools";
+import { buildBreadcrumbJsonLd } from "./breadcrumb-schema";
 
 const SITE = "https://craftisle.com";
 

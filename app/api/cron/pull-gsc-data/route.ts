@@ -11,13 +11,13 @@
  *  - 运行前自愈合重复告警，避免历史重复累积
  */
 
-import { NextResponse } from "@/lib/api-compat";
+import { NextResponse } from "../../../../lib/api-compat";
 import { PrismaClient, Prisma } from "@prisma/client";
-import { fetchGscData, fetchGscPerformance, classifyQueryType } from "@/lib/seo/gsc-client";
-import { computeCompetitorCoverage, CompetitorCoverageRow } from "@/lib/seo/competitors";
-import { SITES, resolveSiteSlug } from "@/lib/seo/sites";
-import { bulkUpsert } from "@/lib/seo/bulk-write";
-import { prisma } from "@/lib/db";
+import { fetchGscData, fetchGscPerformance, classifyQueryType } from "../../../../lib/seo/gsc-client";
+import { computeCompetitorCoverage, CompetitorCoverageRow } from "../../../../lib/seo/competitors";
+import { SITES, resolveSiteSlug } from "../../../../lib/seo/sites";
+import { bulkUpsert } from "../../../../lib/seo/bulk-write";
+import { prisma } from "../../../../lib/db";
 
 const CRON_SECRET = process.env.CRON_SECRET || "";
 const PIPELINE_KEY = "gsc_pull";

@@ -7,7 +7,7 @@
  * hides it.
  */
 
-import { parseCsv, stringifyCsv } from "@/lib/csv-studio";
+import { parseCsv, stringifyCsv } from "../csv-studio";
 import { fail, ok, type ToolOutcome } from "./types";
 
 export type JoinHow = "inner" | "left" | "right" | "full";

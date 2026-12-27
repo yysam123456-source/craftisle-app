@@ -34,7 +34,7 @@ export interface ToolMeta {
 // Category constants — the data now lives in lib/tool-categories.ts so that
 // client components can import categories without bundling the whole toolMeta
 // record (≈500 KB of prose). Re-exported here so every existing import of
-// `CATEGORIES` / `CATEGORY_LIST` / `CategoryKey` from "@/lib/tools" still works.
+// `CATEGORIES` / `CATEGORY_LIST` / `CategoryKey` from "./tools" still works.
 import { CATEGORIES, CATEGORY_LIST } from "./tool-categories";
 export { CATEGORIES, CATEGORY_LIST };
 export type { CategoryKey } from "./tool-categories";

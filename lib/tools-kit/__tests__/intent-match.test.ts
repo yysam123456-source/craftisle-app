@@ -7,7 +7,7 @@ import {
   queryTerms,
   stripScaffold,
   type IntentTool,
-} from "@/lib/tool-intent";
+} from "../../tool-intent";
 
 const TOOLS: IntentTool[] = [
   { id: "image-convert", title: "Image Convert", desc: "Convert PNG, JPG, WebP between formats.", keywords: ["png to jpg", "webp converter"] },

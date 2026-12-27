@@ -3,9 +3,9 @@
  * AI 辅助发现 SEO 机会词：高展示低竞争、非品牌新词、内容缺口
  */
 
-import { NextResponse } from "@/lib/api-compat";
-import { classifyQueryType } from "@/lib/seo/gsc-client";
-import { prisma } from "@/lib/db";
+import { NextResponse } from "../../../../lib/api-compat";
+import { classifyQueryType } from "../../../../lib/seo/gsc-client";
+import { prisma } from "../../../../lib/db";
 
 
 export async function GET() {

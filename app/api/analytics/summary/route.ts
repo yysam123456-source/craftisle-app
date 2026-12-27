@@ -3,8 +3,8 @@
  * 返回 SEO 概览数据：总量、周环比、趋势方向，以及数据管道健康状态。
  */
 
-import { NextResponse } from "@/lib/api-compat";
-import { prisma } from "@/lib/db";
+import { NextResponse } from "../../../../lib/api-compat";
+import { prisma } from "../../../../lib/db";
 
 
 export async function GET() {

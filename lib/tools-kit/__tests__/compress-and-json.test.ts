@@ -5,9 +5,9 @@ import {
   findCompressPreset,
   pickCompressRoute,
   savedPercent,
-} from "@/lib/tools-kit/pdf-compress";
-import { coerceCell, sheetToMatrix, sheetToRecords } from "@/lib/tools-kit/xlsx-json";
-import { getInputTypes, inputKindsOf } from "@/lib/tool-input-types";
+} from "../pdf-compress";
+import { coerceCell, sheetToMatrix, sheetToRecords } from "../xlsx-json";
+import { getInputTypes, inputKindsOf } from "../../tool-input-types";
 
 describe("compress PDF route", () => {
   it("never rasterises a text page on auto", () => {
