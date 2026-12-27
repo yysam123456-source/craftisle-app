@@ -108,7 +108,7 @@ export function ToolsSidebar() {
             <p className="px-2.5 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Categories
             </p>
-            {CATEGORY_LIST.map(({ key, label }) => (
+            {CATEGORY_LIST.filter(({ key }) => key !== "other").map(({ key, label }) => (
               <Link
                 key={key}
                 href={`/categories/${key}`}

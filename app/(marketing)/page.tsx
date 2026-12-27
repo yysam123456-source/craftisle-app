@@ -30,7 +30,7 @@ import { UniversalDrop } from "@/components/tools/UniversalDrop";
 import { buildInputTypeIndex } from "@/lib/tool-input-index";
 import { buildToolTitles } from "@/lib/tool-slim";
 import { toolMeta } from "@/lib/tools";
-import { hasContentPage } from "@/lib/fmhy-data";
+import { categoryHrefForName, categorySlugForName, hasContentPage } from "@/lib/fmhy-data";
 
 // ── 静态数据（build 时读取）────────────────────────────
 interface CategoryInfo {
@@ -438,7 +438,7 @@ export default function IndexPage() {
               return (
                 <Link
                   key={cat.name}
-                  href={`/directory/${encodeURIComponent(cat.name)}`}
+                  href={`/directory/${categorySlugForName(cat.name) ?? encodeURIComponent(cat.name)}`}
                   className="group"
                 >
                   <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/70 shadow-lg shadow-black/5 backdrop-blur-xl transition-all duration-500 ease-out dark:border-white/10 dark:bg-white/[0.04] dark:shadow-black/20 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-black/10 dark:group-hover:shadow-black/30 group-hover:border-white/30">
@@ -519,7 +519,7 @@ export default function IndexPage() {
                   Most popular resources this week
                 </p>
               </div>
-              <Link href="/directory/trending">
+              <Link href="/directory">
                 <Button variant="ghost" className="hidden sm:inline-flex group">
                   View All{" "}
                   <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -561,7 +561,7 @@ export default function IndexPage() {
 
             {/* 移动端 View All */}
             <div className="mt-8 text-center sm:hidden">
-              <Link href="/directory/trending">
+              <Link href="/directory">
                 <Button variant="outline" size="sm">
                   View All Trending <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Button>
@@ -615,7 +615,7 @@ export default function IndexPage() {
                 {topCategories.slice(0, 10).map((cat) => (
                   <Link
                     key={cat.name}
-                    href={`/directory/${encodeURIComponent(cat.name)}`}
+                    href={categoryHrefForName(cat.name)}
                   >
                     <Badge
                       variant="secondary"

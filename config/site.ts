@@ -28,7 +28,7 @@ export const footerLinks: SidebarNavItem[] = [
   {
     title: "Resources",
     items: [
-      { title: "Games", href: "/game" },
+      { title: "Games", href: "https://game.craftisle.com" },
       { title: "Tools", href: "/tools" },
       { title: "Directory", href: "/directory" },
       { title: "Topics", href: "/l" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import Link from "next/link";
 import { ToolIcon } from "@/components/tools/ToolIcon";
 import { notFound } from "next/navigation";
@@ -141,17 +142,15 @@ export default async function InputTypePage({ params }: { params: Promise<{ type
 
   return (
     <>
-      <nav className="mx-auto flex max-w-5xl items-center gap-1 px-4 pt-6 text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground">
-          Home
-        </Link>
-        <span className="opacity-50">/</span>
-        <Link href="/tools" className="hover:text-foreground">
-          Tools
-        </Link>
-        <span className="opacity-50">/</span>
-        <span className="font-medium text-foreground">{type} files</span>
-      </nav>
+      <div className="mx-auto max-w-5xl px-4 pt-6">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Tools", href: "/tools" },
+            { label: `${type} files` },
+          ]}
+        />
+      </div>
 
       <section className="container mx-auto px-4 py-10 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold tracking-tight">{copy.title}</h1>

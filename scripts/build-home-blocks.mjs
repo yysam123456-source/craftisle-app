@@ -295,7 +295,9 @@ function main() {
         id: (c.paidTool || 'tool') + '-vs-' + (c.freeAlternativeName || 'alt'),
         name: `${c.paidTool || 'Tool'} vs ${c.freeAlternativeName || 'Alternative'}`,
         description: `Compare ${c.paidTool || 'tool'} with free alternatives`,
-        url: `/directory/compare/${encodeURIComponent(c.paidTool || 'tool')}/${encodeURIComponent(c.freeAlternativeName || 'alt')}`,
+        // 2026-12-27：以前指 /directory/compare/<a>/<b>，那批组合页已下线，
+        // 只留一条 308 兜底；这里直接给到真实存在的单方对比页，避免 schema 里写跳转地址。
+        url: `/directory/alternatives/${(c.paidTool || 'tool').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`,
         category: 'comparison',
         categoryName: 'Comparisons',
         githubStars: 0,
@@ -303,7 +305,7 @@ function main() {
         isOpenSource: false,
       })),
       comparisons: comparisonItems,
-      viewAllLink: "/directory/compare",
+      viewAllLink: "/directory/alternatives",
       sortOrder: 3,
     });
     console.log(`   Block 3 "Most Compared": ${comparisonItems.length} items`);

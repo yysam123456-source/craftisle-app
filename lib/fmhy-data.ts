@@ -280,20 +280,56 @@ export function getResourceById(id: string): Resource | null {
 /** 获取某分类下的资源 */
 export function getResourcesByCategory(categoryId: string): Resource[] {
   // 判断来源：ffd-/pa-/sh- 前缀，fmhy 没有前缀
+  let list: Resource[];
   if (categoryId.startsWith("ffd-")) {
-    return loadSourceResources("free-for-dev").filter((r) => r.category === categoryId);
+    list = loadSourceResources("free-for-dev").filter((r) => r.category === categoryId);
+  } else if (categoryId.startsWith("pa-")) {
+    list = loadSourceResources("public-apis").filter((r) => r.category === categoryId);
+  } else if (categoryId.startsWith("sh-")) {
+    list = loadSourceResources("awesome-selfhosted").filter((r) => r.category === categoryId);
+  } else {
+    // FMHY: 从原始数据结构中获取
+    list = loadSourceResources("fmhy").filter((r) => r.category === categoryId);
   }
-  if (categoryId.startsWith("pa-")) {
-    return loadSourceResources("public-apis").filter((r) => r.category === categoryId);
-  }
-  if (categoryId.startsWith("sh-")) {
-    return loadSourceResources("awesome-selfhosted").filter((r) => r.category === categoryId);
-  }
-  // FMHY: 从原始数据结构中获取
-  return loadSourceResources("fmhy").filter((r) => r.category === categoryId);
+  // 2026-12-27：卡片是客户端组件，拿不到服务端的 hasContentPage，只能靠
+  // _hasRichInfo 这个布尔标记决定「内链到详情页」还是「外链到官网」。
+  // 之前这里不标记，ResourceCard 就回退到旧启发式 hasRichInfo(resource)，
+  // 把没有详情页的资源也渲染成内链 —— 分类页因此吐出 22 个 404。
+  return enrichResourcesWithRichInfo(list);
 }
 
 /** 获取所有分类（可指定来源） */
+/**
+ * 目录分类「显示名 → 路由 id」。
+ * 2026-12-27：/directory/resource/[id] 多处以 `href={`/directory/${resource.category}`}`
+ * 直接拼**显示名**（"Software"、"Feed Readers"，含空格与大写），
+ * 而 /directory/[category] 的 generateStaticParams 用的是 cat.id（连字符形式），
+ * 于是产出约 50 个 /directory/<Name> 死链。本函数为唯一换算口径。
+ */
+export function categorySlugForName(name: string): string | undefined {
+  if (!name) return undefined;
+  const all = getAllCategories();
+  const hit =
+    all.find((c) => c.name === name) ||
+    all.find((c) => c.name.toLowerCase() === name.toLowerCase()) ||
+    all.find((c) => c.id.toLowerCase() === name.toLowerCase());
+  return hit?.id;
+}
+
+/**
+ * 目录分类链接的唯一出口（2026-12-27）。
+ *
+ * `categorySlugForName` 只解决「显示名 → id」；但目录里还有一整套
+ * awesome-selfhosted 子分类（Software / Feed Readers / Analytics / Web Servers…），
+ * 它们在 /directory/[category] 里没有落地页（那个路由只枚举 fmhy 的 117 个类目）。
+ * 直接拼 `/directory/Software` 就是 404 —— 本轮扫出的 100+ 处死链正是这么来的。
+ * 现在没有落地页就回落 /directory，链接永远可达。
+ */
+export function categoryHrefForName(name: string): string {
+  const id = categorySlugForName(name);
+  return id ? `/directory/${id}` : "/directory";
+}
+
 export function getAllCategories(source?: string): Category[] {
   if (source) return loadSourceCategories(source);
   if (_cachedCategories) return _cachedCategories;
@@ -448,8 +484,29 @@ export function isHandwrittenResource(id: string): boolean {
  * 187 个页面里产生了 1,236 个指向空 URL 的内链（AdSense 审核会算作低质信号）。
  * 统一改用本函数后，内链一定会命中真实页面，否则直接外链到资源站点。
  */
+/**
+ * 资源是否**真的**有静态详情页。
+ *
+ * 2026-12-27：此前这里只查 `richInfoIds ∪ handwritten`，而 /directory/resource/[id]
+ * 的 generateStaticParams 是先取 `getAllResources()` 再按同一条件过滤。两套口径的差集
+ * （实测 22 个：gaming-07416 / linux-09502 / downloading-03749 …，都属于
+ * awesome-selfhosted 那套子目录）被判成"有内容页"→ 卡片给内链，但页面根本没导出，
+ * 于是分类页和 best 页吐出 22 个 404。现在改成与 generateStaticParams 完全同源。
+ */
+let _staticContentIds: Set<string> | null = null;
+function staticContentIds(): Set<string> {
+  if (_staticContentIds) return _staticContentIds;
+  const rich = getRichInfoResourceIds();
+  const ids = new Set<string>();
+  for (const r of getAllResources()) {
+    if (rich.has(r.id) || isHandwrittenResource(r.id)) ids.add(r.id);
+  }
+  _staticContentIds = ids;
+  return ids;
+}
+
 export function hasContentPage(id: string): boolean {
-  return getRichInfoResourceIds().has(id) || isHandwrittenResource(id);
+  return staticContentIds().has(id);
 }
 
 /**

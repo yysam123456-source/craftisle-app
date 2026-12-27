@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { CATEGORY_MERGED_SLUGS } from "@/lib/seo/landing-pages";
 import { toolMeta, CATEGORY_LIST } from "@/lib/tools";
 import { getAllCategories, getAllResources, getHandwrittenResourceIds, isHandwrittenResource } from "@/lib/fmhy-data";
 import { getAllAlternativeSlugs, getCombinedMap, toSlug, type AlternativeEntry } from "@/lib/alternatives";
@@ -246,7 +247,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // ★ SEO 落地页（/l/<slug>）—— 站内只有 /tools 底部一列入口，此前同样不在 sitemap。
-  const seoLandingPages: MetadataRoute.Sitemap = Object.keys(LANDING_PAGES).map((slug) => ({
+  // 与 /categories/<key> 同义的 11 个落地页已 301 到分类页，不能再进 sitemap
+  // （否则等于让 Google 反复抓 301 浪费预算）。
+  const seoLandingPages: MetadataRoute.Sitemap = Object.keys(LANDING_PAGES)
+    .filter((slug) => !CATEGORY_MERGED_SLUGS.includes(slug))
+    .map((slug) => ({
     url: `${baseUrl}/l/${slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,

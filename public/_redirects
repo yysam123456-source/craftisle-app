@@ -74,6 +74,59 @@
 /docs/configuration             /tools                          301
 /docs/in-progress               /tools                          301
 
+# 2026-12-27 层级收口：这 11 个 /l/<key>-tools 与 /categories/<key> 是同一分类的两个地址，
+# 统一由分类页承担（侧栏、面包屑、sitemap 现在都只指分类页）。
+/l/converter-tools               /categories/converter            301
+/l/dev-tools                     /categories/dev                  301
+/l/encryption-tools              /categories/encryption           301
+/l/formatter-tools               /categories/formatter            301
+/l/generator-tools               /categories/generator            301
+/l/image-tools                   /categories/image                301
+/l/json-tools                    /categories/json                 301
+/l/network-tools                 /categories/network              301
+/l/text-tools                    /categories/text                 301
+/l/time-tools                    /categories/time                 301
+/l/utility-tools                 /categories/utility              301
+# other 是汇总桶，不是分类页：任何残留入口都收到 /tools。
+/categories/other                /tools                          301
+
+# 2026-12-27 旧工具 slug → 现行工具（正文内链已同步改，这里救已被搜索引擎抓走的旧地址）
+/tools/image-converter-to-pdf      /tools/image-to-pdf                301
+/tools/batch-image-resizer         /tools/batch-image                 301
+/tools/image-resizer               /tools/image-resize                301
+/tools/image-converter             /tools/image-convert               301
+/tools/image-compressor            /tools/image-compress              301
+/tools/image-cropper               /tools/image-crop                  301
+/tools/json-dif                    /tools/json-comparison             301
+/tools/jwt-decoder                 /tools/jwt                         301
+/tools/jwt-decode                  /tools/jwt                         301
+/tools/base64-encode               /tools/base64                      301
+/tools/aes-encrypt                 /tools/aes-des                     301
+/tools/qr-code-generator           /tools/qrcode                      301
+/tools/regex-tester                /tools/regex                       301
+/tools/yaml-to-json                /tools/yaml-formatter              301
+/tools/pdf-split                   /tools/pdf-tools                   301
+/tools/markdown-previewer          /tools/markdown                    301
+/tools/meme-generator              /tools/image-generate-memes        301
+/tools/ip-info-lookup              /tools/ip-calc                     301
+/tools/ip-subnet-calculator        /tools/ip-calc                     301
+/tools/user-agent-parser           /tools/user-agent                  301
+/tools/ai-image-generator          /tools/ai-image-editor             301
+/tools/cron-generator              /tools/cron                        301
+/tools/diff-checker                /tools/diff                        301
+/tools/api-request-builder         /tools                             301
+/tools/background-replacer         /tools                             301
+/tools/3d-viewer                   /tools                             301
+/directory/best/-this-week-s-hottest /directory                         301
+/directory/best/design             /directory                         301
+/directory/best/devops             /directory                         301
+/directory/best/learning           /directory                         301
+/directory/best/privacy            /directory                         301
+/blog/security-faq                 /blog                              301
+/blog/why-free-tools-matter        /blog                              301
+/blog/how-client-side-processing-works /blog                              301
+/compare/canva                     /compare                           301
+
 # ============================================================
 # ── 动态规则：以下必须保持在本文件最末尾 ──
 # 构建期 scripts/build-static.mjs 会把 best 变体 308（纯静态）

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import Link from "next/link";
 import { ToolIcon } from "@/components/tools/ToolIcon";
 import { notFound } from "next/navigation";
@@ -133,13 +134,13 @@ export default async function CategoryPage({ params }: PageProps) {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-      <nav aria-label="breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground">Home</Link>
-        <span>/</span>
-        <Link href="/tools" className="hover:text-foreground">Tools</Link>
-        <span>/</span>
-        <span className="text-foreground font-medium">{label}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Tools", href: "/tools" },
+          { label },
+        ]}
+      />
 
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{label}</h1>
       <p className="mt-3 text-lg text-muted-foreground">

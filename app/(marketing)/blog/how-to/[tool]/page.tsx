@@ -1,4 +1,5 @@
 import { clipTitleSubject } from "@/lib/seo/title";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { getToolMeta, toolMeta, CATEGORIES, type ToolMeta } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -70,15 +71,14 @@ export default async function HowToPage({ params }: Props) {
       />
 
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-6">
-        <Link href="/" className="hover:text-foreground">Home</Link>
-        <ChevronRight className="h-3 w-3" />
-        <Link href="/blog" className="hover:text-foreground">Blog</Link>
-        <ChevronRight className="h-3 w-3" />
-        <Link href="/blog/how-to" className="hover:text-foreground">How-to Guides</Link>
-        <ChevronRight className="h-3 w-3" />
-        <span className="text-foreground font-medium">{meta.title}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Tools", href: "/tools" },
+          { label: meta.title, href: `/tools/${tool}` },
+          { label: "How-to" },
+        ]}
+      />
 
       <Link
         href="/blog/how-to"

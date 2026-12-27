@@ -7,10 +7,16 @@
  * and `usePathname()`, which forced the whole toolMeta record into the shared
  * client chunk on every tool page. It now takes the three values it renders
  * from the server page and stays a dumb, dependency-free nav.
+ *
+ * 🔴 2026-12-27 层级收口：
+ * 第三级以前指 `/l/<key>-tools` —— 与左侧菜单的 `/categories/<key>` 是两个 URL，
+ * 同一个分类看起来像两个不同位置；对没有落地页的分类（device）还会直接拼出
+ * `/l/device-tools` 这个不存在的地址（线上 404，站内 13 处入链）。
+ * 现在统一指 `/categories/<key>`，与侧栏完全同源；`other` 仍回落到查询串筛选。
  */
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 
 export function ToolBreadcrumb({
   title,
@@ -19,29 +25,22 @@ export function ToolBreadcrumb({
 }: {
   title: string;
   categoryLabel: string;
-  /** CATEGORIES key, e.g. "utility" — used to build /l/<key>-tools. */
+  /** CATEGORIES key, e.g. "utility" — links to /categories/<key>. */
   categorySlug: string;
 }) {
-  // Real category landing pages exist at /l/<key>-tools for the 11 usable keys;
-  // "other" has no landing page, so it falls back to the query-string filter.
   const categoryHref =
-    categorySlug === "other" ? `/tools?category=${categorySlug}` : `/l/${categorySlug}-tools`;
+    categorySlug === "other" ? `/tools?category=${categorySlug}` : `/categories/${categorySlug}`;
 
   return (
-    <nav className="flex items-center gap-1 text-sm text-muted-foreground px-4 pt-6 max-w-5xl mx-auto">
-      <Link href="/" className="hover:text-foreground">
-        Home
-      </Link>
-      <ChevronRight className="h-3 w-3" />
-      <Link href="/tools" className="hover:text-foreground">
-        Tools
-      </Link>
-      <ChevronRight className="h-3 w-3" />
-      <Link href={categoryHref} className="hover:text-foreground">
-        {categoryLabel}
-      </Link>
-      <ChevronRight className="h-3 w-3" />
-      <span className="text-foreground font-medium">{title}</span>
-    </nav>
+    <div className="mx-auto max-w-5xl px-4 pt-6">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Tools", href: "/tools" },
+          { label: categoryLabel, href: categoryHref },
+          { label: title },
+        ]}
+      />
+    </div>
   );
 }

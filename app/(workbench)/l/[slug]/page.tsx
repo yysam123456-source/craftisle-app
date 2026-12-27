@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
+  CATEGORY_MERGED_SLUGS,
   LANDING_PAGES,
   LANDING_PAGE_SLUGS,
   getRelatedLandingPages,
@@ -17,7 +19,12 @@ interface PageProps {
 
 // 预渲染全部 T1 落地页（SSG，利于收录与速度）
 export function generateStaticParams() {
-  return LANDING_PAGE_SLUGS.map((slug) => ({ slug }));
+  // 2026-12-27：与 /categories/<key> 同义的 11 个 <key>-tools 已 301 到分类页。
+  // 注意 Cloudflare Pages 的静态文件**优先于 _redirects**，所以这些 slug 必须
+  // 真的从产物里消失，301 才会生效（否则用户仍然看到旧页面，跳转形同虚设）。
+  return LANDING_PAGE_SLUGS.filter((slug) => !CATEGORY_MERGED_SLUGS.includes(slug)).map(
+    (slug) => ({ slug }),
+  );
 }
 
 // 🔴 DEBT-25：加 ISR，否则 Cron 通过 DB 覆盖层生成的「未来种子页」永远进不了静态 HTML。
@@ -122,6 +129,7 @@ export default async function LandingPageRoute({ params }: PageProps) {
   // 保证 audit:schema 的 BreadcrumbList 要求与真实可见导航一致。
   const breadcrumbLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
+    { name: "Topics", path: "/l" },
     { name: data.h1, path: `/l/${slug}` },
   ]);
   // 同主题落地页互链：此前 /l/ 页面在站内零入链（孤儿页），导致长期零曝光
@@ -142,11 +150,13 @@ export default async function LandingPageRoute({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      <nav aria-label="breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-        <span>/</span>
-        <span className="text-foreground font-medium">{data.h1}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Topics", href: "/l" },
+          { label: data.h1 },
+        ]}
+      />
 
       <h1 className="text-3xl font-bold sm:text-4xl">{data.h1}</h1>
 

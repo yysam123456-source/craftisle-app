@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { categoryHrefForName } from "@/lib/fmhy-data";
 import {
   GlassCard,
   GlassCardContent
@@ -88,7 +89,7 @@ export default async function ResourcesPage() {
         "@type": "ListItem",
         position: index + 1,
         name: cat.name,
-        url: `https://craftisle.com/directory/${encodeURIComponent(cat.name)}`,
+        url: `https://craftisle.com${categoryHrefForName(cat.name)}`,
         description: `${cat.count} resources`,
       })),
     },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import Link from "next/link";
-import { LANDING_PAGES, LANDING_PAGE_SLUGS } from "@/lib/seo/landing-pages";
+import { CATEGORY_MERGED_SLUGS, LANDING_PAGES, LANDING_PAGE_SLUGS } from "@/lib/seo/landing-pages";
 import { constructMetadata } from "@/lib/utils";
 
 // ★ 新增（2026-11-05，索引覆盖修复 / 孤儿簇枢纽）：
@@ -19,7 +20,8 @@ export function generateMetadata(): Metadata {
 }
 
 export default function LandingHubPage() {
-  const pages = LANDING_PAGE_SLUGS.map((slug) => ({
+  // 已 301 到 /categories/<key> 的同义页不再列出（否则用户点进去被跳走）
+  const pages = LANDING_PAGE_SLUGS.filter((slug) => !CATEGORY_MERGED_SLUGS.includes(slug)).map((slug) => ({
     slug,
     title: LANDING_PAGES[slug]?.title ?? slug,
     description: LANDING_PAGES[slug]?.description ?? "",
@@ -28,6 +30,14 @@ export default function LandingHubPage() {
   return (
     <section className="border-t border-border/40 bg-slate-50/50 py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="pt-10">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Topics" },
+            ]}
+          />
+        </div>
         <div className="mb-14">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/15 bg-emerald-500/5 px-4 py-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
             Topics

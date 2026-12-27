@@ -28,8 +28,9 @@ const EXCLUDE = [
   "app/(protected)",
   "app/(auth)",
   "app/admin",
-  "app/tools/settings",
-  "app/tools/regex-vis",
+  // 2026-12-27：settings 是纯前端页（noIndex），排除后变成 613 处入链打 404，
+  // 故改为静态化；regex-vis 仍是动态段，排除路径跟着 route group 一起搬家。
+  "app/(workbench)/tools/regex-vis",
   // 调试路由：动态段无 generateStaticParams，output:'export' 下必然报错
   "app/test-seo",
   // 脚手架文档：4 页（index / installation / configuration / in-progress="Not Implemented"），

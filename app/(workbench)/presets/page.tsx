@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { constructMetadata } from "@/lib/utils";
@@ -23,6 +24,13 @@ export default function PresetsPage() {
 
   return (
     <main className="container mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Tools", href: "/tools" },
+          { label: "Presets" },
+        ]}
+      />
       <div className="mb-10 text-center">
         <Badge className="mb-4 bg-emerald-600"><Sparkles className="mr-1 h-3 w-3" /> Curated</Badge>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Ready-made presets</h1>

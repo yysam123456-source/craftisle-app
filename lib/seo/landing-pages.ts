@@ -1510,3 +1510,25 @@ export function getRelatedLandingPages(
 
   return picked.slice(0, limit).map((s) => ({ slug: s, label: LANDING_PAGES[s].h1 }));
 }
+
+/**
+ * 与 /categories/<key> 内容同义的落地页（2026-12-27 收口）。
+ *
+ * 这些 /l/<key>-tools 与分类页是「同一件事的两个地址」：站内再从面包屑/侧栏各指
+ * 一个，用户看到的就是「面包屑里的分类 ≠ 菜单里的分类」。现统一由
+ * /categories/<key> 承担分类主场，这些 slug 只在 _redirects 里做 301，
+ * 不再进 sitemap、不再在 /l 索引里列出。
+ */
+export const CATEGORY_MERGED_SLUGS: string[] = [
+  "converter-tools",
+  "dev-tools",
+  "encryption-tools",
+  "formatter-tools",
+  "generator-tools",
+  "image-tools",
+  "json-tools",
+  "network-tools",
+  "text-tools",
+  "time-tools",
+  "utility-tools",
+];
