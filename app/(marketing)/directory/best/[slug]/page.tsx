@@ -12,7 +12,7 @@ export const dynamicParams = true;
  */
 import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getAllResources, getAllCategories, type Resource, type Category } from "@/lib/fmhy-data";
+import { getAllResources, getAllCategories, hasContentPage, type Resource, type Category } from "@/lib/fmhy-data";
 import { getEnhancedDescription } from "@/lib/tool-descriptions";
 import { getCombinedMap, type AlternativeEntry } from "@/lib/alternatives";
 import type { Metadata } from "next";
@@ -458,7 +458,8 @@ export default async function BestToolsPage(props: BestPageProps) {
             {resources.slice(0, 6).map((r) => (
               <Link
                 key={r.id}
-                href={`/directory/resource/${r.id}`}
+                href={hasContentPage(r.id) ? `/directory/resource/${r.id}` : r.url}
+                {...(hasContentPage(r.id) ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })}
                 className="no-underline"
               >
                 <GlassCard className="p-4 hover:shadow-md transition-shadow h-full">
@@ -512,7 +513,8 @@ export default async function BestToolsPage(props: BestPageProps) {
             {resources.slice(6).map((r, i) => (
               <Link
                 key={r.id}
-                href={`/directory/resource/${r.id}`}
+                href={hasContentPage(r.id) ? `/directory/resource/${r.id}` : r.url}
+                {...(hasContentPage(r.id) ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })}
                 className="no-underline"
               >
                 <GlassCard className="p-4 hover:bg-muted/30 transition-colors">
@@ -589,7 +591,8 @@ function BlockBestPage({ block, slug }: { block: any; slug: string }) {
             {resources.map((r: Resource) => (
               <Link
                 key={r.id}
-                href={`/directory/resource/${r.id}`}
+                href={hasContentPage(r.id) ? `/directory/resource/${r.id}` : r.url}
+                {...(hasContentPage(r.id) ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })}
                 className="no-underline"
               >
                 <GlassCard className="p-4 hover:shadow-md transition-shadow h-full">

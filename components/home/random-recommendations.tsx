@@ -135,7 +135,7 @@ export function RandomRecommendations() {
         {/* 推荐卡片网格 */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {resources.map((res, idx) => (
-            <Link key={res.id} href={`/directory/resource/${res.id}`} className="group block">
+            <Link key={res.id} href={(res as any)._hasRichInfo ? `/directory/resource/${res.id}` : res.url} {...((res as any)._hasRichInfo ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })} className="group block">
               {/* 玻璃拟态卡片 */}
               <div className="relative h-full overflow-hidden rounded-xl border border-white/15 bg-white/[0.65] shadow-md shadow-black/[0.03] backdrop-blur-lg transition-all duration-500 ease-out dark:border-white/8 dark:bg-white/[0.03] dark:shadow-black/10 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/8 dark:group-hover:shadow-black/20 group-hover:border-white/25 dark:group-hover:border-white/12">
                 {/* Hover 微光晕 */}

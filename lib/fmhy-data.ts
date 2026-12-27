@@ -415,13 +415,27 @@ export function isHandwrittenResource(id: string): boolean {
 }
 
 /**
+ * 该资源是否真的有一张可访问的详情页。
+ *
+ * 2026-12-27：静态化后这个判断成了硬约束——`resource/[id]/page.tsx` 的
+ * generateStaticParams 只预渲染 `getRichInfoResourceIds() ∪ 手写资源`（882 个），
+ * 其余 18,709 个在构建期 `redirect(resource.url)` 到外部站点，静态产物里根本不存在。
+ * 之前各卡片组件用「描述长度 / 有 stars」这类启发式判断决定要不要内链，结果
+ * 187 个页面里产生了 1,236 个指向空 URL 的内链（AdSense 审核会算作低质信号）。
+ * 统一改用本函数后，内链一定会命中真实页面，否则直接外链到资源站点。
+ */
+export function hasContentPage(id: string): boolean {
+  return getRichInfoResourceIds().has(id) || isHandwrittenResource(id);
+}
+
+/**
  * 服务端辅助：给资源列表中的每个资源设置 _hasRichInfo 标志
  * 供服务端组件（editor-picks.tsx、quick-rankings.tsx 等）在传递资源给 ResourceCard 前调用
  */
 export function enrichResourcesWithRichInfo(resources: Resource[]): Resource[] {
   const richSet = getRichInfoResourceIds();
   for (const r of resources) {
-    (r as any)._hasRichInfo = richSet.has(r.id);
+    (r as any)._hasRichInfo = hasContentPage(r.id);
   }
   return resources;
 }
@@ -447,7 +461,7 @@ export function getEditorsPicks(): Resource[] {
     const cat = r.category || 'other';
     if ((categoryCount[cat] || 0) >= 2) continue;
     categoryCount[cat] = (categoryCount[cat] || 0) + 1;
-    (r as any)._hasRichInfo = getRichInfoResourceIds().has(r.id);
+    (r as any)._hasRichInfo = hasContentPage(r.id);
     picks.push(r);
   }
 
@@ -465,7 +479,7 @@ export function getEditorsPicks(): Resource[] {
 
   // 设置 _hasRichInfo 标志（供客户端 ResourceCard 使用）
   const richSet = getRichInfoResourceIds();
-  for (const r of picks) (r as any)._hasRichInfo = richSet.has(r.id);
+  for (const r of picks) (r as any)._hasRichInfo = hasContentPage(r.id);
   return picks;
 }
 

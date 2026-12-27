@@ -238,7 +238,9 @@ function getFeatureBadges(resource: Resource): { label: string; variant: "defaul
 export function ResourceCard({ resource, showCategory = true, variant = "default", highlightQuery }: ResourceCardProps) {
   const faviconUrl = getFaviconUrl(resource.url);
   const isLarge = variant === "large";
-  const hasDetail = hasRichInfo(resource);
+  // 服务端注入的 _hasRichInfo 已按「页面是否真实存在」计算（见 lib/fmhy-data.hasContentPage），
+  // 优先使用；未注入时回退旧的启发式判断。
+  const hasDetail = (resource as any)._hasRichInfo ?? hasRichInfo(resource);
 
   const categoryGradient = getCategoryGradient(resource.category || resource.categoryName || "");
 
