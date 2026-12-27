@@ -119,32 +119,50 @@ function main() {
   console.log(`  资源页预渲染上限: ${limit}`);
   run("npx next build --webpack", { EXPORT_STATIC: "1", STATIC_RESOURCE_LIMIT: limit });
   trimOversizeAssets();
-  trimResourcePrefetch();
+  trimSegmentPrefetch();
 }
 
-// Cloudflare Pages 免费层 20,000 文件/站点是硬上限。资源页每页除 index.html 外
-// 还会产 3 个 __next.*.txt（Next 16 的 RSC segment cache，服务端为 Vercel 专属预取协议），
-// Cloudflare Pages 静态托管不消费这套协议。删除后站内点击资源页会退化为浏览器硬导航
-// （页面完整、可访问、SEO 无损），换来约 2,600 个文件余量，避免卡在 19,989/20,000 的边缘。
-function trimResourcePrefetch() {
-  const resDir = join(ROOT, "out", "directory", "resource");
-  if (!existsSync(resDir)) return;
-  let removed = 0;
-  let bytes = 0;
-  for (const e of readdirSync(resDir, { withFileTypes: true })) {
-    if (!e.isDirectory()) continue;
-    const d = join(resDir, e.name);
-    for (const f of readdirSync(d)) {
-      if (!f.startsWith("__next.") || !f.endsWith(".txt")) continue;
-      const p = join(d, f);
-      bytes += statSync(p).size;
-      rmSync(p);
-      removed++;
+// Cloudflare Pages 免费层 20,000 文件/站点是硬上限。
+// Next 16 的静态导出会为每个路由额外产出若干 __next.*.txt —— 这是服务端（Vercel）专用的
+// RSC 分段预取缓存协议，Cloudflare Pages 不消费。实测同一份代码在本机每路由产 3 个、
+// 在 Cloudflare 构建机上产 9 个（构建机并行度不同），因此这里做全站清理而不是只清资源页：
+// 删除后站内点击会退化为浏览器硬导航（页面完整、可访问、SEO 无损），换来约 1.1 万个文件余量。
+function trimSegmentPrefetch() {
+  const outDir = join(ROOT, "out");
+  if (!existsSync(outDir)) return;
+  const removed = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) {
+        walk(p);
+        if (readdirSync(p).length === 0) rmSync(p, { recursive: true, force: true });
+      } else if (e.isFile() && /^__next\..*\.txt$/.test(e.name)) {
+        removed.push(p);
+      }
     }
-    if (readdirSync(d).length === 0) rmSync(d, { recursive: true, force: true });
+  };
+  walk(outDir);
+  let bytes = 0;
+  for (const p of removed) {
+    bytes += statSync(p).size;
+    rmSync(p);
   }
-  console.log("\n=== 6/6 清理资源页 RSC 分段预取片段 ===");
-  console.log(`  删除 ${removed} 个文件，回收 ${(bytes / 1024 / 1024).toFixed(1)} MB（CF Pages 不消费该协议）`);
+  console.log("\n=== 6/6 清理 RSC 分段预取片段（全站）===");
+  console.log(`  删除 ${removed.length} 个文件，回收 ${(bytes / 1024 / 1024).toFixed(1)} MB（CF Pages 不消费该协议）`);
+  // 兜底：仍超上限则直接报错，避免部署到一半才失败
+  let total = 0;
+  const count = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) count(join(dir, e.name));
+      else total++;
+    }
+  };
+  count(outDir);
+  console.log(`  当前产物文件总数: ${total} / 20000`);
+  if (total > 19950) {
+    throw new Error(`产物文件数 ${total} 接近或超过 Cloudflare Pages 20000 上限，需继续裁剪`);
+  }
 }
 
 // Cloudflare Pages 单文件硬上限 25 MiB。当前唯一超限的是 transformers.js 打进
