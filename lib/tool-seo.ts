@@ -147,7 +147,9 @@ export function buildToolJsonLd(toolId: string, meta: ToolMeta): Record<string, 
       { name: "Tools", path: "/tools" },
       {
         name: meta.category,
-        path: categorySlug === "other" ? "/tools?category=other" : `/l/${categorySlug}-tools`,
+        // 2026-12-27：与可见面包屑、侧栏同源。此前这里指 /l/<key>-tools，
+        // 那批页已 301 到 /categories/<key>，schema 里不该再写跳转地址。
+        path: categorySlug === "other" ? "/tools?category=other" : `/categories/${categorySlug}`,
       },
       { name: meta.title, path: `/tools/${toolId}` },
     ],
