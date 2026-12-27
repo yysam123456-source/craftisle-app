@@ -1,0 +1,8 @@
+# Cloudflare Pages 响应头（output:'export' 下 next.config.js 的 headers() 不会生效）
+#
+# 说明：Cloudflare 会把多个匹配块的同名头以逗号拼接，所以这里只对确实需要
+#       覆盖的方向设置，避免与平台默认头产生重复 Cache-Control。
+
+# 构建产物带内容哈希，可长期强缓存
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

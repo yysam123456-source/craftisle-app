@@ -1,0 +1,44 @@
+# Cloudflare Pages 重定向（output:'export' 下 next.config.js 的 redirects() 不会生效）
+#
+# ⚠️ 语法约束（Cloudflare 官方）：重定向恒优先于同路径静态文件，因此这里只能写
+#    精确路径规则。禁止写 /directory/resource/* 之类的通配——它会把已预渲染的
+#    资源页一起拦掉。
+# ⚠️ 规则上限 2,000 条静态 + 100 条动态。
+# ⚠️ www → 非 www 需要按 Host 匹配，_redirects 不支持域名级规则，改由
+#    Cloudflare 后台 Redirect Rules 处理。
+
+# ── 同功能双实现收敛（DEBT-01，17 组）────────────────────────────
+/tools/string-quote /tools/quote 301
+/tools/string-palindrome /tools/palindrome 301
+/tools/string-remove-duplicates /tools/remove-duplicate-lines 301
+/tools/crontab-guru /tools/cron-parser 301
+/tools/list-shuffle /tools/shuffle-lines 301
+/tools/list-sort /tools/sort-lines 301
+/tools/list-unique /tools/unique-lines 301
+/tools/truncate-clock-time /tools/truncate-time 301
+/tools/list-duplicate /tools/duplicate-lines 301
+/tools/list-reverse /tools/reverse-lines 301
+/tools/list-rotate /tools/rotate-lines 301
+/tools/list-wrap /tools/wrap-lines 301
+/tools/list-truncate /tools/truncate-lines 301
+/tools/list-unwrap /tools/unwrap-lines 301
+/tools/json-escape /tools/escape-json 301
+/tools/json-sort /tools/sort-json 301
+/tools/json-stringify /tools/stringify-json 301
+
+# ── 同功能双实现收敛（DEBT-12，6 组）──────────────────────────────
+/tools/convert-days-to-hours /tools/days-to-hours 301
+/tools/convert-hours-to-days /tools/hours-to-days 301
+/tools/convert-seconds-to-time /tools/seconds-to-time 301
+/tools/convert-time-to-seconds /tools/time-to-seconds 301
+/tools/convert-time-to-decimal /tools/time-to-decimal 301
+/tools/convert-unix-to-date /tools/unix-to-date 301
+
+# ── 404 修复（2026-11-05）────────────────────────────────────────
+/tools/png-to-jpg /c/png-to-jpg 301
+/tools/convert-png-to-jpg /c/png-to-jpg 301
+/tools/background-remover /tools/ai-image-editor 301
+/tools/batch-background-remover /tools/ai-image-editor 301
+
+# ── Free AI API Finder 升为顶层独立页（2026-12-17）────────────────
+/tools/free-ai-api-finder /api-finder 301

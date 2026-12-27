@@ -119,9 +119,24 @@ const baseUrl = "https://craftisle.com";
 export const revalidate = 21600; // 6小时 ISR
 export const dynamicParams = true;
 export async function generateStaticParams() {
-  // 按综合评分取 TOP 50 预渲染（覆盖首页各板块展示的资源）
-  const top = getHotResourcesByScore(50);
-  return top.map((r) => ({ id: r.id }));
+  // 2026-12-27：转 Cloudflare Pages 静态托管，免费层 20,000 文件/站点是硬上限。
+  //
+  // 关键事实（实测）：19,591 个资源里有 18,709 个是「纯跳板页」——本文件第 333 行的
+  // `if (!richInfoIds.has(id) && !handwritten) redirect(resource.url)` 会直接把构建
+  // 结果变成跳转壳，既不承载正文、也不承载 SEO 价值（GSC 中资源页仅 7 个有曝光、0 点击）。
+  // 因此静态站只预渲染「真正有内容」的 882 个（richInfoInfo ∪ 手写），
+  // 跳板页不预渲染，避免用空壳白占数千个文件配额。
+  //
+  // STATIC_RESOURCE_LIMIT>0 时在内容页集合上再做上限截断（用于压构建时长/文件数）。
+  const richIds = getRichInfoResourceIds();
+  const withContent = getAllResources().filter(
+    (r) => richIds.has(r.id) || isHandwrittenResource(r.id),
+  );
+  const limit = Number(process.env.STATIC_RESOURCE_LIMIT || 0);
+  const picked = limit > 0 ? withContent.slice(0, limit) : withContent;
+  if (picked.length > 0) return picked.map((r) => ({ id: r.id }));
+  // 兜底：内容页集合为空时保持原行为（TOP 50）
+  return getHotResourcesByScore(50).map((r) => ({ id: r.id }));
 }
 
 // ── Metadata ────────────────────────────────────────────

@@ -20,6 +20,7 @@
     "audit:intent": "node scripts/audit-intent-coverage.mjs",
     "build:index": "node scripts/build-tool-index.mjs",
     "build": "node scripts/build-tool-index.mjs && node scripts/build-all-content.mjs && node scripts/copy-wasm-assets.mjs && next build --webpack",
+    "build:static": "node scripts/build-static.mjs",
     "check:lastmod": "node scripts/check-content-lastmod.mjs",
     "db:migrate:seo": "npx prisma migrate dev --name add_seo_monitoring",
     "dev": "next dev",
