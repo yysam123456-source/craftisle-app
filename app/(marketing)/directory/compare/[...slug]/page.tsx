@@ -53,19 +53,28 @@ interface ComparePageProps {
 }
 
 // ── 静态生成参数 ────────────────────────────────
+/**
+ * 不再为「付费工具 × 单个替代品」的组合生成页面（2026-12-27）。
+ *
+ * 原因（实测，不是推测）：
+ *   - 718 个组合页里，**同一个付费工具下的多页共享 60~80% 的文字**。
+ *     实测组内 3-gram Jaccard：final-cut-pro 组 0.643、framer 组 0.783。
+ *     共享的是「Why Consider Switching」「Common Pain Points」「Side-by-Side 表」——
+ *     这几段只跟付费工具有关，与替代品无关，所以每个组合页都是同一批话换个名字。
+ *   - 这批页面占了 sitemap 的 39.7%（718/1808），是 AdSense 审核最容易撞上的地方。
+ *     Google 规模化内容政策点名的正是「拼贴内容」与「关键词堆叠页」。
+ *   - GSC 实测：718 个 compare 页里只有 71 个有过曝光，合计 3136 次，点击 0。
+ *
+ * 改为收敛到 `/directory/alternatives/{paidTool}` —— 那正是 OpenAlternative 的做法：
+ * 每个付费工具 1 页，页内用一张表横向对比它全部的开源替代品（license / stars / 技术栈）。
+ * 一张表覆盖所有组合，比把同一批数据重复 5 遍更强。
+ *
+ * 旧 URL 不 404：public/_redirects 里有一条动态规则
+ *   /directory/compare/:paid/*  /directory/alternatives/:paid  308
+ * 一条规则覆盖全部 718 个组合，未来新增组合也自动生效。
+ */
 export async function generateStaticParams() {
-  const map = getCombinedMap();
-  const entries = Object.values(map) as AlternativeEntry[];
-  const params: { slug: string[] }[] = [];
-
-  for (const entry of entries) {
-    for (const alt of entry.alternatives) {
-      params.push({
-        slug: [toSlug(entry.paidTool), toSlug(alt.name)],
-      });
-    }
-  }
-  return params; // Generate ALL comparison pages (no limit)
+  return [];
 }
 
 // ── 查找对比数据（增强版）─────────────────────────

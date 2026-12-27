@@ -44,3 +44,9 @@
 /tools/free-ai-api-finder /api-finder 301
 /directory/best                 /directory                      301
 /directory/best/                /directory                      301
+
+# ── compare 组合页收敛为 alternatives 单页（2026-12-27）──────────────
+# 718 个「付费工具 × 单个替代品」页里，同组共享 60~80% 文字，是重复内容。
+# 收敛到每付费工具 1 页的 alternatives（OpenAlternative 模型），页内一张表
+# 横向对比全部替代品。一条动态规则覆盖所有组合，新增组合自动生效。
+/directory/compare/:paid/*      /directory/alternatives/:paid   308

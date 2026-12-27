@@ -35,7 +35,7 @@ export function ToolAlternativeLinks({ toolId, meta }: { toolId: string; meta: T
   const categoryKey = (Object.entries(CATEGORIES).find(([, label]) => label === meta.category)?.[0]
     ?? String(meta.category).toLowerCase());
   const hints = CATEGORY_HINTS[categoryKey] ?? [];
-  const links: Array<{ name: string; altHref: string; cmpHref: string | null }> = [];
+  const links: Array<{ name: string; altHref: string }> = [];
   const seen = new Set<string>();
 
   for (const entry of Object.values(getCombinedMap())) {
@@ -51,13 +51,9 @@ export function ToolAlternativeLinks({ toolId, meta }: { toolId: string; meta: T
     const slug = toSlug(paid);
     if (seen.has(slug)) continue;
     seen.add(slug);
-    const firstAlt = entry.alternatives?.[0]?.name;
     links.push({
       name: paid,
       altHref: `/directory/alternatives/${encodeURIComponent(slug)}`,
-      cmpHref: firstAlt
-        ? `/directory/compare/${encodeURIComponent(slug)}/${encodeURIComponent(toSlug(firstAlt))}`
-        : null,
     });
     if (links.length >= MAX_LINKS) break;
   }
@@ -73,14 +69,6 @@ export function ToolAlternativeLinks({ toolId, meta }: { toolId: string; meta: T
             <Link href={link.altHref} className="font-semibold text-primary hover:underline">
               {link.name} alternatives
             </Link>
-            {link.cmpHref ? (
-              <>
-                <span className="mx-2 text-muted-foreground">·</span>
-                <Link href={link.cmpHref} className="text-muted-foreground hover:text-primary hover:underline">
-                  compare
-                </Link>
-              </>
-            ) : null}
           </li>
         ))}
       </ul>

@@ -682,7 +682,7 @@ export default async function ResourceDetailPage({
                       {altEntry.alternatives.slice(0, 10).map((alt) => (
                         <Link
                           key={`cmp-${toSlug(alt.name)}`}
-                          href={`/directory/compare/${toSlug(resource.name)}/${toSlug(alt.name)}`}
+                          href={`/directory/alternatives/${toSlug(resource.name)}`}
                           className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
                         >
                           {resource.name} vs {alt.name}
@@ -720,7 +720,7 @@ export default async function ResourceDetailPage({
                     {listedAsAlternativeFor.slice(0, 12).map((p) => (
                       <Link
                         key={`revcmp-${p.paidSlug}`}
-                        href={`/directory/compare/${p.paidSlug}/${selfSlug}`}
+                        href={`/directory/alternatives/${p.paidSlug}`}
                         className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
                       >
                         {p.paidName} vs {resource.name}
@@ -930,27 +930,11 @@ export default async function ResourceDetailPage({
                 ) : null;
               })()}
 
-              {/* "How Does It Compare?" section */}
-              {(() => {
-                // Find related compare pages
-                const compareUrl = `/directory/compare/${resource.id.split("-")[0]}`;
-                return (
-                  <div className="mt-6 p-5 bg-blue-50/50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800 animate-fade-up">
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                      <ArrowRight className="h-5 w-5 text-blue-600" />
-                      How Does It Compare?
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      View detailed comparison of {resource.name} vs other popular tools
-                    </p>
-                    <Link href={`/directory/compare/${resource.category.toLowerCase()}/${resource.id.split("-")[0]}`}>
-                      <Button variant="outline" size="sm" className="gap-2">
-                        View Comparison <ArrowRight className="h-3.5 w-3.5" />
-                      </Button>
-                    </Link>
-                  </div>
-                );
-              })()}
+              {/* 2026-12-27：原「How Does It Compare?」卡片已移除。
+                  它拼的 URL 是 `/directory/compare/{category}/{id 前缀}`（例如
+                  /directory/compare/artificial-intelligence/artificial），从来就不对应
+                  任何真实对比页 —— 一直是个 404 内链。compare 组合页收敛后更无从指向，
+                  且 mutate 目标只有 alternatives/{paidTool}，与本页语义不符。 */}
 
               {/* "Similar Tools" section */}
               {(() => {
@@ -1071,10 +1055,10 @@ export default async function ResourceDetailPage({
                     <ExternalLink className="h-4 w-4" />
                   </Button>
                 </a>
-                <Link href={`/directory/compare/${resource.category.toLowerCase()}/${resource.id.split("-")[0]}`}>
+                <Link href="/directory/alternatives">
                   <Button variant="outline" size="lg" className="gap-2">
                     <ArrowRight className="h-4 w-4" />
-                    Compare
+                    See Alternatives
                   </Button>
                 </Link>
                 <Link href={`/directory/${resource.category}`}>

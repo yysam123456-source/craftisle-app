@@ -149,29 +149,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 此前只遍历手写 ALTERNATIVES_MAP，导致 ~125 个已渲染页面从未进入 sitemap。
   // 同时它的 toSlug() 与路由 getAlternativeBySlug() 的匹配规则一致，
   // 旧的 tool.toLowerCase().replace(/\s+/g,"-") 对含特殊字符的名称会算出不一致的 slug。
-  const alternativePages = getAllAlternativeSlugs().map((slug) => ({
+  const alternativePages: MetadataRoute.Sitemap = getAllAlternativeSlugs().map((slug) => ({
     url: `${baseUrl}/directory/alternatives/${encodeURIComponent(slug)}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
+  // 2026-12-27：alternatives 枢纽页（148 个付费工具的 A–Z 索引）。
+  // compare 收敛后这一簇的父节点，此前没有入口页，只能靠 sitemap 发现。
+  alternativePages.push({
+    url: `${baseUrl}/directory/alternatives`,
+    changeFrequency: "weekly" as const,
+    priority: 0.75,
+  });
 
-  // 🔴 2026-12-16: 对比页（/directory/compare/[a]/[b]）此前完全不在 sitemap。
-  //    generateStaticParams 生成 ~600 个真实对比页，GSC 实测 11 页有曝光（125 imp），
-  //    其中 google gemini vs chatgpt / google meet cost vs zoom 等是「有曝光零点击」
-  //    高意图词 —— 页面存在、有内容，但搜索引擎无法从 sitemap 发现/更新。
-  //    与 generateStaticParams 用完全相同的 getCombinedMap + toSlug 保证 URL 一致。
-  const compareMap = getCombinedMap();
+  // 🔴 2026-12-27: 对比组合页（/directory/compare/[a]/[b]）移出 sitemap。
+  //
+  // 12-16 时把它们加进来，是因为「页面存在、有内容，但搜索引擎发现不了」。
+  // 但后续实测推翻了那个判断：
+  //   - 同一付费工具下的多个组合页共享 60~80% 文字（组内 3-gram Jaccard
+  //     final-cut-pro 0.643 / framer 0.783），共享的是 Why-Switching、
+  //     Pain-Points、Side-by-Side 这几段只跟付费工具有关的内容；
+  //   - 718 个组合页占 sitemap 39.7%，只有 71 个曾有过曝光（3136 次）、点击 0；
+  //   - 这正是 Google 规模化内容政策点名的「拼贴内容」形态。
+  //
+  // 现在这些 URL 全部 308 到 /directory/alternatives/{paidTool}（见 public/_redirects），
+  // 由那一页用一张表横向对比该付费工具的全部替代品。sitemap 只留 alternatives，
+  // 不再收录会跳转的 URL —— sitemap 里出现 3xx 本身就是质量信号问题。
   const comparePages: MetadataRoute.Sitemap = [];
-  for (const entry of Object.values(compareMap) as AlternativeEntry[]) {
-    for (const alt of entry.alternatives || []) {
-      comparePages.push({
-        url: `${baseUrl}/directory/compare/${toSlug(entry.paidTool)}/${toSlug(alt.name)}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.5,
-      });
-    }
-  }
-  console.log(`[sitemap] compare pages: ${comparePages.length}`);
+  console.log(`[sitemap] compare pages: 0（已收敛到 alternatives）`);
 
   // ★ 新增：MDX 博客文章
   const mdxBlogPages = allPosts.map((post) => ({
