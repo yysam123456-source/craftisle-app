@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T22:18:23.997Z",
-  "count": 1211,
+  "updatedAt": "2026-12-27T21:39:50.475Z",
+  "count": 1214,
   "resources": [
     {
       "name": "ANALOG",
@@ -685,6 +685,12 @@
       "category": "Communication - Custom Communication Systems"
     },
     {
+      "name": "Cinny",
+      "url": "https://cinny.in/",
+      "description": "Matrix client focusing primarily on simple, elegant and secure interface. ([Source Code](https://github.com/cinnyapp/cinny)) `AGPL-3.0` `Docker/Nodejs`",
+      "category": "Communication - Custom Communication Systems"
+    },
+    {
       "name": "Conduit",
       "url": "https://conduit.rs/",
       "description": "Simple, fast, and reliable chat server powered by Matrix. ([Source Code](https://gitlab.com/famedly/conduit)) `Apache-2.0` `Rust`",
@@ -802,6 +808,12 @@
       "name": "Rocket.Chat",
       "url": "https://rocket.chat/",
       "description": "Communications platform that puts data protection first (alternative to Gitter.im and Slack). ([Source Code](https://github.com/RocketChat/Rocket.Chat)) `MIT` `Nodejs/Docker/K8S`",
+      "category": "Communication - Custom Communication Systems"
+    },
+    {
+      "name": "Sable",
+      "url": "https://sable.moe/",
+      "description": "An almost stable Matrix client with end-to-end encryption, spaces, threads, multiple accounts, and voice and video calls. ([Source Code](https://git.sable.moe/SableClient/sable-next/)) `AGPL-3.0` `Rust/Docker/deb`",
       "category": "Communication - Custom Communication Systems"
     },
     {
@@ -3454,8 +3466,8 @@
     },
     {
       "name": "Endurain",
-      "url": "https://docs.endurain.com/",
-      "description": "Fitness tracking service designed to give users full control over their data and hosting environment. ([Source Code](https://codeberg.org/endurain-project/endurain)) `AGPL-3.0` `Docker`",
+      "url": "https://endurain.com",
+      "description": "Fitness tracking service designed to give users full control over their data and hosting environment. ([Source Code](https://github.com/endurain-project/endurain)) `AGPL-3.0` `Docker`",
       "category": "Health and Fitness"
     },
     {
@@ -4069,7 +4081,7 @@
     {
       "name": "Audiobookshelf",
       "url": "https://www.audiobookshelf.org/",
-      "description": "Audiobook and podcast server. It streams all audio formats, keeps and syncs progress across devices. Comes with apps for Android and iOS. ([Source Code](https://github.com/advplyr/audiobookshelf), [Clients](https://github.com/advplyr/audiobookshelf-app)) `GPL-3.0` `Docker/deb/Nodejs`",
+      "description": "Audiobook and podcast server. It streams all audio formats, keeps and syncs progress across devices. Comes with apps for Android and iOS. ([Source Code](https://github.com/audiobookshelf/audiobookshelf), [Clients](https://github.com/audiobookshelf/audiobookshelf-app)) `GPL-3.0` `Docker/deb/Nodejs`",
       "category": "Media Streaming - Audio Streaming"
     },
     {
@@ -6830,6 +6842,12 @@
       "name": "Zammad",
       "url": "https://zammad.org/",
       "description": "Easy to use but powerful support and ticketing system. ([Source Code](https://github.com/zammad/zammad)) `AGPL-3.0` `Ruby/deb`",
+      "category": "Ticketing"
+    },
+    {
+      "name": "Znuny",
+      "url": "https://www.znuny.org/",
+      "description": "Web-based ticketing system for customer service, help desk and IT service management (fork of OTRS). ([Source Code](https://github.com/znuny/Znuny)) `GPL-3.0` `Perl`",
       "category": "Ticketing"
     },
     {

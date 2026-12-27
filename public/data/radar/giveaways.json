@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-27",
   "items": [
     {
-      "id": "giveawayoftheday:77f4d4721317",
-      "title": "Christmas Elf 3.6",
-      "url": "https://www.giveawayoftheday.com/christmas-elf-3-6/",
+      "id": "giveawayoftheday:552261534deb",
+      "title": "Turbo Play 3.1014",
+      "url": "https://www.giveawayoftheday.com/turbo-play-3-1014/",
       "source": "giveawayoftheday",
       "sourceName": "Giveaway of the Day",
-      "publishedAt": "2026-12-25",
-      "expiresAt": "2026-12-25"
+      "publishedAt": "2026-12-27",
+      "expiresAt": "2026-12-27"
     },
     {
-      "id": "sharewareonsale:b2ed476dbef2",
-      "title": "ImgSlim AI",
-      "url": "https://sharewareonsale.com/s/free-imgslim-ai-100-discount",
-      "source": "sharewareonsale",
-      "sourceName": "SharewareOnSale",
-      "publishedAt": "2026-12-24",
+      "id": "tickcoupon:9a03ab042662",
+      "title": "SurSort Media Manager (6-Month) – Organize Your Audio and Video Files",
+      "url": "https://giveaway.tickcoupon.com/sursort-media-manager-free-license-code/",
+      "source": "tickcoupon",
+      "sourceName": "TickCoupon",
+      "publishedAt": "2026-12-26",
       "expiresAt": null
     },
     {
@@ -54,15 +54,6 @@
       "sourceName": "TickCoupon",
       "publishedAt": "2026-12-14",
       "expiresAt": "2027-01-14"
-    },
-    {
-      "id": "tickcoupon:fa71be19aef8",
-      "title": "SoftOrbits USB Drive Encryption (Lifetime) – Encrypt a Flash Drive",
-      "url": "https://giveaway.tickcoupon.com/usb-drive-encryption-license-code-free/",
-      "source": "tickcoupon",
-      "sourceName": "TickCoupon",
-      "publishedAt": "2026-12-12",
-      "expiresAt": null
     }
   ]
 }

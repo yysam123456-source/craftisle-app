@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-25T22:16:46.344Z",
+  "lastUpdated": "2026-12-27T21:40:06.456Z",
   "totalResources": 19591,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/25/2026)",
+      "subtitle": "Top tools by GitHub stars (12/27/2026)",
       "type": "resource-list",
       "resources": [
         {
@@ -463,6 +463,19 @@
           "tags": []
         },
         {
+          "id": "linux-09654",
+          "name": "Awesome Selfhosted",
+          "description": "** or [Awesome Selfhosted UI](https://awesomeselfhosted.netlify.app/) - Self-Hosted Software Index",
+          "url": "https://awesome-selfhosted.net/",
+          "category": "Linux",
+          "categoryName": "Linux",
+          "githubStars": 349781,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "reading-05058",
           "name": "Project Based Learning",
           "description": "Project Based Learning Resources",
@@ -470,19 +483,6 @@
           "category": "Reading",
           "categoryName": "Reading",
           "githubStars": 292146,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "reading-05188",
-          "name": "⁠The Borr Project",
-          "description": "** or **[OSSU Comp Sci](https://github.com/ossu/computer-science)** - Computer Science Roadmap",
-          "url": "https://borr.dev/computer-science/",
-          "category": "Reading",
-          "categoryName": "Reading",
-          "githubStars": 213954,
           "icon": null,
           "isFree": false,
           "isOpenSource": false,
