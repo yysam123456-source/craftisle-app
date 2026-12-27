@@ -95,6 +95,9 @@ function run(cmd, env = {}) {
 }
 
 function main() {
+  const t0 = Date.now();
+  const mark = (label) => console.log(`  ⏱ ${label}: ${((Date.now() - t0) / 1000).toFixed(1)}s（累计）`);
+
   mkdirSync(STASH, { recursive: true });
   console.log("=== 1/4 临时移出运行时路由 ===");
   for (const p of EXCLUDE) {
@@ -113,13 +116,84 @@ function main() {
   run("node scripts/build-all-content.mjs");
   // copy-wasm-assets 在静态站跳过：wasm 已随 public/wasm 一起移出（单文件超 25MiB 上限）
   console.log("  跳过 copy-wasm-assets.mjs（静态站不托管 wasm）");
+  mark("前置生成");
 
   console.log("\n=== 4/4 静态导出 ===");
   const limit = process.env.STATIC_RESOURCE_LIMIT || "4000";
   console.log(`  资源页预渲染上限: ${limit}`);
+  const tBuild = Date.now();
   run("npx next build --webpack", { EXPORT_STATIC: "1", NEXT_PUBLIC_STATIC_EXPORT: "1", STATIC_RESOURCE_LIMIT: limit });
+  // 🔴 构建计时：Cloudflare Pages 免费档单次构建硬超时 20 分钟，
+  //    842af876 实测已跑满 20 分钟。这里把耗时打出来，任何一个阶段
+  //    超过 15 分钟就必须停下来砍页面，不能等它撞上限再全站回滚。
+  const buildSec = (Date.now() - tBuild) / 1000;
+  console.log(`  ⏱ next build 耗时: ${buildSec.toFixed(1)}s`);
+  if (buildSec > 900) {
+    console.warn(`  ⚠️ 构建已超 15 分钟，距 20 分钟硬超时只剩 ${((1200 - buildSec) / 60).toFixed(1)} 分钟，需立即裁剪页面`);
+  }
   trimOversizeAssets();
   trimSegmentPrefetch();
+  buildBestVariantRedirects();
+  mark("构建总计");
+}
+
+/**
+ * best 变体 308：generateStaticParams 现在只为 canonical 基址生成页面，
+ * 历史变体（{base}-2026 / {base}-tools / {base}-tools-2026）改由 _redirects 承接。
+ *
+ * 构建后扫描 out/directory/best 的真实基址逐条写出 308 —— 这样无论数据源
+ * 怎么变，规则永远与「实际生成出来的页面」对齐，不会指向不存在的页面。
+ */
+function buildBestVariantRedirects() {
+  console.log("\n=== 5/5 生成 best 变体 308 规则 ===");
+  const dir = join(ROOT, "out", "directory", "best");
+  if (!existsSync(dir)) {
+    console.log("  无 best 产物，跳过");
+    return;
+  }
+  const bases = readdirSync(dir)
+    .filter((f) => f.endsWith(".html"))
+    .map((f) => f.replace(/\.html$/, ""));
+  const baseSet = new Set(bases);
+
+  const rules = [];
+  const mapPath = join(ROOT, ".best-variants.json");
+  if (existsSync(mapPath)) {
+    // 首选：页面在 generateStaticParams 阶段导出的精确映射，覆盖率 100%
+    const map = JSON.parse(readFileSync(mapPath, "utf8"));
+    for (const [variant, target] of Object.entries(map)) {
+      if (baseSet.has(variant)) continue; // 变体本身成了真实页面时不要覆盖
+      rules.push(`/directory/best/${variant}  /directory/best/${target}  308`);
+    }
+    console.log(`  映射来源: .best-variants.json（精确映射）`);
+  } else {
+    // 兜底：按历史后缀推演，个别边角 slug 可能漏
+    for (const base of bases) {
+      for (const suffix of ["-2026", "-tools", "-tools-2026"]) {
+        const variant = base + suffix;
+        if (baseSet.has(variant)) continue;
+        if (variant.includes("-tools-tools")) continue;
+        rules.push(`/directory/best/${variant}  /directory/best/${base}  308`);
+      }
+    }
+    console.log(`  映射来源: 后缀推演（未找到 .best-variants.json）`);
+  }
+
+  const redirPath = join(ROOT, "out", "_redirects");
+  const existing = existsSync(redirPath) ? readFileSync(redirPath, "utf8") : "";
+  const marker = "# ── best 变体 308（构建期生成，勿手改）──";
+  const cleaned = existing.split(marker)[0].trimEnd();
+  writeFileSync(redirPath, `${cleaned}\n\n${marker}\n${rules.join("\n")}\n`);
+
+  const manualCount = cleaned
+    .split("\n")
+    .filter((l) => l.trim() && !l.trim().startsWith("#")).length;
+  const totalRules = manualCount + rules.length;
+  console.log(`  基址 ${bases.length} 个 → 变体 308 规则 ${rules.length} 条`);
+  console.log(`  _redirects 合计 ${totalRules} / 2000 条`);
+  if (totalRules > 1900) {
+    throw new Error(`_redirects 规则数 ${totalRules} 逼近 Cloudflare Pages 2000 条上限`);
+  }
 }
 
 // Cloudflare Pages 免费层 20,000 文件/站点是硬上限。

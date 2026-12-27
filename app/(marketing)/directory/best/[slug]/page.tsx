@@ -236,39 +236,63 @@ function isAlternativesCategory(categoryName: string): boolean {
 }
 
 // ── 静态生成参数 ─────────────────────────
+// 🔴 2026-12-27：只生成 canonical 基址，变体交给 public/_redirects 做 308。
+//
+// 此前每个分类都铺 4~6 个 slug 变体（{base} / {base}-2026 / {base}-tools /
+// {base}-tools-2026），全部 permanentRedirect 到同一个基址。实测 out/directory/best
+// 下有 750 个 slug，其中 444 个是纯跳转壳 —— 每个都要走一遍完整的页面渲染，
+// 产出 2 个文件（HTML + RSC payload），合计 888 个产物文件，占全站文件的 9.6%。
+//
+// 而 Cloudflare Pages 免费档单次构建硬超时 20 分钟，842af876 那次实测已跑满 20 分钟。
+// 这 888 个文件既不进 sitemap 也没有入站内链，纯粹在吃构建与上传预算。
+//
+// 现在：只为「所有变体最终指向的那个基址」生成真实页面；444 个变体由
+// scripts/build-static.mjs 在构建后写入 out/_redirects（308），URL 一个不丢。
 export async function generateStaticParams() {
-  const categories = getAllCategories();
-  const altCats = getAlternativesCategories();
-  const params: { slug: string }[] = [];
+  const variants: string[] = [];
 
-  for (const cat of categories) {
-    params.push({ slug: toSlug(cat.name) });
-    params.push({ slug: `${toSlug(cat.name)}-2026` });
-    params.push({ slug: toSlug(cat.id) });
-    params.push({ slug: `${toSlug(cat.id)}-2026` });
+  for (const cat of getAllCategories()) {
+    variants.push(toSlug(cat.name));
+    variants.push(`${toSlug(cat.name)}-2026`);
+    variants.push(toSlug(cat.id));
+    variants.push(`${toSlug(cat.id)}-2026`);
   }
 
-  for (const cat of altCats) {
-    params.push({ slug: toSlug(cat.name) });
-    params.push({ slug: `${toSlug(cat.name)}-2026` });
-    // 同时生成 "{Name} Tools" 风格 slug（用户自然访问方式）
+  for (const cat of getAlternativesCategories()) {
+    const nameSlug = toSlug(cat.name);
     const toolsSlug = toSlug(cat.name + " Tools");
-    params.push({ slug: toolsSlug });
-    params.push({ slug: `${toolsSlug}-2026` });
+    variants.push(nameSlug);
+    variants.push(`${nameSlug}-2026`);
+    variants.push(toolsSlug);
+    variants.push(`${toolsSlug}-2026`);
   }
 
-  // ✅ 新增：也生成 home-blocks.json 中的 block ID
-  const blocks = getHomeBlocks();
-  for (const block of blocks) {
-    params.push({ slug: block.id });
-    params.push({ slug: `${block.id}-2026` });
+  for (const block of getHomeBlocks()) {
+    variants.push(block.id);
+    variants.push(`${block.id}-2026`);
   }
 
-  // 去重：FMHY 和 alternatives 可能产生相同 slug
-  const unique = params.filter(
-    (p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i
-  );
-  return unique;
+  // 把所有变体折叠成它们真正的落点，只对落点生成页面
+  const targets = new Set(variants.map((v) => canonicalSlug(v)));
+
+  // 🔴 把「变体 → 落点」的精确映射导出给 build-static.mjs，由它在构建后
+  // 写进 out/_redirects 做 308。不靠猜后缀（{base}-2026 / -tools 这类推演
+  // 会漏掉 id 与 name 不同 slug 的边角情况），保证 563 个历史 URL 一个不丢。
+  if (process.env.EXPORT_STATIC === "1") {
+    try {
+      const map: Record<string, string> = {};
+      for (const v of variants) {
+        const t = canonicalSlug(v);
+        if (t !== v) map[v] = t;
+      }
+      const { writeFileSync } = await import("fs");
+      writeFileSync(join(process.cwd(), ".best-variants.json"), JSON.stringify(map));
+    } catch {
+      // 写不出来不影响构建主流程，build-static 会退回后缀推演
+    }
+  }
+
+  return [...targets].map((slug) => ({ slug }));
 }
 
 // ── Metadata ─────────────────────────

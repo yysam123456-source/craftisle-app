@@ -96,3 +96,6 @@ public/wasm/
 # 静态导出产物（Cloudflare Pages 用，scripts/build-static.mjs 生成）
 /out/
 .static-stash/
+
+# 构建期导出的 best 变体映射（中间产物）
+.best-variants.json
