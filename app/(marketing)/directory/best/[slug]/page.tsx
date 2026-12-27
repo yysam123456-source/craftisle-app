@@ -1,5 +1,5 @@
 export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 /**
  * /directory/best/[slug]
@@ -15,6 +15,12 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { getAllResources, getAllCategories, hasContentPage, type Resource, type Category } from "@/lib/fmhy-data";
 import { getEnhancedDescription } from "@/lib/tool-descriptions";
 import { getCombinedMap, type AlternativeEntry } from "@/lib/alternatives";
+import {
+  buildEditorial,
+  buildDirectoryJsonLd,
+  type Editorial,
+  type EditorialResource,
+} from "@/lib/directory-editorial";
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/utils";
 import {
@@ -305,10 +311,16 @@ export async function generateMetadata(props: BestPageProps): Promise<Metadata> 
   const block = findBlock(slug);
   if (block) {
     const title = clipTitleSubject(`${block.title}`);
-    const description = block.subtitle || `Discover the best ${block.title} tools.`;
+    // 描述也走同一套编辑层生成，保证与正文口径一致、且每页不同
+    const blockResources = getBlockResources(block.id);
+    const editorial = buildEditorial({
+      slug,
+      displayName: block.title,
+      resources: blockResources as EditorialResource[],
+    });
     return constructMetadata({
       title,
-      description,
+      description: editorial.metaDescription,
       canonical: base,
     });
   }
@@ -316,17 +328,93 @@ export async function generateMetadata(props: BestPageProps): Promise<Metadata> 
   const category = findCategory(slug);
   if (!category) return {};
 
-  const title = clipTitleSubject(`Best ${category.name} Tools — Free & Open Source`);
-  const description = `Discover the best free and open-source ${category.name.toLowerCase()} tools. Curated list with alternatives and reviews.`;
+  const displayName = displayNameOf(category.name);
+  const isAltCat = isAlternativesCategory(category.name);
+  const resources = isAltCat ? [] : getResourcesByCategory(category.id);
+  const altEntries = isAltCat ? getAlternativesByCategory(category.name) : [];
+  const editorial = buildEditorial({
+    slug,
+    displayName,
+    resources: resources as EditorialResource[],
+    altEntries: altEntries.map((e) => ({
+      paidTool: e.paidTool,
+      tagline: e.tagline,
+      alternatives: e.alternatives as any,
+    })),
+  });
+
+  const title = clipTitleSubject(`Best ${displayName} Tools — Free & Open Source`);
 
   return constructMetadata({
     title,
-    description,
+    description: editorial.metaDescription,
     canonical: base,
   });
 }
 
 // ── 页面组件 ─────────────────────────
+
+/**
+ * 展示名归一。
+ *
+ * 分类名自己就带 "Tools" 时（如 "AI Tools"、"Productivity Tools"），
+ * 再拼 `Best ${name} Tools` 会得到 "Best AI Tools Tools" —— 线上确实出现过。
+ * 这里统一收口：名称已含 Tools 就不再追加。
+ */
+function displayNameOf(name: string): string {
+  return name.replace(/\s+Tools?$/i, "");
+}
+
+/** 编辑层正文：插在工具列表之后、FAQ 之前 */
+function EditorialSections({ editorial }: { editorial: Editorial }) {
+  return (
+    <article className="max-w-none mt-12 mb-10">
+      {editorial.blocks.map((block) => (
+        <section key={block.heading} className="mb-8">
+          <h2 className="text-xl font-semibold mb-3">{block.heading}</h2>
+          {block.paragraphs.map((p, i) => (
+            <p key={i} className="text-sm md:text-base text-gray-600 leading-relaxed mb-3">
+              {p}
+            </p>
+          ))}
+        </section>
+      ))}
+    </article>
+  );
+}
+
+/** FAQ：内容由 buildEditorial 按分类族生成，不再是两句万能问答 */
+function FaqSection({ editorial }: { editorial: Editorial }) {
+  return (
+    <GlassCard className="p-6">
+      <h2 className="text-lg font-semibold mb-4">FAQ</h2>
+      <div className="space-y-4">
+        {editorial.faqs.map((f) => (
+          <div key={f.q}>
+            <h3 className="font-medium text-sm">{f.q}</h3>
+            <p className="text-sm text-gray-600 mt-1 leading-relaxed">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </GlassCard>
+  );
+}
+
+/** 结构化数据：ItemList + BreadcrumbList + FAQPage */
+function DirectoryJsonLd({ data }: { data: ReturnType<typeof buildDirectoryJsonLd> }) {
+  return (
+    <>
+      {[data.itemList, data.breadcrumb, data.faqPage].map((obj, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }}
+        />
+      ))}
+    </>
+  );
+}
+
 export default async function BestToolsPage(props: BestPageProps) {
   const { slug: rawSlug } = await props.params;
 
@@ -349,29 +437,52 @@ export default async function BestToolsPage(props: BestPageProps) {
   if (!category) notFound();
 
   const is2026 = slug.endsWith("-2026");
+  const displayName = displayNameOf(category.name);
   const isAltCat = isAlternativesCategory(category.name);
   const resources = getResourcesByCategory(category.id);
   const altEntries = isAltCat ? getAlternativesByCategory(category.name) : [];
+
+  // 编辑层：数字、判据、坑、FAQ、meta description 全部按「这一页的真实数据 + 它的分类族」生成。
+  // 这是本批改造的核心——同一族共享判据，但数字、工具名、许可证构成每页都不一样。
+  const altInput = altEntries.map((e) => ({
+    paidTool: e.paidTool,
+    tagline: e.tagline,
+    alternatives: e.alternatives as any,
+  }));
+  const editorial = buildEditorial({
+    slug,
+    displayName,
+    resources: resources as unknown as EditorialResource[],
+    altEntries: altInput,
+  });
+  const jsonLd = buildDirectoryJsonLd({
+    slug,
+    displayName,
+    resources: resources as unknown as EditorialResource[],
+    altEntries: altInput,
+    editorial,
+  });
 
   // ── Case 1: alternatives 虚拟分类 ──
   if (isAltCat && altEntries.length > 0) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-12">
+        <DirectoryJsonLd data={jsonLd} />
+
         {/* 面包屑 */}
         <nav className="text-sm text-gray-500 mb-6">
           <a href="/directory" className="hover:underline">Directory</a>
           <span className="mx-2">/</span>
           <span className="text-gray-900">
-            Best {category.name} Tools {is2026 ? "2026" : ""}
+            Best {displayName}
           </span>
         </nav>
 
         <h1 className="text-3xl font-bold mb-2">
-          Best {category.name} Tools to Use in {is2026 ? "2026" : "2026"}
+          Best {displayName} Alternatives to Use in 2026
         </h1>
         <p className="text-gray-600 mb-8 max-w-2xl">
-          Discover the best free and open-source {category.name.toLowerCase()} tools
-          and their top alternatives.
+          {editorial.lead}
         </p>
 
         {/* 每个付费工具 + 它的替代品 */}
@@ -437,6 +548,13 @@ export default async function BestToolsPage(props: BestPageProps) {
           ))}
         </div>
 
+        {/* 编辑层：数据画像 + 选型判据 + 免费边界 + 避坑 */}
+        <EditorialSections editorial={editorial} />
+
+        <div className="mb-10">
+          <FaqSection editorial={editorial} />
+        </div>
+
         {/* CTA */}
         <section className="mt-12 text-center border-t pt-8">
           <p className="text-gray-600 mb-4">
@@ -453,25 +571,26 @@ export default async function BestToolsPage(props: BestPageProps) {
   }
 
   // ── Case 2: fmhy 原分类（原有逻辑）──
-  const pageTitle = `Best ${category.name} Tools (2026)`;
-  const description = `Discover the best free and open-source ${category.name.toLowerCase()} tools. Curated list with alternatives and reviews.`;
+  const pageTitle = `Best ${displayName} Tools (2026)`;
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-12">
+      <DirectoryJsonLd data={jsonLd} />
+
       {/* 面包屑 */}
       <nav className="text-sm text-gray-500 mb-6">
         <a href="/directory" className="hover:underline">Directory</a>
         <span className="mx-2">/</span>
         <span className="text-gray-900">
-          Best {category.name} Tools {is2026 ? "2026" : ""}
+          Best {displayName}
         </span>
       </nav>
 
       <h1 className="text-3xl font-bold mb-2">
-        Best {category.name} Tools to Use in 2026
+        Best {displayName} Tools to Use in 2026
       </h1>
       <p className="text-gray-600 mb-8 max-w-2xl">
-        {description}
+        {editorial.lead}
       </p>
 
       {/* Top Picks */}
@@ -561,24 +680,12 @@ export default async function BestToolsPage(props: BestPageProps) {
         </div>
       )}
 
-      {/* FAQ */}
-      <GlassCard className="p-6">
-        <h2 className="text-lg font-semibold mb-4">FAQ</h2>
-        <div className="space-y-4">
-          <div>
-            <h3 className="font-medium text-sm">Are these tools really free?</h3>
-            <p className="text-sm text-gray-600 mt-1">
-              Every tool listed here is either free to use or offers a free tier; paid plans are labelled on the listing.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-medium text-sm">How do you choose the best tools?</h3>
-            <p className="text-sm text-gray-600 mt-1">
-              We evaluate based on features, ease of use, community support, and update frequency.
-            </p>
-          </div>
-        </div>
-      </GlassCard>
+      {/* 编辑层：数据画像 + 选型判据 + 免费边界 + 避坑 */}
+      <EditorialSections editorial={editorial} />
+
+      <div className="mb-10">
+        <FaqSection editorial={editorial} />
+      </div>
     </div>
   );
 }
@@ -588,8 +695,27 @@ function BlockBestPage({ block, slug }: { block: any; slug: string }) {
   const resources = getBlockResources(block.id);
   const is2026 = slug.endsWith("-2026");
 
+  // block 的 title 带装饰性 emoji，生成正文时剥掉，标题本身保持原样
+  const plainTitle = String(block.title || "")
+    .replace(/[^\p{L}\p{N}\s&'\-.+/]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const editorial = buildEditorial({
+    slug,
+    displayName: plainTitle,
+    resources: resources as unknown as EditorialResource[],
+  });
+  const jsonLd = buildDirectoryJsonLd({
+    slug,
+    displayName: plainTitle,
+    resources: resources as unknown as EditorialResource[],
+    editorial,
+  });
+
   return (
     <div className="max-w-5xl mx-auto px-4 py-12">
+      <DirectoryJsonLd data={jsonLd} />
+
       {/* 面包屑 */}
       <nav className="text-sm text-gray-500 mb-6">
         <a href="/directory" className="hover:underline">Directory</a>
@@ -605,7 +731,7 @@ function BlockBestPage({ block, slug }: { block: any; slug: string }) {
         {block.title} {is2026 ? "2026" : ""}
       </h1>
       <p className="text-gray-600 mb-8 max-w-2xl">
-        {block.subtitle || `Discover the best ${block.title} tools.`}
+        {editorial.lead}
       </p>
 
       {/* 资源列表 */}
@@ -661,6 +787,13 @@ function BlockBestPage({ block, slug }: { block: any; slug: string }) {
           </Link>
         </div>
       )}
+
+      {/* 编辑层：数据画像 + 选型判据 + 免费边界 + 避坑 */}
+      <EditorialSections editorial={editorial} />
+
+      <div className="mb-10">
+        <FaqSection editorial={editorial} />
+      </div>
 
       {/* CTA */}
       <section className="mt-12 text-center border-t pt-8">
