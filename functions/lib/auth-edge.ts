@@ -42,6 +42,11 @@ export function buildAuthConfig(env: EdgeEnv): AuthConfig {
   return {
     secret: env.AUTH_SECRET,
     trustHost: true,
+    // 必须显式给出：@auth/core 内部 basePath 默认是 "/auth"，它用
+    // `^${basePath}(.+)` 去匹配 pathname 来拆出 action/providerId。
+    // 我们的实际路径是 /api/auth/*，不设这一项就匹配失败 → 抛 UnknownAction
+    // → toInternalRequest 返回 undefined → 统一回 400 "Bad request."（踩过）
+    basePath: "/api/auth",
     session: { strategy: "jwt" },
     adapter: PrismaAdapter(prisma),
     pages: { signIn: "/login", error: "/login" },
