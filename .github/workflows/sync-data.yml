@@ -9,6 +9,14 @@ on:
 permissions:
   contents: write
 
+# 🔴 2026-12-27：数据必须落在「实际被部署的分支」上。
+#    此前 8 个 job 都 checkout 默认分支、push-all 硬编码 `git push origin main`，
+#    而 Cloudflare Pages 的生产分支是 feat/cf-pages-static ——
+#    结果是 12-24 / 12-25 两次 daily sync 都「成功提交进了 main，但从未上线」，
+#    fmhy 数据实际停更。合并回 main 只需改下面这一行。
+env:
+  DATA_BRANCH: feat/cf-pages-static
+
 # 并发锁：本 workflow 的多个 job 会往 public/data/ 写同一批大文件，
 # 两次运行重叠时曾把 fmhy-resources.json 写成「完整文档 + 残尾垃圾」，
 # 直接导致整条日更管道死掉两个月。串行化运行，避免并发写。
@@ -28,6 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -72,6 +81,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -129,6 +139,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -172,6 +183,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -234,6 +246,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -279,6 +292,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -346,6 +360,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -389,18 +404,23 @@ jobs:
   push-all:
     runs-on: ubuntu-latest
     needs: [sync-fmhy, update-stars, build-home-blocks, update-alternatives, update-awesome, sync-free-ai-apis, update-producthunt]
-    # 至少有一个 job 有变更时才执行 push
+    # 🔴 2026-12-27：必须用 always() 包住。此前 7 个 need 里只要有 1 个失败，
+    #    GitHub 默认会 skip 本 job，导致「其余 6 个 job 抓到的数据一条都不提交」——
+    #    12-26 那次就是 sync-free-ai-apis 的 giveaways 步骤失败，把整条链的成果吞掉了。
     if: |
-      needs.sync-fmhy.outputs.has_changes == 'true' ||
-      needs.update-stars.outputs.has_changes == 'true' ||
-      needs.build-home-blocks.outputs.has_changes == 'true' ||
-      needs.update-alternatives.outputs.has_changes == 'true' ||
-      needs.update-awesome.outputs.has_changes == 'true' ||
-      needs.sync-free-ai-apis.outputs.has_changes == 'true' ||
-      needs.update-producthunt.outputs.has_changes == 'true'
+      always() && (
+        needs.sync-fmhy.outputs.has_changes == 'true' ||
+        needs.update-stars.outputs.has_changes == 'true' ||
+        needs.build-home-blocks.outputs.has_changes == 'true' ||
+        needs.update-alternatives.outputs.has_changes == 'true' ||
+        needs.update-awesome.outputs.has_changes == 'true' ||
+        needs.sync-free-ai-apis.outputs.has_changes == 'true' ||
+        needs.update-producthunt.outputs.has_changes == 'true'
+      )
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.DATA_BRANCH }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -461,7 +481,30 @@ jobs:
         # 🔴 事故护栏：2026-09 曾有损坏的 fmhy-resources.json 静默上线，
         # 站点侧 catch 把它降成 0 条资源、CI 也零报错，两个月无人发现。
         # 这里在 commit 之前校验，坏数据绝不入库。
-        run: node scripts/validate-data-json.mjs
+        # 🔴 2026-12-27：从「整体 exit 1」改为「剔除坏文件、其余照常提交」。
+        #    原写法下一个 job 写坏一个 JSON 就会让其余 6 个 job 抓到的好数据
+        #    一起进不了库（等于用一颗坏牙换掉整口牙）。现在逐个定位并回退到
+        #    HEAD 版本——坏文件保留上一次的好数据，好文件正常更新。
+        run: |
+          set +e
+          node scripts/validate-data-json.mjs
+          RC=$?
+          if [ "$RC" -ne 0 ]; then
+            echo "::warning::JSON 校验未通过，逐个回退坏文件，其余数据继续提交"
+            node -e '
+              const fs=require("fs"),path=require("path"),cp=require("child_process");
+              const walk=(d,a=[])=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);e.isDirectory()?walk(p,a):e.name.endsWith(".json")&&a.push(p)}return a};
+              const bad=walk("public/data").filter(f=>{try{JSON.parse(fs.readFileSync(f,"utf8"));return false}catch{return true}});
+              for(const f of bad){
+                try{cp.execSync("git checkout HEAD -- "+JSON.stringify(f),{stdio:"ignore"});console.log("回退到上次好版本: "+f)}
+                catch{try{fs.unlinkSync(f);console.log("移除无历史可回退的坏文件: "+f)}catch{}}
+              }
+              console.log("本轮处理坏文件 "+bad.length+" 个");
+            '
+          else
+            echo "✅ 全部 JSON 合法"
+          fi
+          exit 0
 
       - name: Unified commit & push (single push = no conflicts)
         run: |
@@ -477,12 +520,12 @@ jobs:
             # 重试机制：最多尝试 3 次（处理极端竞态）
             for i in 1 2 3; do
               echo "Push attempt $i..."
-              if git push origin main; then
-                echo "✅ Push succeeded on attempt $i"
+              if git push origin "HEAD:${DATA_BRANCH}"; then
+                echo "✅ Push succeeded on attempt $i → ${DATA_BRANCH}"
                 break
               fi
               echo "⚠️ Push failed, pulling latest and rebasing..."
-              git pull --rebase origin main || git pull origin main --allow-unrelated-histories || {
+              git pull --rebase origin "${DATA_BRANCH}" || git pull origin "${DATA_BRANCH}" --allow-unrelated-histories || {
                 echo "❌ All push attempts failed"
                 exit 1
               }
@@ -490,6 +533,7 @@ jobs:
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_BRANCH: ${{ env.DATA_BRANCH }}
 
   # ── Job 9: 失败告警（2026-12-17 新增）──────────────────────────────
   # 覆盖：任一上游 job 失败（含 sync-free-ai-apis 的骤降硬闸）。
