@@ -16,8 +16,8 @@
  * 鉴权：GROWTH_AUTOTUNE token 或 ?secret=<CRON_SECRET>。
  */
 
-import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { NextRequest, NextResponse } from "@/lib/api-compat";
+import { revalidatePath } from "@/lib/api-compat";
 import { fetchGscPerformance, isGscConfigured } from "@/lib/seo/gsc-client";
 import { analyzeTopicalGaps, QueryPageRow } from "@/lib/seo/topical-gaps";
 import {

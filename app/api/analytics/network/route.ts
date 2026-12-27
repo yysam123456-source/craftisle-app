@@ -4,11 +4,10 @@
  * 默认本周（含 lastWeek 对比），可选 ?site=slug 单站详情
  */
 
-import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { NextResponse } from "@/lib/api-compat";
 import { SITES } from "@/lib/seo/sites";
+import { prisma } from "@/lib/db";
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

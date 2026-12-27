@@ -17,10 +17,9 @@
  * 「还没数据」和「查询失败」必须能区分开。
  */
 
-import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { NextResponse } from "@/lib/api-compat";
+import { prisma } from "@/lib/db";
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   try {

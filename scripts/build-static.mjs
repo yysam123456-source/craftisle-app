@@ -134,6 +134,9 @@ function main() {
   trimOversizeAssets();
   trimSegmentPrefetch();
   buildBestVariantRedirects();
+  // 首页随机推荐池：原 /api/random-resources 在 Workers 上没有文件系统，
+  // 改成构建期把 6.5MB 全量数据瘦身成 3000 条精简池，随静态资源一起发 CDN。
+  run("node scripts/build-random-pool.mjs");
   mark("构建总计");
 }
 

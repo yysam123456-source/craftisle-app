@@ -22,11 +22,10 @@
  * 让调用方能判断自己拿到的是什么口径，而不是靠猜。
  */
 
-import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { NextResponse } from "@/lib/api-compat";
 import { classifyQueryType } from "@/lib/seo/gsc-client";
+import { prisma } from "@/lib/db";
 
-const prisma = new PrismaClient();
 
 const MAX_DAYS = 90;
 

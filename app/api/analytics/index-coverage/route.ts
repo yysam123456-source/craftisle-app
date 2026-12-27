@@ -21,7 +21,7 @@
  * 未配置 GSC 凭证时返回明确「未配置」，不静默返回空数组伪装成「没有未索引页」。
  */
 
-import { NextResponse } from "next/server";
+import { NextResponse } from "@/lib/api-compat";
 import { getAccessToken, getGscStatus } from "@/lib/seo/gsc-client";
 
 // 🔴 2026-11-10：GSC 单条 URL Inspection 实测 ≈9s，串行 13 条即超过 Vercel 函数执行时长，

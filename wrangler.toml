@@ -1,8 +1,8 @@
 # Cloudflare Pages 项目配置
 #
-# 这份文件只负责「Pages Functions 的运行时」，不接管构建流程：
-#   构建命令（npm ci && npm run build:static）与输出目录（out）仍由 dashboard 管理，
-#   这里只声明函数侧的兼容日期与兼容性标志。
+# 这份文件负责「Pages Functions 的运行时」与「函数侧打包别名」，
+# 不接管构建流程：构建命令（npm ci && npm run build:static）与输出目录（out）
+# 仍由 dashboard 管理。
 #
 # 为什么必须有 nodejs_compat：
 #   Prisma / @neondatabase/serverless 依赖 node:buffer、node:crypto 等 Node 内建模块，
@@ -13,3 +13,32 @@ name = "craftisle-git"
 pages_build_output_dir = "out"
 compatibility_date = "2026-12-27"
 compatibility_flags = ["nodejs_compat"]
+
+# ── 打包别名 ──
+# app/api/**/route.ts 里用的是 Next 的 @/ 别名，Workers 打包器不认识。
+# 这些 route 的业务逻辑被直接复用（不在 Workers 侧重写），所以必须把别名映射到真实文件，
+# 否则 wrangler 打包会报 Could not resolve "@/..."。
+# 新增 @/ 引用时记得同步补这里，漏配的表现就是构建期 resolve 失败。
+[alias]
+"@/env.mjs" = "./env.mjs"
+"@/lib/api-compat" = "./lib/api-compat.ts"
+"@/lib/db" = "./lib/db.ts"
+"@/lib/directory-submission" = "./lib/directory-submission.ts"
+"@/lib/fmhy-data" = "./lib/fmhy-data.ts"
+"@/lib/stripe" = "./lib/stripe.ts"
+"@/lib/tools" = "./lib/tools.ts"
+"@/lib/seo/bulk-write" = "./lib/seo/bulk-write.ts"
+"@/lib/seo/competitor-gap" = "./lib/seo/competitor-gap.ts"
+"@/lib/seo/competitors" = "./lib/seo/competitors.ts"
+"@/lib/seo/content-audit" = "./lib/seo/content-audit.ts"
+"@/lib/seo/gsc-client" = "./lib/seo/gsc-client.ts"
+"@/lib/seo/optimizer" = "./lib/seo/optimizer.ts"
+"@/lib/seo/page-meta" = "./lib/seo/page-meta.ts"
+"@/lib/seo/page-meta-db" = "./lib/seo/page-meta-db.ts"
+"@/lib/seo/sites" = "./lib/seo/sites.ts"
+"@/lib/seo/technical-probe" = "./lib/seo/technical-probe.ts"
+"@/lib/seo/topical-gaps" = "./lib/seo/topical-gaps.ts"
+"@/lib/seo/trends-client" = "./lib/seo/trends-client.ts"
+# 注：曾尝试用 alias 把 @prisma/client 指向 edge 构建以甩掉 2MB query engine wasm，
+# 实测对 node_modules 内部解析无效（产物大小不变），已回退。
+# 现产物：index.js 2.9MB / gzip 0.71MB + query_engine_bg.wasm 2.0MB。

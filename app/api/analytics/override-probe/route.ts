@@ -26,8 +26,8 @@
  *   relcreationtime 保持很久以前 ⇒ 表一直在
  */
 
-import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { NextRequest, NextResponse } from "@/lib/api-compat";
+import { revalidatePath } from "@/lib/api-compat";
 import { prisma } from "@/lib/db";
 import {
   refreshOverrides,

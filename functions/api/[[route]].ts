@@ -2,22 +2,39 @@
  * Cloudflare Pages Functions —— /api/* 的唯一入口
  *
  * 为什么用 catch-all 而不是一个路由一个文件：
- *   现有 33 个 Next.js route.ts 的路径是多段嵌套（/api/resources/[id]/favorite、
+ *   现有 route.ts 的路径是多段嵌套（/api/resources/[id]/favorite、
  *   /api/analytics/network/recommendations…），映射成 Pages Functions 目录会非常碎；
  *   而且它们的业务逻辑几乎全是「解析 request → 查 Prisma → 返回 JSON」，
  *   跟 Next 框架强耦合的只有 NextRequest / NextResponse 这两个包装。
- *   用一个 Hono 实例统一接管 /api/*，路由表集中可读，后续逐个把 route.ts 的逻辑
- *   搬过来即可，不需要一层层建目录。
  *
- * 第一批只打通链路（health + 一次真实 Prisma 查询）。其余路由按批次迁移，
- * 未迁移到的路径返回 501 并在 body 里标明，避免前端拿到 404 误判成「接口没了」。
+ * 复用策略（2026-12-27）：
+ *   业务逻辑一行都没重写。lib/api-compat.ts 用标准 Request/Response 复刻了那两个薄壳，
+ *   所以 app/api/**\/route.ts 原样被 workers 打包器吃进来（靠 wrangler.toml 的 [alias]
+ *   解决 @/ 别名）。剩下唯一的运行时差异是数据库连接：Node 侧 prisma 走 TCP，
+ *   Workers 没有 net module，必须换成 Neon HTTP adapter —— 由下面这层中间件在
+ *   每次请求前把 edge 版本注入 @/lib/db 的单例。
+ *
+ * 未接入的路径（目前只剩 /api/auth/*）返回 501 + 原路径，而不是 404，
+ * 让前端和监控能区分「还没搬」与「接口不存在」。
  */
 import { Hono } from "hono";
+import { setPrismaInstance } from "../../lib/db";
 import { getEdgePrisma, type EdgeEnv } from "../lib/prisma-edge";
 
 type Bindings = EdgeEnv;
 
 const app = new Hono<{ Bindings: Bindings }>().basePath("/api");
+
+/**
+ * 数据库适配：把 Workers 侧的 Prisma（Neon HTTP driver）注入到业务代码共用的单例里。
+ * 每个 isolate 内 getEdgePrisma 是缓存过的，这里只是替换引用，开销可忽略。
+ */
+app.use("*", async (c, next) => {
+  if (c.env.DATABASE_URL) {
+    setPrismaInstance(getEdgePrisma(c.env));
+  }
+  await next();
+});
 
 /** 健康检查：确认 Workers 运行时、secrets 注入、Neon 通路三段都正常。 */
 app.get("/health", async (c) => {
@@ -59,11 +76,76 @@ app.get("/health", async (c) => {
   });
 });
 
+
+
 /**
  * 尚未迁移的路由统一兜底。
  * 显式返回 501 + 原路径，而不是 404 —— 前端和监控能立刻区分
  * 「这个接口还没搬」和「这个接口不存在」。
  */
+// ────────────────────────────────────────────────────────────
+// 自动生成：复用 app/api/**/route.ts 的实现（勿手改，改路由后重跑生成）
+//
+// 这批 route 的业务逻辑一行都没重写，靠 lib/api-compat.ts 把 Next 的两个
+// 薄壳（NextRequest/NextResponse → 标准 Request/Response）替掉，再把
+// @/lib/db 的 prisma 单例在入口注入成 Neon HTTP adapter 版本。
+// ────────────────────────────────────────────────────────────
+import { GET as analytics_ai_briefing_GET } from "../../app/api/analytics/ai-briefing/route";
+import { GET as analytics_alerts_GET, PATCH as analytics_alerts_PATCH } from "../../app/api/analytics/alerts/route";
+import { GET as analytics_by_type_GET } from "../../app/api/analytics/by-type/route";
+import { GET as analytics_index_coverage_GET } from "../../app/api/analytics/index-coverage/route";
+import { GET as analytics_network_recommendations_GET } from "../../app/api/analytics/network/recommendations/route";
+import { GET as analytics_network_GET } from "../../app/api/analytics/network/route";
+import { GET as analytics_opportunities_GET } from "../../app/api/analytics/opportunities/route";
+import { GET as analytics_override_probe_GET } from "../../app/api/analytics/override-probe/route";
+import { GET as analytics_pages_GET } from "../../app/api/analytics/pages/route";
+import { GET as analytics_summary_GET } from "../../app/api/analytics/summary/route";
+import { GET as analytics_top_queries_GET } from "../../app/api/analytics/top-queries/route";
+import { GET as analytics_topical_gaps_GET } from "../../app/api/analytics/topical-gaps/route";
+import { GET as analytics_trends_GET } from "../../app/api/analytics/trends/route";
+import { GET as analytics_tune_GET, POST as analytics_tune_POST } from "../../app/api/analytics/tune/route";
+import { GET as cron_auto_optimize_GET } from "../../app/api/cron/auto-optimize/route";
+import { GET as cron_pull_gsc_data_GET } from "../../app/api/cron/pull-gsc-data/route";
+import { GET as cron_pull_trends_GET } from "../../app/api/cron/pull-trends/route";
+import { POST as directory_submit_POST } from "../../app/api/directory/submit/route";
+import { GET as media_downloader_parse_GET, OPTIONS as media_downloader_parse_OPTIONS } from "../../app/api/media-downloader/parse/route";
+import { DELETE as resources__id__favorite_DELETE, POST as resources__id__favorite_POST } from "../../app/api/resources/[id]/favorite/route";
+import { DELETE as resources__id__ratings_DELETE, POST as resources__id__ratings_POST } from "../../app/api/resources/[id]/ratings/route";
+import { POST as translate_POST } from "../../app/api/translate/route";
+import { GET as users_me_GET, PATCH as users_me_PATCH } from "../../app/api/users/me/route";
+import { POST as webhooks_stripe_POST } from "../../app/api/webhooks/stripe/route";
+
+app.get("/analytics/ai-briefing", (c) => analytics_ai_briefing_GET(c.req.raw));
+app.get("/analytics/alerts", (c) => analytics_alerts_GET(c.req.raw));
+app.patch("/analytics/alerts", (c) => analytics_alerts_PATCH(c.req.raw));
+app.get("/analytics/by-type", (c) => analytics_by_type_GET(c.req.raw));
+app.get("/analytics/index-coverage", (c) => analytics_index_coverage_GET(c.req.raw));
+app.get("/analytics/network/recommendations", (c) => analytics_network_recommendations_GET(c.req.raw));
+app.get("/analytics/network", (c) => analytics_network_GET(c.req.raw));
+app.get("/analytics/opportunities", (c) => analytics_opportunities_GET(c.req.raw));
+app.get("/analytics/override-probe", (c) => analytics_override_probe_GET(c.req.raw));
+app.get("/analytics/pages", (c) => analytics_pages_GET(c.req.raw));
+app.get("/analytics/summary", (c) => analytics_summary_GET(c.req.raw));
+app.get("/analytics/top-queries", (c) => analytics_top_queries_GET(c.req.raw));
+app.get("/analytics/topical-gaps", (c) => analytics_topical_gaps_GET(c.req.raw));
+app.get("/analytics/trends", (c) => analytics_trends_GET(c.req.raw));
+app.get("/analytics/tune", (c) => analytics_tune_GET(c.req.raw));
+app.post("/analytics/tune", (c) => analytics_tune_POST(c.req.raw));
+app.get("/cron/auto-optimize", (c) => cron_auto_optimize_GET(c.req.raw));
+app.get("/cron/pull-gsc-data", (c) => cron_pull_gsc_data_GET(c.req.raw));
+app.get("/cron/pull-trends", (c) => cron_pull_trends_GET(c.req.raw));
+app.post("/directory/submit", (c) => directory_submit_POST(c.req.raw));
+app.get("/media-downloader/parse", (c) => media_downloader_parse_GET(c.req.raw));
+app.options("/media-downloader/parse", (c) => media_downloader_parse_OPTIONS(c.req.raw));
+app.delete("/resources/:id/favorite", (c) => resources__id__favorite_DELETE(c.req.raw, { params: { id: c.req.param("id")! } }));
+app.post("/resources/:id/favorite", (c) => resources__id__favorite_POST(c.req.raw, { params: { id: c.req.param("id")! } }));
+app.delete("/resources/:id/ratings", (c) => resources__id__ratings_DELETE(c.req.raw, { params: { id: c.req.param("id")! } }));
+app.post("/resources/:id/ratings", (c) => resources__id__ratings_POST(c.req.raw, { params: { id: c.req.param("id")! } }));
+app.post("/translate", (c) => translate_POST(c.req.raw));
+app.get("/users/me", (c) => users_me_GET(c.req.raw));
+app.patch("/users/me", (c) => users_me_PATCH(c.req.raw));
+app.post("/webhooks/stripe", (c) => webhooks_stripe_POST(c.req.raw));
+
 app.all("*", (c) => {
   return c.json(
     {

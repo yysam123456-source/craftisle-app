@@ -3,11 +3,10 @@
  * 按页面类型（tools vs directory vs blog）分组统计搜索表现
  */
 
-import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { NextResponse } from "@/lib/api-compat";
 import { classifyQueryType } from "@/lib/seo/gsc-client";
+import { prisma } from "@/lib/db";
 
-const prisma = new PrismaClient();
 
 interface TypeStats {
   impressions: number;

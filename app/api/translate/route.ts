@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from "@/lib/api-compat";
 
 // MyMemory Translation API (free, no API key required)
 const MYMEMORY_API_URL = 'https://api.mymemory.translated.net/get';

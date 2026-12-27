@@ -10,13 +10,12 @@
  * ?format=markdown → 返回 text/markdown 可直接阅读的简报(适合自动化 prompt 直接 fetch)。
  */
 
-import { NextRequest, NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { NextRequest, NextResponse } from "@/lib/api-compat";
 import { PAGE_META_BASE } from "@/lib/seo/page-meta";
 import { benchmarkCtr } from "@/lib/seo/topical-gaps";
 import { PROTECTED_ROUTES } from "@/lib/seo/optimizer";
+import { prisma } from "@/lib/db";
 
-const prisma = new PrismaClient();
 
 export const dynamic = "force-dynamic";
 

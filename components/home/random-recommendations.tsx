@@ -33,27 +33,47 @@ function isGarbageResource(res: Resource): boolean {
 export function RandomRecommendations() {
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState(true);
+  // 池子只拉一次，之后「换一批」在本地洗牌，不再发请求
+  const [pool, setPool] = useState<Resource[] | null>(null);
+
+  async function loadPool(): Promise<Resource[]> {
+    if (pool) return pool;
+    // 2026-12-27：原来调 /api/random-resources，那个接口读 6.5MB 全量 JSON，
+    // 迁到 Cloudflare Workers 后没有文件系统，改为构建期生成的精简池
+    // （scripts/build-random-pool.mjs → /data/random-pool.json，3000 条 / gzip ~130KB）。
+    const res = await fetch("/data/random-pool.json");
+    const data = await res.json();
+    const cleaned = (Array.isArray(data) ? data : []).filter(
+      (r: Resource) => !isGarbageResource(r)
+    );
+    setPool(cleaned);
+    return cleaned;
+  }
+
+  function pick(poolData: Resource[]) {
+    const seen = new Set<string>();
+    const picked: Resource[] = [];
+    const shuffled = [...poolData];
+    // Fisher–Yates，避免 sort(random) 的分布偏差
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    for (const r of shuffled) {
+      if (seen.has(r.id)) continue;
+      seen.add(r.id);
+      picked.push(r);
+      if (picked.length >= 6) break;
+    }
+    return picked;
+  }
 
   async function fetchRandom() {
     setLoading(true);
     try {
-      const res = await fetch("/api/random-resources?count=8");
-      const data = await res.json();
-      // 过滤垃圾数据 + 去重
-      let filtered = (data.resources || []).filter(
-        (r: Resource) => !isGarbageResource(r)
-      );
-      // 按 ID 去重
-      const seen = new Set<string>();
-      filtered = filtered.filter((r: Resource) => {
-        if (seen.has(r.id)) return false;
-        seen.add(r.id);
-        return true;
-      });
-      // 只取前 6 个
-      setResources(filtered.slice(0, 6));
+      setResources(pick(await loadPool()));
     } catch (err) {
-      console.error("Failed to fetch random resources:", err);
+      console.error("Failed to load random resource pool:", err);
     } finally {
       setLoading(false);
     }
