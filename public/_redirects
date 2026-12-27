@@ -43,3 +43,4 @@
 # ── Free AI API Finder 升为顶层独立页（2026-12-17）────────────────
 /tools/free-ai-api-finder /api-finder 301
 /directory/best                 /directory                      301
+/directory/best/                /directory                      301
