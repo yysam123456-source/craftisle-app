@@ -477,6 +477,12 @@ jobs:
           ls -la public/data/fmhy-resources.json
           node -e "JSON.parse(require('fs').readFileSync('public/data/fmhy-resources.json','utf8')); console.log('fmhy-resources.json OK')"
 
+      - name: Rebuild search index from synced data
+        # 搜索页 /directory/search 是纯客户端检索，吃的是 public/data/*-resources-simple.json。
+        # 数据同步完不重建索引，搜索就会一直停在旧快照上（新收录的资源搜不到）。
+        # 这一步和 `npm run build` 里的 build-search-index 使用同一支脚本，口径一致。
+        run: node scripts/build-search-index.mjs
+
       - name: Validate all public/data JSON (guard)
         # 🔴 事故护栏：2026-09 曾有损坏的 fmhy-resources.json 静默上线，
         # 站点侧 catch 把它降成 0 条资源、CI 也零报错，两个月无人发现。

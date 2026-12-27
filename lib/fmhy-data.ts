@@ -163,9 +163,16 @@ function loadSourceResources(source: string): Resource[] {
     const seen = new Set<string>();
     const resources: Resource[] = [];
     for (const r of (data.resources || [])) {
-      if (!seen.has(r.id)) {
-        seen.add(r.id);
-        resources.push({ ...r, source, hasReview: hasReviewFor(r) });
+      // 🔴 2026-12-27：数据源里可能有整批条目没有 id（awesome-selfhosted 1,211 条
+      //    只有 26 条带 id，其余是 scrape 时漏赋的裸条目）。原先直接拿 r.id 去重，
+      //    undefined 与 undefined 相等 ⇒ 第 2 条起全部被判重复丢弃，
+      //    1,185 条资源在站内「存在但不可见」：搜不到、目录不列、分类不统计。
+      //    这里按全站统一规则补出 id：{source}--{name 的 slug}，与 reviews 的
+      //    `awesome-selfhosted--changedetection-io` 完全一致，保证旧链接不错位。
+      const rid = r.id || `${source}--${slugifyName(r.name || "")}`;
+      if (!seen.has(rid)) {
+        seen.add(rid);
+        resources.push({ ...r, id: rid, source, hasReview: hasReviewFor({ ...r, id: rid }) });
       }
     }
     _cachedBySource[source] = resources;
@@ -174,6 +181,14 @@ function loadSourceResources(source: string): Resource[] {
     console.error(`[fmhy-data] ❌ 无法加载数据源 "${source}"：${(e as Error).message}`);
     return [];
   }
+}
+
+/** 与 lib/alternatives.ts 的 toSlug 保持同一套字符处理，避免同一个资源出现两个 id */
+function slugifyName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function loadFmhyCategories(): Category[] {
