@@ -94,6 +94,7 @@ import {
   generateAdvantages,
   findSimilarResources,
   generateUsageTips,
+  hasContentPage,
 } from "@/lib/fmhy-data";
 import { Share2, Twitter, MessageSquare } from "lucide-react";
 
@@ -956,7 +957,12 @@ export default async function ResourceDetailPage({
                     </h3>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {similar.map((r) => (
-                        <Link key={r.id} href={`/directory/resource/${r.id}`} className="group">
+                        <Link
+                          key={r.id}
+                          href={hasContentPage(r.id) ? `/directory/resource/${r.id}` : (r.url || "/directory")}
+                          {...(hasContentPage(r.id) ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })}
+                          className="group"
+                        >
                           <div className="p-4 rounded-lg border bg-muted/30 hover:border-primary/40 hover:shadow-sm transition-all">
                             <div className="flex items-center justify-between mb-2">
                               <h4 className="font-medium text-sm group-hover:text-primary transition-colors">

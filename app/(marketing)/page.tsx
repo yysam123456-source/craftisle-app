@@ -30,6 +30,7 @@ import { UniversalDrop } from "@/components/tools/UniversalDrop";
 import { buildInputTypeIndex } from "@/lib/tool-input-index";
 import { buildToolTitles } from "@/lib/tool-slim";
 import { toolMeta } from "@/lib/tools";
+import { hasContentPage } from "@/lib/fmhy-data";
 
 // ── 静态数据（build 时读取）────────────────────────────
 interface CategoryInfo {
@@ -530,7 +531,8 @@ export default function IndexPage() {
               {trendingResources.map((res) => (
                 <a
                   key={res.id}
-                  href={`/directory/resource/${encodeURIComponent(res.id)}`}
+                  href={hasContentPage(res.id) ? `/directory/resource/${encodeURIComponent(res.id)}` : (res.url || "/directory")}
+                  {...(hasContentPage(res.id) ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })}
                   className="group block"
                 >
                   <GlassCard className="h-full overflow-hidden border-2 border-transparent bg-card/80 backdrop-blur-sm transition-all duration-300 hover:border-orange-500/20 hover:shadow-xl hover:shadow-orange-500/5 hover:-translate-y-0.5">

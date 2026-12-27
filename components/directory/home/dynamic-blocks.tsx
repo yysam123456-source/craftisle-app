@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { hasContentPage } from "@/lib/fmhy-data";
 import { Badge } from "@/components/ui/badge";
 import {
   GlassCard,
@@ -167,7 +168,8 @@ function MiniBlockCard({ block }: { block: HomeBlock }) {
           {/* 对比条目 */}
           <div className="space-y-2 flex-1">
             {items.map((comp, i) => {
-              const href = comp.freeAlternativeId
+              // 静态站只存在 882 个有内容的资源页，无详情页的直连外站
+              const href = comp.freeAlternativeId && hasContentPage(comp.freeAlternativeId)
                 ? `/directory/resource/${comp.freeAlternativeId}`
                 : `/directory/search?q=${encodeURIComponent(comp.paidTool)}`;
               return (
@@ -250,7 +252,7 @@ function MiniBlockCard({ block }: { block: HomeBlock }) {
         {/* 资源条目 —— 紧凑单行 */}
         <div className="space-y-0.5 flex-1">
           {resources.map((resource, index) => {
-            const href = `/directory/resource/${resource.id}`;
+            const href = hasContentPage(resource.id) ? `/directory/resource/${resource.id}` : (resource.url || `/directory/search?q=${encodeURIComponent(resource.name)}`);
             return (
               <Link key={resource.id} href={href} className="group/no-underline">
                 <div className="flex items-center gap-2 rounded-md px-2.5 py-1.5 hover:bg-muted/60 transition-colors">

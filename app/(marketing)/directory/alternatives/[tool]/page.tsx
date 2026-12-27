@@ -1,3 +1,4 @@
+import { hasContentPage } from "@/lib/fmhy-data";
 import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -191,7 +192,10 @@ export default async function AlternativesPage({
       "@type": "ListItem",
       position: i + 1,
       name: alt.name,
-      url: alt.resourceId ? `${baseUrl}/directory/resource/${alt.resourceId}` : alt.url,
+      url:
+        alt.resourceId && hasContentPage(alt.resourceId)
+          ? `${baseUrl}/directory/resource/${alt.resourceId}`
+          : (alt.url || `/directory/search?q=${encodeURIComponent(alt.name)}`),
       description: alt.reason,
     })),
   };
@@ -717,7 +721,7 @@ function AlternativeCard({
           </div>
           <div className="flex gap-2 flex-shrink-0">
             {alt.resourceId && (
-              <Link href={`/directory/resource/${alt.resourceId}`}>
+              <Link href={hasContentPage(alt.resourceId) ? `/directory/resource/${alt.resourceId}` : (alt.url || "#")}>
                 <Button variant="outline" size="sm">Details</Button>
               </Link>
             )}

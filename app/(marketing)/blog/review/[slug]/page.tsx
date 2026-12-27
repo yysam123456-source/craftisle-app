@@ -15,7 +15,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { GiscusComments } from "@/components/giscus-comments";
 import { ExternalLink, ArrowLeft, CalendarDays, Clock, ThumbsUp, ThumbsDown, Lightbulb } from "lucide-react";
-import { getResourceById } from "@/lib/fmhy-data";
+import { getResourceById, hasContentPage } from "@/lib/fmhy-data";
 
 const baseUrl = "https://craftisle.com";
 
@@ -417,7 +417,7 @@ export default async function ReviewArticlePage({
                     <p className="text-sm text-muted-foreground">
                       💡 Also available in our{" "}
                       <Link
-                        href={`/directory/resource/${review.resourceId}`}
+                        href={hasContentPage(review.resourceId) ? `/directory/resource/${review.resourceId}` : "/directory"}
                         className="font-medium text-primary hover:underline"
                       >
                         Resource Directory
