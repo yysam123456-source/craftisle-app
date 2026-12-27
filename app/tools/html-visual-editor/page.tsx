@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import HtmlVisualEditorTool from "@/components/tools/HtmlVisualEditorTool";
 import { buildToolJsonLd, getToolCategorySlug, toolUrl } from "@/lib/tool-seo";
 import { getOverrideAsync } from "@/lib/seo/page-meta-db";
+import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 
 /**
@@ -56,6 +57,7 @@ export default function ToolPage() {
     >
       <HtmlVisualEditorTool />
       <ToolDetailSections toolId="html-visual-editor" meta={meta} related={relatedToolCards("html-visual-editor")} />
+      <ToolHowToGuide tool="html-visual-editor" title='HTML Visual Editor' />
     </ToolDetailLayout>
 
     </>

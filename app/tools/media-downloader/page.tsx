@@ -8,6 +8,7 @@ import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
 import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
+import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -265,6 +266,7 @@ export default function MediaDownloaderPage() {
 
       {/* 补齐模板提供的正文区块：About / How-to / Use Cases / FAQ / Related Tools */}
       <ToolDetailSections toolId="media-downloader" meta={toolMeta["media-downloader"]} related={relatedToolCards("media-downloader")} />
+      <ToolHowToGuide tool="media-downloader" title="Free Media Downloader" />
     </main>
 
     </>

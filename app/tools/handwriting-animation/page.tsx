@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import HandwritingAnimationTool from "@/components/tools/handwriting-animation";
 import { buildToolJsonLd, getToolCategorySlug, toolUrl } from "@/lib/tool-seo";
 import { getOverrideAsync } from "@/lib/seo/page-meta-db";
+import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 // Static page — /tools/handwriting-animation (exact match)
 // NOT /tools/[tool] (dynamic catch-all)
@@ -64,6 +65,7 @@ export default function ToolPage() {
     >
       <HandwritingAnimationTool />
       <ToolDetailSections toolId="handwriting-animation" meta={meta} related={relatedToolCards("handwriting-animation")} />
+      <ToolHowToGuide tool="handwriting-animation" title='Handwriting Animation Generator' />
     </ToolDetailLayout>
 
     </>

@@ -8,6 +8,7 @@ import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { constructMetadata } from "@/lib/utils";
 import { toolMeta } from "@/lib/tools";
 import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
+import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -345,6 +346,7 @@ export default function AIWatermarkRemoverPage() {
 
         {/* 补齐模板提供的正文区块：About / How-to / Use Cases / FAQ / Related Tools */}
         <ToolDetailSections toolId="ai-watermark-remover" meta={toolMeta["ai-watermark-remover"]} related={relatedToolCards("ai-watermark-remover")} />
+        <ToolHowToGuide tool="ai-watermark-remover" title="AI Watermark Remover Free Online" />
       </main>
     </>
   );

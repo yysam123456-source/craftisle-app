@@ -9,6 +9,7 @@ import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
 import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
+import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -69,6 +70,7 @@ export default function ImageCompressPage() {
       <ImageCompressClient />
       <ToolAlternativeLinks toolId="image-compress" meta={toolMeta["image-compress"]} />
       <ToolDetailSections toolId="image-compress" meta={toolMeta["image-compress"]} related={relatedToolCards("image-compress")} />
+      <ToolHowToGuide tool="image-compress" title="Image Compressor — Compress Image to 100KB or Any Target Size" />
     </main>
 
     </>

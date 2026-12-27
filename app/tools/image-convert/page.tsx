@@ -9,6 +9,7 @@ import { ToolAlternativeLinks } from "@/components/tools/ToolAlternativeLinks";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
 import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
+import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -128,6 +129,7 @@ export default function ImageConvertPage() {
       <ImageConvertClient />
       <ToolAlternativeLinks toolId="image-convert" meta={toolMeta["image-convert"]} />
       <ToolDetailSections toolId="image-convert" meta={toolMeta["image-convert"]} related={relatedToolCards("image-convert")} />
+      <ToolHowToGuide tool="image-convert" title="Image Converter — Convert JPG, PNG, WebP, AVIF, SVG to JPG/PNG/WebP" />
     </main>
 
     </>

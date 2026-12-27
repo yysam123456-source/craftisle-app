@@ -8,6 +8,7 @@ import { relatedToolCards } from "@/lib/tool-slim";
 import { ToolJsonLd } from "@/components/tools/ToolJsonLd";
 import { toolMeta } from "@/lib/tools";
 import { toolUrl, getToolCategorySlug } from "@/lib/tool-seo";
+import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 /**
  * 🔴 2026-10-15：原先是 `export const metadata = ...`（编译期常量），
@@ -69,6 +70,7 @@ export default function TextTranslatorPage() {
 
       <TextTranslatorClient />
       <ToolDetailSections toolId="text-translator" meta={toolMeta["text-translator"]} related={relatedToolCards("text-translator")} />
+      <ToolHowToGuide tool="text-translator" title="Free Online Text Translator" />
     </main>
 
     </>
