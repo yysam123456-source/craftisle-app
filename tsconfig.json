@@ -45,6 +45,7 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
+    "functions",
     "node_modules",
     "**/__tests__/**",
     "**/*.test.ts",

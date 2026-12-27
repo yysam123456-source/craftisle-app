@@ -99,3 +99,12 @@ public/wasm/
 
 # 构建期导出的 best 变体映射（中间产物）
 .best-variants.json
+
+# Cloudflare Pages 本地 secrets（含数据库连接串与 OAuth 密钥，绝不入库）
+.dev.vars
+.dev.vars.*
+!*.example
+
+# 构建产物与 wrangler 本地缓存
+out/
+.wrangler/

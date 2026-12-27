@@ -3,6 +3,10 @@
 generator client {
   provider      = "prisma-client-js"
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
+  // driverAdapters：让 PrismaClient 可以挂 @prisma/adapter-neon 走 Neon 的 HTTP driver，
+  // 这是 Cloudflare Workers 运行时唯一可行的连接方式（Workers 没有 Node TCP socket）。
+  // 加了它之后 Node 侧行为不变，仍然默认用 DATABASE_URL 直连。
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
