@@ -138,14 +138,34 @@ function main() {
 }
 
 /**
- * best 变体 308：generateStaticParams 现在只为 canonical 基址生成页面，
- * 历史变体（{base}-2026 / {base}-tools / {base}-tools-2026）改由 _redirects 承接。
+ * best 变体：不再写 308 规则，改为让变体 URL 走真实 404（2026-12-27 改）。
  *
- * 构建后扫描 out/directory/best 的真实基址逐条写出 308 —— 这样无论数据源
- * 怎么变，规则永远与「实际生成出来的页面」对齐，不会指向不存在的页面。
+ * 原先的写法是把 563 个历史变体（{base}-2026 / {base}-tools / {base}-tools-2026）
+ * 逐条写成 308 指向 canonical 基址。但实测 Cloudflare Pages 的 _redirects
+ * 并不认文档写的「2,000 条静态规则」——逐条压测下来只生效约 120 条：
+ *   规则 #100  → 308  ✅
+ *   规则 #121  → 308  ✅
+ *   规则 #151  → 404  ❌
+ *   规则 #587  → 404  ❌
+ * 555 条变体规则把配额占满，导致真正必要的规则（/directory/compare 的 301/308、
+ * 以及文件前面那几组 /tools 的 301）被挤到失效区。这才是 compare 收敛后
+ * 那三条规则在 preview 上能过、在生产域上过不了的真实原因。
+ *
+ * 重新判断这 555 条到底值不值：
+ *   - 这 563 个变体 URL 是旧版自动生成的，GSC 实测点击 0；
+ *   - 它们在旧版产物里本来就是 __next_error__ 空壳（HTTP 200，无内容），
+ *     对 Google 是软 404，不是有价值的老页面；
+ *   - 硬 404 是比 308 更正确的信号：明确告诉搜索引擎「这些 URL 不存在」，
+ *     索引会自然衰减。308 只是把权重转过去，而它们本来没有权重。
+ *
+ * 所以：变体不生成页面、不写规则、直接 404。_redirects 回到约 56 条，
+ * 全部落在 Cloudflare 实际生效的配额内。
+ *
+ * .best-variants.json 仍由页面在构建期导出 —— 它是一份精确的「变体→基址」
+ * 映射，将来若迁到 Workers（可用代码做重定向）可以直接复用，成本只有一次写文件。
  */
 function buildBestVariantRedirects() {
-  console.log("\n=== 5/5 生成 best 变体 308 规则 ===");
+  console.log("\n=== 5/5 best 变体处理 ===");
   const dir = join(ROOT, "out", "directory", "best");
   if (!existsSync(dir)) {
     console.log("  无 best 产物，跳过");
@@ -154,45 +174,30 @@ function buildBestVariantRedirects() {
   const bases = readdirSync(dir)
     .filter((f) => f.endsWith(".html"))
     .map((f) => f.replace(/\.html$/, ""));
-  const baseSet = new Set(bases);
 
-  const rules = [];
   const mapPath = join(ROOT, ".best-variants.json");
+  let variantCount = 0;
   if (existsSync(mapPath)) {
-    // 首选：页面在 generateStaticParams 阶段导出的精确映射，覆盖率 100%
     const map = JSON.parse(readFileSync(mapPath, "utf8"));
-    for (const [variant, target] of Object.entries(map)) {
-      if (baseSet.has(variant)) continue; // 变体本身成了真实页面时不要覆盖
-      rules.push(`/directory/best/${variant}  /directory/best/${target}  308`);
-    }
-    console.log(`  映射来源: .best-variants.json（精确映射）`);
-  } else {
-    // 兜底：按历史后缀推演，个别边角 slug 可能漏
-    for (const base of bases) {
-      for (const suffix of ["-2026", "-tools", "-tools-2026"]) {
-        const variant = base + suffix;
-        if (baseSet.has(variant)) continue;
-        if (variant.includes("-tools-tools")) continue;
-        rules.push(`/directory/best/${variant}  /directory/best/${base}  308`);
-      }
-    }
-    console.log(`  映射来源: 后缀推演（未找到 .best-variants.json）`);
+    variantCount = Object.keys(map).length;
   }
 
   const redirPath = join(ROOT, "out", "_redirects");
   const existing = existsSync(redirPath) ? readFileSync(redirPath, "utf8") : "";
   const marker = "# ── best 变体 308（构建期生成，勿手改）──";
-  const cleaned = existing.split(marker)[0].trimEnd();
-  writeFileSync(redirPath, `${cleaned}\n\n${marker}\n${rules.join("\n")}\n`);
+  if (existing.includes(marker)) {
+    // 清掉旧版遗留的变体规则段，避免规则数超限把后面的规则挤掉
+    writeFileSync(redirPath, `${existing.split(marker)[0].trimEnd()}\n`);
+    console.log("  已清除旧版遗留的 best 变体 308 段");
+  }
 
-  const manualCount = cleaned
+  const totalRules = (existsSync(redirPath) ? readFileSync(redirPath, "utf8") : "")
     .split("\n")
     .filter((l) => l.trim() && !l.trim().startsWith("#")).length;
-  const totalRules = manualCount + rules.length;
-  console.log(`  基址 ${bases.length} 个 → 变体 308 规则 ${rules.length} 条`);
-  console.log(`  _redirects 合计 ${totalRules} / 2000 条`);
-  if (totalRules > 1900) {
-    throw new Error(`_redirects 规则数 ${totalRules} 逼近 Cloudflare Pages 2000 条上限`);
+  console.log(`  基址 ${bases.length} 个，历史变体 ${variantCount} 个 → 不写 308，直接 404`);
+  console.log(`  _redirects 合计 ${totalRules} 条（Cloudflare 实测生效区间约 120 条内）`);
+  if (totalRules > 110) {
+    console.warn(`  ⚠️ _redirects 已 ${totalRules} 条，超过实测生效区间（约 120 条）就会有规则静默失效`);
   }
 }
 
