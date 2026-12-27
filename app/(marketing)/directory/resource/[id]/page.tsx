@@ -4,6 +4,7 @@ import Link from "next/link";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { generatedContentMap } from "@/lib/generated-content-map";
+import { getGeneratedContentByName, getGeneratedContentById, namesMatch } from "@/lib/generated-content-index";
 import { getToolMatches } from "@/lib/software-tool-map";
 import { getAlternativeBySlug, getAlternativeReverseIndex, toSlug } from "@/lib/alternatives";
 import type { Metadata } from "next";
@@ -292,10 +293,13 @@ interface GeneratedContent {
 }
 
 function loadGeneratedContent(resourceId: string, resourceName?: string): GeneratedContent | null {
-  // Use import map (bundled at build time) instead of readFileSync
-  // readFileSync fails on Vercel serverless for deeply nested public/ files
-  const direct = generatedContentMap[resourceId];
-  if (direct) return direct;
+  // 查找顺序（2026-12-27 修正）：
+  //   1) 按产品名 —— fmhy 数据同步会让 id 漂移，实测有 9 条内容因此渲染到了
+  //      错误的产品页（Google AI Studio 页显示 DeepSeek 的介绍）。名称不漂移。
+  //   2) 按 {source}--{name-slug} —— 其他数据源的键本来就是按名生成的，稳定。
+  //   3) 按 id 兜底 —— 仅在名称对不上时使用（如产品改名）。
+  const byName = getGeneratedContentByName(resourceName);
+  if (byName) return byName;
 
   if (resourceName) {
     const slug = resourceName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -305,6 +309,8 @@ function loadGeneratedContent(resourceId: string, resourceName?: string): Genera
     if (ffd) return ffd;
   }
 
+  const byId = getGeneratedContentById(resourceId);
+  if (byId && namesMatch(byId.name, resourceName)) return byId;
   return null;
 }
 
@@ -512,12 +518,12 @@ export default async function ResourceDetailPage({
                     <div>
                       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl flex items-center gap-3 flex-wrap">
                         {resource.name}
-                        <Badge variant="outline" className={`text-xs font-mono ${resourceScore >= 80 ? 'text-green-600 border-green-300' : resourceScore >= 60 ? 'text-yellow-600 border-yellow-300' : 'text-gray-600 border-gray-300'}`}>
-                          Score: {resourceScore}/100
-                        </Badge>
                       </h1>
-                                            {/* Score breakdown — mini progress bars */}
-                                            <ScoreBreakdown resource={resource} />
+                      {/* 2026-12-27：移除 H1 里的「Score: N/100」徽章与细分评分条。
+                          那是启发式算法给的内部质量分，实测大量资源只有 10 分上下，
+                          把低分直接摆在标题上既不自证也无助于用户决策，还会给搜索引擎
+                          一个「这页自己都说内容不行」的信号。评分改为只做内部治理门槛
+                          （见 getRichInfoResourceIds 的充实度判定），不再对外展示。 */}
                       <p className="mt-1 text-muted-foreground text-sm">{hostname}</p>
                       {/* User Rating */}
                       <StarRating resourceId={resource.id} size="sm" />

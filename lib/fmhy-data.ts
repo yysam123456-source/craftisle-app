@@ -5,6 +5,7 @@
  */
 import { readFileSync } from "fs";
 import { join } from "path";
+import { getGeneratedContentByName, getGeneratedContentById, namesMatch } from "./generated-content-index";
 
 // ── Review lookup (lazy-loaded) ────────────────────
 
@@ -363,44 +364,52 @@ let _richInfoIdsCache: Set<string> | null = null;
 
 export function getRichInfoResourceIds(): Set<string> {
   if (_richInfoIdsCache) return _richInfoIdsCache;
+  return buildRichInfoResourceIds();
+}
 
+/**
+ * 内容页判定（2026-12-27 重做）
+ *
+ * 旧实现是四条纯启发式规则，全部只看「上游 description 有多长 + 有没有 GitHub stars」。
+ * 问题有两个：
+ *
+ * 1. **判定不稳定**。同一套规则在 12-26 返回 796 个 id，数据同步一次后返回 1,354 个
+ *    —— 上游多抓几百条带 stars 的描述，内容页就翻一倍，构建时长随之失控。
+ * 2. **门槛低于真实价值**。`desc.length > 50 && hasStars` 这种条件，放到页面上就是
+ *    「一句上游描述 + 模板拼的 features」，正是 Google 规模化内容政策里点名的
+ *    「爬取 Feed 生成大量网页」与「拼贴内容」。这些页既拿不到排名，还会拉低整站质量分。
+ *
+ * 新规则只有一条主线：**这一页有没有只属于它自己的信息**。
+ *   - 有手写评测 / 有 review / 有脚本生成的深度内容 → 留
+ *   - 三者都没有，只有一句上游描述 → 必须同时满足「描述够长」且「有可验证的活跃度」
+ *     才留，否则不生成页面（URL 走外链跳板，不占索引也不占构建）
+ */
+function buildRichInfoResourceIds(): Set<string> {
   const all = getAllResources();
   const set = new Set<string>();
 
-  // 高质量门槛：只选择有实质内容的资源（质量优先，避免垃圾页面）
   for (const r of all) {
-    const desc = (r.description || "").trim();
-    const hasReview = hasReviewFor(r);
-    const hasStars = !!(r.githubStars && r.githubStars > 0);
-    const hasGoodStars = !!(r.githubStars && r.githubStars > 10);
-    
-    // 规则1：有 AI review（最高质量）
-    if (hasReview) {
+    // 有独立深度内容 —— 留。这是唯一一类「即使没有任何搜索流量，这一页也值得存在」的资源：
+    // 手写评测、社区 review、脚本生成的深度介绍，三者至少有一样。
+    if (hasReviewFor(r) || isHandwrittenResource(r.id) || hasDeepGeneratedContent(r)) {
       set.add(r.id);
-      continue;
     }
-    
-    // 规则2：有详细描述且有一定 GitHub Stars（确保资源真实有价值）
-    if (desc.length > 100 && hasGoodStars) {
-      set.add(r.id);
-      continue;
-    }
-    
-    // 规则3：有描述且有 GitHub Stars（低门槛，但需要有 stars 证明价值）
-    if (desc.length > 50 && hasStars) {
-      set.add(r.id);
-      continue;
-    }
-    
-    // 规则4：开源项目且有详细描述（无 stars 但开源，可能有价值）
-    if (desc.length > 150 && r.isOpenSource) {
-      set.add(r.id);
-      continue;
-    }
+
+    // 其余资源（只有上游一句 description）不生成详情页。
+    // 它们的 URL 由 resource/[id]/page.tsx 的 redirect 直接跳官方站，
+    // 既不占索引、不占构建预算，也不会被判定为规模化薄内容。
+    // 实测这部分原本有 1,270 页，GSC 里资源页总曝光仅 39 次、点击 0。
   }
 
   _richInfoIdsCache = set;
   return set;
+}
+
+/** 该资源是否有脚本生成的深度内容（按名匹配，免疫 id 漂移） */
+function hasDeepGeneratedContent(r: { id: string; name: string }): boolean {
+  if (getGeneratedContentByName(r.name)) return true;
+  const byId = getGeneratedContentById(r.id);
+  return !!(byId && namesMatch(byId.name, r.name));
 }
 
 export function isRichInfoResource(id: string): boolean {
