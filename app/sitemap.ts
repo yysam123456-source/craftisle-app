@@ -1,9 +1,10 @@
 import { MetadataRoute } from "next";
-import { toolMeta } from "@/lib/tools";
+import { toolMeta, CATEGORY_LIST } from "@/lib/tools";
 import { getAllCategories, getAllResources, getHandwrittenResourceIds, isHandwrittenResource } from "@/lib/fmhy-data";
 import { getAllAlternativeSlugs, getCombinedMap, toSlug, type AlternativeEntry } from "@/lib/alternatives";
 import { DOMAINS } from "@/lib/unified-categories";
 import { BLOG_CATEGORIES } from "@/config/blog";
+import { LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { allPosts, allGuides } from "contentlayer/generated";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
@@ -233,6 +234,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  // ★ 工具分类页（/categories/<key>）—— 13 个类目页此前完全不在 sitemap 里，
+  //   而它们是「按用途浏览」的唯一落点（/tools 是巨型索引）。0 工具的类目不收录，
+  //   与 generateStaticParams 的过滤口径一致。
+  const toolCategoryPages: MetadataRoute.Sitemap = CATEGORY_LIST.filter(({ label }) =>
+    Object.values(toolMeta).some((m) => m.category === label),
+  ).map(({ key }) => ({
+    url: `${baseUrl}/categories/${key}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  // ★ SEO 落地页（/l/<slug>）—— 站内只有 /tools 底部一列入口，此前同样不在 sitemap。
+  const seoLandingPages: MetadataRoute.Sitemap = Object.keys(LANDING_PAGES).map((slug) => ({
+    url: `${baseUrl}/l/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const otherPages = [
     { url: `${baseUrl}/compare`, priority: 0.6, changeFreq: "monthly" as const },
   ].map((r) => ({
@@ -387,6 +406,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...reviewPages,
     ...toolBlogPages,
     ...howToPages,
+    ...toolCategoryPages,
+    ...seoLandingPages,
     providerHubPage,
     ...providerDetailPages,
     ...apiCategoryPages,
