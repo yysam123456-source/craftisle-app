@@ -20,14 +20,18 @@ import { NextResponse } from "../../../../lib/api-compat";
 import { fetchSuggestBreadth, TREND_SEED_QUERIES } from "../../../../lib/seo/trends-client";
 import { bulkUpsert } from "../../../../lib/seo/bulk-write";
 import { prisma } from "../../../../lib/db";
+import { readEnv } from "../../../../lib/runtime-env";
 
-const CRON_SECRET = process.env.CRON_SECRET || "";
+function cronSecret(): string {
+  // Workers 运行时机密挂在 env 绑定上，不在 process.env 里，必须走 readEnv
+  return readEnv("CRON_SECRET") || "";
+}
 const TREND_SOURCE = "suggest";
 
 function isAuthorized(request: Request): boolean {
   const { searchParams } = new URL(request.url);
   const secret = searchParams.get("secret");
-  return !!(CRON_SECRET && secret === CRON_SECRET);
+  return !!(cronSecret() && secret === cronSecret());
 }
 
 export async function GET(request: Request) {

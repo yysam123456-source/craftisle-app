@@ -15,6 +15,7 @@ import { PAGE_META_BASE } from "../../../../lib/seo/page-meta";
 import { benchmarkCtr } from "../../../../lib/seo/topical-gaps";
 import { PROTECTED_ROUTES } from "../../../../lib/seo/optimizer";
 import { prisma } from "../../../../lib/db";
+import { readEnv } from "../../../../lib/runtime-env";
 
 
 export const dynamic = "force-dynamic";
@@ -124,12 +125,12 @@ export async function GET(request: Request) {
         // 🔴 2026-12-24（迁移 Netlify 后）：不再用 `x-vercel-cron` 头做内部标记。
         //    该头过去由 Vercel 平台注入、外部伪造不了；Netlify 不剥离任何请求头，
         //    保留它等于给 /api/cron/* 开了一个「任何人都能伪造」的鉴权旁路。
-        //    现改为内部调用直接带上 CRON_SECRET 查询参数，与外部调用同一鉴权路径。
+        //    现改为内部调用直接带上 readEnv("CRON_SECRET") 查询参数，与外部调用同一鉴权路径。
         try {
           const { GET: pullGscData } = await import("../../cron/pull-gsc-data/route");
           const origin = new URL(request.url).origin;
           const inner = new Request(
-            `${origin}/api/cron/pull-gsc-data?secret=${encodeURIComponent(process.env.CRON_SECRET || "")}`
+            `${origin}/api/cron/pull-gsc-data?secret=${encodeURIComponent(readEnv("CRON_SECRET") || "")}`
           );
           const res = await pullGscData(inner as any);
           heal.status = res.status;
@@ -178,7 +179,7 @@ export async function GET(request: Request) {
           const { GET: pullTrends } = await import("../../cron/pull-trends/route");
           const res = await pullTrends(
             new Request(
-              `${origin}/api/cron/pull-trends?secret=${encodeURIComponent(process.env.CRON_SECRET || "")}`
+              `${origin}/api/cron/pull-trends?secret=${encodeURIComponent(readEnv("CRON_SECRET") || "")}`
             ) as any
           );
           catchup.push({
@@ -206,7 +207,7 @@ export async function GET(request: Request) {
           const res = await autoOptimize(
             attachNextUrl(
               new NextRequest(
-                `${origin}/api/cron/auto-optimize?apply=1&secret=${encodeURIComponent(process.env.CRON_SECRET || "")}`
+                `${origin}/api/cron/auto-optimize?apply=1&secret=${encodeURIComponent(readEnv("CRON_SECRET") || "")}`
               )
             )
           );

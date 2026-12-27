@@ -261,10 +261,11 @@ jobs:
             echo "::warning::verify:tools 未通过 —— 线上页面可能有问题，查上方明细（站点不可达也会触发）"
           fi
 
-      # ⚠️ 2026-12-27：下面三个 step 打的是 /api/cron/*，主站改为纯静态导出后
-      #    这些路由不再存在（会被 404 拦下，脚本内 `|| code=000` 使管道不中断）。
-      #    职能（拉 GSC / 拉热词 / 自动优化）需要在 Cloudflare Workers 上重建端点后恢复，
-      #    属"私有功能上 Workers"的同一批工作，不是简单停用。
+      # ✅ 2026-12-27：/api/cron/* 三个端点已随「私有功能上 Workers」那一批重建完成
+      #    （Cloudflare Pages Functions，复用原 route.ts 实现），这里恢复真实触发。
+      #    鉴权：CRON_SECRET 同时存在于本仓库 secret 与 Workers 机密（同名同值）。
+      #    Pages 不支持 Cron Triggers，所以调度器就是本 workflow —— 它不在功能链路上，
+      #    只是外部按点的那个手，端点本身才是真正干活的。
       - name: 触发 pull-gsc-data（每天）
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}

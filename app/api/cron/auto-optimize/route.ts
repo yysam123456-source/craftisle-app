@@ -2,7 +2,7 @@
  * Vercel Cron：自动优化器（分析 → 改站 → 写入数据库覆盖层）
  * ───────────────────────────────────────────────
  * 触发：vercel.json 中的周级 cron（在 pull-gsc-data 之后，确保 GSC 数据最新）。
- * 鉴权：?secret=<CRON_SECRET>（由 GitHub Actions seo-cron.yml 每周一触发）。
+ * 鉴权：?secret=<cronSecret()>（由 GitHub Actions seo-cron.yml 每周一触发）。
  *
  * 为什么落地到数据库而不是回写仓库：
  *   GSC Service Account 密钥只配置在 Vercel（敏感、不可导出），「拉 GSC」必须发生在
@@ -25,15 +25,19 @@ import {
 import { PAGE_META_BASE } from "../../../../lib/seo/page-meta";
 import { saveOverrides, deleteOverrides } from "../../../../lib/seo/page-meta-db";
 import { revalidatePath } from "../../../../lib/api-compat";
+import { readEnv } from "../../../../lib/runtime-env";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const CRON_SECRET = process.env.CRON_SECRET || "";
+function cronSecret(): string {
+  // Workers 运行时机密挂在 env 绑定上，不在 process.env 里，必须走 readEnv
+  return readEnv("CRON_SECRET") || "";
+}
 
 function isAuthorized(req: NextRequest): boolean {
   const secret = req.nextUrl.searchParams.get("secret");
-  return !!(CRON_SECRET && secret === CRON_SECRET);
+  return !!(cronSecret() && secret === cronSecret());
 }
 
 export async function GET(req: NextRequest) {

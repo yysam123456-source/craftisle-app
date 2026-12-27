@@ -18,14 +18,18 @@ import { computeCompetitorCoverage, CompetitorCoverageRow } from "../../../../li
 import { SITES, resolveSiteSlug } from "../../../../lib/seo/sites";
 import { bulkUpsert } from "../../../../lib/seo/bulk-write";
 import { prisma } from "../../../../lib/db";
+import { readEnv } from "../../../../lib/runtime-env";
 
-const CRON_SECRET = process.env.CRON_SECRET || "";
+function cronSecret(): string {
+  // Workers 运行时机密挂在 env 绑定上，不在 process.env 里，必须走 readEnv
+  return readEnv("CRON_SECRET") || "";
+}
 const PIPELINE_KEY = "gsc_pull";
 
 function isAuthorized(request: Request): boolean {
   const { searchParams } = new URL(request.url);
   const secret = searchParams.get("secret");
-  if (CRON_SECRET && secret === CRON_SECRET) return true;
+  if (cronSecret() && secret === cronSecret()) return true;
   return false;
 }
 
