@@ -78,6 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
         "Remove visible watermarks from Gemini, Doubao, Jimeng AI-generated images online free. 100% browser-based, no upload, no registration.",
       type: "website",
       url: toolUrl("ai-watermark-remover"),
+      images: ["https://craftisle.com/og-image.png"],
     },
     alternates: {
       canonical: toolUrl("ai-watermark-remover"),

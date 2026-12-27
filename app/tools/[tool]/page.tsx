@@ -10,6 +10,7 @@ import { ToolLoader } from "@/lib/tool-components";
 import { relatedToolCards, buildToolTitles } from "@/lib/tool-slim";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { constructMetadata } from "@/lib/utils";
 import { getOverrideAsync } from "@/lib/seo/page-meta-db";
 import { buildToolJsonLd, getToolCategorySlug, toolUrl } from "@/lib/tool-seo";
@@ -77,6 +78,28 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   return md;
 }
 
+/**
+ * 指向工具使用教程的入口。
+ *
+ * 600 个 /blog/how-to/<tool> 页此前站内零入链（只有 /blog/how-to 一个巨型列表页兜着），
+ * 等于每个教程页都缺少来自工具详情页的上下文传递。这里按工具一一对应地补一条。
+ */
+function ToolHowToGuide({ tool, title }: { tool: string; title: string }) {
+  return (
+    <section className="mx-auto mt-8 max-w-3xl px-4 pb-4">
+      <Link
+        href={`/blog/how-to/${tool}`}
+        className="block rounded-lg border p-4 transition-colors hover:border-primary"
+      >
+        <p className="text-sm font-medium">How to use {title}</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Step-by-step guide, use cases and FAQ — no signup required. →
+        </p>
+      </Link>
+    </section>
+  );
+}
+
 export default async function ToolPage({ params }: ToolPageProps) {
   const { tool } = await params;
   const definition = getToolDefinition(tool);
@@ -108,6 +131,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <ImageToolPage toolId={tool} definition={clientDef} toolTitles={buildToolTitles(Object.keys(toolMeta))} />
           <ToolDetailSections toolId={tool} meta={meta} related={related} />
           <ToolAlternativeLinks toolId={tool} meta={meta} />
+          <ToolHowToGuide tool={tool} title={meta.title} />
         </ToolDetailLayout>
       </>
     );
@@ -121,6 +145,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <ToolLoader toolId={tool} />
         <ToolDetailSections toolId={tool} meta={meta} related={related} />
         <ToolAlternativeLinks toolId={tool} meta={meta} />
+        <ToolHowToGuide tool={tool} title={meta.title} />
       </ToolDetailLayout>
     </>
   );

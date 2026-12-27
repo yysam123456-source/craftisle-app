@@ -79,6 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "website",
       locale: "en_US",
+      images: ["https://craftisle.com/og-image.png"],
     },
     alternates: { canonical: url },
   };

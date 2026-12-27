@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     keywords: meta.seoKeywords,
-    openGraph: { title, description, url, type: "website" as const, locale: "en-US" },
+    openGraph: { title, description, url, type: "website" as const, locale: "en-US", images: ["https://craftisle.com/og-image.png"] },
     twitter: { card: "summary_large_image" as const, title, description },
     alternates: { canonical: url },
   };

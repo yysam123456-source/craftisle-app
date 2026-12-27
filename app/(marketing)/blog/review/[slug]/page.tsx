@@ -173,6 +173,7 @@ export async function generateMetadata({
       title: seoTitle,
       description,
       siteName: "Craftisle",
+      images: ["https://craftisle.com/og-image.png"],
     },
     keywords: [
       review.resourceName,

@@ -88,6 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
   
       url: toolUrl("media-downloader"),
+      images: ["https://craftisle.com/og-image.png"],
   
     },
   

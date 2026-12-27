@@ -25,6 +25,7 @@ export const metadata: Metadata = {
       "Side-by-side comparisons of free and open-source alternatives to 148 popular paid tools.",
     url: `${BASE_URL}/directory/alternatives`,
     type: "website",
+    images: ["https://craftisle.com/og-image.png"],
   },
 };
 

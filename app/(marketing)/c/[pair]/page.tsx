@@ -36,6 +36,7 @@ export async function generateMetadata({
       title: clipTitleSubject(pair.title),
       description: pair.description,
       url: `${baseUrl}/c/${pair.slug}`,
+      images: ["https://craftisle.com/og-image.png"],
     },
   };
 }

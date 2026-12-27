@@ -199,6 +199,7 @@ export async function generateMetadata({
       title: clipTitleSubject(generatedContent ? `${resource.name} — In-Depth Review` : title),
       description,
       siteName: "Craftisle",
+      images: ["https://craftisle.com/og-image.png"],
     },
     twitter: {
       card: "summary",

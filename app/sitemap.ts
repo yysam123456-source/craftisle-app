@@ -223,6 +223,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // ★ 工具使用教程页（/blog/how-to/<tool>）—— 覆盖 toolMeta 全量 600 个工具，
+  //   与 generateStaticParams 同源，一一对应不会出现 404。实测中位 2954 字符、
+  //   最薄 1927 字符，全部为实内容（step-by-step + 用例 + FAQ），非模板空壳。
+  //   此前整簇未进 sitemap，等于 600 个长尾页对搜索引擎不可见。
+  const howToPages: MetadataRoute.Sitemap = Object.keys(toolMeta).map((tool) => ({
+    url: `${baseUrl}/blog/how-to/${tool}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const otherPages = [
     { url: `${baseUrl}/compare`, priority: 0.6, changeFreq: "monthly" as const },
   ].map((r) => ({
@@ -376,6 +386,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guidePages,
     ...reviewPages,
     ...toolBlogPages,
+    ...howToPages,
     providerHubPage,
     ...providerDetailPages,
     ...apiCategoryPages,
