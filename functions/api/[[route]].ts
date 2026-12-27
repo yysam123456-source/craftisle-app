@@ -19,6 +19,8 @@
  */
 import { Hono } from "hono";
 import { attachNextUrl } from "../../lib/api-compat";
+import { setRuntimeEnv } from "../../lib/runtime-env";
+import { handleAuthRoute } from "../lib/auth-edge";
 import { setPrismaInstance } from "../../lib/db";
 import { getEdgePrisma, type EdgeEnv } from "../lib/prisma-edge";
 
@@ -34,6 +36,9 @@ app.use("*", async (c, next) => {
   // Next 的 route handler 用 req.nextUrl.searchParams 取查询参数，
   // 标准 Request 没有这个属性 —— 这里补上，业务代码才不用改。
   attachNextUrl(c.req.raw);
+  // 业务代码（如 getSessionUserId）需要 AUTH_SECRET 等机密，
+  // 但 route handler 签名里拿不到 c.env，这里挂到 globalThis 供其按需读取。
+  setRuntimeEnv(c.env);
   if (c.env.DATABASE_URL) {
     setPrismaInstance(getEdgePrisma(c.env));
   }
@@ -87,12 +92,16 @@ app.get("/health", async (c) => {
  * 显式返回 501 + 原路径，而不是 404 —— 前端和监控能立刻区分
  * 「这个接口还没搬」和「这个接口不存在」。
  */
+
 // ────────────────────────────────────────────────────────────
-// 自动生成：复用 app/api/**/route.ts 的实现（勿手改，改路由后重跑生成）
+// 自动生成：复用 app/api/**/route.ts 的实现（勿手改，改路由后重跑 generate-routes）
 //
 // 这批 route 的业务逻辑一行都没重写，靠 lib/api-compat.ts 把 Next 的两个
 // 薄壳（NextRequest/NextResponse → 标准 Request/Response）替掉，再把
 // @/lib/db 的 prisma 单例在入口注入成 Neon HTTP adapter 版本。
+//
+// 唯一例外是 /api/auth/*：next-auth v5 的 handlers 依赖 Next 运行时，
+// 由 functions/lib/auth-edge.ts 用 @auth/core 直接实现，不走这套复用。
 // ────────────────────────────────────────────────────────────
 import { GET as analytics_ai_briefing_GET } from "../../app/api/analytics/ai-briefing/route";
 import { GET as analytics_alerts_GET, PATCH as analytics_alerts_PATCH } from "../../app/api/analytics/alerts/route";
@@ -113,9 +122,10 @@ import { GET as cron_pull_gsc_data_GET } from "../../app/api/cron/pull-gsc-data/
 import { GET as cron_pull_trends_GET } from "../../app/api/cron/pull-trends/route";
 import { POST as directory_submit_POST } from "../../app/api/directory/submit/route";
 import { GET as media_downloader_parse_GET, OPTIONS as media_downloader_parse_OPTIONS } from "../../app/api/media-downloader/parse/route";
-import { DELETE as resources__id__favorite_DELETE, POST as resources__id__favorite_POST } from "../../app/api/resources/[id]/favorite/route";
-import { DELETE as resources__id__ratings_DELETE, POST as resources__id__ratings_POST } from "../../app/api/resources/[id]/ratings/route";
+import { DELETE as resources__id__favorite_DELETE, GET as resources__id__favorite_GET, POST as resources__id__favorite_POST } from "../../app/api/resources/[id]/favorite/route";
+import { DELETE as resources__id__ratings_DELETE, GET as resources__id__ratings_GET, POST as resources__id__ratings_POST } from "../../app/api/resources/[id]/ratings/route";
 import { POST as translate_POST } from "../../app/api/translate/route";
+import { DELETE as user_DELETE } from "../../app/api/user/route";
 import { GET as users_me_GET, PATCH as users_me_PATCH } from "../../app/api/users/me/route";
 import { POST as webhooks_stripe_POST } from "../../app/api/webhooks/stripe/route";
 
@@ -142,13 +152,19 @@ app.post("/directory/submit", (c) => directory_submit_POST(c.req.raw));
 app.get("/media-downloader/parse", (c) => media_downloader_parse_GET(c.req.raw));
 app.options("/media-downloader/parse", (c) => media_downloader_parse_OPTIONS(c.req.raw));
 app.delete("/resources/:id/favorite", (c) => resources__id__favorite_DELETE(c.req.raw, { params: { id: c.req.param("id")! } }));
+app.get("/resources/:id/favorite", (c) => resources__id__favorite_GET(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.post("/resources/:id/favorite", (c) => resources__id__favorite_POST(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.delete("/resources/:id/ratings", (c) => resources__id__ratings_DELETE(c.req.raw, { params: { id: c.req.param("id")! } }));
+app.get("/resources/:id/ratings", (c) => resources__id__ratings_GET(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.post("/resources/:id/ratings", (c) => resources__id__ratings_POST(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.post("/translate", (c) => translate_POST(c.req.raw));
+app.delete("/user", (c) => user_DELETE(c.req.raw));
 app.get("/users/me", (c) => users_me_GET(c.req.raw));
 app.patch("/users/me", (c) => users_me_PATCH(c.req.raw));
 app.post("/webhooks/stripe", (c) => webhooks_stripe_POST(c.req.raw));
+
+/** next-auth 的 /api/auth/* 全套（signin / callback / session / signout / csrf / providers）。 */
+app.all("/auth/*", (c) => handleAuthRoute(c.req.raw, c.env));
 
 app.all("*", (c) => {
   return c.json(
