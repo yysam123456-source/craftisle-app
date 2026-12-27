@@ -9,13 +9,79 @@ import { constructMetadata } from "@/lib/utils";
 import { INPUT_TYPES, getInputTypes } from "@/lib/tool-input-types";
 import { HeldFileBanner } from "@/components/tools/HeldFileBanner";
 
+/**
+ * 分类导语 —— 每个类目两段：这一类到底解决什么问题，以及在本类里怎么选。
+ *
+ * 为什么需要：类目页原先只有一行「Browse free X」+ 列表，formatter（5 个工具）、
+ * other（0 个工具）这类条目少的类目正文字符掉到 700–1300，属于典型的薄页。
+ * 文案按类目写实（说清工具边界与选择依据），不是套模板换名词。
+ */
+const CATEGORY_INTRO: Record<string, [string, string]> = {
+  converter: [
+    "Converters exist because formats are a negotiation between two systems that never agreed on anything: the phone writes HEIC, the upload form wants JPEG, the design tool exports SVG and the printer insists on PDF. Every tool here does that negotiation locally in the page, so the file never leaves the device.",
+    "Pick by the direction of the conversion rather than by the tool name. Batch-capable converters make sense when a folder of files has to move at once; single-file converters are usually clearer about quality settings, because they can show you the result before you download.",
+  ],
+  dev: [
+    "Developer tools here are the small decisions that cost twenty minutes each: is this JSON valid, what does this cron expression actually mean, why does this regex fail on the fourth line, what is that JWT hiding. Each one replaces a scratch file, a terminal detour or a Stack Overflow tab.",
+    "Choose by input rather than by output. If you are pasting a payload, look for the validator that reports the failing line; if you are decoding something you do not control, prefer the tool that shows the structure without executing it.",
+  ],
+  device: [
+    "Device and display tools answer questions about the screen you are looking at: how many pixels fit, what the aspect ratio really is, whether a resolution is 16:9 or something slightly off, what a viewport looks like at a given width.",
+    "These are reference tools, so accuracy matters more than features. Prefer the ones that state the formula they use — a DPI figure without the assumed diagonal is a guess dressed as an answer.",
+  ],
+  encryption: [
+    "Hashing and encryption tools split into two very different jobs: producing a digest you can compare (MD5, SHA, checksum) and transforming text you need back later (AES, Base64, JWT). Confusing the two is how people end up thinking Base64 is encryption.",
+    "For anything reversible, check whether the key stays in the browser. A tool that hashes is safe to use with a real password; a tool that encrypts should be treated as if the key leaves the page unless it says otherwise.",
+  ],
+  formatter: [
+    "Formatters take text that is technically valid but unreadable — minified JSON, a wall of CSV, a one-line SQL query — and give it back with the structure visible. Nothing is rewritten; only whitespace and line breaks change.",
+    "The useful distinction is whether the tool preserves your data exactly. A formatter that also normalises keys or reorders rows is doing more than formatting, and that is worth knowing before you paste something you cannot regenerate.",
+  ],
+  generator: [
+    "Generators produce the thing you would otherwise type by hand and get subtly wrong: UUIDs, passwords, placeholder text, sample datasets, colour palettes. The output is meant to be copied straight into whatever needs it.",
+    "Look at the parameters before the output. A password generator without a length control, or a UUID generator that does not state which version it produces, is guessing on your behalf.",
+  ],
+  image: [
+    "Image tools here handle the chores around a picture rather than editing it: converting the format, shrinking the file, stripping metadata, resizing to a target, removing a background. The editing itself belongs in a real editor.",
+    "Size and quality trade against each other, so prefer tools that let you see the result before committing. Anything that compresses without showing the output is asking you to trust a number.",
+  ],
+  json: [
+    "JSON tools deal with the format's two failure modes: it does not parse, or it parses but nobody can read it. Validators, formatters, minifiers and converters all exist to close that gap between a machine-valid document and a human-reviewable one.",
+    "Choose by what broke. If the payload is rejected, you want a validator that names the offset; if it is merely unreadable, a formatter that keeps key order is enough.",
+  ],
+  network: [
+    "Network tools answer the questions that come up when something does not connect: which subnet does this address belong to, is this port in use, what is this user agent actually saying, does this DNS record point where I think it does.",
+    "These are lookups, not diagnostics. A subnet calculator tells you the range; it cannot tell you why the packet is dropped. Use them to rule out the arithmetic before you go looking at the wire.",
+  ],
+  text: [
+    "Text tools are the transformations you do twenty times a week and never remember the exact rule for: change case, trim whitespace, deduplicate lines, count characters, replace a pattern. All of it runs locally, which matters when the text is a contract or a customer record.",
+    "Sort and deduplicate are the ones worth checking twice — order and uniqueness are easy to get subtly wrong, and both change the meaning of a list rather than just its appearance.",
+  ],
+  time: [
+    "Time tools handle the mismatch between how humans read a date and how systems store one: epoch seconds, ISO strings, timezone offsets, working-day arithmetic. Most bugs here come from assuming a timestamp is local when it is not.",
+    "Always check which timezone a tool assumes before trusting the output. A converter that silently applies the browser's zone will be right half the year and wrong the other half.",
+  ],
+  utility: [
+    "Utilities are the small instruments: counters, timers, dice, random pickers, unit conversions, quick calculations. Individually trivial, collectively the reason you do not need a spreadsheet for a two-second question.",
+    "Statefulness is the thing to watch. A counter or a stopwatch that survives a refresh is worth more than one that resets, and a random picker that seeds predictably is not really random.",
+  ],
+  other: [
+    "This category collects tools that do not fit the twelve main groups. It is intentionally empty until enough of them accumulate to justify their own section.",
+    "If you arrived here looking for something specific, the main Tools index and its category filter will get you there faster than this page will.",
+  ],
+};
+
 interface PageProps {
   params: Promise<{ key: string }>;
 }
 
 /** 12 个类目页全部静态预渲染。 */
 export function generateStaticParams() {
-  return CATEGORY_LIST.map(({ key }) => ({ key }));
+  // 0 个工具的分类不产页：生成出来就是「有标题、无内容」的空壳，
+  // 既进不了 sitemap 也过不了 AdSense 的内容质量线。
+  const hasTools = (label: string) =>
+    Object.values(toolMeta).some((m) => m.category === label);
+  return CATEGORY_LIST.filter(({ label }) => hasTools(label)).map(({ key }) => ({ key }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -78,6 +144,14 @@ export default async function CategoryPage({ params }: PageProps) {
       <p className="mt-3 text-lg text-muted-foreground">
         Edit, convert and explore {label.toLowerCase()} locally in your browser. {ids.length} tools, everything runs locally.
       </p>
+
+      {CATEGORY_INTRO[key] && (
+        <div className="mt-6 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+          {CATEGORY_INTRO[key].map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
+      )}
 
       <HeldFileBanner counts={counts} />
 

@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
+import { toolStyleOf, type ToolStyle } from "@/lib/tool-style";
 import {
   Search, X, Star, ArrowRight,
   FileText, Image, ImageIcon, Palette, Cpu, Shield, Code, Type, Layers,
@@ -78,6 +79,10 @@ export function ToolsClient({
   const [activeInputType, setActiveInputType] = useState<InputType | null>(null);
   const [localOnly, setLocalOnly] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>("Recommended");
+  // 首屏只渲染固定数量的卡片：599 张全量 SSR 会让 /tools 的 HTML 涨到 2.5 MB，
+  // 移动端首屏要十几秒。全量内链由 /categories/* 与各工具页 relatedTools 承担，
+  // 这里只在「用户主动展开 / 检索 / 筛选」时才渲染剩余部分。
+  const [showAll, setShowAll] = useState(false);
   const { favorites, toggle, isFavorited } = useFavorites();
   const { recent } = useRecentlyUsed();
 
@@ -280,8 +285,10 @@ export function ToolsClient({
     "pdf-workbench":       { from: "#dc2626", to: "#ea580c", icon: FileText },
   };
 
-  function getToolStyle(toolId: string) {
-    return TOOL_STYLE_MAP[toolId] || { from: "#6366f1", to: "#a855f7", icon: Cpu };
+  function getToolStyle(toolId: string, category?: string): ToolStyle {
+    // 手工表优先（个别工具需要点名），其余按「分类色系 + slug 关键词」生成，
+    // 覆盖 toolMeta 全量 —— 改造前 446 个工具共用同一个紫色 Cpu 图标。
+    return toolStyleOf(toolId, category, TOOL_STYLE_MAP as Record<string, ToolStyle>);
   }
 
   /**
@@ -380,6 +387,12 @@ export function ToolsClient({
         return a.localeCompare(b);
       });
   }, [toolDirs, intentIndex, search, activeCategory, showFavoritesOnly, activeInputType, localOnly, isFavorited, sortMode, recent]);
+
+  const INITIAL_GRID = 96;
+  // 有检索或筛选时直接给全量：用户已经表达了明确意图，不该再让他多点一次。
+  const isFiltering =
+    Boolean(search) || Boolean(activeCategory) || showFavoritesOnly || Boolean(activeInputType) || localOnly;
+  const visible = showAll || isFiltering ? filtered : filtered.slice(0, INITIAL_GRID);
 
   const categoryCounts: Record<string, number> = {};
   const inputTypeCounts: Partial<Record<InputType, number>> = {};
@@ -595,10 +608,10 @@ export function ToolsClient({
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((dirName) => {
+              {visible.map((dirName) => {
                 const meta = slimTools[dirName];
                 if (!meta) return null;
-                const grad = getToolStyle(dirName);
+                const grad = getToolStyle(dirName, meta.category);
                 const ToolIcon = grad.icon;
 
                 return (
@@ -694,6 +707,28 @@ export function ToolsClient({
                   </GlassCard>
                 );
               })}
+            </div>
+          )}
+
+          {/* 首屏只渲染 INITIAL_GRID 张卡；这里给出显式展开入口，避免用户以为只有这些 */}
+          {!isFiltering && !showAll && filtered.length > INITIAL_GRID && (
+            <div className="mt-10 text-center">
+              <Button
+                variant="outline"
+                size="lg"
+                className="rounded-xl px-6 font-semibold"
+                onClick={() => setShowAll(true)}
+              >
+                Show all {filtered.length} tools
+                <ArrowDownUp className="ml-2 h-4 w-4" />
+              </Button>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Showing {INITIAL_GRID} of {filtered.length} — or{" "}
+                <Link href="/categories/utility" className="text-primary underline underline-offset-2">
+                  browse by category
+                </Link>{" "}
+                to narrow it down.
+              </p>
             </div>
           )}
         </div>
