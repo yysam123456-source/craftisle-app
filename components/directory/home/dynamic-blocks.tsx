@@ -189,7 +189,7 @@ function MiniBlockCard({ block }: { block: HomeBlock }) {
           </div>
 
           {/* View all */}
-          <Link href={block.viewAllLink || "/directory/compare"} className="no-underline mt-3 pt-2 border-t">
+          <Link href={block.viewAllLink || "/directory/alternatives"} className="no-underline mt-3 pt-2 border-t">
             <span className="text-[11px] font-medium text-primary flex items-center gap-1 hover:underline">
               Compare all tools <ArrowRight className="h-3 w-3" />
             </span>
@@ -213,7 +213,7 @@ function MiniBlockCard({ block }: { block: HomeBlock }) {
       case "rising-stars":
         return `/directory/best/${block.id}`;
       case "most-compared":
-        return "/directory/compare";
+        return "/directory/alternatives";
       case "best-free-alternatives":
         return "/directory/alternatives/notion";
       default:

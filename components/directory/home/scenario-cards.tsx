@@ -68,7 +68,7 @@ const SCENARIO_ENTRIES = [
   {
     icon: DollarSign, title: "Find Free Alternatives",
     description: "Free alternatives to popular paid tools",
-    href: "/directory/compare",
+    href: "/directory/alternatives",
     cta: "View Free Tools", gradientFrom: "#10b981", gradientTo: "#059669",
   },
   {

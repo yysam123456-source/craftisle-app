@@ -377,10 +377,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 ))}
               </div>
               <Link
-                href="/directory/compare"
+                href="/directory/alternatives"
                 className="inline-block mt-4 text-sm text-primary hover:underline"
               >
-                Browse all comparisons →
+                Browse all alternatives →
               </Link>
             </div>
           ) : null}

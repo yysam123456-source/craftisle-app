@@ -88,7 +88,7 @@ export function AlternativesAzIndex() {
               </div>
             </div>
             <div className="pt-3 text-center">
-              <Link href="/directory/compare" className="text-sm font-medium text-primary hover:underline">
+              <Link href="/directory/alternatives" className="text-sm font-medium text-primary hover:underline">
                 Or browse all side-by-side comparisons →
               </Link>
             </div>

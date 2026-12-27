@@ -442,9 +442,9 @@ export default async function BestToolsPage(props: BestPageProps) {
           <p className="text-gray-600 mb-4">
             Looking for more? Browse all tool alternatives.
           </p>
-          <Link href="/directory/compare">
+          <Link href="/directory/alternatives">
             <span className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
-              Compare All Tools <ArrowRight className="h-4 w-4" />
+              Browse All Alternatives <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
         </section>

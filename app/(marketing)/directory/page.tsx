@@ -278,7 +278,7 @@ export default async function ResourcesPage() {
           <div className="grid sm:grid-cols-3 gap-5">
             {/* GlassCard 1: Tool Comparisons — 数据驱动 */}
             <Link
-              href={comparisonsBlock ? "/directory/compare" : "/directory/compare"}
+              href="/directory/alternatives"
               className="no-underline group"
             >
               <GlassCard className="hover:border-primary/50 hover:shadow-md transition-all h-full">
