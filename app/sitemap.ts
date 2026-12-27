@@ -250,12 +250,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // 🔴 2026-12-27：工具页权重从 0.6/monthly 提到 0.8/weekly。
+  //
+  // 定位调整后（方案 A：以原创工具站为主身份），/tools 才是主站的核心资产：
+  // 600 个工具页全部带 howToUse / faq / useCases / relatedTools，是本站唯一
+  // 「原创、可回访、不依赖上游数据」的内容；而 directory 降级为补充资源库。
+  // 此前给工具页 0.6、给 compare 组合页 0.5，等于把最强的资产和最强的负资产
+  // 摆在同一个权重档位上，与产品定位正好相反。
   const toolPages = Object.keys(toolMeta)
     .filter((id) => !standaloneIds.has(id))
     .map((id) => ({
       url: `${baseUrl}/tools/${id}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
     }));
 
   // ★ T1 主题权威落地页（craftisle 侧）
@@ -322,6 +329,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  // ★ 2026-12-27：Public APIs 的 51 个分类表格页（/api-finder/category/<slug>）。
+  //   此前 1,544 条 API 只靠 6 条 URL 承载 —— 数据全在 JSON 里，搜索引擎看不到。
+  //   但不为单条 API 建详情页：这批 description 中位长度 42 个字符，单条撑不起
+  //   一页，硬拆就是刚砍掉的那 1,416 个资源页（上游一句话 + 模板 = 规模化薄内容）。
+  //   改为每个分类一页、一页一张对比表（认证方式 / HTTPS / CORS），
+  //   一个页面同时服务多条 API 的检索需求，且表格是上游 README 没有的形态。
+  const apiCategoryPages: MetadataRoute.Sitemap = (getAllCategories("public-apis") ?? [])
+    .filter((c) => typeof c.slug === "string" && c.slug.startsWith("pa-"))
+    .map((c) => ({
+      url: `${baseUrl}/api-finder/category/${c.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.65,
+    }));
+
   // ★ 2026-12-18（T5）：多语言试点页，只枚举磁盘上真实存在的人工审校文件。
   //   self-canonical + en/zh-CN alternates；无真实 lastmod 源，故不输出 lastModified。
   const translatedFinderPages = listTranslationLangs().map((lang) => {
@@ -357,6 +378,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolBlogPages,
     providerHubPage,
     ...providerDetailPages,
+    ...apiCategoryPages,
     ...translatedFinderPages,
     ...otherPages,
     ...toolPages,

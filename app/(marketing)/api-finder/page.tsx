@@ -34,6 +34,7 @@ import { Badge } from "@/components/ui/badge";
 import FreeAiApiFinderTool from "@/components/tools/FreeAiApiFinderTool";
 import FreeAiApiFinderRecentChanges from "@/components/tools/FreeAiApiFinderRecentChanges";
 import FreeAiApiFinderStaticIndex from "@/components/tools/FreeAiApiFinderStaticIndex";
+import { getAllCategories, getResourcesByCategory } from "@/lib/fmhy-data";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
 import { relatedToolCards } from "@/lib/tool-slim";
 
@@ -127,6 +128,41 @@ export default function ApiFinderPage() {
 
       {/* SSR 名录块：89 个 provider 名进 HTML（server 组件，勿加 "use client"） */}
       <FreeAiApiFinderStaticIndex />
+
+      {/* ★ 2026-12-27：Public APIs 的 51 个分类入口。
+          这批数据（1,544 条）此前只能通过 /directory 的搜索面板看到，
+          没有任何稳定 URL，搜索引擎完全看不到 —— 等于把一整块内容锁在 JSON 里。
+          现在每个分类一页表格（认证方式 / HTTPS / CORS 三项横向对比），
+          本区块是那 51 页的唯一站内入口，缺了它那些页面就是孤儿页。
+          server 组件，直接读数据；分类与条数在构建期算好。 */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-bold">Public APIs by category</h2>
+          <p className="text-xs text-muted-foreground">
+            1,544 free APIs across 51 categories · auth, HTTPS and CORS in one table
+          </p>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {(getAllCategories("public-apis") ?? [])
+            .filter((c) => typeof c.slug === "string" && c.slug.startsWith("pa-"))
+            .map((c) => ({
+              slug: c.slug as string,
+              name: c.name,
+              count: getResourcesByCategory(c.slug as string).length,
+            }))
+            .sort((a, b) => b.count - a.count)
+            .map((c) => (
+              <Link
+                key={c.slug}
+                href={`/api-finder/category/${c.slug}`}
+                className="flex items-center justify-between rounded-lg border bg-card px-3 py-2 text-sm hover:border-primary/30 hover:shadow-sm transition-all"
+              >
+                <span className="font-medium">{c.name}</span>
+                <span className="text-xs text-muted-foreground">{c.count}</span>
+              </Link>
+            ))}
+        </div>
+      </section>
 
       {/* 正文：description / howToUse / useCases / FAQ / relatedTools —— 复用，勿复制文案 */}
       <ToolDetailSections toolId={TOOL_ID} meta={meta} related={relatedToolCards(TOOL_ID)} />
