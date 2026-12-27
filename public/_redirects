@@ -71,4 +71,4 @@
 # 插到本分隔线之前。任何新增的 * / :placeholder 规则都加到这一节里，
 # 绝不可以在它后面再写静态规则，否则那些静态规则会被算进动态额度而失效。
 # ============================================================
-/directory/compare/*         /directory/alternatives/:splat  308
+/directory/compare/:paid/*     /directory/alternatives/:paid   308
