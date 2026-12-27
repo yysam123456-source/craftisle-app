@@ -101,7 +101,7 @@ export function NavMobile() {
                 </Link>
               </li>
             </>
-          ) : (
+          ) : process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? null /* 静态站无服务端登录，隐藏入口避免 404 */ : (
             <>
               <li className="py-3">
                 <Link

@@ -117,7 +117,7 @@ function main() {
   console.log("\n=== 4/4 静态导出 ===");
   const limit = process.env.STATIC_RESOURCE_LIMIT || "4000";
   console.log(`  资源页预渲染上限: ${limit}`);
-  run("npx next build --webpack", { EXPORT_STATIC: "1", STATIC_RESOURCE_LIMIT: limit });
+  run("npx next build --webpack", { EXPORT_STATIC: "1", NEXT_PUBLIC_STATIC_EXPORT: "1", STATIC_RESOURCE_LIMIT: limit });
   trimOversizeAssets();
   trimSegmentPrefetch();
 }

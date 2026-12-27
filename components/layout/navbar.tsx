@@ -128,7 +128,7 @@ export function NavBar({ scroll = false }: NavBarProps) {
                 <span>Dashboard</span>
               </Button>
             </Link>
-          ) : status === "unauthenticated" ? (
+          ) : status === "unauthenticated" && process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? (
             <Button
               className="hidden gap-2 px-5 md:flex rounded-full bg-gradient-to-r from-primary to-primary/80 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
               variant="default"
