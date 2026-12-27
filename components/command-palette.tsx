@@ -22,6 +22,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
 import { STARTER_INTENTS, buildIntentIndex, matchTools } from "@/lib/tool-intent";
@@ -365,9 +366,7 @@ export function CommandPalette() {
                       position === active ? "bg-slate-50" : ""
                     }`}
                   >
-                    <span className="text-lg" aria-hidden>
-                      {row.icon}
-                    </span>
+                    <ToolIcon toolId={row.id} category={row.category} size="xs" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-slate-900">{row.title}</span>
                       <span className="block truncate text-xs text-slate-500">{row.desc}</span>

@@ -1,6 +1,7 @@
 import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { generatedContentMap } from "@/lib/generated-content-map";
@@ -1003,7 +1004,7 @@ export default async function ResourceDetailPage({
                           href={`/tools/${m.slug}`}
                           className="flex items-center gap-3 rounded-lg border bg-card p-3 text-sm hover:shadow-sm"
                         >
-                          <span className="text-xl">{m.icon}</span>
+                          <ToolIcon toolId={m.slug} category={m.category} size="sm" />
                           <span className="min-w-0">
                             <span className="block font-medium hover:underline">{m.title}</span>
                             <span className="block truncate text-xs text-muted-foreground">{m.desc}</span>

@@ -3,6 +3,7 @@ import { getToolMeta, toolMeta, CATEGORIES, type ToolMeta } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, ArrowLeft } from "lucide-react";
@@ -97,7 +98,7 @@ export default async function HowToPage({ params }: Props) {
           Follow our step-by-step guide below.
         </p>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span>{meta.icon}</span>
+          <ToolIcon toolId={tool} category={meta.category} size="xs" variant="plain" />
           <span>Free Online Tool</span>
           <span>·</span>
           <span>Updated: June 2026</span>
@@ -190,17 +191,26 @@ export default async function HowToPage({ params }: Props) {
           <h2 className="text-xl font-semibold">Related Tools</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             {meta.relatedTools
-              .map((id: string) => toolMeta[id])
-              .filter(Boolean)
-              .map((m: ToolMeta) => (
-                <Link
-                  key={m.title}
-                  href={`/blog/how-to/${Object.keys(toolMeta).find(k => toolMeta[k] === m)}`}
-                  className="block rounded-xl border bg-card p-3 hover:shadow-md transition text-sm"
-                >
-                  <span>{m.icon}</span> {m.title}
-                </Link>
-              ))}
+              .filter((id: string) => Boolean(toolMeta[id]))
+              .map((id: string) => {
+                const m: ToolMeta = toolMeta[id];
+                return (
+                  <Link
+                    key={id}
+                    href={`/blog/how-to/${id}`}
+                    className="block rounded-xl border bg-card p-3 hover:shadow-md transition text-sm"
+                  >
+                    <ToolIcon
+                      toolId={id}
+                      category={m.category}
+                      size="xs"
+                      variant="plain"
+                      className="mr-1.5 align-[-2px]"
+                    />
+                    {m.title}
+                  </Link>
+                );
+              })}
           </div>
         </section>
       )}

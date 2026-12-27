@@ -3,6 +3,7 @@ import { toolMeta, CATEGORIES, type ToolMeta } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, ArrowLeft, Check, X } from "lucide-react";
@@ -250,7 +251,7 @@ export default async function ComparePage({ params }: Props) {
             {matchedTools.map(({ id, meta }) => (
               <div key={id} className="rounded-xl border bg-card p-5 space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">{meta.icon}</span>
+                  <ToolIcon toolId={id} category={meta.category} size="sm" />
                   <h3 className="font-semibold">{meta.title}</h3>
                 </div>
                 <p className="text-sm text-muted-foreground">{meta.desc}</p>

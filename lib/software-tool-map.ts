@@ -13,6 +13,8 @@ export interface SoftwareToolMatch {
   title: string;
   desc: string;
   icon: string;
+  /** 分类 label —— 供 ToolIcon 取色系。 */
+  category: string;
 }
 
 /** 软件名（小写）→ 推荐的 Craftisle 工具 slug。 */
@@ -76,5 +78,6 @@ export function getToolMatches(softwareName: string): SoftwareToolMatch[] {
       title: toolMeta[slug].title,
       desc: toolMeta[slug].desc,
       icon: toolMeta[slug].icon,
+      category: toolMeta[slug].category,
     }));
 }

@@ -20,6 +20,7 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { ChevronRight } from "lucide-react";
 
 import { toolMeta } from "@/lib/tools";
@@ -89,9 +90,7 @@ export default function ApiFinderPage() {
 
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-2xl" aria-hidden="true">
-            {meta.icon}
-          </span>
+          <ToolIcon toolId="free-ai-api-finder" category={meta.category} size="md" />
           <h1 className="text-2xl font-bold">{meta.title}</h1>
           {meta.badge ? (
             <Badge variant="secondary" className="text-xs">

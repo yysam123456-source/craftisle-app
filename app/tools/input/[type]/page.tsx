@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { notFound } from "next/navigation";
 import { toolMeta } from "@/lib/tools";
 import { INPUT_TYPES, getInputTypes, type InputType } from "@/lib/tool-input-types";
@@ -173,9 +174,7 @@ export default async function InputTypePage({ params }: { params: Promise<{ type
                     href={`/tools/${tool.id}`}
                     className="flex h-full gap-3 rounded-lg border p-3 transition hover:border-primary"
                   >
-                    <span className="text-xl" aria-hidden>
-                      {tool.meta.icon}
-                    </span>
+                    <ToolIcon toolId={tool.id} category={tool.meta.category} size="sm" />
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{tool.meta.title}</span>
                       <span className="mt-0.5 block text-sm text-muted-foreground">{tool.meta.desc}</span>

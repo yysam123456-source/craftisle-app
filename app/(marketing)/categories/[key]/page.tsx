@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { notFound } from "next/navigation";
 import { ArrowRight, Star } from "lucide-react";
 import { CATEGORIES, CATEGORY_LIST, toolMeta, type ToolMeta } from "@/lib/tools";
@@ -167,7 +168,7 @@ export default async function CategoryPage({ params }: PageProps) {
                   href={`/tools/${id}`}
                   className="group rounded-xl border bg-card p-5 transition hover:shadow-md"
                 >
-                  <div className="text-2xl">{m.icon}</div>
+                  <ToolIcon toolId={id} category={m.category} size="md" />
                   <h3 className="mt-2 font-semibold group-hover:underline">{m.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{m.desc}</p>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">

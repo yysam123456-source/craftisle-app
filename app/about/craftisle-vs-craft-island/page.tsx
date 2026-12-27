@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { constructMetadata } from "@/lib/utils";
 import { toolMeta } from "@/lib/tools";
 import { PAGE_META } from "@/lib/seo/page-meta";
@@ -95,7 +96,7 @@ export default function CraftisleVsCraftIslandPage() {
                   href={`/tools/${slug}`}
                   className="rounded-xl border p-4 transition-colors hover:border-teal-600/50 hover:bg-teal-600/5"
                 >
-                  <div className="text-lg">{meta.icon}</div>
+                  <ToolIcon toolId={slug} category={meta.category} size="sm" />
                   <div className="mt-1 font-semibold">{meta.title}</div>
                   <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                     {meta.desc}

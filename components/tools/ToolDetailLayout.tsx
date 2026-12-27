@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import type { ToolMeta } from "@/lib/tools";
 
 interface ToolDetailLayoutProps {
@@ -65,7 +66,7 @@ export function ToolDetailLayout({
       {/* === Tool Header === */}
       <div className="space-y-3">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-2xl">{meta.icon}</span>
+          <ToolIcon toolId={toolId} category={meta.category} size="md" />
           <h1 className="text-2xl font-bold">{meta.title}</h1>
           {meta.badge && (
             <Badge variant="secondary" className="text-xs">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { Badge } from "@/components/ui/badge";
 import { toolMeta, CATEGORIES } from "@/lib/tools";
 
@@ -69,7 +70,7 @@ export default function HowToIndexPage() {
                   href={`/blog/how-to/${tool.id}`}
                   className="block rounded-xl border bg-card p-4 hover:shadow-md transition"
                 >
-                  <div className="text-2xl mb-2">{tool.icon}</div>
+                  <ToolIcon toolId={tool.id} category={tool.category} size="md" className="mb-2" />
                   <h3 className="font-semibold text-sm">
                     How to Use {tool.title}
                   </h3>

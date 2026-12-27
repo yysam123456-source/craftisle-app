@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import type { ToolMeta } from "@/lib/tools";
 import type { RelatedToolCard } from "@/lib/tool-slim";
 
@@ -170,7 +171,7 @@ export default function ToolDetailSections({
                   href={`/tools/${tool.id}`}
                   className="block rounded-xl border bg-card p-4 hover:shadow-md transition"
                 >
-                  <div className="text-lg">{tool.icon}</div>
+                  <ToolIcon toolId={tool.id} category={tool.category} size="sm" />
                   <div className="font-semibold mt-1">{tool.title}</div>
                   <div className="text-xs text-muted-foreground mt-1">{tool.desc}</div>
                 </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { Star, Clock, ArrowRight, Trash2 } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
@@ -9,7 +10,7 @@ import { Button } from "@/components/ui/button";
 interface SavedToolsListProps {
   mode: "favorites" | "recent";
   /** `{ slug: {title, desc, icon} }` built on the server (see §2.9). */
-  toolIndex?: Record<string, { title: string; desc: string; icon: string }>;
+  toolIndex?: Record<string, { title: string; desc: string; icon: string; category?: string }>;
 }
 
 /** /favorites 和 /recent 共用：本地存储的工具列表，无账号、无上传。 */
@@ -70,7 +71,7 @@ export function SavedToolsList({ mode, toolIndex = {} }: SavedToolsListProps) {
               className="flex items-center justify-between gap-3 rounded-xl border bg-card p-4"
             >
               <Link href={`/tools/${id}`} className="flex min-w-0 items-center gap-3">
-                <span className="text-xl">{meta.icon}</span>
+                <ToolIcon toolId={id} category={meta.category} size="sm" />
                 <span className="min-w-0">
                   <span className="block truncate font-semibold hover:underline">
                     {meta.title}

@@ -12,7 +12,7 @@ export const metadata: Metadata = constructMetadata({
 
 /** Server-side projection of toolMeta for the local bookmark list (see §2.9). */
 const savedToolIndex = Object.fromEntries(
-  Object.entries(toolMeta).map(([id, m]) => [id, { title: m.title, desc: m.desc, icon: m.icon }]),
+  Object.entries(toolMeta).map(([id, m]) => [id, { title: m.title, desc: m.desc, icon: m.icon, category: m.category }]),
 );
 
 export default function FavoritesPage() {
