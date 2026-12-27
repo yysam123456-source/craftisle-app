@@ -1,0 +1,15 @@
+# Cloudflare Pages 项目配置
+#
+# 这份文件只负责「Pages Functions 的运行时」，不接管构建流程：
+#   构建命令（npm ci && npm run build:static）与输出目录（out）仍由 dashboard 管理，
+#   这里只声明函数侧的兼容日期与兼容性标志。
+#
+# 为什么必须有 nodejs_compat：
+#   Prisma / @neondatabase/serverless 依赖 node:buffer、node:crypto 等 Node 内建模块，
+#   Workers 默认不提供，缺了这个标志会在 bundle 阶段或运行期直接崩。
+#
+# 为什么写 name：Pages 用 name 匹配项目，写错会导致 functions 部署到不存在的项目。
+name = "craftisle-git"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-27"
+compatibility_flags = ["nodejs_compat"]
