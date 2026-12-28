@@ -8,6 +8,8 @@ import { CATEGORIES, CATEGORY_LIST, toolMeta, type ToolMeta } from "@/lib/tools"
 import { getFeatured } from "@/lib/tool-featured";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { constructMetadata } from "@/lib/utils";
+import { LANDING_PAGES } from "@/lib/seo/landing-pages";
+import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb-schema";
 import { INPUT_TYPES, getInputTypes } from "@/lib/tool-input-types";
 import { HeldFileBanner } from "@/components/tools/HeldFileBanner";
 
@@ -90,9 +92,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { key } = await params;
   const label = CATEGORIES[key as keyof typeof CATEGORIES];
   if (!label) return {};
+  // 2026-12-28：/l/<key>-tools 已 301 到本页（见 CATEGORY_MERGED_SLUGS），
+  // 那批页面原有的 140–160 字 description 比这里的通用句式更具体，直接用。
+  const merged = LANDING_PAGES[`${key}-tools`];
+  const description = merged?.description
+    ? merged.description.slice(0, 157)
+    : `Browse free ${label.toLowerCase()} that run in your browser. No signup, no upload.`;
   return constructMetadata({
     title: `${label} — Free Online Tools`,
-    description: `Browse free ${label.toLowerCase()} that run in your browser. No signup, no upload.`,
+    description,
     path: `/categories/${key}`,
   });
 }
@@ -114,6 +122,8 @@ export default async function CategoryPage({ params }: PageProps) {
     const c = toolMeta[id].category;
     return c === label || c === key;
   });
+  // 同义落地页的正文（2026-12-28 并入）。这些页已 301 到本页，正文不并进来就白写了。
+  const landing = LANDING_PAGES[`${key}-tools`];
   const isValid = (slug: string) => ids.includes(slug);
   const featured = getFeatured(label, isValid);
   const popular = [...ids]
@@ -132,8 +142,29 @@ export default async function CategoryPage({ params }: PageProps) {
   // INPUT_TYPES 只用来固定键顺序，避免序列化顺序影响 hydration。
   const counts = Object.fromEntries(INPUT_TYPES.map((kind) => [kind, kindCounts[kind] ?? 0]));
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
+    { name: label, path: `/categories/${key}` },
+  ]);
+  const faqLd = landing && landing.faq.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: landing.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {faqLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      )}
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -153,6 +184,25 @@ export default async function CategoryPage({ params }: PageProps) {
             <p key={i}>{para}</p>
           ))}
         </div>
+      )}
+
+      {landing && (
+        <section className="mt-10">
+          <h2 className="text-2xl font-bold">About these {label.toLowerCase()} tools</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{landing.intro[0]}</p>
+          <div className="mt-8 space-y-6">
+            {landing.sections.map((section) => (
+              <div key={section.heading}>
+                <h3 className="text-lg font-semibold">{section.heading}</h3>
+                <div className="mt-2 space-y-2 text-[15px] leading-relaxed text-muted-foreground">
+                  {section.paragraphs.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       <HeldFileBanner counts={counts} />
@@ -233,6 +283,37 @@ export default async function CategoryPage({ params }: PageProps) {
           ))}
         </ul>
       </section>
+
+      {landing && landing.internalLinks.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold">Related tools and comparisons</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {landing.internalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="rounded-full border px-3 py-1.5 text-sm transition-colors hover:border-primary hover:text-primary"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {landing && landing.faq.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold">Frequently asked</h2>
+          <div className="mt-4 space-y-4">
+            {landing.faq.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-semibold">{f.q}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

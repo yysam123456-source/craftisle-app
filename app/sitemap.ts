@@ -11,6 +11,7 @@ import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { INPUT_TYPES } from "@/lib/tool-input-types";
 import { eligibleIds } from "@/lib/content-seo/eligibility";
+import { getPublishedSlugs } from "@/lib/selfhosted-catalog";
 import { CONTENT_ROUTES } from "@/lib/content-seo/config";
 import { listTranslationLangs } from "@/lib/content-seo/loaders";
 import { readFileSync, readdirSync, existsSync } from "fs";
@@ -88,6 +89,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 实测 sitemap.xml 里这 3 条 URL 各出现 2 次。故删除。
     { url: `${baseUrl}/about/craftisle-vs-craft-island`, priority: 0.7, changeFreq: "monthly" as const },
     { url: `${baseUrl}/directory`, priority: 0.7, changeFreq: "weekly" as const },
+    // 2026-12-28: self-hosted 目录（1 个索引 + 21 个厚分类页）。
+    // 只收「资源 ≥16 且有手写导语」的分类；更低门槛的子分类继续留在 /directory 总索引里，
+    // 不提交进 sitemap —— 薄页进 sitemap 只会制造「已抓取-尚未编入索引」。
+    { url: `${baseUrl}/directory/self-hosted`, priority: 0.7, changeFreq: "weekly" as const },
+    ...getPublishedSlugs().map((slug) => ({
+      url: `${baseUrl}/directory/self-hosted/${slug}`,
+      priority: 0.65,
+      changeFreq: "weekly" as const,
+    })),
     // 🔴 2026-12-22：/directory/best/* 此前完全不在 sitemap —— `audit:sitemap-coverage`
     // 长期挂 1 条红灯：4 个页面合计 165 次真实曝光（46/46/41/32 imp）却只能靠外链被动被发现。
     // 只收这 4 个「已有真实曝光」的基址，不做全量收：

@@ -54,7 +54,7 @@ function generateBreadcrumbJsonLd(resource: Resource, baseUrl: string) {
         "@type": "ListItem",
         "position": 3,
         "name": resource.categoryName || "Tools",
-        "item": `${baseUrl}${categoryHrefForName(resource.category || "")}`
+        "item": `${baseUrl}${resourceCategoryHref(resource.category || "")}`
       },
       {
         "@type": "ListItem",
@@ -97,9 +97,8 @@ import {
   findSimilarResources,
   generateUsageTips,
   hasContentPage,
-  categoryHrefForName,
-  categorySlugForName,
 } from "@/lib/fmhy-data";
+import { resourceCategoryHref } from "@/lib/selfhosted-catalog";
 import { Share2, Twitter, MessageSquare } from "lucide-react";
 
 // Helper: get contextual icon for advantage text
@@ -420,7 +419,7 @@ export default async function ResourceDetailPage({
         "@type": "ListItem",
         position: 3,
         name: resource.categoryName || "Category",
-        item: `${baseUrl}${categoryHrefForName(resource.category)}`,
+        item: `${baseUrl}${resourceCategoryHref(resource.category)}`,
       },
       {
         "@type": "ListItem",
@@ -474,7 +473,7 @@ export default async function ResourceDetailPage({
               </Link>
               <span>/</span>
               <Link
-                href={categoryHrefForName(resource.category)}
+                href={resourceCategoryHref(resource.category)}
                 className="hover:text-foreground transition-colors"
               >
                 {resource.categoryIcon} {resource.categoryName}
@@ -493,7 +492,7 @@ export default async function ResourceDetailPage({
             <div className="max-w-4xl mx-auto">
               {/* Back link */}
               <Link
-                href={categoryHrefForName(resource.category)}
+                href={resourceCategoryHref(resource.category)}
                 className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -1065,7 +1064,7 @@ export default async function ResourceDetailPage({
                     See Alternatives
                   </Button>
                 </Link>
-                <Link href={categoryHrefForName(resource.category)}>
+                <Link href={resourceCategoryHref(resource.category)}>
                   <Button variant="outline" size="lg" className="gap-2">
                     <BookOpen className="h-4 w-4" />
                     More {resource.categoryName} Tools
@@ -1121,7 +1120,7 @@ export default async function ResourceDetailPage({
                   </GlassCardHeader>
                   <GlassCardContent>
                     <Link
-                      href={categoryHrefForName(resource.category)}
+                      href={resourceCategoryHref(resource.category)}
                       className="font-medium hover:text-primary transition-colors"
                     >
                       {resource.categoryIcon} {resource.categoryName}
@@ -1260,7 +1259,7 @@ export default async function ResourceDetailPage({
                   ))}
                 </div>
                 <div className="mt-8 text-center">
-                  <Link href={categoryHrefForName(resource.category)}>
+                  <Link href={resourceCategoryHref(resource.category)}>
                     <Button variant="outline">
                       View All {resource.categoryName} Tools →
                     </Button>
