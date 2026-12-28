@@ -1,15 +1,10 @@
 name: Deploy to Netlify
 
+# 2026-12-28：站点生产已迁 Cloudflare Pages（生产分支 feat/cf-pages-static），
+# 本工作流原先在每次 main push 自动构建 Netlify 产物，长期失败并挤占免费额度，
+# 同时把监控台「定时任务失败」长期点亮成红。现改为仅手动触发：
+# 需要备用产物时，在 Actions 页面手动 Run workflow 即可，自动化链路不再占用额度。
 on:
-  push:
-    branches: [main]
-    # 2026-12-24 新增：免费层按 credits 计费，一次生产构建 15 credits（约 20 次/月）。
-    # 仅改 workflow 或参考文档不影响构建产物，跳过可省下一次构建额度。
-    # 注意：data/ 与 content/ **绝不能**忽略——它们直接驱动生成的静态页。
-    paths-ignore:
-      - '.github/**'
-      - 'docs/**'
-      - '**.md'
   workflow_dispatch:
 
 concurrency:
