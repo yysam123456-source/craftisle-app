@@ -192,7 +192,8 @@
     "verdict": "k3s offers the best balance of simplicity and Kubernetes compliance. For local development, k3d and minikube are excellent choices.",
     "faqs": [
       { "question": "Is k3s production-ready?", "answer": "Yes, k3s is a CNCF-certified Kubernetes distribution used in production by thousands of companies, including large enterprises." },
-      { "question": "Can I migrate from EKS/AKS to self-hosted k3s?", "answer": "Yes, k3s runs standard Kubernetes manifests. Most workloads migrate without changes. You'll need to manage backups and updates yourself." }
+      { "question": "Can I migrate from EKS/AKS to self-hosted k3s?", "answer": "Yes, k3s runs standard Kubernetes manifests. Most workloads migrate without changes. You'll need to manage backups and updates yourself." },
+      { "question": "What is the cheapest way to host Kubernetes without managed control plane fees?", "answer": "For small teams, running a CNCF-certified lightweight distribution such as k3s on a single low-cost VPS avoids the $70-150/month control plane fee charged by EKS, AKS, and GKE. You still pay for the VM, storage, and bandwidth, and you take on control plane upgrades, etcd backups, and high availability yourself. For local development or CI, k3d or kind run clusters inside Docker at no extra infrastructure cost." }
     ],
     "tagline": "Managed Kubernetes with expensive control plane fees",
     "paidToolUrl": "https://kubernetes.io/docs/setup/production-environment/turnkey-solutions/",
