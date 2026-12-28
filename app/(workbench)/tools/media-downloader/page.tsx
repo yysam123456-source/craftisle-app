@@ -1,6 +1,7 @@
 import { clipTitleSubject } from "@/lib/seo/title";
 import { getOverrideAsync } from "@/lib/seo/page-meta-db";
 import type { Metadata } from "next";
+import { clampMetaDescription } from "@/lib/utils";
 import MediaDownloaderClient from "./client";
 import ToolDetailSections from "@/components/tools/ToolDetailSections";
 import { ToolBreadcrumb } from "@/components/tools/ToolBreadcrumb";
@@ -35,9 +36,11 @@ export async function generateMetadata(): Promise<Metadata> {
   // 优先级：DB 覆盖层 > toolMeta
   const title =
     clipTitleSubject(ov?.title ?? String(meta?.seoTitle || meta?.title || "Media Downloader"));
-  const description =
+  // 2026-12-28：本页返回静态 Metadata 对象（不经 constructMetadata），显式收口
+  const description = clampMetaDescription(
     ov?.description ??
-    String(meta?.seoDesc || meta?.desc || "Download videos from popular platforms free.");
+      String(meta?.seoDesc || meta?.desc || "Download videos from popular platforms free."),
+  );
   return {
     title,
     description,
