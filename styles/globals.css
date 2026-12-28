@@ -94,7 +94,10 @@
     --chart-5: 210 40% 76%;             /* 浅蓝 */
   }
   .theme {
-    --animate-bg-position: bg-position 3s infinite alternate;
+    /* 2026-12-28：原为 `3s infinite alternate`。h1 内嵌该动画导致 Chrome 把首屏
+       最大文本块视为「持续变化」而推迟 LCP（实测首页移动端 LCP 9.4s、FCP 1.2s）。
+       改为有限次、结束后停在最终态：视觉仍是「渐变入场流动」，但不再无限重绘。 */
+    --animate-bg-position: bg-position 3s ease-in-out 3 alternate forwards;
   }
 }
 

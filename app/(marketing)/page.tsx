@@ -248,19 +248,35 @@ export default function IndexPage() {
           <div className="absolute right-[15%] top-[25%] h-96 w-96 rounded-full bg-violet-200/20 blur-3xl animate-pulse [animation-delay:2s]" />
           <div className="absolute bottom-[10%] left-[20%] h-64 w-64 rounded-full bg-cyan-200/20 blur-3xl animate-pulse [animation-delay:4s]" />
           <div className="absolute right-[30%] bottom-[20%] h-48 w-48 rounded-full bg-pink-200/15 blur-3xl animate-pulse [animation-delay:3s]" />
-          {/* 散落小点 */}
-          {[...Array(12)].map((_, i) => (
+          {/* 散落小点 —— 2026-12-28：改用固定序列。
+              原来在这里直接调 Math.random()，服务端与客户端各算一次，
+              hydration 时 DOM 属性不一致，React 会重渲染这块子树，
+              白白推迟首屏最大元素的 LCP 记录。 */}
+          {[
+            { x: 12, y: 18, s: 5, d: 4.2, delay: 0.4 },
+            { x: 28, y: 64, s: 4, d: 5.1, delay: 1.2 },
+            { x: 41, y: 32, s: 6, d: 3.6, delay: 2.4 },
+            { x: 55, y: 78, s: 3, d: 5.8, delay: 0.9 },
+            { x: 63, y: 21, s: 5, d: 4.6, delay: 3.1 },
+            { x: 71, y: 55, s: 4, d: 6.3, delay: 1.7 },
+            { x: 82, y: 33, s: 6, d: 3.9, delay: 2.8 },
+            { x: 88, y: 71, s: 3, d: 5.4, delay: 0.2 },
+            { x: 19, y: 82, s: 4, d: 4.9, delay: 3.6 },
+            { x: 47, y: 12, s: 3, d: 6.1, delay: 1.4 },
+            { x: 34, y: 91, s: 5, d: 3.4, delay: 2.1 },
+            { x: 76, y: 88, s: 4, d: 5.7, delay: 4.3 },
+          ].map((dot, i) => (
             <div
               key={i}
               className="absolute rounded-full opacity-40"
               style={{
-                width: `${Math.random() * 6 + 3}px`,
-                height: `${Math.random() * 6 + 3}px`,
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                width: `${dot.s}px`,
+                height: `${dot.s}px`,
+                left: `${dot.x}%`,
+                top: `${dot.y}%`,
                 background: ["#93c5fd", "#c4b5fd", "#67e8f9", "#f9a8d4", "#a78bfa"][i % 5],
-                animation: `float ${3 + Math.random() * 4}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 5}s`,
+                animation: `float ${dot.d}s ease-in-out infinite`,
+                animationDelay: `${dot.delay}s`,
               }}
             />
           ))}

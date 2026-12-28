@@ -1,4 +1,5 @@
 import { clipTitleSubject } from "@/lib/seo/title";
+import { clampMetaDescription } from "@/lib/utils";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { ToolIcon } from "@/components/tools/ToolIcon";
@@ -156,11 +157,14 @@ export async function generateMetadata({
   const title = `${resource.name} Review — Free ${resource.categoryName || "Online"} Tool`;
     const cleanDesc = cleanDescription(resource.description);
   const generatedContent = loadGeneratedContent(id);
-  const description = generatedContent?.introduction
-    ? generatedContent.introduction.slice(0, 155) + "..."
-    : resource.description?.length > 155
-      ? resource.description.slice(0, 152) + "..."
-      : resource.description || `${resource.name} is a free ${resource.categoryName || "online"} resource listed in the Craftisle directory.`;
+  // 2026-12-28：原来用 slice(0,155)+"..." 硬切，会切断单词、且 21 个页面仍超 170 字符。
+  // 统一走 clampMetaDescription（句号优先、词边界退让），控制到 158 字符内。
+  const description = clampMetaDescription(
+    generatedContent?.introduction
+      ? generatedContent.introduction
+      : resource.description ||
+          `${resource.name} is a free ${resource.categoryName || "online"} resource listed in the Craftisle directory.`,
+  );
 
   const canonicalUrl = `${baseUrl}/directory/resource/${resource.id}`;
 
