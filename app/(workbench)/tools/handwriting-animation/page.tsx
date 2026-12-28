@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import HandwritingAnimationTool from "@/components/tools/handwriting-animation";
 import { buildToolJsonLd, getToolCategorySlug, toolUrl } from "@/lib/tool-seo";
 import { getOverrideAsync } from "@/lib/seo/page-meta-db";
+import { clampMetaDescription } from "@/lib/utils";
 import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 // Static page — /tools/handwriting-animation (exact match)
@@ -33,7 +34,11 @@ export async function generateMetadata(): Promise<Metadata> {
   // 静态段优先于动态段，不读覆盖层 ⇒ 调优对本站 11 个静态页全部无效。
   const ov = await getOverrideAsync(`/tools/handwriting-animation`);
   const title = ov?.title ?? String(meta.seoTitle || `${meta.title}`);
-  const description = ov?.description ?? String(meta.seoDesc || meta.desc || "Free online tool");
+  // 2026-12-28：本页走静态 Metadata 对象（不经 constructMetadata），seoDesc 实测 160 字符
+  // 超 158 展示上限，这里显式收口，与动态段 /tools/[tool] 保持一致。
+  const description = clampMetaDescription(
+    ov?.description ?? String(meta.seoDesc || meta.desc || "Free online tool"),
+  );
 
   return {
     title,

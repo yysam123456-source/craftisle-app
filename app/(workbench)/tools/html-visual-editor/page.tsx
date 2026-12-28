@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import HtmlVisualEditorTool from "@/components/tools/HtmlVisualEditorTool";
 import { buildToolJsonLd, getToolCategorySlug, toolUrl } from "@/lib/tool-seo";
 import { getOverrideAsync } from "@/lib/seo/page-meta-db";
+import { clampMetaDescription } from "@/lib/utils";
 import { ToolHowToGuide } from "@/components/tools/ToolHowToGuide";
 
 
@@ -27,7 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
   // 静态段优先于动态段，不读覆盖层 ⇒ 调优对本站 11 个静态页全部无效。
   const ov = await getOverrideAsync(`/tools/html-visual-editor`);
   const title = ov?.title ?? String(meta.seoTitle || `${meta.title}`);
-  const description = ov?.description ?? String(meta.seoDesc || meta.desc || "Free online tool");
+  // 2026-12-28：本页走静态 Metadata 对象（不经 constructMetadata），seoDesc 可能超 158
+  const description = clampMetaDescription(
+    ov?.description ?? String(meta.seoDesc || meta.desc || "Free online tool"),
+  );
 
   return {
     title,

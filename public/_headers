@@ -12,41 +12,72 @@
   Cache-Control: public, max-age=2592000
 
 # ── 2026-12-28：公开 HTML 页加边缘缓存（s-maxage） ────────────────
-# 背景：实测 2,467 页全部 cache-control: public, max-age=0, must-revalidate，
-#       无 s-maxage ⇒ Cloudflare 边缘不缓存，HIT 仅 7 次、MISS 962、EXPIRED 624。
-#       静态导出产物在两次部署之间不会变，边缘缓存一小时、stale 一天是安全的；
-#       新版本部署后 Cloudflare 会自动失效缓存。
-#
+# 背景：迁移前实测 2,467 页全部 cache-control: public, max-age=0, must-revalidate，
+#       无 s-maxage ⇒ Cloudflare 边缘不缓存。
+# 2026-12-28 二次修正：CF 的 /path/* 通配不覆盖 /path 本身，故目录根页必须
+#       单独列一条精确路径，否则 /、/directory、/presets 这类根页拿不到 s-maxage。
 # 排除项（不加缓存）：/api/*、/favorites、/private/*、/dashboard/*、/admin/*、
 #   /login、/register、/tools/settings —— 这些带登录态或每次要新数据。
-/  Cache-Control: public, max-age=0, s-maxage=1800, stale-while-revalidate=86400
+
+/
+  Cache-Control: public, max-age=0, s-maxage=1800, stale-while-revalidate=86400
+/tools
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /tools/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/directory
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /directory/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/categories
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /categories/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/category
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /category/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/blog
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /blog/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/compare
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /compare/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/alternatives
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /alternatives/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/best
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /best/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/guides
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /guides/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/resources
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /resources/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/templates
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /templates/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/presets
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /presets/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/about
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /about/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/l
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /l/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/c
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
 /c/*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400

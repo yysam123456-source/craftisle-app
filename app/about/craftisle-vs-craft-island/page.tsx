@@ -30,8 +30,44 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function CraftisleVsCraftIslandPage() {
   const toolEntries = Object.entries(toolMeta).slice(0, 12);
 
+  // 2026-12-28：补 FAQPage，与下方可见的 3 条 FAQ 一一对应（此前该页 0 个 ld+json）
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Is craftisle.com a game website?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. Craftisle.com is a free online tools platform. We do not host or publish any games.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is Craftisle the same as Craft Island?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. Craft Island is a browser survival game hosted on third-party gaming sites. Craftisle is craftisle.com — a tools website. The names are similar, but the projects are unrelated.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Are your tools really free?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes — free to use, no signup, no paywall. All processing is client-side for privacy.",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <main className="flex-1">
         <div className="container mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
           {/* Page header */}

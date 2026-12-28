@@ -16,8 +16,9 @@ const BASE_URL = "https://craftisle.com";
  */
 export const metadata: Metadata = {
   title: "Free & Open Source Alternatives to Paid Software",
+  // 2026-12-28：原 216 字符，超出 158 的展示上限会被截断。收口为一句完整语义。
   description:
-    "Browse free and open-source alternatives to 148 paid tools — Photoshop, Figma, Notion, Slack, Airtable and more. Each page compares every alternative side by side on license, GitHub stars, self-hosting and free tier.",
+    "Free and open-source alternatives to 148 paid tools, compared side by side on licence, GitHub stars, self-hosting and free tier.",
   alternates: { canonical: "/directory/alternatives" },
   openGraph: {
     title: "Free & Open Source Alternatives to Paid Software",

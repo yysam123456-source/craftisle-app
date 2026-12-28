@@ -22,8 +22,32 @@ const CATEGORY_DESC: Record<string, string> = {
 export default function PresetsPage() {
   const categories = [...new Set(PRESETS.map((p) => p.category))];
 
+  // 2026-12-28：补 CollectionPage + ItemList，与可见列表一一对应（此前该页 0 个 ld+json）
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Ready-made tool presets",
+    description:
+      "Curated presets for image resize, compression, passport photos and favicons, each opening the tool with settings pre-filled.",
+    url: "https://craftisle.com/presets",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: PRESETS.length,
+      itemListElement: PRESETS.slice(0, 50).map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.title,
+        url: `https://craftisle.com${presetUrl(p)}`,
+      })),
+    },
+  };
+
   return (
     <main className="container mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
