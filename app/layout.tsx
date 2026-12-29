@@ -101,7 +101,16 @@ export default function RootLayout({ children }: RootLayoutProps) {
         )}
         {/* Monetag site verification */}
         <meta name="monetag" content="95c89403a193eef38bbc05e97d7c067c" />
-        {/* Google AdSense script is loaded dynamically by AdSenseLoader component */}
+        {/* Google AdSense：站点验证 meta + 广告脚本静态注入。
+            AdSense 审核要求 adbygoogle.js 出现在每个页面 head 中，且爬虫必须能读到；
+            动态注入（AdSenseLoader）在审核期不够稳，这里改成静态输出。
+            publisher ID 见 public/ads.txt（pub-7190208279679974）。 */}
+        <meta name="google-adsense-account" content="ca-pub-7190208279679974" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7190208279679974"
+          crossOrigin="anonymous"
+        />
       </head>
       <body
         className={cn(

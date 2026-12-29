@@ -1,10 +1,8 @@
 # ads.txt for craftisle.com
-# ---------------------------------------------------------------------------
-# This file authorizes digital sellers of this site's ad inventory (IAB spec).
+# IAB authorized digital sellers list.
 #
-# ACTION REQUIRED AFTER GOOGLE ADSENSE APPROVAL:
-#   1. Find your publisher ID in AdSense (Account > Settings, format: pub-XXXXXXXXXXXXXXXX).
-#   2. Uncomment the line below and replace pub-0000000000000000 with your real ID.
-#   3. Redeploy. Google will detect the authorized seller within ~24h.
-#
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Google AdSense publisher ID: pub-7190208279679974
+# AdSense 站点验证（2026-12-29 注册）依赖此文件，请勿删除。
+# f08c47fec0942fa0 是 Google 的 TAG-ID（IAB Tech Lab 认证），固定值。
+
+google.com, pub-7190208279679974, DIRECT, f08c47fec0942fa0

@@ -13,7 +13,7 @@ export const MONETAG_ZONE_ID = '11117037';
 export const MONETAG_SCRIPT_URL = '/monetag-vignette.js';
 
 // AdSense config (inline ads)
-export const ADSENSE_CLIENT_ID = 'ca-pub-XXXXXXXXXX'; // placeholder, controlled by remote config
+export const ADSENSE_CLIENT_ID = 'ca-pub-7190208279679974'; // AdSense publisher ID, 2026-12-29 注册
 
 // Set to true to fetch ad config from central URL
 export const USE_REMOTE_CONFIG = true;
@@ -79,7 +79,7 @@ export async function isMonetagEnabled(): Promise<boolean> {
  * Check if AdSense ads are enabled (inline ads)
  */
 export async function isAdsenseEnabled(): Promise<boolean> {
-  if (typeof window === 'undefined') return ADS_ENABLED;
+  if (typeof window === 'undefined') return false; // 审核期默认不渲染：remote config 取不到时按关闭处理
 
   const override = localStorage.getItem('ads_override');
   if (override === 'true') return true;
@@ -113,7 +113,7 @@ export async function isAdsenseEnabled(): Promise<boolean> {
     }
   }
 
-  return ADS_ENABLED;
+  return false; // 审核期默认不渲染：remote config 取不到时按关闭处理
 }
 
 /**
@@ -129,9 +129,9 @@ export function isMonetagEnabledSync(): boolean {
 }
 
 export function isAdsenseEnabledSync(): boolean {
-  if (typeof window === 'undefined') return ADS_ENABLED;
+  if (typeof window === 'undefined') return false; // 审核期默认不渲染：remote config 取不到时按关闭处理
   const override = localStorage.getItem('ads_override');
   if (override === 'true') return true;
   if (override === 'false') return false;
-  return ADS_ENABLED;
+  return false; // 审核期默认不渲染：remote config 取不到时按关闭处理
 }

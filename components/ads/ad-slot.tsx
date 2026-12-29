@@ -63,7 +63,7 @@ export default function AdSlot({
       ref={insRef}
       className="adsbygoogle"
       style={{ display: "block" }}
-      data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"
+      data-ad-client="ca-pub-7190208279679974"
       data-ad-slot={slot}
       data-ad-format={format}
       data-full-width-responsive={fullWidth ? "true" : "false"}
