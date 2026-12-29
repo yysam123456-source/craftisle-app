@@ -252,3 +252,14 @@
 
 /* scroll-margin 给锚点跳转用 */
 .scroll-mt { scroll-margin-top: 80px; }
+/* 2026-12-29：首页 H1 渐变流动文字的动画基准。
+   放全局（不在 @layer 内）以免被 v3 的 content 扫描漏掉；
+   与 components/animata/text/animated-gradient-text.tsx 的内联样式配套。 */
+@keyframes craftisle-bg-slide {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
