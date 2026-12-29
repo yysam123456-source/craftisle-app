@@ -6,7 +6,7 @@
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 350,
+      "count": 351,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3662,6 +3662,17 @@
           "url": "https://www.producthunt.com/r/VBQVGKCTMHSFBN?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "description": "Bring AI to every text field for context aware output",
           "dateAdded": "2026-12-21",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1351325",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Shop Honestly",
+          "url": "https://www.producthunt.com/r/D2SAZPHU7GOBYJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "Honest reviews from social media, right where you shop",
+          "dateAdded": "2026-12-29",
           "source": "producthunt"
         }
       ]

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T21:39:50.475Z",
-  "count": 1214,
+  "updatedAt": "2026-12-29T01:20:49.449Z",
+  "count": 1209,
   "resources": [
     {
       "name": "ANALOG",
@@ -60,12 +60,6 @@
       "name": "HitKeep",
       "url": "https://hitkeep.com/",
       "description": "Privacy-first web analytics with goals, funnels, ecommerce tracking, and team management in a single binary with embedded DuckDB (alternative to Google Analytics, Plausible, Umami). ([Source Code](https://github.com/HitKeep/hitkeep)) `MIT` `Go/Docker`",
-      "category": "Analytics"
-    },
-    {
-      "name": "Litlyx",
-      "url": "https://litlyx.com",
-      "description": "All-in-one Analytics Solution. Setup in 30 seconds. Display all your data on an AI-powered dashboard. Fully self-hostable and GDPR compliant. ([Source Code](https://github.com/Litlyx/litlyx)) `Apache-2.0` `Docker`",
       "category": "Analytics"
     },
     {
@@ -297,12 +291,6 @@
       "name": "gocron",
       "url": "https://github.com/flohoss/gocron",
       "description": "Task scheduler that allows users to specify recurring jobs via a simple YAML configuration file. `MIT` `Docker`",
-      "category": "Automation"
-    },
-    {
-      "name": "HandBrake Web",
-      "url": "https://github.com/TheNickOfTime/handbrake-web",
-      "description": "Use one or more instances of HandBrake video transcoder on a headless device via a web interface. `AGPL-3.0` `Docker`",
       "category": "Automation"
     },
     {
@@ -4223,12 +4211,6 @@
       "category": "Media Streaming - Multimedia Streaming"
     },
     {
-      "name": "cmyflix",
-      "url": "https://github.com/farfalleflickan/cmyflix",
-      "description": "Minimalist Plex/Jellyfin alternative to stream video. `AGPL-3.0` `C/deb`",
-      "category": "Media Streaming - Multimedia Streaming"
-    },
-    {
       "name": "Gerbera",
       "url": "https://gerbera.io/",
       "description": "UPnP Media Server, which allows you to stream your digital media throughout your home network and listen to/watch it on a variety of UPnP compatible devices. ([Source Code](https://github.com/gerbera/gerbera)) `GPL-2.0` `Docker/deb/C++`",
@@ -5788,12 +5770,6 @@
       "category": "Proxy"
     },
     {
-      "name": "socks5-proxy-server",
-      "url": "https://github.com/nskondratev/socks5-proxy-server",
-      "description": "SOCKS5 proxy server with built-in authentication and Telegram-bot for user management and user statistics on data spent (handy when you pay per GB of data). It is dockerised and simple to install. `Apache-2.0` `Docker`",
-      "category": "Proxy"
-    },
-    {
       "name": "Squid",
       "url": "http://www.squid-cache.org/",
       "description": "Caching proxy for the Web supporting HTTP, HTTPS, FTP, and more. It reduces bandwidth and improves response times by caching and reusing frequently-requested web pages. ([Source Code](https://code.launchpad.net/squid)) `GPL-2.0` `C/deb`",
@@ -5892,7 +5868,7 @@
     {
       "name": "MeshCentral",
       "url": "https://meshcentral.com/",
-      "description": "Run your own web server to remotely manage and control computers on a local network or anywhere on the internet. ([Source Code](https://github.com/Ylianst/MeshCentral)) `Apache-2.0` `Nodejs`",
+      "description": "Run your own web server to remotely manage and control computers on a local network or anywhere on the internet. ([Source Code](https://github.com/MeshCentral-org/MeshCentral)) `Apache-2.0` `Nodejs`",
       "category": "Remote Access"
     },
     {
@@ -5966,12 +5942,6 @@
       "url": "https://www.tryton.org/",
       "description": "Business solution. ([Demo](https://www.tryton.org/demo), [Source Code](https://foss.heptapod.net/tryton/tryton)) `GPL-3.0` `Python`",
       "category": "Resource Planning"
-    },
-    {
-      "name": "Aleph",
-      "url": "https://aleph.occrp.org/",
-      "description": "Tool for indexing large amounts of both documents (PDF, Word, HTML) and structured (CSV, XLS, SQL) data for easy browsing and search. It is built with investigative reporting as a primary use case. ([Demo](https://aleph.occrp.org/), [Source Code](https://github.com/alephdata/aleph)) `MIT` `Docker/K8S`",
-      "category": "Search Engines"
     },
     {
       "name": "Amgix",
