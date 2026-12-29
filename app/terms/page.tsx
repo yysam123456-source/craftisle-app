@@ -13,8 +13,22 @@ export const metadata = constructMetadata({
 });
 
 export default function TermsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: 'Terms of Service',
+    description: 'Craftisle Terms of Service — the rules and guidelines for using our website and services.',
+    url: 'https://craftisle.com/terms',
+    isPartOf: { "@type": "WebSite", name: "Craftisle", url: "https://craftisle.com" },
+    inLanguage: "en",
+  };
+
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <main className="flex-1">
         <div className="container mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mb-8">

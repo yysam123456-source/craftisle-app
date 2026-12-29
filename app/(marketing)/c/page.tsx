@@ -18,8 +18,36 @@ export function generateMetadata(): Metadata {
 }
 
 export default function ConvertHubPage() {
+  // 2026-12-29：格式对转枢纽此前无结构化数据
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Free File Converters — Convert Images, PDF & More Online",
+      description:
+        "Browse Craftisle's free, private file converters: PNG to JPG, HEIC to JPG, PDF to JPG, SVG to PNG and more — all in your browser, no upload.",
+      url: "https://craftisle.com/c",
+      isPartOf: { "@type": "WebSite", name: "Craftisle", url: "https://craftisle.com" },
+      inLanguage: "en",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: CONVERT_PAIRS.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.phrase + " Converter",
+        url: `https://craftisle.com/c/${p.slug}`,
+      })),
+    },
+  ];
+
   return (
     <section className="border-t border-border/40 bg-slate-50/50 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-14">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-500/15 bg-blue-500/5 px-4 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400">

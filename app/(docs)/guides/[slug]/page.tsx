@@ -67,8 +67,27 @@ export default async function GuidePage({
 
   const toc = await getTableOfContents(guide.body.raw);
 
+  // 2026-12-29：指南详情页此前 0 个 ld+json，补 Article（headline 与 H1 同源）
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.date,
+    url: `https://craftisle.com/guides/${resolved.slug}`,
+    author: { "@type": "Organization", name: "Craftisle", url: "https://craftisle.com" },
+    publisher: { "@type": "Organization", name: "Craftisle", url: "https://craftisle.com" },
+    isPartOf: { "@type": "WebSite", name: "Craftisle", url: "https://craftisle.com" },
+    inLanguage: "en",
+  };
+
+
   return (
     <MaxWidthWrapper>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="relative py-6 lg:grid lg:grid-cols-[1fr_300px] lg:gap-10 lg:py-10 xl:gap-20">
         <div>
           <DocsPageHeader heading={guide.title} text={guide.description} />

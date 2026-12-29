@@ -27,8 +27,45 @@ export default function LandingHubPage() {
     description: LANDING_PAGES[slug]?.description ?? "",
   }));
 
+  // 2026-12-29：枢纽页此前无任何结构化数据（Lighthouse/体检 jsonld_none）
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Free Online Tools & Software Topics — Craftisle Guides",
+      description:
+        "Browse Craftisle's topic guides: free online tools, open-source software alternatives, PDF tools, developer utilities and more.",
+      url: "https://craftisle.com/l",
+      isPartOf: { "@type": "WebSite", name: "Craftisle", url: "https://craftisle.com" },
+      inLanguage: "en",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: pages.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.title,
+        url: `https://craftisle.com/l/${p.slug}`,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://craftisle.com/" },
+        { "@type": "ListItem", position: 2, name: "Topics" },
+      ],
+    },
+  ];
+
   return (
     <section className="border-t border-border/40 bg-slate-50/50 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="pt-10">
           <Breadcrumbs

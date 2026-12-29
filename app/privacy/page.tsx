@@ -14,8 +14,22 @@ export const metadata = constructMetadata({
 });
 
 export default function PrivacyPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: 'Privacy Policy',
+    description: 'Craftisle Privacy Policy — how we collect, use, and protect your information. Most tools run entirely in your browser.',
+    url: 'https://craftisle.com/privacy',
+    isPartOf: { "@type": "WebSite", name: "Craftisle", url: "https://craftisle.com" },
+    inLanguage: "en",
+  };
+
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Shared nav is inherited from (marketing)/layout */}
 
       <main className="flex-1">
