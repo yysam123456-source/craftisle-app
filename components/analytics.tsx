@@ -55,9 +55,13 @@ export function Analytics() {
           />
         </>
       )}
+      {/* 2026-12-29：站内自建统计改为 lazyOnload。
+          原 afterInteractive 会在 hydration 完成立刻拉第三方脚本，与首屏交互抢主线程
+          （RUM INP p75 480ms 的可疑成因之一）；lazyOnload 等到浏览器空闲再拉，
+          埋点本身是异步上报，晚几百毫秒不影响统计口径。 */}
       <Script
         id="craftisle-first-party"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         src="https://mw.craftisle.com/t.js"
       />
       <VercelAnalytics />

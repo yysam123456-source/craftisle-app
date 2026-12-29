@@ -225,6 +225,23 @@
 .animate-fade-in     { animation: fade-in 0.5s ease-out both; }
 .animate-scale-in    { animation: scale-in 0.5s ease-out both; }
 
+/* 首屏专用入场：只位移、不透明过渡。
+   原因（2026-12-29）：fade-in-up 的 0% 是 opacity:0，配合 fill-mode both
+   会让元素在动画启动前完全不可见；Hero 的 h1 正是 LCP 元素，等于把
+   LCP 推迟到动画结束（移动端主线程忙时会到数秒）。rise 不做透明度，
+   首帧即可绘制，动画只负责"从下方滑入"的观感。 */
+@keyframes rise {
+  0%   { transform: translateY(24px); }
+  100% { transform: translateY(0); }
+}
+.animate-rise { animation: rise 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise, .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
+    animation: none !important;
+  }
+}
+
 /*  stagger 延迟（给子元素用） */
 .stagger-1 { animation-delay: 0.1s; }
 .stagger-2 { animation-delay: 0.2s; }

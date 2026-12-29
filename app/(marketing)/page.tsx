@@ -244,10 +244,10 @@ export default function IndexPage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/40 py-20 sm:py-28 lg:py-32">
         {/* 装饰性浮动圆点 */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute left-[10%] top-[15%] h-72 w-72 rounded-full bg-blue-200/20 blur-3xl animate-pulse" />
-          <div className="absolute right-[15%] top-[25%] h-96 w-96 rounded-full bg-violet-200/20 blur-3xl animate-pulse [animation-delay:2s]" />
-          <div className="absolute bottom-[10%] left-[20%] h-64 w-64 rounded-full bg-cyan-200/20 blur-3xl animate-pulse [animation-delay:4s]" />
-          <div className="absolute right-[30%] bottom-[20%] h-48 w-48 rounded-full bg-pink-200/15 blur-3xl animate-pulse [animation-delay:3s]" />
+          <div className="absolute left-[10%] top-[15%] h-72 w-72 rounded-full bg-blue-200/20 blur-3xl" />
+          <div className="absolute right-[15%] top-[25%] h-96 w-96 rounded-full bg-violet-200/20 blur-3xl" />
+          <div className="absolute bottom-[10%] left-[20%] h-64 w-64 rounded-full bg-cyan-200/20 blur-3xl" />
+          <div className="absolute right-[30%] bottom-[20%] h-48 w-48 rounded-full bg-pink-200/15 blur-3xl" />
           {/* 散落小点 —— 2026-12-28：改用固定序列。
               原来在这里直接调 Math.random()，服务端与客户端各算一次，
               hydration 时 DOM 属性不一致，React 会重渲染这块子树，
@@ -283,7 +283,7 @@ export default function IndexPage() {
         </div>
 
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl text-center animate-fade-in-up">
+          <div className="mx-auto max-w-4xl text-center animate-rise">
             {/* 标签 */}
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2 text-sm font-medium text-emerald-700">
               <Sparkles className="h-4 w-4" />
