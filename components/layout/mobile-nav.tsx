@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { usePathname, useSelectedLayoutSegment } from "next/navigation";
+import { usePathname, useRouter, useSelectedLayoutSegment } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useSession } from "next-auth/react";
 
@@ -19,20 +19,33 @@ export function NavMobile() {
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const selectedLayout = useSelectedLayoutSegment();
 
   /**
-   * 2026-12-29 二次修复「点菜单项没反应」：
-   * 上一版把 `onClick={() => setOpen(false)}` 直接挂在 Link 上。React 立即重渲染
-   * 把面板置为 display:none，浏览器在事件处理返回后要执行 <a> 的默认导航时，
-   * 目标元素已经从渲染树消失 —— Chrome/iOS Safari 会因此放弃这次导航，
-   * 表现就是“菜单收起了、页面没动”（实测 390×844 移动视口复现，桌面不受影响
-   * 是因为桌面导航项不在会被隐藏的容器里）。
-   * 现在：点击不立刻收起，等路由真的变了再关；同页重复点击用延迟关闭兜底。
+   * 移动菜单里的链接必须走 router.push，而不是交给 <a> 的默认导航。
+   *
+   * 2026-12-29 第三次修复（前两版都被线上实测推翻）：
+   * 只要点击时同步收起面板，面板 display:none，浏览器随后执行 <a> 默认导航时
+   * 目标元素已经不在渲染树里，Chrome/iOS Safari 会放弃这次导航 ——
+   * 实测 390×844：菜单收起了、URL 不动，正是用户报告的“点了没反应”。
+   * 现在：setOpen(false) 与 router.push 都由 JS 完成，导航不依赖元素可见性；
+   * 带修饰键（⌘/Ctrl/Shift）或中键点击时保留浏览器原生“新标签打开”。
    */
+
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  const closeAndNavigate = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      setOpen(false);
+      return; // 交给浏览器原生行为（新标签/新窗口）
+    }
+    event.preventDefault();
+    setOpen(false);
+    router.push(href);
+  };
   const documentation = selectedLayout === "docs";
 
   const configMap = {
@@ -97,7 +110,7 @@ export function NavMobile() {
             <li key={href} className="py-3">
               <Link
                 href={href}
-                onClick={() => window.setTimeout(() => setOpen(false), 0)}
+                onClick={closeAndNavigate(href)}
                 // 🔴 2026-12-17：该文件此前完全没有「当前项」指示，顺手补 a11y 缺口。
                 aria-current={href === `/${selectedLayout}` ? "page" : undefined}
                 className={cn(
@@ -116,7 +129,7 @@ export function NavMobile() {
                 <li className="py-3">
                   <Link
                     href="/admin"
-                    onClick={() => setOpen(false)}
+                    onClick={closeAndNavigate("/admin")}
                     className="flex w-full font-medium capitalize"
                   >
                     Admin
@@ -127,7 +140,7 @@ export function NavMobile() {
               <li className="py-3">
                 <Link
                   href="/dashboard"
-                  onClick={() => setOpen(false)}
+                  onClick={closeAndNavigate("/dashboard")}
                   className="flex w-full font-medium capitalize"
                 >
                   Dashboard
@@ -139,7 +152,7 @@ export function NavMobile() {
               <li className="py-3">
                 <Link
                   href="/login"
-                  onClick={() => setOpen(false)}
+                  onClick={closeAndNavigate("/login")}
                   className="flex w-full font-medium capitalize"
                 >
                   Login
@@ -149,7 +162,7 @@ export function NavMobile() {
               <li className="py-3">
                 <Link
                   href="/register"
-                  onClick={() => setOpen(false)}
+                  onClick={closeAndNavigate("/register")}
                   className="flex w-full font-medium capitalize"
                 >
                   Sign up
