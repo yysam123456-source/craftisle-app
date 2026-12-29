@@ -34,21 +34,19 @@ export function generateStaticParams() {
 export const revalidate = 86400;
 
 /**
- * 跨域 canonical —— 消除同品牌双子域的内容重复（cannibalization）。
- * craftisle.com 的 6 个 PDF 工具页与 pdfcraft 的规范工具页同义，
- * 指向 pdf.craftisle.com/tools/<slug> 以合并排名信号。
- * 注意：仅对「与 pdfcraft 一对一同义」的页做 canonical；
- * 其余 3 个品牌枢纽页（pdf-converter / pdf-editor-online / free-pdf-tools）
- * 无 pdfcraft 单页等价物，保留为导流入口，不作 canonical。
+ * canonical 策略（2026-12-29 反转，此前为跨域合并）
+ *
+ * 旧做法：6 个与 pdfcraft 一对一同义的 PDF 工具页，canonical 指到
+ *   https://pdf.craftisle.com/en/tools/<slug>/，把排名信号让给子站。
+ * 实测后果：这 6 条在 GSC 里被标「备用网页（有适当的规范标记）」，主站这几个
+ *   高意图词彻底不参与索引，而主站恰恰是全站内链枢纽（/l 页有 29 条互链 + 站内
+ *   上千条内链指向它），权重被系统性让渡。
+ * 现在：canonical 一律自指（constructMetadata 由 path 派生），主站这批页正常参与
+ *   索引；同内容的子站页面必须让位（子站侧加 noindex，不要 301 —— 子站是真实可用
+ *   的工具页，把用户跳到落地页反而伤体验）。
+ * 其余 23 个品牌枢纽页（pdf-converter / pdf-editor-online / free-pdf-tools 等）本就
+ *   无子站单页等价物，行为不变。
  */
-const PDFCRAFT_CANONICAL: Record<string, string> = {
-  "merge-pdf": "https://pdf.craftisle.com/en/tools/merge-pdf/",
-  "split-pdf": "https://pdf.craftisle.com/en/tools/split-pdf/",
-  "compress-pdf": "https://pdf.craftisle.com/en/tools/compress-pdf/",
-  "rotate-pdf": "https://pdf.craftisle.com/en/tools/rotate-pdf/",
-  "pdf-watermark": "https://pdf.craftisle.com/en/tools/add-watermark/",
-  "unlock-pdf": "https://pdf.craftisle.com/en/tools/decrypt-pdf/",
-};
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -58,7 +56,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: data.title,
       description: data.description,
       keywords: data.keywords,
-      canonical: PDFCRAFT_CANONICAL[slug],
       path: `/l/${slug}`,
     });
   }

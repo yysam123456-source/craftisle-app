@@ -309,12 +309,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  // ★ T1 主题权威落地页（craftisle 侧）
-  // 2026-12-21 GSC 修复：/l/* 的 canonical 指向 pdf.craftisle.com/tools/*（有意把
-  // 关键词权重合并到独立站），所以这些 URL 在 Google 眼里是「备用网页」——
-  // 事实也如此：审计实测 /l/merge-pdf 等 6 条 canonical 全部外指，GSC 报
-  // 「备用网页（有适当的规范标记）」54 条。既然自身不参与索引，就不该再进 sitemap。
-  const landingPages: Array<{ url: string; changeFrequency: "weekly"; priority: number }> = [];
+  // 2026-12-29：原先这里有一个恒为空的 landingPages 数组，注释说「/l/* 的 canonical
+  // 外指 pdfcraft，所以不进 sitemap」——但 /l/* 其实一直由上面的 seoLandingPages
+  // 收录，两处注释与代码互相矛盾（等于不停把「备用网页」提交给 Google）。
+  // canonical 已改为自指（见 app/(workbench)/l/[slug]/page.tsx），矛盾自然消失，
+  // 空数组一并删除，避免后人再被误导。
 
   // ★ 多语种资源详情页（**只收录磁盘上真实存在翻译文件的语言**）
   //
@@ -430,7 +429,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...otherPages,
     ...toolPages,
     ...standaloneToolPages,
-    ...landingPages,
     ...convertPairPages,
   ];
   const seen = new Set<string>();
