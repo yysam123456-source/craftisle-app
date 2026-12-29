@@ -26,6 +26,10 @@
  *   html-visual-editor DOES fetch its editor script at load, but that is code,
  *   not user data; its toolMeta states "no file is uploaded to a server", so it
  *   stays INCLUDED (a false exclusion would contradict its own page claim).
+ *   png-to-svg offers an optional external link to the third-party Unlimited SVG
+ *   demo (which uploads the image there), but its own built-in transform traces
+ *   locally with imagetracerjs; the UI discloses the third-party upload on that
+ *   link, so the "Runs locally" flag describes the built-in transform truthfully.
  */
 const NETWORK_TOOLS = new Set<string>([
   // FAQ explicitly says: "requires an internet connection to call the translation API"
