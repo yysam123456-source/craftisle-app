@@ -1,8 +1,6 @@
-# ads.txt for craftisle.com
-# IAB authorized digital sellers list.
-#
+# ads.txt - craftisle.com
 # Google AdSense publisher ID: pub-7190208279679974
-# AdSense 站点验证（2026-12-29 注册）依赖此文件，请勿删除。
-# f08c47fec0942fa0 是 Google 的 TAG-ID（IAB Tech Lab 认证），固定值。
+# Do not remove this file: required for AdSense verification and seller authorization.
+# f08c47fec0942fa0 is Google's IAB Tech Lab TAG-ID (fixed value).
 
 google.com, pub-7190208279679974, DIRECT, f08c47fec0942fa0
