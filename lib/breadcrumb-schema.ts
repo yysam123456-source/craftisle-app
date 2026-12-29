@@ -40,3 +40,25 @@ export function directoryCrumbs(): Crumb[] {
     { name: "Directory", path: "/directory" },
   ];
 }
+
+/**
+ * 把 schema 用的 Crumb[] 适配成可见面包屑组件的入参。
+ *
+ * 2026-12-29：此前"可见面包屑"和"BreadcrumbList"是两套手写数组，
+ * 改一处忘另一处就会出现"用户看到的层级"和"Google 拿到的层级"不一致
+ * （/api-finder 族 4 个页面全是这种情况，category 页甚至缺了 Home 级）。
+ * 现在页面只维护一份 Crumb[]，schema 与可见面包屑都从它派生：
+ *
+ *   const crumbs = [{ name: "Home", path: "/" }, ...];
+ *   buildBreadcrumbJsonLd(crumbs);                 // schema
+ *   <Breadcrumbs items={visibleCrumbs(crumbs)} />  // 可见
+ *
+ * 末级（当前页）不输出链接，与 schema 里末级 item 的处理保持一致。
+ */
+export function visibleCrumbs(crumbs: Crumb[]): { label: string; href?: string }[] {
+  return crumbs.map((c, i) => ({
+    label: c.name,
+    href: i === crumbs.length - 1 ? undefined : c.path,
+  }));
+}
+

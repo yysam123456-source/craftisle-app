@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
+import { buildBreadcrumbJsonLd, visibleCrumbs, type Crumb } from "@/lib/breadcrumb-schema";
 
 import { getAllCategories, getResourcesByCategory, type Resource } from "@/lib/fmhy-data";
 import { constructMetadata } from "@/lib/utils";
@@ -81,6 +83,16 @@ export default async function ApiCategoryPage({ params }: PageProps) {
     .sort((a, b) => b.count - a.count)
     .slice(0, 12);
 
+  // 面包屑单一事实源（2026-12-29 整改）：此前只写 API Finder > 分类 两级、
+  // 且没有 aria-label 与 BreadcrumbList。
+  const CRUMBS: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
+    { name: "API Finder", path: "/api-finder" },
+    { name: cat.name, path: `/api-finder/category/${slug}` },
+  ];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(CRUMBS);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -105,15 +117,13 @@ export default async function ApiCategoryPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <main className="container mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <nav className="mb-5 flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link href="/api-finder" className="hover:text-foreground">
-            API Finder
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <span>{cat.name}</span>
-        </nav>
+        <Breadcrumbs items={visibleCrumbs(CRUMBS)} />
 
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl mb-3">
           Free {cat.name} APIs

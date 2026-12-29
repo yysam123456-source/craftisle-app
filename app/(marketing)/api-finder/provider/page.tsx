@@ -10,12 +10,12 @@
  */
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ChevronRight } from "lucide-react";
 
 import { CONTENT_ROUTES, PROVIDER_DATA_FIELDS, PROVIDER_RULE } from "@/lib/content-seo/config";
 import { eligibleIds } from "@/lib/content-seo/eligibility";
 import { loadProviders } from "@/lib/content-seo/loaders";
-import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb-schema";
+import { buildBreadcrumbJsonLd, visibleCrumbs, type Crumb } from "@/lib/breadcrumb-schema";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata: Metadata = constructMetadata({
@@ -60,6 +60,13 @@ export default function ProviderHubPage() {
   const providers = loadProviders().data ?? [];
   const byId = new Map(providers.map((provider) => [provider.id, provider]));
 
+  const CRUMBS: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
+    { name: "API Finder", path: CONTENT_ROUTES.finder },
+    { name: "Provider deep dives", path: CONTENT_ROUTES.providerHub },
+  ];
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -86,24 +93,14 @@ export default function ProviderHubPage() {
         acceptedAnswer: { "@type": "Answer", text: item.a },
       })),
     },
-    buildBreadcrumbJsonLd([
-      { name: "Home", path: "/" },
-      { name: "API Finder", path: CONTENT_ROUTES.finder },
-      { name: "Provider deep dives", path: CONTENT_ROUTES.providerHub },
-    ]),
+    buildBreadcrumbJsonLd(CRUMBS),
   ];
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="mx-auto max-w-3xl space-y-8 px-4 py-10">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <Link href={CONTENT_ROUTES.finder} className="hover:text-foreground">API Finder</Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <span className="font-medium text-foreground">Provider deep dives</span>
-        </nav>
+        <Breadcrumbs items={visibleCrumbs(CRUMBS)} />
 
         <header className="space-y-3">
           <h1 className="text-2xl font-bold">Provider deep dives</h1>

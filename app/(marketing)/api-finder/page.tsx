@@ -21,7 +21,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolIcon } from "@/components/tools/ToolIcon";
-import { ChevronRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
+import { visibleCrumbs, type Crumb } from "@/lib/breadcrumb-schema";
 
 import { toolMeta } from "@/lib/tools";
 import { constructMetadata } from "@/lib/utils";
@@ -59,14 +60,20 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function ApiFinderPage() {
+  // 面包屑单一事实源：可见面包屑与 BreadcrumbList 都从 CRUMBS 生成，
+  // 结构永远是 Home / Tools / API Finder（与全站工具族同一链路，
+  // 见 components/nav/Breadcrumbs.tsx 的层级约定）。2026-12-29 整改
+  // —— 此前本页手写 nav（ChevronRight 分隔、只有 2 级），与统一组件不同源。
+  const CRUMBS: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
+    { name: "API Finder", path: PATH },
+  ];
+
   const jsonLd = buildAppJsonLd({
     url: standaloneToolUrl(TOOL_ID),
     meta,
-    // 2 级面包屑（Home → API Finder），与下方可见面包屑严格一致。
-    breadcrumb: [
-      { name: "Home", path: "/" },
-      { name: "API Finder", path: PATH },
-    ],
+    breadcrumb: CRUMBS,
   });
 
   return (
@@ -77,16 +84,7 @@ export default function ApiFinderPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-1 text-sm text-muted-foreground"
-      >
-        <Link href="/" className="hover:text-foreground">
-          Home
-        </Link>
-        <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        <span className="font-medium text-foreground">API Finder</span>
-      </nav>
+      <Breadcrumbs items={visibleCrumbs(CRUMBS)} />
 
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">

@@ -11,13 +11,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ChevronRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 import { CONTENT_ROUTES } from "@/lib/content-seo/config";
 import { eligibleIds } from "@/lib/content-seo/eligibility";
 import { loadEditorial, loadModels, loadProviders } from "@/lib/content-seo/loaders";
 import { formatContext } from "@/lib/free-ai-apis";
-import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb-schema";
+import { buildBreadcrumbJsonLd, visibleCrumbs } from "@/lib/breadcrumb-schema";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { constructMetadata } from "@/lib/utils";
 
 interface PageProps {
@@ -56,8 +57,10 @@ export default async function ProviderDetailPage({ params }: PageProps) {
   if (!provider || !editorial || editorial.status !== "published") notFound();
 
   const models = (loadModels().data ?? []).filter((model) => model.provider === id);
+  // 面包屑单一事实源：schema 与可见面包屑都从 crumbs 派生（2026-12-29 整改）。
   const crumbs = [
     { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
     { name: "API Finder", path: CONTENT_ROUTES.finder },
     { name: "Provider deep dives", path: CONTENT_ROUTES.providerHub },
     { name: provider.name, path: CONTENT_ROUTES.provider(id) },
@@ -99,15 +102,7 @@ export default async function ProviderDetailPage({ params }: PageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="mx-auto max-w-3xl space-y-10 px-4 py-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <Link href={CONTENT_ROUTES.finder} className="hover:text-foreground">API Finder</Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <Link href={CONTENT_ROUTES.providerHub} className="hover:text-foreground">Provider deep dives</Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <span className="font-medium text-foreground">{provider.name}</span>
-        </nav>
+        <Breadcrumbs items={visibleCrumbs(crumbs)} />
 
         <header className="space-y-3">
           <h1 className="text-2xl font-bold">{provider.name} — provider deep dive</h1>
