@@ -22,6 +22,16 @@
       "observedAt": "2026-12-29"
     },
     {
+      "id": "vendor_news:jina-ai:0333d7fdfaa1",
+      "type": "vendor_news",
+      "providerId": "jina-ai",
+      "providerName": "Jina AI (Embeddings / Reader API)",
+      "title": "Omni for Mac: On-Device Search Across Text, Images, Audio an…",
+      "url": "https://jina.ai/news/omni-for-mac-on-device-search-across-text-images-audio-and-video/",
+      "publishedAt": "2026-12-29",
+      "observedAt": "2026-12-29"
+    },
+    {
       "id": "vendor_news:fireworks-ai:725ffc56a3c2",
       "type": "vendor_news",
       "providerId": "fireworks-ai",
@@ -218,16 +228,6 @@
       "providerName": "Cohere",
       "title": "Improving AI productivity: How exceptions reveal opportuniti…",
       "url": "https://cohere.com/blog/ai-workflow-exceptions",
-      "publishedAt": "2026-12-16",
-      "observedAt": "2026-12-29"
-    },
-    {
-      "id": "vendor_news:fireworks-ai:4e79fbe57e9a",
-      "type": "vendor_news",
-      "providerId": "fireworks-ai",
-      "providerName": "Fireworks AI",
-      "title": "MiniMax M4 brings strong price-performance for professional…",
-      "url": "https://fireworks.ai/blog/minimax-m4-fireworks/",
       "publishedAt": "2026-12-16",
       "observedAt": "2026-12-29"
     },

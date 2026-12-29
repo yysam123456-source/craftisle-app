@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-29T01:20:46.855Z",
-  "totalResources": 19591,
+  "lastUpdated": "2026-12-29T22:55:28.273Z",
+  "totalResources": 19592,
   "blocks": [
     {
       "id": "weekly-hottest",
@@ -8,6 +8,19 @@
       "subtitle": "Top tools by GitHub stars (12/29/2026)",
       "type": "resource-list",
       "resources": [
+        {
+          "id": "ph-1351325",
+          "name": "Shop Honestly",
+          "description": "Honest reviews from social media, right where you shop",
+          "url": "https://www.producthunt.com/r/D2SAZPHU7GOBYJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial-Intelligence",
+          "githubStars": 0,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
         {
           "id": "ph-1367462",
           "name": "Inflow AI",
@@ -91,19 +104,6 @@
           "name": "hiCreator",
           "description": "Turn a product link into a signed influencer campaign",
           "url": "https://www.producthunt.com/r/FHFSWDXZV7XNBF?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
-          "category": "Artificial-Intelligence",
-          "categoryName": "Artificial-Intelligence",
-          "githubStars": 0,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "ph-1305582",
-          "name": "Kilo Desktop",
-          "description": "Run coding agents side by side in one window",
-          "url": "https://www.producthunt.com/r/CSKUZKRD7DA4VC?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "category": "Artificial-Intelligence",
           "categoryName": "Artificial-Intelligence",
           "githubStars": 0,

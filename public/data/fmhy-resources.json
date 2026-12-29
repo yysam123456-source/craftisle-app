@@ -9538,7 +9538,8 @@
           "url": "https://gitlab.com/sunilpaulmathew/ashell",
           "description": "or [aShellYou](https://ashellyou.github.io/) / [Telegram](https://t.me/aShellYou) / [GitHub](https://github.com/DP-Hridayan/aShellYou) - ADB Shells",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/DP-Hridayan/aShellYou"
+          "githubUrl": "https://github.com/DP-Hridayan/aShellYou",
+          "githubStars": 2897
         },
         {
           "id": "mobile-00883",
@@ -9549,7 +9550,8 @@
           "url": "https://github.com/F0x1d/LogFox",
           "description": "LogCat Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/F0x1d/LogFox"
+          "githubUrl": "https://github.com/F0x1d/LogFox",
+          "githubStars": 1430
         },
         {
           "id": "mobile-00884",
@@ -9570,7 +9572,8 @@
           "url": "https://github.com/YuKongA/ghostlock-app",
           "description": "or [⁠DirtyFrag](https://github.com/mitschud/DirtyFrag) - Temp Root",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/YuKongA/ghostlock-app"
+          "githubUrl": "https://github.com/YuKongA/ghostlock-app",
+          "githubStars": 3694
         },
         {
           "id": "mobile-00886",
@@ -9611,7 +9614,8 @@
           "url": "https://github.com/PerformanC/ReZygisk",
           "description": "or [⁠NeoZygisk](https://github.com/JingMatrix/NeoZygisk) - Zygote Injection Engines",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PerformanC/ReZygisk"
+          "githubUrl": "https://github.com/PerformanC/ReZygisk",
+          "githubStars": 4267
         },
         {
           "id": "mobile-00890",
@@ -9622,7 +9626,8 @@
           "url": "https://github.com/JingMatrix/Vector",
           "description": "Module-Based Customization Framework",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JingMatrix/Vector"
+          "githubUrl": "https://github.com/JingMatrix/Vector",
+          "githubStars": 13719
         },
         {
           "id": "mobile-00891",
@@ -9633,7 +9638,8 @@
           "url": "https://github.com/badabing2005/PixelFlasher",
           "description": "Pixel Phone Flashing GUI",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/badabing2005/PixelFlasher"
+          "githubUrl": "https://github.com/badabing2005/PixelFlasher",
+          "githubStars": 2388
         },
         {
           "id": "mobile-00892",
@@ -9644,7 +9650,8 @@
           "url": "https://github.com/topjohnwu/Magisk",
           "description": "**",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/topjohnwu/Magisk"
+          "githubUrl": "https://github.com/topjohnwu/Magisk",
+          "githubStars": 65217
         },
         {
           "id": "mobile-00893",
@@ -9655,7 +9662,8 @@
           "url": "https://kernelsu.org/",
           "description": "** / [GitHub](https://github.com/tiann/KernelSU)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tiann/KernelSU"
+          "githubUrl": "https://github.com/tiann/KernelSU",
+          "githubStars": 22826
         },
         {
           "id": "mobile-00894",
@@ -9666,7 +9674,8 @@
           "url": "https://github.com/DerGoogler/MMRL",
           "description": "/ [Mods](https://t.me/magiskmod_update) / [Support Layer](https://github.com/axonasif/rusty-magisk) / [PlayIntegrity Fix](https://xdaforums.com/t/tricky-store-bootloader-keybox-spoofing.4683446/) / [Alt Repo](https://github.com/Magisk-Modules-Alt-Repo)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/DerGoogler/MMRL"
+          "githubUrl": "https://github.com/DerGoogler/MMRL",
+          "githubStars": 2340
         },
         {
           "id": "mobile-00895",
@@ -9677,7 +9686,8 @@
           "url": "https://kernelsu-next.github.io/webpage/",
           "description": "/ [Telegram](https://t.me/ksunext) / [GitHub](https://github.com/KernelSU-Next/KernelSU-Next)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/KernelSU-Next/KernelSU-Next"
+          "githubUrl": "https://github.com/KernelSU-Next/KernelSU-Next",
+          "githubStars": 5390
         },
         {
           "id": "mobile-00896",
@@ -9688,7 +9698,8 @@
           "url": "https://github.com/SukiSU-Ultra/SukiSU-Ultra",
           "description": "SukiSU-Ultra — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SukiSU-Ultra/SukiSU-Ultra"
+          "githubUrl": "https://github.com/SukiSU-Ultra/SukiSU-Ultra",
+          "githubStars": 8091
         },
         {
           "id": "mobile-00897",
@@ -9699,7 +9710,8 @@
           "url": "https://github.com/bmax121/APatch",
           "description": "APatch — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bmax121/APatch"
+          "githubUrl": "https://github.com/bmax121/APatch",
+          "githubStars": 8434
         },
         {
           "id": "mobile-00898",
@@ -9720,7 +9732,8 @@
           "url": "https://bakasu.org/",
           "description": "/ [GitHub](https://github.com/Baka-SU/BakaSU) / [Telegram](https://t.me/BAKASU_grp)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Baka-SU/BakaSU"
+          "githubUrl": "https://github.com/Baka-SU/BakaSU",
+          "githubStars": 2547
         },
         {
           "id": "mobile-00900",
@@ -9731,7 +9744,8 @@
           "url": "https://github.com/bkerler/mtkclient",
           "description": "MTKClient — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bkerler/mtkclient"
+          "githubUrl": "https://github.com/bkerler/mtkclient",
+          "githubStars": 1813
         },
         {
           "id": "mobile-00901",
@@ -9742,7 +9756,8 @@
           "url": "https://github.com/JunioJsv/mtk-easy-su",
           "description": "Mtk Easy Su — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JunioJsv/mtk-easy-su"
+          "githubUrl": "https://github.com/JunioJsv/mtk-easy-su",
+          "githubStars": 1209
         },
         {
           "id": "mobile-00902",
@@ -9753,7 +9768,8 @@
           "url": "https://fp.mysqil.com/en",
           "description": "/ [GitHub](https://github.com/matsuzaka-yuki/FolkPatch)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/matsuzaka-yuki/FolkPatch"
+          "githubUrl": "https://github.com/matsuzaka-yuki/FolkPatch",
+          "githubStars": 1415
         },
         {
           "id": "mobile-00903",
@@ -9764,7 +9780,8 @@
           "url": "https://eylenburg.github.io/android_comparison.htm",
           "description": "** or [Android ROM List](https://github.com/musabcel/android_rom_list)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/musabcel/android_rom_list"
+          "githubUrl": "https://github.com/musabcel/android_rom_list",
+          "githubStars": 643
         },
         {
           "id": "mobile-00904",
@@ -9775,7 +9792,8 @@
           "url": "https://github.com/TrebleDroid/treble_experimentations/wiki/Generic-System-Image-(GSI",
           "description": "list)** - Generic System Image Index",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TrebleDroid/treble_experimentations"
+          "githubUrl": "https://github.com/TrebleDroid/treble_experimentations",
+          "githubStars": 807
         },
         {
           "id": "mobile-00905",
@@ -9846,7 +9864,8 @@
           "url": "https://camo.com/studio",
           "description": "** / [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam) / [Windows Driver](https://ip-webcam.appspot.com/), [Iriun](https://iriun.com/) or [DroidCam](https://github.com/dev47apps/droidcam-linux-client) - Use Android as Webcam / Live Cam",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dev47apps/droidcam-linux-client"
+          "githubUrl": "https://github.com/dev47apps/droidcam-linux-client",
+          "githubStars": 1240
         },
         {
           "id": "mobile-00912",
@@ -9857,7 +9876,8 @@
           "url": "https://github.com/iakdis/librecamera",
           "description": "Camera App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/iakdis/librecamera"
+          "githubUrl": "https://github.com/iakdis/librecamera",
+          "githubStars": 468
         },
         {
           "id": "mobile-00913",
@@ -9868,7 +9888,8 @@
           "url": "https://github.com/GrapheneOS/Camera",
           "description": "Camera App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/GrapheneOS/Camera"
+          "githubUrl": "https://github.com/GrapheneOS/Camera",
+          "githubStars": 1477
         },
         {
           "id": "mobile-00914",
@@ -9909,7 +9930,8 @@
           "url": "https://github.com/anonfaded/FadCam",
           "description": "Background Video Recorder",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anonfaded/FadCam"
+          "githubUrl": "https://github.com/anonfaded/FadCam",
+          "githubStars": 3006
         },
         {
           "id": "mobile-00918",
@@ -9930,7 +9952,8 @@
           "url": "https://github.com/lukaspieper/Gcam-Services-Provider",
           "description": "Use Google Cam without Google Play",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/lukaspieper/Gcam-Services-Provider"
+          "githubUrl": "https://github.com/lukaspieper/Gcam-Services-Provider",
+          "githubStars": 1186
         },
         {
           "id": "mobile-00920",
@@ -9941,7 +9964,8 @@
           "url": "https://gitlab.com/Atharok/BarcodeScanner",
           "description": "or [BinaryEye](https://github.com/markusfisch/BinaryEye) - QR / Barcode Scanners",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/markusfisch/BinaryEye"
+          "githubUrl": "https://github.com/markusfisch/BinaryEye",
+          "githubStars": 2609
         },
         {
           "id": "mobile-00921",
@@ -9952,7 +9976,8 @@
           "url": "https://github.com/woheller69/TimeLapseCamera",
           "description": "Timelapse Camera",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/woheller69/TimeLapseCamera"
+          "githubUrl": "https://github.com/woheller69/TimeLapseCamera",
+          "githubStars": 322
         },
         {
           "id": "mobile-00922",
@@ -9963,7 +9988,8 @@
           "url": "https://github.com/T8RIN/ImageToolbox",
           "description": "** - Image Editor / [Telegram](https://t.me/t8rin_imagetoolbox)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/T8RIN/ImageToolbox"
+          "githubUrl": "https://github.com/T8RIN/ImageToolbox",
+          "githubStars": 16352
         },
         {
           "id": "mobile-00923",
@@ -10044,7 +10070,8 @@
           "url": "https://github.com/fibelatti/photo-widget",
           "description": "Homescreen Photo Widget",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fibelatti/photo-widget"
+          "githubUrl": "https://github.com/fibelatti/photo-widget",
+          "githubStars": 379
         },
         {
           "id": "mobile-00931",
@@ -10105,7 +10132,8 @@
           "url": "https://github.com/caydey/ffshare",
           "description": "Compress Videos / Images",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/caydey/ffshare"
+          "githubUrl": "https://github.com/caydey/ffshare",
+          "githubStars": 1166
         },
         {
           "id": "mobile-00937",
@@ -10116,7 +10144,8 @@
           "url": "https://github.com/tumuyan/RealSR-NCNN-Android",
           "description": ", [⁠Local Dream](https://play.google.com/store/apps/details?id=io.github.xororz.localdream), [Galaxy Enhance-X](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_untouched_apks) (search) or [Superimage](https://superimage.io/) - Image Upscalers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tumuyan/RealSR-NCNN-Android"
+          "githubUrl": "https://github.com/tumuyan/RealSR-NCNN-Android",
+          "githubStars": 2247
         },
         {
           "id": "mobile-00938",
@@ -10127,7 +10156,8 @@
           "url": "https://github.com/SubhamTyagi/android-ocr",
           "description": "Extract Text from Images",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SubhamTyagi/android-ocr"
+          "githubUrl": "https://github.com/SubhamTyagi/android-ocr",
+          "githubStars": 637
         },
         {
           "id": "mobile-00939",
@@ -10138,7 +10168,8 @@
           "url": "https://github.com/LuK1337/SauceNAO",
           "description": "Reverse Image Search / Some NSFW",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LuK1337/SauceNAO"
+          "githubUrl": "https://github.com/LuK1337/SauceNAO",
+          "githubStars": 163
         },
         {
           "id": "mobile-00940",
@@ -10159,7 +10190,8 @@
           "url": "https://gitlab.com/juanitobananas/scrambled-exif",
           "description": ", [MetadataRemover](https://github.com/Crazy-Marvin/MetadataRemover) or [exif-eraser](https://github.com/Tommy-Geenexus/exif-eraser) - Remove Image Metadata",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Crazy-Marvin/MetadataRemover"
+          "githubUrl": "https://github.com/Crazy-Marvin/MetadataRemover",
+          "githubStars": 266
         },
         {
           "id": "mobile-00942",
@@ -10170,7 +10202,8 @@
           "url": "https://github.com/VincentEngel/VES-Image-Compare",
           "description": "Easily Compare Images",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/VincentEngel/VES-Image-Compare"
+          "githubUrl": "https://github.com/VincentEngel/VES-Image-Compare",
+          "githubStars": 151
         },
         {
           "id": "mobile-00943",
@@ -10181,7 +10214,8 @@
           "url": "https://github.com/Goodwy/Gallery",
           "description": "** - Photo / Video Gallery",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Goodwy/Gallery"
+          "githubUrl": "https://github.com/Goodwy/Gallery",
+          "githubStars": 212
         },
         {
           "id": "mobile-00944",
@@ -10192,7 +10226,8 @@
           "url": "https://github.com/FossifyOrg/Gallery",
           "description": "** - Photo / Video Gallery",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FossifyOrg/Gallery"
+          "githubUrl": "https://github.com/FossifyOrg/Gallery",
+          "githubStars": 4097
         },
         {
           "id": "mobile-00945",
@@ -10203,7 +10238,8 @@
           "url": "https://iacobionut01.github.io/ReFra/",
           "description": "** - Photo / Video Gallery / [GitHub](https://github.com/IacobIonut01/ReFra)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/IacobIonut01/ReFra"
+          "githubUrl": "https://github.com/IacobIonut01/ReFra",
+          "githubStars": 3208
         },
         {
           "id": "mobile-00946",
@@ -10214,7 +10250,8 @@
           "url": "https://github.com/deckerst/aves",
           "description": "** - Photo / Video Gallery",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/deckerst/aves"
+          "githubUrl": "https://github.com/deckerst/aves",
+          "githubStars": 5731
         },
         {
           "id": "mobile-00947",
@@ -10225,7 +10262,8 @@
           "url": "https://lumen-photos.app/",
           "description": "Photo / Video Gallery / [GitHub](https://github.com/subhashhhhhh/Lumen)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/subhashhhhhh/Lumen"
+          "githubUrl": "https://github.com/subhashhhhhh/Lumen",
+          "githubStars": 354
         },
         {
           "id": "mobile-00948",
@@ -10236,7 +10274,8 @@
           "url": "https://github.com/xigua222/photoo/blob/main/README_EN.md",
           "description": "Photo Organizer / Gallery",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/xigua222/photoo"
+          "githubUrl": "https://github.com/xigua222/photoo",
+          "githubStars": 937
         },
         {
           "id": "mobile-00949",
@@ -10247,7 +10286,8 @@
           "url": "https://morphe-patches.software/?github=RookieEnough/De-Vanced#bundles",
           "description": "Photo / Video Gallery / Unlimited / [Tools](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_app_patchers_.26amp.3B_modifiers) / [Warning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/devanced-image-critical.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13478
         },
         {
           "id": "mobile-00950",
@@ -10268,7 +10308,8 @@
           "url": "https://github.com/MohamadOday/iris-gallery",
           "description": "Photo / Video Gallery",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MohamadOday/iris-gallery"
+          "githubUrl": "https://github.com/MohamadOday/iris-gallery",
+          "githubStars": 186
         },
         {
           "id": "mobile-00952",
@@ -10279,7 +10320,8 @@
           "url": "https://ente.com/",
           "description": "Photo / Video Gallery / 10GB Free / [GitHub](https://github.com/ente/ente)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ente/ente"
+          "githubUrl": "https://github.com/ente/ente",
+          "githubStars": 31455
         },
         {
           "id": "mobile-00953",
@@ -10290,7 +10332,8 @@
           "url": "https://github.com/leonlatsch/Photok",
           "description": "Photo / Video Gallery",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leonlatsch/Photok"
+          "githubUrl": "https://github.com/leonlatsch/Photok",
+          "githubStars": 1051
         },
         {
           "id": "mobile-00954",
@@ -10301,7 +10344,8 @@
           "url": "https://uhuru.photos",
           "description": "Photo / Video Gallery / [GitHub](https://github.com/savvasdalkitsis/uhuruphotos-android)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/savvasdalkitsis/uhuruphotos-android"
+          "githubUrl": "https://github.com/savvasdalkitsis/uhuruphotos-android",
+          "githubStars": 415
         },
         {
           "id": "mobile-00955",
@@ -10362,7 +10406,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.lightcut.videoeditor",
           "description": ", [⁠Lossless Video Cutter](https://play.google.com/store/apps/details?id=com.losslessvideocutter), [⁠KwaiCut](https://play.google.com/store/apps/details?id=com.kwai.editor), [open-video-editor](https://github.com/devhyper/open-video-editor), [InShot](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search) or [Vaux](https://pastebin.com/5HA3Avyz) - Video Editors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/devhyper/open-video-editor"
+          "githubUrl": "https://github.com/devhyper/open-video-editor",
+          "githubStars": 754
         },
         {
           "id": "mobile-00961",
@@ -10383,7 +10428,8 @@
           "url": "https://github.com/JoshAtticus/Compressor",
           "description": "Video Compressor",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JoshAtticus/Compressor"
+          "githubUrl": "https://github.com/JoshAtticus/Compressor",
+          "githubStars": 887
         },
         {
           "id": "mobile-00963",
@@ -10404,7 +10450,8 @@
           "url": "https://gitea.angry.im/PeterCxy/Shelter",
           "description": "/ [2](https://github.com/PeterCxy/Shelter), [Island](https://github.com/oasisfeng/island) or [Insular](https://secure-system.gitlab.io/Insular/) / [GitLab](https://gitlab.com/secure-system/Insular) - Isolate / Clone Apps via Work Profiles",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PeterCxy/Shelter"
+          "githubUrl": "https://github.com/PeterCxy/Shelter",
+          "githubStars": 3781
         },
         {
           "id": "mobile-00965",
@@ -10415,7 +10462,8 @@
           "url": "https://github.com/soul-99/SU_IMD",
           "description": "or [Geto](https://github.com/JackEblan/Geto) - Custom App Settings + Services Managers / Requires Shizuku",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/soul-99/SU_IMD"
+          "githubUrl": "https://github.com/soul-99/SU_IMD",
+          "githubStars": 653
         },
         {
           "id": "mobile-00966",
@@ -10426,7 +10474,8 @@
           "url": "https://github.com/KieronQuinn/ClassicPowerMenu",
           "description": "Android Power Menu Replacement / Root",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/KieronQuinn/ClassicPowerMenu"
+          "githubUrl": "https://github.com/KieronQuinn/ClassicPowerMenu",
+          "githubStars": 781
         },
         {
           "id": "mobile-00967",
@@ -10437,7 +10486,8 @@
           "url": "https://github.com/JingMatrix/LSPatch",
           "description": "Non-root Xposed Framework / [Modules](https://modules.lsposed.org/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JingMatrix/LSPatch"
+          "githubUrl": "https://github.com/JingMatrix/LSPatch",
+          "githubStars": 4644
         },
         {
           "id": "mobile-00968",
@@ -10448,7 +10498,8 @@
           "url": "https://omeg4-dev.github.io/fmhy-android/",
           "description": "FMHY Android App / [GitHub](https://github.com/omeg4-dev/fmhy-android)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/omeg4-dev/fmhy-android"
+          "githubUrl": "https://github.com/omeg4-dev/fmhy-android",
+          "githubStars": 145
         },
         {
           "id": "mobile-00969",
@@ -10499,7 +10550,8 @@
           "url": "https://github.com/KieronQuinn/TapTap",
           "description": "Android Back Gesture Controls",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/KieronQuinn/TapTap"
+          "githubUrl": "https://github.com/KieronQuinn/TapTap",
+          "githubStars": 4093
         },
         {
           "id": "mobile-00974",
@@ -10510,7 +10562,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.circletosearch.android",
           "description": ", [CircleToSearch](https://github.com/AKS-Labs/CircleToSearch) or [MiCTS](https://github.com/parallelcc/MiCTS/blob/main/README_en.md) - Circle to Search",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AKS-Labs/CircleToSearch"
+          "githubUrl": "https://github.com/AKS-Labs/CircleToSearch",
+          "githubStars": 837
         },
         {
           "id": "mobile-00975",
@@ -10521,7 +10574,8 @@
           "url": "https://usenotesgpt.com/",
           "description": "AI Voice Notes / [GitHub](https://github.com/nutlope/notesgpt)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/nutlope/notesgpt"
+          "githubUrl": "https://github.com/nutlope/notesgpt",
+          "githubStars": 2165
         },
         {
           "id": "mobile-00976",
@@ -10532,7 +10586,8 @@
           "url": "https://certified84.github.io/AudioNote/",
           "description": ", [⁠AudioRecorder](https://github.com/Dimowner/AudioRecorder) or [⁠Fossify Voice Recorder](https://github.com/FossifyOrg/Voice-Recorder) - Audio / Voice Recorders",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Dimowner/AudioRecorder"
+          "githubUrl": "https://github.com/Dimowner/AudioRecorder",
+          "githubStars": 1069
         },
         {
           "id": "mobile-00977",
@@ -10543,7 +10598,8 @@
           "url": "https://github.com/teamclouday/AndroidMic",
           "description": "or [MicYou](https://micyou.top/en/) / [GitHub](https://github.com/LanRhyme/MicYou) - Use Android as Desktop Mic",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/teamclouday/AndroidMic"
+          "githubUrl": "https://github.com/teamclouday/AndroidMic",
+          "githubStars": 1826
         },
         {
           "id": "mobile-00978",
@@ -10554,7 +10610,8 @@
           "url": "https://chatboxai.app/",
           "description": "/ [GitHub](https://github.com/chatboxai/chatbox), [Box](https://github.com/jegly/Box), [Rikka AI](https://rikka-ai.com/) / [Discord](https://discord.gg/9weBqxe5c4) / [GitHub](https://github.com/rikkahub/rikkahub), [Maid](https://github.com/Mobile-Artificial-Intelligence/maid), [ChatterUI](https://github.com/Vali-98/ChatterUI), [Off Grid](https://github.com/alichherawalla/off-grid-mobile-ai), [⁠Google AI Edge Gallery](https://github.com/google-ai-edge/gallery), [Cherry Studio](https://github.com/CherryHQ/cherry-studio-app), [⁠ComfyChair](https://github.com/legal-hkr/comfychair) or [PocketPal AI](https://pocketpal.dev/) / [GitHub](https://github.com/a-ghorbani/pocketpal-ai) - Local AI Chatbots",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/chatboxai/chatbox"
+          "githubUrl": "https://github.com/chatboxai/chatbox",
+          "githubStars": 42899
         },
         {
           "id": "mobile-00979",
@@ -10585,7 +10642,8 @@
           "url": "https://a9.io/voiceliner/",
           "description": "Voice Memos / [GitHub](https://github.com/maxkrieger/voiceliner)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/maxkrieger/voiceliner"
+          "githubUrl": "https://github.com/maxkrieger/voiceliner",
+          "githubStars": 672
         },
         {
           "id": "mobile-00982",
@@ -10606,7 +10664,8 @@
           "url": "https://github.com/SKRInternationals/TouchDroid",
           "description": ", [Mousedroid](https://github.com/darusc/Mousedroid) or [USB HID Client](https://github.com/Arian04/android-hid-client) (root) - Use Device as PC Mouse / Keyboard",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SKRInternationals/TouchDroid"
+          "githubUrl": "https://github.com/SKRInternationals/TouchDroid",
+          "githubStars": 195
         },
         {
           "id": "mobile-00984",
@@ -10627,7 +10686,8 @@
           "url": "https://github.com/dima-xd/armbat",
           "description": "Run 32-bit Apps on 64-bit-only Devices",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dima-xd/armbat"
+          "githubUrl": "https://github.com/dima-xd/armbat",
+          "githubStars": 243
         },
         {
           "id": "mobile-00986",
@@ -10668,7 +10728,8 @@
           "url": "https://github.com/WSTxda/Plugin-VoiceGPT",
           "description": "or [Dicio](https://github.com/Stypox/dicio-android) - Voice Assistants",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/WSTxda/Plugin-VoiceGPT"
+          "githubUrl": "https://github.com/WSTxda/Plugin-VoiceGPT",
+          "githubStars": 1501
         },
         {
           "id": "mobile-00990",
@@ -10689,7 +10750,8 @@
           "url": "https://kylecorry.com/Trail-Sense/",
           "description": "Wilderness Survival App / [GitHub](https://github.com/kylecorry31/Trail-Sense)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kylecorry31/Trail-Sense"
+          "githubUrl": "https://github.com/kylecorry31/Trail-Sense",
+          "githubStars": 3150
         },
         {
           "id": "mobile-00992",
@@ -10700,7 +10762,8 @@
           "url": "https://github.com/umer0586/SensorServer",
           "description": "Use Phone as Accelerometer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/umer0586/SensorServer"
+          "githubUrl": "https://github.com/umer0586/SensorServer",
+          "githubStars": 459
         },
         {
           "id": "mobile-00993",
@@ -10721,7 +10784,8 @@
           "url": "https://github.com/KieronQuinn/uTag",
           "description": "Samsung Galaxy SmartTags on any Android Device",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/KieronQuinn/uTag"
+          "githubUrl": "https://github.com/KieronQuinn/uTag",
+          "githubStars": 1707
         },
         {
           "id": "mobile-00995",
@@ -10762,7 +10826,8 @@
           "url": "https://github.com/dic1911/android_AutoDND/",
           "description": "App-Activated Do Not Disturb Mode",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dic1911/android_AutoDND"
+          "githubUrl": "https://github.com/dic1911/android_AutoDND",
+          "githubStars": 106
         },
         {
           "id": "mobile-00999",
@@ -10793,7 +10858,8 @@
           "url": "https://github.com/jonathanklee/VolumeLockr",
           "description": "Volume Locker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jonathanklee/VolumeLockr"
+          "githubUrl": "https://github.com/jonathanklee/VolumeLockr",
+          "githubStars": 155
         },
         {
           "id": "mobile-01002",
@@ -10814,7 +10880,8 @@
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks",
           "description": "** (search) or [Adguard](https://adguard.com/en/adguard-android/overview.html) (browser only) - Adblocking App / [Subreddit](https://www.reddit.com/r/Adguard/) / [GitHub](https://github.com/AdguardTeam/AdguardForAndroid)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AdguardTeam/AdguardForAndroid"
+          "githubUrl": "https://github.com/AdguardTeam/AdguardForAndroid",
+          "githubStars": 2002
         },
         {
           "id": "mobile-01004",
@@ -10825,7 +10892,8 @@
           "url": "https://github.com/gorhill/uBlock",
           "description": "** - Adblocker / Works Best on [Firefox](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/gorhill/uBlock"
+          "githubUrl": "https://github.com/gorhill/uBlock",
+          "githubStars": 70648
         },
         {
           "id": "mobile-01005",
@@ -10836,7 +10904,8 @@
           "url": "https://zg.is-a.dev/re-malwack",
           "description": "(root) - Adblocking App / [GitHub](https://github.com/ZG089/Re-Malwack)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ZG089/Re-Malwack"
+          "githubUrl": "https://github.com/ZG089/Re-Malwack",
+          "githubStars": 531
         },
         {
           "id": "mobile-01006",
@@ -10847,7 +10916,8 @@
           "url": "https://adaway.org/",
           "description": "Adblocking App / [GitHub](https://github.com/AdAway/AdAway)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AdAway/AdAway"
+          "githubUrl": "https://github.com/AdAway/AdAway",
+          "githubStars": 9795
         },
         {
           "id": "mobile-01007",
@@ -10858,7 +10928,8 @@
           "url": "https://github.com/bindhosts/bindhosts",
           "description": "Systemless Adblocking for Rooted Android",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bindhosts/bindhosts"
+          "githubUrl": "https://github.com/bindhosts/bindhosts",
+          "githubStars": 1630
         },
         {
           "id": "mobile-01008",
@@ -10869,7 +10940,8 @@
           "url": "https://rethinkdns.com/app",
           "description": "/ [Blocklists](https://rethinkdns.com/app#blocklists) / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/rethink-note.md), [⁠DNSNet](https://github.com/t895/DNSNet) or [personalDNSfilter](https://www.zenz-solutions.de/personaldnsfilter-wp/) - DNS Adblockers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13478
         },
         {
           "id": "mobile-01009",
@@ -10880,7 +10952,8 @@
           "url": "https://github.com/karasevm/PrivateDNSAndroid",
           "description": "DNS Switchers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/karasevm/PrivateDNSAndroid"
+          "githubUrl": "https://github.com/karasevm/PrivateDNSAndroid",
+          "githubStars": 1091
         },
         {
           "id": "mobile-01010",
@@ -10891,7 +10964,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.evozi.injector",
           "description": ", [⁠HTTP Custom](https://play.google.com/store/apps/details?id=xyz.easypro.httpcustom), [⁠NetMod VPN](https://play.google.com/store/apps/details?id=com.netmod.syna), [SlipNet](https://github.com/anonvector/SlipNet) / [Troubleshooting](https://t.me/SlipNet_app) / [Telegram](https://t.me/slipnet_chat), [⁠WhiteDNS](https://github.com/iampedii/WhiteDNS) or [DarkTunnel](https://play.google.com/store/apps/details?id=net.darktunnel.app) - Mobile DNS Tunnels / Censorship Bypass",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anonvector/SlipNet"
+          "githubUrl": "https://github.com/anonvector/SlipNet",
+          "githubStars": 1634
         },
         {
           "id": "mobile-01011",
@@ -10902,7 +10976,8 @@
           "url": "https://github.com/ashishb/android-security-awesome",
           "description": "** - Security Resources",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ashishb/android-security-awesome"
+          "githubUrl": "https://github.com/ashishb/android-security-awesome",
+          "githubStars": 9947
         },
         {
           "id": "mobile-01012",
@@ -10963,7 +11038,8 @@
           "url": "https://github.com/TrianguloY/URLCheck",
           "description": "**, [LinkSheet](https://github.com/LinkSheet/LinkSheet) or [Untracker](https://github.com/zhanghai/Untracker) - URL Cleaners / Tracking Removal",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TrianguloY/URLCheck"
+          "githubUrl": "https://github.com/TrianguloY/URLCheck",
+          "githubStars": 2207
         },
         {
           "id": "mobile-01018",
@@ -10974,7 +11050,8 @@
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks",
           "description": "** (search), [Rethink DNS](https://rethinkdns.com/) / [GitHub](https://github.com/celzero/rethink-app), [ShizuWall](https://github.com/AhmetCanArslan/ShizuWall), [NetGuard](https://www.netguard.me/) / [GitHub](https://github.com/M66B/NetGuard), [AFWall+](https://github.com/ukanth/afwall/) (root) or [Karma](https://github.com/StarGW-net/karma-firewall) - Firewalls",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/celzero/rethink-app"
+          "githubUrl": "https://github.com/celzero/rethink-app",
+          "githubStars": 6215
         },
         {
           "id": "mobile-01019",
@@ -10995,7 +11072,8 @@
           "url": "https://github.com/deltazefiro/Amarok-Hider",
           "description": "**, [Aer](https://github.com/nain-F49FF806/anemo-aer) or [SafeSpace](https://github.com/aashishksahu/SafeSpace) - Hide Files / Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/deltazefiro/Amarok-Hider"
+          "githubUrl": "https://github.com/deltazefiro/Amarok-Hider",
+          "githubStars": 3408
         },
         {
           "id": "mobile-01021",
@@ -11006,7 +11084,8 @@
           "url": "https://invizible.net/en/",
           "description": "Tor, DNSCrypt, And Purple I2P Hybrid VPN / [GitHub](https://github.com/Gedsh/InviZible)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Gedsh/InviZible"
+          "githubUrl": "https://github.com/Gedsh/InviZible",
+          "githubStars": 2955
         },
         {
           "id": "mobile-01022",
@@ -11027,7 +11106,8 @@
           "url": "https://github.com/mirfatif/PermissionManagerX",
           "description": "App Permission Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mirfatif/PermissionManagerX"
+          "githubUrl": "https://github.com/mirfatif/PermissionManagerX",
+          "githubStars": 840
         },
         {
           "id": "mobile-01024",
@@ -11048,7 +11128,8 @@
           "url": "https://www.privacyguides.org/en/android/",
           "description": ", [2](https://privacyguides.github.io/privacyguides.org/), [3](https://privacyguides-org-production.b-cdn.net/en/) - Educational Guide / [Discuss](https://discuss.privacyguides.net/) / [.onion](http://www.xoe4vn5uwdztif6goazfbmogh6wh5jc4up35bqdflu6bkdc5cas5vjqd.onion/) / [Matrix](https://matrix.to/#/#privacyguides:matrix.org) / [GitHub](https://github.com/privacyguides/privacyguides.org)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/privacyguides/privacyguides.org"
+          "githubUrl": "https://github.com/privacyguides/privacyguides.org",
+          "githubStars": 4441
         },
         {
           "id": "mobile-01026",
@@ -11069,7 +11150,8 @@
           "url": "https://github.com/christianrowlands/android-network-survey",
           "description": "Mobile Network Scanner / Survey Tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/christianrowlands/android-network-survey"
+          "githubUrl": "https://github.com/christianrowlands/android-network-survey",
+          "githubStars": 629
         },
         {
           "id": "mobile-01028",
@@ -11080,7 +11162,8 @@
           "url": "https://trackercontrol.org/",
           "description": "/ [GitHub](https://github.com/TrackerControl/tracker-control-android) or [⁠Privacy Guard](https://play.google.com/store/apps/details?id=com.franko.privacyguard) - Tracker Monitors / Controllers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TrackerControl/tracker-control-android"
+          "githubUrl": "https://github.com/TrackerControl/tracker-control-android",
+          "githubStars": 2823
         },
         {
           "id": "mobile-01029",
@@ -11091,7 +11174,8 @@
           "url": "https://github.com/LibChecker/LibChecker",
           "description": "View App Third-Party Libraries",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LibChecker/LibChecker"
+          "githubUrl": "https://github.com/LibChecker/LibChecker",
+          "githubStars": 7457
         },
         {
           "id": "mobile-01030",
@@ -11102,7 +11186,8 @@
           "url": "https://github.com/jonathanklee/Sapio",
           "description": "Scan Apps for Google Dependency",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jonathanklee/Sapio"
+          "githubUrl": "https://github.com/jonathanklee/Sapio",
+          "githubStars": 265
         },
         {
           "id": "mobile-01031",
@@ -11113,7 +11198,8 @@
           "url": "https://github.com/delvinru/apk-info",
           "description": "Malware-Robust Parser for Android APK/XAPK/APKM Files",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/delvinru/apk-info"
+          "githubUrl": "https://github.com/delvinru/apk-info",
+          "githubStars": 148
         },
         {
           "id": "mobile-01032",
@@ -11124,7 +11210,8 @@
           "url": "https://github.com/kittoku/Open-SSTP-Client",
           "description": "SSTP Client",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kittoku/Open-SSTP-Client"
+          "githubUrl": "https://github.com/kittoku/Open-SSTP-Client",
+          "githubStars": 574
         },
         {
           "id": "mobile-01033",
@@ -11135,7 +11222,8 @@
           "url": "https://github.com/simple-login/Simple-Login-Android",
           "description": "or [AnonAddy](https://gitlab.com/Stjin/anonaddy-android) - Email Forwarding",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/simple-login/Simple-Login-Android"
+          "githubUrl": "https://github.com/simple-login/Simple-Login-Android",
+          "githubStars": 546
         },
         {
           "id": "mobile-01034",
@@ -11156,7 +11244,8 @@
           "url": "https://github.com/frknkrc44/HMA-OSS",
           "description": "Hide Applist",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/frknkrc44/HMA-OSS"
+          "githubUrl": "https://github.com/frknkrc44/HMA-OSS",
+          "githubStars": 4884
         },
         {
           "id": "mobile-01036",
@@ -11177,7 +11266,8 @@
           "url": "https://github.com/OffGridPete/Fieldwatch",
           "description": "Receive-Only Wi-Fi & Bluetooth LE Observer / [X](https://x.com/OGridPete)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/OffGridPete/Fieldwatch"
+          "githubUrl": "https://github.com/OffGridPete/Fieldwatch",
+          "githubStars": 5340
         },
         {
           "id": "mobile-01038",
@@ -11218,7 +11308,8 @@
           "url": "https://www.thunderbird.net/en-US/mobile/",
           "description": "** / [GitHub](https://github.com/thunderbird/thunderbird-android) / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/thunderbird.md), [Monocles](https://f-droid.org/packages/de.monocles.mail/) or [FairEmail](https://email.faircode.eu/) - Email Clients",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/thunderbird/thunderbird-android"
+          "githubUrl": "https://github.com/thunderbird/thunderbird-android",
+          "githubStars": 14475
         },
         {
           "id": "mobile-01042",
@@ -11229,7 +11320,8 @@
           "url": "https://www.networksurvey.app/",
           "description": "**, [PCAPdroid](https://github.com/emanuele-f/PCAPdroid) or [keepitup](https://github.com/ibbaa/keepitup/) - Network Monitors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/emanuele-f/PCAPdroid"
+          "githubUrl": "https://github.com/emanuele-f/PCAPdroid",
+          "githubStars": 5556
         },
         {
           "id": "mobile-01043",
@@ -11240,7 +11332,8 @@
           "url": "https://github.com/carlelieser/shizzi",
           "description": ", [PairVPN Hotspot](https://pairvpn.com/hotspot), [Tetherfi](https://github.com/pyamsoft/tetherfi) or [NetShare](https://netshare.app/) - Create Wi-Fi Hotspots",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/carlelieser/shizzi"
+          "githubUrl": "https://github.com/carlelieser/shizzi",
+          "githubStars": 507
         },
         {
           "id": "mobile-01044",
@@ -11261,7 +11354,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.glasswire.android",
           "description": ", [⁠Traffic Light](https://github.com/leekleak/traffic-light/) or [DataMonitor](https://github.com/itsdrnoob/DataMonitor) - Data Usage Monitors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leekleak/traffic-light"
+          "githubUrl": "https://github.com/leekleak/traffic-light",
+          "githubStars": 1003
         },
         {
           "id": "mobile-01046",
@@ -11272,7 +11366,8 @@
           "url": "https://github.com/cyb3rko/pincredible",
           "description": "PIN Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cyb3rko/pincredible"
+          "githubUrl": "https://github.com/cyb3rko/pincredible",
+          "githubStars": 105
         },
         {
           "id": "mobile-01047",
@@ -11283,7 +11378,8 @@
           "url": "https://bmz.absolutezero.fyi/",
           "description": ", [Linkora](https://github.com/LinkoraApp/Linkora) / [Discord](https://discord.gg/ZDBXNtv8MD), [Link Manager](https://play.google.com/store/apps/details?id=com.michaelflisar.linkmanager), [⁠Deepr](https://github.com/yogeshpaliyal/Deepr) or [Shiori](https://github.com/DesarrolloAntonio/Shiori-Android-Client) - Bookmark Managers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LinkoraApp/Linkora"
+          "githubUrl": "https://github.com/LinkoraApp/Linkora",
+          "githubStars": 966
         },
         {
           "id": "mobile-01048",
@@ -11294,7 +11390,8 @@
           "url": "https://github.com/mazzz1y/peel",
           "description": ", [⁠WebToApp](https://github.com/shiaho777/web-to-app) or [NativeAlpha](https://github.com/cylonid/NativeAlphaForAndroid) - Turn Sites into Apps / Borderless Fullscreen",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mazzz1y/peel"
+          "githubUrl": "https://github.com/mazzz1y/peel",
+          "githubStars": 259
         },
         {
           "id": "mobile-01049",
@@ -11315,7 +11412,8 @@
           "url": "https://github.com/ligi/PassAndroid",
           "description": "Manage Virtual Tickets / Passes",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ligi/PassAndroid"
+          "githubUrl": "https://github.com/ligi/PassAndroid",
+          "githubStars": 888
         },
         {
           "id": "mobile-01051",
@@ -11336,7 +11434,8 @@
           "url": "https://github.com/irccloud/android",
           "description": ", [Goguma](https://codeberg.org/emersion/goguma) or [Revolution IRC](https://github.com/MCMrARM/revolution-irc) - IRC Clients",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/irccloud/android"
+          "githubUrl": "https://github.com/irccloud/android",
+          "githubStars": 314
         },
         {
           "id": "mobile-01053",
@@ -11357,7 +11456,8 @@
           "url": "https://github.com/ruffle-rs/ruffle-android",
           "description": "Android Flash Emulator",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ruffle-rs/ruffle-android"
+          "githubUrl": "https://github.com/ruffle-rs/ruffle-android",
+          "githubStars": 613
         },
         {
           "id": "mobile-01055",
@@ -11378,7 +11478,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.ubnt.usurvey",
           "description": ", [WiFiAnalyzer](https://vremsoftwaredevelopment.github.io/WiFiAnalyzer/) / [GitHub](https://github.com/VREMSoftwareDevelopment/WiFiAnalyzer) or [WLANScanner](https://github.com/bewue/WLANScanner) - Network Scanners",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/VREMSoftwareDevelopment/WiFiAnalyzer"
+          "githubUrl": "https://github.com/VREMSoftwareDevelopment/WiFiAnalyzer",
+          "githubStars": 5222
         },
         {
           "id": "mobile-01057",
@@ -11399,7 +11500,8 @@
           "url": "https://github.com/Julmik647/mobile-web-browsers",
           "description": "** - Index of Android Browsers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Julmik647/mobile-web-browsers"
+          "githubUrl": "https://github.com/Julmik647/mobile-web-browsers",
+          "githubStars": 63
         },
         {
           "id": "mobile-01059",
@@ -11420,7 +11522,8 @@
           "url": "https://brave.com/",
           "description": "** - Chromium-Based / Built-in Adblock / Privacy-Focused / [GitHub](https://github.com/brave/brave-browser)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/brave/brave-browser"
+          "githubUrl": "https://github.com/brave/brave-browser",
+          "githubStars": 24644
         },
         {
           "id": "mobile-01061",
@@ -11461,7 +11564,8 @@
           "url": "https://github.com/fork-maintainers/iceraven-browser",
           "description": "Firefox-Based / Extensions",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fork-maintainers/iceraven-browser"
+          "githubUrl": "https://github.com/fork-maintainers/iceraven-browser",
+          "githubStars": 6662
         },
         {
           "id": "mobile-01065",
@@ -11482,7 +11586,8 @@
           "url": "https://github.com/Tobi823/ffupdater",
           "description": "Multi-Browser Updater",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Tobi823/ffupdater"
+          "githubUrl": "https://github.com/Tobi823/ffupdater",
+          "githubStars": 1127
         },
         {
           "id": "mobile-01067",
@@ -11493,7 +11598,8 @@
           "url": "https://github.com/liriliri/eruda",
           "description": "Mobile Browser Console / [Userscript](https://greasyfork.org/en/scripts/400760-console-for-mobile-browsers-eruda) / [Guide](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/eruda.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/liriliri/eruda"
+          "githubUrl": "https://github.com/liriliri/eruda",
+          "githubStars": 21278
         },
         {
           "id": "mobile-01068",
@@ -11514,7 +11620,8 @@
           "url": "https://github.com/spacecowboy/Feeder",
           "description": "** - RSS / Atom / RDF / JSON Feed",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/spacecowboy/Feeder"
+          "githubUrl": "https://github.com/spacecowboy/Feeder",
+          "githubStars": 3212
         },
         {
           "id": "mobile-01070",
@@ -11525,7 +11632,8 @@
           "url": "https://github.com/Ashinch/ReadYou",
           "description": "** - RSS / Atom",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Ashinch/ReadYou"
+          "githubUrl": "https://github.com/Ashinch/ReadYou",
+          "githubStars": 7819
         },
         {
           "id": "mobile-01071",
@@ -11536,7 +11644,8 @@
           "url": "https://github.com/msasikanth/twine",
           "description": "RSS / Atom / RDF / JSON Feed",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/msasikanth/twine"
+          "githubUrl": "https://github.com/msasikanth/twine",
+          "githubStars": 2492
         },
         {
           "id": "mobile-01072",
@@ -11557,7 +11666,8 @@
           "url": "https://github.com/seazon/FeedMe",
           "description": "RSS / Atom",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/seazon/FeedMe"
+          "githubUrl": "https://github.com/seazon/FeedMe",
+          "githubStars": 369
         },
         {
           "id": "mobile-01074",
@@ -11568,7 +11678,8 @@
           "url": "https://github.com/bubelov/vesti",
           "description": "RSS / Atom",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bubelov/vesti"
+          "githubUrl": "https://github.com/bubelov/vesti",
+          "githubStars": 408
         },
         {
           "id": "mobile-01075",
@@ -11599,7 +11710,8 @@
           "url": "https://github.com/jocmp/capyreader",
           "description": "RSS",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jocmp/capyreader"
+          "githubUrl": "https://github.com/jocmp/capyreader",
+          "githubStars": 1541
         },
         {
           "id": "mobile-01078",
@@ -11620,7 +11732,8 @@
           "url": "https://play.google.com/store/apps/details?id=idm.internet.download.manager",
           "description": "** / [Features](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search), [Go Speed](https://gopeed.com/) / [Plugins](https://github.com/search?q=topic%3Agopeed-extension&type=repositories) / [GitHub](https://github.com/GopeedLab/gopeed), [AB Download Manager](https://abdownloadmanager.com/) / [Telegram](https://t.me/abdownloadmanager_discussion) / [GitHub](https://github.com/amir1376/ab-download-manager), [ADM](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search), [⁠Maglev](https://github.com/Kaos599/Maglev) or [FDM](https://play.google.com/store/apps/details?id=org.freedownloadmanager.fdm) - Download Managers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/GopeedLab/gopeed"
+          "githubUrl": "https://github.com/GopeedLab/gopeed",
+          "githubStars": 30648
         },
         {
           "id": "mobile-01080",
@@ -11631,7 +11744,8 @@
           "url": "https://github.com/d4rken-org/sdmaid-se",
           "description": "** - File Manager / Cleaner / [Discord](https://discord.com/invite/8Fjy6PTfXu) / [Unlock Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/sd-maid.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/d4rken-org/sdmaid-se"
+          "githubUrl": "https://github.com/d4rken-org/sdmaid-se",
+          "githubStars": 8884
         },
         {
           "id": "mobile-01081",
@@ -11652,7 +11766,8 @@
           "url": "https://github.com/zhanghai/MaterialFiles",
           "description": "** - File Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/zhanghai/MaterialFiles"
+          "githubUrl": "https://github.com/zhanghai/MaterialFiles",
+          "githubStars": 9923
         },
         {
           "id": "mobile-01083",
@@ -11663,7 +11778,8 @@
           "url": "https://github.com/FossifyOrg/File-Manager",
           "description": "** - File Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FossifyOrg/File-Manager"
+          "githubUrl": "https://github.com/FossifyOrg/File-Manager",
+          "githubStars": 1974
         },
         {
           "id": "mobile-01084",
@@ -11694,7 +11810,8 @@
           "url": "https://pairdrop.net/",
           "description": "** / [GitHub](https://github.com/fm-sys/snapdrop-android) or [Bada](https://github.com/kyujin-cho/Bada) - File Sharing",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fm-sys/snapdrop-android"
+          "githubUrl": "https://github.com/fm-sys/snapdrop-android",
+          "githubStars": 1091
         },
         {
           "id": "mobile-01087",
@@ -11715,7 +11832,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.w2sv.filenavigator",
           "description": "File Manager / [GitHub](https://github.com/w2sv/FileNavigator)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/w2sv/FileNavigator"
+          "githubUrl": "https://github.com/w2sv/FileNavigator",
+          "githubStars": 600
         },
         {
           "id": "mobile-01089",
@@ -11726,7 +11844,8 @@
           "url": "https://github.com/techflyers/Prism-File-Explorer",
           "description": "File Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/techflyers/Prism-File-Explorer"
+          "githubUrl": "https://github.com/techflyers/Prism-File-Explorer",
+          "githubStars": 167
         },
         {
           "id": "mobile-01090",
@@ -11757,7 +11876,8 @@
           "url": "https://github.com/qarmin/czkawka/blob/master/cedinia/README.md",
           "description": "Duplicate File Cleanup",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/qarmin/czkawka"
+          "githubUrl": "https://github.com/qarmin/czkawka",
+          "githubStars": 36821
         },
         {
           "id": "mobile-01093",
@@ -11768,7 +11888,8 @@
           "url": "https://github.com/devgianlu/Aria2App",
           "description": "Download Manager Controller",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/devgianlu/Aria2App"
+          "githubUrl": "https://github.com/devgianlu/Aria2App",
+          "githubStars": 1607
         },
         {
           "id": "mobile-01094",
@@ -11779,7 +11900,8 @@
           "url": "https://github.com/newhinton/Round-Sync",
           "description": "or [MetaCTRL](https://metactrl.com/) - Multi-Site Cloud Storage File Managers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/newhinton/Round-Sync"
+          "githubUrl": "https://github.com/newhinton/Round-Sync",
+          "githubStars": 2491
         },
         {
           "id": "mobile-01095",
@@ -11790,7 +11912,8 @@
           "url": "https://github.com/T0biasCZe/AdbFileManager",
           "description": "Manage Android File via Windows",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/T0biasCZe/AdbFileManager"
+          "githubUrl": "https://github.com/T0biasCZe/AdbFileManager",
+          "githubStars": 961
         },
         {
           "id": "mobile-01096",
@@ -11831,7 +11954,8 @@
           "url": "https://github.com/chenxiaolong/RSAF",
           "description": "Add RClone Remotes to Android Storage Framework",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/chenxiaolong/RSAF"
+          "githubUrl": "https://github.com/chenxiaolong/RSAF",
+          "githubStars": 1110
         },
         {
           "id": "mobile-01100",
@@ -11842,7 +11966,8 @@
           "url": "https://github.com/iyox-studios/iyox-Wormhole",
           "description": "File Sync / Sharing",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/iyox-studios/iyox-Wormhole"
+          "githubUrl": "https://github.com/iyox-studios/iyox-Wormhole",
+          "githubStars": 246
         },
         {
           "id": "mobile-01101",
@@ -11853,7 +11978,8 @@
           "url": "https://github.com/howeyc/crocgui",
           "description": "File Sync / Sharing",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/howeyc/crocgui"
+          "githubUrl": "https://github.com/howeyc/crocgui",
+          "githubStars": 323
         },
         {
           "id": "mobile-01102",
@@ -11864,7 +11990,8 @@
           "url": "https://github.com/WirelessAlien/ZipXtract",
           "description": "File Archivers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/WirelessAlien/ZipXtract"
+          "githubUrl": "https://github.com/WirelessAlien/ZipXtract",
+          "githubStars": 1297
         },
         {
           "id": "mobile-01103",
@@ -11885,7 +12012,8 @@
           "url": "https://felixnuesse.de/disky/",
           "description": "Disk Usage Analyzer / [GitHub](https://github.com/newhinton/disky)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/newhinton/disky"
+          "githubUrl": "https://github.com/newhinton/disky",
+          "githubStars": 991
         },
         {
           "id": "mobile-01105",
@@ -11896,7 +12024,8 @@
           "url": "https://codeberg.org/izzy/Adebar",
           "description": ", [OpenAndroidBackup](https://mrrfv.github.io/open-android-backup/) / [GitHub](https://github.com/mrrfv/open-android-backup), [DataBackup](https://github.com/XayahSuSuSu/Android-DataBackup) (root) or [Neo Backup](https://github.com/NeoApplications/Neo-Backup) (root) - Device Backup Tools",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mrrfv/open-android-backup"
+          "githubUrl": "https://github.com/mrrfv/open-android-backup",
+          "githubStars": 1482
         },
         {
           "id": "mobile-01106",
@@ -11927,7 +12056,8 @@
           "url": "https://github.com/Karna14314/Pdf_Tools",
           "description": "PDF Editor / Toolkit",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Karna14314/Pdf_Tools"
+          "githubUrl": "https://github.com/Karna14314/Pdf_Tools",
+          "githubStars": 770
         },
         {
           "id": "mobile-01109",
@@ -11938,7 +12068,8 @@
           "url": "https://github.com/Keidan/HexViewer",
           "description": "Hex Viewer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Keidan/HexViewer"
+          "githubUrl": "https://github.com/Keidan/HexViewer",
+          "githubStars": 249
         },
         {
           "id": "mobile-01110",
@@ -11969,7 +12100,8 @@
           "url": "https://acode.app",
           "description": "** / [GitHub](https://github.com/Acode-Foundation/Acode), **[Xed-Editor](https://xed-editor.app/)** / [GitHub](https://github.com/Xed-Editor/Xed-Editor), [QuickEdit](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search) - Text / Code Editors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Acode-Foundation/Acode"
+          "githubUrl": "https://github.com/Acode-Foundation/Acode",
+          "githubStars": 8422
         },
         {
           "id": "mobile-01113",
@@ -11980,7 +12112,8 @@
           "url": "https://voiceinput.futo.tech/",
           "description": "** or [Transcribro](https://github.com/soupslurpr/Transcribro) - Voice-Input Keyboards",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/soupslurpr/Transcribro"
+          "githubUrl": "https://github.com/soupslurpr/Transcribro",
+          "githubStars": 774
         },
         {
           "id": "mobile-01114",
@@ -11991,7 +12124,8 @@
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks",
           "description": "** (search), [Livio](https://thesaurus.altervista.org/dictionary), [AARD2](https://github.com/itkach/aard2-android), [NotificationDictionary](https://github.com/tirkarthi/NotificationDictionary) or [Ciyue](https://f-droid.org/packages/org.eu.mumulhl.ciyue/) - Dictionary Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/itkach/aard2-android"
+          "githubUrl": "https://github.com/itkach/aard2-android",
+          "githubStars": 583
         },
         {
           "id": "mobile-01115",
@@ -12032,7 +12166,8 @@
           "url": "https://github.com/Akylas/OSS-DocumentScanner",
           "description": ", [Adobe Scanner](https://www.adobe.com/acrobat/mobile/scanner-app.html), [vFLat Scan](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search) or [OpenScan](https://github.com/ethereal-developers/OpenScan) - Document Scanners",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Akylas/OSS-DocumentScanner"
+          "githubUrl": "https://github.com/Akylas/OSS-DocumentScanner",
+          "githubStars": 2825
         },
         {
           "id": "mobile-01119",
@@ -12053,7 +12188,8 @@
           "url": "https://github.com/Aryan-Raj3112/episteme",
           "description": "or [LibreOffice Viewer](https://www.libreoffice.org/download-other/#android-ios) - Document Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Aryan-Raj3112/episteme"
+          "githubUrl": "https://github.com/Aryan-Raj3112/episteme",
+          "githubStars": 1706
         },
         {
           "id": "mobile-01121",
@@ -12064,7 +12200,8 @@
           "url": "https://github.com/astubenbord/paperless-mobile",
           "description": "Document Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/astubenbord/paperless-mobile"
+          "githubUrl": "https://github.com/astubenbord/paperless-mobile",
+          "githubStars": 1540
         },
         {
           "id": "mobile-01122",
@@ -12075,7 +12212,8 @@
           "url": "https://github.com/SankethBK/diaryvault",
           "description": "Diary App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SankethBK/diaryvault"
+          "githubUrl": "https://github.com/SankethBK/diaryvault",
+          "githubStars": 225
         },
         {
           "id": "mobile-01123",
@@ -12096,7 +12234,8 @@
           "url": "https://github.com/sakusaku3939/DA-Translator",
           "description": ", [Offline Translator](https://github.com/davidventura/firefox-translator), [RTranslator](https://github.com/niedev/RTranslator) or [TranslateYou](https://github.com/you-apps/TranslateYou) - Translation Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sakusaku3939/DA-Translator"
+          "githubUrl": "https://github.com/sakusaku3939/DA-Translator",
+          "githubStars": 540
         },
         {
           "id": "mobile-01125",
@@ -12107,7 +12246,8 @@
           "url": "https://play.google.com/store/apps/details?id=jp.ddo.hotmist.unicodepad",
           "description": "Emoji / Unicode Manager / [GitHub](https://github.com/Ryosuke839/UnicodePad)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Ryosuke839/UnicodePad"
+          "githubUrl": "https://github.com/Ryosuke839/UnicodePad",
+          "githubStars": 507
         },
         {
           "id": "mobile-01126",
@@ -12128,7 +12268,8 @@
           "url": "https://tasks.org/",
           "description": "** - Customizable To-Do App with Sync Support / Use F-Droid Version / [GitHub](https://github.com/tasks/tasks)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tasks/tasks"
+          "githubUrl": "https://github.com/tasks/tasks",
+          "githubStars": 5916
         },
         {
           "id": "mobile-01128",
@@ -12139,7 +12280,8 @@
           "url": "https://github.com/vishal2376/snaptick",
           "description": "** - To-Do App with Pomodoro Timer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/vishal2376/snaptick"
+          "githubUrl": "https://github.com/vishal2376/snaptick",
+          "githubStars": 776
         },
         {
           "id": "mobile-01129",
@@ -12150,7 +12292,8 @@
           "url": "https://www.any.do/",
           "description": ", [Mindwtr](https://mindwtr.app/) / [GitHub](https://github.com/dongdongbh/Mindwtr), [Orgzly-revived](https://www.orgzlyrevived.com/) / [GitHub](https://github.com/orgzly-revived/orgzly-android-revived), [Super Productivity](https://super-productivity.com/) / [GitHub](https://github.com/super-productivity/super-productivity) or [Taskito](https://taskito.io/) - To-Do Apps with Sync Support",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dongdongbh/Mindwtr"
+          "githubUrl": "https://github.com/dongdongbh/Mindwtr",
+          "githubStars": 2672
         },
         {
           "id": "mobile-01130",
@@ -12161,7 +12304,8 @@
           "url": "https://github.com/igorescodro/alkaa",
           "description": ", [Chaos Control 2](https://play.google.com/store/apps/details?id=com.tarasovmobile.cc2) or [Twos](https://www.twosapp.com/) - Simple To-Do Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/igorescodro/alkaa"
+          "githubUrl": "https://github.com/igorescodro/alkaa",
+          "githubStars": 1651
         },
         {
           "id": "mobile-01131",
@@ -12182,7 +12326,8 @@
           "url": "https://ntfy.sh/",
           "description": "** / [Discord](https://discord.gg/cT7ECsZj9w) / [GitHub](https://github.com/binwiederhier/ntfy), [AppRise](https://github.com/caronc/apprise) or [PingMe](https://pingme.lmno.pk/) - Custom Push Notifications",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/binwiederhier/ntfy"
+          "githubUrl": "https://github.com/binwiederhier/ntfy",
+          "githubStars": 36431
         },
         {
           "id": "mobile-01133",
@@ -12193,7 +12338,8 @@
           "url": "https://donotnotify.com/",
           "description": "Notification Blocker / Manager / [GitHub](https://github.com/anujja/DoNotNotify)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anujja/DoNotNotify"
+          "githubUrl": "https://github.com/anujja/DoNotNotify",
+          "githubStars": 464
         },
         {
           "id": "mobile-01134",
@@ -12204,7 +12350,8 @@
           "url": "https://github.com/RBN-Apps/Quick-Tile-Settings",
           "description": "or [QuickTiles](https://gitlab.com/flxholle/quick-tiles) - Quick Setting Tiles",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/RBN-Apps/Quick-Tile-Settings"
+          "githubUrl": "https://github.com/RBN-Apps/Quick-Tile-Settings",
+          "githubStars": 502
         },
         {
           "id": "mobile-01135",
@@ -12225,7 +12372,8 @@
           "url": "https://github.com/KieronQuinn/Smartspacer",
           "description": "Custom Android \"At a Glance\" Widget",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/KieronQuinn/Smartspacer"
+          "githubUrl": "https://github.com/KieronQuinn/Smartspacer",
+          "githubStars": 3664
         },
         {
           "id": "mobile-01137",
@@ -12236,7 +12384,8 @@
           "url": "https://github.com/Alfio010/notification-listener-android",
           "description": "Save / Pin Notifications",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Alfio010/notification-listener-android"
+          "githubUrl": "https://github.com/Alfio010/notification-listener-android",
+          "githubStars": 232
         },
         {
           "id": "mobile-01138",
@@ -12257,7 +12406,8 @@
           "url": "https://jtx.techbee.at/",
           "description": ", [Etar](https://github.com/Etar-Group/Etar-Calendar), [KashCal](https://kashcal.onekash.org/) / [GitHub](https://github.com/KashCal/KashCal), [⁠Calendula](https://codeberg.org/jlmakiola/calendula), [DigiCal](https://digibites.nl/digical) or [TimeTreeApp](https://timetreeapp.com/intl/en/) - Calendars",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Etar-Group/Etar-Calendar"
+          "githubUrl": "https://github.com/Etar-Group/Etar-Calendar",
+          "githubStars": 2656
         },
         {
           "id": "mobile-01140",
@@ -12268,7 +12418,8 @@
           "url": "https://github.com/sweakpl/qralarm-android",
           "description": "Alarm with QR Code Control",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sweakpl/qralarm-android"
+          "githubUrl": "https://github.com/sweakpl/qralarm-android",
+          "githubStars": 366
         },
         {
           "id": "mobile-01141",
@@ -12289,7 +12440,8 @@
           "url": "https://www.davx5.com/",
           "description": "Calendar, Contact & File Sync / [GitHub](https://github.com/bitfireAT/davx5-ose)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bitfireAT/davx5-ose"
+          "githubUrl": "https://github.com/bitfireAT/davx5-ose",
+          "githubStars": 3135
         },
         {
           "id": "mobile-01143",
@@ -12300,7 +12452,8 @@
           "url": "https://github.com/m-i-n-a-r/birday",
           "description": "Birthday Calendar",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/m-i-n-a-r/birday"
+          "githubUrl": "https://github.com/m-i-n-a-r/birday",
+          "githubStars": 1235
         },
         {
           "id": "mobile-01144",
@@ -12311,7 +12464,8 @@
           "url": "https://play.google.com/store/apps/details?id=prox.lab.calclock",
           "description": ", [Journal it](https://play.google.com/store/apps/details?id=org.de_studio.diary) or [TimePlanner](https://github.com/v1tzor/TimePlanner) - Planner / Journal Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/v1tzor/TimePlanner"
+          "githubUrl": "https://github.com/v1tzor/TimePlanner",
+          "githubStars": 712
         },
         {
           "id": "mobile-01145",
@@ -12322,7 +12476,8 @@
           "url": "https://github.com/Demizo/Daily_You",
           "description": "or [June](https://github.com/DenserMeerkat/June) - Daily Journal / Picture / Mood tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Demizo/Daily_You"
+          "githubUrl": "https://github.com/Demizo/Daily_You",
+          "githubStars": 1503
         },
         {
           "id": "mobile-01146",
@@ -12343,7 +12498,8 @@
           "url": "https://github.com/BlackyHawky/Clock",
           "description": "Clock / Alarm",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/BlackyHawky/Clock"
+          "githubUrl": "https://github.com/BlackyHawky/Clock",
+          "githubStars": 1272
         },
         {
           "id": "mobile-01148",
@@ -12354,7 +12510,8 @@
           "url": "https://github.com/vicolo-dev/chrono",
           "description": "Clock / Alarm",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/vicolo-dev/chrono"
+          "githubUrl": "https://github.com/vicolo-dev/chrono",
+          "githubStars": 1836
         },
         {
           "id": "mobile-01149",
@@ -12375,7 +12532,8 @@
           "url": "https://github.com/iSoron/uhabits",
           "description": "** - Habit Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/iSoron/uhabits"
+          "githubUrl": "https://github.com/iSoron/uhabits",
+          "githubStars": 10567
         },
         {
           "id": "mobile-01151",
@@ -12386,7 +12544,8 @@
           "url": "https://github.com/FriesI23/mhabit",
           "description": "** - Habit Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FriesI23/mhabit"
+          "githubUrl": "https://github.com/FriesI23/mhabit",
+          "githubStars": 1782
         },
         {
           "id": "mobile-01152",
@@ -12407,7 +12566,8 @@
           "url": "https://github.com/ofalvai/HabitBuilder",
           "description": "Habit Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ofalvai/HabitBuilder"
+          "githubUrl": "https://github.com/ofalvai/HabitBuilder",
+          "githubStars": 296
         },
         {
           "id": "mobile-01154",
@@ -12418,7 +12578,8 @@
           "url": "https://github.com/1372Slash/Zenith",
           "description": "Habit Tracker / App Blocker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/1372Slash/Zenith"
+          "githubUrl": "https://github.com/1372Slash/Zenith",
+          "githubStars": 608
         },
         {
           "id": "mobile-01155",
@@ -12439,7 +12600,8 @@
           "url": "https://github.com/shub39/Grit",
           "description": "Habit Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/shub39/Grit"
+          "githubUrl": "https://github.com/shub39/Grit",
+          "githubStars": 1271
         },
         {
           "id": "mobile-01157",
@@ -12470,7 +12632,8 @@
           "url": "https://github.com/sweakpl/unlock-master",
           "description": "Digital Habit Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/sweakpl/unlock-master"
+          "githubUrl": "https://github.com/sweakpl/unlock-master",
+          "githubStars": 75
         },
         {
           "id": "mobile-01160",
@@ -12481,7 +12644,8 @@
           "url": "https://github.com/akaMrNagar/Mindful",
           "description": "Digital Productivity Tracker / App Blocker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/akaMrNagar/Mindful"
+          "githubUrl": "https://github.com/akaMrNagar/Mindful",
+          "githubStars": 913
         },
         {
           "id": "mobile-01161",
@@ -12502,7 +12666,8 @@
           "url": "https://github.com/mhss1/MyBrain",
           "description": "Productivity Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mhss1/MyBrain"
+          "githubUrl": "https://github.com/mhss1/MyBrain",
+          "githubStars": 2278
         },
         {
           "id": "mobile-01163",
@@ -12513,7 +12678,8 @@
           "url": "https://github.com/Razeeman/Android-SimpleTimeTracker",
           "description": "Productivity / Time Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Razeeman/Android-SimpleTimeTracker"
+          "githubUrl": "https://github.com/Razeeman/Android-SimpleTimeTracker",
+          "githubStars": 1279
         },
         {
           "id": "mobile-01164",
@@ -12534,7 +12700,8 @@
           "url": "https://github.com/adrcotfas/Goodtime",
           "description": "Productivity Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/adrcotfas/Goodtime"
+          "githubUrl": "https://github.com/adrcotfas/Goodtime",
+          "githubStars": 1976
         },
         {
           "id": "mobile-01166",
@@ -12545,7 +12712,8 @@
           "url": "https://github.com/Medvedev91/timeto.me",
           "description": "Time Management Tracker / [GitHub](https://github.com/Medvedev91/timeto.me)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Medvedev91/timeto.me"
+          "githubUrl": "https://github.com/Medvedev91/timeto.me",
+          "githubStars": 749
         },
         {
           "id": "mobile-01167",
@@ -12566,7 +12734,8 @@
           "url": "https://www.android.com/intl/en_au/learn-find-hub/",
           "description": "**, [FMD](https://fmd-foss.org/) / [GitLab](https://gitlab.com/fmd-foss/fmd-android), [PhoneTrack](https://github.com/julien-nc/phonetrack), [2](https://gitlab.com/eneiluj/phonetrack-android) or [AutoWhatsAppTriggers](https://play.google.com/store/apps/details?id=om.roitman.autowhatsapptriggers) - Track Phones Location",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/julien-nc/phonetrack"
+          "githubUrl": "https://github.com/julien-nc/phonetrack",
+          "githubStars": 193
         },
         {
           "id": "mobile-01169",
@@ -12577,7 +12746,8 @@
           "url": "https://owntracks.org/",
           "description": ", [Hauk](https://github.com/bilde2910/Hauk), [Positional](https://github.com/Hamza417/Positional), [2](https://github.com/mtrewartha/positional), [GPSCockpit](https://github.com/woheller69/gpscockpit), [GPSTest](https://play.google.com/store/apps/details?id=com.android.gpstest) or [GnssLogger](https://play.google.com/store/apps/details?id=com.google.android.apps.location.gps.gnsslogger) - Track Own Location / GPS",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bilde2910/Hauk"
+          "githubUrl": "https://github.com/bilde2910/Hauk",
+          "githubStars": 959
         },
         {
           "id": "mobile-01170",
@@ -12588,7 +12758,8 @@
           "url": "https://github.com/Semper-Viventem/MetaRadar",
           "description": "Track Devices Following You",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Semper-Viventem/MetaRadar"
+          "githubUrl": "https://github.com/Semper-Viventem/MetaRadar",
+          "githubStars": 1620
         },
         {
           "id": "mobile-01171",
@@ -12619,7 +12790,8 @@
           "url": "https://github.com/Akylas/alpimaps",
           "description": "Offline Maps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Akylas/alpimaps"
+          "githubUrl": "https://github.com/Akylas/alpimaps",
+          "githubStars": 201
         },
         {
           "id": "mobile-01174",
@@ -12630,7 +12802,8 @@
           "url": "https://github.com/woheller69/lavatories",
           "description": "Public Toilet Map",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/woheller69/lavatories"
+          "githubUrl": "https://github.com/woheller69/lavatories",
+          "githubStars": 117
         },
         {
           "id": "mobile-01175",
@@ -12681,7 +12854,8 @@
           "url": "https://github.com/breezy-weather/breezy-weather",
           "description": "**",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/breezy-weather/breezy-weather"
+          "githubUrl": "https://github.com/breezy-weather/breezy-weather",
+          "githubStars": 12613
         },
         {
           "id": "mobile-01180",
@@ -12692,7 +12866,8 @@
           "url": "https://github.com/PranshulGG/WeatherMaster",
           "description": "**",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PranshulGG/WeatherMaster"
+          "githubUrl": "https://github.com/PranshulGG/WeatherMaster",
+          "githubStars": 3226
         },
         {
           "id": "mobile-01181",
@@ -12713,7 +12888,8 @@
           "url": "https://github.com/Akylas/oss-weather",
           "description": "OSS Weather — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Akylas/oss-weather"
+          "githubUrl": "https://github.com/Akylas/oss-weather",
+          "githubStars": 508
         },
         {
           "id": "mobile-01183",
@@ -12734,7 +12910,8 @@
           "url": "https://github.com/DarkMooNight/Rain",
           "description": "Rain — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/DarkMooNight/Rain"
+          "githubUrl": "https://github.com/DarkMooNight/Rain",
+          "githubStars": 1111
         },
         {
           "id": "mobile-01185",
@@ -12785,7 +12962,8 @@
           "url": "https://github.com/davidtakac/bura",
           "description": "Bura — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/davidtakac/bura"
+          "githubUrl": "https://github.com/davidtakac/bura",
+          "githubStars": 400
         },
         {
           "id": "mobile-01190",
@@ -12796,7 +12974,8 @@
           "url": "https://github.com/woheller69/omweather",
           "description": "omWeather — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/woheller69/omweather"
+          "githubUrl": "https://github.com/woheller69/omweather",
+          "githubStars": 626
         },
         {
           "id": "mobile-01191",
@@ -12817,7 +12996,8 @@
           "url": "https://github.com/forrestguice/SuntimesWidget",
           "description": "Sunlight / Moonlight Display App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/forrestguice/SuntimesWidget"
+          "githubUrl": "https://github.com/forrestguice/SuntimesWidget",
+          "githubStars": 463
         },
         {
           "id": "mobile-01193",
@@ -12838,7 +13018,8 @@
           "url": "https://www.emuready.com/",
           "description": "** - Mobile Game Emulation Compatibility / Info / [Discord](https://discord.gg/CYhCzApXav) / [GitHub](https://github.com/Producdevity/EmuReady)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Producdevity/EmuReady"
+          "githubUrl": "https://github.com/Producdevity/EmuReady",
+          "githubStars": 572
         },
         {
           "id": "mobile-01195",
@@ -12849,7 +13030,8 @@
           "url": "https://termux.dev/",
           "description": "** - Terminal Emulator / [GUI](https://github.com/termux/termux-gui) / [Beautify](https://github.com/mayTermux/myTermux) / [Matrix](https://matrix.to/#/#Termux:matrix.org) / [Subreddit](https://www.reddit.com/r/termux) / [Telegram](https://telegram.me/termux24x7) / [Discord](https://discord.gg/HXpF69X) / [GitHub](https://github.com/termux/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/termux/termux-gui"
+          "githubUrl": "https://github.com/termux/termux-gui",
+          "githubStars": 1235
         },
         {
           "id": "mobile-01196",
@@ -12860,7 +13042,8 @@
           "url": "https://gamenative.app/",
           "description": "** - Game Emulator / Launcher / GOG, Steam & Epic Games / [Discord](https://discord.gg/2hKv4VfZfE) / [GitHub](https://github.com/utkarshdalal/GameNative)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/utkarshdalal/GameNative"
+          "githubUrl": "https://github.com/utkarshdalal/GameNative",
+          "githubStars": 12622
         },
         {
           "id": "mobile-01197",
@@ -12881,7 +13064,8 @@
           "url": "https://github.com/xoureldeen/Vectras-VM-Android",
           "description": "Windows Emulator on Android / Terminal Emulators / OS Environments",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/xoureldeen/Vectras-VM-Android"
+          "githubUrl": "https://github.com/xoureldeen/Vectras-VM-Android",
+          "githubStars": 2899
         },
         {
           "id": "mobile-01199",
@@ -12902,7 +13086,8 @@
           "url": "https://docs.udroid.org/",
           "description": "Ubuntu Emulator / [GitHub](https://github.com/RandomCoderOrg/ubuntu-on-android)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/RandomCoderOrg/ubuntu-on-android"
+          "githubUrl": "https://github.com/RandomCoderOrg/ubuntu-on-android",
+          "githubStars": 1627
         },
         {
           "id": "mobile-01201",
@@ -12923,7 +13108,8 @@
           "url": "https://github.com/Producdevity/gamehub-lite",
           "description": "Game Emulator / Launcher",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Producdevity/gamehub-lite"
+          "githubUrl": "https://github.com/Producdevity/gamehub-lite",
+          "githubStars": 2159
         },
         {
           "id": "mobile-01203",
@@ -12934,7 +13120,8 @@
           "url": "https://droid-deck.dev/",
           "description": "SteamOS + Big Picture Mode for Android / [Discord](https://discord.gg/JRGAvawjsm) / [GitHub](https://github.com/Droid-Deck/DroidDeck)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Droid-Deck/DroidDeck"
+          "githubUrl": "https://github.com/Droid-Deck/DroidDeck",
+          "githubStars": 0
         },
         {
           "id": "mobile-01204",
@@ -12955,7 +13142,8 @@
           "url": "https://github.com/K11MCH1/AdrenoToolsDrivers",
           "description": "Adreno Drivers for Android Emulators",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/K11MCH1/AdrenoToolsDrivers"
+          "githubUrl": "https://github.com/K11MCH1/AdrenoToolsDrivers",
+          "githubStars": 5246
         },
         {
           "id": "mobile-01206",
@@ -12996,7 +13184,8 @@
           "url": "https://github.com/MustardChef/WSABuilds",
           "description": "** - Windows Subsystem / Pre-built Binaries",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MustardChef/WSABuilds"
+          "githubUrl": "https://github.com/MustardChef/WSABuilds",
+          "githubStars": 19482
         },
         {
           "id": "mobile-01210",
@@ -13057,7 +13246,8 @@
           "url": "https://github.com/budtmo/docker-android",
           "description": "Android on Docker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/budtmo/docker-android"
+          "githubUrl": "https://github.com/budtmo/docker-android",
+          "githubStars": 16358
         },
         {
           "id": "mobile-01216",
@@ -13118,7 +13308,8 @@
           "url": "https://github.com/daryan044/tessera-linux",
           "description": "Debian-Based",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/daryan044/tessera-linux"
+          "githubUrl": "https://github.com/daryan044/tessera-linux",
+          "githubStars": 494
         },
         {
           "id": "mobile-01222",
@@ -13129,7 +13320,8 @@
           "url": "https://github.com/meefik/linuxdeploy",
           "description": "Install and run GNU/Linux on Android + TV Boxes",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/meefik/linuxdeploy"
+          "githubUrl": "https://github.com/meefik/linuxdeploy",
+          "githubStars": 5993
         },
         {
           "id": "mobile-01223",
@@ -13170,7 +13362,8 @@
           "url": "https://gitlab.com/proninyaroslav/libretorrent",
           "description": "** - Torrent Client / Doesn't Allow Binding / [Telegram](https://t.me/LibreTorrent) / [GitHub](https://github.com/proninyaroslav/libretorrent)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/proninyaroslav/libretorrent"
+          "githubUrl": "https://github.com/proninyaroslav/libretorrent",
+          "githubStars": 4259
         },
         {
           "id": "mobile-01227",
@@ -13221,7 +13414,8 @@
           "url": "https://github.com/YouROK/TorrServe",
           "description": "Torrent Client",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/YouROK/TorrServe"
+          "githubUrl": "https://github.com/YouROK/TorrServe",
+          "githubStars": 898
         },
         {
           "id": "mobile-01232",
@@ -13242,7 +13436,8 @@
           "url": "https://github.com/erickok/transdroid",
           "description": ", [2](https://www.transdroid.org) - Manage BitTorrent Clients / [F-Droid](https://f-droid.org/packages/org.transdroid.full/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/erickok/transdroid"
+          "githubUrl": "https://github.com/erickok/transdroid",
+          "githubStars": 1454
         },
         {
           "id": "mobile-01234",
@@ -13303,7 +13498,8 @@
           "url": "https://voice.woitaschek.de/",
           "description": "** - Audiobook Player / [GitHub](https://github.com/PaulWoitaschek/Voice/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PaulWoitaschek/Voice"
+          "githubUrl": "https://github.com/PaulWoitaschek/Voice",
+          "githubStars": 3460
         },
         {
           "id": "mobile-01240",
@@ -13324,7 +13520,8 @@
           "url": "https://forum.mobilism.org/viewforum.php?f=398",
           "description": "**, [2](https://forum.mobilism.me/viewforum.php?f=398) or [Mobilism Material](https://github.com/LosLonelyDevs/Mobilism-Material) - Requires Sign-Up / [User Ranks](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/mobilism-ranks.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LosLonelyDevs/Mobilism-Material"
+          "githubUrl": "https://github.com/LosLonelyDevs/Mobilism-Material",
+          "githubStars": 242
         },
         {
           "id": "mobile-01242",
@@ -13335,7 +13532,8 @@
           "url": "https://github.com/mudlej/mj_pdf",
           "description": "PDF Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mudlej/mj_pdf"
+          "githubUrl": "https://github.com/mudlej/mj_pdf",
+          "githubStars": 843
         },
         {
           "id": "mobile-01243",
@@ -13366,7 +13564,8 @@
           "url": "https://github.com/Goodwy/PlayBook",
           "description": "Audiobook Player",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Goodwy/PlayBook"
+          "githubUrl": "https://github.com/Goodwy/PlayBook",
+          "githubStars": 138
         },
         {
           "id": "mobile-01246",
@@ -13377,7 +13576,8 @@
           "url": "https://github.com/Promises/LibriSync",
           "description": "Audible DRM Remover / Manager",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Promises/LibriSync"
+          "githubUrl": "https://github.com/Promises/LibriSync",
+          "githubStars": 34
         },
         {
           "id": "mobile-01247",
@@ -13398,7 +13598,8 @@
           "url": "https://github.com/HapeLee/legado-with-MD3/releases",
           "description": "Ebook Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/HapeLee/legado-with-MD3"
+          "githubUrl": "https://github.com/HapeLee/legado-with-MD3",
+          "githubStars": 7995
         },
         {
           "id": "mobile-01249",
@@ -13409,7 +13610,8 @@
           "url": "https://github.com/Acclorite/book-story",
           "description": "Ebook Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Acclorite/book-story"
+          "githubUrl": "https://github.com/Acclorite/book-story",
+          "githubStars": 1465
         },
         {
           "id": "mobile-01250",
@@ -13430,7 +13632,8 @@
           "url": "https://github.com/Aryan-Raj3112/episteme",
           "description": "Ebook Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Aryan-Raj3112/episteme"
+          "githubUrl": "https://github.com/Aryan-Raj3112/episteme",
+          "githubStars": 1706
         },
         {
           "id": "mobile-01252",
@@ -13441,7 +13644,8 @@
           "url": "https://github.com/JellyBookOrg/JellyBook",
           "description": "Ebook Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JellyBookOrg/JellyBook"
+          "githubUrl": "https://github.com/JellyBookOrg/JellyBook",
+          "githubStars": 860
         },
         {
           "id": "mobile-01253",
@@ -13452,7 +13656,8 @@
           "url": "https://github.com/elementdavv/chaka",
           "description": "Ebook Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/elementdavv/chaka"
+          "githubUrl": "https://github.com/elementdavv/chaka",
+          "githubStars": 138
         },
         {
           "id": "mobile-01254",
@@ -13463,7 +13668,8 @@
           "url": "https://anx.anxcye.com/",
           "description": "Ebook Reader / [GitHub](https://github.com/anxcye/anx-reader)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anxcye/anx-reader"
+          "githubUrl": "https://github.com/anxcye/anx-reader",
+          "githubStars": 9554
         },
         {
           "id": "mobile-01255",
@@ -13484,7 +13690,8 @@
           "url": "https://github.com/Sav22999/sav-pdf-viewer-pro",
           "description": "PDF Reader",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Sav22999/sav-pdf-viewer-pro"
+          "githubUrl": "https://github.com/Sav22999/sav-pdf-viewer-pro",
+          "githubStars": 173
         },
         {
           "id": "mobile-01257",
@@ -13505,7 +13712,8 @@
           "url": "https://github.com/Pool-Of-Tears/Myne",
           "description": "Read Ebooks from Project Gutenberg",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Pool-Of-Tears/Myne"
+          "githubUrl": "https://github.com/Pool-Of-Tears/Myne",
+          "githubStars": 1557
         },
         {
           "id": "mobile-01259",
@@ -13526,7 +13734,8 @@
           "url": "https://aftergleam.app/",
           "description": "Research Paper Reader / [GitHub](https://github.com/jakobkreft/Aftergleam)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jakobkreft/Aftergleam"
+          "githubUrl": "https://github.com/jakobkreft/Aftergleam",
+          "githubStars": 62
         },
         {
           "id": "mobile-01261",
@@ -13537,7 +13746,8 @@
           "url": "https://github.com/mateusz-bak/openreads",
           "description": ", [NeverTooManyBooks](https://github.com/tfonteyn/NeverTooManyBooks) or [Basmo](https://basmo.app/) - Book Managers / Trackers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mateusz-bak/openreads"
+          "githubUrl": "https://github.com/mateusz-bak/openreads",
+          "githubStars": 1736
         },
         {
           "id": "mobile-01262",
@@ -13558,7 +13768,8 @@
           "url": "https://github.com/terrakok/Wikwok",
           "description": "Random Wiki Article Viewer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/terrakok/Wikwok"
+          "githubUrl": "https://github.com/terrakok/Wikwok",
+          "githubStars": 168
         },
         {
           "id": "mobile-01264",
@@ -13569,7 +13780,8 @@
           "url": "https://play.google.com/store/apps/details?id=com.viewer.comicscreen",
           "description": "or [Bubble2](https://github.com/edeso/bubble2) - Comic Readers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/edeso/bubble2"
+          "githubUrl": "https://github.com/edeso/bubble2",
+          "githubStars": 136
         },
         {
           "id": "mobile-01265",
@@ -13580,7 +13792,8 @@
           "url": "https://github.com/LNReader/lnreader",
           "description": "/ [Discord](https://discord.com/invite/QdcWN4MD63), [Futon](https://landing-futon.pages.dev) / [Discord](https://discord.gg/9sqBHXhwzz) / [GitHub](https://github.com/AppFuton/Futon/), [QuickNovel](https://github.com/LagradOst/QuickNovel), [Ranobe](https://github.com/ranobe-org/ranobe), [⁠Zangetsu](https://zangetsu.online/) / [Discord](https://discord.gg/F8wX2eN8Yw) / [GitHub](https://github.com/Spyou/Zangetsu), [⁠Bunori](https://github.com/bunoriapp/bunori) / [Discord](https://discord.gg/WzpTJuS4JT), [⁠Kotatsu-Redo](https://github.com/Kotatsu-Redo/Kotatsu-Redo) / [Discord](https://discord.com/invite/sfPJSQNxfW) or [IReader](https://ireaderorg.netlify.app/) - Light Novels",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LNReader/lnreader"
+          "githubUrl": "https://github.com/LNReader/lnreader",
+          "githubStars": 3087
         },
         {
           "id": "mobile-01266",
@@ -13611,7 +13824,8 @@
           "url": "https://mihon.app/",
           "description": "** - Manga Reader / [Extensions](https://keiyoushi.github.io/extensions/), [2](https://discord.gg/3FbCpdKbdY), [3](https://wotaku.wiki/ext/mihon), [4](https://github.com/Nyora-Manga/nyora-mihon) / [Endorsed Forks](https://mihon.app/forks/), [2](https://github.com/nekomangaorg/Neko), [3](https://komikku-app.github.io/), [4](https://yuzono.github.io/) / [Avoid Fakes](https://mihon.app/news/2025-11-05-potential-threat) / [Discord](https://discord.gg/mihon) / [GitHub](https://github.com/mihonapp/mihon)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Nyora-Manga/nyora-mihon"
+          "githubUrl": "https://github.com/Nyora-Manga/nyora-mihon",
+          "githubStars": 23
         },
         {
           "id": "mobile-01269",
@@ -13632,7 +13846,8 @@
           "url": "https://landing-futon.pages.dev",
           "description": "/ [Discord](https://discord.gg/9sqBHXhwzz) / [GitHub](https://github.com/AppFuton/Futon/), [⁠Usagi](https://yumemi.moe/) / [Plugins](https://github.com/InvalidDavid/UMA) / [GitHub](https://github.com/UsagiApp/Usagi) or [⁠Kotatsu-Redo](https://github.com/Kotatsu-Redo/Kotatsu-Redo) / [Discord](https://discord.com/invite/sfPJSQNxfW) - Manga Readers / Kotatsu Forks",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AppFuton/Futon"
+          "githubUrl": "https://github.com/AppFuton/Futon",
+          "githubStars": 527
         },
         {
           "id": "mobile-01271",
@@ -13643,7 +13858,8 @@
           "url": "https://zangetsu.online/",
           "description": "Manga Reader / [Discord](https://discord.gg/F8wX2eN8Yw) / [GitHub](https://github.com/Spyou/Zangetsu)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Spyou/Zangetsu"
+          "githubUrl": "https://github.com/Spyou/Zangetsu",
+          "githubStars": 732
         },
         {
           "id": "mobile-01272",
@@ -13674,7 +13890,8 @@
           "url": "https://github.com/Drumber/Kitsune",
           "description": "Manga Tracker",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Drumber/Kitsune"
+          "githubUrl": "https://github.com/Drumber/Kitsune",
+          "githubStars": 248
         },
         {
           "id": "mobile-01275",
@@ -13695,7 +13912,8 @@
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks",
           "description": "** (search) / [Forum](https://forum.powerampapp.com/), **[RootlessJamesDSP](https://github.com/timschneeb/RootlessJamesDSP)** / [Guide](https://rentry.co/rootlessjamesdsp-guide), [FlowEQ](https://play.google.com/store/apps/details?id=com.floweq.equalizer), [⁠Echo Equalizer](https://play.google.com/store/apps/details?id=com.hapibits.soundlift), [Wavelet](https://play.google.com/store/apps/details?id=com.pittvandewitt.wavelet) or [Flat Equalizer](https://play.google.com/store/apps/details?id=com.jazibkhan.equalizer) - Audio Equalizers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/timschneeb/RootlessJamesDSP"
+          "githubUrl": "https://github.com/timschneeb/RootlessJamesDSP",
+          "githubStars": 1799
         },
         {
           "id": "mobile-01277",
@@ -13716,7 +13934,8 @@
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks",
           "description": "** (search), [⁠Litz Audio](https://arturoatomplay.github.io/litz-audio/) / [GitHub](https://github.com/ArturoAtomplay/litz-audio) or [Audio Share](https://github.com/mkckr0/audio-share) - Stream Audio Between Devices",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ArturoAtomplay/litz-audio"
+          "githubUrl": "https://github.com/ArturoAtomplay/litz-audio",
+          "githubStars": 21
         },
         {
           "id": "mobile-01279",
@@ -13727,7 +13946,8 @@
           "url": "https://kawaiidango.github.io/pano-scrobbler/",
           "description": "** - Android Scrobbler / [GitHub](https://github.com/kawaiiDango/pano-scrobbler)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kawaiiDango/pano-scrobbler"
+          "githubUrl": "https://github.com/kawaiiDango/pano-scrobbler",
+          "githubStars": 2448
         },
         {
           "id": "mobile-01280",
@@ -13738,7 +13958,8 @@
           "url": "https://github.com/d4rken-org/capod",
           "description": "**, [OpenPods](https://github.com/adolfintel/OpenPods) or [MaterialPods](https://play.google.com/store/apps/details?id=com.pryshedko.materialpods) - AirPod Monitors / Battery Trackers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/d4rken-org/capod"
+          "githubUrl": "https://github.com/d4rken-org/capod",
+          "githubStars": 1293
         },
         {
           "id": "mobile-01281",
@@ -13749,7 +13970,8 @@
           "url": "https://github.com/kavishdevar/librepods",
           "description": "Add AirPod Features to Android / [Root Requirements](https://github.com/kavishdevar/librepods#root-requirement)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kavishdevar/librepods"
+          "githubUrl": "https://github.com/kavishdevar/librepods",
+          "githubStars": 31493
         },
         {
           "id": "mobile-01282",
@@ -13760,7 +13982,8 @@
           "url": "https://github.com/TecCheck/FastLyrics",
           "description": "or [Rush](https://github.com/shub39/Rush) - Live Lyrics Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TecCheck/FastLyrics"
+          "githubUrl": "https://github.com/TecCheck/FastLyrics",
+          "githubStars": 216
         },
         {
           "id": "mobile-01283",
@@ -13771,7 +13994,8 @@
           "url": "https://github.com/metabrainz/listenbrainz-android",
           "description": "or [MusicSearch](https://github.com/lydavid/MusicSearch) - Music Tracking / Rating",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/metabrainz/listenbrainz-android"
+          "githubUrl": "https://github.com/metabrainz/listenbrainz-android",
+          "githubStars": 230
         },
         {
           "id": "mobile-01284",
@@ -13812,7 +14036,8 @@
           "url": "https://omega-destroyer.github.io/PairFree/",
           "description": "/ [GitHub](https://github.com/Omega-Destroyer/PairFree) or [⁠QuickBuds](https://github.com/spizganed/QuickBuds) - Wireless Earbud Managers + Equalizers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Omega-Destroyer/PairFree"
+          "githubUrl": "https://github.com/Omega-Destroyer/PairFree",
+          "githubStars": 633
         },
         {
           "id": "mobile-01288",
@@ -13833,7 +14058,8 @@
           "url": "https://github.com/woheller69/audio-analyzer-for-android",
           "description": "or [Spectroid](https://play.google.com/store/apps/details?id=org.intoorbit.spectrum) - Audio Spectrum Analyzers / Spectrograms",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/woheller69/audio-analyzer-for-android"
+          "githubUrl": "https://github.com/woheller69/audio-analyzer-for-android",
+          "githubStars": 425
         },
         {
           "id": "mobile-01290",
@@ -13844,7 +14070,8 @@
           "url": "https://github.com/Kwasow/Musekit",
           "description": "or [Tack](https://github.com/patzly/tack-android) - Tuning Fork / Metronome",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Kwasow/Musekit"
+          "githubUrl": "https://github.com/Kwasow/Musekit",
+          "githubStars": 78
         },
         {
           "id": "mobile-01291",
@@ -13855,7 +14082,8 @@
           "url": "https://github.com/aghontpi/ad-silence",
           "description": "Mutes Ads on Music Platforms",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/aghontpi/ad-silence"
+          "githubUrl": "https://github.com/aghontpi/ad-silence",
+          "githubStars": 412
         },
         {
           "id": "mobile-01292",
@@ -13896,7 +14124,8 @@
           "url": "https://github.com/namidaco/namida",
           "description": "** / [Telegram](https://t.me/namida_official) / [Discord](https://discord.gg/WeY7DTVChT)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/namidaco/namida"
+          "githubUrl": "https://github.com/namidaco/namida",
+          "githubStars": 7275
         },
         {
           "id": "mobile-01296",
@@ -13927,7 +14156,8 @@
           "url": "https://github.com/eddyizm/tempus",
           "description": "** or [Ultrasonic](https://gitlab.com/ultrasonic/ultrasonic) - Subsonic Clients / [Audio Servers](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/audio#wiki_.25B7_audio_servers)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/eddyizm/tempus"
+          "githubUrl": "https://github.com/eddyizm/tempus",
+          "githubStars": 1517
         },
         {
           "id": "mobile-01299",
@@ -13938,7 +14168,8 @@
           "url": "https://rhythmweb.vercel.app/",
           "description": "/ [GitHub](https://github.com/cromaguy/Rhythm)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/cromaguy/Rhythm"
+          "githubUrl": "https://github.com/cromaguy/Rhythm",
+          "githubStars": 1210
         },
         {
           "id": "mobile-01300",
@@ -13959,7 +14190,8 @@
           "url": "https://github.com/AkaneTan/Gramophone",
           "description": "Gramophone — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AkaneTan/Gramophone"
+          "githubUrl": "https://github.com/AkaneTan/Gramophone",
+          "githubStars": 2467
         },
         {
           "id": "mobile-01302",
@@ -13980,7 +14212,8 @@
           "url": "https://github.com/PixelPlayerHQ/PixelPlayerOSS",
           "description": "PixelPlayer — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PixelPlayerHQ/PixelPlayerOSS"
+          "githubUrl": "https://github.com/PixelPlayerHQ/PixelPlayerOSS",
+          "githubStars": 536
         },
         {
           "id": "mobile-01304",
@@ -14001,7 +14234,8 @@
           "url": "https://github.com/OxygenCobalt/Auxio/",
           "description": "Auxio — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/OxygenCobalt/Auxio"
+          "githubUrl": "https://github.com/OxygenCobalt/Auxio",
+          "githubStars": 4642
         },
         {
           "id": "mobile-01306",
@@ -14012,7 +14246,8 @@
           "url": "https://retromusic.app/",
           "description": "/ [GitHub](https://github.com/RetroMusicPlayer/RetroMusicPlayer)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/RetroMusicPlayer/RetroMusicPlayer"
+          "githubUrl": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
+          "githubStars": 5459
         },
         {
           "id": "mobile-01307",
@@ -14033,7 +14268,8 @@
           "url": "https://github.com/chr56/Phonograph_Plus",
           "description": "Phonograph Plus — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/chr56/Phonograph_Plus"
+          "githubUrl": "https://github.com/chr56/Phonograph_Plus",
+          "githubStars": 757
         },
         {
           "id": "mobile-01309",
@@ -14044,7 +14280,8 @@
           "url": "https://github.com/dn0ne/lotus",
           "description": ", [2](https://f-droid.org/packages/com.dn0ne.lotus)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dn0ne/lotus"
+          "githubUrl": "https://github.com/dn0ne/lotus",
+          "githubStars": 728
         },
         {
           "id": "mobile-01310",
@@ -14055,7 +14292,8 @@
           "url": "https://github.com/Moriafly/SaltPlayerSource",
           "description": "Salt Player — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Moriafly/SaltPlayerSource"
+          "githubUrl": "https://github.com/Moriafly/SaltPlayerSource",
+          "githubStars": 7954
         },
         {
           "id": "mobile-01311",
@@ -14066,7 +14304,8 @@
           "url": "https://harmonoid.com/",
           "description": "/ [GitHub](https://github.com/harmonoid/harmonoid)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/harmonoid/harmonoid"
+          "githubUrl": "https://github.com/harmonoid/harmonoid",
+          "githubStars": 4859
         },
         {
           "id": "mobile-01312",
@@ -14077,7 +14316,8 @@
           "url": "https://github.com/finamp-app/finamp",
           "description": "or [Fintunes](https://www.fintunes.app/) / [GitHub](https://github.com/leinelissen/jellyfin-audio-player) - Jellyfin Audio Players",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/finamp-app/finamp"
+          "githubUrl": "https://github.com/finamp-app/finamp",
+          "githubStars": 4732
         },
         {
           "id": "mobile-01313",
@@ -14088,7 +14328,8 @@
           "url": "https://archivetune.miuka.moe/",
           "description": "** - Multi-Platform Streaming / [Modules](https://github.com/rukamori/ArchiveTuneModules) / [Telegram](https://t.me/ArchiveTuneGC) / [Discord](https://discord.com/invite/XF2fpb9rTq) / [GitHub](https://github.com/rukamori/ArchiveTune)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rukamori/ArchiveTuneModules"
+          "githubUrl": "https://github.com/rukamori/ArchiveTuneModules",
+          "githubStars": 11
         },
         {
           "id": "mobile-01314",
@@ -14099,7 +14340,8 @@
           "url": "https://newpipe.net/",
           "description": "Multi-Platform Streaming / [Backup Convert/Merge](https://kraxen72.github.io/npconv/) / [GitHub](https://github.com/TeamNewPipe/NewPipe/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TeamNewPipe/NewPipe"
+          "githubUrl": "https://github.com/TeamNewPipe/NewPipe",
+          "githubStars": 41705
         },
         {
           "id": "mobile-01315",
@@ -14110,7 +14352,8 @@
           "url": "https://github.com/acszo/Redomi/",
           "description": "Multi-Platform Streaming",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/acszo/Redomi"
+          "githubUrl": "https://github.com/acszo/Redomi",
+          "githubStars": 619
         },
         {
           "id": "mobile-01316",
@@ -14121,7 +14364,8 @@
           "url": "https://echomusicdocs.vercel.app/",
           "description": "Multi-Platform Streaming / [Discord](https://discord.com/invite/J3WvbBUU8Z) / [GitHub](https://github.com/brahmkshatriya/echo)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/brahmkshatriya/echo"
+          "githubUrl": "https://github.com/brahmkshatriya/echo",
+          "githubStars": 3687
         },
         {
           "id": "mobile-01317",
@@ -14132,7 +14376,8 @@
           "url": "https://github.com/23fpsz/Quackify",
           "description": ", [Encore](https://rentry.co/FMHYB64#encore) or [Spotify (official)](https://play.google.com/store/apps/details?id=com.spotify.music) - Spotify Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/23fpsz/Quackify"
+          "githubUrl": "https://github.com/23fpsz/Quackify",
+          "githubStars": 333
         },
         {
           "id": "mobile-01318",
@@ -14143,7 +14388,8 @@
           "url": "https://spotivity.me/",
           "description": "/ [Mute Ads](https://play.google.com/store/apps/details?id=live.teekamsuthar.mutify), [2](https://github.com/aghontpi/ad-silence) / [Stats](https://stats.fm/) / [Improved Lyrics](https://github.com/WXRIW/Lyricify-App)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/aghontpi/ad-silence"
+          "githubUrl": "https://github.com/aghontpi/ad-silence",
+          "githubStars": 412
         },
         {
           "id": "mobile-01319",
@@ -14154,7 +14400,8 @@
           "url": "https://github.com/caruno-git/Revera",
           "description": "Multi-Platform Streaming / Plugin-Based",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/caruno-git/Revera"
+          "githubUrl": "https://github.com/caruno-git/Revera",
+          "githubStars": 635
         },
         {
           "id": "mobile-01320",
@@ -14165,7 +14412,8 @@
           "url": "https://beatboss.thevolecitor.qzz.io/",
           "description": "Multi-Platform Streaming / [Discord](https://discord.gg/85jnfZGfV5) / [GitHub](https://github.com/TheVolecitor/BeatBoss)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TheVolecitor/BeatBoss"
+          "githubUrl": "https://github.com/TheVolecitor/BeatBoss",
+          "githubStars": 183
         },
         {
           "id": "mobile-01321",
@@ -14206,7 +14454,8 @@
           "url": "https://mochy.fun/",
           "description": "Streaming / [GitHub](https://github.com/realidkroo/Mochy-Music)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/realidkroo/Mochy-Music"
+          "githubUrl": "https://github.com/realidkroo/Mochy-Music",
+          "githubStars": 12200
         },
         {
           "id": "mobile-01325",
@@ -14227,7 +14476,8 @@
           "url": "https://github.com/Sheathed/Saturn",
           "description": "or [Refreezer](https://github.com/DJDoubleD/refreezer) - Deezer / FLAC / Requires Premium (Firehawk52)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Sheathed/Saturn"
+          "githubUrl": "https://github.com/Sheathed/Saturn",
+          "githubStars": 126
         },
         {
           "id": "mobile-01327",
@@ -14248,7 +14498,8 @@
           "url": "https://play.google.com/store/apps/details?id=deezer.android.app",
           "description": "Streaming / [Availability](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/deezer-availability.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13478
         },
         {
           "id": "mobile-01329",
@@ -14259,7 +14510,8 @@
           "url": "https://morphe.software/",
           "description": "** - Ad-Free YouTube Patcher / [X](https://x.com/MorpheApp) / [Easy Install / Updates](https://wispydocs.pages.dev/morphe-piko-obtainium/) / [Subreddit](https://reddit.com/r/MorpheApp) / [GitHub](https://github.com/MorpheApp/morphe-manager)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MorpheApp/morphe-manager"
+          "githubUrl": "https://github.com/MorpheApp/morphe-manager",
+          "githubStars": 12209
         },
         {
           "id": "mobile-01330",
@@ -14270,7 +14522,8 @@
           "url": "https://metrolist.cc/",
           "description": "** - YouTube Music Player / [Subreddit](https://www.reddit.com/r/metrolist/) / [Telegram](https://t.me/metrolistapp) / [Discord](https://discord.com/invite/zrdbeRG2Mt) / [GitHub](https://github.com/MetrolistGroup/Metrolist)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MetrolistGroup/Metrolist"
+          "githubUrl": "https://github.com/MetrolistGroup/Metrolist",
+          "githubStars": 16875
         },
         {
           "id": "mobile-01331",
@@ -14281,7 +14534,8 @@
           "url": "https://flow-tube.org/",
           "description": "** - YouTube Music Player / Recommendation Engine / Local Algorithm / [GitHub](https://github.com/Flow-Tube/Flow)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Flow-Tube/Flow"
+          "githubUrl": "https://github.com/Flow-Tube/Flow",
+          "githubStars": 4381
         },
         {
           "id": "mobile-01332",
@@ -14292,7 +14546,8 @@
           "url": "https://limusic.app/#android",
           "description": "YouTube Music Player / [Discord](https://discord.gg/jWWydPV3FF) / [GitHub](https://github.com/SimoHypers/limusic-android)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SimoHypers/limusic-android"
+          "githubUrl": "https://github.com/SimoHypers/limusic-android",
+          "githubStars": 271
         },
         {
           "id": "mobile-01333",
@@ -14303,7 +14558,8 @@
           "url": "https://bitchord.kushagrasingh.in",
           "description": "YouTube Music Player / [Discord](https://discord.gg/pSafNTyKZx) / [GitHub](https://github.com/kushagrasinghx/BitChord)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kushagrasinghx/BitChord"
+          "githubUrl": "https://github.com/kushagrasinghx/BitChord",
+          "githubStars": 9464
         },
         {
           "id": "mobile-01334",
@@ -14314,7 +14570,8 @@
           "url": "https://github.com/heyjumanji/ViWave",
           "description": "YouTube Music Player / [Discord](https://discord.gg/YJez4tpVk2)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/heyjumanji/ViWave"
+          "githubUrl": "https://github.com/heyjumanji/ViWave",
+          "githubStars": 11
         },
         {
           "id": "mobile-01335",
@@ -14325,7 +14582,8 @@
           "url": "https://gokadzev.github.io/Musify/",
           "description": "YouTube Music Player / [GitHub](https://github.com/gokadzev/Musify)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/gokadzev/Musify"
+          "githubUrl": "https://github.com/gokadzev/Musify",
+          "githubStars": 4634
         },
         {
           "id": "mobile-01336",
@@ -14336,7 +14594,8 @@
           "url": "https://github.com/HemantKArya/BloomeeTunes",
           "description": "YouTube Music Player",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/HemantKArya/BloomeeTunes"
+          "githubUrl": "https://github.com/HemantKArya/BloomeeTunes",
+          "githubStars": 2379
         },
         {
           "id": "mobile-01337",
@@ -14347,7 +14606,8 @@
           "url": "https://lastwave.clashprojects.in/",
           "description": "YouTube Music Player / [Telegram](https://t.me/clashprojects) / [Discord](https://discord.gg/DmyM2p2fMe) / [GitHub](https://github.com/Clash-Projects/LastWave-native)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Clash-Projects/LastWave-native"
+          "githubUrl": "https://github.com/Clash-Projects/LastWave-native",
+          "githubStars": 8410
         },
         {
           "id": "mobile-01338",
@@ -14358,7 +14618,8 @@
           "url": "https://beatboss.thevolecitor.qzz.io/",
           "description": "YouTube Music Player / [Discord](https://discord.gg/85jnfZGfV5) / [GitHub](https://github.com/TheVolecitor/BeatBoss)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TheVolecitor/BeatBoss"
+          "githubUrl": "https://github.com/TheVolecitor/BeatBoss",
+          "githubStars": 183
         },
         {
           "id": "mobile-01339",
@@ -14369,7 +14630,8 @@
           "url": "https://github.com/FrancescoGrazioso/Meld",
           "description": "YouTube Music Player / Spotify Integration",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FrancescoGrazioso/Meld"
+          "githubUrl": "https://github.com/FrancescoGrazioso/Meld",
+          "githubStars": 2098
         },
         {
           "id": "mobile-01340",
@@ -14380,7 +14642,8 @@
           "url": "https://github.com/namidaco/namida",
           "description": "YouTube Music Player / [Telegram](https://t.me/namida_official) / [Discord](https://discord.gg/WeY7DTVChT)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/namidaco/namida"
+          "githubUrl": "https://github.com/namidaco/namida",
+          "githubStars": 7275
         },
         {
           "id": "mobile-01341",
@@ -14391,7 +14654,8 @@
           "url": "https://github.com/jhelumcorp/gyawun",
           "description": "YouTube Music Player",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jhelumcorp/gyawun"
+          "githubUrl": "https://github.com/jhelumcorp/gyawun",
+          "githubStars": 818
         },
         {
           "id": "mobile-01342",
@@ -14402,7 +14666,8 @@
           "url": "https://sealplus.in/",
           "description": "** - Multi-Site Audio Downloader / [GitHub](https://github.com/MaheshTechnicals/Sealplus)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MaheshTechnicals/Sealplus"
+          "githubUrl": "https://github.com/MaheshTechnicals/Sealplus",
+          "githubStars": 1806
         },
         {
           "id": "mobile-01343",
@@ -14413,7 +14678,8 @@
           "url": "https://ytdlnis.org/",
           "description": "** - Multi-Site Audio Downloader / [GitHub](https://github.com/deniscerri/ytdlnis)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/deniscerri/ytdlnis"
+          "githubUrl": "https://github.com/deniscerri/ytdlnis",
+          "githubStars": 11943
         },
         {
           "id": "mobile-01344",
@@ -14424,7 +14690,8 @@
           "url": "https://mornye.com/",
           "description": "** - Multi-Site Audio Downloader / Playlists / [Extension](https://github.com/mornyeapp/Mornye-Extension) / [GitHub](https://github.com/mornyeapp/Mornye)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mornyeapp/Mornye-Extension"
+          "githubUrl": "https://github.com/mornyeapp/Mornye-Extension",
+          "githubStars": 1720
         },
         {
           "id": "mobile-01345",
@@ -14435,7 +14702,8 @@
           "url": "https://github.com/jackBonadies/SeekerAndroid",
           "description": "** - Audio Downloader / Soulseek Frontend",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/jackBonadies/SeekerAndroid"
+          "githubUrl": "https://github.com/jackBonadies/SeekerAndroid",
+          "githubStars": 788
         },
         {
           "id": "mobile-01346",
@@ -14456,7 +14724,8 @@
           "url": "https://github.com/caruno-git/Revera",
           "description": "Audio Downloader / Plugin-Based",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/caruno-git/Revera"
+          "githubUrl": "https://github.com/caruno-git/Revera",
+          "githubStars": 635
         },
         {
           "id": "mobile-01348",
@@ -14467,7 +14736,8 @@
           "url": "https://amaradio.org/",
           "description": "** - Radio App / [GitHub](https://github.com/ounben/AMARadio/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ounben/AMARadio"
+          "githubUrl": "https://github.com/ounben/AMARadio",
+          "githubStars": 75
         },
         {
           "id": "mobile-01349",
@@ -14478,7 +14748,8 @@
           "url": "https://github.com/segler-alex/RadioDroid",
           "description": "** - Radio App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/segler-alex/RadioDroid"
+          "githubUrl": "https://github.com/segler-alex/RadioDroid",
+          "githubStars": 1099
         },
         {
           "id": "mobile-01350",
@@ -14489,7 +14760,8 @@
           "url": "https://antennapod.org/",
           "description": "** - Podcast Player / [GitHub](https://github.com/AntennaPod/AntennaPod)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/AntennaPod/AntennaPod"
+          "githubUrl": "https://github.com/AntennaPod/AntennaPod",
+          "githubStars": 8509
         },
         {
           "id": "mobile-01351",
@@ -14540,7 +14812,8 @@
           "url": "https://github.com/SkyD666/PodAura",
           "description": "Podcast Player",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SkyD666/PodAura"
+          "githubUrl": "https://github.com/SkyD666/PodAura",
+          "githubStars": 1287
         },
         {
           "id": "mobile-01356",
@@ -14571,7 +14844,8 @@
           "url": "https://podverse.fm/",
           "description": "Podcast Player / [Discord](https://discord.gg/6HkyNKR) / [GitHub](https://github.com/podverse/podverse)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/podverse/podverse"
+          "githubUrl": "https://github.com/podverse/podverse",
+          "githubStars": 15
         },
         {
           "id": "mobile-01359",
@@ -14592,7 +14866,8 @@
           "url": "https://github.com/XilinJia/Podcini.A",
           "description": "Podcast Player w/ Peertube, YouTube & Soundcloud Support",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/XilinJia/Podcini.A"
+          "githubUrl": "https://github.com/XilinJia/Podcini.A",
+          "githubStars": 46
         },
         {
           "id": "mobile-01361",
@@ -14613,7 +14888,8 @@
           "url": "https://github.com/armanmaurya/InternetRadio",
           "description": "Radio App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/armanmaurya/InternetRadio"
+          "githubUrl": "https://github.com/armanmaurya/InternetRadio",
+          "githubStars": 254
         },
         {
           "id": "mobile-01363",
@@ -14624,7 +14900,8 @@
           "url": "https://app.deutsia.com/",
           "description": "Radio App / [GitHub](https://github.com/deutsia/deutsia-radio)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/deutsia/deutsia-radio"
+          "githubUrl": "https://github.com/deutsia/deutsia-radio",
+          "githubStars": 89
         },
         {
           "id": "mobile-01364",
@@ -14655,7 +14932,8 @@
           "url": "https://github.com/LISTEN-moe/android-app",
           "description": "J-Pop / K-Pop Radio",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LISTEN-moe/android-app"
+          "githubUrl": "https://github.com/LISTEN-moe/android-app",
+          "githubStars": 333
         },
         {
           "id": "mobile-01367",
@@ -14676,7 +14954,8 @@
           "url": "https://meditofoundation.org/medito-app",
           "description": "** - Meditation / Sleep Sounds / [GitHub](https://github.com/meditohq/medito-app)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/meditohq/medito-app"
+          "githubUrl": "https://github.com/meditohq/medito-app",
+          "githubStars": 1367
         },
         {
           "id": "mobile-01369",
@@ -14697,7 +14976,8 @@
           "url": "https://github.com/metiq-xyz/android-app",
           "description": "Ambient Noise / Sounds",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/metiq-xyz/android-app"
+          "githubUrl": "https://github.com/metiq-xyz/android-app",
+          "githubStars": 333
         },
         {
           "id": "mobile-01371",
@@ -14738,7 +15018,8 @@
           "url": "https://github.com/YajanaRao/Serenity",
           "description": "Meditation / Sleep Sounds",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/YajanaRao/Serenity"
+          "githubUrl": "https://github.com/YajanaRao/Serenity",
+          "githubStars": 367
         },
         {
           "id": "mobile-01375",
@@ -14829,7 +15110,8 @@
           "url": "https://github.com/NuvioMedia/NuvioMobile",
           "description": "**, [2](https://nuvio.tv/) or [⁠Nuvio Enhanced](https://github.com/luqmanfadlli/NuvioMobile-Enhanced) - Movies / TV / [Tools](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/video#wiki_.25B7_stremio_.2F_nuvio_tools) / [Plugins](https://nuvio-plugin-library.vercel.app/) / [Wiki / Guides](https://nuvio.wiki/) / [Discord](https://discord.gg/KVgDTjhA4H)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/NuvioMedia/NuvioMobile"
+          "githubUrl": "https://github.com/NuvioMedia/NuvioMobile",
+          "githubStars": 5310
         },
         {
           "id": "mobile-01384",
@@ -14850,7 +15132,8 @@
           "url": "https://github.com/recloudstream/cloudstream",
           "description": "** - Movies / TV / Anime",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/recloudstream/cloudstream"
+          "githubUrl": "https://github.com/recloudstream/cloudstream",
+          "githubStars": 11807
         },
         {
           "id": "mobile-01386",
@@ -14871,7 +15154,8 @@
           "url": "https://vysetv.cc/",
           "description": "** - Movies / TV / Anime / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv) / [GitHub](https://github.com/ayman700-UX/VyseTV)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ayman700-UX/VyseTV"
+          "githubUrl": "https://github.com/ayman700-UX/VyseTV",
+          "githubStars": 102
         },
         {
           "id": "mobile-01388",
@@ -14912,7 +15196,8 @@
           "url": "https://skystream.site/",
           "description": "Movies / TV / Anime / [Discord](https://discord.gg/73XGA8Mxn9) / [GitHub](https://github.com/akashdh11/skystream)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/akashdh11/skystream"
+          "githubUrl": "https://github.com/akashdh11/skystream",
+          "githubStars": 809
         },
         {
           "id": "mobile-01392",
@@ -14963,7 +15248,8 @@
           "url": "https://github.com/pennythiefuk/P-Stream-Releases",
           "description": "](https://github.com/pennythiefuk/P-Stream-Releases) - Movies / TV / Anime",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pennythiefuk/P-Stream-Releases"
+          "githubUrl": "https://github.com/pennythiefuk/P-Stream-Releases",
+          "githubStars": 6
         },
         {
           "id": "mobile-01397",
@@ -15004,7 +15290,8 @@
           "url": "https://zangetsu.online/",
           "description": "Movies / TV / Anime / Stremio Addons / [Discord](https://discord.gg/F8wX2eN8Yw) / [GitHub](https://github.com/Spyou/Zangetsu)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Spyou/Zangetsu"
+          "githubUrl": "https://github.com/Spyou/Zangetsu",
+          "githubStars": 732
         },
         {
           "id": "mobile-01401",
@@ -15045,7 +15332,8 @@
           "url": "https://github.com/flixclusiveorg/Flixclusive",
           "description": "Movies / TV / [Plugins](https://discord.com/invite/7yPSPveReu)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/flixclusiveorg/Flixclusive"
+          "githubUrl": "https://github.com/flixclusiveorg/Flixclusive",
+          "githubStars": 551
         },
         {
           "id": "mobile-01405",
@@ -15056,7 +15344,8 @@
           "url": "https://github.com/Zenda-Cross/vega-app",
           "description": "Movies / TV",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Zenda-Cross/vega-app"
+          "githubUrl": "https://github.com/Zenda-Cross/vega-app",
+          "githubStars": 1873
         },
         {
           "id": "mobile-01406",
@@ -15127,7 +15416,8 @@
           "url": "https://docs.aiostreams.viren070.me/apps/",
           "description": "Movies / TV / Anime / Debrid or Usenet Required / [GitHub](https://github.com/Viren070/AIOStreams)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Viren070/AIOStreams"
+          "githubUrl": "https://github.com/Viren070/AIOStreams",
+          "githubStars": 3596
         },
         {
           "id": "mobile-01413",
@@ -15158,7 +15448,8 @@
           "url": "https://github.com/bggRGjQaUbCoE/PiliPlus",
           "description": "Improved Bilibili Client",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus"
+          "githubUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus",
+          "githubStars": 22919
         },
         {
           "id": "mobile-01416",
@@ -15169,7 +15460,8 @@
           "url": "https://grayjay.app/",
           "description": "YouTube, Twitch, Rumble, etc. / [Guide](https://youtu.be/EnZrv37u66c) / [Plugins](https://plugins.grayjay.app/) / [Add Platforms](https://grayjay-sources.github.io/), [2](https://github.com/grayjay-sources/grayjay-sources.github.io), [3](https://gitlab.futo.org/videostreaming/plugins) / [GitLab](https://gitlab.futo.org/videostreaming/grayjay)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/grayjay-sources/grayjay-sources.github.io"
+          "githubUrl": "https://github.com/grayjay-sources/grayjay-sources.github.io",
+          "githubStars": 42
         },
         {
           "id": "mobile-01417",
@@ -15180,7 +15472,8 @@
           "url": "https://github.com/WirelessAlien/MovieDB",
           "description": "TMDB App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/WirelessAlien/MovieDB"
+          "githubUrl": "https://github.com/WirelessAlien/MovieDB",
+          "githubStars": 386
         },
         {
           "id": "mobile-01418",
@@ -15201,7 +15494,8 @@
           "url": "https://github.com/trakt/showly",
           "description": "TV Trackers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/trakt/showly"
+          "githubUrl": "https://github.com/trakt/showly",
+          "githubStars": 1485
         },
         {
           "id": "mobile-01420",
@@ -15212,7 +15506,8 @@
           "url": "https://mpvex.vercel.app/",
           "description": "** / [GitHub](https://github.com/marlboro-advance/mpvEx), [REX Player](https://github.com/mpvRex/REX-Player) or [mpvRx](https://github.com/Riteshp2001/mpvRx) - Free Open Source Video Players",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/marlboro-advance/mpvEx"
+          "githubUrl": "https://github.com/marlboro-advance/mpvEx",
+          "githubStars": 2932
         },
         {
           "id": "mobile-01421",
@@ -15223,7 +15518,8 @@
           "url": "https://github.com/mpv-android/mpv-android",
           "description": "**",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mpv-android/mpv-android"
+          "githubUrl": "https://github.com/mpv-android/mpv-android",
+          "githubStars": 3817
         },
         {
           "id": "mobile-01422",
@@ -15244,7 +15540,8 @@
           "url": "https://github.com/yuroyami/syncplay-mobile",
           "description": "** - Video Stream Sync",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/yuroyami/syncplay-mobile"
+          "githubUrl": "https://github.com/yuroyami/syncplay-mobile",
+          "githubStars": 426
         },
         {
           "id": "mobile-01424",
@@ -15255,7 +15552,8 @@
           "url": "https://github.com/moneytoo/Player",
           "description": "Just Player — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/moneytoo/Player"
+          "githubUrl": "https://github.com/moneytoo/Player",
+          "githubStars": 2875
         },
         {
           "id": "mobile-01425",
@@ -15276,7 +15574,8 @@
           "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks",
           "description": "(search) / [Codec](https://github.com/USBhost/MX_FFmpeg)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/USBhost/MX_FFmpeg"
+          "githubUrl": "https://github.com/USBhost/MX_FFmpeg",
+          "githubStars": 2225
         },
         {
           "id": "mobile-01427",
@@ -15287,7 +15586,8 @@
           "url": "https://github.com/nova-video-player/aos-AVP",
           "description": "Nova Video Player — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/nova-video-player/aos-AVP"
+          "githubUrl": "https://github.com/nova-video-player/aos-AVP",
+          "githubStars": 4924
         },
         {
           "id": "mobile-01428",
@@ -15298,7 +15598,8 @@
           "url": "https://github.com/anilbeesetti/nextplayer",
           "description": "Next Player — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/anilbeesetti/nextplayer"
+          "githubUrl": "https://github.com/anilbeesetti/nextplayer",
+          "githubStars": 5093
         },
         {
           "id": "mobile-01429",
@@ -15329,7 +15630,8 @@
           "url": "https://playbridge.app/",
           "description": "/ [GitHub](https://github.com/playbridgeapp/PlayBridge) or [ScreenStream](https://github.com/dkrivoruchko/ScreenStream) - Cast Videos / Media from Phone to TVs + Monitors",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/playbridgeapp/PlayBridge"
+          "githubUrl": "https://github.com/playbridgeapp/PlayBridge",
+          "githubStars": 450
         },
         {
           "id": "mobile-01432",
@@ -15360,7 +15662,8 @@
           "url": "https://dailyanimelist.web.app/",
           "description": "** / [GitHub](https://github.com/JICA98/DailyAL), [AL-chan](https://zend10.github.io/AL-chan/), [Nekome](https://github.com/Chesire/Nekome), [Moelist](https://axiel7.github.io/moelist/) / [GitHub](https://github.com/axiel7/moelistkmp), [Kitsune](https://github.com/Drumber/Kitsune) or [AniTrend](https://anitrend.co/) / [GitHub](https://github.com/AniTrend/anitrend-app) - Anime Trackers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/JICA98/DailyAL"
+          "githubUrl": "https://github.com/JICA98/DailyAL",
+          "githubStars": 392
         },
         {
           "id": "mobile-01435",
@@ -15371,7 +15674,8 @@
           "url": "https://anikku-app.github.io/",
           "description": "** / [Extension Guide](https://wotaku.wiki/ext/aniyomi) / [Discord](https://discord.com/invite/85jB7V5AJR) / [GitHub](https://github.com/komikku-app/anikku)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/komikku-app/anikku"
+          "githubUrl": "https://github.com/komikku-app/anikku",
+          "githubStars": 1214
         },
         {
           "id": "mobile-01436",
@@ -15382,7 +15686,8 @@
           "url": "https://anymex.vercel.app/",
           "description": "/ [GitHub](https://github.com/RyanYuuki/AnymeX)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/RyanYuuki/AnymeX"
+          "githubUrl": "https://github.com/RyanYuuki/AnymeX",
+          "githubStars": 1374
         },
         {
           "id": "mobile-01437",
@@ -15413,7 +15718,8 @@
           "url": "https://tatakai.app/",
           "description": "Extension-Based / [Discord](https://discord.com/invite/TWmbr7NYAW) / [GitHub](https://github.com/snozxyx/tatakai)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/snozxyx/tatakai"
+          "githubUrl": "https://github.com/snozxyx/tatakai",
+          "githubStars": 278
         },
         {
           "id": "mobile-01440",
@@ -15434,7 +15740,8 @@
           "url": "https://github.com/Quickdesh/Animiru",
           "description": "Animiru — Free online tool",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Quickdesh/Animiru"
+          "githubUrl": "https://github.com/Quickdesh/Animiru",
+          "githubStars": 971
         },
         {
           "id": "mobile-01442",
@@ -15445,7 +15752,8 @@
           "url": "http://mizuki.to/",
           "description": "/ [GitHub](https://github.com/Anisurge/App)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Anisurge/App"
+          "githubUrl": "https://github.com/Anisurge/App",
+          "githubStars": 141
         },
         {
           "id": "mobile-01443",
@@ -15506,7 +15814,8 @@
           "url": "https://github.com/neffex97/Tiwee",
           "description": "IPTV Player",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/neffex97/Tiwee"
+          "githubUrl": "https://github.com/neffex97/Tiwee",
+          "githubStars": 330
         },
         {
           "id": "mobile-01449",
@@ -15527,7 +15836,8 @@
           "url": "https://vysetv.cc/",
           "description": "TV / Sports / [Discord](https://discord.gg/bbkVHRHnRk) / [GitLab](https://gitlab.com/ayman707-ux/vysetv) / [GitHub](https://github.com/ayman700-UX/VyseTV)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ayman700-UX/VyseTV"
+          "githubUrl": "https://github.com/ayman700-UX/VyseTV",
+          "githubStars": 102
         },
         {
           "id": "mobile-01451",
@@ -15568,7 +15878,8 @@
           "url": "https://github.com/phstudio2/FreeTV",
           "description": "Live TV App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/phstudio2/FreeTV"
+          "githubUrl": "https://github.com/phstudio2/FreeTV",
+          "githubStars": 151
         },
         {
           "id": "mobile-01455",
@@ -15579,7 +15890,8 @@
           "url": "https://morphe.software/",
           "description": "** - Ad-Free YouTube Patcher / [Resources](https://xdaforums.com/t/app-guides-unofficial-morphe-megathread.4774994/) / [Easy Install / Updates](https://wispydocs.pages.dev/morphe-piko-obtainium/) / [X](https://x.com/MorpheApp) / [Subreddit](https://reddit.com/r/MorpheApp) / [Patch Index](https://morphe-patches.software/), [2](https://redd.it/1ta0bek), [3](https://awesome-morphe.vercel.app/) / [GitHub](https://github.com/MorpheApp/morphe-manager)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MorpheApp/morphe-manager"
+          "githubUrl": "https://github.com/MorpheApp/morphe-manager",
+          "githubStars": 12209
         },
         {
           "id": "mobile-01456",
@@ -15590,7 +15902,8 @@
           "url": "https://grayjay.app/",
           "description": "** - YouTube, Twitch, Rumble, etc. / [Guide](https://youtu.be/EnZrv37u66c) / [Plugins](https://plugins.grayjay.app/) / [Add Platforms](https://grayjay-sources.github.io/), [2](https://github.com/grayjay-sources/grayjay-sources.github.io), [3](https://gitlab.futo.org/videostreaming/plugins) / [GitLab](https://gitlab.futo.org/videostreaming/grayjay)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/grayjay-sources/grayjay-sources.github.io"
+          "githubUrl": "https://github.com/grayjay-sources/grayjay-sources.github.io",
+          "githubStars": 42
         },
         {
           "id": "mobile-01457",
@@ -15601,7 +15914,8 @@
           "url": "https://libretube.dev/",
           "description": "** - Ad-Free YouTube / SponsorBlock / ReturnYTDislikes / [Backup Convert/Merge](https://kraxen72.github.io/npconv/) / [GitHub](https://github.com/libre-tube/LibreTube)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/libre-tube/LibreTube"
+          "githubUrl": "https://github.com/libre-tube/LibreTube",
+          "githubStars": 13257
         },
         {
           "id": "mobile-01458",
@@ -15612,7 +15926,8 @@
           "url": "https://flow-tube.org/",
           "description": "** - Ad-Free YouTube / Local Algorithm / [GitHub](https://github.com/Flow-Tube/Flow)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Flow-Tube/Flow"
+          "githubUrl": "https://github.com/Flow-Tube/Flow",
+          "githubStars": 4381
         },
         {
           "id": "mobile-01459",
@@ -15623,7 +15938,8 @@
           "url": "https://pipepipe.dev/",
           "description": "** - Ad-Free YouTube / Peertube / media.ccc.de / BiliBili / NikoNiko / SponsorBlock / ReturnYTDislikes / [Converter](https://convert.pipepipe.dev/) / [Plugins](https://github.com/InfinityLoop1308/awesome-pipepipe-plugins) / [GitHub](https://github.com/InfinityLoop1308/PipePipe)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/InfinityLoop1308/awesome-pipepipe-plugins"
+          "githubUrl": "https://github.com/InfinityLoop1308/awesome-pipepipe-plugins",
+          "githubStars": 28
         },
         {
           "id": "mobile-01460",
@@ -15634,7 +15950,8 @@
           "url": "https://ytdlnis.org/",
           "description": "** / [GitHub](https://github.com/deniscerri/ytdlnis), **[⁠Seal+](https://sealplus.in/)** / [GitHub](https://github.com/MaheshTechnicals/Sealplus), [Hazel](https://github.com/SibtainOcn/Hazel), [⁠VRKA Android](https://github.com/MaverickRox/VRKA-Android), [SnapTube](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search) or [SongTube](https://github.com/SongTube/SongTube-App) - Audio / Video Downloaders",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/deniscerri/ytdlnis"
+          "githubUrl": "https://github.com/deniscerri/ytdlnis",
+          "githubStars": 11943
         },
         {
           "id": "mobile-01461",
@@ -15645,7 +15962,8 @@
           "url": "https://github.com/Jman-Github/Universal-Patch-Manager",
           "description": "Ad-Free YouTube Patcher / [Tools](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_app_patchers_.26amp.3B_modifiers)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Jman-Github/Universal-Patch-Manager"
+          "githubUrl": "https://github.com/Jman-Github/Universal-Patch-Manager",
+          "githubStars": 1523
         },
         {
           "id": "mobile-01462",
@@ -15656,7 +15974,8 @@
           "url": "https://newpipe.net/",
           "description": "Ad-Free YouTube / Peertube / media.ccc.de / [Backup Convert/Merge](https://kraxen72.github.io/npconv/) / [GitHub](https://github.com/TeamNewPipe/NewPipe/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TeamNewPipe/NewPipe"
+          "githubUrl": "https://github.com/TeamNewPipe/NewPipe",
+          "githubStars": 41705
         },
         {
           "id": "mobile-01463",
@@ -15667,7 +15986,8 @@
           "url": "https://github.com/aleixrodriala/newtube",
           "description": "Ad-Free YouTube / SponsorBlock",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/aleixrodriala/newtube"
+          "githubUrl": "https://github.com/aleixrodriala/newtube",
+          "githubStars": 1389
         },
         {
           "id": "mobile-01464",
@@ -15678,7 +15998,8 @@
           "url": "https://github.com/mu-fazil-vk/FluxTube",
           "description": "Ad-Free YouTube",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mu-fazil-vk/FluxTube"
+          "githubUrl": "https://github.com/mu-fazil-vk/FluxTube",
+          "githubStars": 722
         },
         {
           "id": "mobile-01465",
@@ -15689,7 +16010,8 @@
           "url": "https://github.com/HydeYYHH/litube",
           "description": "Ad-Free YouTube",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/HydeYYHH/litube"
+          "githubUrl": "https://github.com/HydeYYHH/litube",
+          "githubStars": 699
         },
         {
           "id": "mobile-01466",
@@ -15700,7 +16022,8 @@
           "url": "https://github.com/MarmadileManteater/FreeTubeAndroid",
           "description": "or [⁠OpenTubeX](https://opentubex.org/) / [Fluxer](https://fluxer.opentubex.org/) / [GitHub](https://github.com/OpenTubeX/OpenTubeX) - YouTube Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/MarmadileManteater/FreeTubeAndroid"
+          "githubUrl": "https://github.com/MarmadileManteater/FreeTubeAndroid",
+          "githubStars": 811
         },
         {
           "id": "mobile-01467",
@@ -15711,7 +16034,8 @@
           "url": "https://github.com/SkyTubeTeam/SkyTube",
           "description": "or [⁠SkyTubeLegacy](https://github.com/SkyTubeTeam/SkyTubeLegacy) - YouTube App",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SkyTubeTeam/SkyTube"
+          "githubUrl": "https://github.com/SkyTubeTeam/SkyTube",
+          "githubStars": 2850
         },
         {
           "id": "mobile-01468",
@@ -15722,7 +16046,8 @@
           "url": "https://github.com/bravepipeproject/BravePipe",
           "description": "Ad-Free YouTube / Peertube / media.ccc.de / Rumble / BitChute / ReturnYTDislikes",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/bravepipeproject/BravePipe"
+          "githubUrl": "https://github.com/bravepipeproject/BravePipe",
+          "githubStars": 575
         },
         {
           "id": "mobile-01469",
@@ -15733,7 +16058,8 @@
           "url": "https://github.com/Julmik647/mobile-web-browsers",
           "description": "** - Index of iOS Browsers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Julmik647/mobile-web-browsers"
+          "githubUrl": "https://github.com/Julmik647/mobile-web-browsers",
+          "githubStars": 63
         },
         {
           "id": "mobile-01470",
@@ -15784,7 +16110,8 @@
           "url": "https://pairvpn.com/hotspot",
           "description": "**, [Tether](https://github.com/viktor-svirsky/tether) or [⁠Ferry](https://github.com/c12n/ferry) - Create Mobile Hotspots",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/viktor-svirsky/tether"
+          "githubUrl": "https://github.com/viktor-svirsky/tether",
+          "githubStars": 114
         },
         {
           "id": "mobile-01475",
@@ -15805,7 +16132,8 @@
           "url": "https://github.com/XITRIX/iTorrent",
           "description": "/ [AltStore](https://therealfoxster.github.io/altsource-viewer/view/?source=https://xitrix.github.io/iTorrent/AltStore.json) or [PikaTorrent](https://www.pikatorrent.com/) / [GitHub](https://github.com/G-Ray/pikatorrent) - Torrent Clients",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/XITRIX/iTorrent"
+          "githubUrl": "https://github.com/XITRIX/iTorrent",
+          "githubStars": 3474
         },
         {
           "id": "mobile-01477",
@@ -15816,7 +16144,8 @@
           "url": "https://idescriptor.github.io/",
           "description": "iDevice (iPhone/iPad) Management Tool / [GitHub](https://github.com/iDescriptor/iDescriptor)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/iDescriptor/iDescriptor"
+          "githubUrl": "https://github.com/iDescriptor/iDescriptor",
+          "githubStars": 4874
         },
         {
           "id": "mobile-01478",
@@ -15827,7 +16156,8 @@
           "url": "https://github.com/FifiTheBulldog/ios-settings-urls",
           "description": "iOS Settings URL List",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FifiTheBulldog/ios-settings-urls"
+          "githubUrl": "https://github.com/FifiTheBulldog/ios-settings-urls",
+          "githubStars": 2406
         },
         {
           "id": "mobile-01479",
@@ -15838,7 +16168,8 @@
           "url": "https://github.com/finb/bark",
           "description": "Custom Push Notifications",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/finb/bark"
+          "githubUrl": "https://github.com/finb/bark",
+          "githubStars": 9855
         },
         {
           "id": "mobile-01480",
@@ -15859,7 +16190,8 @@
           "url": "https://github.com/CAPlayground/CAPlayground",
           "description": "Create & Download Custom Animated Wallpapers / Requires Nugget (or similar)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/CAPlayground/CAPlayground"
+          "githubUrl": "https://github.com/CAPlayground/CAPlayground",
+          "githubStars": 309
         },
         {
           "id": "mobile-01482",
@@ -15870,7 +16202,8 @@
           "url": "https://apps.apple.com/app/id6448311069",
           "description": ", [Gemini](https://apps.apple.com/us/app/google-gemini/id6477489729), [DeepSeek](https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349), [Mollama](https://apps.apple.com/app/mollama/id6736948278), [Locally AI](https://apps.apple.com/app/id6741426692), [Oscilla](https://apps.apple.com/app/id6759628356), [Chatbox](https://chatboxai.app/) / [GitHub](https://github.com/chatboxai/chatbox), [Minis](https://apps.apple.com/app/id6759188481) or [PocketPal AI](https://pocketpal.dev/) / [GitHub](https://github.com/a-ghorbani/pocketpal-ai) - AI Chatbots",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/chatboxai/chatbox"
+          "githubUrl": "https://github.com/chatboxai/chatbox",
+          "githubStars": 42899
         },
         {
           "id": "mobile-01483",
@@ -15891,7 +16224,8 @@
           "url": "https://github.com/NSAntoine/Santander",
           "description": "or [Documents](https://apps.apple.com/app/documents-file-manager-docs/id364901807) - File Managers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/NSAntoine/Santander"
+          "githubUrl": "https://github.com/NSAntoine/Santander",
+          "githubStars": 572
         },
         {
           "id": "mobile-01485",
@@ -15902,7 +16236,8 @@
           "url": "https://github.com/kolbicz/WQFiles",
           "description": "Data Manager + Cache Cleaner / iOS 26 & 27",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kolbicz/WQFiles"
+          "githubUrl": "https://github.com/kolbicz/WQFiles",
+          "githubStars": 2536
         },
         {
           "id": "mobile-01486",
@@ -15923,7 +16258,8 @@
           "url": "https://github.com/pixelspark/sushitrain",
           "description": "iOS + macOS File Sync / SyncThing",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pixelspark/sushitrain"
+          "githubUrl": "https://github.com/pixelspark/sushitrain",
+          "githubStars": 2204
         },
         {
           "id": "mobile-01488",
@@ -15954,7 +16290,8 @@
           "url": "https://github.com/adibendahan/SimplyFilterSMS-iOS",
           "description": "Block Spam Texts / [Filter Rules](https://github.com/ooqua/simply-filter-rules)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/adibendahan/SimplyFilterSMS-iOS"
+          "githubUrl": "https://github.com/adibendahan/SimplyFilterSMS-iOS",
+          "githubStars": 40
         },
         {
           "id": "mobile-01491",
@@ -15975,7 +16312,8 @@
           "url": "https://github.com/touchHLE/touchHLE",
           "description": "iOS App Desktop Emulator / [Compatibility](https://appdb.touchhle.org/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/touchHLE/touchHLE"
+          "githubUrl": "https://github.com/touchHLE/touchHLE",
+          "githubStars": 4164
         },
         {
           "id": "mobile-01493",
@@ -15986,7 +16324,8 @@
           "url": "https://github.com/swipt-automation/Swipterm",
           "description": "Linux Environment & Ghostty-Based Terminal",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/swipt-automation/Swipterm"
+          "githubUrl": "https://github.com/swipt-automation/Swipterm",
+          "githubStars": 488
         },
         {
           "id": "mobile-01494",
@@ -15997,7 +16336,8 @@
           "url": "https://github.com/Leviidev/Husk",
           "description": "Run Android Apps on iOS",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Leviidev/Husk"
+          "githubUrl": "https://github.com/Leviidev/Husk",
+          "githubStars": 3928
         },
         {
           "id": "mobile-01495",
@@ -16008,7 +16348,8 @@
           "url": "https://andarium.net/",
           "description": "Run Android & Linux Apps on iOS / [GitHub](https://github.com/imxieyi/Kernarium)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/imxieyi/Kernarium"
+          "githubUrl": "https://github.com/imxieyi/Kernarium",
+          "githubStars": 4073
         },
         {
           "id": "mobile-01496",
@@ -16019,7 +16360,8 @@
           "url": "https://github.com/willfaust/Madeira",
           "description": "Run x86-64 PC Games on iOS / [Discord](https://discord.gg/4t5mNjwCn7)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/willfaust/Madeira"
+          "githubUrl": "https://github.com/willfaust/Madeira",
+          "githubStars": 3626
         },
         {
           "id": "mobile-01497",
@@ -16030,7 +16372,8 @@
           "url": "https://github.com/johnny901901901/touchHLE",
           "description": "Run Legacy 32-bit iOS Games on Modern iDevices",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/johnny901901901/touchHLE"
+          "githubUrl": "https://github.com/johnny901901901/touchHLE",
+          "githubStars": 140
         },
         {
           "id": "mobile-01498",
@@ -16041,7 +16384,8 @@
           "url": "https://github.com/seedds/nxnative",
           "description": "Run Switch Games on iOS",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/seedds/nxnative"
+          "githubUrl": "https://github.com/seedds/nxnative",
+          "githubStars": 18307
         },
         {
           "id": "mobile-01499",
@@ -16072,7 +16416,8 @@
           "url": "https://github.com/mineek/MuffinStore",
           "description": "or [Downgrade Apps](https://github.com/qnblackcat/How-to-Downgrade-apps-on-AppStore-with-iTunes-and-Charles-Proxy/) - iOS App Downgraders",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/mineek/MuffinStore"
+          "githubUrl": "https://github.com/mineek/MuffinStore",
+          "githubStars": 806
         },
         {
           "id": "mobile-01502",
@@ -16083,7 +16428,8 @@
           "url": "https://github.com/hugeBlack/GetMoreRam",
           "description": "Enables Increased Memory Limit for Sideloaded Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/hugeBlack/GetMoreRam"
+          "githubUrl": "https://github.com/hugeBlack/GetMoreRam",
+          "githubStars": 588
         },
         {
           "id": "mobile-01503",
@@ -16134,7 +16480,8 @@
           "url": "https://ish.app/",
           "description": "/ [GitHub](https://github.com/ish-app/ish), [⁠rootshell](https://www.rootshell.com/) / [GitHub](https://github.com/kitknox/rootshell) or [a-Shell](https://holzschu.github.io/a-Shell_iOS/) - Terminal Emulators",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ish-app/ish"
+          "githubUrl": "https://github.com/ish-app/ish",
+          "githubStars": 20947
         },
         {
           "id": "mobile-01508",
@@ -16165,7 +16512,8 @@
           "url": "https://github.com/Pasithea0/circadian-extension",
           "description": "Auto-Adjust Display Color / Temperature",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Pasithea0/circadian-extension"
+          "githubUrl": "https://github.com/Pasithea0/circadian-extension",
+          "githubStars": 9
         },
         {
           "id": "mobile-01511",
@@ -16176,7 +16524,8 @@
           "url": "https://www.foqos.app/",
           "description": "/ [GitHub](https://github.com/awaseem/foqos) or [⁠ScreenZen](https://screenzen.co/) - Website / App Blockers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/awaseem/foqos"
+          "githubUrl": "https://github.com/awaseem/foqos",
+          "githubStars": 1003
         },
         {
           "id": "mobile-01512",
@@ -16217,7 +16566,8 @@
           "url": "https://scriptable.app/",
           "description": "Automation Script Tool / [Scripts / Widgets](https://github.com/dersvenhesse/awesome-scriptable), [2](https://shareable.vercel.app/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dersvenhesse/awesome-scriptable"
+          "githubUrl": "https://github.com/dersvenhesse/awesome-scriptable",
+          "githubStars": 1690
         },
         {
           "id": "mobile-01516",
@@ -16228,7 +16578,8 @@
           "url": "https://github.com/Lrdsnow/PureKFD",
           "description": "or [Misaka](https://github.com/straight-tamago/misaka) / [Discord](https://discord.gg/mVrPxY3X6W) - iOS Customization Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Lrdsnow/PureKFD"
+          "githubUrl": "https://github.com/Lrdsnow/PureKFD",
+          "githubStars": 832
         },
         {
           "id": "mobile-01517",
@@ -16289,7 +16640,8 @@
           "url": "https://getpalladium.app/",
           "description": "/ [GitHub](https://github.com/tfourj/Palladium), [YT-DLP](https://mcgaritydotme.notion.site/Using-yt-dlp-to-download-YouTube-content-on-an-iPad-16d0f4bcaf524d41a92a0d714d4bd100) or [⁠SW-DLT](https://github.com/net00-1/SW-DLT) - Video Downloaders",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tfourj/Palladium"
+          "githubUrl": "https://github.com/tfourj/Palladium",
+          "githubStars": 251
         },
         {
           "id": "mobile-01523",
@@ -16360,7 +16712,8 @@
           "url": "https://a9.io/voiceliner/",
           "description": "Voice Memos / [GitHub](https://github.com/maxkrieger/voiceliner)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/maxkrieger/voiceliner"
+          "githubUrl": "https://github.com/maxkrieger/voiceliner",
+          "githubStars": 672
         },
         {
           "id": "mobile-01530",
@@ -16381,7 +16734,8 @@
           "url": "https://github.com/owngoal-dev/TrollRecorder",
           "description": "Call Recorder / **Check Local Call Recording Laws**",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/owngoal-dev/TrollRecorder"
+          "githubUrl": "https://github.com/owngoal-dev/TrollRecorder",
+          "githubStars": 2152
         },
         {
           "id": "mobile-01532",
@@ -16482,7 +16836,8 @@
           "url": "https://github.com/ReagentX/imessage-exporter",
           "description": "Export iMessage Chats",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/ReagentX/imessage-exporter"
+          "githubUrl": "https://github.com/ReagentX/imessage-exporter",
+          "githubStars": 5893
         },
         {
           "id": "mobile-01542",
@@ -16563,7 +16918,8 @@
           "url": "https://apps.apple.com/app/id1544852780",
           "description": ", [Table Habit](https://github.com/FriesI23/mhabit) or [(Not Boring) Habits](https://apps.apple.com/app/id1593891243) - Productivity Booster / Habit Trackers",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FriesI23/mhabit"
+          "githubUrl": "https://github.com/FriesI23/mhabit",
+          "githubStars": 1782
         },
         {
           "id": "mobile-01550",
@@ -16694,7 +17050,8 @@
           "url": "https://github.com/LukeZGD/Legacy-iOS-Kit",
           "description": "** - Legacy iOS Devices / Downgrade / Save Blobs / Jailbreak / Bypass",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LukeZGD/Legacy-iOS-Kit"
+          "githubUrl": "https://github.com/LukeZGD/Legacy-iOS-Kit",
+          "githubStars": 3386
         },
         {
           "id": "mobile-01563",
@@ -16705,7 +17062,8 @@
           "url": "https://ellekit.space/dopamine/",
           "description": "15.0-17.3.1 (A14-A17 / M1-M2), iOS 15.0-18.7.1 / 26.0-26.0.1 (A8-A13) / Semi-Untethered Jailbreak / [Guide](https://ios.cfw.guide/installing-dopamine/) / [GitHub](https://github.com/opa334/Dopamine)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/opa334/Dopamine"
+          "githubUrl": "https://github.com/opa334/Dopamine",
+          "githubStars": 7776
         },
         {
           "id": "mobile-01564",
@@ -16716,7 +17074,8 @@
           "url": "https://palera.in",
           "description": "15.0-18.x Semi-Tethered Jailbreak (A8-A11 & T2) / [Guide](https://ios.cfw.guide/installing-palera1n/) / [GitHub](https://github.com/palera1n/palera1n)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/palera1n/palera1n"
+          "githubUrl": "https://github.com/palera1n/palera1n",
+          "githubStars": 6791
         },
         {
           "id": "mobile-01565",
@@ -16727,7 +17086,8 @@
           "url": "https://ios.cfw.guide/installing-nathanlr/",
           "description": "iOS 16.5.1-16.7 RC & 17.0 | Semi-Untethered Semi-Jailbreak (A12) / [Guide](https://ios.cfw.guide/installing-nathanlr/) / [GitHub](https://github.com/verygenericname/nathanlr)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/verygenericname/nathanlr"
+          "githubUrl": "https://github.com/verygenericname/nathanlr",
+          "githubStars": 307
         },
         {
           "id": "mobile-01566",
@@ -16778,7 +17138,8 @@
           "url": "https://github.com/staturnzz/amethyst/",
           "description": "12.0-13.0 Semi-Untethered / [Guide](https://ios.cfw.guide/installing-amethyst/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/staturnzz/amethyst"
+          "githubUrl": "https://github.com/staturnzz/amethyst",
+          "githubStars": 247
         },
         {
           "id": "mobile-01571",
@@ -16799,7 +17160,8 @@
           "url": "https://github.com/pwn20wndstuff/Undecimus",
           "description": "11.0-14.8 Semi-Untethered Jailbreak / [Guide](https://ios.cfw.guide/installing-unc0ver/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pwn20wndstuff/Undecimus"
+          "githubUrl": "https://github.com/pwn20wndstuff/Undecimus",
+          "githubStars": 6602
         },
         {
           "id": "mobile-01573",
@@ -16840,7 +17202,8 @@
           "url": "https://github.com/PsychoTea/MeridianJB/",
           "description": "10.0-10.3.3 Semi-Untethered Jailbreak (A7-A10(X)) / [Guide](https://ios.cfw.guide/installing-meridian-ipa/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/PsychoTea/MeridianJB"
+          "githubUrl": "https://github.com/PsychoTea/MeridianJB",
+          "githubStars": 226
         },
         {
           "id": "mobile-01577",
@@ -16851,7 +17214,8 @@
           "url": "https://github.com/SongXiaoXi/sockH3lix",
           "description": "10.0-10.3.3 Semi-Untethered Jailbreak (64-bit Only) / [Guide](https://ios.cfw.guide/installing-sockh3lix/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SongXiaoXi/sockH3lix"
+          "githubUrl": "https://github.com/SongXiaoXi/sockH3lix",
+          "githubStars": 57
         },
         {
           "id": "mobile-01578",
@@ -16862,7 +17226,8 @@
           "url": "https://doubleh3lix.tihmstar.net/",
           "description": "10.0-10.3.3 Semi-Untethered Jailbreak (A7-A9(X)) / [Guide](https://ios.cfw.guide/installing-doubleh3lix-ipa/) / [GitHub](https://github.com/tihmstar/doubleH3lix)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tihmstar/doubleH3lix"
+          "githubUrl": "https://github.com/tihmstar/doubleH3lix",
+          "githubStars": 241
         },
         {
           "id": "mobile-01579",
@@ -16883,7 +17248,8 @@
           "url": "https://p0laris.dev/",
           "description": "9.3.5-9.3.6 Untethered Jailbreak (A5-A5X) / [Guide](https://ios.cfw.guide/installing-phoenix/) / [GitHub](https://github.com/p0larisdev/app)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/p0larisdev/app"
+          "githubUrl": "https://github.com/p0larisdev/app",
+          "githubStars": 85
         },
         {
           "id": "mobile-01581",
@@ -16924,7 +17290,8 @@
           "url": "https://github.com/TheRealClarity/wtfis",
           "description": "8.0-8.4.1 Untethered Jailbreak (64-bit Only) / [Guide](https://ios.cfw.guide/installing-wtfis/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/TheRealClarity/wtfis"
+          "githubUrl": "https://github.com/TheRealClarity/wtfis",
+          "githubStars": 85
         },
         {
           "id": "mobile-01585",
@@ -16955,7 +17322,8 @@
           "url": "https://github.com/staturnzz/Lyncis",
           "description": "8.0-8.4.1 Tethered Jailbreak (64-bit) / [Guide](https://ios.cfw.guide/using-lyncis/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/staturnzz/Lyncis"
+          "githubUrl": "https://github.com/staturnzz/Lyncis",
+          "githubStars": 83
         },
         {
           "id": "mobile-01588",
@@ -16966,7 +17334,8 @@
           "url": "https://ios.cfw.guide/installing-pangu7/",
           "description": "7.1-7.1.2 Untethered Jailbreak / **[Warning](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/pangu7-critical.md)**",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/fmhy/edit"
+          "githubUrl": "https://github.com/fmhy/edit",
+          "githubStars": 13478
         },
         {
           "id": "mobile-01589",
@@ -17007,7 +17376,8 @@
           "url": "https://github.com/g1lbertJB/g1lbertJB/",
           "description": "5.0-6.1.2 Untethered Jailbreak / [Guide](https://ios.cfw.guide/installing-g1lbertJB/) / [CFW Tool](https://github.com/eatingurtoes/g1lbertCFW/) / [Discord](https://discord.gg/kWmGBSUhyW)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/g1lbertJB/g1lbertJB"
+          "githubUrl": "https://github.com/g1lbertJB/g1lbertJB",
+          "githubStars": 51
         },
         {
           "id": "mobile-01593",
@@ -17028,7 +17398,8 @@
           "url": "https://github.com/codyd51/gala",
           "description": "iOS 4 Interactive Jailbreak",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/codyd51/gala"
+          "githubUrl": "https://github.com/codyd51/gala",
+          "githubStars": 114
         },
         {
           "id": "mobile-01595",
@@ -17039,7 +17410,8 @@
           "url": "https://github.com/DrWhax/limera1n-mirror",
           "description": "3.2.2-4.1 Untethered Jailbreak (A4 & 3GS & iPod Touch 3rd Gen & iPad 1st Generation) / [Guide](https://ios.cfw.guide/installing-limera1n/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/DrWhax/limera1n-mirror"
+          "githubUrl": "https://github.com/DrWhax/limera1n-mirror",
+          "githubStars": 4
         },
         {
           "id": "mobile-01596",
@@ -17050,7 +17422,8 @@
           "url": "https://github.com/axi0mX/ipwndfu",
           "description": "Jailbreak iPhone 3GS / Pwned DFU",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/axi0mX/ipwndfu"
+          "githubUrl": "https://github.com/axi0mX/ipwndfu",
+          "githubStars": 7483
         },
         {
           "id": "mobile-01597",
@@ -17061,7 +17434,8 @@
           "url": "https://github.com/Samgisaninja/SuccessionRestore",
           "description": "Restore jailbroken iOS without a computer (without updating)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Samgisaninja/SuccessionRestore"
+          "githubUrl": "https://github.com/Samgisaninja/SuccessionRestore",
+          "githubStars": 431
         },
         {
           "id": "mobile-01598",
@@ -17072,7 +17446,8 @@
           "url": "https://github.com/raspberryenvoie/odysseyn1x",
           "description": "Checkra1n & Odysseyra1n Installation Distro / [Guide](https://ios.cfw.guide/using-odysseyn1x/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/raspberryenvoie/odysseyn1x"
+          "githubUrl": "https://github.com/raspberryenvoie/odysseyn1x",
+          "githubStars": 284
         },
         {
           "id": "mobile-01599",
@@ -17083,7 +17458,8 @@
           "url": "https://github.com/airsquared/blobsaver",
           "description": "GUI for Saving SHSH Blobs",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/airsquared/blobsaver"
+          "githubUrl": "https://github.com/airsquared/blobsaver",
+          "githubStars": 1991
         },
         {
           "id": "mobile-01600",
@@ -17094,7 +17470,8 @@
           "url": "https://github.com/tihmstar/tsschecker",
           "description": "Check TSS Signing Status",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tihmstar/tsschecker"
+          "githubUrl": "https://github.com/tihmstar/tsschecker",
+          "githubStars": 770
         },
         {
           "id": "mobile-01601",
@@ -17115,7 +17492,8 @@
           "url": "https://github.com/tihmstar/futurerestore",
           "description": "Restore to Unsigned Firmware / [GUI](https://github.com/CoocooFroggy/FutureRestore-GUI/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/tihmstar/futurerestore"
+          "githubUrl": "https://github.com/tihmstar/futurerestore",
+          "githubStars": 907
         },
         {
           "id": "mobile-01603",
@@ -17146,7 +17524,8 @@
           "url": "https://github.com/leminlimez/Nugget",
           "description": "iOS Tweak Tool / [Discord](https://discord.gg/cowabunga)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/leminlimez/Nugget"
+          "githubUrl": "https://github.com/leminlimez/Nugget",
+          "githubStars": 7617
         },
         {
           "id": "mobile-01606",
@@ -17157,7 +17536,8 @@
           "url": "https://github.com/rooootdev/lara",
           "description": "iOS Tweak Tool (Uses Darksword) / [Discord](https://discord.com/invite/gw8PcRF3Jr)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/rooootdev/lara"
+          "githubUrl": "https://github.com/rooootdev/lara",
+          "githubStars": 1750
         },
         {
           "id": "mobile-01607",
@@ -17168,7 +17548,8 @@
           "url": "https://github.com/roothide/Bootstrap",
           "description": "Inject Tweaks into Apps without jailbreak (14.0-17.0) / [Tweaks](https://github.com/roothide/roothide.github.io)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/roothide/Bootstrap"
+          "githubUrl": "https://github.com/roothide/Bootstrap",
+          "githubStars": 1727
         },
         {
           "id": "mobile-01608",
@@ -17179,7 +17560,8 @@
           "url": "https://github.com/freemyipod/wInd3x",
           "description": "iPod Classic / Nano Bootrom Exploit",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/freemyipod/wInd3x"
+          "githubUrl": "https://github.com/freemyipod/wInd3x",
+          "githubStars": 323
         },
         {
           "id": "mobile-01609",
@@ -17200,7 +17582,8 @@
           "url": "https://github.com/opa334/TrollStore",
           "description": "** - Non-Appstore Apps / Semi-Jailbreak / 14.0 - 16.6.1, 16.7 RC, 17.0 / [External Repos](https://github.com/TheResonanceTeam/TrollApps/) / [Decrypt](https://github.com/donato-fiore/TrollDecrypt) / [Guide](https://ios.cfw.guide/installing-trollstore/) / [Web App](https://theresonanceteam.github.io/trollapps-web/)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/opa334/TrollStore"
+          "githubUrl": "https://github.com/opa334/TrollStore",
+          "githubStars": 23063
         },
         {
           "id": "mobile-01611",
@@ -17211,7 +17594,8 @@
           "url": "https://sidestore.io/",
           "description": "** or [⁠SideInstaller](https://sideinstaller.net/) / [GitHub](https://github.com/FrizzleM/SideInstaller) (iOS 27) - WiFi Sideloading (Weekly Refresh) / iOS 14.0 & Above / Install w/ [⁠iloader](https://iloader.app/) / [Discord](https://discord.gg/sQ5Y8vbYJS) / [GitHub](https://github.com/nab138/iloader/) / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/limit-bypass-note.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/FrizzleM/SideInstaller"
+          "githubUrl": "https://github.com/FrizzleM/SideInstaller",
+          "githubStars": 3354
         },
         {
           "id": "mobile-01612",
@@ -17222,7 +17606,8 @@
           "url": "https://github.com/LiveContainer/LiveContainer",
           "description": "**, [2](https://github.com/LiveContainerMirror/LiveContainer/) - iOS App Container Launcher / [Discord](https://discord.gg/qNMUaC3JA6) / [Note](https://github.com/fmhy/edit/blob/main/docs/.vitepress/notes/livecontainer.md)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/LiveContainer/LiveContainer"
+          "githubUrl": "https://github.com/LiveContainer/LiveContainer",
+          "githubStars": 16186
         },
         {
           "id": "mobile-01613",
@@ -17263,7 +17648,8 @@
           "url": "https://github.com/spananide/spanani-store",
           "description": "WiFi Sideloading (Weekly Refresh) / iOS I 17.0 & Above",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/spananide/spanani-store"
+          "githubUrl": "https://github.com/spananide/spanani-store",
+          "githubStars": 9
         },
         {
           "id": "mobile-01617",
@@ -17274,7 +17660,8 @@
           "url": "https://altstore.io/",
           "description": "WiFi Sideloading (Weekly Refresh) / iOS 14.0 & Above / [Repo Viewer](https://therealfoxster.github.io/altsource-viewer/), [2](https://altsource.by.lao.sb/browse/) / [AltServer](https://github.com/NyaMisty/AltServer-Linux) / [Guide](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/NyaMisty/AltServer-Linux"
+          "githubUrl": "https://github.com/NyaMisty/AltServer-Linux",
+          "githubStars": 1243
         },
         {
           "id": "mobile-01618",
@@ -17295,7 +17682,8 @@
           "url": "https://github.com/claration/feather",
           "description": "App Signer (iOS 15.0 & Above) / Requires Apple Dev Certificate",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/claration/feather"
+          "githubUrl": "https://github.com/claration/feather",
+          "githubStars": 5522
         },
         {
           "id": "mobile-01620",
@@ -17306,7 +17694,8 @@
           "url": "https://github.com/Nyasami/Ksign",
           "description": "App Signer / Fork of Feather",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Nyasami/Ksign"
+          "githubUrl": "https://github.com/Nyasami/Ksign",
+          "githubStars": 795
         },
         {
           "id": "mobile-01621",
@@ -17317,7 +17706,8 @@
           "url": "https://sideloading.net/nexstore/",
           "description": "App Signer / Fork of Feather / [GitHub](https://github.com/NexSideloading/NexStore)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/NexSideloading/NexStore"
+          "githubUrl": "https://github.com/NexSideloading/NexStore",
+          "githubStars": 40
         },
         {
           "id": "mobile-01622",
@@ -17328,7 +17718,8 @@
           "url": "https://github.com/SignTools/SignTools",
           "description": "Self-Hosted App Signer",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/SignTools/SignTools"
+          "githubUrl": "https://github.com/SignTools/SignTools",
+          "githubStars": 2291
         },
         {
           "id": "mobile-01623",
@@ -17339,7 +17730,8 @@
           "url": "https://github.com/asdfzxcvbn/pyzule-rw",
           "description": "Modify IPAs / Inject Tweaks",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/asdfzxcvbn/pyzule-rw"
+          "githubUrl": "https://github.com/asdfzxcvbn/pyzule-rw",
+          "githubStars": 319
         },
         {
           "id": "mobile-01624",
@@ -17360,7 +17752,8 @@
           "url": "https://skula.me/project/wblock/",
           "description": "** - Safari Adblocker / [GitHub](https://github.com/0xCUB3/wBlock)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/0xCUB3/wBlock"
+          "githubUrl": "https://github.com/0xCUB3/wBlock",
+          "githubStars": 3515
         },
         {
           "id": "mobile-01626",
@@ -17391,7 +17784,8 @@
           "url": "https://apps.apple.com/en/app/dnsecure/id1533413232",
           "description": "Adblocker / [GitHub](https://github.com/kkebo/DNSecure)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kkebo/DNSecure"
+          "githubUrl": "https://github.com/kkebo/DNSecure",
+          "githubStars": 602
         },
         {
           "id": "mobile-01629",
@@ -17412,7 +17806,8 @@
           "url": "https://apps.apple.com/app/ublock-origin-lite/id6745342698",
           "description": "Safari Adblocker / [GitHub](https://github.com/uBlockOrigin/uBOL-home)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/uBlockOrigin/uBOL-home"
+          "githubUrl": "https://github.com/uBlockOrigin/uBOL-home",
+          "githubStars": 4229
         },
         {
           "id": "mobile-01631",
@@ -17423,7 +17818,8 @@
           "url": "https://github.com/Galactic-Dev/iSponsorBlock",
           "description": "Skip YouTube Sponsorships",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/Galactic-Dev/iSponsorBlock"
+          "githubUrl": "https://github.com/Galactic-Dev/iSponsorBlock",
+          "githubStars": 382
         },
         {
           "id": "mobile-01632",
@@ -17434,7 +17830,8 @@
           "url": "https://github.com/dayanch96/SponsorBlock-YouTubeMusic",
           "description": "Skip Non-Music Segments in YouTube Music",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dayanch96/SponsorBlock-YouTubeMusic"
+          "githubUrl": "https://github.com/dayanch96/SponsorBlock-YouTubeMusic",
+          "githubStars": 39
         },
         {
           "id": "mobile-01633",
@@ -17485,7 +17882,8 @@
           "url": "https://apps.apple.com/en/app/dnsecure/id1533413232",
           "description": "Encrypted DNS / [GitHub](https://github.com/kkebo/DNSecure)",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/kkebo/DNSecure"
+          "githubUrl": "https://github.com/kkebo/DNSecure",
+          "githubStars": 602
         },
         {
           "id": "mobile-01638",
@@ -17526,7 +17924,8 @@
           "url": "https://github.com/dkhamsing/open-source-ios-apps",
           "description": "** - Open-Source Apps",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/dkhamsing/open-source-ios-apps"
+          "githubUrl": "https://github.com/dkhamsing/open-source-ios-apps",
+          "githubStars": 54147
         },
         {
           "id": "mobile-01642",
@@ -17537,7 +17936,8 @@
           "url": "https://github.com/pluwen/awesome-testflight-link",
           "description": "**, [⁠Departures](https://departures.to/) or [TestFlight Spreadsheet](https://docs.google.com/spreadsheets/d/1Uej3AQPxRcLRXnmthUXR-7oGkNV_GsMFgCoNnuPtSwI/) - TestFlight App Indexes",
           "dateAdded": "2026-12-16",
-          "githubUrl": "https://github.com/pluwen/awesome-testflight-link"
+          "githubUrl": "https://github.com/pluwen/awesome-testflight-link",
+          "githubStars": 5816
         },
         {
           "id": "mobile-01643",

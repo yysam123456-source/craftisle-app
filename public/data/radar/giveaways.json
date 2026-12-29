@@ -2,6 +2,33 @@
   "generatedAt": "2026-12-29",
   "items": [
     {
+      "id": "giveawayoftheday:6eb98492cef7",
+      "title": "MobiKin Backup Manager for Android 3.0.15",
+      "url": "https://www.giveawayoftheday.com/mobikin-backup-manager-for-android-3-0-15/",
+      "source": "giveawayoftheday",
+      "sourceName": "Giveaway of the Day",
+      "publishedAt": "2026-12-29",
+      "expiresAt": "2026-12-29"
+    },
+    {
+      "id": "tickcoupon:6aa90729a03d",
+      "title": "BinaryMark Password Generator (1-Year) – Generating Unique & Secure Random Passwords",
+      "url": "https://giveaway.tickcoupon.com/binarymark-password-generator-free-license/",
+      "source": "tickcoupon",
+      "sourceName": "TickCoupon",
+      "publishedAt": "2026-12-29",
+      "expiresAt": null
+    },
+    {
+      "id": "tickcoupon:a2d82bf21e26",
+      "title": "SoftOrbits Folder Password Protector (Lifetime) – Keep Your Private Files Safe",
+      "url": "https://giveaway.tickcoupon.com/softorbits-folder-password-protector-free/",
+      "source": "tickcoupon",
+      "sourceName": "TickCoupon",
+      "publishedAt": "2026-12-29",
+      "expiresAt": null
+    },
+    {
       "id": "tickcoupon:9a03ab042662",
       "title": "SurSort Media Manager (6-Month) – Organize Your Audio and Video Files",
       "url": "https://giveaway.tickcoupon.com/sursort-media-manager-free-license-code/",
@@ -27,24 +54,6 @@
       "sourceName": "TickCoupon",
       "publishedAt": "2026-12-18",
       "expiresAt": "2027-01-04"
-    },
-    {
-      "id": "tickcoupon:673765ea566e",
-      "title": "Ashampoo File Renamer (Lifetime) – Rename Multiple Files",
-      "url": "https://giveaway.tickcoupon.com/ashampoo-file-renamer-free-license-code/",
-      "source": "tickcoupon",
-      "sourceName": "TickCoupon",
-      "publishedAt": "2026-12-17",
-      "expiresAt": null
-    },
-    {
-      "id": "tickcoupon:8a29cef36f1b",
-      "title": "PopVPN Premium (6-Month) – Fast, zero-logs VPN across 2,400+ servers in 60+ countries",
-      "url": "https://giveaway.tickcoupon.com/popvpn-premium-free-license-code/",
-      "source": "tickcoupon",
-      "sourceName": "TickCoupon",
-      "publishedAt": "2026-12-14",
-      "expiresAt": "2027-01-14"
     }
   ]
 }
