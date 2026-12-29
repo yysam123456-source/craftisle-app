@@ -149,9 +149,9 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
   "intellij-alternative": {
     slug: "intellij-alternative",
     site: "craftisle",
-    title: "IntelliJ IDEA Version Comparison 2026 — Is Community Edition Still Free?",
+    title: "Best Free IntelliJ IDEA Alternatives in 2026",
     description:
-      "IntelliJ IDEA 2025.2 vs 2025.3 vs 2026.1 compared. Community Edition merged into the unified free IDE in 2025.3. Plus free browser dev tools for quick edits.",
+      "The best free IntelliJ IDEA alternatives in 2026 — VSCodium, Eclipse, NetBeans, Zed and Android Studio compared on licence, platform and when each one wins. Plus what changed in IntelliJ 2025.3.",
     keywords: ["intellij community edition", "intellij idea community edition 2026", "intellij community edition discontinued", "is intellij community edition still free", "intellij alternative", "free ide alternative", "online dev tools", "code formatter", "intellij idea version comparison", "intellij idea 2026.1", "intellij 2025.3 vs 2025.2", "community vs ultimate intellij"],
     h1: "IntelliJ Alternative",
     intro: [
@@ -159,6 +159,24 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       "Craftisle offers a set of free online developer tools that cover the quick edits and inspections you would otherwise open an IDE for. They run entirely in your browser, need no license, and work on any machine without setup.",
     ],
     sections: [
+      {
+        // 🔴 2026-12-29 补。依据 GSC 28 天窗口（11-30→12-27）：`alternatives to intellij`
+        // 491 曝光、平均位次 7.8、点击 0；全站该页曝光 4,700+ 词里这是唯一的高意图词，
+        // 而页面此前通篇讲 JetBrains 版本变化与浏览器小工具，没有任何「换掉 IntelliJ 用什么」
+        // 的答案 —— 位次进首页却零点击，就是标题与首屏都给不出这个答案。
+        // 本节把答案前置，事实均为各项目公开许可/定位，未涉版本号。
+        heading: "The best free IntelliJ IDEA alternatives in 2026",
+        paragraphs: [
+          "If the question is 'what do I use instead of IntelliJ', these are the realistic free options, ordered by how close they sit to IntelliJ's own workflow.",
+          "VSCodium — IntelliJ's closest free rival for general development. It is the fully open-source build of VS Code (MIT), with the same extension marketplace minus Microsoft's telemetry, so Java, Kotlin, Python and Go all work through extensions. Pick it if you want one editor for every language and do not need IntelliJ's deep refactoring.",
+          "Eclipse IDE — the veteran free Java IDE (EPL-2.0). Its refactoring, debugger and plugin ecosystem are the closest match to IntelliJ's Java-centric depth, and it stays free for commercial use. Pick it if your work is mostly Java/Java EE and you want an IDE rather than an extensible editor.",
+          "Apache NetBeans — free (Apache-2.0), strongest on plain Java SE, Java EE and Maven/Gradle projects. Lighter to configure than Eclipse and easier for beginners. Pick it if you want a conventional IDE with almost no setup.",
+          "Zed — a modern, GPU-accelerated editor written in Rust, open source and free. Very fast on large files and built around collaboration. Pick it if speed matters more than Java-specific tooling.",
+          "Android Studio — free, and actually built on the IntelliJ platform, so shortcuts and project model feel familiar. Pick it only if your target is Android; it is not a general-purpose IDE replacement.",
+          "JetBrains Fleet — JetBrains' own lighter editor, with a free tier for non-commercial use. Pick it if you want IntelliJ's code intelligence without the full IDE weight, and your use stays personal or non-commercial.",
+          "Rule of thumb: Java/Kotlin plus deep refactoring → Eclipse or NetBeans; many languages in one editor → VSCodium; Android → Android Studio; maximum editing speed → Zed. If you only need a one-off format, conversion or regex check, the browser tools below are faster than booting any of them.",
+        ],
+      },
       {
         heading: "What a browser alternative covers",
         paragraphs: [
@@ -200,6 +218,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       },
     ],
     faq: [
+      { q: "What is the best free alternative to IntelliJ IDEA?", a: "For Java and Kotlin with deep refactoring, Eclipse (EPL-2.0) and Apache NetBeans (Apache-2.0) are the closest free IDE replacements. For one editor across many languages, VSCodium — the fully open-source build of VS Code — is the usual pick, with Java support through extensions. Zed is the fastest free option for large files, Android Studio is free and IntelliJ-based but Android-only, and JetBrains Fleet offers a free tier for non-commercial use." },
       { q: "Is this a replacement for IntelliJ?", a: "No — it complements it. It replaces the trivial, repetitive edits that interrupt deep IDE work, not the IDE itself." },
       { q: "Are the dev tools free?", a: "Yes, all of them. No license, no account, no usage caps on core features." },
       { q: "Does my code leave the browser?", a: "Formatting and conversion run client-side; your code is not sent to a server for these operations." },
