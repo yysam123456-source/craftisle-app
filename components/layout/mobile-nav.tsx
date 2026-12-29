@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSelectedLayoutSegment } from "next/navigation";
+import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useSession } from "next-auth/react";
 
@@ -18,7 +18,21 @@ import { ModeToggle } from "./mode-toggle";
 export function NavMobile() {
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const selectedLayout = useSelectedLayoutSegment();
+
+  /**
+   * 2026-12-29 二次修复「点菜单项没反应」：
+   * 上一版把 `onClick={() => setOpen(false)}` 直接挂在 Link 上。React 立即重渲染
+   * 把面板置为 display:none，浏览器在事件处理返回后要执行 <a> 的默认导航时，
+   * 目标元素已经从渲染树消失 —— Chrome/iOS Safari 会因此放弃这次导航，
+   * 表现就是“菜单收起了、页面没动”（实测 390×844 移动视口复现，桌面不受影响
+   * 是因为桌面导航项不在会被隐藏的容器里）。
+   * 现在：点击不立刻收起，等路由真的变了再关；同页重复点击用延迟关闭兜底。
+   */
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
   const documentation = selectedLayout === "docs";
 
   const configMap = {
@@ -83,7 +97,7 @@ export function NavMobile() {
             <li key={href} className="py-3">
               <Link
                 href={href}
-                onClick={() => setOpen(false)}
+                onClick={() => window.setTimeout(() => setOpen(false), 0)}
                 // 🔴 2026-12-17：该文件此前完全没有「当前项」指示，顺手补 a11y 缺口。
                 aria-current={href === `/${selectedLayout}` ? "page" : undefined}
                 className={cn(
