@@ -1,6 +1,6 @@
 ---
 title: "PNG to SVG: What Vectorising Can and Cannot Do (Free, 2026)"
-description: "Convert PNG and JPG to SVG free in your browser using edge detection and path tracing. Learn which images vectorise well, which never will, and how to get a usable result."
+description: "Convert PNG and JPG to SVG free in your browser using colour quantization and path tracing into real vector paths. Learn which images vectorise well, which never will, and how to get a usable result."
 date: "2026-09-18"
 authors:
   - craftisle
@@ -20,11 +20,11 @@ keyTakeaways:
 
 Converting a PNG to SVG sounds like changing a file extension. It is not — it is a change of representation. A PNG stores a grid of pixels; an SVG stores shapes and paths. Producing one from the other means **tracing**, and tracing works brilliantly on some images and poorly on others.
 
-Knowing which category your image falls into saves a lot of disappointment. The [PNG to SVG converter](/tools/png-to-svg) uses edge detection and path tracing, and runs entirely in your browser.
+Knowing which category your image falls into saves a lot of disappointment. The [PNG to SVG converter](/tools/png-to-svg) uses colour quantization and path tracing to produce real, editable SVG paths (never an embedded bitmap), and runs entirely in your browser.
 
 ## What tracing actually does
 
-The converter looks for edges — boundaries where colour changes sharply — and fits paths along them. Those paths are then filled with the colours found on either side, producing an SVG that renders as flat regions rather than pixels.
+The converter quantizes the image into a limited palette, then traces boundaries between colour regions and fits paths along them. Each region becomes a filled vector path, producing an SVG made of shapes rather than pixels.
 
 Two consequences follow immediately:
 
@@ -51,6 +51,8 @@ The dividing line is simple: **if a human would describe the image as having "sh
 This is worth stating plainly because it is the most common disappointment. A photograph contains very few true edges. A face in a portrait, for instance, has continuous variation in tone across the skin — there is no line where "face" changes to "cheek". A tracer sees a smooth gradient and must choose thresholds, producing concentric bands that look like a contour map.
 
 For photographs, the right tools are format conversion and compression, not vectorisation: [convert the format](/tools/image-convert) or [compress the file](/tools/image-compress). Vectorising a photo is the wrong operation for the material.
+
+If you need **semantic layers with meaningful names** (for example, a chart separated into bars, axes and grid), local colour tracing is not the right approach either. Inside the [PNG to SVG converter](/tools/png-to-svg) there is an optional external link to Baidu's open-source **Unlimited SVG** demo on Hugging Face, which understands the image before redrawing it. That demo is a third-party service: clicking it uploads your image to Hugging Face and is not covered by Craftisle's local no-upload guarantee.
 
 ## Why SVG is worth having anyway
 
