@@ -28,21 +28,28 @@ export function NavMobile() {
   const links =
     (selectedLayout && configMap[selectedLayout]) || marketingConfig.mainNav;
 
-  // prevent body scroll when modal is open
+  // 打开时锁滚动，关闭时“还原”而不是写死 auto：
+  // 原实现把 body.style.overflow 直接置 "auto"，会覆盖全站其它地方设的
+  // overflow-x: hidden（以及任何 inline 值），且组件卸载时不清理 —— 表现是
+  // 从移动菜单进页面后页面能横向晃动。2026-12-29 修正为快照 + 还原。
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
   }, [open]);
 
   return (
     <>
       <button
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls="mobile-nav-panel"
+        aria-label={open ? "Close menu" : "Open menu"}
         className={cn(
-          "fixed right-2 top-2.5 z-50 rounded-full p-2 transition-colors duration-200 hover:bg-muted focus:outline-none active:bg-muted md:hidden",
+          "fixed right-2 top-2.5 z-[70] rounded-full p-2 transition-colors duration-200 hover:bg-muted focus:outline-none active:bg-muted md:hidden",
           open && "hover:bg-muted active:bg-muted",
         )}
       >
@@ -53,9 +60,21 @@ export function NavMobile() {
         )}
       </button>
 
+      {/*
+        2026-12-29 修复「点菜单项没反应 / 关了之后整页点不动」：
+          1. 面板原本 z-20，而 NavBar header 是 sticky z-50 —— 打开菜单后顶部
+             一条（header 高度）压在面板之上，点在那里既不开页也不关菜单，
+             用户看到的就是“点了没反应”；
+          2. 面板原本只在 lg 隐藏、按钮却在 md 隐藏，md~lg 区间会出现
+             “没有按钮但面板还挂着”的悬空状态。
+        现在：面板 z-[60]（高于 header 的 z-50，低于关闭按钮的 z-[70]），
+        md 以上统一隐藏，与按钮断点保持一致。
+      */}
       <nav
+        id="mobile-nav-panel"
+        aria-hidden={!open}
         className={cn(
-          "fixed inset-0 z-20 hidden w-full overflow-auto bg-background px-5 py-16 lg:hidden",
+          "fixed inset-0 z-[60] hidden w-full overflow-y-auto overscroll-contain bg-background px-5 pb-10 pt-16 md:hidden",
           open && "block",
         )}
       >

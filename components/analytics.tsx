@@ -2,7 +2,6 @@
 
 import Script from "next/script"
 import { useEffect, useState } from "react"
-import { Analytics as VercelAnalytics } from "@vercel/analytics/react"
 
 const CONSENT_KEY = "craftisle-cookie-consent"
 
@@ -64,7 +63,12 @@ export function Analytics() {
         strategy="lazyOnload"
         src="https://mw.craftisle.com/t.js"
       />
-      <VercelAnalytics />
+      {/*
+        2026-12-29 移除 @vercel/analytics：站点已整体迁到 Cloudflare Pages，
+        它的脚本请求 /_vercel/insights/script.js 在本域恒 404（MIME 为 text/html
+        被浏览器拒绝执行），既拿不到数据又给每个页面留一条控制台报错。
+        站内统计已由下方 mw.craftisle.com/t.js 承担，GA4 走上面的 consent 分支。
+      */}
     </>
   )
 }
