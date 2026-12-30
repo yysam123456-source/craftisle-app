@@ -263,3 +263,43 @@
     background-position: 100% 50%;
   }
 }
+
+/* ── 2026-12-30：首页纵向留白收紧 ─────────────────────────────────
+   广告死白去掉后，三段 padding 仍然叠在一起：
+     hero section 底部 lg:py-32 = 128px
+     两个空广告占位 section（AdSlot 已 return null）= py-6 = 48px
+     子站/工具板块 py-16 lg:py-20 = 64/80px
+   实测 chip 底部到「More Free Tools & Services」有 176px 连续无内容区。
+
+   处理方式（不改组件、只在全局收紧，作用域限定首页结构）：
+     1. 空的广告占位 section 直接不占位（:empty 匹配，将来广告真填充了会
+        自动恢复占位，不影响那个时候的布局稳定）；
+     2. hero 底部 128 → 56；
+     3. 两个板块 80 → 56，标题下间距 48 → 32。
+   留白保留，但从「大片空白」收到「区块间一点空隙」。 */
+main > section.flex.justify-center.py-6:empty {
+  display: none;
+}
+
+main > section:first-of-type {
+  padding-bottom: 3rem;
+}
+@media (min-width: 640px) {
+  main > section:first-of-type {
+    padding-bottom: 3.5rem;
+  }
+}
+
+main > div > section.relative.overflow-hidden.border-t {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 640px) {
+  main > div > section.relative.overflow-hidden.border-t {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+main > div > section.relative.overflow-hidden.border-t > .container > .mb-12 {
+  margin-bottom: 2rem;
+}
