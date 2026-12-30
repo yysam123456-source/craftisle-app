@@ -96,6 +96,20 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             <Link href="/sitemap.xml" className="transition-colors hover:text-primary">Sitemap</Link>
           </div>
           <a
+            href="https://fazier.com/launches/indexguard-lite"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center"
+          >
+            <img
+              src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
+              alt="Launched on Fazier"
+              width={105}
+              height={32}
+              className="opacity-80 transition-opacity hover:opacity-100"
+            />
+          </a>
+          <a
             href="https://www.swaplink.run"
             target="_blank"
             rel="noopener noreferrer"
