@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ADSENSE_CLIENT_ID, isAdsenseEnabled } from '@/lib/config/ads';
+import { ADSENSE_CLIENT_ID, ADSENSE_LIVE, isAdsenseEnabled } from '@/lib/config/ads';
 
 export type AdSlotSize =
   | 'leaderboard'    // 728x90 - banner
@@ -25,13 +25,13 @@ const sizeConfig: Record<AdSlotSize, { width: number | string; height: number | 
 
 /**
  * client id 仍是 ca-pub-XXXXXXXXXX 占位符时，广告根本加载不出来。
- * 见下方 CLS 说明：这种状态下先占位再插入，只会留下 90px 空白并制造位移。
  */
 const ADS_CONFIGURED = !/X{4,}/.test(ADSENSE_CLIENT_ID);
 
 export function AdSlot({ slotId, size = 'responsive', className = '', label }: AdSlotProps) {
   const adRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
+  const [filled, setFilled] = useState(false);
   const config = sizeConfig[size];
 
   useEffect(() => {
@@ -57,19 +57,38 @@ export function AdSlot({ slotId, size = 'responsive', className = '', label }: A
   }, [enabled]);
 
   /**
-   * 🔴 2026-12-29（CLS 修复）：
-   * 这里原先是 `if (!enabled) return null` —— 首帧不占位，等 config fetch
-   * 回来（带 3 秒超时，失败还会回退成 true）才插入 h-[90px] 广告位，
-   * 首屏在有广告的页面整体下移一次。RUM CLS p75 = 0.186 的主因。
+   * 🔴 2026-12-30：广告位不再无条件占高，未填充就是 0 高度。
    *
-   * 现在的两条路：
-   *  - client id 未配置（当前状态）→ 整块不渲染，不留空白、不产生位移；
-   *  - client id 已配置 → 容器从首帧起就按固定高度占位，内容异步填充不改布局。
+   * 此前只要 client id 配置了就渲染 h-[90px] 容器，而 enabled 要等远程配置
+   * （craftisle-configs 当前 adsense=false）→ 容器永远是一块 90px 死白。
+   * 首页 hero 下方、目录页顶/底那几块“大片空白”就是它。
+   *
+   * 现在：容器默认 display:none，只有 AdSense 在 ins 上写了
+   * data-ad-status="filled" 才展开；unfilled / 未请求 → 保持 0 高度。
+   * 广告位都在首屏视口之外，展开时不会计入视口内 CLS。
    */
-  if (!ADS_CONFIGURED) return null;
+  useEffect(() => {
+    const root = adRef.current;
+    if (!root) return;
+    const ins = root.querySelector('ins.adsbygoogle');
+    if (!ins) return;
+    const sync = () => setFilled(ins.getAttribute('data-ad-status') === 'filled');
+    const mo = new MutationObserver(sync);
+    mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    sync();
+    return () => mo.disconnect();
+  }, [enabled]);
+
+  // 审核期总开关关着 / client id 未配置：整块不渲染，不留空白
+  if (!ADS_CONFIGURED || !ADSENSE_LIVE) return null;
 
   return (
-    <div ref={adRef} className={`overflow-hidden ${className}`} data-ad-label={label}>
+    <div
+      ref={adRef}
+      className={`overflow-hidden ${className}`}
+      data-ad-label={label}
+      style={filled ? undefined : { display: 'none' }}
+    >
       <div className={config.className} aria-hidden={!enabled}>
         {enabled && (
           <ins

@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { ADSENSE_CLIENT_ID, isAdsenseEnabled } from '@/lib/config/ads';
+import { useEffect } from 'react';
+import { ADSENSE_CLIENT_ID } from '@/lib/config/ads';
 
 /**
- * client id 未配置时不要加载 AdSense 脚本：跨域请求 + 解析一个用不上的
- * 400KB 级脚本，只会吃主线程（RUM INP p75 = 480ms）。
+ * client id 未配置时不要加载 AdSense 脚本。
  */
 const ADS_CONFIGURED = !/X{4,}/.test(ADSENSE_CLIENT_ID);
 
@@ -21,29 +20,20 @@ function whenIdle(fn: () => void): () => void {
 }
 
 /**
- * Client component that dynamically loads Google AdSense script
- * based on centralized config (craftisle-configs).
+ * Client component that dynamically loads Google AdSense script.
+ *
+ * 🔴 2026-12-30：审核期也必须加载 SDK。
+ * 远程配置（craftisle-configs）当前是全站关闭，此前这里用 isAdsenseEnabled()
+ * 做门控 → enabled 恒为 false → 页面里根本没有 adsbygoogle.js，AdSense 审核
+ * 抓不到代码会判定“未在网站上放置广告代码”。现在改为无条件加载 SDK、
+ * 但**不 push 任何广告位**：广告位由 ADSENSE_LIVE 单独门控，
+ * 加载脚本本身不产生广告请求，也不影响 INP（仍在 idle 阶段挂载）。
  */
 export function AdSenseLoader() {
-  const [enabled, setEnabled] = useState(false);
-
   useEffect(() => {
-    if (!ADS_CONFIGURED) return;
-    let alive = true;
-    isAdsenseEnabled().then((v) => {
-      if (alive) setEnabled(v);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    // COOP/COEP 隔离页：跨域广告脚本会被 COEP 拦截，且他本身也不该出现在工具操作页
-    if (typeof window !== 'undefined' && window.location.pathname === '/tools/universal-converter') return;
-    if (!enabled || typeof window === 'undefined') return;
-    // 2026-12-29：原来在 hydration 后立刻 append，和首屏 hydration 抢主线程。
-    // 挪到空闲时段，脚本晚 1 秒对收入无影响，对 INP 差别明显。
+    if (!ADS_CONFIGURED || typeof window === 'undefined') return;
+    // COOP/COEP 隔离页：跨域广告脚本会被 COEP 拦截，且它不该出现在工具操作页
+    if (window.location.pathname === '/tools/universal-converter') return;
     return whenIdle(() => {
       if (document.querySelector('script[src*="adsbygoogle"]')) return;
       const script = document.createElement('script');
@@ -52,7 +42,7 @@ export function AdSenseLoader() {
       script.crossOrigin = 'anonymous';
       document.head.appendChild(script);
     });
-  }, [enabled]);
+  }, []);
 
   return null;
 }
