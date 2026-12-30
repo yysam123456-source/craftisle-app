@@ -8,6 +8,27 @@
 // Hardcoded fallback (used when remote config is unavailable)
 export const ADS_ENABLED = true;
 
+/**
+ * 🔴 2026-12-30 硬开关一：Monetag 插页广告（vignette）彻底关闭。
+ *
+ * Monetag vignette 是第三方插页脚本（n6wxm.com/vignette.min.js），会注入全屏
+ * 覆盖层。craftisle-configs 远程配置 2026-12-29 已全站关闭，但 resolveAdsConfig
+ * 的兜底是 ADS_ENABLED(true)：GitHub raw 抖动或超时就会回退成 true 并把脚本挂上，
+ * 实测表现就是“顶部面包屑、导航链接点了没反应”（覆盖层吃掉点击）。
+ * 这里与远程配置解耦，先硬关死；AdSense 审核期也不该出现与 AdSense 政策冲突的插页广告。
+ */
+export const MONETAG_HARD_OFF = true;
+
+/**
+ * 🔴 2026-12-30 硬开关二：AdSense 广告位是否上屏。
+ *
+ * 审核通过前保持 false。原因：远程配置 adsense=false → AdSlot 的 enabled 恒为
+ * false，但容器仍然按 90px 渲染，于是首页 hero 下方、目录页顶/底留下大片死白。
+ * 关掉后广告位整块不渲染（SDK 仍由 AdSenseLoader 加载，不影响审核检测）。
+ * 审核通过后把这里改成 true，广告位自动回来（未填充时依然零高度）。
+ */
+export const ADSENSE_LIVE = false;
+
 // Monetag config
 export const MONETAG_ZONE_ID = '11117037';
 export const MONETAG_SCRIPT_URL = '/monetag-vignette.js';
@@ -113,6 +134,7 @@ async function resolveAdsConfig(): Promise<{ monetag: boolean; adsense: boolean 
 
 /** Check if Monetag ads are enabled (vignette banner) */
 export async function isMonetagEnabled(): Promise<boolean> {
+  if (MONETAG_HARD_OFF) return false;
   if (typeof window === 'undefined') return ADS_ENABLED;
 
   const override = localStorage.getItem('ads_override');
@@ -141,6 +163,7 @@ export async function isAdsenseEnabled(): Promise<boolean> {
  * Use in places where you can't await (but still wrap in useEffect).
  */
 export function isMonetagEnabledSync(): boolean {
+  if (MONETAG_HARD_OFF) return false;
   if (typeof window === 'undefined') return ADS_ENABLED;
   const override = localStorage.getItem('ads_override');
   if (override === 'true') return true;
