@@ -1,14 +1,23 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "items": [
     {
-      "id": "giveawayoftheday:fdee1d6d50b2",
-      "title": "freeTunes 5",
-      "url": "https://www.giveawayoftheday.com/freetunes-5/",
+      "id": "giveawayoftheday:483cf66bbdf1",
+      "title": "iReaShare Data Wipe 2.0.32",
+      "url": "https://www.giveawayoftheday.com/ireashare-data-wipe-2-0-32-2/",
       "source": "giveawayoftheday",
       "sourceName": "Giveaway of the Day",
-      "publishedAt": "2026-12-30",
-      "expiresAt": "2026-12-30"
+      "publishedAt": "2026-12-31",
+      "expiresAt": "2026-12-31"
+    },
+    {
+      "id": "tickcoupon:862a09beba22",
+      "title": "SoftOrbits PDF Password Recovery (Lifetime) – Unlock Password-Protected PDFs",
+      "url": "https://giveaway.tickcoupon.com/softorbits-pdf-password-recovery-free-key/",
+      "source": "tickcoupon",
+      "sourceName": "TickCoupon",
+      "publishedAt": "2026-12-31",
+      "expiresAt": null
     },
     {
       "id": "tickcoupon:6aa90729a03d",
@@ -27,33 +36,6 @@
       "sourceName": "TickCoupon",
       "publishedAt": "2026-12-29",
       "expiresAt": null
-    },
-    {
-      "id": "tickcoupon:9a03ab042662",
-      "title": "SurSort Media Manager (6-Month) – Organize Your Audio and Video Files",
-      "url": "https://giveaway.tickcoupon.com/sursort-media-manager-free-license-code/",
-      "source": "tickcoupon",
-      "sourceName": "TickCoupon",
-      "publishedAt": "2026-12-26",
-      "expiresAt": null
-    },
-    {
-      "id": "tickcoupon:706e1f67fe02",
-      "title": "SoftOrbits Focus Stacking Software (Lifetime) – Merges A Bracketed Series Into One Image",
-      "url": "https://giveaway.tickcoupon.com/softorbits-focus-stacking-software-free/",
-      "source": "tickcoupon",
-      "sourceName": "TickCoupon",
-      "publishedAt": "2026-12-18",
-      "expiresAt": null
-    },
-    {
-      "id": "tickcoupon:7ce885060071",
-      "title": "TTSFree AI – Natural Text to Speech App",
-      "url": "https://giveaway.tickcoupon.com/ttsfree-ai-free-license-code-download/",
-      "source": "tickcoupon",
-      "sourceName": "TickCoupon",
-      "publishedAt": "2026-12-18",
-      "expiresAt": "2027-01-04"
     }
   ]
 }
