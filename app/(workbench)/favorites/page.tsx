@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { SavedToolsList } from "@/components/tools/SavedToolsList";
+import { FavoritesSyncStatus } from "@/components/tools/favorites-sync";
 import { constructMetadata } from "@/lib/utils";
 import { toolMeta } from "@/lib/tools";
 
@@ -33,8 +34,9 @@ export default function FavoritesPage() {
             <div className="max-w-3xl">
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">My Favorites</h1>
               <p className="mt-3 text-lg text-muted-foreground">
-                Tools you starred. Everything here is stored in this browser only.
+                Tools you starred. Stored in this browser — sign in to sync them across devices.
               </p>
+              <FavoritesSyncStatus />
             </div>
             <div className="flex items-center gap-3 text-sm">
               <Link href="/kit" className="inline-flex h-9 items-center rounded-full border bg-background px-4 font-medium hover:border-primary/40 hover:bg-muted/50">

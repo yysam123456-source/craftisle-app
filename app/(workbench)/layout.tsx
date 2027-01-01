@@ -5,6 +5,7 @@ import { ToolActionBar } from "@/components/tools/ToolActionBar";
 import { ToolFeedbackBar } from "@/components/tools/ToolFeedbackBar";
 import { ToolUsageTracker } from "@/components/tools/ToolUsageTracker";
 import { ToolNewsletterStrip } from "@/components/tools/ToolNewsletterStrip";
+import { FavoritesSync } from "@/components/tools/favorites-sync";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { NavBar } from "@/components/layout/navbar";
 import { NavMobile } from "@/components/layout/mobile-nav";
@@ -41,6 +42,7 @@ export default function WorkbenchLayout({
       <NavMobile />
       <NavBar scroll={true} />
       <div className="flex flex-1">
+        <FavoritesSync />
         <ToolsSidebar />
         <main className="min-w-0 flex-1">
           {toolId && <ToolUsageTracker key={`track-${toolId}`} toolId={toolId} />}

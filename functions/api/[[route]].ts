@@ -133,6 +133,7 @@ import { POST as unsubscribe_POST } from "../../app/api/unsubscribe/route";
 import { POST as translate_POST } from "../../app/api/translate/route";
 import { DELETE as user_DELETE } from "../../app/api/user/route";
 import { GET as users_me_GET, PATCH as users_me_PATCH } from "../../app/api/users/me/route";
+import { GET as favorites_GET, POST as favorites_POST } from "../../app/api/favorites/route";
 import { POST as webhooks_stripe_POST } from "../../app/api/webhooks/stripe/route";
 
 app.get("/analytics/ai-briefing", (c) => analytics_ai_briefing_GET(c.req.raw));
@@ -171,6 +172,8 @@ app.post("/subscribe", (c) => subscribe_POST(c.req.raw));
 app.post("/unsubscribe", (c) => unsubscribe_POST(c.req.raw));
 app.post("/translate", (c) => translate_POST(c.req.raw));
 app.delete("/user", (c) => user_DELETE(c.req.raw));
+app.get("/favorites", (c) => favorites_GET(c.req.raw));
+app.post("/favorites", (c) => favorites_POST(c.req.raw));
 app.get("/users/me", (c) => users_me_GET(c.req.raw));
 app.patch("/users/me", (c) => users_me_PATCH(c.req.raw));
 app.post("/webhooks/stripe", (c) => webhooks_stripe_POST(c.req.raw));
