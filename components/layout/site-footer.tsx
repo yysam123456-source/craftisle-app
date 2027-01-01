@@ -26,7 +26,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             <Icons.logo className="h-7 w-auto" />
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground/80 max-w-xs">
-            Discover 16,000+ curated free & open-source tools across 200+ categories. 100% free, no signup required.
+            600+ free browser tools and a hand-reviewed directory of free web tools. No sign-up, files stay on your device.
           </p>
           {/* Social Icons */}
           <div className="mt-5 flex items-center gap-2">

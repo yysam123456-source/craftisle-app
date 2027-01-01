@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { RequestToolForm } from "@/components/feedback/RequestToolForm";
 import { Button } from "@/components/ui/button";
 import {
   GlassCard,
@@ -672,6 +673,11 @@ export function ToolsClient({
                   Tell us what tool you need →
                 </Link>
               </div>
+              {search && (
+                <div className="mx-auto mt-5 max-w-xl">
+                  <RequestToolForm source="tools" prefill={search} compact />
+                </div>
+              )}
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

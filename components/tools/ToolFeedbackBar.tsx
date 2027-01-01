@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ThumbsUp, ThumbsDown, Check } from "lucide-react";
 import { trackEvent } from "@/lib/ga-events";
 import { trackClientEvent } from "@/lib/client-track";
+import { ToolProblemForm } from "@/components/feedback/ToolProblemForm";
 
 /**
  * 工具页反馈条（2027-01-01）：
@@ -57,15 +58,18 @@ export function ToolFeedbackBar({ toolId }: { toolId: string }) {
           <Check className="h-4 w-4 text-emerald-600" /> Thanks — glad it worked.
         </span>
       ) : (
-        <>
-          <span className="text-muted-foreground">Sorry about that — tell us what went wrong so we can fix it.</span>
-          <Link
-            href={`/contact?topic=tool-feedback&tool=${encodeURIComponent(toolId)}`}
-            className="font-medium text-primary hover:underline"
-          >
-            Report a problem →
-          </Link>
-        </>
+        <div className="w-full space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-muted-foreground">Sorry about that — tell us what went wrong so we can fix it.</span>
+            <Link
+              href={`/contact?topic=tool-feedback&tool=${encodeURIComponent(toolId)}`}
+              className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+            >
+              or email us
+            </Link>
+          </div>
+          <ToolProblemForm toolId={toolId} />
+        </div>
       )}
     </div>
   );

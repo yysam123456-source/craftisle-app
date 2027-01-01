@@ -136,6 +136,8 @@ import { GET as users_me_GET, PATCH as users_me_PATCH } from "../../app/api/user
 import { GET as favorites_GET, POST as favorites_POST } from "../../app/api/favorites/route";
 import { GET as stats_usage_GET } from "../../app/api/stats/usage/route";
 import { POST as promote_POST } from "../../app/api/promote/route";
+import { POST as feedback_POST } from "../../app/api/feedback/route";
+import { POST as pro_waitlist_POST } from "../../app/api/pro-waitlist/route";
 import { POST as webhooks_stripe_POST } from "../../app/api/webhooks/stripe/route";
 
 app.get("/analytics/ai-briefing", (c) => analytics_ai_briefing_GET(c.req.raw));
@@ -178,6 +180,8 @@ app.get("/stats/usage", (c) => stats_usage_GET(c.req.raw));
 app.get("/favorites", (c) => favorites_GET(c.req.raw));
 app.post("/favorites", (c) => favorites_POST(c.req.raw));
 app.post("/promote", (c) => promote_POST(c.req.raw));
+app.post("/feedback", (c) => feedback_POST(c.req.raw));
+app.post("/pro-waitlist", (c) => pro_waitlist_POST(c.req.raw));
 app.get("/users/me", (c) => users_me_GET(c.req.raw));
 app.patch("/users/me", (c) => users_me_PATCH(c.req.raw));
 app.post("/webhooks/stripe", (c) => webhooks_stripe_POST(c.req.raw));

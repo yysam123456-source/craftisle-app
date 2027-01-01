@@ -21,6 +21,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { RequestToolForm } from "@/components/feedback/RequestToolForm";
 import Link from "next/link";
 import { ToolIcon } from "@/components/tools/ToolIcon";
 import { usePathname, useRouter } from "next/navigation";
@@ -318,12 +319,10 @@ export function CommandPalette() {
                   </button>
                 ))}
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                <a href="/tools" className="text-blue-600 underline">
+              <div className="mt-3 space-y-2">
+                <RequestToolForm source="palette" prefill={query.trim()} compact />
+                <a href="/tools" className="inline-block text-xs text-blue-600 underline">
                   Or browse all tools by category →
-                </a>
-                <a href="/contact?topic=tool-request" className="text-slate-500 underline">
-                  Tell us what tool you need
                 </a>
               </div>
             </div>

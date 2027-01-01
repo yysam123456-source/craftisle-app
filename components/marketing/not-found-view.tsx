@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Search, ArrowRight, Home as HomeIcon } from "lucide-react";
 import { toolMeta } from "@/lib/tools";
+import { RequestToolForm } from "@/components/feedback/RequestToolForm";
 
 /**
  * 404 视图 —— 不是一句「Page not found」就结束，而是给三条出路：
@@ -68,6 +69,13 @@ export function NotFoundView() {
             </Link>
           ))}
         </div>
+      </div>
+
+      <div className="mt-8 w-full max-w-xl text-left">
+        <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          Looking for a tool we don&apos;t have?
+        </p>
+        <RequestToolForm source="not-found" compact />
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm">

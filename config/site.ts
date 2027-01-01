@@ -62,6 +62,8 @@ export const footerLinks: SidebarNavItem[] = [
       { title: "About", href: "/about" },
       { title: "Terms", href: "/terms" },
       { title: "Privacy", href: "/privacy" },
+      { title: "Pricing", href: "/pricing" },
+      { title: "Promote a tool", href: "/promote" },
     ],
   },
   {
@@ -69,6 +71,8 @@ export const footerLinks: SidebarNavItem[] = [
     items: [
       { title: "Games", href: "https://game.craftisle.com" },
       { title: "Tools", href: "/tools" },
+      { title: "Things you can do", href: "/use" },
+      { title: "Compare", href: "/compare" },
       { title: "Directory", href: "/directory" },
       { title: "Topics", href: "/l" },
       { title: "Converters", href: "/c" },
