@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ThumbsUp, ThumbsDown, Check } from "lucide-react";
 import { trackEvent } from "@/lib/ga-events";
+import { trackClientEvent } from "@/lib/client-track";
 
 /**
  * 工具页反馈条（2027-01-01）：
@@ -16,12 +17,14 @@ export function ToolFeedbackBar({ toolId }: { toolId: string }) {
 
   useEffect(() => {
     trackEvent("tool_view", { tool_id: toolId });
+    trackClientEvent("tool_view", { toolId });
   }, [toolId]);
 
   const voteWith = (value: "up" | "down") => {
     setVote(value);
     try {
       trackEvent("tool_rating", { tool_id: toolId, rating: value });
+      trackClientEvent("tool_rating", { toolId, props: { rating: value } });
     } catch {
       /* analytics is best-effort */
     }
