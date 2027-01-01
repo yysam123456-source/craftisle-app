@@ -30,7 +30,7 @@ export default function PdfToolsTool() {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">PDF Tools</h1>
+      <h2 className="text-3xl font-bold mb-6">PDF Tools</h2>
       
       <Card className="p-6">
         <Tabs value={action} onValueChange={(v) => setAction(v as "merge" | "split" | "compress")}>

@@ -33,7 +33,7 @@ export function ToolDetailLayout({
   // 站点第一次做到「隐私页说的 = 代码做的」—— 不再有服务端上传例外。
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 space-y-10">
+    <div className="mx-auto max-w-5xl px-4 py-6 space-y-5">
       {/* === JsonLD === */}
       {jsonLd && (
         <script
@@ -63,33 +63,18 @@ export function ToolDetailLayout({
         />
       )}
 
-      {/* === Tool Header === */}
-      <div className="space-y-3">
+      {/* === Tool Header（2027-01-01 首屏重排：H1 → 一句话 → 信任条 → 工具本体，工具尽量在首屏内） === */}
+      <div className="space-y-2">
         <div className="flex items-center gap-2 flex-wrap">
           <ToolIcon toolId={toolId} category={meta.category} size="md" />
-          <h1 className="text-2xl font-bold">{meta.title}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{meta.title}</h1>
           {meta.badge && (
             <Badge variant="secondary" className="text-xs">
               {meta.badge}
             </Badge>
           )}
         </div>
-        {/* Quick Answer Box (GEO optimization) */}
-        <div className="quick-answer bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
-          <h2 className="text-base font-semibold text-blue-900 mb-1">
-            What is {meta.title}? (Quick Answer)
-          </h2>
-          <p className="text-sm text-blue-800 leading-relaxed">
-            {meta.desc}{" "}
-            Free online tool, no registration required, 100% client-side processing — your files never leave your device.
-          </p>
-        </div>
         <p className="text-muted-foreground max-w-2xl">{meta.desc}</p>
-        {author && (
-          <p className="text-sm text-muted-foreground">
-            By {author}
-          </p>
-        )}
         {externalUrl && (
           <div className="pt-2">
             <a href={externalUrl} target="_blank" rel="noopener noreferrer">
@@ -124,8 +109,21 @@ export function ToolDetailLayout({
         <span>Drop / choose file or paste Ctrl+V</span>
       </div>
 
-      {/* === Content (children) === */}
+      {/* === Content (children)：工具本体 === */}
       <div>{children}</div>
+
+      {/* === Quick Answer（GEO）——移到工具之后，不再把工具挤出首屏；
+             与 H1 下的一句话说明共用同一份 meta.desc，不重复铺两段大字 === */}
+      <div className="quick-answer rounded-r-lg border-l-4 border-blue-400 bg-blue-50 p-4">
+        <h2 className="mb-1 text-base font-semibold text-blue-900">
+          What is {meta.title}? (Quick Answer)
+        </h2>
+        <p className="text-sm leading-relaxed text-blue-800">
+          {meta.desc}{" "}
+          Free online tool, no registration required, 100% client-side processing — your files never leave your device.
+        </p>
+        {author && <p className="mt-1 text-xs text-blue-900/70">By {author}</p>}
+      </div>
     </div>
   );
 }

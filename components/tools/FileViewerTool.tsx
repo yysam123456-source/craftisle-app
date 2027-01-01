@@ -45,9 +45,9 @@ export default function FileViewerTool() {
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
             File Viewer
-          </h1>
+          </h2>
           <p className="mx-auto max-w-lg text-lg text-muted-foreground">
             Preview 135+ file formats instantly — PDF, Word, Excel, CAD, 3D
             models & more. 100% browser-based, nothing leaves your device.

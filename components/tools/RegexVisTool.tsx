@@ -75,7 +75,7 @@ export default function RegexVisTool() {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Regex Visualizer</h1>
+      <h2 className="text-3xl font-bold mb-6">Regex Visualizer</h2>
       
       <Card className="p-6 space-y-4">
         <div>

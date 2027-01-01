@@ -54,7 +54,7 @@ export default function ImageColorPaletteTool() {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Extract Color Palette from Image</h1>
+      <h2 className="text-3xl font-bold mb-6">Extract Color Palette from Image</h2>
       
       <div className="mb-6">
         <Label htmlFor="image-upload">Upload Image</Label>
