@@ -94,7 +94,11 @@ export function ToolsClient({
    */
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const q = new URLSearchParams(window.location.search).get("category");
+    const sp = new URLSearchParams(window.location.search);
+    // ?q=：从首页搜索框 / 404 / 外链进来的检索词直接填进搜索框（之前只有 ?category= 生效）
+    const query = sp.get("q");
+    if (query) setSearch(query);
+    const q = sp.get("category");
     if (!q) return;
     const allowed = new Set(
       Object.values(slimTools)
@@ -412,21 +416,51 @@ export function ToolsClient({
   return (
     <div>
       {/* Page Header */}
-      <section className="border-b bg-muted/30 py-12">
+      <section className="border-b bg-muted/30 py-7">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
-            <Badge variant="secondary" className="mb-4">
+            <Badge variant="secondary" className="mb-2">
               🛠️ Tools
             </Badge>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
               Free Online Tools
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              {toolDirs.length}+ free online tools, no download required.
+            <p className="mt-2 text-base text-muted-foreground">
+              {toolDirs.length}+ free online tools, no download required — works in your browser.
             </p>
           </div>
         </div>
       </section>
+
+      {/* 继续上次：最近打开过的工具（只存 id，不存文件） */}
+      {recent.length > 0 && (
+        <section className="border-b bg-background">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto py-2.5 text-sm">
+              <Clock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Continue where you left off
+              </span>
+              {recent.slice(0, 6).map((id) => {
+                const meta = slimTools[id];
+                if (!meta) return null;
+                return (
+                  <Link
+                    key={id}
+                    href={`/tools/${id}`}
+                    className="shrink-0 rounded-full border bg-card px-3 py-1 text-xs font-medium transition-colors hover:border-primary/40 hover:bg-muted/50"
+                  >
+                    {meta.title}
+                  </Link>
+                );
+              })}
+              <Link href="/recent" className="shrink-0 text-xs text-primary hover:underline">
+                See all →
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Search + Filter */}
       <section className="py-8 border-b">

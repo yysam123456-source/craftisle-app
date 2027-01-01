@@ -321,14 +321,14 @@ export default function IndexPage() {
 
             {/* 搜索框 */}
             <div className="mx-auto mt-6 max-w-2xl">
-              <form action="/directory/search" method="GET" className="group relative">
+              <form action="/tools" method="GET" className="group relative">
                 <div className="relative flex gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm shadow-slate-200/50 transition-shadow group-focus-within:ring-2 group-focus-within:ring-blue-400/20 group-focus-within:border-blue-300 group-focus-within:shadow-md">
                   <div className="relative flex-1">
                     <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-blue-500" />
                     <input
                       type="text"
                       name="q"
-                      placeholder='Search resources by name, description, or URL...'
+                      placeholder="Search tools — e.g. compress image to 100kb, json format…"
                       className="w-full rounded-xl bg-transparent py-3.5 pl-11 pr-4 text-sm text-slate-800 outline-none placeholder:text-slate-400"
                     />
                   </div>
@@ -342,20 +342,26 @@ export default function IndexPage() {
                 </div>
               </form>
 
-              {/* Hot searches — 浅色可见 */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+              {/* Hot searches — 按「任务」给词，点了直接落到 /tools?q= 的检索结果 */}
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
                 <TrendingUp className="h-3.5 w-3.5" />
                 <span>Popular:</span>
-                {["AI Tools", "Development", "Design", "Privacy", "Learning", "DevOps"].map((term) => (
+                {["Compress image", "Convert image", "JSON formatter", "Base64", "QR code", "Regex"].map((term) => (
                   <Link
                     key={term}
-                    href={`/directory/search?q=${encodeURIComponent(term.toLowerCase())}`}
+                    href={`/tools?q=${encodeURIComponent(term.toLowerCase())}`}
                     className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-600 shadow-xs transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
                   >
                     {term}
                   </Link>
                 ))}
               </div>
+              <p className="mt-2 text-xs text-slate-500">
+                Looking for software &amp; open-source projects?{" "}
+                <Link href="/directory/search" className="font-medium text-blue-600 hover:underline">
+                  Search the 16,000+ directory →
+                </Link>
+              </p>
             </div>
 
             {/* Universal Drop — 拖文件直接找工具（JellyKit 核心交互对齐） */}
