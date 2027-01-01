@@ -302,20 +302,20 @@ export default function IndexPage() {
 
             {/* 副标题 */}
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
-              Search 16,000+ curated tools across 200+ categories.
-              Always free, no signup required.
+              600+ free online tools that run right in your browser — plus a hand-picked directory of
+              16,000+ open-source and free resources. No signup, no install.
             </p>
 
             {/* 统计数字 */}
             <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-sm text-slate-500">
               <span className="inline-flex items-center gap-1.5">
-                <Package className="h-4 w-4 text-amber-500" /> 16,000+ tools
+                <Package className="h-4 w-4 text-amber-500" /> 600+ browser tools
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <FolderOpen className="h-4 w-4 text-blue-500" /> 200+ categories
+                <FolderOpen className="h-4 w-4 text-blue-500" /> 16,000+ directory resources
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <RefreshCw className="h-4 w-4 text-green-500" /> Updated weekly
+                <RefreshCw className="h-4 w-4 text-green-500" /> No signup required
               </span>
             </div>
 

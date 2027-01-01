@@ -614,7 +614,7 @@ export function ToolsClient({
       </section>
 
       {/* Tools Grid */}
-      <section className="py-16">
+      <section className="py-8">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <h2 className="text-2xl font-bold">
@@ -628,17 +628,50 @@ export function ToolsClient({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="text-center py-16 text-muted-foreground">
-              <p className="text-lg">No tools found.</p>
-              <Button
-                variant="link"
-                onClick={() => {
-                  setSearch("");
-                  setActiveCategory(null);
-                }}
-              >
-                Clear filters
-              </Button>
+            <div className="rounded-2xl border border-dashed px-6 py-12 text-center">
+              <p className="text-base font-medium text-foreground">
+                {search ? <>No tools match “{search}”.</> : "No tools match these filters."}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Try a simpler phrase, or jump straight to one of these common tasks:
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {["Compress image", "JSON formatter", "Base64", "QR code", "Convert image", "Regex"].map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => {
+                      setSearch(term);
+                      setActiveCategory(null);
+                      setShowFavoritesOnly(false);
+                    }}
+                    className="rounded-full border bg-card px-3 py-1.5 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-muted/50"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setSearch("");
+                    setActiveCategory(null);
+                    setShowFavoritesOnly(false);
+                    setActiveInputType(null);
+                    setLocalOnly(false);
+                  }}
+                >
+                  Clear search &amp; filters
+                </Button>
+                <Link
+                  href={`/contact?topic=tool-request&tool=${encodeURIComponent(search || "")}`}
+                  className="font-medium text-primary hover:underline"
+                >
+                  Tell us what tool you need →
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
