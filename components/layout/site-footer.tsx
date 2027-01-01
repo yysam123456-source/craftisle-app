@@ -81,6 +81,9 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             Get weekly updates on new free tools & open-source projects.
           </p>
           <NewsletterForm />
+          <Link href="/newsletter" className="mt-2 inline-block text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+            Past issues →
+          </Link>
         </div>
       </div>
 

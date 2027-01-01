@@ -1,0 +1,28 @@
+{
+  "issues": [
+    {
+      "slug": "2027-w01",
+      "issueNo": 1,
+      "date": "2027-01-01",
+      "title": "Issue #1 — Seven hand-checked tools, and how we decide what gets in",
+      "summary": "The first Craftisle weekly: 7 new directory listings with plain-English notes, one trick for turning a shift roster into calendar events, and why two submissions were turned down this week.",
+      "toolIds": [
+        "drawmini",
+        "winharbor",
+        "text-match-cut",
+        "makeanimage-comparison",
+        "excel-to-ics",
+        "bulk-slug-generator",
+        "neomundi-evidence-verify"
+      ],
+      "tip": {
+        "title": "Turn a spreadsheet roster into calendar events",
+        "body": "If your shift roster or class timetable lives in Excel, you do not need to retype it: copy the date and title columns into Excel to ICS, import the .ics file into Google Calendar or Apple Calendar, and overnight shifts (22:00 → 01:00) are handled for you. Everything runs in the browser — the spreadsheet never gets uploaded."
+      },
+      "editorial": {
+        "title": "Why two submissions were turned down this week",
+        "body": "We said no to a video downloader for YouTube, Instagram, TikTok and Facebook, and to a spreadsheet hosted on a temporary preview domain. Neither is a bad product — they just do not belong in a directory of free tools that run in your browser. Every submission gets a written reason, and anything people ask for repeatedly is what we build ourselves next."
+      }
+    }
+  ]
+}
