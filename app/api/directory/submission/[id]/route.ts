@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "../../../../../lib/api-compat";
 import { prisma } from "../../../../../lib/db";
 import { findDecision, sendDecisionReply } from "../../../../../lib/submission-decisions";
-import { setSubmissionStatus } from "../../../../../lib/directory-submission";
+import { setSubmissionStatus, ensureDirectorySubmissionTable } from "../../../../../lib/directory-submission";
 
 /**
  * GET /api/directory/submission/:id —— 投稿回执状态查询（2027-01-01）
@@ -25,6 +25,8 @@ export async function GET(
   }
 
   try {
+    // 先自愈建表/加列：note/email/replied_at 是 2027-01-01 新增，缺列时下面的 SELECT 会 500
+    await ensureDirectorySubmissionTable();
     const rows = await prisma.$queryRawUnsafe<
       Array<{
         id: string;

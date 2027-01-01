@@ -32,7 +32,7 @@ export interface DirectorySubmissionInput {
 
 let tableReady = false;
 
-async function ensureTable(): Promise<void> {
+export async function ensureDirectorySubmissionTable(): Promise<void> {
   if (tableReady) return;
   await prisma.$executeRawUnsafe(`
     CREATE TABLE IF NOT EXISTS directory_submission (
@@ -58,7 +58,7 @@ async function ensureTable(): Promise<void> {
 export async function insertDirectorySubmission(
   input: DirectorySubmissionInput,
 ): Promise<string> {
-  await ensureTable();
+  await ensureDirectorySubmissionTable();
   const id = `subm_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   await prisma.$executeRawUnsafe(
     `INSERT INTO directory_submission
@@ -77,7 +77,7 @@ export async function insertDirectorySubmission(
 
 /** 仅管理侧使用；不要挂到公开 API，避免泄露提交者邮箱。 */
 export async function countDirectorySubmissions(): Promise<number> {
-  await ensureTable();
+  await ensureDirectorySubmissionTable();
   const rows = await prisma.$queryRawUnsafe<Array<{ n: bigint }>>(
     `SELECT count(*)::bigint AS n FROM directory_submission WHERE status = 'pending'`,
   );
@@ -96,7 +96,7 @@ export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
 
 /** 更新投稿状态 + 给投稿者看的说明（管理侧用）。 */
 export async function setSubmissionStatus(id: string, status: string, note = ""): Promise<boolean> {
-  await ensureTable();
+  await ensureDirectorySubmissionTable();
   if (!(SUBMISSION_STATUSES as readonly string[]).includes(status)) {
     throw new Error(`invalid status: ${status}`);
   }
