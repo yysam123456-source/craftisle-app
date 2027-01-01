@@ -1708,6 +1708,14 @@
    {
     "q": "Does this support decimals and negatives?",
     "a": "Yes. Both positive/negative decimals are supported. Example: '-5.5, 10.2' → sum = 4.7."
+   },
+   {
+    "q": "Can I sum a column copied from a spreadsheet?",
+    "a": "Yes. Paste the column: Smart mode picks out every number, and Delimiter mode splits on the separator you choose (for example comma, space or newline)."
+   },
+   {
+    "q": "Are currency symbols handled?",
+    "a": "Yes. In Smart mode symbols such as $ are ignored and the numbers are summed — 'The 3 items cost $50 each, total $150' gives 203."
    }
   ],
   "relatedTools": [
@@ -3773,6 +3781,14 @@
    {
     "q": "What happens with multi-line mode?",
     "a": "Each line is rotated independently. This is useful for rotating multiple strings at once."
+   },
+   {
+    "q": "Are spaces and punctuation rotated too?",
+    "a": "Yes — the tool rotates characters by position, so spaces and punctuation move along with letters."
+   },
+   {
+    "q": "How do I reverse a rotation?",
+    "a": "Rotate in the opposite direction by the same step: a left rotation by N is undone by rotating right by N."
    }
   ],
   "relatedTools": [
@@ -3836,6 +3852,14 @@
    {
     "q": "What is 'into chunks' mode?",
     "a": "Splits text into exactly N chunks of approximately equal size. You can also add prefix/suffix to each chunk."
+   },
+   {
+    "q": "Can I split on a regular expression?",
+    "a": "Yes — choose the regex mode and enter a pattern; every match becomes a split point."
+   },
+   {
+    "q": "Can I rejoin the parts with a different separator?",
+    "a": "Yes — set the output separator and the split parts are joined with it in the result."
    }
   ],
   "relatedTools": [
@@ -24446,7 +24470,7 @@
    "transparent image",
    "adjust transparency"
   ],
-  "description": "Adjust image opacity with solid or gradient mode.",
+  "description": "Adjust image opacity in the browser — apply one level to the whole image (solid mode) or fade it gradually with a linear or radial gradient. Useful for tiling backgrounds under text, layering assets and making faded proofs. Nothing is uploaded; the edited image is downloaded straight from your tab.",
   "howToUse": [
    {
     "heading": "Upload Image",
@@ -24473,6 +24497,10 @@
    {
     "q": "Does changing opacity upload my image?",
     "a": "No. The opacity change is applied to the image in your browser, so the file stays on your device."
+   },
+   {
+    "q": "How does gradient mode work?",
+    "a": "Gradient mode ramps the opacity across the image instead of applying one level everywhere — linear or radial, depending on the mode you pick."
    }
   ],
   "relatedTools": [
@@ -30197,6 +30225,14 @@
    {
     "q": "Can I unwrap with custom separator?",
     "a": "Yes. Choose from space, comma, comma+space, or newline."
+   },
+   {
+    "q": "Does wrapping change my text?",
+    "a": "No. Wrap only inserts line breaks and Unwrap only replaces them with the separator you choose — the characters themselves are untouched."
+   },
+   {
+    "q": "What width should I use?",
+    "a": "72 characters is the classic width for plain-text email; code comments and data files are usually wrapped at 80 or 100."
    }
   ],
   "relatedTools": [
@@ -31812,6 +31848,14 @@
    {
     "q": "What if I leave 'End Index' empty?",
     "a": "The extraction continues to the end of the text."
+   },
+   {
+    "q": "Can I extract to the end without counting characters?",
+    "a": "Yes — leave the end index empty and everything from the start index to the end of the text is returned."
+   },
+   {
+    "q": "Is the text uploaded anywhere?",
+    "a": "No. Extraction happens in your browser tab; the text stays on your device."
    }
   ],
   "relatedTools": [
