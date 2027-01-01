@@ -25,6 +25,7 @@ import path from "path";
 import { RandomRecommendations } from "@/components/home/random-recommendations";
 import { FeaturedTools } from "@/components/home/featured-tools";
 import { FeaturedSites } from "@/components/home/featured-sites";
+import { NewListings } from "@/components/directory/new-listings";
 import { getResolvedMetaAsync } from "@/lib/seo/page-meta";
 import { UniversalDrop } from "@/components/tools/UniversalDrop";
 import { buildInputTypeIndex } from "@/lib/tool-input-index";
@@ -414,6 +415,9 @@ export default function IndexPage() {
       <div>
         <FeaturedSites />
       </div>
+
+      {/* ── 板块 3：新收录（人工过审的第三方工具，带编辑点评）── */}
+      <NewListings limit={5} />
 
       {/* ── 广告：站内工具与分类之间（仅生产环境）────────── */}
       {process.env.NODE_ENV === "production" && (

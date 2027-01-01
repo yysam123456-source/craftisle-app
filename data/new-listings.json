@@ -1,0 +1,75 @@
+{
+  "updatedAt": "2027-01-01",
+  "listings": [
+    {
+      "id": "drawmini",
+      "name": "DrawMini",
+      "url": "https://drawmini.com/",
+      "category": "Design",
+      "tagline": "A free MS Paint-style editor in the browser, with drawing lessons and printable worksheets.",
+      "editorNote": "Made for pupils who learned Paint at school on Windows and now sit at a Mac, Chromebook or Linux laptop. No account, no install, no ads. It is a teaching tool rather than an image editor — if you need layers or filters, use our AI Image Editor instead.",
+      "altTool": "ai-image-editor",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "winharbor",
+      "name": "WinHarbor",
+      "url": "https://winharbor.hikariserver.com/en",
+      "category": "Linux",
+      "tagline": "Open Windows-only files on Linux with a sensible default app, instead of hunting through menus.",
+      "editorNote": "For Linux users who keep bumping into .docx, .psd or other Windows-first formats and want one place to pick the right opening app. MIT-licensed, free, actively developed. Not for you if you already configured file associations by hand — File Viewer covers the quick one-off look instead.",
+      "altTool": "file-viewer",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "text-match-cut",
+      "name": "Text Match Cut",
+      "url": "https://text-match-cut.org/",
+      "category": "Video",
+      "tagline": "Make newspaper- and magazine-style text match cut videos in the browser.",
+      "editorNote": "A one-trick tool for the text match cut trend: type two lines, get a clip where the words land on the beat. Runs in the browser with no sign-up. It will not replace a real editor — for subtitles on existing footage, use Burn Subtitles Into Video.",
+      "altTool": "burn-subtitles-into-video",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "makeanimage-comparison",
+      "name": "MakeAnImage — AI model comparison",
+      "url": "https://makeanimage.com/ai-model-comparison",
+      "category": "Design",
+      "tagline": "28 visual tests across 11 AI image model versions, side by side, without an account.",
+      "editorNote": "Useful when you are choosing an image model and want to see how they actually differ on text rendering, hands and lighting rather than reading benchmark tables. No payment or login to view. It is a reference, not a generator — Craftisle does not run a model comparison of its own; Free AI API Finder is the closest thing we have.",
+      "altTool": "free-ai-api-finder",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "excel-to-ics",
+      "name": "Excel to ICS (AZQUANAX)",
+      "url": "https://azquanax.com/lab/excel-to-ics/",
+      "category": "Productivity",
+      "tagline": "Turn a spreadsheet roster or timetable into calendar (.ics) events.",
+      "editorNote": "Built for shift rosters and class timetables: copy the date and title columns and get an .ics file your calendar can import. Handles overnight shifts. Free. If your calendar data is already in CSV, our own ICS CSV Converter does the same job without leaving the site.",
+      "altTool": "ics-csv-converter",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "bulk-slug-generator",
+      "name": "Bulk Slug Generator (BL Marketing)",
+      "url": "https://blmarketing.com.ar/en/tools/bulk-slug-generator/",
+      "category": "Developer Tools",
+      "tagline": "Paste many titles at once and get clean URL slugs back.",
+      "editorNote": "For people migrating a blog or a product list who need slugs for dozens of titles in one pass. Free and browser-based. For a single slug with custom options, our own Slug Generator is faster to reach.",
+      "altTool": "slug-generator",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "neomundi-evidence-verify",
+      "name": "NeoMundi Evidence Verify",
+      "url": "https://pypi.org/project/neomundi-evidence-verify/",
+      "category": "Developer Tools",
+      "tagline": "An Apache-2.0 command-line tool that checks NeoMundi AI evidence archives locally.",
+      "editorNote": "Only relevant if you handle NeoMundi AI evidence archives and need to confirm integrity and signatures offline. Installs from PyPI, needs no account. It is a narrow developer utility — for checking detached signatures on ordinary files, OpenPGP Signature Verifier is the closer fit.",
+      "altTool": "openpgp-signature-verifier",
+      "addedAt": "2027-01-01"
+    }
+  ]
+}

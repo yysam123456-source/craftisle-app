@@ -1,0 +1,88 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
+import listingsData from "@/data/new-listings.json";
+import { getToolMeta } from "@/lib/tools";
+
+/**
+ * 「新收录」区（2027-01-01，v2 方案 P1-5）
+ *
+ * 数据源 data/new-listings.json —— 每条都是人工过审的第三方工具，
+ * 必须带编辑点评（谁适合 / 谁不适合 / 站内最接近的替代工具），
+ * 这是反薄内容规则（方案 8.3）对收录页的硬要求，不是可选装饰。
+ * 出站链接一律 rel="nofollow noopener"（免费收录也不给可传递权重）。
+ */
+export interface NewListing {
+  id: string;
+  name: string;
+  url: string;
+  category: string;
+  tagline: string;
+  editorNote: string;
+  altTool: string;
+  addedAt: string;
+}
+
+export function getNewListings(): NewListing[] {
+  return ((listingsData as { listings?: NewListing[] }).listings || []).slice();
+}
+
+export function NewListings({ limit = 5 }: { limit?: number }) {
+  const all = getNewListings();
+  const items = all.slice(0, limit);
+  if (!items.length) return null;
+
+  return (
+    <section className="relative border-t border-border/40 py-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-7 flex items-end justify-between gap-4">
+          <div>
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-500/15 bg-sky-500/5 px-4 py-1.5 text-sm font-medium text-sky-600 dark:text-sky-400">
+              <BadgeCheck className="h-3.5 w-3.5" /> Fresh listings
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              New in the{" "}
+              <span className="bg-gradient-to-r from-sky-600 to-indigo-500 bg-clip-text text-transparent">Directory</span>
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Hand-checked free tools we added this week — each with a note on who it is for.
+            </p>
+          </div>
+          <Link href="/directory/new" className="shrink-0">
+            <span className="hidden items-center text-sm font-medium text-sky-600 hover:underline sm:inline-flex">
+              All new listings <ArrowRight className="ml-1.5 h-4 w-4" />
+            </span>
+          </Link>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((l) => {
+            const alt = getToolMeta(l.altTool);
+            return (
+              <article key={l.id} className="flex h-full flex-col rounded-xl border border-border/70 bg-card p-5">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="rounded-full bg-muted px-2 py-0.5">{l.category}</span>
+                  <span>Added {l.addedAt}</span>
+                </div>
+                <h3 className="mt-2 text-base font-semibold leading-snug">
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-sky-600 hover:underline"
+                  >
+                    {l.name} <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{l.tagline}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed">{l.editorNote}</p>
+                <Link href={`/tools/${l.altTool}`} className="mt-3 inline-flex text-xs font-medium text-sky-600 hover:underline">
+                  Closest Craftisle tool: {alt.title} →
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
