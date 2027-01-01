@@ -1,0 +1,424 @@
+{
+ "note": "任务词页（/use/<slug>）数据：slug + 问题句 + 一句直接回答 + 站内工具 id（必须真实存在于 data/tools.json）",
+ "tasks": [
+  {
+   "slug": "compress-pdf-to-200kb",
+   "query": "Compress a PDF to 200 KB or less",
+   "answer": "Pick the target size, drop the PDF in, and download the compressed file — good for upload forms with strict size limits.",
+   "tools": [
+    "compress-pdf"
+   ]
+  },
+  {
+   "slug": "merge-pdf-files",
+   "query": "Merge PDF files into one",
+   "answer": "Drag the PDFs in the order you want them and get a single combined file back, without uploading anything.",
+   "tools": [
+    "pdf-merge",
+    "image-to-pdf"
+   ]
+  },
+  {
+   "slug": "convert-heic-to-jpg",
+   "query": "Convert HEIC photos to JPG",
+   "answer": "iPhone photos land as .heic on Windows and older tools; convert them to JPG or PNG in the browser.",
+   "tools": [
+    "heic-to-jpg",
+    "heic-to-png"
+   ]
+  },
+  {
+   "slug": "compress-image-to-100kb",
+   "query": "Compress an image to 100 KB",
+   "answer": "Set a size cap and let the compressor step the quality down until the image fits, instead of guessing a percentage.",
+   "tools": [
+    "image-compress"
+   ]
+  },
+  {
+   "slug": "resize-image-to-exact-size",
+   "query": "Resize an image to exact pixel dimensions",
+   "answer": "Type the width and height you need (for example 1920×1080) and download the resized image.",
+   "tools": [
+    "image-resize",
+    "image-crop"
+   ]
+  },
+  {
+   "slug": "crop-image-to-circle",
+   "query": "Crop an image into a circle",
+   "answer": "Useful for avatars and profile pictures: drop the photo, pick the circle crop, and export a PNG with transparency.",
+   "tools": [
+    "circle-image-cropper",
+    "image-crop"
+   ]
+  },
+  {
+   "slug": "remove-image-metadata",
+   "query": "Remove EXIF metadata from a photo",
+   "answer": "GPS location, camera model and timestamps are stripped locally — nothing is uploaded, so the original never leaves your machine.",
+   "tools": [
+    "image-strip-metadata",
+    "image-info"
+   ]
+  },
+  {
+   "slug": "add-watermark-to-image",
+   "query": "Add a watermark to an image",
+   "answer": "Put text or a logo over a photo before sharing it, with control over opacity and position.",
+   "tools": [
+    "image-watermark"
+   ]
+  },
+  {
+   "slug": "add-watermark-to-video",
+   "query": "Watermark a video before sharing",
+   "answer": "Burn a text or logo watermark into the video so it stays visible even when the file is re-shared.",
+   "tools": [
+    "video-watermark"
+   ]
+  },
+  {
+   "slug": "make-favicon-from-image",
+   "query": "Make a favicon from an image",
+   "answer": "Turn a square PNG or SVG into a favicon.ico plus the sized PNG set browsers and iOS expect.",
+   "tools": [
+    "image-favicon"
+   ]
+  },
+  {
+   "slug": "format-json-online",
+   "query": "Format and validate JSON",
+   "answer": "Paste messy JSON, get it indented and syntax-checked, with the exact error position if something is wrong.",
+   "tools": [
+    "json-formatter",
+    "json-comparison"
+   ]
+  },
+  {
+   "slug": "compare-two-json-files",
+   "query": "Compare two JSON files",
+   "answer": "Paste two JSON documents and see only the keys and values that differ, instead of eyeballing the whole file.",
+   "tools": [
+    "json-comparison",
+    "diff"
+   ]
+  },
+  {
+   "slug": "convert-json-to-xml",
+   "query": "Convert JSON to XML",
+   "answer": "Turn a JSON object into well-formed XML with the root element and attributes you choose.",
+   "tools": [
+    "json-to-xml"
+   ]
+  },
+  {
+   "slug": "convert-xml-to-json",
+   "query": "Convert XML to JSON",
+   "answer": "Paste XML and get clean JSON back, with attributes and repeated elements mapped consistently.",
+   "tools": [
+    "xml-to-json-converter"
+   ]
+  },
+  {
+   "slug": "convert-csv-to-json",
+   "query": "Convert CSV to JSON",
+   "answer": "Paste or upload a CSV and get a JSON array of row objects, ready for an API or a script.",
+   "tools": [
+    "csv-to-json",
+    "csv-json"
+   ]
+  },
+  {
+   "slug": "format-sql-query",
+   "query": "Format a SQL query",
+   "answer": "Paste a one-line query and get it laid out with keywords uppercased and clauses on their own lines.",
+   "tools": [
+    "sql-formatter"
+   ]
+  },
+  {
+   "slug": "minify-css",
+   "query": "Minify CSS",
+   "answer": "Strip comments and whitespace from a stylesheet before shipping it, with a readable diff of the size saved.",
+   "tools": [
+    "css-minifier"
+   ]
+  },
+  {
+   "slug": "format-yaml",
+   "query": "Format and validate YAML",
+   "answer": "Fix indentation problems in a YAML file and see where the parser stops if it is invalid.",
+   "tools": [
+    "yaml-formatter"
+   ]
+  },
+  {
+   "slug": "convert-yaml-to-toml",
+   "query": "Convert YAML to TOML",
+   "answer": "Turn a YAML config into TOML, or convert back, without installing a CLI.",
+   "tools": [
+    "yaml-to-toml-converter",
+    "toml-to-yaml-converter"
+   ]
+  },
+  {
+   "slug": "validate-kubernetes-yaml",
+   "query": "Validate a Kubernetes manifest",
+   "answer": "Paste a manifest and get schema errors pointed out before you apply it to a cluster.",
+   "tools": [
+    "kubernetes-yaml-validator",
+    "yaml-formatter"
+   ]
+  },
+  {
+   "slug": "generate-qr-code",
+   "query": "Generate a QR code",
+   "answer": "Create a plain, non-expiring QR code for a URL, Wi-Fi network or short text, and download it as PNG or SVG.",
+   "tools": [
+    "qrcode"
+   ]
+  },
+  {
+   "slug": "scan-qr-code-from-image",
+   "query": "Scan a QR code from an image",
+   "answer": "Decode a QR code from a screenshot or photo without installing a scanner app.",
+   "tools": [
+    "qr-scanner"
+   ]
+  },
+  {
+   "slug": "decode-jwt-token",
+   "query": "Decode and inspect a JWT",
+   "answer": "See the header and payload of a JSON Web Token in plain text, including expiry, without sending it anywhere.",
+   "tools": [
+    "jwt"
+   ]
+  },
+  {
+   "slug": "generate-jwt-token",
+   "query": "Create a test JWT",
+   "answer": "Build a signed test token with custom claims and a chosen secret, useful when wiring up auth locally.",
+   "tools": [
+    "jwt-generator",
+    "jwt"
+   ]
+  },
+  {
+   "slug": "generate-strong-password",
+   "query": "Generate a strong password",
+   "answer": "Create a random password with the length and character sets you want, and check its strength.",
+   "tools": [
+    "password-generator",
+    "password-strength"
+   ]
+  },
+  {
+   "slug": "test-regex-online",
+   "query": "Test a regular expression",
+   "answer": "Type a pattern and sample text, see matches highlighted live, and view the expression as a diagram.",
+   "tools": [
+    "regex",
+    "regex-vis"
+   ]
+  },
+  {
+   "slug": "compare-two-texts",
+   "query": "Compare two pieces of text",
+   "answer": "Paste two versions of a text and see added, removed and changed words line by line.",
+   "tools": [
+    "text-compare",
+    "diff"
+   ]
+  },
+  {
+   "slug": "convert-text-to-uppercase",
+   "query": "Convert text to uppercase, lowercase or title case",
+   "answer": "Paste text and switch between upper, lower, sentence and title case in one click.",
+   "tools": [
+    "case-converter"
+   ]
+  },
+  {
+   "slug": "generate-uuid",
+   "query": "Generate UUIDs",
+   "answer": "Create one or a batch of v4 UUIDs for database keys and test fixtures.",
+   "tools": [
+    "uuid"
+   ]
+  },
+  {
+   "slug": "generate-slug-from-title",
+   "query": "Turn a title into a URL slug",
+   "answer": "Convert headline text into a clean, hyphenated slug that is safe in a URL.",
+   "tools": [
+    "slug-generator"
+   ]
+  },
+  {
+   "slug": "base64-encode-text",
+   "query": "Base64 encode or decode text",
+   "answer": "Encode text to Base64 or decode it back — handy for debugging API payloads and HTTP headers.",
+   "tools": [
+    "base64"
+   ]
+  },
+  {
+   "slug": "convert-image-to-base64",
+   "query": "Convert an image to a Base64 data URL",
+   "answer": "Drop an image and get the data: URL string to inline in CSS or HTML, with no upload.",
+   "tools": [
+    "image-base64"
+   ]
+  },
+  {
+   "slug": "url-encode-string",
+   "query": "URL encode or decode a string",
+   "answer": "Escape query parameters and path segments, or decode a percent-encoded URL back to readable text.",
+   "tools": [
+    "url-encode"
+   ]
+  },
+  {
+   "slug": "extract-text-from-image",
+   "query": "Extract text from an image (OCR)",
+   "answer": "Pull selectable text out of a screenshot or scanned page, then copy or download the result.",
+   "tools": [
+    "ocr-text"
+   ]
+  },
+  {
+   "slug": "extract-text-from-pdf",
+   "query": "Extract text from a PDF",
+   "answer": "Copy the selectable text out of a PDF without paying for a PDF editor.",
+   "tools": [
+    "pdf-text-extractor"
+   ]
+  },
+  {
+   "slug": "compress-video",
+   "query": "Compress a video file",
+   "answer": "Shrink a video for email or chat by lowering bitrate and resolution, with an estimated output size.",
+   "tools": [
+    "video-compress"
+   ]
+  },
+  {
+   "slug": "merge-videos",
+   "query": "Join video clips into one file",
+   "answer": "Put several short clips end to end into a single video file.",
+   "tools": [
+    "video-merger"
+   ]
+  },
+  {
+   "slug": "change-video-speed",
+   "query": "Speed up or slow down a video",
+   "answer": "Play a clip at 0.5× or 2× and export the re-timed file.",
+   "tools": [
+    "video-speed-changer"
+   ]
+  },
+  {
+   "slug": "remove-metadata-from-video",
+   "query": "Remove metadata from a video",
+   "answer": "Strip creation date, device and GPS data from a video before posting it.",
+   "tools": [
+    "video-metadata-cleaner"
+   ]
+  },
+  {
+   "slug": "edit-mp3-tags",
+   "query": "Edit MP3 tags",
+   "answer": "Change title, artist, album and cover art on an MP3 file without installing a tag editor.",
+   "tools": [
+    "mp3-tag-editor"
+   ]
+  },
+  {
+   "slug": "make-a-word-cloud",
+   "query": "Make a word cloud",
+   "answer": "Paste text and get a shareable word cloud image where frequency sets the size.",
+   "tools": [
+    "word-cloud-generator"
+   ]
+  },
+  {
+   "slug": "convert-excel-to-json",
+   "query": "Convert Excel to JSON",
+   "answer": "Turn a spreadsheet sheet into JSON rows for an import script or API request.",
+   "tools": [
+    "excel-to-json"
+   ]
+  },
+  {
+   "slug": "compare-excel-workbooks",
+   "query": "Compare two Excel workbooks",
+   "answer": "See which cells and sheets changed between two versions of a workbook.",
+   "tools": [
+    "compare-excel-workbooks"
+   ]
+  },
+  {
+   "slug": "convert-timezones",
+   "query": "Convert a time between timezones",
+   "answer": "Paste a time and see it in another city, with the offset and date change spelled out.",
+   "tools": [
+    "timezone-converter"
+   ]
+  },
+  {
+   "slug": "calculate-age-from-date",
+   "query": "Calculate age from a date of birth",
+   "answer": "Enter a birth date and get the exact age in years, months and days, plus the next birthday.",
+   "tools": [
+    "date-age-calculator"
+   ]
+  },
+  {
+   "slug": "generate-random-string",
+   "query": "Generate a random string",
+   "answer": "Create random strings or numbers of a chosen length and character set for tests and codes.",
+   "tools": [
+    "random-string",
+    "random-number-generator"
+   ]
+  },
+  {
+   "slug": "generate-lorem-ipsum",
+   "query": "Generate Lorem Ipsum placeholder text",
+   "answer": "Pick how many paragraphs or words you need and copy the placeholder text.",
+   "tools": [
+    "lorem-ipsum"
+   ]
+  },
+  {
+   "slug": "convert-color-formats",
+   "query": "Convert a color between HEX, RGB and HSL",
+   "answer": "Paste a color in any common format and get the others back, with contrast notes.",
+   "tools": [
+    "color-converter",
+    "color-picker",
+    "color-palette-generator"
+   ]
+  },
+  {
+   "slug": "edit-html-visually",
+   "query": "Edit HTML visually",
+   "answer": "Open a page in a WYSIWYG view, change text and styles, then copy the cleaned HTML back out.",
+   "tools": [
+    "html-visual-editor",
+    "html-formatter"
+   ]
+  },
+  {
+   "slug": "convert-svg-to-png",
+   "query": "Convert SVG to PNG",
+   "answer": "Rasterise an SVG to a PNG at the size you need, with a transparent background option.",
+   "tools": [
+    "svg-to-png-converter",
+    "png-to-svg"
+   ]
+  }
+ ]
+}
