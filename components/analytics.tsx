@@ -2,6 +2,7 @@
 
 import Script from "next/script"
 import { useEffect, useState } from "react"
+import { trackEvent } from "@/lib/ga-events"
 
 const CONSENT_KEY = "craftisle-cookie-consent"
 
@@ -27,6 +28,46 @@ export function Analytics() {
     window.addEventListener("cookie-consent-accepted", onAccept)
     return () => window.removeEventListener("cookie-consent-accepted", onAccept)
   }, [])
+
+  // 2027-01-01：GA4 关键事件此前为 0（property 侧没有可标记的行为）。
+  // 这里统一补三类真实行为事件，一处监听全站生效，不用逐工具埋点：
+  //   file_download —— <a download> 或 blob: 下载（PDF 导出、图片导出、文本下载）
+  //   outbound_click —— 指向站外域名的点击（含目录站外链）
+  //   contact_click —— mailto: 联系邮箱
+  // 仅在本站同意 cookie 后（gtag 已加载）上报，未同意时 trackEvent 自动 no-op。
+  useEffect(() => {
+    if (!consented) return
+    function onClick(e: MouseEvent) {
+      const el = e.target as Element | null
+      const a = el?.closest?.("a") as HTMLAnchorElement | null
+      if (!a) return
+      const href = a.getAttribute("href") || ""
+      if (!href) return
+      if (a.hasAttribute("download") || href.startsWith("blob:")) {
+        trackEvent("file_download", {
+          file_name: a.getAttribute("download") || a.textContent?.trim().slice(0, 80) || "download",
+          link_url: href.startsWith("blob:") ? "blob" : href,
+        })
+        return
+      }
+      if (href.startsWith("mailto:")) {
+        trackEvent("contact_click", { link_url: href })
+        return
+      }
+      if (/^https?:\/\//.test(href)) {
+        try {
+          const host = new URL(href).hostname.replace(/^www\./, "")
+          if (!host.endsWith("craftisle.com")) {
+            trackEvent("outbound_click", { link_url: href, link_domain: host })
+          }
+        } catch {
+          /* ignore malformed URLs */
+        }
+      }
+    }
+    document.addEventListener("click", onClick, true)
+    return () => document.removeEventListener("click", onClick, true)
+  }, [consented])
 
   return (
     <>
