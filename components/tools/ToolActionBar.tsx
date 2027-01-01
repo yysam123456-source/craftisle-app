@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Star, Share2, Maximize2, Minimize2, Check } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
+import { trackEvent } from "@/lib/ga-events";
 
 interface ToolActionBarProps {
   toolId: string;
@@ -34,8 +35,9 @@ export function ToolActionBar({ toolId }: ToolActionBarProps) {
   }, []);
 
   const toggleFav = useCallback(() => {
+    trackEvent(isFav ? "save_remove" : "save_collect", { tool_id: toolId });
     toggle(toolId);
-  }, [toggle, toolId]);
+  }, [toggle, toolId, isFav]);
 
   const handleShare = useCallback(async () => {
     const url = window.location.href;

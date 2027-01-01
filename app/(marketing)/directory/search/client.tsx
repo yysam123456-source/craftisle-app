@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback, Suspense, useRef } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ResourceCard } from "@/components/resources/resource-card";
@@ -767,6 +768,14 @@ function SearchResultsContent() {
                   ))}
                 </div>
               </div>
+
+              {/* 需求收集：找不到就把需求告诉我们（进需求库，不让人卡死） */}
+              <p className="mx-auto mb-6 max-w-md text-sm text-muted-foreground">
+                Can&apos;t find the right tool?{" "}
+                <Link href="/contact?topic=tool-request" className="font-medium text-primary hover:underline">
+                  Tell us what you need →
+                </Link>
+              </p>
 
               {/* 浏览建议 */}
               <div className="flex gap-3 justify-center">

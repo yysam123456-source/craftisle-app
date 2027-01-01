@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { ToolIcon } from "@/components/tools/ToolIcon";
+import { ToolFeedbackBar } from "@/components/tools/ToolFeedbackBar";
 import type { ToolMeta } from "@/lib/tools";
 
 interface ToolDetailLayoutProps {
@@ -126,6 +127,9 @@ export function ToolDetailLayout({
 
       {/* === Content (children) === */}
       <div>{children}</div>
+
+      {/* === 反馈条：👍/👎 一步发声（也在这里记 tool_view） === */}
+      <ToolFeedbackBar toolId={toolId} />
     </div>
   );
 }
