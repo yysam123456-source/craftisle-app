@@ -6,6 +6,8 @@ import { getAllAlternativeSlugs, getCombinedMap, toSlug, type AlternativeEntry }
 import { DOMAINS } from "@/lib/unified-categories";
 import { BLOG_CATEGORIES } from "@/config/blog";
 import { LANDING_PAGES } from "@/lib/seo/landing-pages";
+import { COMPETITOR_MAP } from "@/lib/seo/compare-competitors";
+import taskPagesData from "@/data/task-pages.json";
 import { allPosts, allGuides } from "contentlayer/generated";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
@@ -267,8 +269,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  // 2027-01-01（v2 P2-3）：任务词页 /use/<slug>（50 个）与竞品对比页 /compare/<slug>（20 个）
+  const taskPages: MetadataRoute.Sitemap = (taskPagesData.tasks || []).map((t) => ({
+    url: `${baseUrl}/use/${t.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.65,
+  }));
+  const competitorComparePages: MetadataRoute.Sitemap = Object.keys(COMPETITOR_MAP).map((slug) => ({
+    url: `${baseUrl}/compare/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const otherPages = [
     { url: `${baseUrl}/compare`, priority: 0.6, changeFreq: "monthly" as const },
+    { url: `${baseUrl}/use`, priority: 0.6, changeFreq: "monthly" as const },
   ].map((r) => ({
     url: r.url,
     changeFrequency: r.changeFreq,
@@ -414,6 +429,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...multiLangPages,
     ...alternativePages,
     ...comparePages,
+    ...taskPages,
+    ...competitorComparePages,
     ...mdxBlogPages,
     ...blogCategoryPages,
     ...guidePages,
