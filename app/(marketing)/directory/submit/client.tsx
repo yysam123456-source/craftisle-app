@@ -36,6 +36,8 @@ export default function SubmitResourcePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [sentName, setSentName] = useState("");
+  const [sentId, setSentId] = useState("");
+  const [copied, setCopied] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -66,7 +68,14 @@ export default function SubmitResourcePage() {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Submission failed");
       }
+      const data = await res.json().catch(() => ({}));
       setSentName(payload.name);
+      setSentId(typeof data?.id === "string" ? data.id : "");
+      try {
+        if (data?.id) localStorage.setItem("craftisle-last-submission-id", String(data.id));
+      } catch {
+        /* ignore */
+      }
       setSubmitted(true);
     } catch (err: any) {
       setError(err.message || "Submission failed. Please try again.");
@@ -80,11 +89,42 @@ export default function SubmitResourcePage() {
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-6" />
         <h1 className="text-3xl font-bold mb-4">Submission Received!</h1>
-        <p className="text-gray-600 mb-8 max-w-md mx-auto">
+        <p className="text-gray-600 mb-4 max-w-md mx-auto">
           Thank you for submitting <strong>{sentName}</strong>. We'll review it and
           get back to you within 2-3 business days.
         </p>
-        <div className="flex gap-4 justify-center">
+        {sentId && (
+          <div className="mx-auto mb-8 max-w-md rounded-xl border bg-muted/30 px-4 py-3 text-left">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Your receipt id</p>
+            <div className="mt-1 flex items-center justify-between gap-2">
+              <code className="truncate font-mono text-sm">{sentId}</code>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(sentId).then(() => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1600);
+                  }).catch(() => {});
+                }}
+                className="shrink-0 rounded-md border bg-background px-2.5 py-1 text-xs font-medium hover:bg-muted"
+              >
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Save this — it's all you need to check review status, no account required.
+            </p>
+          </div>
+        )}
+        <div className="flex flex-wrap gap-4 justify-center">
+          {sentId && (
+            <button
+              onClick={() => router.push(`/directory/submit/status?id=${encodeURIComponent(sentId)}`)}
+              className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+            >
+              Check status
+            </button>
+          )}
           <button
             onClick={() => router.push("/directory")}
             className="px-6 py-2 border rounded-lg hover:bg-gray-50"

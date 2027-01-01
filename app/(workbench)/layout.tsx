@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { ToolActionBar } from "@/components/tools/ToolActionBar";
+import { ToolFeedbackBar } from "@/components/tools/ToolFeedbackBar";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { NavBar } from "@/components/layout/navbar";
 import { NavMobile } from "@/components/layout/mobile-nav";
@@ -39,7 +40,16 @@ export default function WorkbenchLayout({
       <NavBar scroll={true} />
       <div className="flex flex-1">
         <ToolsSidebar />
-        <main className="min-w-0 flex-1">{children}</main>
+        <main className="min-w-0 flex-1">
+          {children}
+          {/* 反馈条（👍/👎）+ tool_view 埋点：挂在布局层，[tool] 模板页和 image-compress 这类
+              独立页都能拿到（此前只在 ToolDetailLayout 里，独立工具页全都没有）。 */}
+          {toolId && (
+            <div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8">
+              <ToolFeedbackBar key={toolId} toolId={toolId} />
+            </div>
+          )}
+        </main>
       </div>
       {/* 工具操作条贴在内容区底部（在页脚之上），并自身 sticky —— 用户不用滚到整页最底才看到收藏按钮 */}
       {toolId && (

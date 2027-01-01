@@ -31,10 +31,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid URL." }, { status: 400 });
     }
 
-    const id = `subm_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-
+    // 2027-01-01：此前这里自己造了一个 id 返回，但 insertDirectorySubmission 内部
+    // 又另造了一个入库 ⇒ 返回给用户的回执号在库里根本查不到。改为直接用入库返回的 id。
+    let id = "";
     try {
-      await insertDirectorySubmission({
+      id = await insertDirectorySubmission({
         name: String(name).trim(),
         url: String(url).trim(),
         description: (description || "").trim(),

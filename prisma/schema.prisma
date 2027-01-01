@@ -461,3 +461,14 @@ model DirectorySubmission {
 
   @@map("directory_submission")
 }
+
+/// Newsletter 订阅（/api/subscribe 写入；表由 lib/newsletter.ts 的 IF NOT EXISTS 自愈建好）
+model NewsletterSubscriber {
+  email        String   @id
+  source       String   @default("")
+  locale       String   @default("en")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  unsubscribed Boolean  @default(false)
+
+  @@map("newsletter_subscriber")
+}

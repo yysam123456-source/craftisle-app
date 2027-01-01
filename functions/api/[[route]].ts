@@ -121,9 +121,11 @@ import { GET as cron_auto_optimize_GET } from "../../app/api/cron/auto-optimize/
 import { GET as cron_pull_gsc_data_GET } from "../../app/api/cron/pull-gsc-data/route";
 import { GET as cron_pull_trends_GET } from "../../app/api/cron/pull-trends/route";
 import { POST as directory_submit_POST } from "../../app/api/directory/submit/route";
+import { GET as directory_submission_id_GET } from "../../app/api/directory/submission/[id]/route";
 import { GET as media_downloader_parse_GET, OPTIONS as media_downloader_parse_OPTIONS } from "../../app/api/media-downloader/parse/route";
 import { DELETE as resources__id__favorite_DELETE, GET as resources__id__favorite_GET, POST as resources__id__favorite_POST } from "../../app/api/resources/[id]/favorite/route";
 import { DELETE as resources__id__ratings_DELETE, GET as resources__id__ratings_GET, POST as resources__id__ratings_POST } from "../../app/api/resources/[id]/ratings/route";
+import { POST as subscribe_POST } from "../../app/api/subscribe/route";
 import { POST as translate_POST } from "../../app/api/translate/route";
 import { DELETE as user_DELETE } from "../../app/api/user/route";
 import { GET as users_me_GET, PATCH as users_me_PATCH } from "../../app/api/users/me/route";
@@ -149,6 +151,7 @@ app.get("/cron/auto-optimize", (c) => cron_auto_optimize_GET(c.req.raw));
 app.get("/cron/pull-gsc-data", (c) => cron_pull_gsc_data_GET(c.req.raw));
 app.get("/cron/pull-trends", (c) => cron_pull_trends_GET(c.req.raw));
 app.post("/directory/submit", (c) => directory_submit_POST(c.req.raw));
+app.get("/directory/submission/:id", (c) => directory_submission_id_GET(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.get("/media-downloader/parse", (c) => media_downloader_parse_GET(c.req.raw));
 app.options("/media-downloader/parse", (c) => media_downloader_parse_OPTIONS(c.req.raw));
 app.delete("/resources/:id/favorite", (c) => resources__id__favorite_DELETE(c.req.raw, { params: { id: c.req.param("id")! } }));
@@ -157,6 +160,7 @@ app.post("/resources/:id/favorite", (c) => resources__id__favorite_POST(c.req.ra
 app.delete("/resources/:id/ratings", (c) => resources__id__ratings_DELETE(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.get("/resources/:id/ratings", (c) => resources__id__ratings_GET(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.post("/resources/:id/ratings", (c) => resources__id__ratings_POST(c.req.raw, { params: { id: c.req.param("id")! } }));
+app.post("/subscribe", (c) => subscribe_POST(c.req.raw));
 app.post("/translate", (c) => translate_POST(c.req.raw));
 app.delete("/user", (c) => user_DELETE(c.req.raw));
 app.get("/users/me", (c) => users_me_GET(c.req.raw));
