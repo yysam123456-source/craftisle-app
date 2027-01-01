@@ -144,17 +144,21 @@ export function NavBar({ scroll = false }: NavBarProps) {
             //   时右侧原本直接落进 Skeleton 分支，导致导航右上角常驻一个
             //   112×36 的空圆角块（用户截图里那块无内容的浅色占位）。
             //   改为真实可用的站内搜索入口：填掉空块，同时多一条进搜索页的路径。
-            <Link href="/directory/search" className="hidden md:block" aria-label="Search tools">
-              <Button
-                className="hidden gap-2 px-4 md:flex rounded-full"
-                variant="outline"
-                size="sm"
-                rounded="full"
-              >
-                <Icons.search className="size-4" />
-                <span>Search</span>
-              </Button>
-            </Link>
+            <Button
+              type="button"
+              className="flex gap-2 rounded-full px-3 md:px-4"
+              variant="outline"
+              size="sm"
+              rounded="full"
+              aria-label="Search tools (Command K)"
+              onClick={() => window.dispatchEvent(new CustomEvent("craftisle:open-palette"))}
+            >
+              <Icons.search className="size-4" />
+              <span className="hidden md:inline">Search tools</span>
+              <kbd className="hidden rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-normal text-muted-foreground lg:inline">
+                ⌘K
+              </kbd>
+            </Button>
           ) : (
             <Skeleton className="hidden h-9 w-28 rounded-full lg:flex" />
           )}

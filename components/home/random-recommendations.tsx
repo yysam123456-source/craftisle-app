@@ -85,15 +85,15 @@ export function RandomRecommendations() {
 
   if (loading) {
     return (
-      <section className="border-t border-border/40 py-16">
+      <section className="border-t border-border/40 py-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex items-center justify-between">
+          <div className="mb-7 flex items-center justify-between">
             <div>
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/15 bg-amber-500/5 px-4 py-1.5 text-sm font-medium text-amber-600 dark:text-amber-400">
                 <Lightbulb className="h-4 w-4" />
                 Discover More
               </div>
-              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
                 You Might{" "}
                 <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
                   Also Like
@@ -131,7 +131,7 @@ export function RandomRecommendations() {
               Discover More
               <Sparkles className="h-3.5 w-3.5 opacity-60" />
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
               You Might{" "}
               <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 bg-clip-text text-transparent">
                 Also Like

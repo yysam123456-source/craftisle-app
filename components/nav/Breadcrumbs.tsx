@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
 /**
  * 全站唯一的面包屑。
@@ -19,7 +20,11 @@ import Link from "next/link";
  *   /blog/how-to/<slug>        Home / Tools / <Tool> / How-to
  *   /l 与 /l/<slug>            Home / Topics / <Guide>
  *
- * 视觉也统一：一个胶囊容器 + 斜杠分隔，末级加粗。
+ * 2027-01-01 交互修复（用户反馈「api-finder 面包屑点不动」）：
+ *   - 改成语义化 <ol>/<li> + aria-current="page"（读屏能识别当前页）；
+ *   - 每个可点项都是真实 <a href>，带内边距与 hover 下划线，命中区 ≥ 28px 高；
+ *   - 容器显式 `relative z-10`，避免被页面装饰层/广告容器盖住点击区；
+ *   - 横向可滚动且每项 `shrink-0`，窄屏不会把文字挤成两行。
  */
 
 export type Crumb = { label: string; href?: string };
@@ -34,29 +39,41 @@ export function Breadcrumbs({
   return (
     <nav
       aria-label="breadcrumb"
-      className={`mb-6 inline-flex max-w-full items-center gap-2 overflow-x-auto rounded-full border bg-muted/40 px-4 py-2 text-sm text-muted-foreground ${className}`}
+      className={`relative z-10 mb-6 flex w-fit max-w-full items-center overflow-x-auto rounded-full border bg-muted/40 px-2 py-1 text-sm text-muted-foreground ${className}`}
     >
-      {items.map((item, i) => {
-        const last = i === items.length - 1;
-        return (
-          <span key={`${item.label}-${i}`} className="flex items-center gap-2 whitespace-nowrap">
-            {i > 0 && (
-              <span aria-hidden className="text-muted-foreground/50">
-                /
-              </span>
-            )}
-            {item.href && !last ? (
-              <Link href={item.href} className="transition-colors hover:text-foreground">
-                {item.label}
-              </Link>
-            ) : (
-              <span className={last ? "font-medium text-foreground" : undefined}>
-                {item.label}
-              </span>
-            )}
-          </span>
-        );
-      })}
+      <ol className="flex items-center gap-0.5">
+        {items.map((item, i) => {
+          const last = i === items.length - 1;
+          return (
+            <li
+              key={`${item.label}-${i}`}
+              className="flex shrink-0 items-center gap-0.5 whitespace-nowrap"
+            >
+              {i > 0 && (
+                <ChevronRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50"
+                />
+              )}
+              {item.href && !last ? (
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-7 items-center rounded-full px-2 py-1 leading-none transition-colors hover:bg-background hover:text-foreground hover:underline underline-offset-4"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span
+                  aria-current={last ? "page" : undefined}
+                  className="inline-flex min-h-7 items-center px-2 py-1 font-medium leading-none text-foreground"
+                >
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </nav>
   );
 }

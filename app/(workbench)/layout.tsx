@@ -41,8 +41,15 @@ export default function WorkbenchLayout({
         <ToolsSidebar />
         <main className="min-w-0 flex-1">{children}</main>
       </div>
+      {/* 工具操作条贴在内容区底部（在页脚之上），并自身 sticky —— 用户不用滚到整页最底才看到收藏按钮 */}
+      {toolId && (
+        <div className="pointer-events-none sticky bottom-3 z-30 flex justify-center px-4">
+          <div className="pointer-events-auto">
+            <ToolActionBar toolId={toolId} />
+          </div>
+        </div>
+      )}
       <SiteFooter />
-      {toolId && <ToolActionBar toolId={toolId} />}
     </div>
   );
 }

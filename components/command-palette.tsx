@@ -224,6 +224,13 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  /** 导航条上的搜索按钮 / 空结果页的「想要新工具」都通过这个事件打开面板。 */
+  useEffect(() => {
+    const openPalette = () => setOpen(true);
+    window.addEventListener("craftisle:open-palette", openPalette);
+    return () => window.removeEventListener("craftisle:open-palette", openPalette);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     setRecent(readRecent());
@@ -311,9 +318,14 @@ export function CommandPalette() {
                   </button>
                 ))}
               </div>
-              <a href="/tools" className="mt-3 inline-block text-xs text-blue-600 underline">
-                Or browse all tools by category →
-              </a>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                <a href="/tools" className="text-blue-600 underline">
+                  Or browse all tools by category →
+                </a>
+                <a href="/contact?topic=tool-request" className="text-slate-500 underline">
+                  Tell us what tool you need
+                </a>
+              </div>
             </div>
           ) : (
             <ul>
