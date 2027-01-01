@@ -1,14 +1,23 @@
 import { NextRequest, NextResponse } from "../../../../../lib/api-compat";
 import { prisma } from "../../../../../lib/db";
 import { findDecision, sendDecisionReply } from "../../../../../lib/submission-decisions";
-import { setSubmissionStatus, ensureDirectorySubmissionTable } from "../../../../../lib/directory-submission";
+import {
+  setSubmissionStatus,
+  getSubmissionMeta,
+  claimReplySlot,
+  ensureDirectorySubmissionTable,
+} from "../../../../../lib/directory-submission";
 
 /**
  * GET /api/directory/submission/:id —— 投稿回执状态查询（2027-01-01）
  *
  * 用户提交目录资源后会拿到一个 `subm_...` 回执号，靠它回来查审核进度，
- * 不用注册账号、不用邮箱验证。只暴露 id / 名称 / 链接 / 状态 / 提交时间；
- * 邮箱、GitHub 等提交者信息永远不回传。
+ * 不用注册账号、不用邮箱验证。只暴露 id / 名称 / 链接 / 状态 / 给投稿者看的
+ * 编辑说明 / 提交时间；邮箱、GitHub 等提交者信息永远不回传。
+ *
+ * 审核结果与说明存在 `submission_meta`（新表，可 CREATE；原表无 ALTER 权限）。
+ * 待审状态下会套用仓库里的编辑决策 data/submission-decisions.json：
+ * 命中则落库状态、并让回信进 mail_outbox（每封只进一次）。
  */
 export const dynamic = "force-dynamic";
 
@@ -25,7 +34,6 @@ export async function GET(
   }
 
   try {
-    // 先自愈建表/加列：note/email/replied_at 是 2027-01-01 新增，缺列时下面的 SELECT 会 500
     await ensureDirectorySubmissionTable();
     const rows = await prisma.$queryRawUnsafe<
       Array<{
@@ -33,37 +41,38 @@ export async function GET(
         name: string;
         url: string;
         status: string;
-        note: string | null;
         email: string | null;
-        replied_at: Date | null;
         submitted_at: Date;
       }>
     >(
-      `SELECT id, name, url, status, note, email, replied_at, submitted_at
+      `SELECT id, name, url, status, email, submitted_at
          FROM directory_submission
         WHERE id = $1
         LIMIT 1`,
       id,
     );
 
-    let row = rows?.[0];
+    const row = rows?.[0];
     if (!row) {
       return NextResponse.json({ found: false, error: "Not found." }, { status: 404 });
     }
 
-    // 待审状态下套用「仓库即后台」的编辑决策（data/submission-decisions.json）
+    let meta = await getSubmissionMeta(id).catch(() => null);
+    const effective = (meta?.status || row.status || "pending").toLowerCase();
+
+    // 待审 → 套用编辑决策（仓库即后台）
     const OPEN = ["pending", "received", "triaged"];
-    if (OPEN.includes((row.status || "pending").toLowerCase())) {
+    if (OPEN.includes(effective)) {
       const decision = findDecision(row.url);
       if (decision) {
         await setSubmissionStatus(row.id, decision.status, decision.note).catch(() => {});
-        if (!row.replied_at && row.email) {
-          await prisma
-            .$executeRawUnsafe(`UPDATE directory_submission SET replied_at = now() WHERE id = $1 AND replied_at IS NULL`, row.id)
-            .catch(() => {});
-          await sendDecisionReply(row.email, decision.status, row.name, row.url, decision.note).catch(() => {});
+        meta = { status: decision.status, note: decision.note, repliedAt: meta?.repliedAt ?? null };
+        if (row.email) {
+          const first = await claimReplySlot(row.id).catch(() => false);
+          if (first) {
+            await sendDecisionReply(row.email, decision.status, row.name, row.url, decision.note).catch(() => {});
+          }
         }
-        row = { ...row, status: decision.status, note: decision.note };
       }
     }
 
@@ -72,8 +81,8 @@ export async function GET(
       id: row.id,
       name: row.name,
       url: row.url,
-      status: row.status || "pending",
-      note: row.note || "",
+      status: meta?.status || row.status || "pending",
+      note: meta?.note || "",
       submittedAt: row.submitted_at instanceof Date ? row.submitted_at.toISOString() : row.submitted_at,
     });
   } catch (err) {
