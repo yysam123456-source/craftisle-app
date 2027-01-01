@@ -72,7 +72,7 @@ export default function CookiePolicyPage() {
                 <div>
                   <p className="font-medium text-foreground mb-1">4. Advertising Cookies</p>
                   <p>
-                    If Google AdSense is enabled, Google may set advertising cookies to show relevant ads. These cookies track browsing activity across sites.
+                    Google AdSense sets advertising cookies to show relevant ads. These cookies may track browsing activity across sites.
                   </p>
                   <ul className="list-disc list-inside mt-2 space-y-1">
                     <li><code className="text-xs bg-muted px-1 rounded">IDE, DSID</code> — Google DoubleClick advertising cookies</li>

@@ -84,7 +84,7 @@ export default function DisclaimerPage() {
               </GlassCardHeader>
               <GlassCardContent className="space-y-3 text-sm text-muted-foreground">
                 <p>
-                  Craftisle displays advertisements through Google AdSense, Monetag, and
+                  Craftisle displays advertisements through Google AdSense and
                   other third-party advertising networks. These ads are clearly marked or
                   distinguishable from editorial content.
                 </p>

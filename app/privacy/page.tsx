@@ -103,13 +103,15 @@ export default function PrivacyPage() {
               <GlassCardContent className="space-y-2 text-sm text-muted-foreground">
                 <p>
                   We use cookies and similar browser storage for basic site functionality,
-                  for analytics, and for the ad network currently serving this site
-                  (Monetag — see section 5). You can control or clear them through your
-                  browser settings at any time.
+                  for analytics, and for advertising (see section 5). You can control or
+                  clear them through your browser settings at any time.
                 </p>
                 <p>
-                  For EU/UK users: we request consent before loading non-essential cookies.
-                  You may withdraw consent at any time.
+                  For visitors in the EEA, the UK and Switzerland we use a Google-certified
+                  consent message to ask for your consent before Google AdSense sets
+                  advertising cookies. You can withdraw or change your choice at any time by
+                  clearing site data in your browser or by using the opt-out links in
+                  section 5.
                 </p>
               </GlassCardContent>
             </GlassCard>
@@ -120,31 +122,54 @@ export default function PrivacyPage() {
               </GlassCardHeader>
               <GlassCardContent className="space-y-2 text-sm text-muted-foreground">
                 <p>
-                  We use third-party advertising to keep Craftisle free. The network
-                  currently serving ads on this site is:
+                  We use third-party advertising to keep Craftisle free. The advertising
+                  partner currently serving ads on this site is:
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>
-                    <strong>Monetag</strong> — privacy policy:{" "}
+                    <strong>Google AdSense</strong> — privacy policy:{" "}
                     <a
-                      href="https://monetag.com/privacy/"
+                      href="https://policies.google.com/privacy"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary underline"
                     >
-                      https://monetag.com/privacy/
+                      https://policies.google.com/privacy
                     </a>
                   </li>
                 </ul>
                 <p>
-                  Monetag ads may store a small amount of data in your browser to manage
-                  ad frequency and measure performance. You can remove it at any time by
-                  clearing site data for craftisle.com in your browser settings.
+                  Third-party vendors, including Google, use cookies to serve ads based on
+                  your prior visits to this website and other websites. Google&apos;s use of
+                  advertising cookies enables it and its partners to serve ads to you based
+                  on your visit to this site and/or other sites on the internet.
                 </p>
                 <p>
-                  Other networks (for example Google AdSense) may be enabled on some pages
-                  in the future. This page is updated before any such network goes live, so
-                  the list above always reflects what is actually running.
+                  You can opt out of personalized advertising by visiting{" "}
+                  <a
+                    href="https://www.google.com/settings/ads"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline"
+                  >
+                    Google Ads Settings
+                  </a>{" "}
+                  or{" "}
+                  <a
+                    href="https://www.aboutads.info/choices/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline"
+                  >
+                    www.aboutads.info
+                  </a>
+                  . You can also clear any data stored by ads at any time by clearing site
+                  data for craftisle.com in your browser settings.
+                </p>
+                <p>
+                  Other ad networks may be enabled on some pages in the future. This page is
+                  updated before any such network goes live, so the list above always
+                  reflects what is actually running.
                 </p>
               </GlassCardContent>
             </GlassCard>

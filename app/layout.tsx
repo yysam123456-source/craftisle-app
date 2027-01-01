@@ -99,8 +99,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
         {process.env.NEXT_PUBLIC_GSC_VERIFICATION && (
           <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GSC_VERIFICATION} />
         )}
-        {/* Monetag site verification */}
-        <meta name="monetag" content="95c89403a193eef38bbc05e97d7c067c" />
         {/* Google AdSense：站点验证 meta + 广告脚本静态注入。
             AdSense 审核要求 adbygoogle.js 出现在每个页面 head 中，且爬虫必须能读到；
             动态注入（AdSenseLoader）在审核期不够稳，这里改成静态输出。
