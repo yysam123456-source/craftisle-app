@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { SavedToolsList } from "@/components/tools/SavedToolsList";
 import { constructMetadata } from "@/lib/utils";
@@ -28,11 +29,21 @@ export default function FavoritesPage() {
               { label: "My Favorites" },
             ]}
           />
-          <div className="max-w-3xl">
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">My Favorites</h1>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Tools you starred. Everything here is stored in this browser only.
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-3xl">
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">My Favorites</h1>
+              <p className="mt-3 text-lg text-muted-foreground">
+                Tools you starred. Everything here is stored in this browser only.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 text-sm">
+              <Link href="/kit" className="inline-flex h-9 items-center rounded-full border bg-background px-4 font-medium hover:border-primary/40 hover:bg-muted/50">
+                Share as a kit
+              </Link>
+              <Link href="/my" className="font-medium text-primary hover:underline">
+                My toolkit →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

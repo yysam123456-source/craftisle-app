@@ -120,6 +120,8 @@ import { GET as analytics_tune_GET, POST as analytics_tune_POST } from "../../ap
 import { GET as cron_auto_optimize_GET } from "../../app/api/cron/auto-optimize/route";
 import { GET as cron_pull_gsc_data_GET } from "../../app/api/cron/pull-gsc-data/route";
 import { GET as cron_pull_trends_GET } from "../../app/api/cron/pull-trends/route";
+import { POST as kit_POST } from "../../app/api/kit/route";
+import { GET as kit_slug_GET } from "../../app/api/kit/[slug]/route";
 import { POST as directory_submit_POST } from "../../app/api/directory/submit/route";
 import { GET as directory_submission_id_GET } from "../../app/api/directory/submission/[id]/route";
 import { GET as media_downloader_parse_GET, OPTIONS as media_downloader_parse_OPTIONS } from "../../app/api/media-downloader/parse/route";
@@ -150,6 +152,8 @@ app.post("/analytics/tune", (c) => analytics_tune_POST(c.req.raw));
 app.get("/cron/auto-optimize", (c) => cron_auto_optimize_GET(c.req.raw));
 app.get("/cron/pull-gsc-data", (c) => cron_pull_gsc_data_GET(c.req.raw));
 app.get("/cron/pull-trends", (c) => cron_pull_trends_GET(c.req.raw));
+app.post("/kit", (c) => kit_POST(c.req.raw));
+app.get("/kit/:slug", (c) => kit_slug_GET(c.req.raw, { params: { slug: c.req.param("slug")! } }));
 app.post("/directory/submit", (c) => directory_submit_POST(c.req.raw));
 app.get("/directory/submission/:id", (c) => directory_submission_id_GET(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.get("/media-downloader/parse", (c) => media_downloader_parse_GET(c.req.raw));

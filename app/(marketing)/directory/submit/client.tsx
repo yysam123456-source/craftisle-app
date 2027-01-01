@@ -72,7 +72,15 @@ export default function SubmitResourcePage() {
       setSentName(payload.name);
       setSentId(typeof data?.id === "string" ? data.id : "");
       try {
-        if (data?.id) localStorage.setItem("craftisle-last-submission-id", String(data.id));
+        if (data?.id) {
+          localStorage.setItem("craftisle-last-submission-id", String(data.id));
+          // /my「我的投稿」列表：只存回执号 + 名称 + 链接 + 时间，最多 20 条
+          const key = "craftisle-my-submissions";
+          const prev = JSON.parse(localStorage.getItem(key) || "[]");
+          const list = Array.isArray(prev) ? prev : [];
+          const next = [{ id: String(data.id), name: payload.name, url: payload.url, at: Date.now() }, ...list.filter((x: any) => x?.id !== data.id)].slice(0, 20);
+          localStorage.setItem(key, JSON.stringify(next));
+        }
       } catch {
         /* ignore */
       }

@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Wrench,
   Sparkles,
+  BookmarkCheck,
 } from "lucide-react";
 import { CATEGORY_LIST } from "@/lib/tool-categories";
 import { cn } from "@/lib/utils";
@@ -55,6 +56,7 @@ export function ToolsSidebar() {
     { href: "/presets", label: "Presets", icon: Sparkles },
     { href: "/favorites", label: "Favorites", icon: Star },
     { href: "/recent", label: "Recently used", icon: Clock },
+    { href: "/my", label: "My toolkit", icon: BookmarkCheck },
     { href: "/tools/settings", label: "Settings", icon: Settings },
     { href: "/privacy", label: "Privacy", icon: ShieldCheck },
   ];
