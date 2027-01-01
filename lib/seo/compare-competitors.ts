@@ -15,37 +15,37 @@ export const COMPETITOR_MAP: Record<string, CompetitorEntry> = {
   "smallpdf": {
     name: "Smallpdf",
     url: "https://smallpdf.com",
-    tools: ["pdf-merger", "pdf-splitter", "pdf-compressor", "image-to-pdf", "pdf-to-image"],
+    tools: ["compress-pdf", "pdf-merge", "image-to-pdf", "pdf-crop", "pdf-image-extractor", "pdf-text-extractor"],
     description: "Smallpdf is a popular PDF tool suite with Freemium model and file size limits on free tier.",
   },
   "ilovepdf": {
     name: "iLovePDF",
     url: "https://www.ilovepdf.com",
-    tools: ["pdf-merger", "pdf-splitter", "pdf-compressor", "image-to-pdf", "pdf-to-image"],
+    tools: ["compress-pdf", "pdf-merge", "pdf-crop", "image-to-pdf", "extract-pdf-tables", "pdf-metadata-remover"],
     description: "iLovePDF offers PDF tools with a clean interface, but requires signup for batch processing.",
   },
   "jsonformatter": {
     name: "JSONFormatter.org",
     url: "https://jsonformatter.org",
-    tools: ["json-formatter"],
+    tools: ["json-formatter", "json-minify", "json-repair", "json-comparison", "json-schema-validator", "json-to-xml"],
     description: "JSONFormatter.org is a dedicated JSON tool, but shows ads and has no related dev tools.",
   },
   "regex101": {
     name: "Regex101",
     url: "https://regex101.com",
-    tools: ["regex"],
+    tools: ["regex", "regex-vis"],
     description: "Regex101 is a powerful regex tester, but requires account to save patterns.",
   },
   "qrcode-generator": {
     name: "QR Code Generator (the-qrcode-generator.com)",
     url: "https://www.the-qrcode-generator.com",
-    tools: ["qrcode"],
+    tools: ["qrcode", "qr-scanner"],
     description: "Many QR code sites add watermarks or limit customization. Craftisle offers full customization free.",
   },
   "base64encode": {
     name: "Base64Encode.org",
     url: "https://base64encode.org",
-    tools: ["base64"],
+    tools: ["base64", "image-base64"],
     description: "Base64Encode.org is simple but has no file upload support. Craftisle supports drag-and-drop files.",
   },
   "tinypng": {
@@ -129,7 +129,7 @@ export const COMPETITOR_MAP: Record<string, CompetitorEntry> = {
   "wordcounttool": {
     name: "WordCounter",
     url: "https://wordcounter.net",
-    tools: ["text-formatter", "case-converter", "word-cloud-generator"],
+    tools: ["text-formatter", "case-converter", "word-cloud-generator", "text-replacer"],
     description: "WordCounter counts words and keywords; Craftisle adds formatting, case conversion and a shareable word cloud from the same text.",
   },
 };
