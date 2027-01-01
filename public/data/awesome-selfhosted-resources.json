@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:55:38.205Z",
+  "updatedAt": "2027-01-01T22:58:49.173Z",
   "count": 1209,
   "resources": [
     {
@@ -3557,8 +3557,8 @@
     },
     {
       "name": "ioBroker",
-      "url": "https://www.iobroker.net/",
-      "description": "Integration platform for the Internet of Things, focused on building automation, smart metering, ambient assisted living, process automation, visualization and data logging. ([Source Code](https://github.com/ioBroker/ioBroker)) `MIT` `Nodejs`",
+      "url": "https://www.iobroker.com/",
+      "description": "Integration platform for the Internet of Things, focused on building automation, smart metering, ambient assisted living, process automation, visualization and data logging. ([Demo](https://iobroker.click), [Source Code](https://github.com/ioBroker/ioBroker)) `MIT` `Nodejs/Docker`",
       "category": "Internet of Things (IoT)"
     },
     {

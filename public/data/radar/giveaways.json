@@ -1,14 +1,23 @@
 {
-  "generatedAt": "2026-12-31",
+  "generatedAt": "2027-01-01",
   "items": [
     {
-      "id": "giveawayoftheday:483cf66bbdf1",
-      "title": "iReaShare Data Wipe 2.0.32",
-      "url": "https://www.giveawayoftheday.com/ireashare-data-wipe-2-0-32-2/",
+      "id": "giveawayoftheday:8f2cdf2dc632",
+      "title": "HT Work Focus 26.10.31",
+      "url": "https://www.giveawayoftheday.com/ht-work-focus-26-10-31/",
       "source": "giveawayoftheday",
       "sourceName": "Giveaway of the Day",
-      "publishedAt": "2026-12-31",
-      "expiresAt": "2026-12-31"
+      "publishedAt": "2027-01-01",
+      "expiresAt": "2027-01-01"
+    },
+    {
+      "id": "sharewareonsale:3dec9176f69b",
+      "title": "Macrorit Disk Scanner Pro Edition",
+      "url": "https://sharewareonsale.com/s/free-macrorit-disk-scanner-pro-edition-100-discount",
+      "source": "sharewareonsale",
+      "sourceName": "SharewareOnSale",
+      "publishedAt": "2027-01-01",
+      "expiresAt": null
     },
     {
       "id": "tickcoupon:862a09beba22",

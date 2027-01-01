@@ -6,7 +6,7 @@
       "nameZh": "Artificial Intelligence",
       "description": "Artificial-Intelligence resources",
       "icon": "📦",
-      "count": 351,
+      "count": 352,
       "resources": [
         {
           "id": "artificial-intelligence-00001",
@@ -3673,6 +3673,17 @@
           "url": "https://www.producthunt.com/r/D2SAZPHU7GOBYJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
           "description": "Honest reviews from social media, right where you shop",
           "dateAdded": "2026-12-29",
+          "source": "producthunt"
+        },
+        {
+          "id": "ph-1338612",
+          "category": "Artificial-Intelligence",
+          "categoryName": "Artificial Intelligence",
+          "categoryIcon": "🤖",
+          "name": "Altertable",
+          "url": "https://www.producthunt.com/r/KW7LJOPS65CTLO?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+Craftisle+Directory+%28ID%3A+288021%29",
+          "description": "The agentic platform that puts your company data to work",
+          "dateAdded": "2027-01-01",
           "source": "producthunt"
         }
       ]

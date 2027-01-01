@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2026-12-31T22:55:38.361Z",
+  "lastUpdated": "2027-01-01T22:58:48.826Z",
   "totalResources": 19592,
   "blocks": [
     {
       "id": "weekly-hottest",
       "title": "🔥 This Week's Hottest",
-      "subtitle": "Top tools by GitHub stars (12/31/2026)",
+      "subtitle": "Top tools by GitHub stars (1/1/2027)",
       "type": "resource-list",
       "resources": [
         {
@@ -297,6 +297,32 @@
           "tags": []
         },
         {
+          "id": "misc-07905",
+          "name": "Scribus",
+          "description": "or [Quarkdown](https://quarkdown.com/) - Page Layout & Typesetting Programs / Windows, macOS, Linux",
+          "url": "https://www.scribus.net/",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 16750,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "misc-05579",
+          "name": "VERT",
+          "description": "Offline / Some Video Conversions Require Servers / Web",
+          "url": "https://vert.sh/",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 16496,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
           "id": "misc-15937",
           "name": "Shotcut",
           "description": "Video Editor / Windows, macOS, Linux",
@@ -347,32 +373,6 @@
           "isFree": false,
           "isOpenSource": false,
           "tags": []
-        },
-        {
-          "id": "mobile-01118",
-          "name": "OSS Document Scanner",
-          "description": ", [Adobe Scanner](https://www.adobe.com/acrobat/mobile/scanner-app.html), [vFLat Scan](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/android#wiki_.25B7_modded_apks) (search) or [OpenScan](https://github.com/ethereal-developers/OpenScan) - Document Scanners",
-          "url": "https://github.com/Akylas/OSS-DocumentScanner",
-          "category": "Mobile",
-          "categoryName": "Mobile",
-          "githubStars": 2825,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "mobile-01336",
-          "name": "BloomeeTunes",
-          "description": "YouTube Music Player",
-          "url": "https://github.com/HemantKArya/BloomeeTunes",
-          "category": "Mobile",
-          "categoryName": "Mobile",
-          "githubStars": 2379,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
         }
       ],
       "viewAllLink": "/directory/best/best-free-alternatives",
@@ -405,6 +405,19 @@
           "category": "Misc",
           "categoryName": "Misc",
           "githubStars": 555799,
+          "icon": null,
+          "isFree": false,
+          "isOpenSource": false,
+          "tags": []
+        },
+        {
+          "id": "misc-03721",
+          "name": "REA",
+          "description": "Reverse Engineering Tools for AI Agents",
+          "url": "https://rea.tools/",
+          "category": "Misc",
+          "categoryName": "Misc",
+          "githubStars": 518325,
           "icon": null,
           "isFree": false,
           "isOpenSource": false,
@@ -470,19 +483,6 @@
           "category": "Reading",
           "categoryName": "Reading",
           "githubStars": 366082,
-          "icon": null,
-          "isFree": false,
-          "isOpenSource": false,
-          "tags": []
-        },
-        {
-          "id": "linux-09654",
-          "name": "Awesome Selfhosted",
-          "description": "** or [Awesome Selfhosted UI](https://awesomeselfhosted.netlify.app/) - Self-Hosted Software Index",
-          "url": "https://awesome-selfhosted.net/",
-          "category": "Linux",
-          "categoryName": "Linux",
-          "githubStars": 349781,
           "icon": null,
           "isFree": false,
           "isOpenSource": false,
@@ -658,7 +658,7 @@
           "url": "https://www.gimp.org/",
           "category": "Misc",
           "categoryName": "Misc",
-          "githubStars": 0,
+          "githubStars": 18648,
           "icon": null,
           "isFree": false,
           "isOpenSource": false,
@@ -704,12 +704,12 @@
           "tags": []
         },
         {
-          "id": "misc-07905",
-          "name": "Scribus",
-          "description": "or [Quarkdown](https://quarkdown.com/) - Page Layout & Typesetting Programs / Windows, macOS, Linux",
-          "url": "https://www.scribus.net/",
-          "category": "Misc",
-          "categoryName": "Misc",
+          "id": "reading-13846",
+          "name": "r/Marvel Recommended",
+          "description": "Marvel Comic Recommendations",
+          "url": "https://www.reddit.com/r/Marvel/wiki/faq",
+          "category": "Reading",
+          "categoryName": "Reading",
           "githubStars": 0,
           "icon": null,
           "isFree": false,
