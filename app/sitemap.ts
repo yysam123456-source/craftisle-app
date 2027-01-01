@@ -284,6 +284,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const otherPages = [
     { url: `${baseUrl}/compare`, priority: 0.6, changeFreq: "monthly" as const },
     { url: `${baseUrl}/use`, priority: 0.6, changeFreq: "monthly" as const },
+    { url: `${baseUrl}/pricing`, priority: 0.5, changeFreq: "monthly" as const },
   ].map((r) => ({
     url: r.url,
     changeFrequency: r.changeFreq,

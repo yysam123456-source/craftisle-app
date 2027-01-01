@@ -40,9 +40,8 @@ const EXCLUDE = [
   // 译文页：build-all-content 只产出扁平 <id>.json（无语言子目录），该路由枚举结果恒为空，
   // 而 output:'export' 不允许空 generateStaticParams，故静态站不提供译文 URL。
   "app/(marketing)/directory/resource/[id]/[lang]",
-  // 定价页：SaaS 脚手架残留，依赖登录态与订阅组件，内部含唯一的 server action
-  // （output:'export' 明确不支持 Server Actions），静态站无订阅能力，故不导出。
-  "app/(marketing)/pricing",
+  // 2027-01-02：定价页已重写为纯静态（Free / Pro 候补名单 / 收录推广），不再依赖登录态、
+  //   Stripe 或 Server Action，故从 EXCLUDE 移出、重新导出；此前页脚与 hero 指向 /pricing 全是 404。
   // 2026-12-27：wasm 引擎资产共 267MB，其中 soffice.wasm 141MB / soffice.data 95MB /
   // ffmpeg-core.wasm 31MB 全部超过 Cloudflare Pages 单文件 25MiB 上限；且唯一的消费者
   // components/tools/UniversalConverterTool.tsx 当前没有任何页面引用。故静态站不携带。
