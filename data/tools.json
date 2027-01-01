@@ -3245,7 +3245,7 @@
    "SEO slug generator online",
    "text to slug free"
   ],
-  "description": "Convert any text into a URL-friendly slug: lowercase, remove special characters, replace spaces with hyphens. Processes multiple lines at once. Essential for SEO-friendly URLs, blog post slugs, and file naming.",
+  "description": "Turn any text into a URL-friendly slug: lowercase, accents folded to ASCII, special characters removed and spaces turned into hyphens. Paste several lines to get one slug per line — for blog URLs, product pages and file names.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3282,6 +3282,14 @@
    {
     "q": "Does this handle non-English characters?",
     "a": "Yes. Accented characters (é, ü, ñ) are converted to their ASCII equivalents (e, u, n) using Unicode normalization."
+   },
+   {
+    "q": "Can I generate several slugs at once?",
+    "a": "Yes — the tool processes multiple lines at once, producing one slug per line."
+   },
+   {
+    "q": "Does it handle non-English characters?",
+    "a": "Yes. Accented letters are converted to their ASCII equivalents (é→e, ü→u, ñ→n) before slugs are built."
    }
   ],
   "relatedTools": [
@@ -24544,7 +24552,7 @@
    "color to transparent",
    "create transparent"
   ],
-  "description": "Make specific colors in an image transparent.",
+  "description": "Make a chosen color in an image transparent and download the result as a PNG. Upload the picture, sample the background color with the picker, then raise Similarity until the edges are clean — useful for product cut-outs, logo preparation and design assets. The image never leaves your browser.",
   "howToUse": [
    {
     "heading": "Upload Image",
@@ -24571,6 +24579,14 @@
    {
     "q": "Is my image uploaded to make it transparent?",
     "a": "No. Transparency is applied client-side in your browser — the image is not sent anywhere."
+   },
+   {
+    "q": "How do I choose the color to remove?",
+    "a": "Upload the image, pick or sample the background color you want gone, then adjust Similarity until the edges look clean."
+   },
+   {
+    "q": "Is it good for logos and product photos?",
+    "a": "Yes — it works best when the background is a fairly flat color, which covers most logos, icons and simple product shots."
    }
   ],
   "relatedTools": [
@@ -29845,7 +29861,7 @@
    "remove minutes seconds",
    "time truncation"
   ],
-  "description": "Truncate clock time to hours only or hours+minutes. Useful for rounding down time values, simplifying time displays, and data normalization. Options for zero-padding and showing/hiding zero values.",
+  "description": "Drop the smaller units from a clock time: 14:35:20 becomes 14:35 (hours and minutes) or 14 (hours only). It always rounds down — 14:59:59 becomes 14:59, never 15:00 — with options for zero-padding and hiding zero values.",
   "howToUse": [
    {
     "heading": "Enter time",
@@ -29882,6 +29898,14 @@
    {
     "q": "Does it round or truncate?",
     "a": "It truncates (rounds down). 14:59:59 becomes 14:59 (or 14), not 15:00."
+   },
+   {
+    "q": "When would I use truncation instead of rounding?",
+    "a": "For report buckets, billing intervals or simplified displays where a timestamp must never move forward to the next hour or minute."
+   },
+   {
+    "q": "What does zero-padding do?",
+    "a": "It keeps two-digit values such as 09:05 instead of 9:5; turn it off for the shorter form."
    }
   ],
   "relatedTools": [
@@ -29903,7 +29927,7 @@
    "time format converter",
    "decimal hours"
   ],
-  "description": "Convert time in HH:MM:SS format to decimal hours. Supports adjustable decimal places (0-4). Useful for payroll, time tracking, and data analysis where decimal format is required.",
+  "description": "Convert a clock time in HH:MM:SS into decimal hours — 1:30 becomes 1.5 — with 0 to 4 decimal places. Payroll sheets, time-tracking exports and spreadsheets expect decimal hours rather than colon notation, and this saves converting by hand.",
   "howToUse": [
    {
     "heading": "Enter time",
@@ -29940,6 +29964,14 @@
    {
     "q": "How many decimal places should I use?",
     "a": "Use 2 for most cases (1.50 hours). Use 0 for whole hours only."
+   },
+   {
+    "q": "How do I turn decimal hours back into minutes?",
+    "a": "Multiply the fractional part by 60: 1.50 h = 1 h 30 min, 7.75 h = 7 h 45 min."
+   },
+   {
+    "q": "What decimal places do payroll systems expect?",
+    "a": "Two is the common choice — 7:45 becomes 7.75 — and the tool also lets you pick 0 to 4 places."
    }
   ],
   "relatedTools": [
@@ -30157,7 +30189,7 @@
    "line rotation",
    "cyclic permutation"
   ],
-  "description": "Rotate lines in text (cyclic permutation). Move the first N lines to the end of the text. Useful for rotating lists, cycling through items, and creating circular references.",
+  "description": "Rotate a list cyclically: the first N lines move to the end. Rotate by 1 to shift a queue by one item, or by any number up to the line count — useful for cycling through items, round-robin lists and circular references.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -30198,6 +30230,14 @@
    {
     "q": "Can I rotate by more than 1?",
     "a": "Yes. Rotate by any number up to the total number of lines."
+   },
+   {
+    "q": "What happens if I rotate by more lines than there are?",
+    "a": "Rotation is cyclic, so rotating by the full line count returns the text to its original order."
+   },
+   {
+    "q": "How do I rotate the other direction?",
+    "a": "Rotate by (number of lines minus N) — moving the last N lines to the top is the same as rotating forward by the rest."
    }
   ],
   "relatedTools": [
@@ -30287,7 +30327,7 @@
    "validate xml",
    "xml pretty print"
   ],
-  "description": "Format and validate XML. Uses fast-xml-parser library for reliable parsing and formatting. Supports custom indentation. Essential for API development, configuration file editing, and data interchange.",
+  "description": "Indent and line-break an XML document so it is readable, and get a line/column error if the XML is invalid. Pick your indentation and copy or download the formatted result — handy for API payloads, config files and feeds. Parsing runs in the browser with fast-xml-parser.",
   "howToUse": [
    {
     "heading": "Paste XML",
@@ -30328,6 +30368,14 @@
    {
     "q": "Is it safe to paste a config file with credentials?",
     "a": "Yes. Formatting runs in your browser, so the file contents are never uploaded."
+   },
+   {
+    "q": "Does beautifying change my XML content?",
+    "a": "No — it only adds indentation and line breaks; element names, attributes and text stay exactly as they were."
+   },
+   {
+    "q": "Can I choose the indentation?",
+    "a": "Yes. Custom indentation is supported, so you can use any number of spaces or a tab."
    }
   ],
   "relatedTools": [
@@ -30926,7 +30974,7 @@
    "sort json properties",
    "json key sorter"
   ],
-  "description": "Sort keys in JSON objects alphabetically. Supports recursive sorting (sort nested objects too). Useful for normalizing JSON, comparing JSON files, and improving readability.",
+  "description": "Sort the keys of JSON objects alphabetically, optionally recursing into nested objects. Array order is never touched. Sorting keys normalises files, makes them easier to read and lines them up so a diff shows real changes.",
   "howToUse": [
    {
     "heading": "Paste JSON",
@@ -30971,6 +31019,14 @@
    {
     "q": "Does sorting send my JSON anywhere?",
     "a": "No. The reordering happens in your browser and nothing is uploaded."
+   },
+   {
+    "q": "Does sorting keys change what the JSON means?",
+    "a": "No — object keys are unordered by specification, so reordering them changes only the text, not the data."
+   },
+   {
+    "q": "Why sort keys before comparing two files?",
+    "a": "Sorted keys line up, so a text diff or the JSON Compare tool shows actual value changes instead of reordering noise."
    }
   ],
   "relatedTools": [
@@ -31924,7 +31980,7 @@
    "zero-width space",
    "BOM detector"
   ],
-  "description": "Detect hidden characters in text, such as zero-width space (U+200B), BOM (U+FEFF), ZWNJ (U+200C), ZWJ (U+200D), WJ (U+2060). Useful for debugging text encoding issues, cleaning data, and ensuring text integrity.",
+  "description": "Scan text for invisible characters that break search, diffs and parsers — zero-width space (U+200B), BOM (U+FEFF), ZWNJ (U+200C), ZWJ (U+200D) and word joiner (U+2060). Paste the text and review what is hiding in it; the scan happens locally in your browser.",
   "howToUse": [
    {
     "heading": "Paste text",
@@ -31965,6 +32021,14 @@
    {
     "q": "Is my text uploaded when scanning for hidden characters?",
     "a": "No. The scan runs in your browser, which matters when you are checking text for invisible tracking characters."
+   },
+   {
+    "q": "Which characters does it look for?",
+    "a": "Zero-width space (U+200B), BOM (U+FEFF), zero-width non-joiner (U+200C), zero-width joiner (U+200D) and word joiner (U+2060)."
+   },
+   {
+    "q": "Where do hidden characters usually come from?",
+    "a": "Copy-paste from PDFs, word processors, web pages and CMS exports — they are invisible on screen but can break matching, sorting and parsing."
    }
   ],
   "relatedTools": [
@@ -31985,7 +32049,7 @@
    "is leap year",
    "leap year calculator"
   ],
-  "description": "Check if one or more years are leap years. A leap year is divisible by 4, but not by 100 (unless also divisible by 400). Useful for date calculations, birthday reminders, and calendar applications.",
+  "description": "Check one or more years and see whether each is a leap year. A year is a leap year if it is divisible by 4, except century years, which must be divisible by 400 — so 2000 is, and 1900 and 2100 are not.",
   "howToUse": [
    {
     "heading": "Enter years",
@@ -32022,6 +32086,14 @@
    {
     "q": "Why 2100 is not a leap year?",
     "a": "Century years must be divisible by 400 to be leap years. 2100 ÷ 400 = 5.25, so not a leap year."
+   },
+   {
+    "q": "Is 2000 a leap year?",
+    "a": "Yes — 2000 is divisible by 400. 1900 and 2100 are divisible by 100 but not by 400, so they are not leap years."
+   },
+   {
+    "q": "Why does the century rule matter?",
+    "a": "Without it the calendar would drift by nearly a day every century, which shows up as off-by-one date bugs in scheduling, billing and birthday code."
    }
   ],
   "relatedTools": [
@@ -32397,7 +32469,7 @@
    "curl to axios online free",
    "curl command converter free"
   ],
-  "description": "Convert a cURL command into ready-to-run code for JavaScript (fetch/axios), Python (requests), PHP (cURL), and Go (net/http).",
+  "description": "Paste a cURL command and get ready-to-run code in JavaScript (fetch or axios), Python (requests), PHP (cURL) or Go (net/http). Common flags (-X, -H, -d, -u, -b, -A, --url) and multiline commands are handled, and nothing leaves your browser — even when the command contains tokens.",
   "howToUse": [
    {
     "heading": "Paste a cURL command",
@@ -32438,6 +32510,14 @@
    {
     "q": "Does it handle Basic auth?",
     "a": "Yes. A -u user:pass pair is turned into an Authorization: Basic header."
+   },
+   {
+    "q": "Which languages can it generate?",
+    "a": "JavaScript (fetch and axios), Python (requests), PHP (cURL) and Go (net/http)."
+   },
+   {
+    "q": "Can I paste a multi-line cURL command?",
+    "a": "Yes — commands copied from browser DevTools with backslash line continuations are parsed."
    }
   ],
   "relatedTools": [
@@ -32464,7 +32544,7 @@
    "free gitignore generator browser",
    "custom gitignore online free"
   ],
-  "description": "Build a .gitignore by mixing ready-made templates (Node, Python, Java, Go, Rust, React/Next, macOS, Windows, Linux, IDE, Logs, Env/Secrets) plus your own custom entries, then copy or download.",
+  "description": "Generate a .gitignore by combining ready-made templates — Node, Python, Java, Go, Rust, React/Next, macOS, Windows, Linux, IDE, logs and env/secrets — with your own rules. Copy or download the result; nothing is written to your machine.",
   "howToUse": [
    {
     "heading": "Select templates",
@@ -32505,6 +32585,14 @@
    {
     "q": "Is the output uploaded?",
     "a": "No. Everything is generated locally in your browser."
+   },
+   {
+    "q": "Which templates are built in?",
+    "a": "Node, Python, Java, Go, Rust, React/Next, macOS, Windows, Linux, IDE, Logs and Env/Secrets, plus any custom lines you add."
+   },
+   {
+    "q": "Should the .gitignore file be committed?",
+    "a": "Yes — committing it keeps the whole team ignoring the same files instead of each person keeping a private list."
    }
   ],
   "relatedTools": [
@@ -32668,7 +32756,7 @@
    "color accessibility checker free",
    "text contrast checker online"
   ],
-  "description": "Compute the WCAG contrast ratio between text and background colors and see whether they meet AA and AAA thresholds for normal and large text.",
+  "description": "Check the WCAG contrast ratio between a text color and a background color and see at a glance whether it passes AA and AAA for normal and large text. Ratios are computed from relative luminance using the WCAG 2.x formula, right in your browser.",
   "howToUse": [
    {
     "heading": "Pick colors",
@@ -32709,6 +32797,14 @@
    {
     "q": "Is my input uploaded?",
     "a": "No. Calculation runs entirely in your browser."
+   },
+   {
+    "q": "What counts as large text in WCAG?",
+    "a": "18pt (24px) regular text or 14pt (about 18.66px) bold text — at that size AA only requires 3:1."
+   },
+   {
+    "q": "Is contrast only about text?",
+    "a": "Text is the main case, but WCAG 1.4.11 also asks for at least 3:1 between UI components such as buttons, inputs and icons and their surroundings."
    }
   ],
   "relatedTools": [
