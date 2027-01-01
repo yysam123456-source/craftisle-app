@@ -3359,7 +3359,7 @@
    "sPoNgEbOb text generator",
    "fun text effects free"
   ],
-  "description": "Randomly capitalize or lowercase each letter in your text. Creates playful 'sPoNgEbOb case' effects. Each click produces a different random result.",
+  "description": "Give your text a random mix of upper and lower case, one letter at a time — the classic 'sPoNgEbOb case' effect. Every run produces a fresh pattern, which also makes it handy for mocking up mixed-case headlines or test strings.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3392,6 +3392,14 @@
    {
     "q": "Can I get the same result twice?",
     "a": "Possible but unlikely for long text. Each execution produces a fresh random result."
+   },
+   {
+    "q": "Does it change spaces, numbers or punctuation?",
+    "a": "No — only letters are given a random case; everything else stays as typed."
+   },
+   {
+    "q": "Is my input overwritten?",
+    "a": "No. The input box keeps your text; copy the randomized output from the result."
    }
   ],
   "relatedTools": [
@@ -29649,7 +29657,7 @@
    "days to hours calculator",
    "time conversion"
   ],
-  "description": "Convert days to hours. Simple multiplication: 1 day = 24 hours. Useful for converting time durations, project planning, and scheduling.",
+  "description": "Convert days to hours using 1 day = 24 hours. Type a single value or paste a whole column (one per line) — decimals work too, so 1.5 days becomes 36 hours. Useful for project plans, sprint estimates, rental or event durations.",
   "howToUse": [
    {
     "heading": "Enter days",
@@ -29682,6 +29690,14 @@
    {
     "q": "Can I convert partial days?",
     "a": "Yes. Decimal values are supported (e.g., 1.5 days = 36 hours)."
+   },
+   {
+    "q": "Can I convert several values at once?",
+    "a": "Yes — enter one value per line and every line is converted separately."
+   },
+   {
+    "q": "How do I convert hours back to days?",
+    "a": "Use the Hours to Days Converter, which divides by 24 and lets you pick the decimal precision."
    }
   ],
   "relatedTools": [
@@ -29702,7 +29718,7 @@
    "hours to days calculator",
    "time conversion"
   ],
-  "description": "Convert hours to days. Supports decimal accuracy adjustment (0-6 decimal places). Useful for converting work hours to days, calculating project duration, and time analysis.",
+  "description": "Convert hours to days (1 day = 24 hours) with the decimal precision you choose, from whole days to six places. Paste a column of hour totals and get each one in days — useful for timesheets, project duration estimates and billing summaries.",
   "howToUse": [
    {
     "heading": "Enter hours",
@@ -29739,6 +29755,14 @@
    {
     "q": "What accuracy should I use?",
     "a": "Use 0 for whole days, 2 for most cases, 6 for high precision."
+   },
+   {
+    "q": "Can I convert several values at once?",
+    "a": "Yes — enter one value per line and each line is converted with the chosen precision."
+   },
+   {
+    "q": "How do I turn hours into working days?",
+    "a": "This tool divides by 24 (calendar days). For 8-hour working days, divide by 8 instead."
    }
   ],
   "relatedTools": [
@@ -29759,7 +29783,7 @@
    "convert time to seconds",
    "time format converter"
   ],
-  "description": "Convert time in HH:MM:SS format to total seconds. Supports partial formats (MM:SS or just seconds). Useful for video editing, audio processing, and time calculations.",
+  "description": "Turn HH:MM:SS, MM:SS or plain seconds into a single total-seconds number. Paste several timestamps at once (one per line) and convert them together — handy for subtitle timings, video edit lists, audio cue sheets and spreadsheet formulas.",
   "howToUse": [
    {
     "heading": "Enter time",
@@ -29792,6 +29816,14 @@
    {
     "q": "Does it handle milliseconds?",
     "a": "This tool expects whole seconds. For milliseconds, multiply by 1000 or use a dedicated tool."
+   },
+   {
+    "q": "Can I convert several timestamps at once?",
+    "a": "Yes — put one value per line and each line is converted to its own total."
+   },
+   {
+    "q": "How is a two-part value read?",
+    "a": "Two-part input is read as minutes:seconds, so 01:30 becomes 90 seconds."
    }
   ],
   "relatedTools": [
@@ -30317,7 +30349,7 @@
    "check xml format",
    "xml syntax checker"
   ],
-  "description": "Validate XML format and show line/column of errors. Uses fast-xml-parser library. Essential for API development, configuration file validation, and data interchange.",
+  "description": "Check whether an XML document is well-formed and, if it is not, see the line and column where the parser stopped. Catches unclosed tags, mismatched nesting, unquoted attributes and stray special characters before a feed, config file or API payload breaks something downstream. Parsing happens in your browser.",
   "howToUse": [
    {
     "heading": "Paste XML",
@@ -30354,6 +30386,14 @@
    {
     "q": "Does validating XML upload my file?",
     "a": "No. Validation is done locally in your browser."
+   },
+   {
+    "q": "Where does it point when XML is invalid?",
+    "a": "Invalid documents report the line and column where parsing failed, so you can jump straight to the broken tag."
+   },
+   {
+    "q": "Does it check more than syntax?",
+    "a": "It checks well-formedness — matching tags, quoted attributes, nesting and special characters. Business rules need a schema (XSD) validator."
    }
   ],
   "relatedTools": [
@@ -31406,7 +31446,7 @@
    "math sequence",
    "generate sequence"
   ],
-  "description": "Generate arithmetic sequence with custom start value, common difference, and count. Useful for math education, pattern generation, and sequence analysis.",
+  "description": "Generate the first n terms of an arithmetic sequence from a start value and a common difference — 2, 5, 8, 11 with start 2 and difference 3. Change the start or difference to build examples for teaching, pattern puzzles or test fixtures, then copy the list.",
   "howToUse": [
    {
     "heading": "Set parameters",
@@ -31443,6 +31483,14 @@
    {
     "q": "Can I generate negative sequences?",
     "a": "Yes. Set a negative start value or negative common difference."
+   },
+   {
+    "q": "How do I sum the terms afterwards?",
+    "a": "Use n/2 × (2a + (n−1)d), or paste the generated list into the Sum Numbers tool to add them up."
+   },
+   {
+    "q": "What happens with a common difference of 0?",
+    "a": "Every term equals the start value, so the sequence is constant."
    }
   ],
   "relatedTools": [
@@ -31994,7 +32042,7 @@
    "text to uppercase",
    "uppercase converter"
   ],
-  "description": "Convert text to uppercase. Useful for formatting text, creating headings, and text processing.",
+  "description": "Convert any text to UPPERCASE in one click — headings, acronyms, labels, coupon codes or strings you want to compare without worrying about case. Everything happens in your browser tab: paste, convert, copy, nothing is uploaded.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -32030,7 +32078,15 @@
    },
    {
     "q": "Is there a lowercase tool?",
-    "a": "Currently only uppercase is supported. Lowercase may be added in future."
+    "a": "Yes — the Case Converter does lowercase, Title Case, camelCase, snake_case and kebab-case in one place."
+   },
+   {
+    "q": "Does it change numbers or punctuation?",
+    "a": "No. Digits, spaces, symbols and punctuation stay exactly as they are — only letters are uppercased."
+   },
+   {
+    "q": "Will emoji or accented letters break?",
+    "a": "No. Unicode characters are handled correctly, including accented Latin letters and emoji."
    }
   ],
   "relatedTools": [
@@ -32051,7 +32107,7 @@
    "mix case",
    "text case randomizer"
   ],
-  "description": "Randomly change text case for each character. Useful for creating visual effects, testing, and fun text transformations.",
+  "description": "Flip the case of each character at random to get the familiar 'aLtErNaTiNg' look. Each click gives a fresh pattern. Handy for playful social posts, making test strings easy to tell apart from real data, or checking whether a layout copes with mixed case.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -32088,6 +32144,14 @@
    {
     "q": "Can I control the randomness?",
     "a": "No, each click generates a new random pattern."
+   },
+   {
+    "q": "Are spaces and punctuation affected?",
+    "a": "No — only letters get a random case; spaces, digits and punctuation are untouched."
+   },
+   {
+    "q": "What is random case useful for?",
+    "a": "Mostly fun: 'sPoNgEbOb' style posts and memes, plus quick visual noise for test data."
    }
   ],
   "relatedTools": [
@@ -32108,7 +32172,7 @@
    "shorten text",
    "text truncation"
   ],
-  "description": "Truncate text to specified length. Adds '...' if text exceeds the length. Useful for previewing, limiting display length, and text processing.",
+  "description": "Shorten text to a maximum length and add '...' when it is cut, so long strings fit where you need them — meta descriptions, table cells, cards, SMS previews or log lines. The input stays as you typed it and only the output is shortened.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -32145,6 +32209,14 @@
    {
     "q": "Can I truncate without '...'?",
     "a": "Currently always adds '...'. May add option in future."
+   },
+   {
+    "q": "Is my original text changed?",
+    "a": "No. The input box keeps your text; only the output is shortened."
+   },
+   {
+    "q": "Where is truncation useful?",
+    "a": "Anywhere a fixed width matters: previews, table columns, meta descriptions and message templates."
    }
   ],
   "relatedTools": [
@@ -32458,7 +32530,7 @@
    "http response codes free tool",
    "http status code search online"
   ],
-  "description": "Search a reference of HTTP status codes (1xx-5xx) with their names and plain-English explanations.",
+  "description": "Look up HTTP response codes from 1xx to 5xx with their names and a plain-English explanation of when each one applies. Search by number, name or meaning — a quick reference for debugging requests, writing API docs or preparing for an interview.",
   "howToUse": [
    {
     "heading": "Search or browse",
@@ -32495,6 +32567,14 @@
    {
     "q": "What does a 418 mean?",
     "a": "It is an April Fools' joke code (RFC 2324), still listed here for completeness."
+   },
+   {
+    "q": "What is the difference between 401 and 403?",
+    "a": "401 means the request is not authenticated (who are you?); 403 means you are identified but not allowed to do that."
+   },
+   {
+    "q": "Which code should an API return for bad input?",
+    "a": "400 for malformed requests, 422 for well-formed but semantically invalid input; reserve 500 for server bugs."
    }
   ],
   "relatedTools": [
@@ -32721,7 +32801,7 @@
    "background gradient generator free",
    "css linear gradient maker online"
   ],
-  "description": "Visually build CSS linear and radial gradients with custom color stops and angles, preview live, and copy the generated CSS.",
+  "description": "Build a CSS linear or radial gradient visually: add color stops, set their positions and angle, watch the preview update live, then copy a standard background declaration into your stylesheet.",
   "howToUse": [
    {
     "heading": "Pick a type",
@@ -32762,6 +32842,14 @@
    {
     "q": "Is this saved anywhere?",
     "a": "No. The gradient is built locally and nothing is uploaded."
+   },
+   {
+    "q": "Can I use the output for text or borders?",
+    "a": "Yes — it is a plain CSS background value, so it drops into any rule, including background-clip: text effects."
+   },
+   {
+    "q": "Does it use standard CSS syntax?",
+    "a": "Yes — ordinary linear-gradient(...) or radial-gradient(...) declarations that every modern browser supports."
    }
   ],
   "relatedTools": [
@@ -32919,7 +33007,7 @@
    "free hmac tool browser",
    "hmac calculator online free"
   ],
-  "description": "Compute HMAC (Hash-based Message Authentication Code) for a message and secret key using SHA-1/256/384/512, output as hex or Base64.",
+  "description": "Compute an HMAC signature for a message with a shared secret using SHA-1, SHA-256, SHA-384 or SHA-512, and get the result in hex or Base64. Signing happens through the browser's Web Crypto API, so the secret key never leaves the page — safe for testing webhook signatures and AWS-style request signing.",
   "howToUse": [
    {
     "heading": "Enter a message",
@@ -32960,6 +33048,14 @@
    {
     "q": "Can I get Base64 output?",
     "a": "Yes. Both hex and Base64 encodings are shown."
+   },
+   {
+    "q": "What is HMAC used for?",
+    "a": "Signing API requests and webhooks, and verifying that a payload was not altered in transit when both sides share a secret."
+   },
+   {
+    "q": "Which hash should I pick?",
+    "a": "SHA-256 is the usual default; keep SHA-1 only for legacy systems that still require it."
    }
   ],
   "relatedTools": [
