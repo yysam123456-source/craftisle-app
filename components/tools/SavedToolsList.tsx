@@ -58,9 +58,34 @@ export function SavedToolsList({ mode, toolIndex = {} }: SavedToolsListProps) {
     );
   }
 
+  // 清空历史后的「撤销」条：抽成变量，空态分支也要渲染它。
+  // 2027-01-01 修：此前它只挂在「有内容」的 return 里，而点 Clear 后 ids 变空、
+  // 组件走空态提前 return ⇒ 8 秒撤销条永远不出现（点了清空就只能认栽）。
+  const undoBar = undoSnapshot ? (
+    <div
+      role="status"
+      className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border bg-background px-4 py-2 text-sm shadow-lg"
+    >
+      History cleared
+      <button
+        type="button"
+        onClick={() => {
+          restore(undoSnapshot);
+          setUndoSnapshot(null);
+          if (undoTimer.current) clearTimeout(undoTimer.current);
+        }}
+        className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+      >
+        <Undo2 className="h-3.5 w-3.5" /> Undo
+      </button>
+    </div>
+  ) : null;
+
   if (ids.length === 0) {
     const starters = STARTER_IDS.filter((id) => toolIndex[id]).slice(0, 4);
     return (
+      <>
+      {undoBar}
       <div className="rounded-xl border border-dashed p-8 text-center sm:p-10">
         {mode === "favorites" ? (
           <Star className="mx-auto h-8 w-8 text-muted-foreground/50" />
@@ -102,6 +127,7 @@ export function SavedToolsList({ mode, toolIndex = {} }: SavedToolsListProps) {
           </Button>
         </Link>
       </div>
+      </>
     );
   }
 
@@ -180,25 +206,7 @@ export function SavedToolsList({ mode, toolIndex = {} }: SavedToolsListProps) {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{ids.map(card)}</div>
       )}
 
-      {undoSnapshot && (
-        <div
-          role="status"
-          className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border bg-background px-4 py-2 text-sm shadow-lg"
-        >
-          History cleared
-          <button
-            type="button"
-            onClick={() => {
-              restore(undoSnapshot);
-              setUndoSnapshot(null);
-              if (undoTimer.current) clearTimeout(undoTimer.current);
-            }}
-            className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-          >
-            <Undo2 className="h-3.5 w-3.5" /> Undo
-          </button>
-        </div>
-      )}
+      {undoBar}
     </div>
   );
 }
