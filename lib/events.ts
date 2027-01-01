@@ -13,7 +13,7 @@ import { prisma } from "./db";
  */
 let tableReady = false;
 
-async function ensureTable(): Promise<void> {
+export async function ensureClientEventTable(): Promise<void> {
   if (tableReady) return;
   await prisma.$executeRawUnsafe(`
     CREATE TABLE IF NOT EXISTS client_event (
@@ -44,7 +44,7 @@ export interface ClientEventInput {
 }
 
 export async function insertClientEvent(e: ClientEventInput): Promise<void> {
-  await ensureTable();
+  await ensureClientEventTable();
   await prisma.$executeRawUnsafe(
     `INSERT INTO client_event (name, tool_id, path, anon_id, props)
      VALUES ($1, $2, $3, $4, $5::jsonb)`,
