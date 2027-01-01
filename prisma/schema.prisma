@@ -458,6 +458,9 @@ model DirectorySubmission {
   email       String   @default("")
   submittedAt DateTime @default(now()) @map("submitted_at") @db.Timestamptz()
   status      String   @default("pending")
+  note        String   @default("")
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz()
+  repliedAt   DateTime? @map("replied_at") @db.Timestamptz()
 
   @@map("directory_submission")
 }

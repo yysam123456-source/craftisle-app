@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "../../../../../lib/api-compat";
 import { prisma } from "../../../../../lib/db";
+import { findDecision, sendDecisionReply } from "../../../../../lib/submission-decisions";
+import { setSubmissionStatus } from "../../../../../lib/directory-submission";
 
 /**
  * GET /api/directory/submission/:id —— 投稿回执状态查询（2027-01-01）
@@ -29,19 +31,38 @@ export async function GET(
         name: string;
         url: string;
         status: string;
+        note: string | null;
+        email: string | null;
+        replied_at: Date | null;
         submitted_at: Date;
       }>
     >(
-      `SELECT id, name, url, status, submitted_at
+      `SELECT id, name, url, status, note, email, replied_at, submitted_at
          FROM directory_submission
         WHERE id = $1
         LIMIT 1`,
       id,
     );
 
-    const row = rows?.[0];
+    let row = rows?.[0];
     if (!row) {
       return NextResponse.json({ found: false, error: "Not found." }, { status: 404 });
+    }
+
+    // 待审状态下套用「仓库即后台」的编辑决策（data/submission-decisions.json）
+    const OPEN = ["pending", "received", "triaged"];
+    if (OPEN.includes((row.status || "pending").toLowerCase())) {
+      const decision = findDecision(row.url);
+      if (decision) {
+        await setSubmissionStatus(row.id, decision.status, decision.note).catch(() => {});
+        if (!row.replied_at && row.email) {
+          await prisma
+            .$executeRawUnsafe(`UPDATE directory_submission SET replied_at = now() WHERE id = $1 AND replied_at IS NULL`, row.id)
+            .catch(() => {});
+          await sendDecisionReply(row.email, decision.status, row.name, row.url, decision.note).catch(() => {});
+        }
+        row = { ...row, status: decision.status, note: decision.note };
+      }
     }
 
     return NextResponse.json({
@@ -50,6 +71,7 @@ export async function GET(
       name: row.name,
       url: row.url,
       status: row.status || "pending",
+      note: row.note || "",
       submittedAt: row.submitted_at instanceof Date ? row.submitted_at.toISOString() : row.submitted_at,
     });
   } catch (err) {

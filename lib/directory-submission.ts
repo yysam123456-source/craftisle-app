@@ -47,6 +47,11 @@ async function ensureTable(): Promise<void> {
       status        text NOT NULL DEFAULT 'pending'
     )
   `);
+  // 2027-01-01 投稿状态机：received → triaged → needs_info | accepted | rejected → published
+  // note 是「给投稿者看的一句话」（补件要什么 / 拒绝原因），只在状态页与回信里出现
+  await prisma.$executeRawUnsafe(`ALTER TABLE directory_submission ADD COLUMN IF NOT EXISTS note text NOT NULL DEFAULT ''`);
+  await prisma.$executeRawUnsafe(`ALTER TABLE directory_submission ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now()`);
+  await prisma.$executeRawUnsafe(`ALTER TABLE directory_submission ADD COLUMN IF NOT EXISTS replied_at timestamptz`);
   tableReady = true;
 }
 
@@ -77,4 +82,29 @@ export async function countDirectorySubmissions(): Promise<number> {
     `SELECT count(*)::bigint AS n FROM directory_submission WHERE status = 'pending'`,
   );
   return Number(rows?.[0]?.n ?? 0);
+}
+
+export const SUBMISSION_STATUSES = [
+  "pending",
+  "triaged",
+  "needs_info",
+  "accepted",
+  "rejected",
+  "published",
+] as const;
+export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
+
+/** 更新投稿状态 + 给投稿者看的说明（管理侧用）。 */
+export async function setSubmissionStatus(id: string, status: string, note = ""): Promise<boolean> {
+  await ensureTable();
+  if (!(SUBMISSION_STATUSES as readonly string[]).includes(status)) {
+    throw new Error(`invalid status: ${status}`);
+  }
+  const n = await prisma.$executeRawUnsafe(
+    `UPDATE directory_submission SET status = $2, note = $3, updated_at = now() WHERE id = $1`,
+    id,
+    status,
+    note.slice(0, 500),
+  );
+  return Number(n ?? 0) > 0;
 }

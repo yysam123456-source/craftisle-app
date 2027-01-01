@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://saveinto.com/",
+    "status": "rejected",
+    "note": "Its main use is saving videos from YouTube, Instagram, TikTok and Facebook, which is not something we list in a free-tools directory."
+  },
+  {
+    "url": "https://client-desk-free-test.laceyjam7.chatgpt.site/",
+    "status": "rejected",
+    "note": "It is a downloadable spreadsheet rather than a browser tool, and it is hosted on a temporary preview domain."
+  },
+  {
+    "url": "https://drawmini.com/",
+    "status": "accepted",
+    "note": "Free, no account, runs in the browser, and has a clear audience: pupils who learned Paint on Windows and now use a Mac, Chromebook or Linux."
+  },
+  {
+    "url": "https://speakersplit.app/",
+    "status": "needs_info",
+    "note": "Which part is free (minutes per day or file length) and does it require an account? Reply with the free-plan page."
+  },
+  {
+    "url": "https://winharbor.hikariserver.com/en",
+    "status": "accepted",
+    "note": "MIT-licensed, free, and a clear use case for Linux users."
+  },
+  {
+    "url": "https://text-match-cut.org/",
+    "status": "accepted",
+    "note": "Free and runs fully in the browser, with a clear niche use case (text match cut videos)."
+  },
+  {
+    "url": "https://makeanimage.com/ai-model-comparison",
+    "status": "accepted",
+    "note": "Free, no account, and a useful side-by-side reference for choosing an image model."
+  },
+  {
+    "url": "https://pypi.org/project/neomundi-evidence-verify/",
+    "status": "accepted",
+    "note": "Free, Apache-2.0, installable and verifiable."
+  },
+  {
+    "url": "https://inkverly.com/",
+    "status": "needs_info",
+    "note": "What can a visitor do for free without an account? Reply with the free-plan limits."
+  },
+  {
+    "url": "https://samandsain.com/sam-schedule",
+    "status": "needs_info",
+    "note": "Is this a hosted web app or software you download? Send the direct free link and say whether an account is required."
+  },
+  {
+    "url": "https://azquanax.com/lab/excel-to-ics/",
+    "status": "accepted",
+    "note": "Free converter with a clear problem: turning spreadsheet rosters and timetables into calendar events."
+  },
+  {
+    "url": "https://blmarketing.com.ar/en/tools/bulk-slug-generator/",
+    "status": "accepted",
+    "note": "Free developer tool with a clear job. The 'Internal server error' you saw on submit was fixed on 2026-12-27 and no longer happens."
+  },
+  {
+    "url": "https://preview-desk-studio.sizedislet65.chatgpt.site/worksheet-cover-maker",
+    "status": "needs_info",
+    "note": "Please confirm a permanent domain (the current host is a temporary preview site) and whether it is free without an account."
+  }
+]

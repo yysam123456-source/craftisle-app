@@ -10,6 +10,7 @@ interface Result {
   name?: string;
   url?: string;
   status?: string;
+  note?: string;
   submittedAt?: string;
 }
 
@@ -65,6 +66,7 @@ export default function SubmissionStatusClient() {
   const status = (result?.status || "pending").toLowerCase();
   const published = status === "published" || status === "approved";
   const rejected = status === "rejected";
+  const needsInfo = status === "needs_info";
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
@@ -128,14 +130,14 @@ export default function SubmissionStatusClient() {
               }`}
             >
               {published ? <CheckCircle2 className="h-3.5 w-3.5" /> : rejected ? <XCircle className="h-3.5 w-3.5" /> : <Clock className="h-3.5 w-3.5" />}
-              {published ? "Published" : rejected ? "Not accepted" : "In review"}
+              {published ? "Published" : rejected ? "Not accepted" : needsInfo ? "Needs more info" : "In review"}
             </span>
           </div>
 
           <ol className="mt-5 grid gap-2 text-sm sm:grid-cols-3">
             {[
               { label: "Received", done: true },
-              { label: "Editor review", done: published || rejected },
+              { label: "Editor review", done: published || rejected || needsInfo },
               { label: "Published", done: published },
             ].map((s, i) => (
               <li key={i} className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${s.done ? "border-emerald-200 bg-emerald-50/50 text-emerald-800" : "text-muted-foreground"}`}>
@@ -145,10 +147,23 @@ export default function SubmissionStatusClient() {
             ))}
           </ol>
 
+          {result.note && (
+            <div
+              className={`mt-4 rounded-lg border px-3 py-2 text-sm ${
+                rejected ? "border-rose-200 bg-rose-50 text-rose-800" : needsInfo ? "border-amber-200 bg-amber-50 text-amber-900" : "border-emerald-200 bg-emerald-50 text-emerald-900"
+              }`}
+            >
+              <span className="font-semibold">Editor note: </span>
+              {result.note}
+            </div>
+          )}
+
           <p className="mt-4 text-xs text-muted-foreground">
             {rejected
               ? "This resource wasn't accepted. Reply to our email or contact us if you'd like to resubmit with changes."
-              : "We review submissions within 2–3 business days. Keep your receipt id — it's the only thing you need to check back."}
+              : needsInfo
+                ? "Reply to our email with the missing details and we will pick the review back up."
+                : "We review submissions within 2–3 business days. Keep your receipt id — it's the only thing you need to check back."}
           </p>
         </div>
       )}
