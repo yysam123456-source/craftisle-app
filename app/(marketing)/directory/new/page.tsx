@@ -37,7 +37,7 @@ export default function NewListingsPage() {
 
       <ul className="mt-8 space-y-5">
         {listings.map((l) => (
-          <li key={l.id} className="rounded-xl border border-border/70 bg-card p-5">
+          <li key={l.id} id={l.id} className="scroll-mt-24 rounded-xl border border-border/70 bg-card p-5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span className="rounded-full bg-muted px-2 py-0.5">{l.category}</span>
               <span>Added {l.addedAt}</span>

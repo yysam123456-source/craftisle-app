@@ -1,6 +1,8 @@
 import decisions from "../data/submission-decisions.json";
 import { buildSubmissionReply, SubmissionDecision } from "./submission-replies";
 import { queueMail } from "./mail-outbox";
+import { badgeHtml, badgeMarkdown } from "./badge-embed";
+import listings from "../data/new-listings.json";
 
 /**
  * 投稿决策覆盖层（2027-01-01）
@@ -37,6 +39,21 @@ export function findDecision(url: string): DecisionRow | null {
 /** 生成回信并放进 outbox（失败不抛，状态更新不受影响）。 */
 export async function sendDecisionReply(email: string, decision: SubmissionDecision, name: string, url: string, note: string) {
   if (!email) return;
-  const { subject, body } = buildSubmissionReply(decision, { name, url, note });
+  const { subject, body: base } = buildSubmissionReply(decision, { name, url, note });
+  let body = base;
+  if (decision === "accepted") {
+    // 上线回信带徽章代码（v2 方案 P1-6）：命中新收录清单就给直达该条目的锚点，
+    // 否则退回徽章生成页，保证每封通过回信都「即拷即用」。
+    const entry = ((listings as { listings?: Array<{ id: string; url: string }> }).listings || []).find(
+      (l) => normalizeUrl(l.url) === normalizeUrl(url),
+    );
+    const link = entry ? `https://craftisle.com/directory/new#${entry.id}` : "https://craftisle.com/directory/badge";
+    body +=
+      `\n\n---\n\nYour "Featured on Craftisle" badge (copy-paste, works on any site):\n\n` +
+      `HTML:\n${badgeHtml(link)}\n\n` +
+      `Markdown:\n${badgeMarkdown(link)}\n\n` +
+      `Listing link it points to: ${link}\n` +
+      `Prefer to tweak it? https://craftisle.com/directory/badge`;
+  }
   await queueMail({ to: email, subject, body, kind: `submission-${decision}` });
 }
