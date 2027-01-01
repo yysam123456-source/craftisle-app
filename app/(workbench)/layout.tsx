@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { ToolActionBar } from "@/components/tools/ToolActionBar";
 import { ToolFeedbackBar } from "@/components/tools/ToolFeedbackBar";
 import { ToolUsageTracker } from "@/components/tools/ToolUsageTracker";
+import { ToolNewsletterStrip } from "@/components/tools/ToolNewsletterStrip";
 import { ToolsSidebar } from "@/components/tools/ToolsSidebar";
 import { NavBar } from "@/components/layout/navbar";
 import { NavMobile } from "@/components/layout/mobile-nav";
@@ -48,6 +49,7 @@ export default function WorkbenchLayout({
               独立页都能拿到（此前只在 ToolDetailLayout 里，独立工具页全都没有）。 */}
           {toolId && (
             <div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8">
+              <ToolNewsletterStrip key={`news-${toolId}`} toolId={toolId} />
               <ToolFeedbackBar key={toolId} toolId={toolId} />
             </div>
           )}

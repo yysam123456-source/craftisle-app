@@ -129,6 +129,7 @@ import { GET as media_downloader_parse_GET, OPTIONS as media_downloader_parse_OP
 import { DELETE as resources__id__favorite_DELETE, GET as resources__id__favorite_GET, POST as resources__id__favorite_POST } from "../../app/api/resources/[id]/favorite/route";
 import { DELETE as resources__id__ratings_DELETE, GET as resources__id__ratings_GET, POST as resources__id__ratings_POST } from "../../app/api/resources/[id]/ratings/route";
 import { POST as subscribe_POST } from "../../app/api/subscribe/route";
+import { POST as unsubscribe_POST } from "../../app/api/unsubscribe/route";
 import { POST as translate_POST } from "../../app/api/translate/route";
 import { DELETE as user_DELETE } from "../../app/api/user/route";
 import { GET as users_me_GET, PATCH as users_me_PATCH } from "../../app/api/users/me/route";
@@ -167,6 +168,7 @@ app.delete("/resources/:id/ratings", (c) => resources__id__ratings_DELETE(c.req.
 app.get("/resources/:id/ratings", (c) => resources__id__ratings_GET(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.post("/resources/:id/ratings", (c) => resources__id__ratings_POST(c.req.raw, { params: { id: c.req.param("id")! } }));
 app.post("/subscribe", (c) => subscribe_POST(c.req.raw));
+app.post("/unsubscribe", (c) => unsubscribe_POST(c.req.raw));
 app.post("/translate", (c) => translate_POST(c.req.raw));
 app.delete("/user", (c) => user_DELETE(c.req.raw));
 app.get("/users/me", (c) => users_me_GET(c.req.raw));

@@ -44,3 +44,21 @@ export async function subscribeEmail(email: string, source = "", locale = "en"):
   // 幂等：已存在的邮箱不报错，只在退订时恢复
   return { ok: true, duplicate: Number(affected ?? 0) === 0 };
 }
+
+/** 退订：只置 unsubscribed=true，不删行（保留订阅来源统计）；邮箱不存在也返回成功。 */
+export async function unsubscribeEmail(email: string): Promise<void> {
+  await ensureTable();
+  await prisma.$executeRawUnsafe(
+    `UPDATE newsletter_subscriber SET unsubscribed = true WHERE email = $1`,
+    email.trim().toLowerCase(),
+  );
+}
+
+/** 统计：确认 / 未退订的订阅数（工作台口径用）。 */
+export async function countActiveSubscribers(): Promise<number> {
+  await ensureTable();
+  const rows = await prisma.$queryRawUnsafe<Array<{ n: bigint }>>(
+    `SELECT count(*)::bigint AS n FROM newsletter_subscriber WHERE unsubscribed = false`,
+  );
+  return Number(rows?.[0]?.n ?? 0);
+}
