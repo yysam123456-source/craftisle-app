@@ -220,7 +220,7 @@ jobs:
           #    生成 eca71c1 却没推上去）。autoStash 让 rebase 自动暂存再恢复。
           for i in 1 2 3; do
             git -c rebase.autoStash=true pull --rebase origin main \
-              && git push origin HEAD:main HEAD:feat/cf-pages-static && break
+              && git push origin HEAD:main && break
             echo "push 冲突，重试 $i"
             sleep 5
           done

@@ -10,12 +10,10 @@ permissions:
   contents: write
 
 # 🔴 2026-12-27 / 2027-01-02：数据必须同时落在「主干 main」和「实际被部署的分支」上。
-#    Cloudflare Pages 的生产分支是 feat/cf-pages-static（仓库当前权限改不了 Pages 设置），
-#    所以每次自动提交都双推：HEAD:main + HEAD:feat/cf-pages-static。
+#    2027-01-02 起 Cloudflare Pages 生产分支已切回 main，只推 main（旧部署分支已删除）。
 #    只推一边会让两条分支再次分叉（12-24/12-25 的教训）。
 env:
   DATA_BRANCH: main
-  DEPLOY_BRANCH: feat/cf-pages-static
 
 # 并发锁：本 workflow 的多个 job 会往 public/data/ 写同一批大文件，
 # 两次运行重叠时曾把 fmhy-resources.json 写成「完整文档 + 残尾垃圾」，
@@ -526,8 +524,8 @@ jobs:
             # 重试机制：最多尝试 3 次（处理极端竞态）
             for i in 1 2 3; do
               echo "Push attempt $i..."
-              if git push origin "HEAD:${DATA_BRANCH}" "HEAD:${DEPLOY_BRANCH}"; then
-                echo "✅ Push succeeded on attempt $i → ${DATA_BRANCH} + ${DEPLOY_BRANCH}"
+              if git push origin "HEAD:${DATA_BRANCH}"; then
+                echo "✅ Push succeeded on attempt $i → ${DATA_BRANCH}"
                 break
               fi
               echo "⚠️ Push failed, pulling latest and rebasing..."
@@ -540,7 +538,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DATA_BRANCH: ${{ env.DATA_BRANCH }}
-          DEPLOY_BRANCH: ${{ env.DEPLOY_BRANCH }}
 
   # ── Job 9: 失败告警（2026-12-17 新增）──────────────────────────────
   # 覆盖：任一上游 job 失败（含 sync-free-ai-apis 的骤降硬闸）。
