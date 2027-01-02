@@ -10,15 +10,17 @@
  * 但 next-auth v5 的底层就是 @auth/core —— 一个框架无关、只吃标准 Request、
  * 只吐标准 Response 的实现（Workers 原生就是这两个类型）。
  * 所以这里直接用 @auth/core 的 Auth()，配置逐项对应 auth.ts：
- *   同样的 Google + Credentials provider、同样的 JWT 策略、同样的 cookie 名与域、
+ *   同样的 Google provider、同样的 JWT 策略、同样的 cookie 名与域、
  *   同样的 callbacks 语义。会话 cookie 与现有的 next-auth.session-token 互通，
  *   已有 31 个用户不需要重新登录。
+ *
+ * 2027-01-02（B1 账号安全）：删掉无密码的 Credentials provider（只认邮箱不校验密码，
+ * 任何邮箱都能拿会话）。现在只剩 Google OAuth。
  *
  * 需要注意：PrismaAdapter 用的是 Neon HTTP driver 的 PrismaClient（见 prisma-edge.ts），
  * 只是调用 CRUD 方法，不涉及 TCP。
  */
 import { Auth, type AuthConfig } from "@auth/core";
-import Credentials from "@auth/core/providers/credentials";
 import Google from "@auth/core/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 
@@ -72,31 +74,7 @@ export function buildAuthConfig(env: EdgeEnv): AuthConfig {
         clientId: env.GOOGLE_CLIENT_ID ?? "",
         clientSecret: env.GOOGLE_CLIENT_SECRET ?? "",
         allowDangerousEmailAccountLinking: true,
-      }),
-      Credentials({
-        name: "credentials",
-        credentials: {
-          email: { label: "Email", type: "email" },
-          password: { label: "Password", type: "password" },
-        },
-        async authorize(credentials) {
-          const email = typeof credentials?.email === "string" ? credentials.email.trim() : "";
-          if (!email) return null;
-
-          // 与 auth.ts 一致：邮箱即身份，不存在就建一个（无密码注册）
-          try {
-            const user = await prisma.user.upsert({
-              where: { email },
-              create: { email, name: email.split("@")[0] },
-              update: {},
-              select: { id: true, email: true, name: true, image: true },
-            });
-            return { id: user.id, email: user.email, name: user.name, image: user.image };
-          } catch {
-            return null;
-          }
-        },
-      }),
+      })
     ],
     callbacks: {
       async signIn({ user, account }) {

@@ -63,7 +63,7 @@
 **目标**：关掉"任意邮箱免密登录"的口子，账号只走 Google OAuth；收藏同步/我的资料在可信会话上工作。
 
 **设计**：
-- `auth.ts`：providers 只保留 `Google`；删除 `Credentials` 分支（及与之配套的 `hasValidDb` 免密回退逻辑只保留给 adapter 判断）。
+- **两处登录实现都要改**：`auth.ts`（Next 运行时）与 `functions/lib/auth-edge.ts`（Cloudflare Workers 生产实际走的 `/api/auth/*` @auth/core 实现，两者各有一套 providers）——providers 都只保留 `Google`，删除 `Credentials` 分支。
 - `components/forms/user-auth-form.tsx`：只剩一个 Google 按钮；去掉邮箱表单、zod 校验、`password: "demo"`。
 - `/login`、`/register` 共用同一组件；`/register` 文案改"Sign up"，行为与登录一致（Google 首次授权即建号）。
 - `lib/session.ts` / `getSessionUserId` 不变（JWT 会话仍走 `.craftisle.com` cookie）。
@@ -85,7 +85,7 @@
 **验收标准**：
 - AC1 关闭免密后 `/api/auth/providers` 仅 `google`。
 - AC2 用旧 creds 流程 + 探针邮箱拿不到 session cookie（`grep session-token` 计数 0）。
-- AC3 线上 `/login` `/register` HTML 断言。
+- AC3 线上 `/login` `/register`：SSR HTML 含新标题（`Sign in` / `Create your account`）、不含 `type="email"` 输入框与旧文案；按钮文案 `Continue with Google` 出现在该页加载的 JS chunk 中（该组件在 Suspense 内、客户端渲染）。
 - AC4 线上 `/api/auth/signin/google` 302 的 Location 含 `accounts.google.com`。
 - AC5 `/api/favorites` 三个状态码/返回断言。
 - AC6 抽样 `/my`、`/favorites`、`/tools/json-formatter` 200。
