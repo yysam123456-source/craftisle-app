@@ -650,7 +650,7 @@
    "SQL formatter no signup",
    "Craftisle SQL tool"
   ],
-  "description": "Format SQL queries for readability with customizable indentation, keyword casing (upper/lower), and line break rules. Supports SELECT, INSERT, UPDATE, DELETE, JOIN, and complex subqueries. Essential for code reviews and debugging slow queries.",
+  "description": "Reformat SQL queries so they are easy to read and review. Paste a statement, choose keyword casing (UPPER, lower or as written), the indentation size and line-break style, and the formatted SQL appears ready to copy or save as a .sql file. SELECT, INSERT, UPDATE, DELETE, JOIN and nested subqueries are all laid out cleanly — useful before a code review or when debugging a slow query.",
   "howToUse": [
    {
     "heading": "Paste SQL query",
@@ -695,6 +695,14 @@
    {
     "q": "Is my query data private?",
     "a": "Yes. All formatting happens in your browser. Table names and data in the query are not uploaded."
+   },
+   {
+    "q": "How do I make SQL keywords uppercase?",
+    "a": "Set the keyword case option to UPPER. SELECT, FROM, WHERE, JOIN and the rest are printed in capitals while table and column names keep their original spelling — the most common style for shared queries."
+   },
+   {
+    "q": "Which indentation should I use before a code review?",
+    "a": "Pick the style your team's files already use — two spaces is a common default and keeps long queries narrow enough to read side by side in a diff. The formatter only changes layout, so the query behaves exactly the same."
    }
   ],
   "relatedTools": [
@@ -2537,7 +2545,7 @@
    "tournament bracket generator",
    "Craftisle generator"
   ],
-  "description": "Split a list of names or items into random groups of equal (or custom) size. Perfect for team assignments, tournament brackets, classroom activities, and randomly assigning reviewers. Fair, reproducible (with seed), and 100% browser-based.",
+  "description": "Split a list of names or items into random groups of equal — or custom — size. Paste the list, choose how many groups or how many items per group, and the tool shuffles with the Fisher-Yates algorithm fed by cryptographic randomness, then assigns everyone once. Set a seed to reproduce the same grouping later. Good for team assignments, tournament brackets, classroom activities and assigning reviewers.",
   "howToUse": [
    {
     "heading": "Enter your list",
@@ -2582,6 +2590,14 @@
    {
     "q": "What if the list doesn't divide evenly?",
     "a": "Some groups will have 1 more item than others. The tool distributes the remainder as evenly as possible."
+   },
+   {
+    "q": "How do I split 20 people into 4 teams?",
+    "a": "Paste the 20 names and choose 4 groups. The shuffle deals them into four teams of five; if the list does not divide evenly, the remainder is spread so some groups have one extra member."
+   },
+   {
+    "q": "Can someone be assigned to more than one group?",
+    "a": "No. Each name from the list is placed into exactly one group, so the groups together cover the whole list without repeats — which is what makes it usable for assigning reviewers or rotating teams."
    }
   ],
   "relatedTools": [
@@ -24068,7 +24084,7 @@
    "online number counter free tool",
    "free browser based counter tool"
   ],
-  "description": "A simple, accessible counter with increment, decrement, reset, and custom step size. Features keyboard shortcuts, session persistence, and a large display. Perfect for counting items, tracking reps at the gym, or any situation where you need a quick tally.",
+  "description": "A large, accessible tally counter with increment, decrement, reset and a custom step size. Tap the buttons or use the keyboard arrow keys, change the step to count by 5s or 10s, and reset to zero when you start again. The count is saved in local storage so a refresh does not lose it — handy for keeping score, counting repetitions or tallying people at an event.",
   "howToUse": [
    {
     "heading": "Click + or -",
@@ -24109,6 +24125,14 @@
    {
     "q": "Can I share the counter with someone?",
     "a": "Currently the counter is local to your browser. A 'share count' feature is planned."
+   },
+   {
+    "q": "Do the keyboard arrow keys work on the counter?",
+    "a": "Yes. The up and down arrows increment and decrement using the current step size, which is quicker than tapping when you are counting at speed."
+   },
+   {
+    "q": "Why does the count show zero when I open it on another device?",
+    "a": "The counter is stored in this browser's local storage, so it stays on the device and browser where you used it. It does not sync between devices."
    }
   ],
   "relatedTools": [
@@ -26907,7 +26931,7 @@
    "free browser based image color tool",
    "image saturation changer online free tool"
   ],
-  "description": "Adjust image brightness, contrast, saturation, hue, and sharpness with live preview. Supports auto-enhance (auto contrast + saturation) and preset filters (vintage, sepia, black & white, vivid). Essential for photo touch-ups before posting online.",
+  "description": "Tune an image's brightness, contrast, saturation, hue and sharpness with live preview before you download. Use the sliders for fine control, hit auto-enhance for automatic contrast and saturation, or apply a one-click preset such as Vintage, Sepia, Black & White, Vivid, Cool or Warm. Adjustments use classic image processing rather than AI, and the uploaded image is processed and then deleted.",
   "howToUse": [
    {
     "heading": "Upload an image",
@@ -26952,6 +26976,14 @@
    {
     "q": "Is my image data private?",
     "a": "Images are processed server-side and deleted after processing. Not permanently stored."
+   },
+   {
+    "q": "How do I brighten a dark photo?",
+    "a": "Raise the brightness slider and add a little contrast so the lifted shadows do not look flat, or press auto-enhance to let it adjust contrast and saturation for you. The preview updates before you apply anything."
+   },
+   {
+    "q": "What does the sharpness slider do?",
+    "a": "It applies a sharpening filter that increases local edge contrast, making details look crisper. A small amount helps photos that were resized; too much exaggerates noise and halos around edges."
    }
   ],
   "relatedTools": [
@@ -28782,7 +28814,7 @@
    "date duration calculator",
    "time span calculator"
   ],
-  "description": "Calculate the duration between two dates. Supports multiple output units: auto (years, months, days), days, hours, minutes, or seconds. Useful for project planning, age calculation, and deadline tracking.",
+  "description": "Work out how much time lies between two dates. Enter a start and end date in YYYY-MM-DD format and choose the output: Auto gives a readable breakdown of years, months and days, or pick days, hours, minutes or seconds directly. Counts are whole days between the dates and always positive — if the end is earlier than the start, the two are swapped.",
   "howToUse": [
    {
     "heading": "Enter start date",
@@ -28827,6 +28859,14 @@
    {
     "q": "What is 'Auto' mode?",
     "a": "Auto mode breaks down the duration into years, months, and days for human-readable output."
+   },
+   {
+    "q": "How do I count the days until a deadline?",
+    "a": "Enter today's date as the start and the deadline as the end, then choose days. The result is the number of full days between the two dates; the end date itself is not counted as a full day."
+   },
+   {
+    "q": "How do I find my age in days?",
+    "a": "Put your birth date as the start and today's date as the end and pick days. Switch to Auto if you would rather see the result as years, months and days."
    }
   ],
   "relatedTools": [
@@ -29051,7 +29091,7 @@
    "line sorter",
    "text line sorter"
   ],
-  "description": "Sort lines in text alphabetically (A→Z or Z→A), numerically, or by string length. Remove duplicates during sorting. Case-insensitive option available. Essential for organizing lists, cleaning data, and preparing text for analysis.",
+  "description": "Sort lines in a block of text alphabetically (A→Z or Z→A), numerically, or by line length, with an option to remove duplicates as it goes. Case-insensitive sorting uses Unicode case folding, so accented characters sort correctly too. Paste your list, choose the direction and type, and copy the sorted result — a quick way to tidy lists, clean data and prepare text for analysis.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -29096,6 +29136,14 @@
    {
     "q": "Can I sort by multiple criteria?",
     "a": "This tool sorts by one criterion at a time. For multi-criteria sorting, sort multiple times in reverse priority order."
+   },
+   {
+    "q": "How do I sort numbers so 2 comes before 10?",
+    "a": "Choose numeric sort. It parses each line as a number and orders by value instead of by character, so 2 sits before 10; lines that are not numbers fall back to alphabetical order."
+   },
+   {
+    "q": "How do I remove duplicates while sorting?",
+    "a": "Turn on Remove duplicates before sorting. Identical lines are dropped and the remaining unique lines are returned in the sorted order, so one pass gives you a clean, ordered list."
    }
   ],
   "relatedTools": [
@@ -29329,7 +29377,7 @@
    "proforma invoice generator free",
    "expense report template pdf"
   ],
-  "description": "Nine business document templates — invoice, receipt, quote, purchase order, credit note, pro forma invoice, expense report, packing slip and bill. Fill in parties, line items, tax and notes, then download a clean A4 PDF generated entirely in your browser. No account, no watermark, no upload.",
+  "description": "Fill in a business document and download a clean A4 PDF — nine templates cover invoice, receipt, quote, purchase order, credit note, pro forma invoice, expense report, packing slip and bill. Enter your company and client details, line items, tax rate and notes, then download; the PDF is assembled in your browser with pdf-lib, with no account, no watermark and no upload.",
   "howToUse": [
    {
     "heading": "Pick a document type",
@@ -29370,6 +29418,14 @@
    {
     "q": "Can I add a company logo?",
     "a": "Not in this version. Text-based parties, items and notes are supported."
+   },
+   {
+    "q": "Which template should I use for a deposit request or a refund?",
+    "a": "For a deposit or order confirmation before payment, use the pro forma invoice; a receipt confirms money already received, and a credit note records a refund or return against a previous invoice."
+   },
+   {
+    "q": "Can I add my company logo to the document?",
+    "a": "Not in this version — documents are text-based, covering parties, line items, tax and notes. Export the PDF as-is or add a letterhead afterwards in a PDF editor."
    }
   ],
   "relatedTools": [
@@ -29396,7 +29452,7 @@
    "svg icon generator online",
    "clip path generator css"
   ],
-  "description": "A design utility workbench: generate CSS gradients, box shadows, border radii and clip-paths; build analogous/complementary/triadic/tetradic palettes from a base hue with a WCAG contrast check; look up social and app icon size presets; wrap a screenshot in browser/phone/tablet mockup frames; and generate simple SVG icons for download. Everything is local.",
+  "description": "A small design workbench with five tabs: CSS generators for gradients, box shadows, border radii and clip-paths; colour palettes built from one base hue (analogous, complementary, triadic, tetradic) with a WCAG contrast check; social and app icon size presets; mockup frames that wrap a screenshot in a browser, phone or tablet; and a simple SVG icon maker. Copy the CSS or download the SVG — all local.",
   "howToUse": [
    {
     "heading": "Pick a tab",
@@ -29437,6 +29493,14 @@
    {
     "q": "Can the mockup embed a local image?",
     "a": "Use an image URL, or paste a data URL. The tool does not upload your file."
+   },
+   {
+    "q": "How do I generate a CSS gradient or box shadow?",
+    "a": "Open the CSS tab, pick the generator and adjust the colour stops, angles or offsets. The preview and the CSS code update as you change values; copy the code straight into your stylesheet."
+   },
+   {
+    "q": "What does the contrast check tell me?",
+    "a": "It computes the WCAG contrast ratio between the two colours you enter and tells you how they compare. It is a guide, not a certification — check every colour pair and text size your design actually uses."
    }
   ],
   "relatedTools": [
@@ -30054,7 +30118,7 @@
    "hours to days calculator",
    "time conversion"
   ],
-  "description": "Convert hours to days (1 day = 24 hours) with the decimal precision you choose, from whole days to six places. Paste a column of hour totals and get each one in days — useful for timesheets, project duration estimates and billing summaries.",
+  "description": "Convert hours into days at 24 hours per day, with the decimal precision you choose — from whole days to six decimal places. Type one value or paste a whole column (one per line) and every line is converted with the same accuracy. Useful for timesheets, project duration estimates and billing summaries.",
   "howToUse": [
    {
     "heading": "Enter hours",
@@ -30099,6 +30163,14 @@
    {
     "q": "How do I turn hours into working days?",
     "a": "This tool divides by 24 (calendar days). For 8-hour working days, divide by 8 instead."
+   },
+   {
+    "q": "How many days is 36 hours?",
+    "a": "At the chosen precision, 36 hours divided by 24 is 1.5 days. Set the accuracy to 2 decimal places to see 1.5, or to 0 to round to whole days."
+   },
+   {
+    "q": "Why does 40 hours show as 1.67 days instead of 5?",
+    "a": "This converter divides by 24, giving calendar days: 40 ÷ 24 = 1.666…, shown as 1.67. If you mean 8-hour working days, divide the hours by 8 instead — 40 hours is 5 working days."
    }
   ],
   "relatedTools": [
@@ -30119,7 +30191,7 @@
    "convert time to seconds",
    "time format converter"
   ],
-  "description": "Turn HH:MM:SS, MM:SS or plain seconds into a single total-seconds number. Paste several timestamps at once (one per line) and convert them together — handy for subtitle timings, video edit lists, audio cue sheets and spreadsheet formulas.",
+  "description": "Convert time written as HH:MM:SS, MM:SS or plain seconds into a single total-seconds number. Paste several timestamps at once (one per line) and each one is converted on its own line — useful for subtitle timings, video edit lists, audio cue sheets and spreadsheet formulas. Zero-padded fields are fine.",
   "howToUse": [
    {
     "heading": "Enter time",
@@ -30160,6 +30232,14 @@
    {
     "q": "How is a two-part value read?",
     "a": "Two-part input is read as minutes:seconds, so 01:30 becomes 90 seconds."
+   },
+   {
+    "q": "How do I convert 1:05:00 into seconds?",
+    "a": "A three-part value is read as hours:minutes:seconds, so 1:05:00 becomes 3900 seconds. A two-part value like 01:30 is read as minutes:seconds and gives 90 seconds."
+   },
+   {
+    "q": "What does a batch conversion return?",
+    "a": "One total per line, in the same order as your input — so a column of subtitle times pasted from a script turns into a matching column of second counts ready to paste into a spreadsheet."
    }
   ],
   "relatedTools": [
@@ -30387,7 +30467,7 @@
    "list statistics",
    "word frequency counter"
   ],
-  "description": "Count and rank items in a list. Supports multiple separators (newline, comma, space, semicolon). Sort by count (most popular first) or alphabetically. Display formats: count only, with percentage, or with total. Case-insensitive option available.",
+  "description": "Count how often each item appears in a list and rank the result. Paste a list separated by newlines, commas, spaces or semicolons, choose how to sort (by count, most popular first, or alphabetically) and how to display the numbers — count only, with percentage, or with the total. Case is ignored by default, so Alice and alice count as one item. Good for surveys, tags, polls and word frequencies.",
   "howToUse": [
    {
     "heading": "Paste your list",
@@ -30432,6 +30512,14 @@
    {
     "q": "Can I count words in a paragraph?",
     "a": "Yes. Use 'Space' as separator to count individual words."
+   },
+   {
+    "q": "How do I find the most frequent word in a paragraph?",
+    "a": "Set the separator to space and choose sort by count. Each word is tallied and the top of the ranked list is the one that appears most often, with its count next to it."
+   },
+   {
+    "q": "What does the percentage display show?",
+    "a": "It shows each item's share of all items counted. If Alice appears 5 times out of 10 items, the output reads Alice: 5 (50%); the total display instead shows the raw 5 out of 10."
    }
   ],
   "relatedTools": [
@@ -32399,7 +32487,7 @@
    "extract text by index",
    "string slice online"
   ],
-  "description": "Extract a substring from text by specifying start and end index. Index starts at 0. Leave end index empty to extract to the end. Useful for text processing, data extraction, and string manipulation.",
+  "description": "Pull part of a string out by position. Paste the text, enter a 0-based start index and an optional end index, and the substring appears — leaving the end empty takes everything from the start to the end of the text. Useful for slicing fixed-width data, pulling an account number out of a line or grabbing a prefix or suffix without counting characters by hand.",
   "howToUse": [
    {
     "heading": "Paste text",
@@ -32448,6 +32536,14 @@
    {
     "q": "Is the text uploaded anywhere?",
     "a": "No. Extraction happens in your browser tab; the text stays on your device."
+   },
+   {
+    "q": "How do I get the first 10 characters of a string?",
+    "a": "Enter 0 as the start index and 10 as the end index. Indexing starts at 0, and the end index marks where to stop, so you get characters at positions 0 through 9."
+   },
+   {
+    "q": "How do I remove the first few characters from every string?",
+    "a": "Enter the number of characters to drop as the start index and leave the end index empty — for example start 3 returns everything from the fourth character to the end of the text."
    }
   ],
   "relatedTools": [
