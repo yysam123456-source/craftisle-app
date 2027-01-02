@@ -67,6 +67,7 @@ jobs:
           import json
           r = json.load(open('run.json'))
           t = r['triage']; rc = r['recheck']
+          print('mail flushed:', r.get('mailFlushed'))
           print('triage:', {k: t[k] for k in ('scanned', 'accepted', 'rejected', 'needsInfo', 'manual', 'retryLater')})
           print('recheck:', {'checked': rc['checked'], 'healthy': rc['healthy'], 'warned': rc['warned'], 'remove': len(rc['removed'])})
           print('publish queue:', [p['name'] for p in r.get('publish', [])])
