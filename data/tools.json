@@ -875,7 +875,7 @@
    "base64 encoder for developers free",
    "base64 encode file online free tool"
   ],
-  "description": "The classic Base64 encoder and decoder. Encode files or text for safe transmission in JSON, XML, HTML, or email. Decode Base64 strings back to original data. Supports file upload and drag-and-drop.",
+  "description": "Encode text or a file to Base64 and decode Base64 back to text or a downloadable file. Type or drag a file in to get the encoded string for JSON, XML, HTML, email or a data URI, or paste a Base64 string to recover the original content. Encoding runs entirely in your browser, so files are never uploaded to a server.",
   "howToUse": [
    {
     "heading": "Encode text or file",
@@ -916,6 +916,14 @@
    {
     "q": "Is my data private?",
     "a": "Yes. All encoding happens in your browser. Files are never uploaded to any server."
+   },
+   {
+    "q": "Why does my Base64 string end with one or two = signs?",
+    "a": "The = characters are padding. Base64 works in groups of four characters, and padding is added when the input length is not an exact multiple of three bytes, so the encoded text stays a whole number of groups."
+   },
+   {
+    "q": "Can I decode a Base64 string back into a file?",
+    "a": "Yes. Paste the full Base64 string — the decoder works out whether it decodes to readable text or binary, and binary output can be downloaded as a file."
    }
   ],
   "guideSlug": "base64-encode",
@@ -947,7 +955,7 @@
    "Base32 string decoder online",
    "online Base32 encoder free tool"
   ],
-  "description": "Encode or decode any text or binary data to and from Base32 format. Base32 uses only uppercase letters A-Z and digits 2-7, making it safe for case-insensitive filesystems and human transcription.",
+  "description": "Encode text or binary data to Base32 and decode Base32 back. Base32 uses only the uppercase letters A–Z and the digits 2–7, so the result survives case-insensitive file systems, DNS labels and being read aloud or typed by hand. Paste your input, choose encode or decode, and copy or download the result — everything happens in the browser.",
   "howToUse": [
    {
     "heading": "Paste your data",
@@ -988,6 +996,14 @@
    {
     "q": "Is my data private?",
     "a": "Yes. All encoding and decoding happens in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Why does Base32 skip the digits 0, 1, 8 and 9?",
+    "a": "The standard alphabet is A–Z plus 2–7, which leaves out 0, 1, 8 and 9 so they cannot be confused with the letters O, I, B and g when a code is read or transcribed by hand."
+   },
+   {
+    "q": "Where is Base32 used in practice?",
+    "a": "Authenticator setup secrets (TOTP) are Base32 strings such as JBSWY3DPEHPK3PXP, and DNS and some backup formats use Base32 for the same case-insensitive, punctuation-free properties."
    }
   ],
   "relatedTools": [
@@ -2146,7 +2162,7 @@
    "online Mermaid editor free",
    "draw flowchart online free"
   ],
-  "description": "Create flowcharts, sequence diagrams, Gantt charts, and more using Mermaid syntax. Live preview updates as you type. Export to SVG or PNG. Perfect for documentation, architecture diagrams, and process flows. No account required.",
+  "description": "Write Mermaid diagram syntax and watch the chart render live as you type — flowcharts, sequence diagrams, class diagrams, Gantt charts, pie charts, git graphs and more. Syntax errors are highlighted so you can fix them on the spot, and the finished diagram downloads as SVG (vector, crisp at any size) or PNG for docs and slides. No account needed; everything renders in your browser.",
   "howToUse": [
    {
     "heading": "Write Mermaid syntax",
@@ -2187,6 +2203,14 @@
    {
     "q": "Can I collaborate with others?",
     "a": "Share the Mermaid code. Others can paste it into their own Mermaid editor to view and edit."
+   },
+   {
+    "q": "How do I put a Mermaid diagram in a GitHub README?",
+    "a": "Fence the diagram in a code block marked with the mermaid language tag: three backticks followed by mermaid, then your diagram code, then closing backticks. GitHub and GitLab render that block as a chart whenever the Markdown is displayed."
+   },
+   {
+    "q": "Why is my diagram not rendering?",
+    "a": "Most errors are a typo in the diagram type header, a missing arrow or an unclosed bracket. The preview highlights the error as you type — fix the flagged line and the chart re-renders immediately."
    }
   ],
   "relatedTools": [
@@ -3519,7 +3543,7 @@
    "sPoNgEbOb text generator",
    "fun text effects free"
   ],
-  "description": "Give your text a random mix of upper and lower case, one letter at a time — the classic 'sPoNgEbOb case' effect. Every run produces a fresh pattern, which also makes it handy for mocking up mixed-case headlines or test strings.",
+  "description": "Randomise the upper and lower case of every letter in your text, one character at a time, to get the classic sPoNgEbOb-style mix. Each run gives a fresh pattern; spaces, numbers and punctuation are untouched and your original input stays as typed. Useful for playful social posts and memes, and for making test strings easy to tell apart from real data.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3560,6 +3584,14 @@
    {
     "q": "Is my input overwritten?",
     "a": "No. The input box keeps your text; copy the randomized output from the result."
+   },
+   {
+    "q": "Why is the output different every time I click Randomize?",
+    "a": "Each letter is assigned a case independently at random on every run, so two clicks on the same text almost never produce the same pattern."
+   },
+   {
+    "q": "What is random case useful for besides memes?",
+    "a": "It makes placeholder or test strings that can never be confused with real copy during QA, and it lets you preview how a headline or label reads when letter case varies."
    }
   ],
   "relatedTools": [
@@ -4074,7 +4106,7 @@
    "text join tool free",
    "concatenate lines online"
   ],
-  "description": "Join multiple text lines into a single line with a custom separator. Optionally remove blank lines and trim trailing spaces from each line. The inverse of the Split Text tool.",
+  "description": "Join multiple lines of text into a single line with the separator you choose. Paste the lines, pick a separator — comma, space, newline or anything custom — and optionally remove blank lines and trim trailing spaces before joining. It is the inverse of Split Text: turn a column of values into one comma-separated string for a query, a config value or an email list.",
   "howToUse": [
    {
     "heading": "Enter text lines",
@@ -4115,6 +4147,14 @@
    {
     "q": "Is this the inverse of Split Text?",
     "a": "Yes. If you split by comma and then join by comma, you get back the original text (minus blank lines and trailing spaces if those options are enabled)."
+   },
+   {
+    "q": "How do I turn a column of values into a comma-separated list?",
+    "a": "Paste one value per line, enable Delete blank lines, set the separator to a comma plus space, and click Join. The output is a single line of values separated by commas, ready to paste into a SQL IN clause or an array literal."
+   },
+   {
+    "q": "Does joining keep the original line breaks?",
+    "a": "No — the separator you choose replaces every line break between the lines. Pick the newline separator if you want single line breaks kept while multiple consecutive breaks are collapsed."
    }
   ],
   "relatedTools": [
@@ -23811,7 +23851,7 @@
    "random TCP port generator",
    "port number generator online"
   ],
-  "description": "Generate random network port numbers for testing, development, and configuration. Supports standard IANA port ranges: Well-Known (1-1023), Registered (1024-49151), and Dynamic/Private (49152-65535). Optionally allow duplicates, sort results, and set custom range.",
+  "description": "Generate random port numbers for development, testing and configuration. Choose how many ports you need (1–1000), pick an IANA range — Well-Known (1–1023), Registered (1024–49151) or Dynamic/Private (49152–65535) — or set a custom minimum and maximum, then optionally allow duplicates or sort the results. Copy the ports from the result grid.",
   "howToUse": [
    {
     "heading": "Set count",
@@ -23852,6 +23892,14 @@
    {
     "q": "What port range should I use for my app?",
     "a": "For custom applications, use Registered ports (1024-49151) or Dynamic ports (49152-65535). Avoid Well-Known ports unless you're implementing a standard service."
+   },
+   {
+    "q": "How do I get five distinct ports in the private range?",
+    "a": "Set the count to 5, choose the Dynamic/Private range (49152–65535) and turn duplicates off. Each generated port is different, which is handy when several test services need their own port."
+   },
+   {
+    "q": "Can I rely on a generated port being free on my machine?",
+    "a": "No — the generator picks numbers at random and does not inspect your system. Check that the port is not already in use on the machine where you will run the service before wiring it into a config."
    }
   ],
   "relatedTools": [
@@ -28863,7 +28911,7 @@
    "leap year list",
    "gregorian calendar leap year"
   ],
-  "description": "Check if one or multiple years are leap years. A leap year has 366 days instead of 365, with February 29 as the extra day. Leap years are divisible by 4, except for years divisible by 100 but not by 400.",
+  "description": "Check whether one or many years are leap years. Type a year or paste a list (one per line) and the tool applies the calendar rule: a year is a leap year if it is divisible by 4, except century years, which only count when divisible by 400. Results come back for every year in the batch — useful for date logic, payroll, billing cycles and calendar bugs.",
   "howToUse": [
    {
     "heading": "Enter years",
@@ -28900,6 +28948,14 @@
    {
     "q": "When is the next leap year?",
     "a": "2024, 2028, 2032, etc. (every 4 years, with century year exceptions)."
+   },
+   {
+    "q": "Is 2027 a leap year?",
+    "a": "No — 2027 is not divisible by 4, so it has 365 days. The next leap year is 2028, which has 366 days with February 29 as the extra day."
+   },
+   {
+    "q": "How do I check a range of years at once?",
+    "a": "Paste the years one per line and click Check; each line is tested separately and the result lists which of them are leap years, so you can scan a whole century quickly."
    }
   ],
   "relatedTools": [
@@ -28921,7 +28977,7 @@
    "shuffle text lines",
    "randomize text order"
   ],
-  "description": "Randomize the order of lines in text using Fisher-Yates shuffle algorithm. Useful for randomizing lists, creating fair team assignments, or generating random orderings. Optionally preserve or remove empty lines.",
+  "description": "Randomise the order of lines in a block of text. Paste your list, choose whether blank lines are kept or dropped, click Shuffle and copy the result — each line stays intact and only the order changes. The shuffle uses the Fisher-Yates algorithm, which produces a uniform random permutation, so it is a fair way to order a draw, assign teams or randomise a playlist.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -28966,6 +29022,14 @@
    {
     "q": "Does it preserve line breaks?",
     "a": "Yes. Each line is treated as a unit and shuffled as a whole."
+   },
+   {
+    "q": "How do I pick a random order for team assignments?",
+    "a": "Paste one name per line, click Shuffle and read the result top to bottom. Every ordering of the list is equally likely, so alternating picks or chunking the shuffled list into teams gives a fair split."
+   },
+   {
+    "q": "Does the shuffle keep blank lines where they were?",
+    "a": "With Preserve empty lines on, blank lines stay in the sequence and move with everything else. With it off, they are removed before shuffling so the result is a clean list."
    }
   ],
   "relatedTools": [
@@ -29467,7 +29531,7 @@
    "image format converter browser free",
    "network subnet calculator no signup"
   ],
-  "description": "A small developer workbench: compute IPv4 subnet details (network, mask, first/last usable, broadcast, host count), preview HTML/CSS/JS inside a sandboxed iframe, generate mock JSON/CSV/SQL rows from selectable fields, and convert a single image between PNG/JPEG/WebP. Everything is local.",
+  "description": "A compact workbench with four small jobs in one place: work out IPv4 subnet details (network address, mask, first and last usable host, broadcast and host count) from an IP and prefix; preview HTML, CSS and JavaScript in a sandboxed frame; generate mock JSON, CSV or SQL rows from fields you pick; and convert one image between PNG, JPEG and WebP. Everything runs locally — no server, no account.",
   "howToUse": [
    {
     "heading": "Pick a tool",
@@ -29508,6 +29572,14 @@
    {
     "q": "Does the IP tool support IPv6?",
     "a": "No — IPv4 CIDR only."
+   },
+   {
+    "q": "How do I work out the subnet details of an IPv4 address?",
+    "a": "Open the IP tab and enter an address with its prefix, for example 192.168.1.10/24. The tool shows the network address, subnet mask, first and last usable host, the broadcast address and how many hosts the subnet holds."
+   },
+   {
+    "q": "What image conversion does the playground support?",
+    "a": "It converts a single image between PNG, JPEG and WebP using the browser canvas. Upload the image, pick the output format and download the converted file — the image never leaves the page."
    }
   ],
   "relatedTools": [
@@ -30797,7 +30869,7 @@
    "csv xml converter",
    "export csv to xml"
   ],
-  "description": "Convert CSV (Comma-Separated Values) data to XML format. Supports custom root element name and item element name. Useful for data interchange, API integration, and legacy system support.",
+  "description": "Convert CSV data into XML. Paste a table whose first row holds the column headers, choose the name for the root element and for each row's item element, and the tool emits XML where every item wraps child elements named after the headers. Copy the output or download it as an .xml file — useful for feeding spreadsheet data into legacy systems or APIs that expect XML.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -30842,6 +30914,14 @@
    {
     "q": "Where does my CSV go when converted?",
     "a": "Nowhere — the conversion is done in your browser and nothing is uploaded."
+   },
+   {
+    "q": "What do the root and item element names control?",
+    "a": "The root name is the single element that contains the whole document, and the item name is the repeating element created for each CSV row. Inside each item, one child element is created per column, named after that column's header."
+   },
+   {
+    "q": "Can I change which CSV column becomes which XML tag?",
+    "a": "The column headers in the first row become the child element names, so rename a header in your CSV before pasting if you need a different XML tag name."
    }
   ],
   "relatedTools": [
@@ -31074,7 +31154,7 @@
    "tsv to json online",
    "tab separated to json"
   ],
-  "description": "Convert TSV (Tab-Separated Values) data to JSON format. TSV is similar to CSV but uses tab as separator. Useful for data exported from spreadsheets as TSV.",
+  "description": "Convert tab-separated data into JSON. Paste TSV whose first row contains the column headers, then choose Objects (an array of objects keyed by header) or Arrays (an array of arrays). Copy the JSON or download it as a .json file — ideal for spreadsheet exports that contain commas in their values, since tabs never collide with the data.",
   "howToUse": [
    {
     "heading": "Paste TSV data",
@@ -31119,6 +31199,14 @@
    {
     "q": "Are my spreadsheet rows sent to a server?",
     "a": "No. The parsing runs in your browser, so the rows stay on your machine."
+   },
+   {
+    "q": "How do I get one JSON object per TSV row?",
+    "a": "Choose the Objects format. Each TSV row becomes an object whose keys are the header row and whose values are that row's cells, wrapped in an array."
+   },
+   {
+    "q": "Why choose TSV over CSV for conversion?",
+    "a": "TSV uses tabs as separators, so commas inside a value — an address, a list, a number with thousands separators — stay part of that value instead of splitting a column."
    }
   ],
   "relatedTools": [
@@ -31505,7 +31593,7 @@
    "csv insert column online",
    "modify csv structure"
   ],
-  "description": "Insert a new column into CSV data at a specified index. Header row gets column name, data rows get default value. Useful for adding new fields, data transformation, and CSV restructuring.",
+  "description": "Add a new column to CSV data at any position. Paste the CSV with its header row, choose the delimiter and a 1-based column index, then name the header cell and the default value that fills every data row. The new column is spliced in at that position, ready to copy or download as a .csv file — for adding an import flag, a source tag or a blank field before loading data elsewhere.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -31550,6 +31638,14 @@
    {
     "q": "Does adding a column upload my CSV?",
     "a": "No. The edit is applied in your browser and the data stays local."
+   },
+   {
+    "q": "How do I add a column at the very end of the file?",
+    "a": "Use a column index one higher than your current column count — in a five-column CSV, index 6 appends the new column after the last one. Any index from 1 upward places the column at that position and shifts the rest right."
+   },
+   {
+    "q": "Can I leave the default value empty?",
+    "a": "Yes. Leave the default value blank and every data row gets an empty cell, which is handy when the new column will be filled in later by a script or a spreadsheet formula."
    }
   ],
   "relatedTools": [
