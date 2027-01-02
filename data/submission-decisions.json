@@ -63,5 +63,20 @@
     "url": "https://preview-desk-studio.sizedislet65.chatgpt.site/worksheet-cover-maker",
     "status": "needs_info",
     "note": "Please confirm a permanent domain (the current host is a temporary preview site) and whether it is free without an account."
+  },
+  {
+    "url": "https://example.com/",
+    "status": "rejected",
+    "note": "Internal test submission — not a real tool, no action needed."
+  },
+  {
+    "url": "https://example.com/x",
+    "status": "rejected",
+    "note": "Internal test submission — not a real tool, no action needed."
+  },
+  {
+    "url": "https://example.com/asset-field-test-20270102",
+    "status": "rejected",
+    "note": "Internal test submission — not a real tool, no action needed."
   }
 ]
