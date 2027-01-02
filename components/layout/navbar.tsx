@@ -93,7 +93,7 @@ export function NavBar({ scroll = false }: NavBarProps) {
                       <div className="min-w-[200px] rounded-xl border border-border/60 bg-background/95 p-1.5 shadow-lg backdrop-blur">
                         <Link href="/directory" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Browse directory</Link>
                         <Link href="/directory/curated" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Curated tools</Link>
-                        <Link href="/directory/submit" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Submit a tool</Link>
+                        <Link href="/directory/submit" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Request a listing</Link>
                       </div>
                     </div>
                   </div>

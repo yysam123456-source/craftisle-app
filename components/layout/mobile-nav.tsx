@@ -57,6 +57,9 @@ export function NavMobile() {
 
   // 2027-01-02：这些页面此前在移动端没有任何入口（只藏在 lg 以上才显示的工具栏侧栏里）。
   const moreLinks = [
+    // 2027-01-02：Curated Tools（原 /directory/new）与投稿页在移动端此前无入口——补齐，与导航下拉保持同三项。
+    { title: "Curated tools", href: "/directory/curated" },
+    { title: "Request a listing", href: "/directory/submit" },
     { title: "Favorites", href: "/favorites" },
     { title: "Recently used", href: "/recent" },
     { title: "IndexGuard", href: "/indexguard-lite" },

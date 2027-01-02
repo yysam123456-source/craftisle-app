@@ -2,11 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  GlassCard
-} from "@/components/ui/glass-card";
-import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Send, CheckCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Send, CheckCircle, Check } from "lucide-react";
 
 const CATEGORIES = [
   "AI Tools",
@@ -20,15 +17,20 @@ const CATEGORIES = [
   "Other",
 ];
 
+const CHECKS = [
+  "The page loads today in a fresh browser — no login wall, paywall or “coming soon” screen.",
+  "It does something useful for free, or has a genuinely usable free tier (a free trial alone is not enough).",
+  "Not a thin AI wrapper or an auto-generated clone — a real tool with its own interface.",
+  "A direct link to the tool itself, not a homepage that buries it under menus.",
+];
+
 /**
- * 2026-12-29：本页 RUM INP p75 696ms（poor，87 个交互样本 / 410 次 PV），
- * 是全站 INP 最大的真实来源。根因不是「提交等网络」，而是打字时的重渲染：
- * 原实现 6 个字段全部受控，每个字符都 setForm({ ...form, x }) 浅拷贝整个对象，
- * 触发整页重渲染 —— 而表单外层是 GlassCard（backdrop-blur-xl，24px 背景模糊），
- * 移动端 4x CPU 下每次按键都要重新合成一遍毛玻璃，单次「处理+呈现」可达数百毫秒。
+ * Request a listing（2027-01-02 按 issue 12 规格重建）
  *
- * 改法：改成非受控表单（FormData 取值），打字期间零 setState、零重渲染，
- * backdrop-filter 只在首帧绘制一次。视觉与交互完全不变，required 校验仍在。
+ * 规格要点：Curated Tools 是人工核验的收录列表；投稿表单在旧字段之外只加一个可选的
+ * 「logo / 截图 URL」。页面写清收录硬标准、审核流程、去哪看结果，且不再承诺 dofollow。
+ * 性能约束沿用旧实现（2026-12-29 INP 696ms 事故）：非受控表单（FormData 取值），
+ * 打字期间零 setState、零重渲染，表单也不再套 backdrop-blur 玻璃卡。
  */
 export default function SubmitResourcePage() {
   const router = useRouter();
@@ -49,12 +51,13 @@ export default function SubmitResourcePage() {
       description: String(fd.get("description") ?? "").trim(),
       category: String(fd.get("category") ?? "").trim(),
       githubUrl: String(fd.get("githubUrl") ?? "").trim(),
+      assetUrl: String(fd.get("assetUrl") ?? "").trim(),
       email: String(fd.get("email") ?? "").trim(),
     };
 
     setError("");
     if (!payload.name || !payload.url) {
-      setError("Resource name and URL are required.");
+      setError("Tool name and URL are required.");
       return;
     }
     setLoading(true);
@@ -66,7 +69,7 @@ export default function SubmitResourcePage() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Submission failed");
+        throw new Error(data.error || "Request failed");
       }
       const data = await res.json().catch(() => ({}));
       setSentName(payload.name);
@@ -86,7 +89,7 @@ export default function SubmitResourcePage() {
       }
       setSubmitted(true);
     } catch (err: any) {
-      setError(err.message || "Submission failed. Please try again.");
+      setError(err.message || "Request failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -96,11 +99,11 @@ export default function SubmitResourcePage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-6" />
-        <h1 className="text-3xl font-bold mb-4">Submission Received!</h1>
-        <p className="text-gray-600 mb-4 max-w-md mx-auto">
-          Thank you for submitting <strong>{sentName}</strong>. Our automated checker
-          (IndexGuard) scans your page and emails you the result with a full score report —
-          usually within the hour. No action needed from you.
+        <h1 className="text-3xl font-bold mb-4">Request received</h1>
+        <p className="text-muted-foreground mb-4 max-w-lg mx-auto">
+          Thanks — <strong>{sentName}</strong> is queued for review. An automated IndexGuard scan runs
+          right away, then an editor installs the tool and decides whether it gets a Curated Tools card.
+          {sentId ? " We email the decision to the address you gave us." : ""}
         </p>
         {sentId && (
           <div className="mx-auto mb-8 max-w-md rounded-xl border bg-muted/30 px-4 py-3 text-left">
@@ -121,7 +124,7 @@ export default function SubmitResourcePage() {
               </button>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              Save this — it's all you need to check review status, no account required.
+              Save this — it is all you need to check review status, no account required.
             </p>
           </div>
         )}
@@ -129,22 +132,22 @@ export default function SubmitResourcePage() {
           {sentId && (
             <button
               onClick={() => router.push(`/directory/submit/status?id=${encodeURIComponent(sentId)}`)}
-              className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+              className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90"
             >
               Check status
             </button>
           )}
-          <button
-            onClick={() => router.push("/directory")}
-            className="px-6 py-2 border rounded-lg hover:bg-gray-50"
+          <Link
+            href="/directory/curated"
+            className="px-6 py-2 border rounded-lg hover:bg-muted/50"
           >
-            Back to Directory
-          </button>
+            Browse Curated Tools
+          </Link>
           <button
             onClick={() => setSubmitted(false)}
-            className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+            className="px-6 py-2 border rounded-lg hover:bg-muted/50"
           >
-            Submit Another
+            Request another
           </button>
         </div>
       </div>
@@ -152,132 +155,210 @@ export default function SubmitResourcePage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-12">
-      {/* 面包屑 */}
-      <button
-        onClick={() => router.back()}
-        className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 mb-6"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Back
-      </button>
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-muted-foreground">
+        <Link href="/directory" className="inline-flex items-center gap-1 hover:text-foreground">
+          <ArrowLeft className="h-4 w-4" /> Directory
+        </Link>
+        <span aria-hidden>/</span>
+        <Link href="/directory/curated" className="hover:text-foreground">Curated Tools</Link>
+        <span aria-hidden>/</span>
+        <span className="text-foreground">Request a listing</span>
+      </nav>
 
-      <h1 className="text-3xl font-bold mb-2">Submit a Resource</h1>
-      <p className="text-gray-600 mb-8">
-        Know a great free or open-source tool? Share it with the Craftisle community.
-      </p>
+      <div className="mt-4">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Request a listing</h1>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          Curated Tools is our hand-checked list of free and open-source tools. Tell us about a tool —
+          the form takes about a minute, no account needed. Listing is free; outbound links are{" "}
+          <code className="rounded bg-muted px-1 text-xs">nofollow</code>, so there is no link to buy.
+        </p>
+      </div>
 
-      <GlassCard className="p-8">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* 资源名称 */}
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="sub-name">
-              Resource Name <span className="text-red-500">*</span>
-            </label>
-            <input
-              id="sub-name"
-              name="name"
-              type="text"
-              required
-              placeholder="e.g. VS Code"
-              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50"
-            />
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        {/* 表单（非受控，避免打字触发重渲染） */}
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-border/70 bg-card p-6 shadow-sm sm:p-8">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label className="block text-sm font-medium mb-1" htmlFor="sub-name">
+                Tool name <span className="text-red-500">*</span>
+              </label>
+              <input
+                id="sub-name"
+                name="name"
+                type="text"
+                required
+                maxLength={80}
+                placeholder="e.g. DrawMini"
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-sm font-medium mb-1" htmlFor="sub-url">
+                Direct URL <span className="text-red-500">*</span>
+              </label>
+              <input
+                id="sub-url"
+                name="url"
+                type="url"
+                required
+                placeholder="https://… (the page where the tool actually works)"
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              />
+              <p className="mt-1 text-xs text-muted-foreground">We check this exact page, so link the tool itself rather than a landing page.</p>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-sm font-medium mb-1" htmlFor="sub-desc">
+                One-sentence description
+              </label>
+              <textarea
+                id="sub-desc"
+                name="description"
+                rows={3}
+                maxLength={400}
+                placeholder="What does it do, and who is it for? One or two plain sentences is ideal."
+                className="w-full resize-none rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-1" htmlFor="sub-cat">Main category</label>
+              <select
+                id="sub-cat"
+                name="category"
+                defaultValue=""
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              >
+                <option value="">Select a category…</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-1" htmlFor="sub-gh">
+                GitHub URL <span className="text-muted-foreground text-xs">(optional)</span>
+              </label>
+              <input
+                id="sub-gh"
+                name="githubUrl"
+                type="url"
+                placeholder="https://github.com/owner/repo"
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-sm font-medium mb-1" htmlFor="sub-asset">
+                Logo or screenshot URL <span className="text-muted-foreground text-xs">(optional)</span>
+              </label>
+              <input
+                id="sub-asset"
+                name="assetUrl"
+                type="url"
+                placeholder="https://…/screenshot.png"
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              />
+              <p className="mt-1 text-xs text-muted-foreground">
+                One image link is enough — a clean 16:10 screenshot or your logo. No image? We capture one ourselves when we review the tool.
+              </p>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-sm font-medium mb-1" htmlFor="sub-email">
+                Your email
+              </label>
+              <input
+                id="sub-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              />
+              <p className="mt-1 text-xs text-muted-foreground">
+                Used only to send you the review decision and the IndexGuard score report. Leave it blank and you can still check the receipt id here.
+              </p>
+            </div>
           </div>
 
-          {/* URL */}
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="sub-url">
-              Website URL <span className="text-red-500">*</span>
-            </label>
-            <input
-              id="sub-url"
-              name="url"
-              type="url"
-              required
-              placeholder="https://..."
-              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50"
-            />
-          </div>
-
-          {/* 描述 */}
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="sub-desc">Description</label>
-            <textarea
-              id="sub-desc"
-              name="description"
-              rows={3}
-              placeholder="What does this tool do? Why is it useful?"
-              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
-            />
-          </div>
-
-          {/* 分类 */}
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="sub-cat">Category</label>
-            <select
-              id="sub-cat"
-              name="category"
-              defaultValue=""
-              className="w-full border rounded-lg px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-primary/50"
-            >
-              <option value="">Select a category...</option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* GitHub URL */}
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="sub-gh">
-              GitHub URL <span className="text-gray-400 text-xs">(optional)</span>
-            </label>
-            <input
-              id="sub-gh"
-              name="githubUrl"
-              type="url"
-              placeholder="https://github.com/owner/repo"
-              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50"
-            />
-          </div>
-
-          {/* 邮箱 */}
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="sub-email">
-              Your Email <span className="text-gray-400 text-xs">(optional, for updates)</span>
-            </label>
-            <input
-              id="sub-email"
-              name="email"
-              type="email"
-              placeholder="you@example.com"
-              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50"
-            />
-          </div>
-
-          {/* 错误提示 */}
           {error && (
-            <div className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-lg px-4 py-2">
+            <div role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
               {error}
             </div>
           )}
 
-          {/* 提交按钮 */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90 disabled:opacity-50 flex items-center justify-center gap-2"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
-            {loading ? "Submitting..." : <>Submit Resource <Send className="w-4 h-4" /></>}
+            {loading ? "Sending request…" : (<>Request a listing <Send className="w-4 h-4" /></>)}
           </button>
+          <p className="mt-3 text-center text-xs text-muted-foreground">
+            Free to submit. We review every request before anything is published.
+          </p>
         </form>
-      </GlassCard>
 
-      {/* 说明 */}
-      <p className="text-xs text-gray-400 mt-6 text-center">
-        By submitting, you agree that the resource is free or open-source.
-        We review all submissions before publishing.
-      </p>
+        {/* 右侧说明：收录硬标准 + 审核流程 */}
+        <aside className="space-y-5">
+          <section className="rounded-2xl border border-border/70 bg-muted/30 p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">What we look for</h2>
+            <ul className="mt-3 space-y-2.5 text-sm">
+              {CHECKS.map((line) => (
+                <li key={line} className="flex gap-2">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Requests that miss these are declined with the exact reason — you can fix and resubmit.
+            </p>
+          </section>
+
+          <section className="rounded-2xl border border-border/70 bg-card p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">How review works</h2>
+            <ol className="mt-3 space-y-3 text-sm">
+              <li>
+                <span className="font-semibold">1. Automated IndexGuard scan.</span>{" "}
+                <span className="text-muted-foreground">Your page is checked across 7 layers (66 checks) — indexability, performance, structured data, AI-search readiness and more.</span>
+              </li>
+              <li>
+                <span className="font-semibold">2. Editor hand-check.</span>{" "}
+                <span className="text-muted-foreground">We open and use the tool, capture its screenshot and pricing, and write who it is for and who should skip it.</span>
+              </li>
+              <li>
+                <span className="font-semibold">3. Decision by email.</span>{" "}
+                <span className="text-muted-foreground">Accepted tools get a card on Curated Tools with your screenshot or logo, a nofollow link and the IndexGuard score. Declined requests get the fix checklist.</span>
+              </li>
+            </ol>
+            <p className="mt-3 text-xs text-muted-foreground">
+              See what an accepted card looks like on{" "}
+              <Link href="/directory/curated" className="font-medium text-sky-600 hover:underline">Curated Tools</Link>.
+            </p>
+          </section>
+
+          <section className="rounded-2xl border border-border/70 bg-card p-5 text-xs text-muted-foreground">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Already submitted?</h2>
+            <p className="mt-2">
+              Check the decision with your receipt id on the{" "}
+              <Link href="/directory/submit/status" className="font-medium text-sky-600 hover:underline">status page</Link>
+              {" "}— no account needed. Want the full diagnostic on your own page first?{" "}
+              <a
+                href="https://indexguard.craftisle.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-sky-600 hover:underline"
+              >
+                Run an IndexGuard scan
+              </a>.
+            </p>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { getToolMeta } from "@/lib/tools";
 /**
  * /directory/curated —— Curated Tools（2027-01-02 按 issue 12 规格重建）
  * 每条固定元素：图标(56px) · 界面截图(16:10) · 名称 · 一句话定位 · 主分类+标签(≤5) · 定价模式 ·
- * 是否需注册 / 是否浏览器可用 · 编辑点评 · 站内最接近替代 · 收录日期 · 官网链接(nofollow)。
+ * 是否需注册 / 是否浏览器可用 · 编辑点评 · 站内最接近替代 · IndexGuard 评分与徽章 · 收录日期 · 官网链接(nofollow)。
  */
 export const metadata: Metadata = {
   title: "Curated Tools — Hand-Checked Free Tools & Apps",
@@ -36,6 +36,10 @@ export default function CuratedToolsPage() {
       pricing: l.pricing,
       signupRequired: l.signupRequired,
       browserOnly: l.browserOnly,
+      igScore: l.igScore ?? null,
+      igGrade: l.igGrade,
+      igCheckedAt: l.igCheckedAt,
+      igBlocked: l.igBlocked,
       altTitle: alt?.title,
       altHref: l.altTool ? `/tools/${l.altTool}` : undefined,
     };
@@ -57,7 +61,7 @@ export default function CuratedToolsPage() {
           href="/directory/submit"
           className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
         >
-          Request a listing / submit a tool <ArrowUpRight className="h-4 w-4" />
+          Request a listing <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
 

@@ -51,7 +51,7 @@ function reportLine(report?: ReplyReport): string {
 }
 
 const IG_PROMO =
-  "\n\nWant to re-run the check yourself? IndexGuard scans any page across 7 layers and 56 checks and tells you exactly what to fix: https://indexguard.craftisle.com";
+  "\n\nWant to re-run the check yourself? IndexGuard scans any page across 7 layers and 66 checks and tells you exactly what to fix: https://indexguard.craftisle.com";
 
 export function buildSubmissionReply(decision: SubmissionDecision, input: ReplyInput): { subject: string; body: string } {
   const { name, url, note, report } = input;

@@ -235,7 +235,7 @@ export default async function ResourcesPage() {
             Curated tools · {newListingsCount}
           </Link>
           <Link href="/directory/submit" className="rounded-full border border-border px-4 py-1.5 font-medium hover:border-primary">
-            Submit a tool
+            Request a listing
           </Link>
           <Link href="/directory/self-hosted" className="rounded-full border border-border px-4 py-1.5 font-medium hover:border-primary">
             Self-hosted

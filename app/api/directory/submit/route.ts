@@ -17,7 +17,7 @@ import { ensureSubmissionMetaTable } from "../../../../lib/directory-submission"
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, url, description, category, githubUrl, email } = body;
+    const { name, url, description, category, githubUrl, email, assetUrl } = body;
 
     if (!name || !url) {
       return NextResponse.json(
@@ -30,6 +30,17 @@ export async function POST(req: NextRequest) {
       new URL(url);
     } catch {
       return NextResponse.json({ error: "Invalid URL." }, { status: 400 });
+    }
+
+    // 2027-01-02：可选的 logo / 截图 URL，非法地址直接拒绝（不阻断整单，但需是 http(s) URL）
+    let safeAssetUrl = "";
+    if (typeof assetUrl === "string" && assetUrl.trim()) {
+      try {
+        const u = new URL(assetUrl.trim());
+        if (u.protocol === "http:" || u.protocol === "https:") safeAssetUrl = u.href;
+      } catch {
+        return NextResponse.json({ error: "Invalid logo/screenshot URL." }, { status: 400 });
+      }
     }
 
     // 2027-01-02：同一 URL 还在审核队列里时，不重复建新单 —— 直接返回原回执号，
@@ -66,6 +77,7 @@ export async function POST(req: NextRequest) {
         category: category || "Other",
         githubUrl: (githubUrl || "").trim(),
         email: (email || "").trim(),
+        assetUrl: safeAssetUrl,
       });
     } catch (dbErr) {
       console.error("Submission DB write failed:", dbErr);

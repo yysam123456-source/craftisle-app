@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Search, Check, X } from "lucide-react";
+import { ArrowUpRight, Search, Check, X, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export interface CuratedItem {
@@ -19,6 +19,10 @@ export interface CuratedItem {
   pricing?: string;
   signupRequired?: boolean;
   browserOnly?: boolean;
+  igScore?: number | null;
+  igGrade?: string;
+  igCheckedAt?: string;
+  igBlocked?: boolean;
   altTitle?: string;
   altHref?: string;
 }
@@ -143,6 +147,19 @@ export function CuratedGrid({ listings }: { listings: CuratedItem[] }) {
                   </div>
 
                   <p className="mt-3 text-sm text-muted-foreground">{l.tagline}</p>
+
+                  {l.igScore != null ? (
+                    <a
+                      href={`https://indexguard.craftisle.com/?url=${encodeURIComponent(l.url)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`IndexGuard automated static scan on ${l.igCheckedAt || "2027-01-02"} — click to run the same check yourself`}
+                      className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400"
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      IndexGuard {l.igGrade || ""} · {l.igScore}/100
+                    </a>
+                  ) : null}
 
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
                     <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium">{l.category}</span>

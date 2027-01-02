@@ -2,9 +2,10 @@ import SubmitResourcePageClient from "./client";
 import { constructMetadata } from "@/lib/utils";
 
 export const metadata = constructMetadata({
-  title: "Submit Resource — Get Listed for Free",
-  description: "Submit your open-source project, free tool, or resource to Craftisle directory. Free listing, no signup required, dofollow backlink.",
-  keywords: ["submit resource", "free directory listing", "add open source project", "Craftisle submit"],
+  title: "Request a Listing — Curated Tools | Craftisle",
+  description:
+    "Request a listing on Curated Tools: our hand-checked list of free and open-source tools. Free to submit, no account needed; every request is scanned by IndexGuard and reviewed by an editor.",
+  keywords: ["request a listing", "curated tools", "free tool directory", "suggest a tool", "Craftisle curated"],
   canonical: "https://craftisle.com/directory/submit",
 });
 

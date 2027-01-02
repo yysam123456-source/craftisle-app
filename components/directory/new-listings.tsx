@@ -26,6 +26,11 @@ export interface NewListing {
   pricing?: string;
   signupRequired?: boolean;
   browserOnly?: boolean;
+  /** IndexGuard 单页扫描得分（2027-01-02 起随 Curated 卡片展示；站点拦截自动扫描的条目为空） */
+  igScore?: number | null;
+  igGrade?: string;
+  igCheckedAt?: string;
+  igBlocked?: boolean;
 }
 
 export function getNewListings(): NewListing[] {

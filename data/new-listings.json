@@ -20,7 +20,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 91.7,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "winharbor",
@@ -41,7 +45,11 @@
       "pricing": "Open source",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 93.5,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "text-match-cut",
@@ -62,7 +70,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 91.9,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "makeanimage-comparison",
@@ -83,7 +95,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 93,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "excel-to-ics",
@@ -104,7 +120,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 97.1,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "bulk-slug-generator",
@@ -125,7 +145,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 97.8,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "neomundi-evidence-verify",
@@ -146,7 +170,11 @@
       "pricing": "Open source",
       "signupRequired": false,
       "browserOnly": false,
-      "screenshotIsOg": false
+      "screenshotIsOg": false,
+      "igScore": 87.6,
+      "igGrade": "B",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "orkas",
@@ -167,7 +195,11 @@
       "pricing": "Open source",
       "signupRequired": false,
       "browserOnly": false,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 83.9,
+      "igGrade": "B",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "blipshot",
@@ -188,7 +220,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 97.1,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "caffeine-half-life-calculator-intake",
@@ -208,7 +244,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": true
+      "screenshotIsOg": true,
+      "igScore": 85.2,
+      "igGrade": "B",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "roastrecount-eight-bag-packing-chall",
@@ -229,7 +269,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": false
+      "screenshotIsOg": false,
+      "igScore": null,
+      "igGrade": "",
+      "igBlocked": true,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "listing",
@@ -249,7 +293,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": false
+      "screenshotIsOg": false,
+      "igScore": null,
+      "igGrade": "",
+      "igBlocked": true,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "weyoung-maker-tools",
@@ -270,7 +318,11 @@
       "pricing": "Free",
       "signupRequired": false,
       "browserOnly": true,
-      "screenshotIsOg": false
+      "screenshotIsOg": false,
+      "igScore": null,
+      "igGrade": "",
+      "igBlocked": true,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "gotochat-com",
@@ -287,7 +339,11 @@
       "tags": [],
       "pricing": "Free",
       "signupRequired": false,
-      "browserOnly": true
+      "browserOnly": true,
+      "igScore": 96.3,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "gotochat-ru",
@@ -304,7 +360,11 @@
       "tags": [],
       "pricing": "Free",
       "signupRequired": false,
-      "browserOnly": true
+      "browserOnly": true,
+      "igScore": 96.3,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     },
     {
       "id": "viberank-free-launch-planner",
@@ -321,7 +381,11 @@
       "tags": [],
       "pricing": "Free",
       "signupRequired": false,
-      "browserOnly": true
+      "browserOnly": true,
+      "igScore": 91.5,
+      "igGrade": "A",
+      "igBlocked": false,
+      "igCheckedAt": "2027-01-02"
     }
   ]
 }

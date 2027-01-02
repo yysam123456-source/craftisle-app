@@ -28,6 +28,8 @@ export interface DirectorySubmissionInput {
   category?: string;
   githubUrl?: string;
   email?: string;
+  /** 2027-01-02：投稿人自带的 logo / 截图 URL（Curated 规格：表单只加这一个可选字段） */
+  assetUrl?: string;
 }
 
 let tableReady = false;
@@ -50,6 +52,17 @@ export async function ensureDirectorySubmissionTable(): Promise<void> {
   tableReady = true;
 }
 
+/** 投稿附带素材表（2027-01-02）：不改既有表结构（运行时无 ALTER 权限），单独建表存投稿人给的 logo/截图 URL */
+export async function ensureSubmissionAssetTable(): Promise<void> {
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS submission_asset (
+      submission_id text PRIMARY KEY,
+      asset_url     text NOT NULL DEFAULT '',
+      updated_at    timestamptz NOT NULL DEFAULT now()
+    )
+  `);
+}
+
 export async function insertDirectorySubmission(
   input: DirectorySubmissionInput,
 ): Promise<string> {
@@ -67,6 +80,21 @@ export async function insertDirectorySubmission(
     input.githubUrl ?? "",
     input.email ?? "",
   );
+  const assetUrl = (input.assetUrl ?? "").trim();
+  if (assetUrl) {
+    try {
+      await ensureSubmissionAssetTable();
+      await prisma.$executeRawUnsafe(
+        `INSERT INTO submission_asset (submission_id, asset_url) VALUES ($1, $2)
+         ON CONFLICT (submission_id) DO UPDATE SET asset_url = EXCLUDED.asset_url, updated_at = now()`,
+        id,
+        assetUrl,
+      );
+    } catch (e) {
+      // 素材表写入失败不影响投稿主流程
+      console.warn("Submission asset write skipped:", e);
+    }
+  }
   return id;
 }
 

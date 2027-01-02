@@ -92,6 +92,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 实测 sitemap.xml 里这 3 条 URL 各出现 2 次。故删除。
     { url: `${baseUrl}/about/craftisle-vs-craft-island`, priority: 0.7, changeFreq: "monthly" as const },
     { url: `${baseUrl}/directory`, priority: 0.7, changeFreq: "weekly" as const },
+    // 2027-01-02: Curated Tools 落地页（原 /directory/new 301 到这里）与投稿页此前都不在 sitemap。
+    { url: `${baseUrl}/directory/curated`, priority: 0.75, changeFreq: "weekly" as const },
+    { url: `${baseUrl}/directory/submit`, priority: 0.6, changeFreq: "monthly" as const },
     // 2026-12-28: self-hosted 目录（1 个索引 + 21 个厚分类页）。
     // 只收「资源 ≥16 且有手写导语」的分类；更低门槛的子分类继续留在 /directory 总索引里，
     // 不提交进 sitemap —— 薄页进 sitemap 只会制造「已抓取-尚未编入索引」。
