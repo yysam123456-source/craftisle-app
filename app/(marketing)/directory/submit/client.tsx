@@ -98,8 +98,9 @@ export default function SubmitResourcePage() {
         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-6" />
         <h1 className="text-3xl font-bold mb-4">Submission Received!</h1>
         <p className="text-gray-600 mb-4 max-w-md mx-auto">
-          Thank you for submitting <strong>{sentName}</strong>. We'll review it and
-          get back to you within 2-3 business days.
+          Thank you for submitting <strong>{sentName}</strong>. Our automated checker
+          (IndexGuard) scans your page and emails you the result with a full score report —
+          usually within the hour. No action needed from you.
         </p>
         {sentId && (
           <div className="mx-auto mb-8 max-w-md rounded-xl border bg-muted/30 px-4 py-3 text-left">

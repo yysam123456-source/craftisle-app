@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "../../../../lib/api-compat";
-
-import { insertDirectorySubmission } from "../../../../lib/directory-submission";
+import { prisma } from "../../../../lib/db";
+import { insertDirectorySubmission, ensureDirectorySubmissionTable } from "../../../../lib/directory-submission";
+import { ensureSubmissionMetaTable } from "../../../../lib/directory-submission";
 
 /**
  * POST /api/directory/submit
@@ -29,6 +30,29 @@ export async function POST(req: NextRequest) {
       new URL(url);
     } catch {
       return NextResponse.json({ error: "Invalid URL." }, { status: 400 });
+    }
+
+    // 2027-01-02：同一 URL 还在审核队列里时，不重复建新单 —— 直接返回原回执号，
+    // 避免同一个人连点提交造成多条待审 + 多次扫描 + 多封回信。
+    try {
+      await ensureDirectorySubmissionTable();
+      await ensureSubmissionMetaTable();
+      const norm = String(url).trim();
+      const dup = await prisma.$queryRawUnsafe<Array<{ id: string }>>(
+        `SELECT s.id
+           FROM directory_submission s
+           LEFT JOIN submission_meta m ON m.submission_id = s.id
+          WHERE lower(rtrim(s.url, '/')) = lower(rtrim($1, '/'))
+            AND COALESCE(NULLIF(m.status, ''), NULLIF(s.status, ''), 'pending') IN ('pending', 'received', 'triaged')
+          ORDER BY s.submitted_at DESC
+          LIMIT 1`,
+        norm,
+      );
+      if (dup?.[0]?.id) {
+        return NextResponse.json({ success: true, id: dup[0].id, existing: true });
+      }
+    } catch (dedupeErr) {
+      console.warn("Submission dedupe check skipped:", dedupeErr);
     }
 
     // 2027-01-01：此前这里自己造了一个 id 返回，但 insertDirectorySubmission 内部

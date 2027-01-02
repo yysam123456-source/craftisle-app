@@ -86,6 +86,9 @@ export const SUBMISSION_STATUSES = [
   "accepted",
   "rejected",
   "published",
+  // 2027-01-02：上线后 30 天复验的两种后续状态
+  "recheck_warn",
+  "delisted",
 ] as const;
 export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
 

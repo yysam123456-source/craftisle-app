@@ -1,14 +1,17 @@
 import { prisma } from "./db";
+import { getMailConfig } from "./site-config";
 
 /**
- * 外发邮件（2027-01-01）：先落 `mail_outbox` 再尝试经 Resend 发。
+ * 外发邮件（2027-01-01 建；2027-01-02 接入 site_config 发信密钥）
  *
- * 背景：站点只有收信 Worker（CF Email Routing 入站），没有发信能力；项目里
- * 已有 Resend SDK 依赖（next-auth magic link 用），但 Pages 环境是否配了
- * RESEND_API_KEY 不确定。所以做成「事务性 outbox」：
- *   - 先 INSERT status='queued'（任何情况下都不丢）；
- *   - 有 RESEND_API_KEY 就立刻发，成功置 sent / 失败置 failed+error；
- *   - 没有 key 就留在 queued，工作台可以导出 .eml 手动发或补配 key 后重发。
+ * 站点只有收信 Worker（CF Email Routing 入站），发信走 Resend HTTP API。
+ * 密钥不再依赖 Pages 面板（改不了）：写在 DB `site_config.resend_api_key`
+ * （由 `/api/admin/config` 写入，见 lib/site-config.ts），环境绑定有就优先用绑定。
+ *
+ * 事务性 outbox：先落 `mail_outbox` 再尝试发，任何情况下都不丢：
+ *   - INSERT status='queued'；
+ *   - 有 key 立刻发：成功置 sent，失败置 failed+error；
+ *   - 没有 key 就留 queued，之后 `flushOutbox()`（管道每轮开头调）会把它补发出去。
  * 不存 IP，只存收件邮箱、主题、正文纯文本、类型。
  */
 let tableReady = false;
@@ -38,43 +41,82 @@ export interface MailInput {
   kind?: string;
 }
 
-const FROM = process.env.MAIL_FROM || "Craftisle <hello@craftisle.com>";
+const DEFAULT_FROM = "Craftisle <hello@craftisle.com>";
 
-export async function queueMail(mail: MailInput): Promise<{ id: number; status: string }> {
-  await ensureTable();
-  const rows = await prisma.$queryRawUnsafe<Array<{ id: bigint }>>(
-    `INSERT INTO mail_outbox (to_email, subject, body, kind)
-     VALUES ($1, $2, $3, $4) RETURNING id`,
-    mail.to.trim().toLowerCase(),
-    mail.subject.slice(0, 200),
-    mail.body.slice(0, 20000),
-    mail.kind ?? "transactional",
-  );
-  const id = Number(rows?.[0]?.id ?? 0);
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return { id, status: "queued" };
+async function deliver(id: number, to: string, subject: string, body: string): Promise<"sent" | "failed" | "queued"> {
+  const { key, from } = await getMailConfig();
+  if (!key) return "queued";
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [mail.to.trim().toLowerCase()], subject: mail.subject, text: mail.body }),
-      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({ from: from || DEFAULT_FROM, to: [to], subject, text: body }),
+      signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) {
       const t = await res.text().catch(() => "");
-      await prisma.$executeRawUnsafe(`UPDATE mail_outbox SET status='failed', error=$2 WHERE id=$1`, id, t.slice(0, 300));
-      return { id, status: "failed" };
+      await prisma.$executeRawUnsafe(
+        `UPDATE mail_outbox SET status='failed', error=$2 WHERE id=$1`,
+        id,
+        t.slice(0, 300),
+      );
+      return "failed";
     }
-    await prisma.$executeRawUnsafe(`UPDATE mail_outbox SET status='sent', sent_at=now() WHERE id=$1`, id);
-    return { id, status: "sent" };
+    await prisma.$executeRawUnsafe(`UPDATE mail_outbox SET status='sent', sent_at=now(), error='' WHERE id=$1`, id);
+    return "sent";
   } catch (err) {
     await prisma.$executeRawUnsafe(
       `UPDATE mail_outbox SET status='failed', error=$2 WHERE id=$1`,
       id,
       String((err as Error)?.message ?? err).slice(0, 300),
     ).catch(() => {});
-    return { id, status: "failed" };
+    return "failed";
   }
+}
+
+export async function queueMail(mail: MailInput): Promise<{ id: number; status: string }> {
+  await ensureTable();
+  const to = mail.to.trim().toLowerCase();
+  const subject = mail.subject.slice(0, 200);
+  const body = mail.body.slice(0, 20000);
+  const rows = await prisma.$queryRawUnsafe<Array<{ id: bigint }>>(
+    `INSERT INTO mail_outbox (to_email, subject, body, kind)
+     VALUES ($1, $2, $3, $4) RETURNING id`,
+    to,
+    subject,
+    body,
+    mail.kind ?? "transactional",
+  );
+  const id = Number(rows?.[0]?.id ?? 0);
+  const status = await deliver(id, to, subject, body);
+  return { id, status };
+}
+
+/**
+ * 补发积压的 queued 邮件（例如排进 outbox 时还没配发信密钥）。
+ * 只处理 status='queued'；failed 留着让人看 error，不自动疯狂重试。
+ */
+export async function flushOutbox(limit = 10): Promise<{ sent: number; failed: number; queued: number }> {
+  await ensureTable();
+  const rows = await prisma.$queryRawUnsafe<
+    Array<{ id: bigint; to_email: string; subject: string; body: string }>
+  >(
+    `SELECT id, to_email, subject, body FROM mail_outbox WHERE status = 'queued' ORDER BY id ASC LIMIT $1`,
+    limit,
+  );
+  let sent = 0;
+  let failed = 0;
+  let queued = 0;
+  for (const r of rows || []) {
+    const st = await deliver(Number(r.id), r.to_email, r.subject, r.body);
+    if (st === "sent") sent++;
+    else if (st === "failed") failed++;
+    else {
+      queued++;
+      break; // 没有 key 就别继续空转
+    }
+  }
+  return { sent, failed, queued };
 }
 
 export const UNSUB_FOOTER = "\n\n—\nCraftisle · Free online tools that work in your browser. No upload, no sign-up.\nYou got this email because you subscribed at https://craftisle.com.\nUnsubscribe in one click: https://craftisle.com/unsubscribe";

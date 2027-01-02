@@ -12,6 +12,9 @@ interface Result {
   status?: string;
   note?: string;
   submittedAt?: string;
+  score?: number | null;
+  grade?: string;
+  reportUrl?: string;
 }
 
 const LAST_ID_KEY = "craftisle-last-submission-id";
@@ -64,11 +67,13 @@ export default function SubmissionStatusClient() {
   }, []);
 
   const status = (result?.status || "pending").toLowerCase();
-  const published = status === "published" || status === "approved";
+  const published = status === "published";
   const accepted = status === "accepted";
-  const rejected = status === "rejected";
+  const recheckWarn = status === "recheck_warn";
+  const delisted = status === "delisted";
+  const rejected = status === "rejected" || delisted;
   const needsInfo = status === "needs_info";
-  const good = published || accepted;
+  const good = published || accepted || recheckWarn;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
@@ -132,14 +137,14 @@ export default function SubmissionStatusClient() {
               }`}
             >
               {good ? <CheckCircle2 className="h-3.5 w-3.5" /> : rejected ? <XCircle className="h-3.5 w-3.5" /> : <Clock className="h-3.5 w-3.5" />}
-              {published ? "Published" : accepted ? "Accepted" : rejected ? "Not accepted" : needsInfo ? "Needs more info" : "In review"}
+              {published ? "Published" : recheckWarn ? "Live — re-check warning" : delisted ? "Removed after re-check" : accepted ? "Accepted" : rejected ? "Not accepted" : needsInfo ? "Needs more info" : "In review"}
             </span>
           </div>
 
           <ol className="mt-5 grid gap-2 text-sm sm:grid-cols-3">
             {[
               { label: "Received", done: true },
-              { label: "Editor review", done: good || rejected || needsInfo },
+              { label: "Automated review", done: good || rejected || needsInfo },
               { label: "Published", done: published },
             ].map((s, i) => (
               <li key={i} className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${s.done ? "border-emerald-200 bg-emerald-50/50 text-emerald-800" : "text-muted-foreground"}`}>
@@ -148,6 +153,22 @@ export default function SubmissionStatusClient() {
               </li>
             ))}
           </ol>
+
+          {typeof result.score === "number" && (
+            <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
+              <span className="font-semibold">IndexGuard score: {result.score.toFixed(1)}/100{result.grade ? ` (grade ${result.grade})` : ""}</span>
+              {result.reportUrl && (
+                <a
+                  href={result.reportUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-sky-600 hover:underline"
+                >
+                  View the full report →
+                </a>
+              )}
+            </div>
+          )}
 
           {result.note && (
             <div
@@ -161,13 +182,17 @@ export default function SubmissionStatusClient() {
           )}
 
           <p className="mt-4 text-xs text-muted-foreground">
-            {rejected
-              ? "This resource wasn't accepted. Reply to our email or contact us if you'd like to resubmit with changes."
-              : needsInfo
-                ? "Reply to our email with the missing details and we will pick the review back up."
-                : accepted
-                  ? "Accepted. Listings go live in our weekly batch on Fridays — you will get the live link and a badge code by email."
-                  : "We review submissions within 2–3 business days. Keep your receipt id — it's the only thing you need to check back."}
+            {delisted
+              ? "This listing was removed after its scheduled re-check because the page failed a must-pass check. Fix it and resubmit the same URL."
+              : recheckWarn
+                ? "Your listing is still live but scored lower at the last scheduled re-check. Check the note and the report above."
+                : rejected
+                  ? "This resource wasn't accepted. Fix the items in the note above and resubmit the same URL — it will be reviewed again automatically."
+                  : needsInfo
+                    ? "Reply to our email with the missing details and we will pick the review back up."
+                    : accepted
+                      ? "Accepted. The listing goes live with the next automated build, usually within a few minutes — the live link and badge code are in our email."
+                      : "Submissions are checked automatically (usually within an hour). Keep your receipt id — it's the only thing you need to check back."}
           </p>
         </div>
       )}

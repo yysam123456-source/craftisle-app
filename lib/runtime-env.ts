@@ -18,6 +18,7 @@ export interface RuntimeEnv {
   STRIPE_WEBHOOK_SECRET?: string;
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string;
+  MAIL_FROM?: string;
   // Creem 支付通道（2027-01-02，见 lib/creem.ts）
   CREEM_API_KEY?: string;
   CREEM_WEBHOOK_SECRET?: string;

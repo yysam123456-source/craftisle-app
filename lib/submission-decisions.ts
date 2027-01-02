@@ -1,5 +1,5 @@
 import decisions from "../data/submission-decisions.json";
-import { buildSubmissionReply, SubmissionDecision } from "./submission-replies";
+import { buildSubmissionReply, SubmissionDecision, ReplyReport } from "./submission-replies";
 import { queueMail } from "./mail-outbox";
 import { badgeHtml, badgeMarkdown } from "./badge-embed";
 import listings from "../data/new-listings.json";
@@ -37,9 +37,16 @@ export function findDecision(url: string): DecisionRow | null {
 }
 
 /** 生成回信并放进 outbox（失败不抛，状态更新不受影响）。 */
-export async function sendDecisionReply(email: string, decision: SubmissionDecision, name: string, url: string, note: string) {
+export async function sendDecisionReply(
+  email: string,
+  decision: SubmissionDecision,
+  name: string,
+  url: string,
+  note: string,
+  report?: ReplyReport,
+) {
   if (!email) return;
-  const { subject, body: base } = buildSubmissionReply(decision, { name, url, note });
+  const { subject, body: base } = buildSubmissionReply(decision, { name, url, note, report });
   let body = base;
   if (decision === "accepted") {
     // 上线回信带徽章代码（v2 方案 P1-6）：命中新收录清单就给直达该条目的锚点，

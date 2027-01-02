@@ -7,6 +7,7 @@ import {
   claimReplySlot,
   ensureDirectorySubmissionTable,
 } from "../../../../../lib/directory-submission";
+import { getPipelineRow } from "../../../../../lib/directory-pipeline";
 
 /**
  * GET /api/directory/submission/:id —— 投稿回执状态查询（2027-01-01）
@@ -76,13 +77,29 @@ export async function GET(
       }
     }
 
+    // 2027-01-02：把自动审核的 IndexGuard 评分与公开报告链接一起给回执页
+    let pipe: Awaited<ReturnType<typeof getPipelineRow>> = null;
+    try {
+      pipe = await getPipelineRow(id);
+    } catch {
+      pipe = null;
+    }
+    const score = pipe && pipe.score != null ? Number(String(pipe.score)) : null;
+    let effStatus = meta?.status || row.status || "pending";
+    // 自动通过、等部署的短暂窗口里，回执页显示 accepted 比 pending 更准确
+    if (pipe && pipe.stage === "publish_pending" && (effStatus === "pending" || effStatus === "triaged")) {
+      effStatus = "accepted";
+    }
     return NextResponse.json({
       found: true,
       id: row.id,
       name: row.name,
       url: row.url,
-      status: meta?.status || row.status || "pending",
-      note: meta?.note || "",
+      status: effStatus,
+      note: meta?.note || (pipe && pipe.stage === "publish_pending" ? pipe.reason || "" : ""),
+      score: Number.isFinite(score as number) ? score : null,
+      grade: pipe?.grade || "",
+      reportUrl: pipe?.share_url || "",
       submittedAt: row.submitted_at instanceof Date ? row.submitted_at.toISOString() : row.submitted_at,
     });
   } catch (err) {

@@ -179,7 +179,18 @@ export function MyClient() {
             <ul className="space-y-2">
               {subs.slice(0, 8).map((s) => {
                 const status = statuses[s.id] || "pending";
-                const label = status === "published" || status === "approved" ? "Published" : status === "rejected" ? "Not accepted" : "In review";
+                const label =
+                  status === "published"
+                    ? "Published"
+                    : status === "accepted"
+                      ? "Accepted"
+                      : status === "recheck_warn"
+                        ? "Live — re-check warning"
+                        : status === "rejected" || status === "delisted"
+                          ? "Not accepted"
+                          : status === "needs_info"
+                            ? "Needs more info"
+                            : "In review";
                 return (
                   <li key={s.id} className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm">
                     <span className="min-w-0 truncate">
