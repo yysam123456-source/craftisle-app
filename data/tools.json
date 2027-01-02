@@ -574,7 +574,7 @@
    "clean up html code online free",
    "html formatter browser based"
   ],
-  "description": "Beautify or minify HTML code with adjustable indentation. Removes extra whitespace, normalizes tags, and makes your HTML readable or production-ready. Supports HTML5, JSX-style tags, and Angular/Vue templates.",
+  "description": "Beautify or minify HTML. Beautify re-indents nested tags with two spaces, four spaces or a tab so the structure is easy to read; Minify strips extra whitespace to make the page lighter for production. Embedded style and script content is preserved while the HTML around it is formatted. Paste code or drop a file in, then copy or download the result — everything runs in your browser.",
   "howToUse": [
    {
     "heading": "Paste HTML code",
@@ -619,6 +619,14 @@
    {
     "q": "Is my code stored?",
     "a": "No. All processing is in your browser. Nothing is sent to a server."
+   },
+   {
+    "q": "Which indentation should I choose?",
+    "a": "Two spaces is the common default for HTML and matches most front-end projects; pick four spaces or a tab if the files you are editing already use that, so the formatted output blends in."
+   },
+   {
+    "q": "Will minifying break my inline CSS or JavaScript?",
+    "a": "The formatter preserves the contents of style and script blocks and only strips extra whitespace around the HTML tags themselves, so inline code is not mangled."
    }
   ],
   "relatedTools": [
@@ -790,7 +798,7 @@
    "html escape for developers free",
    "escape html tags online free tool"
   ],
-  "description": "Escape or unescape HTML special characters (<, >, &, \", ') for safe rendering in browsers. Prevents XSS attacks by converting special characters to their HTML entity equivalents. Also handles URL encoding/decoding.",
+  "description": "Escape HTML special characters so text displays literally in a page, or unescape entities back into characters. The five characters that matter — <, >, &, double quote and single quote — are replaced with entities such as &lt; and &amp;, which stops snippets like <script> from being read as markup. Essential when you need to show code samples, user input or raw HTML inside a page.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -831,6 +839,14 @@
    {
     "q": "Is this the same as URL encoding?",
     "a": "No. HTML escaping produces &lt; style entities. URL encoding produces %3C style encodings. Use url-encode for URLs."
+   },
+   {
+    "q": "When do I need to escape HTML?",
+    "a": "Whenever untrusted text or a code sample is placed inside an HTML document: escaping turns it into entities so the browser displays the characters instead of interpreting them as tags. Unescape goes the other way, turning &lt; back into <."
+   },
+   {
+    "q": "Does escaping alone make my page safe from XSS?",
+    "a": "No — escaping is one layer, not a complete defence. Escape data when you render it into HTML, prefer templating systems that auto-escape, and validate input; the tool here is a helper for producing or inspecting escaped text."
    }
   ],
   "relatedTools": [
@@ -2640,7 +2656,7 @@
    "nanoid vs uuid online free",
    "custom alphabet id generator free"
   ],
-  "description": "Generate compact, URL-safe unique identifiers with a configurable length, count, and alphabet. Ideal for database keys, filenames, and API tokens.",
+  "description": "Generate compact, URL-safe Nano IDs with cryptographically strong randomness. Set the length (1–64 characters), how many to create at once (1–100), and optionally change the alphabet; the default uses letters, digits, hyphen and underscore, which need no escaping in a URL. Copy individual IDs or all of them — good for database keys, file names, invite codes and API tokens.",
   "howToUse": [
    {
     "heading": "Set length",
@@ -2685,6 +2701,14 @@
    {
     "q": "Does my input leave the browser?",
     "a": "No. All IDs are generated locally in your browser and never uploaded."
+   },
+   {
+    "q": "How long should a Nano ID be?",
+    "a": "The common default is 21 characters, which is far more than enough for most sets. Shorter IDs still work for low-volume uses, but for public keys or tokens prefer at least 12–16 random characters to keep guessing infeasible."
+   },
+   {
+    "q": "What alphabet does it use by default?",
+    "a": "Letters A–Z and a–z, digits 0–9, hyphen and underscore — 64 URL-safe characters that never need percent-encoding in a URL or a file name. You can replace the alphabet with your own set if your system has character rules."
    }
   ],
   "relatedTools": [
@@ -2931,7 +2955,7 @@
    "sentence case converter online free",
    "online case formatter free tool"
   ],
-  "description": "Instantly convert text between camelCase, snake_case, PascalCase, kebab-case, CONSTANT_CASE, and more. Essential for developers working across different naming conventions in JavaScript, Python, Rust, and SQL.",
+  "description": "Convert a word or phrase between the naming conventions developers use every day — camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and more. Paste your text, choose a target format and copy the result; all converted forms are shown so you can pick the right one for JavaScript, Python, CSS, Rust or a SQL column.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -2972,6 +2996,14 @@
    {
     "q": "Does it handle acronyms correctly?",
     "a": "The tool follows common conventions: URL becomes Url in PascalCase, but you can manually adjust if your style guide differs."
+   },
+   {
+    "q": "Which naming convention goes where in JavaScript?",
+    "a": "Variables and functions usually use camelCase (usedForVariables), classes and components use PascalCase (UsedForClassNames), and true constants use CONSTANT_CASE (MAX_RETRIES). CSS classes and HTML attributes commonly use kebab-case, and Python uses snake_case."
+   },
+   {
+    "q": "How do I turn a title with spaces into snake_case?",
+    "a": "Paste the phrase as written — for example User Profile Settings — and choose snake_case. The converter splits it on spaces and case boundaries and joins the words with underscores: user_profile_settings."
    }
   ],
   "relatedTools": [
@@ -4105,7 +4137,7 @@
    "string repetition online",
    "generate repeated text free"
   ],
-  "description": "Repeat text N times with a custom delimiter between copies. Useful for generating test data, repeated patterns, filler text, or any situation where you need multiple copies of the same string.",
+  "description": "Repeat a piece of text a chosen number of times, with a delimiter placed between copies. Enter the text, set the repeat count and choose the separator — a space, a comma, a newline or an empty string for no gap — and the repeated result appears ready to copy. Practical for test fixtures, separator lines, padding and sample data.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -4146,6 +4178,14 @@
    {
     "q": "Is there a limit on repeat count?",
     "a": "The tool processes in your browser, so very large repeat counts (e.g. 100,000+) may cause performance issues. For reasonable counts (under 10,000), it works fine."
+   },
+   {
+    "q": "How do I repeat a word five times separated by commas?",
+    "a": "Enter the word, set the repeat count to 5 and put a comma plus space in the delimiter field. The output is the word five times with \", \" between each pair of copies."
+   },
+   {
+    "q": "Can I repeat a multi-line block of text?",
+    "a": "Yes. Anything in the input box is treated as the text to repeat, including line breaks — each copy reproduces the whole block, with your delimiter inserted between copies."
    }
   ],
   "relatedTools": [
@@ -23903,7 +23943,7 @@
    "online coin flip browser",
    "Craftisle coin flip"
   ],
-  "description": "Flip a virtual coin with realistic animation and sound. Uses cryptographic randomness for true 50/50 probability. Perfect for decision making, games, disputes, and probability experiments. Tracks flip history and statistics.",
+  "description": "Flip a virtual coin with a realistic animation and sound. Heads or tails is decided with the browser's cryptographic random generator, so each toss is an independent 50/50. The tool keeps a history of flips with the heads and tails counts and their percentages for the current session — for settling disputes, games and probability experiments.",
   "howToUse": [
    {
     "heading": "Click Flip",
@@ -23944,6 +23984,14 @@
    {
     "q": "Is there a history of my flips?",
     "a": "Yes! The tool tracks your flip history and statistics (heads count, tails count, percentage) in the current session."
+   },
+   {
+    "q": "Can I use it to settle a real decision?",
+    "a": "Yes — with cryptographic randomness each flip is 50/50 and independent of previous flips. There is no bias toward the side that came up last, so one toss is as fair as it gets."
+   },
+   {
+    "q": "What do the statistics show?",
+    "a": "The tool counts how many Heads and Tails you have flipped in the current session and shows the percentage of each, so after a run of flips you can see how close the results came to the expected 50/50."
    }
   ],
   "relatedTools": [
@@ -24040,7 +24088,7 @@
    "how many days until calculator free",
    "countdown timer with sound online free"
   ],
-  "description": "Create custom countdown timers for events, deadlines, or Pomodoro sessions. Set hours, minutes, and seconds. Features a visual progress bar, optional alarm sound, and fullscreen mode.",
+  "description": "Set a countdown timer in hours, minutes and seconds and watch the progress bar count it down. Choose fullscreen for a big, distraction-free display, and when time is up an alarm sound plays and the tab flashes. Works offline once the page has loaded — good for Pomodoro sprints, deadlines, classroom activities and cooking timers.",
   "howToUse": [
    {
     "heading": "Set the duration",
@@ -24081,6 +24129,14 @@
    {
     "q": "Does it work offline?",
     "a": "Yes. Once the page loads, the countdown timer works entirely offline."
+   },
+   {
+    "q": "How do I run a Pomodoro sprint?",
+    "a": "Enter 25 minutes, leave hours and seconds at 0, and click Start. Go fullscreen if you want the remaining time visible across the room; the alarm sounds and the tab flashes when the 25 minutes are up."
+   },
+   {
+    "q": "What happens when the timer reaches zero?",
+    "a": "A built-in alarm sound plays through the Web Audio API and the browser tab flashes to get your attention — the alarm keeps working even if you have switched to another tab."
    }
   ],
   "relatedTools": [
@@ -28608,7 +28664,7 @@
    "time format converter",
    "seconds calculator"
   ],
-  "description": "Convert seconds to HH:MM:SS time format. Useful for converting durations, video lengths, and time intervals. Optionally pad with zeros (00:05:30 instead of 0:5:30). Supports batch conversion of multiple values.",
+  "description": "Turn a number of seconds into readable HH:MM:SS time. Type a single value or paste a whole column (one per line) and every line is converted; switch zero-padding on for fixed-width 00:05:30 or off for the shorter 0:5:30. Handy for video lengths, sports splits, race results and converting log durations into a format people can read.",
   "howToUse": [
    {
     "heading": "Enter seconds",
@@ -28649,6 +28705,14 @@
    {
     "q": "Why use zero-padding?",
     "a": "Zero-padding ensures consistent column width in tables and makes time values easier to read."
+   },
+   {
+    "q": "How do I convert a video length of 3661 seconds?",
+    "a": "With zero-padding on, 3661 seconds becomes 01:01:01 — one hour, one minute and one second. Turn padding off and the same value prints as 1:1:1."
+   },
+   {
+    "q": "Can I convert a whole column of durations at once?",
+    "a": "Yes. Paste one number per line and each line comes back converted to HH:MM:SS in the same order, which saves typing them one by one from a spreadsheet or log export."
    }
   ],
   "relatedTools": [
@@ -29849,7 +29913,7 @@
    "days to hours calculator",
    "time conversion"
   ],
-  "description": "Convert days to hours using 1 day = 24 hours. Type a single value or paste a whole column (one per line) — decimals work too, so 1.5 days becomes 36 hours. Useful for project plans, sprint estimates, rental or event durations.",
+  "description": "Convert days to hours at 24 hours per day. Enter a single value or paste a column of values (one per line) and every line is converted; decimals are fine, so 1.5 days becomes 36 hours. Useful for project plans, sprint estimates, rental periods and event durations.",
   "howToUse": [
    {
     "heading": "Enter days",
@@ -29890,6 +29954,14 @@
    {
     "q": "How do I convert hours back to days?",
     "a": "Use the Hours to Days Converter, which divides by 24 and lets you pick the decimal precision."
+   },
+   {
+    "q": "How many hours is 1.5 days?",
+    "a": "36 hours. The converter multiplies the number of days by 24, and it accepts decimal values, so half days and quarter days work the same way as whole numbers."
+   },
+   {
+    "q": "What if I mean 8-hour working days?",
+    "a": "This converter uses calendar days of 24 hours. For an 8-hour working day, multiply the day count by 8 instead — for example 3 working days is 24 working hours."
    }
   ],
   "relatedTools": [
@@ -31141,7 +31213,7 @@
    "json xml converter",
    "export json to xml"
   ],
-  "description": "Convert JSON data to XML format. Supports custom root element name and item element name. Useful for data interchange, API integration, and legacy system support.",
+  "description": "Convert JSON data into XML. Paste a JSON object or array, choose the name of the root element and the item element used for each entry in a top-level array, and the tool produces matching XML you can copy or download. Nested objects become nested elements and arrays become repeated elements — handy for feeding JSON data to a legacy system or an API that still expects XML.",
   "howToUse": [
    {
     "heading": "Paste JSON data",
@@ -31186,6 +31258,14 @@
    {
     "q": "Is my JSON uploaded during conversion?",
     "a": "No. The conversion runs in your browser and nothing is sent to a server."
+   },
+   {
+    "q": "What do the root and item element names control?",
+    "a": "The root name is the single element that wraps the whole document, and the item name is the tag given to each element when the JSON contains an array. With root \"data\" and item \"item\", an array of three objects produces a data element containing three item elements."
+   },
+   {
+    "q": "Can I convert XML back to JSON with this tool?",
+    "a": "No — this page only goes JSON to XML. For the reverse direction look for the XML to JSON converter in the converters list."
    }
   ],
   "relatedTools": [
@@ -32426,7 +32506,7 @@
    "text to uppercase",
    "uppercase converter"
   ],
-  "description": "Convert any text to UPPERCASE in one click — headings, acronyms, labels, coupon codes or strings you want to compare without worrying about case. Everything happens in your browser tab: paste, convert, copy, nothing is uploaded.",
+  "description": "Convert any text to UPPERCASE. Paste headings, acronyms, labels, coupon codes or identifiers and click once to get the fully uppercased text, then copy it. Unicode letters — including accented characters — are handled correctly, while digits, spaces, symbols and punctuation are left alone. Runs in your browser tab with nothing uploaded.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -32471,6 +32551,14 @@
    {
     "q": "Will emoji or accented letters break?",
     "a": "No. Unicode characters are handled correctly, including accented Latin letters and emoji."
+   },
+   {
+    "q": "How do I compare two codes without worrying about case?",
+    "a": "Uppercase both values first, then compare the results — HEADSET and headset both become HEADSET. That is especially useful for coupon codes, license keys and identifiers that people may type in either case."
+   },
+   {
+    "q": "Does uppercasing change accented letters?",
+    "a": "Yes, Unicode letters are uppercased where the language has an uppercase form — an accented letter such as é becomes É. Emoji, digits and punctuation stay untouched."
    }
   ],
   "relatedTools": [
@@ -32491,7 +32579,7 @@
    "mix case",
    "text case randomizer"
   ],
-  "description": "Flip the case of each character at random to get the familiar 'aLtErNaTiNg' look. Each click gives a fresh pattern. Handy for playful social posts, making test strings easy to tell apart from real data, or checking whether a layout copes with mixed case.",
+  "description": "Give text the familiar alternating look by randomising the case of every letter — each character has a 50% chance of being uppercase, so every click produces a fresh pattern. Spaces, digits and punctuation are left alone. Fun for sPoNgEbOb-style social posts and memes, and handy for making test strings easy to tell apart from real data.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -32536,6 +32624,14 @@
    {
     "q": "What is random case useful for?",
     "a": "Mostly fun: 'sPoNgEbOb' style posts and memes, plus quick visual noise for test data."
+   },
+   {
+    "q": "Does randomizing change my original text?",
+    "a": "No. Your input stays as you typed it and only the output is randomised. Click Randomize again whenever you want a new pattern — each click produces a different mix."
+   },
+   {
+    "q": "Why do some results look mostly uppercase?",
+    "a": "Each letter is decided independently at 50/50, so a short string can happen to come out with more capitals than lowercase. Randomising again reshuffles the cases."
    }
   ],
   "relatedTools": [
