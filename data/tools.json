@@ -3303,7 +3303,7 @@
    "view unicode characters online free",
    "online unicode text converter free tool"
   ],
-  "description": "Explore, search, and convert Unicode characters. Look up character names, code points, and categories. Convert between Unicode escape formats (\\uXXXX, &#xXXXX;, U+XXXX). Essential for internationalization (i18n) work and debugging mojibake (encoding corruption).",
+  "description": "Explore Unicode characters: type a character, search by name, or paste an escape sequence such as \\u00E9, &#x00E9; or U+00E9 to see its code point, UTF-8 and UTF-16 bytes, category and bidirectional type. Convert a character between the \\uXXXX, &#xXXXX; and U+XXXX forms or back to the raw character — useful for internationalisation work, checking how a string is encoded and debugging mojibake in text that came through the wrong encoding. Lookups run in your browser.",
   "howToUse": [
    {
     "heading": "Search or paste a character",
@@ -3344,6 +3344,14 @@
    {
     "q": "What is the maximum Unicode code point?",
     "a": "U+10FFFF (1,114,111 code points). The Basic Multilingual Plane (BMP) covers U+0000 to U+FFFF."
+   },
+   {
+    "q": "How do I convert a character to a \\uXXXX escape?",
+    "a": "Paste or type the character in the search box, open its details and choose the \\uXXXX output format. The same panel converts back the other way, so pasting \\u00E9 returns é."
+   },
+   {
+    "q": "Why does an emoji count as two characters in JavaScript?",
+    "a": "Characters above U+FFFF, including most emoji, are stored in UTF-16 as a surrogate pair — two 16-bit code units — so string length counts them as 2. In UTF-8 the same character takes 4 bytes."
    }
   ],
   "relatedTools": [
@@ -24663,7 +24671,7 @@
    "free browser based keyboard tool",
    "mechanical keyboard tester online free"
   ],
-  "description": "Test all keys on your keyboard in real-time. Detects key presses, shows key codes (key, code, keyCode), and identifies unresponsive or stuck keys. Supports modifier keys detection and displays which keys are being held simultaneously. Essential for troubleshooting keyboard hardware issues.",
+  "description": "Test every key on your keyboard in real time. Click the test area, then press keys — each one lights up on the virtual keyboard while the page shows its key (the character), code (the physical key position) and legacy keyCode, plus which modifier keys are held at the same time. Use it to find unresponsive or stuck keys on a laptop or mechanical keyboard, or to look up the exact code a key sends when wiring up game controls or shortcuts. Runs entirely in the browser.",
   "howToUse": [
    {
     "heading": "Focus the test area",
@@ -24704,6 +24712,14 @@
    {
     "q": "Is this tool useful for game development?",
     "a": "Yes. Use it to understand which physical keys map to which key codes when implementing WASD or arrow key controls."
+   },
+   {
+    "q": "How do I test whether a key is stuck or unresponsive?",
+    "a": "Press the suspect key and watch the virtual keyboard: a working key lights up and goes dark when released. A key that never lights is not sending events, while one that stays lit without being held may be stuck or repeating."
+   },
+   {
+    "q": "Does the tester work with non-US keyboard layouts?",
+    "a": "Yes, but read the two fields differently. The key value follows your layout (for example é or ß), while code reports the physical position using the US-labelled name such as KeyE or Semicolon — so compare code when you care about which physical key was pressed."
    }
   ],
   "relatedTools": [
@@ -24834,7 +24850,7 @@
    "free online image cutter tool",
    "crop picture online free tool"
   ],
-  "description": "Crop images to exact pixel coordinates with an interactive crop box. Supports aspect ratio lock (1:1, 4:3, 16:9, freeform) and preset sizes. Server-side processing with Sharp for high-quality output. Essential for profile pictures, social media posts, and print layouts.",
+  "description": "Crop an image to exact pixel coordinates with an interactive crop box. Drag the corners, or type the X, Y, width and height values directly, lock the aspect ratio to 1:1, 4:3, 16:9 or a freeform ratio, and apply preset sizes. Cropping is done with Sharp for high-quality output, and you can download the result as JPG, PNG or WebP — useful for profile pictures, social media posts and print layouts. Uploaded images are deleted after processing.",
   "howToUse": [
    {
     "heading": "Upload an image",
@@ -24879,6 +24895,14 @@
    {
     "q": "Is my image data private?",
     "a": "Images are processed server-side and deleted after processing. Not permanently stored."
+   },
+   {
+    "q": "How do I crop an image to an exact pixel size?",
+    "a": "Enter the X, Y, width and height values in the numeric fields instead of dragging. The crop box snaps to those coordinates, so the output is exactly the pixel size you typed."
+   },
+   {
+    "q": "Which output format should I choose?",
+    "a": "Pick PNG for screenshots, logos and anything with sharp edges or transparency, JPG for photographs where a smaller file matters, and WebP when you want a small file at good quality for the web."
    }
   ],
   "relatedTools": [
@@ -24988,7 +25012,7 @@
    "color to transparent",
    "create transparent"
   ],
-  "description": "Make a chosen color in an image transparent and download the result as a PNG. Upload the picture, sample the background color with the picker, then raise Similarity until the edges are clean — useful for product cut-outs, logo preparation and design assets. The image never leaves your browser.",
+  "description": "Make a chosen colour in an image transparent and download the result as a PNG. Upload the picture, sample the background colour with the colour picker, then raise Similarity until the edges are clean while keeping the subject intact — useful for product cut-outs, logo preparation and design assets. The image is processed in your browser and is never uploaded to a server.",
   "howToUse": [
    {
     "heading": "Upload Image",
@@ -25023,6 +25047,14 @@
    {
     "q": "Is it good for logos and product photos?",
     "a": "Yes — it works best when the background is a fairly flat color, which covers most logos, icons and simple product shots."
+   },
+   {
+    "q": "Which image formats can I upload?",
+    "a": "Any image the browser can open, including PNG, JPG and WebP. The output is always a PNG because only PNG keeps a transparent background reliably."
+   },
+   {
+    "q": "Can I make more than one colour transparent?",
+    "a": "Each pass removes one colour. Download the transparent PNG, then upload it again and pick the next colour to clear — the already-transparent areas stay transparent."
    }
   ],
   "relatedTools": [
@@ -29429,7 +29461,7 @@
    "http status code reference",
    "mask pii in text free"
   ],
-  "description": "An eight-tool text workbench: extract or mask emails, phones, URLs and more; test regular expressions with a pattern library; generate a Markdown table of contents and list links; format dates, add business days and show a world clock; convert CSV or JSON into SQL INSERT statements; check social character limits and split threads; look up HTTP status codes; and generate .gitignore files and Base32. Everything runs in your browser.",
+  "description": "An eight-tool text workbench: extract or mask emails, phone numbers, URLs and other personal data; test regular expressions against a pattern library; generate a Markdown table of contents and list links; format dates, add business days and show a world clock; convert CSV or JSON into SQL INSERT statements; check social character limits and split threads; look up HTTP status codes; and generate .gitignore files and Base32. Paste your text once at the top and switch tools — everything runs in your browser.",
   "howToUse": [
    {
     "heading": "Paste text",
@@ -29470,6 +29502,14 @@
    {
     "q": "How accurate is PII detection?",
     "a": "It uses pattern matching, so it can miss unusual formats and flag false positives. Always review the result before sharing."
+   },
+   {
+    "q": "How do I turn CSV or JSON into SQL INSERT statements?",
+    "a": "Paste the data into the text box at the top, switch to the SQL tab and the rows are turned into INSERT statements you can copy straight into a database client."
+   },
+   {
+    "q": "Where are the date and business-day tools?",
+    "a": "Open the Dates tab. It formats dates, adds business days to a date and shows a world clock, all working on the same input box at the top of the page."
    }
   ],
   "relatedTools": [
@@ -30105,7 +30145,7 @@
    "json diff tool free",
    "json validator formatter studio"
   ],
-  "description": "A complete JSON workbench: format and validate JSON, explore it as a collapsible tree, infer a JSON Schema, generate TypeScript interfaces, run JSONPath queries and compare two documents. Everything happens locally in your browser — nothing is uploaded.",
+  "description": "A complete JSON workbench in one page: format and validate JSON as you paste it, explore it as a collapsible tree, infer a JSON Schema, generate TypeScript interfaces, run JSONPath queries such as $.items[*].name and compare two documents side by side. Switch between the Format, Tree, Schema & TS, JSONPath and Diff tabs without losing your input. Everything runs locally in your browser, so sensitive payloads are never uploaded, and the app keeps working offline after the first visit.",
   "howToUse": [
    {
     "heading": "Paste JSON",
@@ -30158,6 +30198,14 @@
    {
     "q": "Does it work offline?",
     "a": "Yes, after the first visit the app is cached and works without a connection."
+   },
+   {
+    "q": "Can I compare two JSON documents in the workbench?",
+    "a": "Yes. Open the Diff tab and paste a second JSON document; the two are compared and the differences shown, which pairs well with sorting keys first so only real value changes appear."
+   },
+   {
+    "q": "What can I copy out of the workbench?",
+    "a": "Each tab has its own output: formatted JSON from the Format tab, an inferred JSON Schema and TypeScript interfaces from the Schema & TS tab, query results from JSONPath and the comparison from Diff."
    }
   ],
   "relatedTools": [
@@ -30473,7 +30521,7 @@
    "remove minutes seconds",
    "time truncation"
   ],
-  "description": "Drop the smaller units from a clock time: 14:35:20 becomes 14:35 (hours and minutes) or 14 (hours only). It always rounds down — 14:59:59 becomes 14:59, never 15:00 — with options for zero-padding and hiding zero values.",
+  "description": "Drop the smaller units from a clock time: 14:35:20 becomes 14:35 (hours and minutes), or 14 with Keep hours only enabled. It always rounds down — 14:59:59 becomes 14:59, never 15:00. Enter or paste one HH:MM:SS value per line, choose zero-padding to keep two-digit fields such as 09:05 and hide-zero to drop empty units, then click Truncate to get the whole list back.",
   "howToUse": [
    {
     "heading": "Enter time",
@@ -30518,6 +30566,14 @@
    {
     "q": "What does zero-padding do?",
     "a": "It keeps two-digit values such as 09:05 instead of 9:5; turn it off for the shorter form."
+   },
+   {
+    "q": "Can I truncate several times at once?",
+    "a": "Yes. Paste one time per line in HH:MM:SS format and click Truncate; every line is processed with the options you chose and the results come back in the same order."
+   },
+   {
+    "q": "How do I keep hours and minutes but drop only the seconds?",
+    "a": "Leave Keep hours only switched off — the default output is hours and minutes, so 14:35:20 becomes 14:35. Turn the option on when you want hours alone, giving 14."
    }
   ],
   "relatedTools": [
@@ -30539,7 +30595,7 @@
    "time format converter",
    "decimal hours"
   ],
-  "description": "Convert a clock time in HH:MM:SS into decimal hours — 1:30 becomes 1.5 — with 0 to 4 decimal places. Payroll sheets, time-tracking exports and spreadsheets expect decimal hours rather than colon notation, and this saves converting by hand.",
+  "description": "Convert clock times in HH:MM:SS format into decimal hours — 1:30 becomes 1.5, 0:45 becomes 0.75 — with 0 to 4 decimal places. Type or paste one time per line and click Convert to get the whole list back at once. Payroll sheets, time-tracking exports and spreadsheets expect decimal hours rather than colon notation, and this saves converting each entry by hand.",
   "howToUse": [
    {
     "heading": "Enter time",
@@ -30584,6 +30640,14 @@
    {
     "q": "What decimal places do payroll systems expect?",
     "a": "Two is the common choice — 7:45 becomes 7.75 — and the tool also lets you pick 0 to 4 places."
+   },
+   {
+    "q": "Can I convert several times at once?",
+    "a": "Yes. Enter or paste one HH:MM:SS value per line — for example a column copied from a timesheet — and click Convert; each line comes back as its own decimal-hours value."
+   },
+   {
+    "q": "How do I convert a value like 7:45 to decimal hours?",
+    "a": "Type 7:45 (or 07:45:00) and keep two decimal places: the result is 7.75, because 45 minutes is 45 ÷ 60 = 0.75 of an hour."
    }
   ],
   "relatedTools": [
@@ -30979,7 +31043,7 @@
    "validate xml",
    "xml pretty print"
   ],
-  "description": "Indent and line-break an XML document so it is readable, and get a line/column error if the XML is invalid. Pick your indentation and copy or download the formatted result — handy for API payloads, config files and feeds. Parsing runs in the browser with fast-xml-parser.",
+  "description": "Indent and line-break an XML document so it is readable, and get a line and column number when the XML is not well-formed. Choose your indentation, click Format, then copy the result or download it as an .xml file — handy for API payloads, configuration files, RSS and sitemap feeds. Parsing runs in the browser with fast-xml-parser, so nothing you paste is uploaded anywhere.",
   "howToUse": [
    {
     "heading": "Paste XML",
@@ -31028,6 +31092,14 @@
    {
     "q": "Can I choose the indentation?",
     "a": "Yes. Custom indentation is supported, so you can use any number of spaces or a tab."
+   },
+   {
+    "q": "What happens if my XML is malformed?",
+    "a": "The parser reports the problem with a line and column number so you can jump straight to the offending tag or attribute, and no formatted output is produced until the markup is valid."
+   },
+   {
+    "q": "How do I save the formatted XML?",
+    "a": "After formatting, copy it to the clipboard or use the download button to save it as an .xml file that opens in any editor or browser."
    }
   ],
   "relatedTools": [
@@ -31698,7 +31770,7 @@
    "sort json properties",
    "json key sorter"
   ],
-  "description": "Sort the keys of JSON objects alphabetically, optionally recursing into nested objects. Array order is never touched. Sorting keys normalises files, makes them easier to read and lines them up so a diff shows real changes.",
+  "description": "Sort the keys of a JSON object alphabetically, optionally recursing into nested objects. Array order is never touched — only object keys are reordered. Sorting keys normalises files so they are easier to read, makes generated output stable between runs, and lines keys up so a text diff shows real value changes instead of reordering noise. Works in your browser without uploading anything, and you can copy or download the sorted JSON as a .json file.",
   "howToUse": [
    {
     "heading": "Paste JSON",
@@ -31751,6 +31823,14 @@
    {
     "q": "Why sort keys before comparing two files?",
     "a": "Sorted keys line up, so a text diff or the JSON Compare tool shows actual value changes instead of reordering noise."
+   },
+   {
+    "q": "What happens if my JSON is invalid?",
+    "a": "Sorting needs valid JSON to walk the object tree, so a syntax error such as a missing comma or trailing bracket stops the sort and reports the parse problem. Paste the text into a JSON formatter first to see where the error is."
+   },
+   {
+    "q": "Can I download the sorted JSON as a file?",
+    "a": "Yes. After clicking Sort Keys, use the download option to save the result as a .json file, or copy it to the clipboard — useful when you want to commit a normalised config file to a repository."
    }
   ],
   "relatedTools": [
@@ -32662,7 +32742,7 @@
    "morse to text",
    "morse code online"
   ],
-  "description": "Translate plain text into Morse code and back. Letters A–Z and digits 0–9 are supported, dots (.) and dashes (-) are separated by spaces, and a space in the text becomes a gap between coded words. Handy for learning the code, decoding a message you found, or checking what a signal spells — all in your browser.",
+  "description": "Translate plain text into Morse code and back. Letters A–Z and digits 0–9 are supported; inside a character, dots (.) and dashes (-) are written together, characters are separated by spaces, and a space in the text becomes a gap between coded words. Switch between Text → Morse and Morse → Text, convert, and copy the result — handy for learning the code, decoding a message you found, or checking what a signal spells. All in your browser.",
   "howToUse": [
    {
     "heading": "Choose mode",
@@ -32711,6 +32791,14 @@
    {
     "q": "Does the converter handle lowercase letters?",
     "a": "Yes. Text input is read as letters A–Z regardless of case — typing hello and Hello produce the same Morse output."
+   },
+   {
+    "q": "How are letters and words separated in the Morse output?",
+    "a": "Dots and dashes of one character are written together, characters are separated by a single space, and each space in the input becomes a gap between words — so SOS comes out as ... --- ... ."
+   },
+   {
+    "q": "Can I decode a Morse message back into text?",
+    "a": "Yes. Choose Morse → Text, paste the dots and dashes with spaces between characters, and click Convert to get the letters back."
    }
   ],
   "relatedTools": [
@@ -33329,7 +33417,7 @@
    "curl to axios online free",
    "curl command converter free"
   ],
-  "description": "Paste a cURL command and get ready-to-run code in JavaScript (fetch or axios), Python (requests), PHP (cURL) or Go (net/http). Common flags (-X, -H, -d, -u, -b, -A, --url) and multiline commands are handled, and nothing leaves your browser — even when the command contains tokens.",
+  "description": "Paste a cURL command and get ready-to-run code in JavaScript (fetch or axios), Python (requests), PHP (cURL) or Go (net/http). Common flags — -X, -H, -d, -u, -b, -A and --url — plus multi-line commands copied from browser DevTools are handled, including JSON bodies, headers and Basic auth. Parsing and code generation happen in your browser, so commands containing tokens or cookies never leave the page.",
   "howToUse": [
    {
     "heading": "Paste a cURL command",
@@ -33378,6 +33466,14 @@
    {
     "q": "Can I paste a multi-line cURL command?",
     "a": "Yes — commands copied from browser DevTools with backslash line continuations are parsed."
+   },
+   {
+    "q": "How do I convert a cURL command that sends a JSON body?",
+    "a": "Paste the whole command, including the -d or --data part and its quoted JSON, and pick a language. The generated code keeps the payload as the request body together with any -H headers such as Content-Type: application/json."
+   },
+   {
+    "q": "Where do I get a cURL command to paste in?",
+    "a": "In browser DevTools open the Network tab, right-click the request you want, and choose Copy as cURL. In most terminals you can also copy the curl call directly from documentation or API examples."
    }
   ],
   "relatedTools": [
