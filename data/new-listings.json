@@ -99,6 +99,35 @@
       "tagline": "Free browser tool to log coffee, tea, or energy drinks and visualize estimated caffeine remaining over time.",
       "editorNote": "Free browser tool to log coffee, tea, or energy drinks and visualize estimated caffeine remaining over time. Users can compare adjustable half-life scenarios; guest entries stay in the browser. Results are estimates, not medical advice. Auto-checked on 2027-01-02 with IndexGuard: readiness score 83.8/100 (grade A) — 24 checks passed, 5 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
       "addedAt": "2027-01-02"
+    },
+    {
+      "id": "roastrecount-eight-bag-packing-chall",
+      "name": "RoastRecount – Eight-Bag Packing Challenge",
+      "url": "https://roastrecount.swiss-craft.ch/",
+      "category": "Productivity",
+      "tagline": "Eight coffee bags. Two wrong labels. The totals still match. Compare two sample orders, pick the labels to pull and reveal the answer. This training exercise is free, with no signu…",
+      "editorNote": "Eight coffee bags. Two wrong labels. The totals still match. Compare two sample orders, pick the labels to pull and reveal the answer. This training exercise is free, with no signup or uploads. Using RoastRecount for live orders requires a subscription or a beta invitation. Auto-checked on 2027-01-02 with IndexGuard: readiness score 91.6/100 (grade A) — 26 checks passed, 3 issues found. Closest Craftisle alternative: Weekly Schedule.",
+      "addedAt": "2027-01-02",
+      "altTool": "printable-weekly-schedule"
+    },
+    {
+      "id": "listing",
+      "name": "安捷代儲｜原神與手遊儲值試算",
+      "url": "https://anjiego.tw/top-up",
+      "category": "Other",
+      "tagline": "Need 1,280 Genesis Crystals in Genshin Impact and already have 300?",
+      "editorNote": "Need 1,280 Genesis Crystals in Genshin Impact and already have 300? Our free Traditional Chinese calculator at 安捷代儲 shows a gap of 980 and compares packs in TWD. Prices fluctuate. Bonuses are excluded. No login required. Auto-checked on 2027-01-02 with IndexGuard: readiness score 93.6/100 (grade A) — 27 checks passed, 2 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "weyoung-maker-tools",
+      "name": "WEYOUNG Maker Tools",
+      "url": "https://tools.weyoungmedia.com/",
+      "category": "Productivity",
+      "tagline": "Free browser tools for small shops and market sellers.",
+      "editorNote": "Free browser tools for small shops and market sellers. Make printable labels, check how a discount changes profit, or work out how many items will cover a market stall. These tools need no sign-up. An optional AI photo feature has a separate allowance of five free generations per verified account. Auto-checked on 2027-01-02 with IndexGuard: readiness score 85.8/100 (grade A) — 25 checks passed, 4 issues found. Closest Craftisle alternative: Weekly Schedule.",
+      "addedAt": "2027-01-02",
+      "altTool": "printable-weekly-schedule"
     }
   ]
 }
