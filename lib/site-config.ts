@@ -9,7 +9,9 @@ import { readEnv } from "./runtime-env";
  * 小键值表 `site_config`（CREATE TABLE IF NOT EXISTS 自建，可写），
  * 由受 CRON_SECRET 保护的管理接口 `/api/admin/config` 写入（GitHub Actions 调它）。
  *
- * 读取优先级：Workers 环境绑定（readEnv） > site_config 表 > 默认值。
+ * 读取优先级：site_config 表（统一配置面，/api/admin/config 写） > Workers 环境绑定（readEnv） > 默认值。
+ * 注意：环境绑定里残留建站模板的 MAIL_FROM（"SaaS Starter App <onboarding@resend.dev>"）改不掉
+ * （CF API token 对 Pages 项目环境变量无权限），所以 DB 配置优先，且对 @resend.dev 的模板发件人做兜底忽略。
  * 模块级缓存 60 秒，避免每次发信都打一次库。
  *
  * 已知键：
@@ -79,13 +81,19 @@ export async function getSiteConfigNumber(key: SiteConfigKey | string, fallback:
   return Number.isFinite(n) && raw !== "" ? n : fallback;
 }
 
-/** 读发信配置：环境绑定优先，其次 site_config，最后默认值。 */
+const DEFAULT_MAIL_FROM = "Craftisle <hello@craftisle.com>";
+
+/**
+ * 读发信配置：site_config 表优先，其次环境绑定，最后默认值。
+ * 环境里的 MAIL_FROM 可能是建站模板残留的 onboarding@resend.dev（只能发给账号自己），统一忽略。
+ */
 export async function getMailConfig(): Promise<{ key: string; from: string }> {
-  const key = readEnv("RESEND_API_KEY") || (await getSiteConfig("resend_api_key", ""));
-  const from =
+  const key = (await getSiteConfig("resend_api_key", "")) || readEnv("RESEND_API_KEY") || "";
+  let from =
+    (await getSiteConfig("mail_from", "")) ||
     readEnv("MAIL_FROM") ||
     readEnv("EMAIL_FROM") ||
-    (await getSiteConfig("mail_from", "")) ||
-    "Craftisle <hello@craftisle.com>";
+    DEFAULT_MAIL_FROM;
+  if (/@resend\.dev/i.test(from) || !/@/.test(from)) from = DEFAULT_MAIL_FROM;
   return { key, from };
 }
