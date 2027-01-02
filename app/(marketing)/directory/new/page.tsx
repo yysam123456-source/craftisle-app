@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 
 export default function NewListingsPage() {
   const listings = getNewListings();
+  const lastUpdated = listings.reduce((m, l) => (l.addedAt > m ? l.addedAt : m), "");
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <Link href="/directory" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
@@ -32,7 +33,7 @@ export default function NewListingsPage() {
       </p>
       <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted-foreground">
         <span className="rounded-full bg-muted px-2.5 py-1">{listings.length} listings</span>
-        <span className="rounded-full bg-muted px-2.5 py-1">Last updated 2027-01-01</span>
+        <span className="rounded-full bg-muted px-2.5 py-1">Last updated {lastUpdated || "—"}</span>
       </div>
 
       <ul className="mt-8 space-y-5">

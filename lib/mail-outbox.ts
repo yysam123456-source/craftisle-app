@@ -55,22 +55,29 @@ async function deliver(id: number, to: string, subject: string, body: string): P
     });
     if (!res.ok) {
       const t = await res.text().catch(() => "");
+      // 可恢复错误（域名还没验证完 403 / 限流 429 / 上游 5xx）：保持 queued，只记 error，等下一轮 flush 再发；
+      // 只有明确不可恢复的（401 key 无效 / 400 参数错）才置 failed。
+      const retryable =
+        res.status === 403 || res.status === 429 || res.status >= 500 || /not verified|validation_error/i.test(t);
       await prisma.$executeRawUnsafe(
-        `UPDATE mail_outbox SET status='failed', error=$2 WHERE id=$1`,
+        retryable
+          ? `UPDATE mail_outbox SET error=$2 WHERE id=$1`
+          : `UPDATE mail_outbox SET status='failed', error=$2 WHERE id=$1`,
         id,
-        t.slice(0, 300),
+        `${res.status} ${t}`.slice(0, 300),
       );
-      return "failed";
+      return retryable ? "queued" : "failed";
     }
     await prisma.$executeRawUnsafe(`UPDATE mail_outbox SET status='sent', sent_at=now(), error='' WHERE id=$1`, id);
     return "sent";
   } catch (err) {
+    // 网络/超时等瞬时错误：保持 queued 由下一轮重试，不当永久失败
     await prisma.$executeRawUnsafe(
-      `UPDATE mail_outbox SET status='failed', error=$2 WHERE id=$1`,
+      `UPDATE mail_outbox SET error=$2 WHERE id=$1`,
       id,
       String((err as Error)?.message ?? err).slice(0, 300),
     ).catch(() => {});
-    return "failed";
+    return "queued";
   }
 }
 
