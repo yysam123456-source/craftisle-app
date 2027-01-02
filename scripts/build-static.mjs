@@ -26,7 +26,8 @@ const STASH = join(ROOT, ".static-stash");
 const EXCLUDE = [
   "app/api",
   "app/(protected)",
-  "app/(auth)",
+  // 2027-01-02：登录 / 注册页改为可静态导出（layout 里服务端 getCurrentUser 已改成客户端跳转）。
+  //   此前被排除导致线上 /login /register 404，导航与 /favorites 的登录入口全是死链。
   "app/admin",
   // 2026-12-27：settings 是纯前端页（noIndex），排除后变成 613 处入链打 404，
   // 故改为静态化；regex-vis 仍是动态段，排除路径跟着 route group 一起搬家。

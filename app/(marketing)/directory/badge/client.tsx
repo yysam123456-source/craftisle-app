@@ -53,7 +53,7 @@ export default function BadgePage() {
       <h1 className="text-3xl font-bold mb-2">Craftisle Badge</h1>
       <p className="text-gray-600 mb-8">
         If your open-source project is listed on Craftisle, show it off!
-        Add this badge to your READM or website.
+        Add this badge to your README or website.
       </p>
 
       {/* 预览 */}

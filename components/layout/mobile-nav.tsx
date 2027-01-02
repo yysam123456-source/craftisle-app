@@ -55,6 +55,16 @@ export function NavMobile() {
   const links =
     (selectedLayout && configMap[selectedLayout]) || marketingConfig.mainNav;
 
+  // 2027-01-02：这些页面此前在移动端没有任何入口（只藏在 lg 以上才显示的工具栏侧栏里）。
+  const moreLinks = [
+    { title: "Favorites", href: "/favorites" },
+    { title: "Recently used", href: "/recent" },
+    { title: "Pricing", href: "/pricing" },
+    { title: "Promote a tool", href: "/promote" },
+    { title: "Newsletter", href: "/newsletter" },
+    { title: "IndexGuard", href: "/indexguard-lite" },
+  ];
+
   // 打开时锁滚动，关闭时“还原”而不是写死 auto：
   // 原实现把 body.style.overflow 直接置 "auto"，会覆盖全站其它地方设的
   // overflow-x: hidden（以及任何 inline 值），且组件卸载时不清理 —— 表现是
@@ -123,9 +133,21 @@ export function NavMobile() {
             </li>
           ))}
 
+          {moreLinks.map((item) => (
+            <li key={item.href} className="py-3">
+              <Link
+                href={item.href}
+                onClick={closeAndNavigate(item.href)}
+                className="flex w-full text-sm text-foreground/80"
+              >
+                {item.title}
+              </Link>
+            </li>
+          ))}
+
           {session ? (
             <>
-              {session.user.role === "ADMIN" ? (
+              {session.user.role === "ADMIN" && process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? (
                 <li className="py-3">
                   <Link
                     href="/admin"
@@ -139,15 +161,15 @@ export function NavMobile() {
 
               <li className="py-3">
                 <Link
-                  href="/dashboard"
-                  onClick={closeAndNavigate("/dashboard")}
-                  className="flex w-full font-medium capitalize"
+                  href="/my"
+                  onClick={closeAndNavigate("/my")}
+                  className="flex w-full font-medium"
                 >
-                  Dashboard
+                  My Craftisle
                 </Link>
               </li>
             </>
-          ) : process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? null /* 静态站无服务端登录，隐藏入口避免 404 */ : (
+          ) : (
             <>
               <li className="py-3">
                 <Link
@@ -155,7 +177,7 @@ export function NavMobile() {
                   onClick={closeAndNavigate("/login")}
                   className="flex w-full font-medium capitalize"
                 >
-                  Login
+                  Log in
                 </Link>
               </li>
 

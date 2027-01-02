@@ -65,7 +65,8 @@ export async function POST(req: NextRequest) {
       product_id: productId,
       units: 1,
       customer: existing?.customer_id ? { id: existing.customer_id } : { email, ...(name ? { name } : {}) },
-      success_url: `${origin}/pricing?billing=success&checkout_id={checkout_id}`,
+      // Creem 会在跳回地址后自动追加 checkout_id（indexguard 实测口径），这里不写占位符
+      success_url: `${origin}/pricing?billing=success`,
       metadata: { user_id: userId, plan: "pro", cycle },
     };
     const res = await creemRequest("POST", "/v1/checkouts", checkoutBody);

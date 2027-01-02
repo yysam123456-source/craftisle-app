@@ -19,9 +19,9 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
         <div className="absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-violet-500/3 blur-[100px]" />
       </div>
 
-      <div className="container relative z-10 mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 py-16 sm:px-6 lg:px-8 md:grid-cols-6">
+      <div className="container relative z-10 mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-16 sm:px-6 lg:px-8 md:grid-cols-4 lg:grid-cols-7">
         {/* Brand 列 */}
-        <div className="col-span-2 md:col-span-2">
+        <div className="col-span-2">
           <Link href="/" className="mb-4 inline-flex items-center gap-2">
             <Icons.logo className="h-7 w-auto" />
           </Link>
@@ -73,7 +73,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
         ))}
 
         {/* Newsletter */}
-        <div className="col-span-2 md:col-span-2">
+        <div className="col-span-2">
           <h4 className="mb-3 text-sm font-bold tracking-wide text-foreground">
             Stay Updated
           </h4>

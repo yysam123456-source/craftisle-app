@@ -79,4 +79,17 @@ export const footerLinks: SidebarNavItem[] = [
       { title: "Blog", href: "/blog" },
     ],
   },
+  {
+    // 2027-01-02：原来 /my /favorites /recent /indexguard-lite /directory/badge /newsletter
+    // 在桌面全站几乎无入口（只在工具页侧栏或互相链接里）；收到页脚做常驻入口。
+    title: "Tools & account",
+    items: [
+      { title: "My Craftisle", href: "/my" },
+      { title: "Favorites", href: "/favorites" },
+      { title: "Recently used", href: "/recent" },
+      { title: "IndexGuard", href: "/indexguard-lite" },
+      { title: "Directory badge", href: "/directory/badge" },
+      { title: "Newsletter", href: "/newsletter" },
+    ],
+  },
 ];

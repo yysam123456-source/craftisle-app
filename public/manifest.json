@@ -1,7 +1,7 @@
 {
   "name": "Craftisle — Free Resource Directory",
   "short_name": "Craftisle",
-  "description": "16,000+ free tools, APIs, and open-source software. No signup required.",
+  "description": "600+ free browser tools and a hand-reviewed directory of free web tools. No signup required.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
@@ -25,31 +25,35 @@
       "purpose": "maskable"
     }
   ],
-  "screenshots": [
-    {
-      "src": "/screenshots/directory-home.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
-    },
-    {
-      "src": "/screenshots/directory-mobile.png",
-      "sizes": "750x1334",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
-  ],
   "share_target": {
     "action": "/share",
     "method": "POST",
     "enctype": "multipart/form-data",
     "params": {
       "files": [
-        { "name": "file", "accept": ["image/*", "video/*", "audio/*", "application/pdf", ".docx", ".xlsx", ".pptx", ".csv", ".json", ".txt"] }
+        {
+          "name": "file",
+          "accept": [
+            "image/*",
+            "video/*",
+            "audio/*",
+            "application/pdf",
+            ".docx",
+            ".xlsx",
+            ".pptx",
+            ".csv",
+            ".json",
+            ".txt"
+          ]
+        }
       ]
     }
   },
-  "categories": ["utilities", "productivity", "developer-tools"],
+  "categories": [
+    "utilities",
+    "productivity",
+    "developer-tools"
+  ],
   "lang": "en",
   "dir": "ltr"
 }

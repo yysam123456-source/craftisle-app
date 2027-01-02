@@ -14,6 +14,7 @@ import {
   Sparkles,
   Gamepad2,
   Code2,
+  ShieldCheck,
 } from "lucide-react";
 
 // ── 子站数据（详细说明）────────────────────────────
@@ -114,6 +115,20 @@ const SUB_SITES = [
     bgLight: "bg-amber-50 dark:bg-amber-950/30",
     features: ["Code Formatter", "CSS Generator", "Regex Tester"],
     users: "New Site",
+    featured: false,
+  },
+  {
+    title: "IndexGuard",
+    slogan: "Page not indexed, blank or rejected? Find out why",
+    desc: "Find out in two minutes why a page is not indexed, blank, slow or rejected — 7 layers, 56 specific checks with measured evidence, threshold, fix steps and re-test method. Full-site scans up to 50,000 pages, cloud monitors and teams. No download needed.",
+    href: "https://indexguard.craftisle.com",
+    icon: ShieldCheck,
+    gradient: "from-sky-500 to-indigo-500",
+    gradientFrom: "#0ea5e9",
+    gradientTo: "#6366f1",
+    bgLight: "bg-sky-50 dark:bg-sky-950/30",
+    features: ["56 specific checks", "7-layer diagnosis", "Up to 50k pages per site"],
+    users: "Web app · no download",
     featured: false,
   },
 ];
