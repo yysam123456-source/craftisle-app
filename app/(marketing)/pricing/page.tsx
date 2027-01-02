@@ -1,12 +1,13 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, Minus } from "lucide-react";
-import { ProWaitlistForm } from "@/components/forms/pro-waitlist-form";
+import { ProPlanPanel } from "@/components/pricing/pro-plan-panel";
 
 export const metadata: Metadata = {
   title: "Pricing — Free Tools, No Account Needed",
   description:
-    "Every Craftisle tool is free and runs in your browser. A Pro tier (no ads, batch processing, cross-device history) is planned — join the waitlist. Paid placements for tool owners are separate and clearly labelled.",
+    "Every Craftisle tool is free and runs in your browser. Pro ($5/month, no ads, batch processing, cross-device history) removes ads and adds batch tools — billed securely by Creem. Paid placements for tool owners are separate and clearly labelled.",
   alternates: { canonical: "https://craftisle.com/pricing" },
 };
 
@@ -33,7 +34,7 @@ export default function PricingPage() {
         <p className="text-sm font-medium text-primary">Pricing</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Free for people. Paid only when it saves you time.</h1>
         <p className="mt-3 text-muted-foreground">
-          Every tool on Craftisle is free and works without an account. We are not charging for anything today — a Pro tier is being planned with early testers, and paid placements exist only for tool owners who want reach.
+          Every tool on Craftisle is free and works without an account. Pro is $5/month (or $45/year) and only adds extras — no ads, batch processing, cross-device history. Paid placements exist only for tool owners who want reach.
         </p>
       </div>
 
@@ -56,8 +57,8 @@ export default function PricingPage() {
 
         <section className="flex flex-col rounded-2xl border border-primary/30 bg-card p-6">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-lg font-semibold">Pro <span className="ml-1 rounded-full border px-2 py-0.5 text-xs font-medium text-muted-foreground">Planned</span></h2>
-            <span className="text-sm text-muted-foreground">Price not set</span>
+            <h2 className="text-lg font-semibold">Pro</h2>
+            <span className="text-sm text-muted-foreground">$5/month or $45/year</span>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">For people who use these tools every week.</p>
           <ul className="mt-4 flex-1 space-y-2 text-sm">
@@ -69,9 +70,9 @@ export default function PricingPage() {
             ))}
             <li className="flex gap-2 text-muted-foreground"><Minus className="mt-0.5 h-4 w-4 shrink-0" />Nothing on the Free tier moves behind Pro.</li>
           </ul>
-          <div className="mt-5 rounded-xl border bg-muted/30 p-4">
-            <ProWaitlistForm />
-          </div>
+          <Suspense fallback={<div className="mt-5 h-24 animate-pulse rounded-xl border bg-muted/30" />}>
+            <ProPlanPanel />
+          </Suspense>
         </section>
       </div>
 

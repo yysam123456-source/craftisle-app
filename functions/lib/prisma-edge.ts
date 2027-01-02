@@ -35,6 +35,14 @@ export interface EdgeEnv {
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string;
   CRON_SECRET?: string;
+  // Creem 支付通道（2027-01-02）
+  CREEM_API_KEY?: string;
+  CREEM_WEBHOOK_SECRET?: string;
+  CREEM_PRODUCT_PRO_MONTHLY?: string;
+  CREEM_PRODUCT_PRO_YEARLY?: string;
+  CREEM_API_BASE?: string;
+  PRO_PRICE_MONTHLY?: string;
+  PRO_PRICE_YEARLY?: string;
 }
 
 /**

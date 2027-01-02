@@ -55,6 +55,11 @@ app.get("/health", async (c) => {
     google_oauth:
       env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? "configured" : "missing",
     stripe: env.STRIPE_API_KEY ? "configured" : "missing",
+    creem_checkout:
+      env.CREEM_API_KEY && env.CREEM_PRODUCT_PRO_MONTHLY && env.CREEM_PRODUCT_PRO_YEARLY
+        ? "configured"
+        : "missing",
+    creem_webhook: env.CREEM_WEBHOOK_SECRET ? "configured" : "missing",
   };
 
   let dbLatencyMs: number | null = null;
@@ -139,6 +144,13 @@ import { POST as promote_POST } from "../../app/api/promote/route";
 import { POST as feedback_POST } from "../../app/api/feedback/route";
 import { POST as pro_waitlist_POST } from "../../app/api/pro-waitlist/route";
 import { POST as webhooks_stripe_POST } from "../../app/api/webhooks/stripe/route";
+import { GET as billing_plans_GET } from "../../app/api/billing/plans/route";
+import { POST as billing_checkout_POST } from "../../app/api/billing/checkout/route";
+import { GET as billing_me_GET } from "../../app/api/billing/me/route";
+import { POST as billing_portal_POST } from "../../app/api/billing/portal/route";
+import { POST as billing_cancel_POST } from "../../app/api/billing/cancel/route";
+import { POST as billing_resume_POST } from "../../app/api/billing/resume/route";
+import { POST as billing_webhook_POST } from "../../app/api/billing/webhook/route";
 
 app.get("/analytics/ai-briefing", (c) => analytics_ai_briefing_GET(c.req.raw));
 app.get("/analytics/alerts", (c) => analytics_alerts_GET(c.req.raw));
@@ -185,6 +197,14 @@ app.post("/pro-waitlist", (c) => pro_waitlist_POST(c.req.raw));
 app.get("/users/me", (c) => users_me_GET(c.req.raw));
 app.patch("/users/me", (c) => users_me_PATCH(c.req.raw));
 app.post("/webhooks/stripe", (c) => webhooks_stripe_POST(c.req.raw));
+// Creem 支付通道（2027-01-02）：Pro 订阅结账 / 状态 / 门户 / 取消恢复 / webhook
+app.get("/billing/plans", (c) => billing_plans_GET());
+app.post("/billing/checkout", (c) => billing_checkout_POST(c.req.raw));
+app.get("/billing/me", (c) => billing_me_GET(c.req.raw));
+app.post("/billing/portal", (c) => billing_portal_POST(c.req.raw));
+app.post("/billing/cancel", (c) => billing_cancel_POST(c.req.raw));
+app.post("/billing/resume", (c) => billing_resume_POST(c.req.raw));
+app.post("/billing/webhook", (c) => billing_webhook_POST(c.req.raw));
 
 /** next-auth 的 /api/auth/* 全套（signin / callback / session / signout / csrf / providers）。 */
 app.all("/auth/*", (c) => handleAuthRoute(c.req.raw, c.env));
