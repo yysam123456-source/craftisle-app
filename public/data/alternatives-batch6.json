@@ -187,11 +187,11 @@
       }
     ],
     "whySwitch": [
-      "Get a free, open-source Java IDE with Eclipse",
-      "Pay $0 instead of $149/year",
-      "Get a free, open-source Java IDE with VS Code + Java Extension Pack",
-      "Use a free, lightweight Java IDE with IntelliJ Community Edition",
-      "Get better value with NetBeans (free and open-source)"
+      "Use the free Community Edition of IntelliJ instead of paying $149/year for Ultimate",
+      "Move to Eclipse or Apache NetBeans for a fully open-source Java IDE",
+      "Keep VS Code or VSCodium as a lightweight editor with the Java Extension Pack",
+      "Start learning Java with BlueJ's visual object model instead of an enterprise IDE",
+      "Drop the per-seat licence and run the same toolchain on every machine for $0"
     ],
     "alternatives": [
       {
@@ -278,6 +278,85 @@
         "isOpenSource": true,
         "migrationDifficulty": "Easy",
         "rating": 4.7
+      },
+      {
+        "name": "Apache NetBeans",
+        "url": "https://netbeans.apache.org",
+        "reason": "Free, open-source IDE from the Apache Foundation with first-class Java, Maven and Gradle support",
+        "description": "Apache NetBeans is a free, open-source IDE maintained by the Apache Software Foundation. It handles Java SE, JavaFX, Maven and Gradle projects out of the box and also supports PHP, JavaScript and HTML. Free under Apache 2.0 — no paid tier.",
+        "features": [
+          "Free and open source (Apache 2.0)",
+          "Java SE, JavaFX, Maven and Gradle",
+          "Apache NetBeans Project",
+          "Cross-platform (Windows, macOS, Linux)",
+          "Built-in profiler and debugger"
+        ],
+        "pros": [
+          "Completely free with no paid tier",
+          "Strong Maven and Gradle support",
+          "Includes a built-in profiler"
+        ],
+        "cons": [
+          "Interface feels dated next to IntelliJ",
+          "Fewer AI/code-assist plugins than VS Code"
+        ],
+        "bestFor": "Java developers who want a full IDE with no licence at all",
+        "isFree": true,
+        "isOpenSource": true,
+        "migrationDifficulty": "Medium",
+        "rating": 4.4
+      },
+      {
+        "name": "VSCodium",
+        "url": "https://vscodium.com",
+        "reason": "Community-built VS Code binaries with telemetry and Microsoft branding removed",
+        "description": "VSCodium is a community project that builds VS Code from source without Microsoft telemetry or licence terms. Java support comes from the same extensions (Extension Pack for Java), installed through the Open VSX registry rather than the Microsoft Marketplace.",
+        "features": [
+          "Free and open source (MIT)",
+          "Same editor as VS Code, telemetry removed",
+          "Cross-platform (Windows, macOS, Linux)",
+          "Java via Extension Pack for Java"
+        ],
+        "pros": [
+          "No telemetry out of the box",
+          "Lighter on memory than a full Java IDE"
+        ],
+        "cons": [
+          "Uses Open VSX, so some Microsoft-only extensions are unavailable",
+          "Needs extension setup for Java"
+        ],
+        "bestFor": "Developers who want VS Code without telemetry or Microsoft licence terms",
+        "isFree": true,
+        "isOpenSource": true,
+        "migrationDifficulty": "Easy",
+        "rating": 4.5
+      },
+      {
+        "name": "BlueJ",
+        "url": "https://www.bluej.org",
+        "reason": "Free Java IDE built for learning and small projects, with a visual class diagram",
+        "description": "BlueJ is a free, open-source Java IDE designed for teaching object-oriented programming. It shows classes as a visual diagram and lets you create objects and call methods directly, which makes it much simpler than IntelliJ for students and small projects. Free under the GNU GPL.",
+        "features": [
+          "Free and open source (GNU GPL)",
+          "Visual class diagram",
+          "Interactive object bench",
+          "Cross-platform (Windows, macOS, Linux)"
+        ],
+        "pros": [
+          "Very simple to learn",
+          "Free with no paid tier",
+          "Good for teaching OOP"
+        ],
+        "cons": [
+          "Not built for large projects",
+          "Limited refactoring compared with IntelliJ",
+          "No web framework tooling"
+        ],
+        "bestFor": "Students and beginners learning Java",
+        "isFree": true,
+        "isOpenSource": true,
+        "migrationDifficulty": "Easy",
+        "rating": 4.2
       }
     ],
     "migrationGuide": {
@@ -289,32 +368,45 @@
         "Buy IntelliJ Ultimate only if you need its specific features"
       ],
       "tips": [
-        "IntelliJ Community Edition is the best free alternative for most users",
-        "Eclipse is best if you want 100% free and open-source with massive plugin ecosystem",
-        "VS Code + Java Extension Pack is best for lightweight Java development"
+        "Try IntelliJ IDEA Community Edition first — same keymap and familiar editor, zero licence",
+        "Eclipse and Apache NetBeans both import Maven and Gradle projects directly",
+        "VSCodium uses Open VSX, so some Microsoft-only extensions are unavailable",
+        "BlueJ is for learning and small projects, not for an existing codebase"
       ]
     },
     "seoKeywords": [
-      "intellij idea free alternative",
-      "jetbrains intellij alternative free",
-      "best intellij idea alternative",
-      "intellij idea vs eclipse",
-      "intellij idea alternatives 2026"
+      "alternatives to intellij",
+      "intellij alternative",
+      "free intellij alternative",
+      "intellij idea alternatives 2026",
+      "eclipse vs intellij"
     ],
     "faqs": [
       {
-        "question": "Is there a completely free alternative to IntelliJ IDEA Ultimate?",
-        "answer": "Yes. IntelliJ IDEA Community Edition is free. Eclipse and VS Code + Java Extension Pack are also free and open-source."
+        "question": "What is a free alternative to IntelliJ IDEA Ultimate?",
+        "answer": "IntelliJ IDEA Community Edition is the closest free match — it is the same JetBrains IDE without the paid Ultimate features such as web framework, database and remote development tooling. If you want an independent product, Eclipse, Apache NetBeans and VS Code with the Java Extension Pack are all free and open source; BlueJ is the simplest option for learning Java."
       },
       {
-        "question": "Which IntelliJ IDEA alternative is best for Java development?",
-        "answer": "IntelliJ IDEA Community Edition is the best free alternative for Java development."
+        "question": "Which alternative to IntelliJ IDEA is best for Java development?",
+        "answer": "For day-to-day Java work, IntelliJ IDEA Community Edition keeps the same editor and debugger you already know. Eclipse and Apache NetBeans are the strongest fully open-source IDEs, with Maven and Gradle support built in. VS Code or VSCodium work well if you prefer a lighter editor and are happy to install the Java Extension Pack."
       },
       {
-        "question": "Can I migrate my IntelliJ Ultimate project to Community Edition?",
-        "answer": "Yes. You can export your project settings and import into Community Edition. Most projects work without changes."
+        "question": "Can I migrate an IntelliJ Ultimate project to Community Edition?",
+        "answer": "Yes. Export your project settings from Ultimate and open the project in Community Edition — standard Java, Kotlin and Maven or Gradle projects usually work without changes. Projects that depend on Ultimate-only features such as web framework support, database tools or remote development need to move that part of the workflow to Eclipse, NetBeans or IntelliJ Ultimate."
+      },
+      {
+        "question": "Is IntelliJ IDEA Community Edition really free?",
+        "answer": "Yes. JetBrains publishes IntelliJ IDEA Community Edition as free, open-source software you can use commercially at no cost. The paid Ultimate edition adds web framework tooling, database tools and remote development, which is why the $149/year subscription exists."
+      },
+      {
+        "question": "How hard is it to switch from IntelliJ to another IDE?",
+        "answer": "Eclipse, VS Code and VSCodium take the least work because they can open the same Maven or Gradle projects directly. Apache NetBeans imports Maven and Gradle projects as well but its layout takes some getting used to, and BlueJ is best reserved for small learning projects rather than an existing codebase."
       }
     ],
-    "description": "JetBrains IntelliJ IDEA is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to JetBrains IntelliJ IDEA in 2026."
+    "description": "JetBrains IntelliJ IDEA Ultimate costs $149/year after the first year, and the free Community Edition leaves out web frameworks, database tools and remote development. These six free IDEs and editors cover Java and Kotlin work — IntelliJ's own Community build plus Eclipse, VS Code, Apache NetBeans, VSCodium and BlueJ.",
+    "seoTitleOverride": "Alternatives to IntelliJ IDEA: 6 Free Options",
+    "seoDescriptionOverride": "Six free alternatives to IntelliJ IDEA — Eclipse, VS Code, NetBeans, VSCodium, BlueJ and the free Community Edition — compared on features, licence and how hard each one is to switch to.",
+    "h1Override": "Alternatives to IntelliJ IDEA: 6 Free IDEs and Editors",
+    "verdict": "If you already like IntelliJ, the Community Edition is the free alternative — same editor, no licence. If you want to leave JetBrains entirely, Eclipse and Apache NetBeans are the two full open-source IDEs, while VS Code or VSCodium suit developers who prefer a lighter editor; BlueJ is the pick only for learning Java."
   }
 ]

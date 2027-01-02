@@ -129,7 +129,9 @@ export async function generateMetadata({
   const title = clipTitleSubject(
     entry.seoTitleOverride || `${primaryKw} — Best Free ${entry.paidTool} Alternatives in 2026`,
   );
-  const description = `Looking for ${primaryKw}? We've curated ${entry.alternatives.length} free options that can replace ${entry.paidTool} — no subscription required. Compare features, pricing & migration difficulty.`;
+  const description =
+    entry.seoDescriptionOverride ||
+    `Looking for ${primaryKw}? We've curated ${entry.alternatives.length} free options that can replace ${entry.paidTool} — no subscription required. Compare features, pricing & migration difficulty.`;
 
   return constructMetadata({
     title,
