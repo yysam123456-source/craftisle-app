@@ -294,7 +294,8 @@
 | B5-T1 | 跑 `kernel/topic_queue.py` | 生成 json，四源字段检查 | 自动(Bash) |
 | B5-T2 | 再跑一次 diff | 除 updatedAt 外无差异 | 自动(Bash) |
 | B5-T3 | 写 overrides 标 done → 再跑 | 对应项从 open 消失 | 自动(Bash) |
-| B5-T4 | render grep + tests | 命中/全绿 | 自动(Bash) |
+| B5-T4 | `render_workbench` HTML grep「选题队列」 | 命中 | 自动(Bash) |
+| B5-T5 | 工作台测试（run_all.sh / check_consistency.py） | 全绿 | 自动(Bash) |
 
 **风险/回滚**：S2 依赖 B2；S1 依赖 B3 快照。缺源时生成器降级（记录 `missing`）不崩。回滚=revert。
 
@@ -375,6 +376,7 @@
 | B7-T2 | curl G2/G1 页 grep robots meta | noindex / index | 自动(curl) |
 | B7-T3 | curl `/api-finder` grep category 链接数 | ≥ 分类数 | 自动(curl) |
 | B7-T4 | workflow_dispatch seo-cron → 查 log | 无重复、追加合法 | 自动(GitHub API) |
+| B7-T5 | 核对治理清单文档 vs 线上 sitemap 计数 | 一致，G1/G2 页数与文档相符 | 自动(Bash) |
 
 **风险/回滚**：noindex 可能短期掉索引（这些页本未进索引），影响小；规则阈值写在文档可调。回滚=revert。
 
@@ -453,6 +455,7 @@
 | B9-T2 | 描述 <20 字提交 | 400/拒绝 | 自动(curl) |
 | B9-T3 | 徽章页/模块输出 grep utm | 命中 | 自动(curl/Bash) |
 | B9-T4 | 规格文档 vs 代码阈值 grep | 一致 | 自动(Bash) |
+| B9-T5 | 合法样例正常提交 1 条（不同邮箱/域名） | 受理成功（200，返回 id），探针随后标 rejected | 自动(curl) |
 
 **风险/回滚**：防刷可能误伤正常用户（阈值宽松：2/天）；所有拒绝有回信/记录可申诉。回滚=revert。
 
