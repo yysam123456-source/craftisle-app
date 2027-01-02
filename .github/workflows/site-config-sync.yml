@@ -1,0 +1,100 @@
+name: Site Config Sync (仓库 secret → 站点运行时配置 site_config)
+
+# 为什么需要：Cloudflare Pages 的环境变量只能从面板改（当前 CF API token 对 Pages 项目没权限），
+# 仓库又是公开的，发信密钥不能写进代码。折中：密钥放「GitHub 仓库 secret（加密、不公开）」，
+# 由本手动 workflow 通过受 CRON_SECRET 保护的 /api/admin/config 写进站点数据库 site_config 表，
+# 站点运行时（lib/mail-outbox.ts → lib/site-config.ts）读它发信。
+#
+# 用法（Actions → Site Config Sync → Run workflow）：
+#   · mail_from 留空 = 用默认 "Craftisle <hello@craftisle.com>"
+#   · test_to  留空 = 只同步配置；填邮箱 = 同步后再发一封测试邮件验证发信链路
+#
+# 前置：仓库 Settings → Secrets and variables → Actions 里配好 RESEND_API_KEY（已有 CRON_SECRET）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      mail_from:
+        description: '发件人（留空用 Craftisle <hello@craftisle.com>）'
+        required: false
+        default: ''
+      test_to:
+        description: '可选：同步后发一封测试邮件到这个地址'
+        required: false
+        default: ''
+      dir_min_score:
+        description: '可选：目录自动收录分数下限（默认 65）'
+        required: false
+        default: ''
+      dir_recheck_days:
+        description: '可选：收录后复验周期天数（默认 30）'
+        required: false
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: site-config-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 推送配置到站点
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          IN_MAIL_FROM: ${{ inputs.mail_from }}
+          IN_MIN_SCORE: ${{ inputs.dir_min_score }}
+          IN_RECHECK_DAYS: ${{ inputs.dir_recheck_days }}
+          IN_TEST_TO: ${{ inputs.test_to }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET}" ]; then echo "::error::缺少仓库 secret CRON_SECRET"; exit 1; fi
+          python3 - <<'PY'
+          import json, os
+          payload = {"action": "set", "set": {}}
+          if os.environ.get("RESEND_API_KEY"):
+              payload["set"]["resend_api_key"] = os.environ["RESEND_API_KEY"]
+          mf = (os.environ.get("IN_MAIL_FROM") or "").strip()
+          if mf:
+              payload["set"]["mail_from"] = mf
+          ms = (os.environ.get("IN_MIN_SCORE") or "").strip()
+          if ms:
+              payload["set"]["dir_min_score"] = ms
+          rd = (os.environ.get("IN_RECHECK_DAYS") or "").strip()
+          if rd:
+              payload["set"]["dir_recheck_days"] = rd
+          json.dump(payload, open("cfg.json", "w"))
+          print("keys to set:", list(payload["set"].keys()))
+          PY
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          code=$(curl -sS -m 60 --retry 2 --retry-delay 4 -A "$UA" -X POST -H "Content-Type: application/json" \
+            --data @cfg.json -o resp.json -w "%{http_code}" \
+            "https://craftisle.com/api/admin/config?secret=${CRON_SECRET}") || code=000
+          echo "set http_status=${code}"
+          head -c 800 resp.json || true
+          echo
+          [ "${code}" = "200" ]
+
+      - name: 可选：发测试邮件
+        if: inputs.test_to != ''
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          TEST_TO: ${{ inputs.test_to }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          json.dump({"action": "test_mail", "to": os.environ["TEST_TO"]}, open("test.json", "w"))
+          PY
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          code=$(curl -sS -m 60 --retry 2 --retry-delay 4 -A "$UA" -X POST -H "Content-Type: application/json" \
+            --data @test.json -o test_resp.json -w "%{http_code}" \
+            "https://craftisle.com/api/admin/config?secret=${CRON_SECRET}") || code=000
+          echo "test_mail http_status=${code}"
+          head -c 800 test_resp.json || true
+          echo
+          [ "${code}" = "200" ]
