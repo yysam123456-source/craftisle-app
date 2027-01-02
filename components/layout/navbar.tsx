@@ -57,46 +57,32 @@ export function NavBar({ scroll = false }: NavBarProps) {
           {links && links.length > 0 ? (
             <nav className="hidden md:flex items-center gap-1">
               {links.map((item, index) => {
-                const isDirectory = item.title === "Directory";
-                const linkEl = (
-                <Link
-                  key={isDirectory ? undefined : index}
-                  href={item.disabled ? "#" : item.href}
-                  prefetch={true}
-                  // 🔴 2026-12-17：仅补 a11y 语义（读屏/键盘可感知「当前页」），
-                  //   **不动**下面 startsWith 的视觉高亮判定 —— 那套公式已被
-                  //   190 个工具页依赖，/api-finder 上也天然命中（selectedLayout
-                  //   === "api-finder" ⇒ 只有 API Finder 一项匹配）。
-                  aria-current={item.href === `/${selectedLayout}` ? "page" : undefined}
-                  className={cn(
-                    "relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 group",
-                    item.href.startsWith(`/${selectedLayout}`)
-                      ? "text-primary bg-primary/8"
-                      : "text-foreground/70 hover:text-foreground hover:bg-muted/50",
-                    item.disabled && "cursor-not-allowed opacity-50",
-                  )}
-                >
-                  <span className="relative z-10">{item.title}</span>
-                  {/* Hover 滑条 */}
-                  <span
-                    className={`absolute bottom-0 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-gradient-to-r from-primary to-primary/60 transition-all duration-300 group-hover:w-3/4 ${
-                      item.href.startsWith(`/${selectedLayout}`) ? "w-3/4" : ""
-                    }`}
-                  />
-                </Link>
-                );
-                if (!isDirectory) return linkEl;
                 return (
-                  <div key={index} className="relative group/dir">
-                    {linkEl}
-                    <div className="invisible opacity-0 translate-y-1 group-hover/dir:visible group-hover/dir:opacity-100 group-hover/dir:translate-y-0 focus-within:visible focus-within:opacity-100 absolute left-0 top-full pt-1 transition-all duration-150 z-50">
-                      <div className="min-w-[200px] rounded-xl border border-border/60 bg-background/95 p-1.5 shadow-lg backdrop-blur">
-                        <Link href="/directory" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Browse directory</Link>
-                        <Link href="/directory/curated" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Curated tools</Link>
-                        <Link href="/directory/submit" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Request a listing</Link>
-                      </div>
-                    </div>
-                  </div>
+                  <Link
+                    key={index}
+                    href={item.disabled ? "#" : item.href}
+                    prefetch={true}
+                    // 🔴 2026-12-17：仅补 a11y 语义（读屏/键盘可感知「当前页」），
+                    //   **不动**下面 startsWith 的视觉高亮判定 —— 那套公式已被
+                    //   190 个工具页依赖，/api-finder 上也天然命中（selectedLayout
+                    //   === "api-finder" ⇒ 只有 API Finder 一项匹配）。
+                    aria-current={item.href === `/${selectedLayout}` ? "page" : undefined}
+                    className={cn(
+                      "relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-300 group",
+                      item.href.startsWith(`/${selectedLayout}`)
+                        ? "text-primary bg-primary/8"
+                        : "text-foreground/70 hover:text-foreground hover:bg-muted/50",
+                      item.disabled && "cursor-not-allowed opacity-50",
+                    )}
+                  >
+                    <span className="relative z-10">{item.title}</span>
+                    {/* Hover 滑条 */}
+                    <span
+                      className={`absolute bottom-0 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-gradient-to-r from-primary to-primary/60 transition-all duration-300 group-hover:w-3/4 ${
+                        item.href.startsWith(`/${selectedLayout}`) ? "w-3/4" : ""
+                      }`}
+                    />
+                  </Link>
                 );
               })}
             </nav>

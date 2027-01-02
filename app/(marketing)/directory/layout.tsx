@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 import { PlusCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import AdSlot from "@/components/ads/ad-slot";
+import { getNewListings } from "@/components/directory/new-listings";
+import { DirectorySubnav } from "@/components/directory/directory-subnav";
 
 interface DirectoryLayoutProps {
   children: ReactNode;
@@ -14,6 +16,10 @@ export default function DirectoryLayout({ children }: DirectoryLayoutProps) {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2">
         <AdSlot slot="header-directory" format="horizontal" fullWidth />
       </div>
+
+      {/* 2027-01-02：目录二级导航常驻所有目录页（Browse / Curated tools / Request a listing / Self-hosted），
+          替代原来只在桌面 hover 下拉里、时灵时不灵的入口 */}
+      <DirectorySubnav curatedCount={getNewListings().length} />
 
       {children}
 

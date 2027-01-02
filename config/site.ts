@@ -73,6 +73,8 @@ export const footerLinks: SidebarNavItem[] = [
       { title: "Things you can do", href: "/use" },
       { title: "Compare", href: "/compare" },
       { title: "Directory", href: "/directory" },
+      { title: "Curated tools", href: "/directory/curated" },
+      { title: "Request a listing", href: "/directory/submit" },
       { title: "Topics", href: "/l" },
       { title: "Converters", href: "/c" },
       { title: "Blog", href: "/blog" },

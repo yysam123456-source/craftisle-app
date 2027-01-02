@@ -45,7 +45,7 @@ export function NewListings({ limit = 5 }: { limit?: number }) {
   return (
     <section className="relative border-t border-border/40 py-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-7 flex items-end justify-between gap-4">
+        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-500/15 bg-sky-500/5 px-4 py-1.5 text-sm font-medium text-sky-600 dark:text-sky-400">
               <BadgeCheck className="h-3.5 w-3.5" /> Curated by editors
@@ -58,9 +58,17 @@ export function NewListings({ limit = 5 }: { limit?: number }) {
               Hand-checked third-party tools — each with a note on who it is for, who should skip it, and the closest Craftisle alternative.
             </p>
           </div>
-          <Link href="/directory/curated" className="shrink-0 inline-flex items-center text-sm font-medium text-sky-600 hover:underline">
-            All curated tools <ArrowRight className="ml-1.5 h-4 w-4" />
-          </Link>
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <Link
+              href="/directory/submit"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+            >
+              Request a listing <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/directory/curated" className="inline-flex items-center text-sm font-medium text-sky-600 hover:underline">
+              All curated tools <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
