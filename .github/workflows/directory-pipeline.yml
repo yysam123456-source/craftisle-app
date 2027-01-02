@@ -1,0 +1,129 @@
+name: Directory Pipeline (投稿自动审核 · 自动上线 · 30 天复验)
+
+# ── 这条流水线干什么 ────────────────────────────────────────────────
+# 每 30 分钟跑一轮，全程零人工：
+#   ① POST /api/directory/pipeline {action:"run"}
+#        · 补发 mail_outbox 里积压的邮件
+#        · 对 pending 投稿做预审（垃圾/重复/格式）+ IndexGuard 扫描评分
+#          → 通过 = stage publish_pending；不通过 = 落库 rejected + 回信（带报告）
+#        · 到点（30 天）的已上线条目自动复验：正常推后 30 天；掉分预警 14 天后再看；死链/P0 失败 = remove_pending
+#   ② 把 publish 队列合并进 data/new-listings.json（幂等；remove 队列对应删除）
+#   ③ commit + push 到部署分支 feat/cf-pages-static → Cloudflare Pages 自动构建
+#   ④ 等 Cloudflare Pages 构建 check-run 成功
+#   ⑤ POST {action:"confirm"} → 站点落 published 状态、算下一个 recheck_at、发通过回信（徽章+评分报告）
+#
+# 为什么写仓库靠 Actions：站点运行时没有 GitHub 写权限（仓库是 public，不能放 PAT），
+# 而 Actions 自带 GITHUB_TOKEN + 仓库写权限，并且已有 sync-data.yml 写部署分支的先例。
+# 为什么鉴权用 CRON_SECRET：与 /api/cron/* 同款（仓库 secrets + Workers 机密同名同值），
+# 不需要新增任何密钥。
+#
+# 维护提醒：
+#   · GitHub 连续 60 天无提交会停用定时 workflow —— 若发现停更，去 Actions 页点一次 Enable workflow。
+#   · 需要改阈值时：用 site-config-sync.yml 写 dir_min_score / dir_recheck_days / dir_warn_drop。
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  checks: read
+
+concurrency:
+  group: directory-pipeline
+  cancel-in-progress: false
+
+env:
+  DATA_BRANCH: feat/cf-pages-static
+  SITE_HOST: craftisle.com
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出部署分支
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DATA_BRANCH }}
+          fetch-depth: 0
+
+      - name: ① 跑一轮流水线（预审/评分/复验/补发邮件）
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET}" ]; then echo "::error::缺少仓库 secret CRON_SECRET"; exit 1; fi
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          code=$(curl -sS -m 240 --retry 2 --retry-delay 8 -A "$UA" -X POST \
+            -H "Content-Type: application/json" \
+            -d '{"action":"run","triageLimit":3,"recheckLimit":2}' \
+            -o run.json -w "%{http_code}" \
+            "https://${SITE_HOST}/api/directory/pipeline?secret=${CRON_SECRET}") || code=000
+          echo "run http_status=${code}"
+          if [ "${code}" != "200" ]; then echo "::error::pipeline run 失败 (HTTP ${code})"; head -c 600 run.json || true; exit 1; fi
+          python3 - <<'PY'
+          import json
+          r = json.load(open('run.json'))
+          t = r['triage']; rc = r['recheck']
+          print('triage:', {k: t[k] for k in ('scanned', 'accepted', 'rejected', 'needsInfo', 'manual', 'retryLater')})
+          print('recheck:', {'checked': rc['checked'], 'healthy': rc['healthy'], 'warned': rc['warned'], 'remove': len(rc['removed'])})
+          print('publish queue:', [p['name'] for p in r.get('publish', [])])
+          print('remove queue:', r.get('remove', []))
+          for d in t.get('details', []):
+              print('  triage detail:', d)
+          for d in rc.get('details', []):
+              print('  recheck detail:', d)
+          PY
+
+      - name: ② 合并进 data/new-listings.json
+        id: apply
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/directory_publish.py run.json out
+          echo "changed=$(cat out/changed)" >> "$GITHUB_OUTPUT"
+
+      - name: ③ 提交并推送到部署分支
+        id: commit
+        if: steps.apply.outputs.changed == '1'
+        run: |
+          set -euo pipefail
+          git config user.name "craftisle-pipeline-bot"
+          git config user.email "craftisle-pipeline-bot@users.noreply.github.com"
+          git add data/new-listings.json
+          if git diff --cached --quiet; then echo "no diff"; exit 0; fi
+          git commit -m "chore(directory): auto-publish listings"
+          git push origin "HEAD:${DATA_BRANCH}"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: ④ 等 Cloudflare Pages 构建完成
+        if: steps.commit.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: python3 .github/scripts/wait_pages_build.py "${SHA}" 22
+
+      - name: ⑤ 回调站点确认（落 published 状态 + 发通过回信）
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          pub = json.load(open('out/published.json'))
+          rem = json.load(open('out/removed.json'))
+          json.dump({"action": "confirm", "published": pub, "removed": rem}, open('confirm.json', 'w'))
+          print('confirm payload: published=%d removed=%d' % (len(pub), len(rem)))
+          PY
+          has=$(python3 -c "import json;p=json.load(open('confirm.json'));print('1' if (p['published'] or p['removed']) else '0')")
+          if [ "$has" != "1" ]; then echo "nothing to confirm"; exit 0; fi
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          code=$(curl -sS -m 120 --retry 2 --retry-delay 5 -A "$UA" -X POST \
+            -H "Content-Type: application/json" --data @confirm.json \
+            -o confirm_resp.json -w "%{http_code}" \
+            "https://${SITE_HOST}/api/directory/pipeline?secret=${CRON_SECRET}") || code=000
+          echo "confirm http_status=${code}"
+          head -c 800 confirm_resp.json || true
+          echo
+          [ "${code}" = "200" ]
