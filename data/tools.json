@@ -714,7 +714,7 @@
    "yaml prettifier no signup",
    "yaml formatter browser based"
   ],
-  "description": "Beautify or validate YAML files with proper indentation and syntax checking. Essential for Kubernetes manifests, GitHub Actions workflows, Docker Compose files, and any CI/CD configuration. 100% browser-based.",
+  "description": "Format, validate or minify YAML in the browser. Paste a .yml or .yaml file or drag it onto the page, then choose Beautify to fix indentation and layout, Validate to check the syntax, or Minify to compact it — anchors and aliases are preserved. Handy for Kubernetes manifests, GitHub Actions workflows and Docker Compose files before you commit or apply them.",
   "howToUse": [
    {
     "heading": "Paste YAML content",
@@ -755,6 +755,14 @@
    {
     "q": "Is my data private?",
     "a": "Yes. All processing is in your browser. Sensitive config values are not uploaded."
+   },
+   {
+    "q": "How do I check a Kubernetes manifest or GitHub Actions workflow?",
+    "a": "Paste the YAML or drop the file in, then choose Validate. If the syntax is sound the document checks out; if a line is misindented or a colon is missing, validation reports a problem to fix before applying or committing."
+   },
+   {
+    "q": "Is it safe to paste a YAML file that contains passwords or tokens?",
+    "a": "Processing runs entirely in your browser, so the text is not uploaded anywhere. That said, it is good practice to strip real secrets from config files before pasting them into any web page."
    }
   ],
   "relatedTools": [
@@ -989,7 +997,7 @@
    "Base36 decoder online free",
    "convert to Base36 online free"
   ],
-  "description": "Encode or decode any text to and from Base36 format (digits 0-9 and letters A-Z). Base36 is compact and human-friendly for sharing codes.",
+  "description": "Encode text into Base36 — the compact alphabet of digits 0–9 and letters A–Z — and decode a Base36 string back. Base36 avoids punctuation and is the same regardless of letter case, which makes it convenient for short codes that people read aloud, type by hand or put in a URL or filename. Everything happens in the browser, and invalid characters are ignored when decoding.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -1030,6 +1038,14 @@
    {
     "q": "Can I decode any Base36 string?",
     "a": "As long as it contains only 0-9 and A-Z, yes. Invalid characters are ignored before decoding."
+   },
+   {
+    "q": "Why use Base36 instead of Base32 or Base64?",
+    "a": "Base36 has no symbols and no case distinction: only 0–9 and A–Z, so a code survives being read aloud, retyped or put in a filename. Base64 is denser, but its +, / and = characters need escaping in URLs and can break when copied by hand."
+   },
+   {
+    "q": "Does letter case matter when decoding?",
+    "a": "No. Base36 is case-insensitive, so abc123 and ABC123 decode to the same value. Decoding returns the original text as long as you paste the complete string."
    }
   ],
   "relatedTools": [
@@ -1357,7 +1373,7 @@
    "free online URL encode tool",
    "URL decode online free no upload"
   ],
-  "description": "Encode or decode URL components safely. Converts special characters to percent-encoded format (%20) or back to readable text. Essential for building API requests, handling query parameters, and debugging redirect URLs.",
+  "description": "Percent-encode text for use in a URL, or decode a percent-encoded string back to readable text. Special characters are turned into %XX codes such as %20 for a space, which is what you need when building API requests, adding a query parameter value or untangling a long redirect URL. Encoding runs in your browser; nothing is sent anywhere.",
   "howToUse": [
    {
     "heading": "Paste URL or text",
@@ -1398,6 +1414,14 @@
    {
     "q": "Is my data private?",
     "a": "Yes. All encoding happens in your browser."
+   },
+   {
+    "q": "Why does a space sometimes become %20 and sometimes +?",
+    "a": "In URL paths and most APIs, a space is percent-encoded as %20. HTML form submissions and some query-string parsers instead replace spaces with +. This tool produces %20, which is valid in both paths and query values."
+   },
+   {
+    "q": "A URL looks broken — how do I find out why?",
+    "a": "Decode the URL first to see the readable text and spot spaces or symbols that were left unencoded. Then encode the individual path segments or query values that need it rather than the whole URL."
    }
   ],
   "guideSlug": "url-encoder",
@@ -1422,7 +1446,7 @@
    "Base64 to image decoder",
    "Craftisle image tool"
   ],
-  "description": "Convert images (PNG, JPG, GIF, WebP, SVG) to Base64-encoded strings and back. Useful for embedding images directly in HTML/CSS (data URIs), reducing HTTP requests for small images.",
+  "description": "Convert an image to a Base64 data URI string and back again. Drop in a PNG, JPG, GIF, WebP, SVG, BMP or ICO file to get the encoded text for embedding directly in HTML or CSS, or paste a Base64 string to decode it into an image you can download. The conversion runs in the browser, so the image is never uploaded.",
   "howToUse": [
    {
     "heading": "Upload an image",
@@ -1463,6 +1487,14 @@
    {
     "q": "Is my image data private?",
     "a": "Yes. The conversion happens entirely in your browser. The image is not uploaded to any server."
+   },
+   {
+    "q": "How do I use the Base64 string in HTML or CSS?",
+    "a": "Paste it where the image source goes. In HTML an image tag takes src=\"data:image/png;base64,…\" with the string after the comma; in CSS the same data URI goes inside url(\"data:image/svg+xml;base64,…\")."
+   },
+   {
+    "q": "Can I turn a Base64 string back into an image file?",
+    "a": "Yes. Switch to decode, paste the full Base64 string (including or excluding the data: prefix), and the decoded image can be saved as a normal file."
    }
   ],
   "relatedTools": [
@@ -1560,7 +1592,7 @@
    "online IP address format converter",
    "IPv4 to IPv6 converter online free"
   ],
-  "description": "Convert IP addresses between decimal, hex, octal, and binary representations. Useful for understanding how IP addresses are stored in memory, analyzing low-level network data, and working with historical systems that use octal IP notation.",
+  "description": "Show one IP address in every base at once: dotted decimal, hexadecimal, octal and binary for IPv4, and expanded hex, compressed hex and binary for IPv6. Type or paste an address and copy whichever representation you need — useful for reading low-level network captures, configuring legacy systems that expect octal or single-number IPv4, or checking what an address looks like at the bit level.",
   "howToUse": [
    {
     "heading": "Enter an IP address",
@@ -1601,6 +1633,14 @@
    {
     "q": "Is this useful for subnetting?",
     "a": "Use ip-calc for subnet math. This tool is for format conversion only."
+   },
+   {
+    "q": "How do I read an IPv4 address in binary?",
+    "a": "Each of the four decimal numbers is one octet of eight bits. For example 192.168.1.1 becomes 11000000.10101000.00000001.00000001 — the binary view lines the bits up so you can compare them with a subnet mask."
+   },
+   {
+    "q": "Why do some older tools accept an IP address as one big number?",
+    "a": "Before dotted notation, an IPv4 address could be written as a single 32-bit integer. 127.0.0.1 is 2130706433, or 0x7F000001 in hex — the converter shows that decimal and hex form alongside the dotted address."
    }
   ],
   "relatedTools": [
@@ -2309,7 +2349,7 @@
    "Lorem Ipsum text online free",
    "online Lorem Ipsum generator"
   ],
-  "description": "Generate Lorem Ipsum placeholder text for design mockups, documentation, and UI layouts. Customize paragraph count, sentence length, and starting paragraph. Also supports custom text seed for reproducible output. 100% client-side.",
+  "description": "Generate Lorem Ipsum placeholder text for mockups, wireframes, documentation and test layouts. Set the number of paragraphs, sentences per paragraph and words per sentence, optionally supply your own opening text as a seed for repeatable output, then copy the result or download it as a .txt file. Everything is generated in the browser — up to around 50 paragraphs at a time.",
   "howToUse": [
    {
     "heading": "Set parameters",
@@ -2350,6 +2390,14 @@
    {
     "q": "Is there a word count limit?",
     "a": "You can generate up to ~50 paragraphs at once. For more, generate in batches."
+   },
+   {
+    "q": "What is the standard opening line of Lorem Ipsum?",
+    "a": "The familiar passage begins \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\" It comes from a truncated Latin text by Cicero, and has been used as placeholder copy since the 1500s."
+   },
+   {
+    "q": "Why does the same seed text give the same output?",
+    "a": "Supplying custom seed text makes generation deterministic: the seed is used as the starting point, so re-running with the same seed reproduces the same placeholder text for consistent mockups."
    }
   ],
   "relatedTools": [
@@ -24195,7 +24243,7 @@
    "free browser based wheel spinner",
    "custom wheel spinner online free tool"
   ],
-  "description": "Create a custom spin wheel with your own labels and colors. Add up to 50 segments. Features realistic spin animation, sound effects, and result history. Perfect for giveaways, random name picking, and decision making.",
+  "description": "Build a spinner wheel from your own labels and colours — up to 50 segments — then spin to pick a winner. The stopping point uses cryptographic randomness rather than a predictable animation path, and every result is added to a history list. Good for giveaways, random name picking, classroom draws and settling decisions; your wheel configuration is saved in this browser.",
   "howToUse": [
    {
     "heading": "Add wheel segments",
@@ -24236,6 +24284,14 @@
    {
     "q": "Is there a segment limit?",
     "a": "Up to 50 segments per wheel. For more, consider splitting into multiple wheels."
+   },
+   {
+    "q": "Where is my wheel saved between visits?",
+    "a": "The segments and colours you configure are stored in your browser's local storage, so the wheel is still there when you come back on the same browser. Clearing site data resets it to a blank wheel."
+   },
+   {
+    "q": "Does the history stop a segment from winning twice?",
+    "a": "The history records each result so you can see what was already picked, but every spin is independent and uses fresh randomness — a segment can win again unless you edit it out of the wheel."
    }
   ],
   "relatedTools": [
@@ -24263,7 +24319,7 @@
    "free browser based scoreboard tool",
    "tournament scoreboard online free tool"
   ],
-  "description": "Track scores for games, sports, quizzes, and competitions with a real-time scoreboard. Supports multiple players/teams, undo last change, and fullscreen presentation mode. Perfect for trivia nights, classroom games, and friendly competitions.",
+  "description": "Keep score for games, quizzes, sports and classroom contests on one clean board. Add a name for each player or team, tap + or − to change scores — they animate in real time — undo the last change if you mis-tap, and switch to fullscreen to show the board on a projector or TV. Scores are saved in local storage so a refresh does not wipe the game.",
   "howToUse": [
    {
     "heading": "Add players/teams",
@@ -24304,6 +24360,14 @@
    {
     "q": "Is there an undo feature?",
     "a": "Yes. Click Undo to revert the last score change."
+   },
+   {
+    "q": "How do I run a classroom or trivia scoreboard on a projector?",
+    "a": "Add each team's name, then press Fullscreen and connect the device to the projector or TV. Score changes show up immediately on the big screen, and the scores survive an accidental refresh."
+   },
+   {
+    "q": "I tapped the wrong score — can I fix it?",
+    "a": "Use the Undo button to revert the most recent change, or use the + and − buttons on that team to bring the score back to where it should be."
    }
   ],
   "relatedTools": [
@@ -29061,7 +29125,7 @@
    "compound interest calculator browser",
    "bmi calculator no signup"
   ],
-  "description": "One page with three calculator groups: financial (compound interest, CAGR, mortgage, SIP, inflation, EMI, ROI), business (gross margin, break-even, runway, hourly rate, VAT and discount) and life/practical (BMI, BMR/TDEE, body fat, tip split, fuel cost). Values update as you type and everything runs locally.",
+  "description": "A single page of business, finance and everyday calculators. Choose a group — financial (compound interest, CAGR, mortgage, SIP, inflation, EMI, ROI), business (gross margin, break-even, runway, hourly rate, VAT and discount) or life and practical (BMI, BMR/TDEE, body fat, tip split, fuel cost) — pick the formula, and results update as you type. Inputs stay in the tab and are not sent anywhere; numbers are currency-agnostic.",
   "howToUse": [
    {
     "heading": "Pick a group",
@@ -29102,6 +29166,14 @@
    {
     "q": "Are my inputs stored?",
     "a": "No. Everything stays in this tab and resets on reload."
+   },
+   {
+    "q": "Which calculator should I pick for pricing freelance work?",
+    "a": "Use the hourly rate calculator under Business: enter the income you need, your billable hours and costs, and it works out what to charge per hour. It applies whatever currency you type, since the tools work with plain numbers."
+   },
+   {
+    "q": "Can I use these for a loan or mortgage decision?",
+    "a": "The mortgage and EMI calculators under Financial take a principal, interest rate and term and show the periodic payment. They are arithmetic estimates for planning — check rates and fees with the lender before committing."
    }
   ],
   "relatedTools": [
@@ -31207,7 +31279,7 @@
    "javascript to json",
    "json stringify online"
   ],
-  "description": "Convert JavaScript objects to JSON string. Supports custom indent size. Useful for preparing data for APIs, localStorage, and data export. Handles JavaScript-specific syntax (quotes, functions, etc.) are removed.",
+  "description": "Turn a JavaScript object into valid JSON text. Paste an object written with JS habits — unquoted keys, single-quoted strings, trailing commas — choose an indent of two spaces, four spaces or a tab, and copy the resulting JSON string. Functions and undefined values are dropped the way JSON.stringify does. A quick fix for moving a snippet from source code into an API request or a data file; the input is processed locally in your browser.",
   "howToUse": [
    {
     "heading": "Enter JavaScript object",
@@ -31252,6 +31324,14 @@
    {
     "q": "Is my input uploaded?",
     "a": "No. Stringifying runs locally in the browser, so your data is never transmitted."
+   },
+   {
+    "q": "How do I convert a single-quoted JavaScript object into valid JSON?",
+    "a": "Paste the object as it is — keys without quotes and values in single quotes are both accepted — then stringify. The output uses double-quoted keys and strings, which is what JSON requires for API bodies and storage."
+   },
+   {
+    "q": "Why are my functions or undefined fields missing from the output?",
+    "a": "JSON has no way to represent functions or undefined, so stringify removes them, matching the behaviour of JavaScript's JSON.stringify(). If a field must survive, give it a serialisable value such as null or an empty string before stringifying."
    }
   ],
   "relatedTools": [
@@ -32476,7 +32556,7 @@
    "shorten text",
    "text truncation"
   ],
-  "description": "Shorten text to a maximum length and add '...' when it is cut, so long strings fit where you need them — meta descriptions, table cells, cards, SMS previews or log lines. The input stays as you typed it and only the output is shortened.",
+  "description": "Shorten a long string to a maximum character count, adding '...' at the end whenever the text is cut so readers know it continues. Paste the text, set the limit and copy the shortened version — ideal for meta descriptions, table cells, cards, SMS previews and log lines. The original text stays in the input box; only the output is shortened.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -32521,6 +32601,14 @@
    {
     "q": "Where is truncation useful?",
     "a": "Anywhere a fixed width matters: previews, table columns, meta descriptions and message templates."
+   },
+   {
+    "q": "How do I trim a paragraph to fit a meta description?",
+    "a": "Set the maximum length to your target (search results usually show around 155–160 characters) and copy the shortened output. The tool takes the first characters in order and appends '...' so the cut is visible."
+   },
+   {
+    "q": "What happens if my text is shorter than the limit?",
+    "a": "It is returned unchanged with no '...' added — truncation only happens when the text is longer than the maximum length you set."
    }
   ],
   "relatedTools": [
@@ -33663,7 +33751,7 @@
    "free qr code scanner tool",
    "qr code decode online free"
   ],
-  "description": "Scan QR codes using your device camera or by uploading an image. Decoding runs in the browser with the native BarcodeDetector API — no image is uploaded.",
+  "description": "Scan a QR code with your device camera or from an image file. Decoding uses the browser's native BarcodeDetector API, so the camera feed or uploaded screenshot never leaves your device — no photo is uploaded to a server. Point the camera at the code, copy the decoded text or link, and open it if you trust the source.",
   "howToUse": [
    {
     "heading": "Allow camera or upload",
@@ -33704,6 +33792,14 @@
    {
     "q": "Can it read from a saved image?",
     "a": "Yes. Upload a screenshot or photo containing a QR code to decode it."
+   },
+   {
+    "q": "Why does the scanner say my browser is not supported?",
+    "a": "The native BarcodeDetector API is available in Chrome and Edge on desktop and Android; browsers that do not expose it get a clear notice instead of a broken camera view. Open the page in a supported browser to scan."
+   },
+   {
+    "q": "How do I scan a QR code that is already on my screen?",
+    "a": "Either hold your phone or webcam up to the screen, or take a screenshot of the code and upload the image — uploaded images are decoded in the browser the same way camera frames are."
    }
   ],
   "relatedTools": [
