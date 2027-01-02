@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { trackClientEvent } from "@/lib/client-track";
 import { RequestToolForm } from "@/components/feedback/RequestToolForm";
 import { Button } from "@/components/ui/button";
 import {
@@ -397,6 +398,20 @@ export function ToolsClient({
   // 有检索或筛选时直接给全量：用户已经表达了明确意图，不该再让他多点一次。
   const isFiltering =
     Boolean(search) || Boolean(activeCategory) || showFavoritesOnly || Boolean(activeInputType) || localOnly;
+  // B2（2027-01-02）：搜索事件（q + 结果数）；results=0 的 q 是 B5「需求→供给」选题信号
+  const lastSearchKey = useRef("");
+  useEffect(() => {
+    const q = search.trim();
+    if (q.length < 2) return;
+    const key = q.toLowerCase() + "|" + filtered.length;
+    if (lastSearchKey.current === key) return;
+    const t = setTimeout(() => {
+      lastSearchKey.current = key;
+      trackClientEvent("search", { props: { q, results: filtered.length, src: "tools" } });
+    }, 700);
+    return () => clearTimeout(t);
+  }, [search, filtered.length]);
+
   const visible = showAll || isFiltering ? filtered : filtered.slice(0, INITIAL_GRID);
 
   const categoryCounts: Record<string, number> = {};

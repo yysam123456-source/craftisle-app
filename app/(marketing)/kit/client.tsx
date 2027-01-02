@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, Copy, Link2, Loader2, Save, Star } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
+import { trackClientEvent } from "@/lib/client-track";
 
 type SlimTool = { id: string; title: string; desc?: string; category?: string };
 
@@ -202,6 +203,7 @@ function KitCreate() {
       if (!res.ok) throw new Error(data?.error || "Could not create the link.");
       setUrl(`${window.location.origin}${data.url}`);
       setPhase("done");
+      trackClientEvent("kit_create", { props: { count: Array.isArray(ids) ? ids.length : 0 } });
     } catch (err: any) {
       setError(err?.message || "Could not create the link.");
       setPhase("error");

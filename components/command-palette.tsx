@@ -22,6 +22,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RequestToolForm } from "@/components/feedback/RequestToolForm";
+import { trackClientEvent } from "@/lib/client-track";
 import Link from "next/link";
 import { ToolIcon } from "@/components/tools/ToolIcon";
 import { usePathname, useRouter } from "next/navigation";
@@ -178,6 +179,20 @@ export function CommandPalette() {
     // 同义词表没覆盖到的生说法（比如某个专有名词），退回纯子串，别让用户觉得"没有"。
     return hits.length > 0 ? hits : substringFallback(rows, q);
   }, [rows, query, index, byId, recent, signals, heldKinds, usage]);
+  // B2（2027-01-02）：命令面板搜索事件（q + 结果数），供 B5 选题与零结果分析
+  const lastPaletteKey = useRef("");
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) return;
+    const key = q.toLowerCase() + "|" + results.length;
+    if (lastPaletteKey.current === key) return;
+    const t = setTimeout(() => {
+      lastPaletteKey.current = key;
+      trackClientEvent("search", { props: { q, results: results.length, src: "palette" } });
+    }, 900);
+    return () => clearTimeout(t);
+  }, [query, results.length]);
+
 
   const load = useCallback(async () => {
     if (rows) return;

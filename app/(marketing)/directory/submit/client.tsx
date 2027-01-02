@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { trackClientEvent } from "@/lib/client-track";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Send, CheckCircle, Check } from "lucide-react";
@@ -35,6 +36,7 @@ const CHECKS = [
 export default function SubmitResourcePage() {
   const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
+  const submitStarted = useRef(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [sentName, setSentName] = useState("");
@@ -56,6 +58,10 @@ export default function SubmitResourcePage() {
     };
 
     setError("");
+    if (!submitStarted.current) {
+      submitStarted.current = true;
+      trackClientEvent("submit_start", { props: { src: "directory" } });
+    }
     if (!payload.name || !payload.url) {
       setError("Tool name and URL are required.");
       return;

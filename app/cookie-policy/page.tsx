@@ -60,13 +60,24 @@ export default function CookiePolicyPage() {
                   </ul>
                 </div>
                 <div>
-                  <p className="font-medium text-foreground mb-1">3. Analytics Cookies</p>
+                  <p className="font-medium text-foreground mb-1">3. Anonymous Usage Analytics (first-party)</p>
                   <p>
-                    Help us understand how visitors use our site. We use Vercel Analytics and may use Google Analytics 4. These collect anonymous usage data.
+                    Helps us understand how visitors use the site so we can fix broken tools and improve pages. Our own
+                    first-party analytics script (served from mw.craftisle.com) and our anonymous event endpoint (/api/e)
+                    record page views, dwell time, tool interactions (view / start / complete / rating / favourite),
+                    search terms typed into the site search, outbound link clicks, copy actions and Core Web Vitals.
+                  </p>
+                  <p className="mt-2">
+                    These records are <strong>anonymous</strong>: they use a random ID stored in your browser, never store your
+                    IP address, user agent, email address or file contents, are not used for advertising or profiling, and
+                    are kept for 180 days. We honor the browser&apos;s Do Not Track (DNT) setting — when it is on, our
+                    event endpoint records nothing. Because this is first-party, aggregate-only measurement needed to
+                    operate and improve the site, it runs without requiring advertising consent; Google Analytics 4
+                    and advertising scripts, when enabled, still load only after you click &quot;Accept All&quot;.
                   </p>
                   <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li><code className="text-xs bg-muted px-1 rounded">_va</code> — Vercel Analytics (anonymous)</li>
-                    <li><code className="text-xs bg-muted px-1 rounded">_ga, _ga_*</code> — Google Analytics 4 (anonymous, if enabled)</li>
+                    <li><code className="text-xs bg-muted px-1 rounded">craftisle-anon-id</code> — random anonymous ID (localStorage, not a cookie)</li>
+                    <li><code className="text-xs bg-muted px-1 rounded">_ga, _ga_*</code> — Google Analytics 4 (only if GA4 is configured and you accepted)</li>
                   </ul>
                 </div>
                 <div>

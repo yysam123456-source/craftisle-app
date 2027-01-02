@@ -35,6 +35,10 @@ export async function GET(req: Request) {
     totals: {} as Record<string, number>,
     funnel: { views: 0, starts: 0, completes: 0, startRate: 0, completeRate: 0 },
     ratings: { up: 0, down: 0 },
+    events: [] as Array<{ name: string; n: number; users: number }>,
+    zeroResultSearches: [] as Array<{ q: string; n: number }>,
+    aiReferrals: [] as Array<{ source: string; n: number }>,
+    outbound: [] as Array<{ domain: string; n: number }>,
     topTools: [] as Array<{ id: string; views: number; starts: number; completes: number; completeRate: number }>,
     daily: [] as Array<{ date: string; views: number; starts: number; completes: number }>,
     generatedAt: new Date().toISOString(),
@@ -75,6 +79,34 @@ export async function GET(req: Request) {
       `SELECT coalesce(props->>'rating', '') AS v, count(*) AS n FROM client_event
         WHERE created_at > now() - ($1::int * interval '1 minute') AND name = 'tool_rating'
         GROUP BY 1`,
+      minutes,
+    );
+
+    // B2（2027-01-02）：事件分布 / 零结果搜索 / AI 引荐 / 外链点击（供工作台与 B5 选题）
+    const eventRows = await prisma.$queryRawUnsafe<Array<{ name: string; n: bigint | number; u: bigint | number }>>(
+      `SELECT name, count(*) AS n, count(distinct anon_id) AS u FROM client_event
+        WHERE created_at > now() - ($1::int * interval '1 minute')
+        GROUP BY name ORDER BY n DESC`,
+      minutes,
+    );
+    const zeroSearchRows = await prisma.$queryRawUnsafe<Array<{ q: string; n: bigint | number }>>(
+      `SELECT q, count(*) AS n FROM (
+         SELECT props->>'q' AS q FROM client_event
+          WHERE created_at > now() - ($1::int * interval '1 minute')
+            AND name = 'search' AND props->>'results' = '0'
+       ) t WHERE coalesce(q, '') <> '' GROUP BY q ORDER BY n DESC LIMIT 20`,
+      minutes,
+    );
+    const aiRefRows = await prisma.$queryRawUnsafe<Array<{ s: string; n: bigint | number }>>(
+      `SELECT coalesce(props->>'source', '') AS s, count(*) AS n FROM client_event
+        WHERE created_at > now() - ($1::int * interval '1 minute') AND name = 'ai_referral'
+        GROUP BY 1 ORDER BY n DESC LIMIT 20`,
+      minutes,
+    );
+    const outboundRows = await prisma.$queryRawUnsafe<Array<{ d: string; n: bigint | number }>>(
+      `SELECT coalesce(props->>'link_domain', '') AS d, count(*) AS n FROM client_event
+        WHERE created_at > now() - ($1::int * interval '1 minute') AND name = 'outbound_click'
+        GROUP BY 1 ORDER BY n DESC LIMIT 20`,
       minutes,
     );
 
@@ -129,6 +161,10 @@ export async function GET(req: Request) {
       totals,
       funnel: { views, starts, completes, startRate: pct(starts, views), completeRate: pct(completes, views) },
       ratings: { up, down },
+      events: eventRows.map((r) => ({ name: r.name, n: num(r.n), users: num(r.u) })),
+      zeroResultSearches: zeroSearchRows.filter((r) => r.q).map((r) => ({ q: r.q, n: num(r.n) })),
+      aiReferrals: aiRefRows.filter((r) => r.s).map((r) => ({ source: r.s, n: num(r.n) })),
+      outbound: outboundRows.filter((r) => r.d).map((r) => ({ domain: r.d, n: num(r.n) })),
       topTools,
       daily,
       generatedAt: new Date().toISOString(),

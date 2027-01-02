@@ -1,35 +1,16 @@
 /**
- * 匿名事件上报（客户端）—— 只有点了「Accept All」才发；
- * 拒绝时丢弃；还没做选择时先暂存在内存里，等用户点了 Accept All 再补发。
- * 失败静默，绝不影响工具使用。事件表与查询口径见 lib/events.ts。
+ * 匿名事件上报（客户端）—— 2027-01-02 B2 统一口径
  *
- * 2027-01-02 修正：此前「未表态」直接 no-op，而 Cookie 横幅要等 800ms 才出现、
- * 首次访问者的 tool_view 在页面挂载瞬间就上报——于是首次访问的 tool_view 永远丢失，
- * 事件表只能记录回头客的浏览（实测 2027-01-01 单日只有 5 条，漏斗不可用）。
- * 现在未表态时事件进内存队列，用户点了 Accept All 立刻补发，点了 Essential Only 清空。
+ * 口径（D2-1）：第一方匿名使用统计 = 站内必要分析（无 PII、不用于广告、尊重 DNT）；
+ * 不再等 Cookie 横幅「Accept All」，否则首次访问者的事件全丢（实测 30 天只有个位数）。
+ * GA4 / 广告脚本仍然仅同意后加载（components/analytics.tsx 未改）。
+ *
+ * 字段裁剪：props 最多 8 个键；键名 [a-zA-Z0-9_]；字符串 ≤80；boolean 转 1/0；数字保留。
+ * 服务端（app/api/e/route.ts）再裁剪一次并校验事件名白名单。
  */
-const CONSENT_KEY = "craftisle-cookie-consent";
 const ANON_KEY = "craftisle-anon-id";
-const MAX_QUEUE = 30;
-
-type ConsentState = "accepted" | "denied" | null;
-
-function readConsent(): ConsentState {
-  try {
-    const m = document.cookie.match(/(?:^|; )craftisle-cookie-consent=([^;]*)/);
-    const v = m ? decodeURIComponent(m[1]) : null;
-    const eff =
-      v === "accepted" || v === "denied"
-        ? v
-        : typeof localStorage !== "undefined"
-          ? localStorage.getItem(CONSENT_KEY)
-          : null;
-    if (eff === "accepted" || eff === "denied") return eff;
-    return null;
-  } catch {
-    return null;
-  }
-}
+const MAX_KEYS = 8;
+const MAX_STR = 80;
 
 function anonId(): string {
   try {
@@ -48,40 +29,32 @@ function anonId(): string {
   }
 }
 
-let pending: string[] = [];
-let listenerBound = false;
-
-function send(body: string): void {
-  try {
-    void fetch("/api/e", {
-      method: "POST",
-      keepalive: true,
-      headers: { "Content-Type": "application/json" },
-      body,
-    }).catch(() => {});
-  } catch {
-    /* never break the page for analytics */
+export function cleanEventProps(props: Record<string, unknown> | undefined): Record<string, string | number> {
+  const out: Record<string, string | number> = {};
+  if (!props || typeof props !== "object") return out;
+  let n = 0;
+  for (const [k, v] of Object.entries(props)) {
+    if (n >= MAX_KEYS) break;
+    if (!/^[a-zA-Z0-9_]{1,32}$/.test(k)) continue;
+    if (typeof v === "number" && Number.isFinite(v)) {
+      out[k] = Math.round(v * 1000) / 1000;
+      n++;
+    } else if (typeof v === "boolean") {
+      out[k] = v ? 1 : 0;
+      n++;
+    } else if (typeof v === "string") {
+      const s = v.trim();
+      if (!s) continue;
+      out[k] = s.slice(0, MAX_STR);
+      n++;
+    }
   }
-}
-
-function flushPending(): void {
-  const queued = pending;
-  pending = [];
-  for (const body of queued) send(body);
-}
-
-function bindConsentListener(): void {
-  if (listenerBound || typeof window === "undefined") return;
-  listenerBound = true;
-  window.addEventListener("cookie-consent-accepted", () => flushPending());
-  window.addEventListener("cookie-consent-denied", () => {
-    pending = [];
-  });
+  return out;
 }
 
 export function trackClientEvent(
   name: string,
-  opts?: { toolId?: string; props?: Record<string, string | number | boolean> },
+  opts?: { toolId?: string; props?: Record<string, unknown> },
 ): void {
   try {
     if (typeof window === "undefined") return;
@@ -91,18 +64,14 @@ export function trackClientEvent(
       t: opts?.toolId ?? "",
       p: window.location.pathname,
       a: anonId(),
-      x: opts?.props ?? {},
+      x: cleanEventProps(opts?.props),
     });
-    const state = readConsent();
-    if (state === "accepted") {
-      send(body);
-      return;
-    }
-    if (state === "denied") return;
-    // 还没有做选择：先暂存，等 Cookie 横幅的 Accept All
-    bindConsentListener();
-    if (pending.length >= MAX_QUEUE) pending.shift();
-    pending.push(body);
+    void fetch("/api/e", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body,
+    }).catch(() => {});
   } catch {
     /* never break the page for analytics */
   }

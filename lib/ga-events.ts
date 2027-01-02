@@ -14,6 +14,14 @@ declare global {
   }
 }
 
+/**
+ * 2027-01-02（B2 数据底座）：trackEvent 改为「第一方优先」——
+ *   ① 所有事件转发到 lib/client-track.ts → POST /api/e → client_event 表（自有数据，30 天可查）
+ *   ② 仅当页面加载了 GA4（window.gtag 存在，即已配置且同意）时才额外双发 GA4
+ * 之前 gtag 不存在时直接 return，导致 GA4 停掉后所有事件静默丢失。
+ */
+import { trackClientEvent } from "./client-track";
+
 type EventParams = Record<string, string | number | boolean | undefined>;
 
 function gtagAvailable(): boolean {
@@ -21,6 +29,19 @@ function gtagAvailable(): boolean {
 }
 
 export function trackEvent(eventName: string, params?: EventParams): void {
+  try {
+    const toolId = typeof params?.tool_id === "string" ? params.tool_id : "";
+    const props: Record<string, unknown> = {};
+    if (params) {
+      for (const [k, v] of Object.entries(params)) {
+        if (k === "tool_id" || v === undefined || v === null || v === "") continue;
+        props[k] = v;
+      }
+    }
+    trackClientEvent(eventName, { toolId, props });
+  } catch {
+    /* analytics is best-effort */
+  }
   if (!gtagAvailable()) return;
   window.gtag("event", eventName, params);
 }
