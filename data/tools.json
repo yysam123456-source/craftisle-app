@@ -2038,7 +2038,7 @@
    "free online regex tester",
    "regex pattern tester online"
   ],
-  "description": "Test regular expressions against sample text with real-time matching highlights. Supports JavaScript, Python, and PCRE regex flavors. Features match groups display, replace preview, and common pattern library. Essential for form validation, data extraction, and text processing.",
+  "description": "Test a regular expression against sample text with real-time highlighted matches. Switch between JavaScript, Python and PCRE flavours, expand the match groups that were captured, preview a replace with your own replacement string, and start from the built-in library of common patterns for emails, URLs and more. Useful for form validation, log parsing and data extraction — matching runs in your browser, so the test text never leaves the page.",
   "howToUse": [
    {
     "heading": "Enter a regex pattern",
@@ -2087,6 +2087,14 @@
    {
     "q": "Is the text I test my regex against uploaded?",
     "a": "No. Matching runs in your browser, so the test text stays on your device."
+   },
+   {
+    "q": "How do I see the parts captured by a regex group?",
+    "a": "Wrap the part you want in parentheses, for example (\\d{4})-(\\d{2}), and run the pattern: every captured group is listed below the highlighted match so you can check each piece separately."
+   },
+   {
+    "q": "Can I preview the result of a find-and-replace before running it in code?",
+    "a": "Yes. Enter a replacement string in the replace field and the tool shows the text as it would look after the substitution, so you can confirm the pattern and replacement together before applying them."
    }
   ],
   "relatedTools": [
@@ -4664,7 +4672,7 @@
    "mono stems",
    "extract vocal channel"
   ],
-  "description": "Splitting gives you stems, not a remix. Each channel becomes its own mono file at the original sample rate, so a vocal panned hard left can be pulled out, checked, or replaced without touching the other side.Peak level per channel is shown before you split. A channel reading silence is usually a mono file stored in a stereo container, or a cable that was never plugged in — both worth knowing before you spend an hour editing an empty track.Multichannel files work too: 5.1 sources yield six monos, labelled in standard order. Everything is decoded in the tab, so unreleased material never leaves the machine.",
+  "description": "Splitting gives you stems, not a remix. Drop in an MP3, WAV, M4A, OGG or FLAC file and each channel becomes its own mono file at the original sample rate, named left and right, so a vocal panned hard left can be pulled out, checked or replaced without touching the other side. Per-channel peak levels are shown before you split — a channel reading silence is usually a mono file stored in a stereo container, or an unplugged cable. Multichannel files work too: 5.1 sources yield six monos in standard order, and everything is decoded in the tab so nothing leaves the machine.",
   "howToUse": [
    {
     "heading": "Drop the file",
@@ -4713,6 +4721,14 @@
    {
     "q": "Are files uploaded?",
     "a": "No, decoding runs locally."
+   },
+   {
+    "q": "Which file formats can I split?",
+    "a": "MP3, WAV, M4A, OGG and FLAC are accepted, and multichannel files are supported as well — a 5.1 source produces six mono WAV files labelled in the standard channel order."
+   },
+   {
+    "q": "What is the output format?",
+    "a": "Each channel is written as a mono WAV at the original sample rate, named with its left or right (or channel) label, and you download them one by one after the split."
    }
   ],
   "relatedTools": [
@@ -6753,7 +6769,7 @@
    "block grid",
    "quilting planner"
   ],
-  "description": "A quilt is a grid with two numbers that decide everything else: how big each block finishes, and how wide the strips between them are. Change the sashing and the whole size moves. Enter the block size, rows and columns, sashing width and border width. The page draws the layout to scale, alternating block colours so the grid reads, and reports the finished width and height, the block count and the total area of sashing. Fabric estimates are the part most often got wrong on paper: the strip area divided by a 42 inch usable width gives yards, and ten percent on top covers the seams and the straightening cuts. ",
+  "description": "A quilt is a grid with two numbers that decide everything else: how big each block finishes and how wide the strips between them are. Enter the block size, rows, columns, sashing width and border width — change the sashing and the whole finished size moves with it. The page draws the layout to scale with alternating block colours so the grid reads, and reports the finished width and height, block count and total sashing area. Fabric yardage is estimated from the strip area at a 42-inch usable width plus ten percent for seams and straightening cuts.",
   "howToUse": [
    {
     "heading": "Set the blocks",
@@ -6802,6 +6818,14 @@
    {
     "q": "Is the preview to scale?",
     "a": "Yes, relative to the finished size."
+   },
+   {
+    "q": "How does it estimate how much fabric I need?",
+    "a": "It divides the strip area by a 42-inch usable fabric width to get yards, then adds ten percent for seam allowances and straightening cuts, and reports the total alongside the finished quilt size."
+   },
+   {
+    "q": "Can I set different sashing and border widths?",
+    "a": "Yes. Sashing width and border width are separate inputs, so a narrow sashing with a wide border — or no border at all — recalculates the finished dimensions and fabric estimate as you change them."
    }
   ],
   "relatedTools": [
@@ -6824,7 +6848,7 @@
    "panel labels",
    "svg figure"
   ],
-  "description": "Journal figures are grids of panels with letters in the corner, and the layout is usually rebuilt by hand in a drawing program for every revision. The arithmetic is simple and repetitive. Choose the panel count and column count, the total size in millimetres, and the gap. The page computes even panels, places the labels in reading order at the top left of each, and previews the arrangement at scale. The export is an SVG in millimetres, so it drops into Illustrator, Inkscape or a LaTeX pipeline without resampling. The grey blocks are placeholders: keep the coordinates and swap in the artwork. ",
+  "description": "Journal figures are grids of panels with letters in the corner, and the layout is usually rebuilt by hand in a drawing program for every revision. Choose two to eight panels and up to four columns, the total width and height in millimetres, and the gap between them; the page computes even panels, places the labels in reading order at the top left of each and previews the arrangement to scale. Export is an SVG in true millimetres that drops into Illustrator, Inkscape or a LaTeX pipeline without resampling — the grey blocks are placeholders: keep the coordinates and swap in your artwork.",
   "howToUse": [
    {
     "heading": "Set the count",
@@ -6860,19 +6884,27 @@
   "faq": [
    {
     "q": "Are panels equal?",
-    "a": ".Yes, except a final odd panel, which keeps the column width."
+    "a": "Yes, except a final odd panel, which keeps the column width."
    },
    {
     "q": "Can labels be moved?",
-    "a": ".Edit the SVG; the label sits in the panel's top left."
+    "a": "Edit the SVG; the label sits in the panel's top left."
    },
    {
     "q": "Which font is used?",
-    "a": ".Helvetica with Arial as the fallback, bold."
+    "a": "Helvetica with Arial as the fallback, bold."
    },
    {
     "q": "Is it rasterised?",
-    "a": ".No, the export is vector SVG."
+    "a": "No, the export is vector SVG."
+   },
+   {
+    "q": "What paper and figure widths does it suit?",
+    "a": "Any size you type, since the total width and height are given in millimetres and the preview is drawn to that scale — single-column, double-column and full-page journal figures all work the same way."
+   },
+   {
+    "q": "Why are the panels shown as grey blocks?",
+    "a": "They are placeholders marking each panel's exact position and size. Export the SVG, then place your images over the blocks using the coordinates — that keeps the grid precise without the page trying to insert the artwork for you."
    }
   ],
   "relatedTools": [
@@ -6895,7 +6927,7 @@
    "ofx converter",
    "accounting import"
   ],
-  "description": "Accounting tools import OFX, but the reconciliation work usually happens in a spreadsheet. Moving the transactions across by hand is where a sign error or a dropped row gets introduced. Drop the file and the parser reads the statement: bank and account identifiers, the currency, the balance if present, and each transaction with its date, amount, type, name, memo and fit id. Amounts keep their sign, so a debit stays negative. The workbook is written in the browser with one sheet. It opens directly in Excel, Numbers, LibreOffice and online suites, and the transaction count plus the net total are shown before you download so a wrong file is obvious immediately. ",
+  "description": "Accounting tools import OFX, but the reconciliation work usually happens in a spreadsheet, and moving transactions across by hand is where a sign error or a dropped row creeps in. Drop an OFX or QFX file and the parser reads the statement — bank and account identifiers, currency, balance if present, and every transaction with its date, amount, type, name, memo and fit id. Amounts keep their sign, so a debit stays negative. The workbook is written in the browser with one sheet, opens in Excel, Numbers, LibreOffice and online suites, and shows the transaction count and net total before download so a wrong file is obvious at once.",
   "howToUse": [
    {
     "heading": "Drop the file",
@@ -6944,6 +6976,14 @@
    {
     "q": "Can I get CSV instead?",
     "a": "Use the OFX to CSV tool."
+   },
+   {
+    "q": "What if my file does not parse?",
+    "a": "The file needs an OFX header or an OFX root element, in either the SGML or the XML variant. Files that only look similar, such as plain CSV bank exports, should be converted with the CSV tools instead."
+   },
+   {
+    "q": "How is the transaction count and net total useful?",
+    "a": "Both are shown before you download the .xlsx. If the count differs from your statement, or the net total does not match the closing balance change, you know the file is wrong or incomplete before importing it into your books."
    }
   ],
   "relatedTools": [
@@ -7959,7 +7999,7 @@
    "month grid",
    "routine tracker"
   ],
-  "description": "Habit apps ask for an account before they show a grid. A month of ticked boxes is enough for most people, and it does not need a login. Type the habit name, pick the month, and click the days you did it. The counters show how many days this month, the current run, and the longest run recorded for that habit, so a lapse reads as a number rather than a feeling. Several habits can live side by side; each keeps its own set of days and you switch between them with the chips. Everything is stored in this browser's local storage, which means it survives a refresh and does not survive clearing site data. ",
+  "description": "Habit apps ask for an account before they show a grid. A month of ticked boxes is enough for most people, and it needs no login. Type the habit name, pick the month and click the days you did it. The counters show how many days this month, the current run and the longest run recorded for that habit, so a lapse reads as a number rather than a feeling. Several habits live side by side as chips. Everything is stored in this browser's local storage, so it survives a refresh but not clearing site data.",
   "howToUse": [
    {
     "heading": "Name the habit",
@@ -8008,6 +8048,14 @@
    {
     "q": "Does a missed day break the streak?",
     "a": "Yes, the current run restarts at the next marked day."
+   },
+   {
+    "q": "How do I set up a second habit?",
+    "a": "Create it as a new entry with its own name — each habit keeps its own set of marked days and its own counters, and the chips under the grid switch between them."
+   },
+   {
+    "q": "Can I go back and mark days from earlier this month?",
+    "a": "Yes. Pick the month and click any day in the grid to mark it, or click a marked day again to unmark it; the counters recalculate immediately."
    }
   ],
   "relatedTools": [
@@ -8527,7 +8575,7 @@
    "mortgage comparison",
    "loan payment"
   ],
-  "description": "A lower monthly payment is the easiest number to sell and the least informative. Shortening or stretching the term moves the payment one way and the total interest the other, so two offers rarely rank the same on both. Enter each offer's principal, rate and term. The table computes the payment and the total interest for each, marks the cheapest by total interest, and states the gap between the best and the worst in money rather than in percentages. Offers with different principals should not be compared here — this compares financing terms for the same amount. If the principals differ, compare the rates first and come back. ",
+  "description": "A lower monthly payment is the easiest number to sell and the least informative. Enter each offer's name, principal, annual rate and term in years; the table computes the monthly payment and total interest for each, marks the offer that is cheapest by total interest, and states the gap between best and worst in money rather than percentages. Shortening or stretching the term moves the payment one way and the interest the other, so two offers rarely rank the same on both. Compare terms for the same amount — if the principals differ, compare the rates first.",
   "howToUse": [
    {
     "heading": "Enter each offer",
@@ -8576,6 +8624,14 @@
    {
     "q": "Is my data stored?",
     "a": "No, it stays in the browser."
+   },
+   {
+    "q": "How is the monthly payment calculated?",
+    "a": "Each offer is priced as a standard fixed-rate amortising loan from its principal, annual rate and term in years, giving the payment that pays it off exactly over the term and the total interest paid across all payments."
+   },
+   {
+    "q": "Can I compare more than two offers at once?",
+    "a": "Yes. Add every offer you have been given — the table shows each one's payment and total interest, marks the cheapest and reports the difference in money between the best and the worst."
    }
   ],
   "relatedTools": [
@@ -9521,7 +9577,7 @@
    "video duration at speed",
    "listen faster"
   ],
-  "description": "A forty-hour audiobook at 1.5× is not twenty-six hours and forty minutes by instinct, and the difference matters when you are deciding whether a course fits in a weekend. Enter the original runtime and pick a speed. The page gives the new duration to the second, the time saved, how many minutes each hour yields, and what share of the original you are skipping. The table underneath repeats the calculation at 0.75× to 3×, which is the honest way to see the diminishing return: going from 1× to 1.5× saves twenty minutes an hour, while 2× to 2.5× saves only twelve — and comprehension drops faster than the number does. ",
+  "description": "A forty-hour audiobook at 1.5× is not twenty-six hours and forty minutes by instinct, and the difference matters when deciding whether a course fits into a weekend. Enter the original runtime in minutes and pick a speed from 0.75× to 3×; the page gives the new duration as h:mm:ss, the time saved, how many minutes each hour yields and what share of the original you are skipping. The table underneath repeats the calculation across the whole range, showing the diminishing return — 1× to 1.5× saves twenty minutes an hour while 2× to 2.5× saves only twelve.",
   "howToUse": [
    {
     "heading": "Enter the runtime",
@@ -9570,6 +9626,14 @@
    {
     "q": "Is anything uploaded?",
     "a": "No, it is a multiplication."
+   },
+   {
+    "q": "How do I calculate how long a video takes at 1.5×?",
+    "a": "Enter its runtime in minutes and select 1.5×: the result is the runtime divided by 1.5, shown as h:mm:ss along with the time saved and the share skipped."
+   },
+   {
+    "q": "Does the calculator assume pitch-corrected playback?",
+    "a": "Yes — it is pure duration arithmetic. Whether the player corrects pitch or not does not change how long the content takes, only how it sounds."
    }
   ],
   "relatedTools": [
@@ -26968,7 +27032,7 @@
    "online image border browser",
    "Craftisle image border"
   ],
-  "description": "Add customizable solid-color borders to images. Set border width (px), color (HEX or color picker), and padding between image and border. Supports round corners and shadow effects. Essential for product photos, social media posts, and framed screenshots.",
+  "description": "Add a solid-colour border to an image: set the border width in pixels, choose the colour with the HEX field or the colour picker, add rounded corners, a shadow and optional padding between image and border for a mat or frame effect. Apply, preview the result and download it — useful for product photos, social media posts and framed screenshots. Rendering happens server-side; the image is held in memory for that one request and is not written anywhere.",
   "howToUse": [
    {
     "heading": "Upload an image",
@@ -27017,6 +27081,14 @@
    {
     "q": "Are the images I add borders to uploaded?",
     "a": "Yes — border rendering is server-side, so the image is uploaded. It is held in memory for that one request and not written anywhere."
+   },
+   {
+    "q": "What is the padding option for?",
+    "a": "Padding is the gap between the picture and the border. Set it to zero for a tight frame, or to a value such as 16 px to create a mat or picture-frame look around the image."
+   },
+   {
+    "q": "How do I choose a border colour?",
+    "a": "Type a HEX value such as #1f2937 into the colour field or pick a colour with the picker; the same colour is applied evenly to all sides when you click Apply."
    }
   ],
   "relatedTools": [
@@ -30072,7 +30144,7 @@
    "csv json converter",
    "csv to json array"
   ],
-  "description": "Convert CSV (Comma-Separated Values) data to JSON format. Supports two output formats: array of objects (each row is an object with column names as keys) or array of arrays (first row as headers). Custom delimiter support (comma, semicolon, tab, pipe).",
+  "description": "Convert CSV data into JSON. The first row becomes the keys: choose an array of objects (each row is an object keyed by column name) or an array of arrays for minimal output. Select the delimiter — comma, semicolon, tab or pipe — and quoted values containing delimiters are handled correctly. The JSON comes out formatted with two-space indentation, ready to copy or download as a .json file, and nothing is uploaded since parsing runs in your browser.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -30121,6 +30193,14 @@
    {
     "q": "Is it safe to convert a CSV containing customer data?",
     "a": "Yes. Parsing and conversion happen in your browser; the file contents are not transmitted."
+   },
+   {
+    "q": "Can I convert a tab-separated or semicolon-separated file?",
+    "a": "Yes. Pick the matching delimiter — tab for TSV files, semicolon for many European Excel exports, pipe for database dumps — and the file is split into columns exactly the same way as with commas."
+   },
+   {
+    "q": "Can I download the JSON as a file?",
+    "a": "Yes. After clicking Convert, copy the output to the clipboard or use the download option to save it as a .json file, formatted with two-space indentation so it is easy to read or commit."
    }
   ],
   "relatedTools": [
@@ -32896,7 +32976,7 @@
    "zero-width space",
    "BOM detector"
   ],
-  "description": "Scan text for invisible characters that break search, diffs and parsers — zero-width space (U+200B), BOM (U+FEFF), ZWNJ (U+200C), ZWJ (U+200D) and word joiner (U+2060). Paste the text and review what is hiding in it; the scan happens locally in your browser.",
+  "description": "Scan text for invisible characters that break search, diffs and parsers — zero-width space (U+200B), BOM (U+FEFF), zero-width non-joiner (U+200C), zero-width joiner (U+200D) and word joiner (U+2060). Paste the text, click Detect, and review what is hiding in it and where it came from, then fix the text before it reaches a database, a template or a CSV import. The scan runs locally in your browser, which matters when the text may carry invisible tracking characters.",
   "howToUse": [
    {
     "heading": "Paste text",
@@ -32945,6 +33025,14 @@
    {
     "q": "Where do hidden characters usually come from?",
     "a": "Copy-paste from PDFs, word processors, web pages and CMS exports — they are invisible on screen but can break matching, sorting and parsing."
+   },
+   {
+    "q": "How do I remove a hidden character once I find it?",
+    "a": "Delete the reported character from your text — or retype the affected words — and run Detect again until the report comes back clean, then paste the cleaned text into its destination."
+   },
+   {
+    "q": "Why does my search or diff fail even though the text looks identical?",
+    "a": "Two strings can look the same on screen while differing by an invisible character such as a zero-width space or BOM. Scanning both versions shows which one carries the extra character, which explains the mismatch."
    }
   ],
   "relatedTools": [
@@ -32965,7 +33053,7 @@
    "is leap year",
    "leap year calculator"
   ],
-  "description": "Check one or more years and see whether each is a leap year. A year is a leap year if it is divisible by 4, except century years, which must be divisible by 400 — so 2000 is, and 1900 and 2100 are not.",
+  "description": "Check one or more years and see whether each is a leap year. Type or paste years, one per line, and click Check Leap Years. A year is a leap year if it is divisible by 4, except century years, which must be divisible by 400 — so 2000 is, while 1900 and 2100 are not. Handy for testing date code, planning recurring events on 29 February and settling calendar questions.",
   "howToUse": [
    {
     "heading": "Enter years",
@@ -33010,6 +33098,14 @@
    {
     "q": "Why does the century rule matter?",
     "a": "Without it the calendar would drift by nearly a day every century, which shows up as off-by-one date bugs in scheduling, billing and birthday code."
+   },
+   {
+    "q": "Can I check a list of years at once?",
+    "a": "Yes. Enter or paste one year per line and click Check Leap Years; each year is reported as a leap year or not, so a whole century of test cases can be verified in one pass."
+   },
+   {
+    "q": "How do I tell whether a year is divisible by 400?",
+    "a": "Divide it: 2000 ÷ 400 = 5 exactly, so 2000 is a leap year; 2100 ÷ 400 = 5.25, so it is not. Only century years need this extra check — every other year just needs to be divisible by 4."
    }
   ],
   "relatedTools": [
