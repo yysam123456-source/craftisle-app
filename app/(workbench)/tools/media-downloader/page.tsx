@@ -102,6 +102,11 @@ export async function generateMetadata(): Promise<Metadata> {
   
     },
   
+    // 2027-01-02：第三方平台视频下载工具（含去水印文案）是 AdSense 内容政策里
+    // 「可能助长版权侵权」的高风险页，且 GSC 28 天 0 曝光、不带来自然流量。
+    // 保留工具本身可用，但不再让搜索引擎收录（noindex, follow），sitemap 同步排除。
+    robots: { index: false, follow: true },
+  
   };
 }
 

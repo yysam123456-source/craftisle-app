@@ -317,8 +317,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 「原创、可回访、不依赖上游数据」的内容；而 directory 降级为补充资源库。
   // 此前给工具页 0.6、给 compare 组合页 0.5，等于把最强的资产和最强的负资产
   // 摆在同一个权重档位上，与产品定位正好相反。
+  // 2027-01-02：media-downloader 已改 noindex（AdSense 版权风险 + 0 曝光），不进 sitemap。
+  const NOINDEX_TOOL_IDS = new Set(["media-downloader"]);
   const toolPages = Object.keys(toolMeta)
-    .filter((id) => !standaloneIds.has(id))
+    .filter((id) => !standaloneIds.has(id) && !NOINDEX_TOOL_IDS.has(id))
     .map((id) => ({
       url: `${baseUrl}/tools/${id}`,
       changeFrequency: "weekly" as const,
