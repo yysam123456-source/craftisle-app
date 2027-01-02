@@ -193,7 +193,7 @@
    "SHA-512 generator free",
    "Craftisle hash tool"
   ],
-  "description": "Generate MD5, SHA-1, SHA-256 and SHA-512 hashes from the same text in one pass. Useful for reproducing published checksums, comparing duplicate content and understanding how Git identifies commits. 100% client-side.",
+  "description": "Generate MD5, SHA-1, SHA-256 and SHA-512 digests from the same text in one pass — no algorithm picker to forget. Type or paste the text and copy the hexadecimal hash you need. Useful for reproducing published checksums, comparing duplicate content and understanding how Git identifies commits. All hashing happens in your browser.",
   "howToUse": [
    {
     "heading": "Paste or type input",
@@ -238,6 +238,14 @@
    {
     "q": "Is my data private?",
     "a": "Yes. All hashing happens in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "How do I check whether two pieces of text are identical?",
+    "a": "Hash both with SHA-256 and compare the digests. Identical input always produces the same hash, while even a one-character change produces a completely different digest — much easier to compare than long strings by eye."
+   },
+   {
+    "q": "Why does the same text always produce the same hash?",
+    "a": "A hash function is deterministic: the same input always yields the same fixed-length output. That is what makes hashes useful as fingerprints — and it is also why hashing is not encryption, since anyone can hash a guess and compare."
    }
   ],
   "guideSlug": "hash-algorithms",
@@ -1195,7 +1203,7 @@
    "base 2 to base 16 converter online",
    "online number system converter free"
   ],
-  "description": "Convert numbers between binary (base-2), octal (base-8), decimal (base-10), hexadecimal (base-16), and any custom base (2-36). Essential for programmers working with low-level data, memory addresses, and bit manipulation.",
+  "description": "Convert an integer between binary (base 2), octal (base 8), decimal (base 10), hexadecimal (base 16) and any base from 2 to 36. Tell the tool which base you are typing in and every other representation appears at once, ready to copy — for low-level data, memory addresses, bit masks and colour values.",
   "howToUse": [
    {
     "heading": "Enter a number",
@@ -1240,6 +1248,14 @@
    {
     "q": "Does converting a number base upload my input?",
     "a": "No. The conversion is done locally in the browser."
+   },
+   {
+    "q": "How do I convert hex FF to decimal?",
+    "a": "Set the input base to 16 and type FF. The decimal view shows 255 and the binary view shows 11111111; the octal and other base columns update alongside them."
+   },
+   {
+    "q": "Can I convert negative numbers?",
+    "a": "This converter works with unsigned integers, so negative values are not accepted. For signed values convert the two's-complement bit pattern first, or use a dedicated signed-integer converter."
    }
   ],
   "relatedTools": [
@@ -1343,7 +1359,7 @@
    "custom delimiter CSV converter online",
    "online data format converter free"
   ],
-  "description": "Convert CSV data to JSON (array of objects) and JSON to CSV. Handles nested JSON, custom delimiters, and auto-detects column types. Essential for data import/export between spreadsheets and APIs.",
+  "description": "Convert CSV to JSON (an array of objects) and JSON back to CSV. Paste CSV or a JSON array, pick the direction, choose the delimiter — comma, tab, semicolon, pipe or a custom character — and toggle pretty-printing for the JSON output. Column types are detected automatically and nested objects are flattened with dot notation when exporting CSV. All conversion runs in the browser.",
   "howToUse": [
    {
     "heading": "Paste CSV or JSON",
@@ -1392,6 +1408,14 @@
    {
     "q": "Are my CSV rows uploaded when converting?",
     "a": "No. The conversion runs in your browser, so the rows — including any customer data in them — never leave your machine."
+   },
+   {
+    "q": "How do I turn a JSON array of objects into a spreadsheet-ready CSV?",
+    "a": "Paste the array, choose JSON → CSV and pick comma as the delimiter. Each object becomes one row, the keys become the header row, and nested objects are flattened into column names such as user.name."
+   },
+   {
+    "q": "Are numbers and true/false kept as proper types in the JSON?",
+    "a": "Yes. Column types are detected automatically, so numeric cells come out as JSON numbers and true/false cells as booleans rather than quoted strings."
    }
   ],
   "relatedTools": [
@@ -1712,7 +1736,7 @@
    "data size converter free",
    "bytes to megabytes online"
   ],
-  "description": "Convert data sizes between Bytes, Kilobytes (KB), Megabytes (MB), Gigabytes (GB), Terabytes (TB), and Petabytes (PB). Uses binary conversion (1 KB = 1024 B). Essential for understanding file sizes, storage capacity, and data transfer rates.",
+  "description": "Convert data sizes between bytes, kilobytes, megabytes, gigabytes, terabytes and petabytes using binary multiples (1 KB = 1024 B). Enter a number, pick the source and target units, and set how many decimal places to show — the result appears instantly. Useful for checking file sizes, storage capacity and transfer quotas.",
   "howToUse": [
    {
     "heading": "Enter a number",
@@ -1757,6 +1781,14 @@
    {
     "q": "Is my input sent anywhere?",
     "a": "No. The arithmetic runs in your browser and nothing is transmitted."
+   },
+   {
+    "q": "How many megabytes are in a gigabyte here?",
+    "a": "1024 MB, because this converter uses binary multiples: 1 KB = 1024 B, 1 MB = 1024 KB, 1 GB = 1024 MB and so on. Some storage vendors instead quote decimal multiples of 1000."
+   },
+   {
+    "q": "Why does a 1 TB drive show as about 931 GB in my OS?",
+    "a": "Manufacturers label 1 TB as 1000^4 bytes, while an operating system reports in binary units of 1024^4. Dividing 1,000,000,000,000 by 1024^4 gives about 931.3 GB, which is exactly what the drive's real capacity looks like in binary."
    }
   ],
   "relatedTools": [
@@ -1848,7 +1880,7 @@
    "cron job scheduler",
    "cron syntax"
   ],
-  "description": "Build and validate cron expressions with an interactive editor. Supports standard 5-field cron format plus optional seconds and year fields. Includes human-readable descriptions (in English) and next-run-time preview. Essential for CI/CD scheduling, backup jobs, and task automation.",
+  "description": "Build and validate cron expressions with an interactive editor. Supports the standard five-field format plus optional seconds and year fields, explains the expression in plain English and previews the next five run times from now. Handy for CI/CD schedules, backup jobs and task automation where a typo in a cron line silently schedules the wrong thing.",
   "howToUse": [
    {
     "heading": "Build cron expression",
@@ -1889,6 +1921,14 @@
    {
     "q": "What is @daily / @weekly?",
     "a": "These are cron 'nicknames' (also called special strings). @daily = 0 0 * * *, @weekly = 0 0 * * 0."
+   },
+   {
+    "q": "How do I schedule a job every day at 2:30 AM?",
+    "a": "Use 30 2 * * * — minute 30, hour 2, every day of the month, every month, every weekday. The plain-English description confirms the schedule and the next-run preview lists the upcoming 2:30 AM times."
+   },
+   {
+    "q": "How do I run something every 15 minutes?",
+    "a": "Use */15 * * * *. The step value in the minute field means every 15th minute of every hour; the preview should show four run times per hour."
    }
   ],
   "relatedTools": [
@@ -3445,7 +3485,7 @@
    "SEO slug generator online",
    "text to slug free"
   ],
-  "description": "Turn any text into a URL-friendly slug: lowercase, accents folded to ASCII, special characters removed and spaces turned into hyphens. Paste several lines to get one slug per line — for blog URLs, product pages and file names.",
+  "description": "Turn any text into a URL-friendly slug: lowercase, accents folded to ASCII, special characters removed and spaces replaced with hyphens. Paste several lines to get one slug per line, for blog URLs, product pages and file names. A quick way to keep permalinks clean and consistent.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3490,6 +3530,14 @@
    {
     "q": "Does it handle non-English characters?",
     "a": "Yes. Accented letters are converted to their ASCII equivalents (é→e, ü→u, ñ→n) before slugs are built."
+   },
+   {
+    "q": "How do I make a slug for a title like '10 Tips & Tricks'?",
+    "a": "Paste the title and click Generate Slug. Lowercasing, removing the ampersand and replacing the spaces leaves 10-tips-tricks — the same pattern works for any punctuation in a headline."
+   },
+   {
+    "q": "Can I keep uppercase letters in the slug?",
+    "a": "Yes. Toggle the case option to preserve uppercase instead of lowercasing everything, if the destination system treats slugs as case-sensitive."
    }
   ],
   "relatedTools": [
@@ -3713,7 +3761,7 @@
    "censor text online",
    "sensitive word replacement"
   ],
-  "description": "Censor sensitive or inappropriate words in text by replacing them with symbols or placeholder text. Word boundaries are respected (partial matches are not censored). Supports symbol mode (e.g. ***), word mode (e.g. [censored]), and per-letter symbol repetition.",
+  "description": "Replace sensitive or inappropriate words in text with symbols or placeholder words. Enter the words to hide, one per line, and choose symbol mode (such as ***), word mode (such as [censored]) or per-letter repetition so a three-letter word becomes three symbols. Whole-word matching is respected, so censoring hell never blanks out hello. Text matching stays in your browser.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3758,6 +3806,14 @@
    {
     "q": "Is my text uploaded when I censor it?",
     "a": "No. The word matching runs in your browser, so the text you are redacting stays on your device."
+   },
+   {
+    "q": "How do I make a censored word show as *** rather than [censored]?",
+    "a": "Use symbol mode and set the symbol character you want, such as an asterisk. Turn on per-letter repetition and a three-letter word is replaced by three symbols; leave it off and one fixed run of symbols replaces the whole word."
+   },
+   {
+    "q": "Will censoring a short word also hide it inside longer words?",
+    "a": "No. Word boundaries are respected, so only whole words that match your list are replaced — adding hell to the list leaves hello, shell and other longer words untouched."
    }
   ],
   "relatedTools": [
@@ -26681,7 +26737,7 @@
    "online strip metadata browser",
    "Craftisle strip metadata"
   ],
-  "description": "Remove all metadata (EXIF, GPS location, camera model, creation date, software info) from images before sharing them online. Protects your privacy by stripping location data and device info. Supports JPG, PNG, WebP, TIFF, and AVIF.",
+  "description": "Remove hidden metadata from an image before you share it — EXIF camera settings, GPS location, creation date, software tags, XMP and optionally ICC colour profiles. Upload a JPG, PNG, WebP, TIFF or AVIF, optionally view what is currently embedded, then strip it and download a clean copy. The pixels are untouched; only the metadata blocks are removed, and the original file is left as it was.",
   "howToUse": [
    {
     "heading": "Upload an image",
@@ -26726,6 +26782,14 @@
    {
     "q": "Should I keep color profile (ICC) metadata?",
     "a": "If you're printing, keep it. If you're displaying on the web, you can safely strip it (browsers ignore embedded ICC profiles and use sRGB)."
+   },
+   {
+    "q": "How do I remove the GPS location from a phone photo before posting it?",
+    "a": "Upload the photo, click Strip and download the cleaned copy. Location, camera model and timestamps embedded in EXIF are removed while the picture itself looks the same — keep the original file if you want to retain the metadata."
+   },
+   {
+    "q": "Can I see what metadata is embedded before removing it?",
+    "a": "Yes. Toggle Show metadata to inspect what the image currently carries — camera settings, GPS coordinates, creation dates and software tags — before you decide to strip it."
    }
   ],
   "relatedTools": [
@@ -28953,7 +29017,7 @@
    "cron format explainer",
    "cron schedule parser"
   ],
-  "description": "Parse and explain cron expressions. Cron is a time-based job scheduler in Unix-like operating systems. This tool helps you understand cron expressions by breaking down each field (minute, hour, day, month, weekday) and explaining what the cron job will do.",
+  "description": "Paste a cron expression and have it explained field by field — minute, hour, day of month, month and day of week — so you can see what a schedule actually does. It handles standard five-field expressions with *, numbers, ranges, lists and step values, and describes the job in plain terms. Useful for checking a crontab line inherited from someone else or a CI schedule before you rely on it.",
   "howToUse": [
    {
     "heading": "Enter cron expression",
@@ -28994,6 +29058,14 @@
    {
     "q": "Where do I use cron expressions?",
     "a": "In crontab files on Linux/Unix systems, and in CI/CD tools like Jenkins, GitLab, and GitHub Actions."
+   },
+   {
+    "q": "What does */15 9-17 * * 1-5 mean?",
+    "a": "Every 15 minutes during working hours on weekdays: minutes 0, 15, 30 and 45 of each hour from 9:00 through 17:59, Monday to Friday. The parser breaks it down field by field so you can confirm the range and weekday parts."
+   },
+   {
+    "q": "Why does @daily not parse?",
+    "a": "This parser handles the standard five-field format only; special strings such as @daily are not supported yet. Write the equivalent fields instead — @daily is 0 0 * * *."
    }
   ],
   "relatedTools": [
@@ -29599,7 +29671,7 @@
    "resize multiple images no upload",
    "batch image to zip free"
   ],
-  "description": "Add multiple images and process them all in one pass: resize to a width/height, convert between PNG/JPEG/WebP, compress with a quality setting, apply a simple filter, or generate an app-icon size set (16 to 1024px). Results are packed into a ZIP and downloaded. Everything runs locally in your browser.",
+  "description": "Add several images and process them all in one pass: resize to a width or height, convert between PNG, JPEG and WebP, compress with a quality setting, apply a simple filter, or generate an app-icon size set from 16 to 1024 pixels. Results come back packed in a ZIP with new names — Canvas does the work and the archive is built locally, so nothing is uploaded.",
   "howToUse": [
    {
     "heading": "Add images",
@@ -29640,6 +29712,14 @@
    {
     "q": "How many images can I process?",
     "a": "There is no fixed cap, but all images are held in browser memory. Very large batches may be slow or hit memory limits."
+   },
+   {
+    "q": "How do I generate an app icon set in every required size?",
+    "a": "Use the Iconset operation. The processed images are produced at the standard sizes from 16 up to 1024 pixels and packed into one ZIP, so you can drop them into a project or upload them to a store."
+   },
+   {
+    "q": "How do I convert a folder of PNGs to WebP at once?",
+    "a": "Add all the images, choose the Format operation and select WebP as the output. Each image is converted in the browser and the whole set downloads together as a ZIP file."
    }
   ],
   "relatedTools": [
@@ -30901,7 +30981,7 @@
    "check xml format",
    "xml syntax checker"
   ],
-  "description": "Check whether an XML document is well-formed and, if it is not, see the line and column where the parser stopped. Catches unclosed tags, mismatched nesting, unquoted attributes and stray special characters before a feed, config file or API payload breaks something downstream. Parsing happens in your browser.",
+  "description": "Check whether an XML document is well-formed and, if it is not, see exactly where parsing stopped — line, column and the offending tag. It catches unclosed tags, mismatched nesting, unquoted attributes and stray special characters before a feed, config file or API payload breaks something downstream. Paste the XML and validate; parsing happens in your browser, so nothing is uploaded.",
   "howToUse": [
    {
     "heading": "Paste XML",
@@ -30946,6 +31026,14 @@
    {
     "q": "Does it check more than syntax?",
     "a": "It checks well-formedness — matching tags, quoted attributes, nesting and special characters. Business rules need a schema (XSD) validator."
+   },
+   {
+    "q": "What is the difference between well-formed and valid XML?",
+    "a": "Well-formed means the syntax is correct: every tag is closed, nesting matches, attributes are quoted and special characters are escaped. Valid means it also conforms to a schema such as XSD or DTD. This tool checks well-formedness only."
+   },
+   {
+    "q": "Can I use it to check an RSS or Atom feed?",
+    "a": "Yes. Feeds are XML, so any syntax problem — a stray ampersand in a title, an unclosed tag — is reported with the line it is on. Passing the syntax check does not guarantee the feed meets the RSS or Atom specification itself."
    }
   ],
   "relatedTools": [
@@ -33082,7 +33170,7 @@
   ]
  },
  "pdf-tools": {
-  "description": "Merge, split and compress PDF files without uploading them anywhere. Combine several documents into one, break a document into separate files, or reduce the size of a file — all processed locally in the browser with PDF.js. The full toolset lives on the dedicated PDF subdomain, which this page links to.",
+  "description": "Merge, split and compress PDF files directly on this page without uploading them anywhere. Combine several documents into a single file, break one document into separate files, or shrink a large file's size — every operation runs locally in the browser with PDF.js so the documents never leave your computer. The fuller PDF toolset lives on the dedicated PDF subdomain, linked from here.",
   "howToUse": [
    {
     "heading": "Pick the operation",
@@ -33123,6 +33211,14 @@
    {
     "q": "Is it free to use?",
     "a": "Yes, with no registration and no watermarks on the output."
+   },
+   {
+    "q": "How do I merge several PDFs into one file?",
+    "a": "Open the PDF tools page and choose the Merge tab, then select the PDFs you want to combine in the order they should appear. The page processes them locally and hands you a single merged PDF to download."
+   },
+   {
+    "q": "How do I make a large PDF smaller?",
+    "a": "Choose the Compress tab and pick the file. Compression runs in your browser, so there is no upload wait, and the smaller file is offered for download when it finishes."
    }
   ],
   "title": "PDF Tools",
