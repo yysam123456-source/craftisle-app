@@ -224,7 +224,7 @@ export default function SubmitResourcePage() {
                 name="description"
                 rows={3}
                 maxLength={400}
-                placeholder="What does it do, and who is it for? One or two plain sentences is ideal."
+                placeholder="What does it do, and who is it for? One or two plain sentences (at least 20 characters)."
                 className="w-full resize-none rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
               />
             </div>
@@ -285,7 +285,7 @@ export default function SubmitResourcePage() {
                 className="w-full rounded-lg border border-border bg-background px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
               />
               <p className="mt-1 text-xs text-muted-foreground">
-                Used only to send you the review decision and the IndexGuard score report. Leave it blank and you can still check the receipt id here.
+                Used only to send you the review decision and the IndexGuard score report. Leave it blank and you can still check the receipt id here. Same email may submit up to 2 tools per day (valid entries only, 24h window).
               </p>
             </div>
           </div>

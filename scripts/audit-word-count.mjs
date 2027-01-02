@@ -118,11 +118,11 @@ const PAGE_TYPES = [
   {
     type: "pair",
     components: [{ file: "app/(marketing)/c/[pair]/page.tsx", varName: "pair" }],
-    fields: ["phrase", "intro", "sizeLimitCta", "technicalNote", "whenToUse", "faqs"],
+    fields: ["h1", "phrase", "intro", "sizeLimitCta", "technicalNote", "whenToUse", "faqs"],
   },
   {
     type: "landing",
-    components: [{ file: "app/l/[slug]/page.tsx", varName: "data" }],
+    components: [{ file: "app/(workbench)/l/[slug]/page.tsx", varName: "data" }],
     fields: ["h1", "intro", "sections", "faq", "internalLinks"],
   },
 ];

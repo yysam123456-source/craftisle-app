@@ -32,7 +32,9 @@
       "Pay $0 instead of $95+/year per user",
       "Get real-time collaboration built-in",
       "Use open-source tools with no subscription",
-      "Get better integration with development workflows"
+      "Get better integration with development workflows",
+      "No licence fee compared with InVision (Free plan for 1 prototype; Pro $7.95/month per user)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -106,7 +108,9 @@
       "tips": [
         "Figma is the best free alternative for most users",
         "Penpot is best if you want 100% open-source and self-hostable",
-        "Both have prototyping built-in — no need for separate tools"
+        "Both have prototyping built-in — no need for separate tools",
+        "Export your InVision projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -128,9 +132,54 @@
       {
         "question": "Can I migrate my InVision prototypes to Figma?",
         "answer": "Yes. Export your InVision screens as images or PDF, then import into Figma and rebuild prototypes. Figma's prototyping is more powerful than InVision's."
+      },
+      {
+        "question": "How much does InVision cost, and what do the free alternatives cost?",
+        "answer": "InVision is priced at Free plan for 1 prototype; Pro $7.95/month per user. The alternatives compared on this page are different: Figma — free; Penpot — free. For most people the annual saving is the main reason to look at a InVision alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to InVision?",
+        "answer": "Figma is the first pick because Free tier with unlimited prototypes, real-time collaboration, and better design tools. If that does not fit, Penpot is the next option: 100% free and open-source, with Figma-like interface and prototyping.  All three are listed as alternatives to InVision so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any InVision alternatives open source?",
+        "answer": "Yes — Penpot are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of InVision entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which InVision alternative has the most features?",
+        "answer": "Figma carries the longest feature list (Unlimited projects (free), Real-time collaboration, Advanced prototyping, Design systems, Developer handoff). That makes it the closest replacement for InVision if you use several advanced features. If you only need the basics, a lighter option such as Penpot is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about InVision?",
+        "answer": "The recurring complaints about InVision are: Free plan limited to 1 prototype (Users can't test multiple designs simultaneously); Expensive Pro plan at $7.95/month per user (Small teams pay $95+/year per user); No real-time collaboration in free plan (Teams can't collaborate in real-time); Limited integration with development tools (Developers struggle to implement designs). Each of those is a reason the alternatives above exist — for example Figma removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from InVision to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Export your InVision prototypes as PDF or images → Import screens into Figma (drag and drop) → Rebuild prototypes in Figma's prototyping mode → Share Figma prototype link with stakeholders → Cancel InVision subscription after confirming Figma meets your needs. Budget an afternoon if you have a large InVision library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off InVision?",
+        "answer": "Keep these in mind: Figma is the best free alternative for most users; Penpot is best if you want 100% open-source and self-hostable; Both have prototyping built-in — no need for separate tools; Export your InVision projects to an open format before cancelling. Exporting your existing InVision files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free InVision alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Penpot) are usable commercially under their licences. Freemium products such as Figma may limit commercial features on the free tier, so check the licence page before you replace InVision on paid client work."
+      },
+      {
+        "question": "Will my existing InVision files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format InVision exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which InVision alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Figma is the simplest to standardise on, and because InVision costs Free plan for 1 prototype; Pro $7.95/month per user, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a InVision alternative?",
+        "answer": "Start with Figma: install or open it, import one real InVision project, and finish the task you would normally do in InVision. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "InVision is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to InVision in 2026."
+    "description": "InVision is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to InVision in 2026.",
+    "verdict": "Compared with InVision (Free plan for 1 prototype; Pro $7.95/month per user), the shortlist above covers 2 options: Figma, Penpot. Start with Figma, and keep InVision only if a feature you use daily has no equivalent. If none of these fit, revisit InVision later — but check the pricing first."
   },
   {
     "paidTool": "Framer",
@@ -165,7 +214,9 @@
       "Pay $0 instead of $240/year",
       "Get more powerful design tools and CMS",
       "Use open-source tools like React for custom sites",
-      "Get better e-commerce functionality"
+      "Get better e-commerce functionality",
+      "No licence fee compared with Framer (Free plan for 1 site; Basic $10/month; Pro $20/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -237,7 +288,9 @@
       "tips": [
         "Webflow is best for designers who want a visual builder",
         "React + Tailwind is best for developers who want full control",
-        "Both are more powerful than Framer for complex sites"
+        "Both are more powerful than Framer for complex sites",
+        "Export your Framer projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -259,9 +312,54 @@
       {
         "question": "Can I migrate my Framer site to Webflow?",
         "answer": "Yes. You'll need to rebuild your site in Webflow, but Webflow's design tools are more powerful."
+      },
+      {
+        "question": "How much does Framer cost, and what do the free alternatives cost?",
+        "answer": "Framer is priced at Free plan for 1 site; Basic $10/month; Pro $20/month. The alternatives compared on this page are different: Webflow — free; React + Tailwind CSS — free. For most people the annual saving is the main reason to look at a Framer alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Framer?",
+        "answer": "Webflow is the first pick because More powerful design tools, CMS, and e-commerce, with a generous free plan. If that does not fit, React + Tailwind CSS is the next option: 100% free, unlimited customization, and no subscription fees.  All three are listed as alternatives to Framer so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Framer alternatives open source?",
+        "answer": "Yes — React + Tailwind CSS are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Framer entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Framer alternative has the most features?",
+        "answer": "Webflow carries the longest feature list (Visual website builder, CMS and e-commerce, Responsive design, Interactions and animations, Hosting included). That makes it the closest replacement for Framer if you use several advanced features. If you only need the basics, a lighter option such as React + Tailwind CSS is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Framer?",
+        "answer": "The recurring complaints about Framer are: Free plan limited to 1 site (Users can't build multiple sites for free); Expensive Pro plan at $20/month (Users pay $240/year for a website builder); Steep learning curve for advanced animations (New users struggle to create complex animations); Limited e-commerce functionality (Users can't build full-featured online stores). Each of those is a reason the alternatives above exist — for example Webflow removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Framer to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Export your Framer site as code (if possible) → Rebuild site in Webflow or React + Tailwind → Use Webflow's CMS for dynamic content → Host on Webflow or Vercel (free) → Cancel Framer subscription after confirming the alternative meets your needs. Budget an afternoon if you have a large Framer library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Framer?",
+        "answer": "Keep these in mind: Webflow is best for designers who want a visual builder; React + Tailwind is best for developers who want full control; Both are more powerful than Framer for complex sites; Export your Framer projects to an open format before cancelling. Exporting your existing Framer files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Framer alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (React + Tailwind CSS) are usable commercially under their licences. Freemium products such as Webflow may limit commercial features on the free tier, so check the licence page before you replace Framer on paid client work."
+      },
+      {
+        "question": "Will my existing Framer files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Framer exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Framer alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Webflow is the simplest to standardise on, and because Framer costs Free plan for 1 site; Basic $10/month; Pro $20/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Framer alternative?",
+        "answer": "Start with Webflow: install or open it, import one real Framer project, and finish the task you would normally do in Framer. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "Framer is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Framer in 2026."
+    "description": "Framer is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Framer in 2026.",
+    "verdict": "Compared with Framer (Free plan for 1 site; Basic $10/month; Pro $20/month), the shortlist above covers 2 options: Webflow, React + Tailwind CSS. Start with Webflow, and keep Framer only if a feature you use daily has no equivalent. If none of these fit, revisit Framer later — but check the pricing first."
   },
   {
     "paidTool": "Final Cut Pro",
@@ -427,7 +525,9 @@
       "Pay $0/year instead of $252/year",
       "Get 100% open-source with no subscription",
       "Get cross-platform support (Mac, Windows, Linux)",
-      "Get better 3D integration with Blender"
+      "Get better 3D integration with Blender",
+      "No licence fee compared with After Effects (Single app $20.99/month; All Apps $54.99/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -499,7 +599,9 @@
       "tips": [
         "Blender is best for 3D motion graphics and VFX",
         "DaVinci Resolve (Fusion) is best for node-based compositing",
-        "Both are cross-platform (Mac, Windows, Linux)"
+        "Both are cross-platform (Mac, Windows, Linux)",
+        "Export your After Effects projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -521,9 +623,54 @@
       {
         "question": "Can I migrate my After Effects compositions to Blender?",
         "answer": "Yes. You'll need to rebuild your compositions in Blender, but Blender's motion graphics capabilities are very powerful."
+      },
+      {
+        "question": "How much does After Effects cost, and what do the free alternatives cost?",
+        "answer": "After Effects is priced at Single app $20.99/month; All Apps $54.99/month. The alternatives compared on this page are different: Blender — free; DaVinci Resolve (Fusion) — free. For most people the annual saving is the main reason to look at a After Effects alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to After Effects?",
+        "answer": "Blender is the first pick because 100% free and open-source, with motion graphics, VFX, and 3D modeling. If that does not fit, DaVinci Resolve (Fusion) is the next option: Free version with professional VFX and motion graphics (Fusion page).  All three are listed as alternatives to After Effects so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any After Effects alternatives open source?",
+        "answer": "Yes — Blender are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of After Effects entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which After Effects alternative has the most features?",
+        "answer": "Blender carries the longest feature list (Motion graphics, VFX, 3D modeling and animation, Video editing, Cross-platform). That makes it the closest replacement for After Effects if you use several advanced features. If you only need the basics, a lighter option such as DaVinci Resolve (Fusion) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about After Effects?",
+        "answer": "The recurring complaints about After Effects are: Expensive ($20.99/month for single app) (Users pay $252/year for motion graphics software); No free tier — must pay to use (Students and casual users can't try); Steep learning curve (New users take months to master); Requires powerful hardware (Users need to upgrade their computers). Each of those is a reason the alternatives above exist — for example Blender removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from After Effects to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Download Blender (free and open-source) → Learn Blender's motion graphics workflow → Use DaVinci Resolve (Fusion) for VFX → Rebuild After Effects compositions in Blender or Fusion → Cancel Adobe After Effects subscription after confirming the alternative meets your needs. Budget an afternoon if you have a large After Effects library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off After Effects?",
+        "answer": "Keep these in mind: Blender is best for 3D motion graphics and VFX; DaVinci Resolve (Fusion) is best for node-based compositing; Both are cross-platform (Mac, Windows, Linux); Export your After Effects projects to an open format before cancelling. Exporting your existing After Effects files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free After Effects alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Blender) are usable commercially under their licences. Freemium products such as DaVinci Resolve (Fusion) may limit commercial features on the free tier, so check the licence page before you replace After Effects on paid client work."
+      },
+      {
+        "question": "Will my existing After Effects files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format After Effects exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which After Effects alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Blender is the simplest to standardise on, and because After Effects costs Single app $20.99/month; All Apps $54.99/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a After Effects alternative?",
+        "answer": "Start with Blender: install or open it, import one real After Effects project, and finish the task you would normally do in After Effects. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "After Effects is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to After Effects in 2026."
+    "description": "After Effects is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to After Effects in 2026.",
+    "verdict": "Compared with After Effects (Single app $20.99/month; All Apps $54.99/month), the shortlist above covers 2 options: Blender, DaVinci Resolve (Fusion). Start with Blender, and keep After Effects only if a feature you use daily has no equivalent. If none of these fit, revisit After Effects later — but check the pricing first."
   },
   {
     "paidTool": "Power BI",
@@ -558,7 +705,9 @@
       "Pay $0 instead of $120+/year per user",
       "Get 100% open-source with Apache Superset",
       "Get better customization for visualizations",
-      "Get cross-platform support (Mac, Windows, Linux)"
+      "Get cross-platform support (Mac, Windows, Linux)",
+      "No licence fee compared with Power BI (Pro $9.99/user/month; Premium from $20/user/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -631,7 +780,9 @@
       "tips": [
         "Google Data Studio is best for users in Google ecosystem",
         "Apache Superset is best for developers who want self-hosted, open-source BI",
-        "Both are free — no subscription fees"
+        "Both are free — no subscription fees",
+        "Export your Power BI projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -653,8 +804,53 @@
       {
         "question": "Can I migrate my Power BI reports to Google Data Studio?",
         "answer": "Yes. You'll need to rebuild your reports in Google Data Studio, but it's free and web-based."
+      },
+      {
+        "question": "How much does Power BI cost, and what do the free alternatives cost?",
+        "answer": "Power BI is priced at Pro $9.99/user/month; Premium from $20/user/month. The alternatives compared on this page are different: Google Data Studio (Looker Studio) — free; Apache Superset — free. For most people the annual saving is the main reason to look at a Power BI alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Power BI?",
+        "answer": "Google Data Studio (Looker Studio) is the first pick because Free, web-based data visualization and reporting tool. If that does not fit, Apache Superset is the next option: 100% free and open-source, enterprise-grade business intelligence.  All three are listed as alternatives to Power BI so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Power BI alternatives open source?",
+        "answer": "Yes — Apache Superset are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Power BI entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Power BI alternative has the most features?",
+        "answer": "Google Data Studio (Looker Studio) carries the longest feature list (Free, web-based, Connects to various data sources, Interactive dashboards, Sharing and collaboration, Cross-platform). That makes it the closest replacement for Power BI if you use several advanced features. If you only need the basics, a lighter option such as Apache Superset is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Power BI?",
+        "answer": "The recurring complaints about Power BI are: Expensive Pro plan at $9.99/user/month (Teams pay $120+/year per user); Requires Microsoft account and ecosystem (Users outside Microsoft ecosystem struggle); Steep learning curve for advanced features (New users take weeks to master); Limited customization for visualizations (Users can't create unique visualizations). Each of those is a reason the alternatives above exist — for example Google Data Studio (Looker Studio) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Power BI to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Sign up for Google Data Studio (free) → Connect your data sources to Google Data Studio → Rebuild your Power BI reports in Google Data Studio → Use Apache Superset for self-hosted, enterprise-grade BI → Cancel Power BI subscription after confirming the alternative meets your needs. Budget an afternoon if you have a large Power BI library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Power BI?",
+        "answer": "Keep these in mind: Google Data Studio is best for users in Google ecosystem; Apache Superset is best for developers who want self-hosted, open-source BI; Both are free — no subscription fees; Export your Power BI projects to an open format before cancelling. Exporting your existing Power BI files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Power BI alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Apache Superset) are usable commercially under their licences. Freemium products such as Google Data Studio (Looker Studio) may limit commercial features on the free tier, so check the licence page before you replace Power BI on paid client work."
+      },
+      {
+        "question": "Will my existing Power BI files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Power BI exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Power BI alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Google Data Studio (Looker Studio) is the simplest to standardise on, and because Power BI costs Pro $9.99/user/month; Premium from $20/user/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Power BI alternative?",
+        "answer": "Start with Google Data Studio (Looker Studio): install or open it, import one real Power BI project, and finish the task you would normally do in Power BI. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "Power BI is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Power BI in 2026."
+    "description": "Power BI is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Power BI in 2026.",
+    "verdict": "Compared with Power BI (Pro $9.99/user/month; Premium from $20/user/month), the shortlist above covers 2 options: Google Data Studio (Looker Studio), Apache Superset. Start with Google Data Studio (Looker Studio), and keep Power BI only if a feature you use daily has no equivalent. If none of these fit, revisit Power BI later — but check the pricing first."
   }
 ]

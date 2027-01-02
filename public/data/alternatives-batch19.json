@@ -83,10 +83,12 @@
       ],
       "tips": [
         "GIMP is completely free but has a learning curve",
-        "Photopea is web-based and free — great for quick edits"
+        "Photopea is web-based and free — great for quick edits",
+        "Export your Affinity Photo projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "GIMP is the best free alternative. Photopea is excellent for web-based editing. Krita is great if you focus on painting.",
+    "verdict": "GIMP is the best free alternative. Photopea is excellent for web-based editing. Krita is great if you focus on painting. Compared with Affinity Photo ($69.99 one-time), the shortlist above covers 4 options: GIMP (open-source), Photopea (web-based), Krita (open-source), Pixelmator Pro. Start with GIMP (open-source), and keep Affinity Photo only if a feature you use daily has no equivalent. If none of these fit, revisit Affinity Photo later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Affinity Photo open PSD files?",
@@ -95,6 +97,50 @@
       {
         "question": "Is GIMP as good as Photoshop?",
         "answer": "GIMP is very capable but has a different interface. It's free and open-source, making it the best free alternative."
+      },
+      {
+        "question": "How much does Affinity Photo cost, and what do the free alternatives cost?",
+        "answer": "Affinity Photo is priced at $69.99 one-time. The alternatives compared on this page are different: GIMP (open-source) — Free; Photopea (web-based) — Free; Premium $9/year; Krita (open-source) — Free; Pixelmator Pro — $39.99 one-time. For most people the annual saving is the main reason to look at a Affinity Photo alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Affinity Photo?",
+        "answer": "GIMP (open-source) is the first pick because Completely free and open-source photo editor with advanced features. If that does not fit, Photopea (web-based) is the next option: Free web-based Photoshop alternative with similar interface. Krita (open-source) is worth a look when Free open-source painting and photo editing software. All three are listed as alternatives to Affinity Photo so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Affinity Photo alternatives open source?",
+        "answer": "Yes — GIMP (open-source), Krita (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Affinity Photo entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Affinity Photo alternative has the most features?",
+        "answer": "GIMP (open-source) carries the longest feature list (Open-source, Advanced editing, Extensible). That makes it the closest replacement for Affinity Photo if you use several advanced features. If you only need the basics, a lighter option such as Pixelmator Pro is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Affinity Photo?",
+        "answer": "The recurring complaints about Affinity Photo are: Still a cost (one-time) ($69.99 upfront); Less third-party plugin support than Photoshop (Some Photoshop plugins don't work); Smaller community than Photoshop (Fewer tutorials and resources). Each of those is a reason the alternatives above exist — for example GIMP (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Affinity Photo to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Download GIMP or Photopea → Export Photoshop files as PSD (Affinity can open them) → Learn basic Affinity shortcuts (can mimic Photoshop) → Test your common workflows → Decide if one-time purchase is worth it. Budget an afternoon if you have a large Affinity Photo library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Affinity Photo?",
+        "answer": "Keep these in mind: GIMP is completely free but has a learning curve; Photopea is web-based and free — great for quick edits; Export your Affinity Photo projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Affinity Photo files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Affinity Photo alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (GIMP (open-source), Krita (open-source)) are usable commercially under their licences. Freemium products such as Photopea (web-based), Pixelmator Pro may limit commercial features on the free tier, so check the licence page before you replace Affinity Photo on paid client work."
+      },
+      {
+        "question": "Will my existing Affinity Photo files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Affinity Photo exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Affinity Photo alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. GIMP (open-source) is the simplest to standardise on, and because Affinity Photo costs $69.99 one-time, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Affinity Photo alternative?",
+        "answer": "Start with GIMP (open-source): install or open it, import one real Affinity Photo project, and finish the task you would normally do in Affinity Photo. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "One-time purchase Photoshop alternative at $69.99",
@@ -103,7 +149,9 @@
     "whySwitch": [
       "Free open-source alternative (GIMP)",
       "Web-based free option (Photopea)",
-      "Lower-cost one-time purchase"
+      "Lower-cost one-time purchase",
+      "No licence fee compared with Affinity Photo ($69.99 one-time)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "affinity photo alternative",
@@ -309,10 +357,12 @@
       ],
       "tips": [
         "Krita is completely free and open-source",
-        "MediBang Paint is great for comic creation"
+        "MediBang Paint is great for comic creation",
+        "Export your Clip Studio Paint projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Krita is the best free alternative. MediBang Paint is excellent for comic creators. FireAlpaca is great for simple painting.",
+    "verdict": "Krita is the best free alternative. MediBang Paint is excellent for comic creators. FireAlpaca is great for simple painting. Compared with Clip Studio Paint (Pro $49.99 one-time; EX $219; Subscription from $0.99/month), the shortlist above covers 4 options: Krita (open-source), MediBang Paint (free), FireAlpaca (free), Procreate (iPad). Start with Krita (open-source), and keep Clip Studio Paint only if a feature you use daily has no equivalent. If none of these fit, revisit Clip Studio Paint later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I open Clip Studio Paint files in Krita?",
@@ -325,6 +375,50 @@
       {
         "question": "Is there a free version of Clip Studio Paint?",
         "answer": "No permanent free version. Clip Studio Paint offers a time-limited free trial, then requires a Pro or EX licence — either a one-time purchase ($49.99 Pro / $219 EX) or a subscription from about $0.99/month. If you need something free forever, the alternatives above are the honest answer: Krita covers painting and comic panels at no cost, and MediBang Paint is free for comic work with an optional Pro tier at $9.99/month. Neither opens .clip files perfectly, so export a PSD or layered PNG from Clip Studio Paint before switching."
+      },
+      {
+        "question": "How much does Clip Studio Paint cost, and what do the free alternatives cost?",
+        "answer": "Clip Studio Paint is priced at Pro $49.99 one-time; EX $219; Subscription from $0.99/month. The alternatives compared on this page are different: Krita (open-source) — Free; MediBang Paint (free) — Free; Pro $9.99/month; FireAlpaca (free) — Free; Procreate (iPad) — $12.99 one-time. For most people the annual saving is the main reason to look at a Clip Studio Paint alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Clip Studio Paint?",
+        "answer": "Krita (open-source) is the first pick because Free open-source painting and illustration software. If that does not fit, MediBang Paint (free) is the next option: Free comic creation software with cloud storage. FireAlpaca (free) is worth a look when Free painting software with simple interface. All three are listed as alternatives to Clip Studio Paint so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Clip Studio Paint alternatives open source?",
+        "answer": "Yes — Krita (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Clip Studio Paint entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Clip Studio Paint alternative has the most features?",
+        "answer": "Krita (open-source) carries the longest feature list (Open-source, Free, Illustration tools). That makes it the closest replacement for Clip Studio Paint if you use several advanced features. If you only need the basics, a lighter option such as Procreate (iPad) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Clip Studio Paint?",
+        "answer": "The recurring complaints about Clip Studio Paint are: Subscription option can be confusing (Users unsure whether to buy or subscribe); Windows/Mac only (main version) (iPad version is separate purchase); Learning curve for beginners (Takes time to master all features). Each of those is a reason the alternatives above exist — for example Krita (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Clip Studio Paint to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Download Krita or MediBang Paint → Export Clip Studio Paint files (CLIP format) → Import into new app (may need to rework some elements) → Learn new interface and shortcuts → Test your common workflows. Budget an afternoon if you have a large Clip Studio Paint library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Clip Studio Paint?",
+        "answer": "Keep these in mind: Krita is completely free and open-source; MediBang Paint is great for comic creation; Export your Clip Studio Paint projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Clip Studio Paint files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Clip Studio Paint alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Krita (open-source)) are usable commercially under their licences. Freemium products such as MediBang Paint (free), FireAlpaca (free), Procreate (iPad) may limit commercial features on the free tier, so check the licence page before you replace Clip Studio Paint on paid client work."
+      },
+      {
+        "question": "Will my existing Clip Studio Paint files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Clip Studio Paint exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Clip Studio Paint alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Krita (open-source) is the simplest to standardise on, and because Clip Studio Paint costs Pro $49.99 one-time; EX $219; Subscription from $0.99/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Clip Studio Paint alternative?",
+        "answer": "Start with Krita (open-source): install or open it, import one real Clip Studio Paint project, and finish the task you would normally do in Clip Studio Paint. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Popular comic/illustration software at $49.99 or subscription",
@@ -333,7 +427,9 @@
     "whySwitch": [
       "Free open-source alternative (Krita)",
       "Free comic creation tools",
-      "No subscription needed"
+      "No subscription needed",
+      "No licence fee compared with Clip Studio Paint (Pro $49.99 one-time; EX $219; Subscription from $0.99/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "clip studio paint alternative",

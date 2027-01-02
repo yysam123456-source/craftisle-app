@@ -32,7 +32,9 @@
       "Pay $0 instead of $99/year",
       "Get cross-platform support (Mac, Windows, Linux) with Figma",
       "Get real-time collaboration built-in with Figma",
-      "Get better prototyping tools with Figma"
+      "Get better prototyping tools with Figma",
+      "No licence fee compared with Sketch ($99/year (subscription only since v2023))",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -134,7 +136,9 @@
       "tips": [
         "Figma is the best free alternative for most users",
         "Lunacy is best if you have many Sketch files",
-        "Penpot is best if you want 100% open-source and self-hostable"
+        "Penpot is best if you want 100% open-source and self-hostable",
+        "Export your Sketch projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -156,9 +160,54 @@
       {
         "question": "Can I open my Sketch files in Figma?",
         "answer": "You can export Sketch files as SVG, then import into Figma. Lunacy can open Sketch files directly."
+      },
+      {
+        "question": "How much does Sketch cost, and what do the free alternatives cost?",
+        "answer": "Sketch is priced at $99/year (subscription only since v2023). The alternatives compared on this page are different: Figma — free; Penpot — free; Lunacy — free. For most people the annual saving is the main reason to look at a Sketch alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Sketch?",
+        "answer": "Figma is the first pick because Free tier with unlimited projects, real-time collaboration, and better prototyping. If that does not fit, Penpot is the next option: 100% free and open-source, with Figma-like interface. Lunacy is worth a look when Free Sketch alternative with Sketch file support. All three are listed as alternatives to Sketch so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Sketch alternatives open source?",
+        "answer": "Yes — Penpot are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Sketch entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Sketch alternative has the most features?",
+        "answer": "Figma carries the longest feature list (Free tier with unlimited projects, Real-time collaboration, Advanced prototyping, Design systems, Cross-platform (web)). That makes it the closest replacement for Sketch if you use several advanced features. If you only need the basics, a lighter option such as Lunacy is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Sketch?",
+        "answer": "The recurring complaints about Sketch are: Subscription-only since 2023 ($99/year) (Users who bought lifetime license must now pay yearly); Mac-only — no Windows or Linux support (Teams using Windows can't use it); No real-time collaboration built-in (Teams struggle to collaborate on designs); Limited prototyping compared to Figma (Users need separate tools for prototyping). Each of those is a reason the alternatives above exist — for example Figma removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Sketch to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Sign up for Figma (free) → Export your Sketch files as PDF or SVG → Import Sketch files into Lunacy (direct support) or Figma (SVG) → Rebuild your designs in Figma for better collaboration → Cancel Sketch subscription after confirming Figma meets your needs. Budget an afternoon if you have a large Sketch library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Sketch?",
+        "answer": "Keep these in mind: Figma is the best free alternative for most users; Lunacy is best if you have many Sketch files; Penpot is best if you want 100% open-source and self-hostable; Export your Sketch projects to an open format before cancelling. Exporting your existing Sketch files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Sketch alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Penpot) are usable commercially under their licences. Freemium products such as Figma, Lunacy may limit commercial features on the free tier, so check the licence page before you replace Sketch on paid client work."
+      },
+      {
+        "question": "Will my existing Sketch files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Sketch exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Sketch alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Figma is the simplest to standardise on, and because Sketch costs $99/year (subscription only since v2023), moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Sketch alternative?",
+        "answer": "Start with Figma: install or open it, import one real Sketch project, and finish the task you would normally do in Sketch. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "Sketch is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Sketch in 2026."
+    "description": "Sketch is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Sketch in 2026.",
+    "verdict": "Compared with Sketch ($99/year (subscription only since v2023)), the shortlist above covers 3 options: Figma, Penpot, Lunacy. Start with Figma, and keep Sketch only if a feature you use daily has no equivalent. If none of these fit, revisit Sketch later — but check the pricing first."
   },
   {
     "paidTool": "Adobe Illustrator",

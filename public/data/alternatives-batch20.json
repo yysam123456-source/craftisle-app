@@ -83,10 +83,12 @@
       ],
       "tips": [
         "Windows Defender is surprisingly good in 2024",
-        "Run Malwarebytes free as a second opinion scanner"
+        "Run Malwarebytes free as a second opinion scanner",
+        "Export your Kaspersky projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Windows Defender (free, built-in) is sufficient for most users. Malwarebytes free is excellent as a second-opinion scanner.",
+    "verdict": "Windows Defender (free, built-in) is sufficient for most users. Malwarebytes free is excellent as a second-opinion scanner. Compared with Kaspersky (Anti-Virus $39.99/year; Internet Security $49.99/year; Total Security $89.99/year), the shortlist above covers 4 options: Windows Defender (built-in), ClamAV (open-source), Malwarebytes, ESET NOD32. Start with Windows Defender (built-in), and keep Kaspersky only if a feature you use daily has no equivalent. If none of these fit, revisit Kaspersky later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Kaspersky safe to use?",
@@ -95,6 +97,50 @@
       {
         "question": "Do I need antivirus on Mac?",
         "answer": "Macs are less targeted but not immune. Malwarebytes free or ClamAV are good free options for Mac."
+      },
+      {
+        "question": "How much does Kaspersky cost, and what do the free alternatives cost?",
+        "answer": "Kaspersky is priced at Anti-Virus $39.99/year; Internet Security $49.99/year; Total Security $89.99/year. The alternatives compared on this page are different: Windows Defender (built-in) — Free with Windows; ClamAV (open-source) — Free; Malwarebytes — Free; Premium $44.99/year; ESET NOD32 — $39.99/year. For most people the annual saving is the main reason to look at a Kaspersky alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Kaspersky?",
+        "answer": "Windows Defender (built-in) is the first pick because Free built-in antivirus for Windows 10/11, lightweight and effective. If that does not fit, ClamAV (open-source) is the next option: Free open-source antivirus for advanced users. Malwarebytes is worth a look when Excellent at removing existing malware, free version available. All three are listed as alternatives to Kaspersky so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Kaspersky alternatives open source?",
+        "answer": "Yes — ClamAV (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Kaspersky entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Kaspersky alternative has the most features?",
+        "answer": "Windows Defender (built-in) carries the longest feature list (Free built-in, Low system impact, Real-time protection). That makes it the closest replacement for Kaspersky if you use several advanced features. If you only need the basics, a lighter option such as ESET NOD32 is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Kaspersky?",
+        "answer": "The recurring complaints about Kaspersky are: Annual subscription cost ($39.99-89.99/year); Political issues in some countries (Banned or restricted in US/UK government systems); Heavy system impact (Slows down older computers). Each of those is a reason the alternatives above exist — for example Windows Defender (built-in) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Kaspersky to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Uninstall Kaspersky → Enable Windows Defender → Install Malwarebytes free for on-demand scans → Test system performance → Cancel Kaspersky auto-renewal. Budget an afternoon if you have a large Kaspersky library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Kaspersky?",
+        "answer": "Keep these in mind: Windows Defender is surprisingly good in 2024; Run Malwarebytes free as a second opinion scanner; Export your Kaspersky projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Kaspersky files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Kaspersky alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (ClamAV (open-source)) are usable commercially under their licences. Freemium products such as Windows Defender (built-in), Malwarebytes, ESET NOD32 may limit commercial features on the free tier, so check the licence page before you replace Kaspersky on paid client work."
+      },
+      {
+        "question": "Will my existing Kaspersky files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Kaspersky exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Kaspersky alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Windows Defender (built-in) is the simplest to standardise on, and because Kaspersky costs Anti-Virus $39.99/year; Internet Security $49.99/year; Total Security $89.99/year, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Kaspersky alternative?",
+        "answer": "Start with Windows Defender (built-in): install or open it, import one real Kaspersky project, and finish the task you would normally do in Kaspersky. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Well-regarded antivirus at $39.99-89.99/year",
@@ -103,7 +149,9 @@
     "whySwitch": [
       "Free built-in antivirus (Windows Defender)",
       "Open-source alternative (ClamAV)",
-      "Free second-opinion scanner (Malwarebytes)"
+      "Free second-opinion scanner (Malwarebytes)",
+      "No licence fee compared with Kaspersky (Anti-Virus $39.99/year; Internet Security $49.99/year; Total Security $89.99/year)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "kaspersky alternative",
@@ -183,10 +231,12 @@
       ],
       "tips": [
         "Windows Defender includes real-time protection for free",
-        "Run Malwarebytes free as a second opinion scanner"
+        "Run Malwarebytes free as a second opinion scanner",
+        "Export your Malwarebytes Premium projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Windows Defender (free, built-in) includes real-time protection. Malwarebytes free is excellent as a second-opinion scanner.",
+    "verdict": "Windows Defender (free, built-in) includes real-time protection. Malwarebytes free is excellent as a second-opinion scanner. Compared with Malwarebytes Premium (Free version; Premium $44.99/year), the shortlist above covers 3 options: Windows Defender (built-in), ClamAV (open-source), Sophos Home Free. Start with Windows Defender (built-in), and keep Malwarebytes Premium only if a feature you use daily has no equivalent. If none of these fit, revisit Malwarebytes Premium later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Malwarebytes free good enough?",
@@ -195,6 +245,50 @@
       {
         "question": "Can I use Malwarebytes free with Windows Defender?",
         "answer": "Yes, they can run together. Malwarebytes free will not conflict with Windows Defender."
+      },
+      {
+        "question": "How much does Malwarebytes Premium cost, and what do the free alternatives cost?",
+        "answer": "Malwarebytes Premium is priced at Free version; Premium $44.99/year. The alternatives compared on this page are different: Windows Defender (built-in) — Free with Windows; ClamAV (open-source) — Free; Sophos Home Free — Free; Premium $42/year. For most people the annual saving is the main reason to look at a Malwarebytes Premium alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Malwarebytes Premium?",
+        "answer": "Windows Defender (built-in) is the first pick because Free built-in antivirus with real-time protection. If that does not fit, ClamAV (open-source) is the next option: Free open-source antivirus for advanced users. Sophos Home Free is worth a look when Free for home use with commercial-grade security. All three are listed as alternatives to Malwarebytes Premium so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Malwarebytes Premium alternatives open source?",
+        "answer": "Yes — ClamAV (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Malwarebytes Premium entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Malwarebytes Premium alternative has the most features?",
+        "answer": "Windows Defender (built-in) carries the longest feature list (Free built-in, Real-time protection, Low system impact). That makes it the closest replacement for Malwarebytes Premium if you use several advanced features. If you only need the basics, a lighter option such as Sophos Home Free is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Malwarebytes Premium?",
+        "answer": "The recurring complaints about Malwarebytes Premium are: Real-time protection requires paid version ($44.99/year for always-on protection); Free version has limited features (Must upgrade for real-time protection); Can conflict with other antivirus (May need to uninstall other antivirus). Each of those is a reason the alternatives above exist — for example Windows Defender (built-in) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Malwarebytes Premium to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Uninstall Malwarebytes Premium → Enable Windows Defender (automatic) → Install Malwarebytes free for on-demand scans → Test system performance → Cancel Malwarebytes auto-renewal. Budget an afternoon if you have a large Malwarebytes Premium library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Malwarebytes Premium?",
+        "answer": "Keep these in mind: Windows Defender includes real-time protection for free; Run Malwarebytes free as a second opinion scanner; Export your Malwarebytes Premium projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Malwarebytes Premium files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Malwarebytes Premium alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (ClamAV (open-source)) are usable commercially under their licences. Freemium products such as Windows Defender (built-in), Sophos Home Free may limit commercial features on the free tier, so check the licence page before you replace Malwarebytes Premium on paid client work."
+      },
+      {
+        "question": "Will my existing Malwarebytes Premium files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Malwarebytes Premium exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Malwarebytes Premium alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Windows Defender (built-in) is the simplest to standardise on, and because Malwarebytes Premium costs Free version; Premium $44.99/year, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Malwarebytes Premium alternative?",
+        "answer": "Start with Windows Defender (built-in): install or open it, import one real Malwarebytes Premium project, and finish the task you would normally do in Malwarebytes Premium. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Malware removal with real-time protection at $44.99/year",
@@ -203,7 +297,9 @@
     "whySwitch": [
       "Free built-in antivirus (Windows Defender)",
       "Open-source alternative (ClamAV)",
-      "Free version available"
+      "Free version available",
+      "No licence fee compared with Malwarebytes Premium (Free version; Premium $44.99/year)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "malwarebytes premium alternative",
@@ -296,10 +392,12 @@
       ],
       "tips": [
         "ProtonVPN free tier has no data limit (rare for free VPNs)",
-        "WireGuard is faster than OpenVPN for self-hosting"
+        "WireGuard is faster than OpenVPN for self-hosting",
+        "Export your Surfshark projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "ProtonVPN is the best free alternative with no data limits. Mullvad is the best paid privacy-focused alternative. For tech-savvy users, self-hosted WireGuard offers complete control.",
+    "verdict": "ProtonVPN is the best free alternative with no data limits. Mullvad is the best paid privacy-focused alternative. For tech-savvy users, self-hosted WireGuard offers complete control. Compared with Surfshark (2-year $2.49/month; 1-year $3.99/month; Monthly $12.95/month), the shortlist above covers 4 options: ProtonVPN, WireGuard (self-hosted), Tailscale, Mullvad VPN. Start with ProtonVPN, and keep Surfshark only if a feature you use daily has no equivalent. If none of these fit, revisit Surfshark later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is ProtonVPN really free with no data limit?",
@@ -308,6 +406,50 @@
       {
         "question": "Can I self-host my own VPN?",
         "answer": "Yes, you can set up WireGuard or OpenVPN on a VPS (DigitalOcean, Linode, etc.). Tailscale makes this zero-config for mesh networks."
+      },
+      {
+        "question": "How much does Surfshark cost, and what do the free alternatives cost?",
+        "answer": "Surfshark is priced at 2-year $2.49/month; 1-year $3.99/month; Monthly $12.95/month. The alternatives compared on this page are different: ProtonVPN — Free; Paid from $3.59/month; WireGuard (self-hosted) — Free (plus server cost); Tailscale — Free personal; Paid for teams; Mullvad VPN — $5/month flat. For most people the annual saving is the main reason to look at a Surfshark alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Surfshark?",
+        "answer": "ProtonVPN is the first pick because Free tier with no data limit, open-source, Swiss privacy laws. If that does not fit, WireGuard (self-hosted) is the next option: Open-source VPN protocol, can be self-hosted on your own server. Tailscale is worth a look when Zero-config WireGuard mesh network, free for personal use. All three are listed as alternatives to Surfshark so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Surfshark alternatives open source?",
+        "answer": "Yes — ProtonVPN, WireGuard (self-hosted), Mullvad VPN are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Surfshark entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Surfshark alternative has the most features?",
+        "answer": "ProtonVPN carries the longest feature list (No data limit free tier, Open-source, Swiss privacy). That makes it the closest replacement for Surfshark if you use several advanced features. If you only need the basics, a lighter option such as Mullvad VPN is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Surfshark?",
+        "answer": "The recurring complaints about Surfshark are: Monthly/annual subscription cost ($2.49-12.95/month depending on plan); Trust in VPN provider required (VPN provider can see all your traffic); Sometimes blocked by streaming services (Netflix/Hulu may detect and block Surfshark IPs). Each of those is a reason the alternatives above exist — for example ProtonVPN removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Surfshark to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Research alternative VPNs (ProtonVPN, Mullvad, self-hosted) → Download and install alternative VPN client → Export Surfshark server config if using manual setup → Test alternative VPN for speed and reliability → Cancel Surfshark subscription. Budget an afternoon if you have a large Surfshark library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Surfshark?",
+        "answer": "Keep these in mind: ProtonVPN free tier has no data limit (rare for free VPNs); WireGuard is faster than OpenVPN for self-hosting; Export your Surfshark projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Surfshark files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Surfshark alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (ProtonVPN, WireGuard (self-hosted), Mullvad VPN) are usable commercially under their licences. Freemium products such as Tailscale may limit commercial features on the free tier, so check the licence page before you replace Surfshark on paid client work."
+      },
+      {
+        "question": "Will my existing Surfshark files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Surfshark exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Surfshark alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. ProtonVPN is the simplest to standardise on, and because Surfshark costs 2-year $2.49/month; 1-year $3.99/month; Monthly $12.95/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Surfshark alternative?",
+        "answer": "Start with ProtonVPN: install or open it, import one real Surfshark project, and finish the task you would normally do in Surfshark. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Popular VPN for privacy at $2.49-12.95/month",
@@ -316,7 +458,9 @@
     "whySwitch": [
       "Free tier with no data limit",
       "Self-hosted privacy control",
-      "Flat-rate ethical VPN (Mullvad)"
+      "Flat-rate ethical VPN (Mullvad)",
+      "No licence fee compared with Surfshark (2-year $2.49/month; 1-year $3.99/month; Monthly $12.95/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "surfshark alternative",
@@ -396,10 +540,12 @@
       ],
       "tips": [
         "Bitwarden Free is sufficient for most users",
-        "KeePassXC stores everything locally — best for privacy"
+        "KeePassXC stores everything locally — best for privacy",
+        "Export your Bitwarden Premium projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Bitwarden Free is sufficient for most users. KeePassXC is best for users who want completely offline, local password storage.",
+    "verdict": "Bitwarden Free is sufficient for most users. KeePassXC is best for users who want completely offline, local password storage. Compared with Bitwarden Premium (Free; Premium $10/year), the shortlist above covers 3 options: Bitwarden Free, KeePassXC, Proton Pass. Start with Bitwarden Free, and keep Bitwarden Premium only if a feature you use daily has no equivalent. If none of these fit, revisit Bitwarden Premium later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Bitwarden Free as secure as Premium?",
@@ -408,6 +554,50 @@
       {
         "question": "Can I use Bitwarden Free forever?",
         "answer": "Yes, Bitwarden Free is free forever with core password management features. Premium adds advanced features like file attachments and 2FA."
+      },
+      {
+        "question": "How much does Bitwarden Premium cost, and what do the free alternatives cost?",
+        "answer": "Bitwarden Premium is priced at Free; Premium $10/year. The alternatives compared on this page are different: Bitwarden Free — Free; KeePassXC — Free; Proton Pass — Free; Paid from $3.99/month. For most people the annual saving is the main reason to look at a Bitwarden Premium alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Bitwarden Premium?",
+        "answer": "Bitwarden Free is the first pick because Free version of Bitwarden with core password management features. If that does not fit, KeePassXC is the next option: Completely offline, open-source password manager with local database. Proton Pass is worth a look when Free password manager from Proton (also makes ProtonVPN). All three are listed as alternatives to Bitwarden Premium so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Bitwarden Premium alternatives open source?",
+        "answer": "Yes — Bitwarden Free, KeePassXC, Proton Pass are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Bitwarden Premium entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Bitwarden Premium alternative has the most features?",
+        "answer": "Bitwarden Free carries the longest feature list (Free forever, Core password management, Cross-platform). That makes it the closest replacement for Bitwarden Premium if you use several advanced features. If you only need the basics, a lighter option such as Proton Pass is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Bitwarden Premium?",
+        "answer": "The recurring complaints about Bitwarden Premium are: Premium features require $10/year (Must pay for advanced features like file attachments); Free version has limitations (No file attachments, limited 2FA options); Premium required for some features (Must upgrade for full functionality). Each of those is a reason the alternatives above exist — for example Bitwarden Free removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Bitwarden Premium to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Export passwords from Bitwarden Premium (CSV export) → Downgrade to Bitwarden Free → Or import CSV into KeePassXC or Proton Pass → Install browser extension for new manager → Verify all logins work. Budget an afternoon if you have a large Bitwarden Premium library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Bitwarden Premium?",
+        "answer": "Keep these in mind: Bitwarden Free is sufficient for most users; KeePassXC stores everything locally — best for privacy; Export your Bitwarden Premium projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Bitwarden Premium files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Bitwarden Premium alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Bitwarden Free, KeePassXC, Proton Pass) are usable commercially under their licences. Freemium products such as the remaining options may limit commercial features on the free tier, so check the licence page before you replace Bitwarden Premium on paid client work."
+      },
+      {
+        "question": "Will my existing Bitwarden Premium files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Bitwarden Premium exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Bitwarden Premium alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Bitwarden Free is the simplest to standardise on, and because Bitwarden Premium costs Free; Premium $10/year, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Bitwarden Premium alternative?",
+        "answer": "Start with Bitwarden Free: install or open it, import one real Bitwarden Premium project, and finish the task you would normally do in Bitwarden Premium. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Password manager with premium features at $10/year",
@@ -416,7 +606,9 @@
     "whySwitch": [
       "Free forever version available",
       "Completely offline option (KeePassXC)",
-      "Open-source transparency"
+      "Open-source transparency",
+      "No licence fee compared with Bitwarden Premium (Free; Premium $10/year)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "bitwarden premium alternative",

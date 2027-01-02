@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { CATEGORY_MERGED_SLUGS } from "@/lib/seo/landing-pages";
 import { toolMeta, CATEGORY_LIST } from "@/lib/tools";
+import { listApiCategories } from "@/lib/api-finder-index";
 import { getAllCategories, getAllResources, getHandwrittenResourceIds, isHandwrittenResource } from "@/lib/fmhy-data";
 import { getAllAlternativeSlugs, getCombinedMap, toSlug, type AlternativeEntry } from "@/lib/alternatives";
 import { DOMAINS } from "@/lib/unified-categories";
@@ -401,8 +402,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   //   一页，硬拆就是刚砍掉的那 1,416 个资源页（上游一句话 + 模板 = 规模化薄内容）。
   //   改为每个分类一页、一页一张对比表（认证方式 / HTTPS / CORS），
   //   一个页面同时服务多条 API 的检索需求，且表格是上游 README 没有的形态。
-  const apiCategoryPages: MetadataRoute.Sitemap = (getAllCategories("public-apis") ?? [])
-    .filter((c) => typeof c.slug === "string" && c.slug.startsWith("pa-"))
+  // B7（2027-01-03）：只收 G1 分类（provider ≥5 且描述合计 ≥120 词，见 lib/api-finder-index.ts）。
+  // G2 薄页标 noindex 且不进 sitemap，避免把抓取预算浪费在几十个词的空壳页上。
+  const apiCategoryPages: MetadataRoute.Sitemap = listApiCategories()
+    .filter((c) => c.indexable)
     .map((c) => ({
       url: `${baseUrl}/api-finder/category/${c.slug}`,
       changeFrequency: "weekly" as const,

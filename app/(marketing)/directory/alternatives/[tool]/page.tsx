@@ -126,10 +126,23 @@ export async function generateMetadata({
   // 把用户真实在搜的精确词前置进标题/描述，提升近失词（P17–28）排名与 CTR
   // 注意：根 layout 已有 title.template "%s | Craftisle"，此处不再重复后缀，避免双 Craftisle
   const primaryKw = getPrimaryKw(entry);
+  // B6（2027-01-03）：CTR 台账 data/ctr-ledger.json 里 kubernetes-managed 的 0 点击 = 意图错配，不是排名差：
+  // GSC 实测该页曝光集中在 "cheap kubernetes hosting"（492 曝光 / P6.5）与
+  // "cheap kubernetes hosting service"（204 曝光 / P5.8），而原标题是 "kubernetes alternative"，
+  // 搜索词要的是「便宜的托管 K8s」，标题写的是「替代品」——词面对不上。改写为搜索词的真实说法。
+  const TITLE_OVERRIDES: Record<string, { title: string; description: string }> = {
+    "kubernetes-managed": {
+      title: "Cheap Kubernetes Hosting: Free & Low-Cost Managed Options",
+      description:
+        "Looking for cheap Kubernetes hosting? Compare free and low-cost managed Kubernetes alternatives — pricing, limits and what you give up at each tier.",
+    },
+  };
+  const titleOverride = TITLE_OVERRIDES[tool];
   const title = clipTitleSubject(
-    entry.seoTitleOverride || `${primaryKw} — Best Free ${entry.paidTool} Alternatives in 2026`,
+    titleOverride?.title || entry.seoTitleOverride || `${primaryKw} — Best Free ${entry.paidTool} Alternatives in 2026`,
   );
   const description =
+    titleOverride?.description ||
     entry.seoDescriptionOverride ||
     `Looking for ${primaryKw}? We've curated ${entry.alternatives.length} free options that can replace ${entry.paidTool} — no subscription required. Compare features, pricing & migration difficulty.`;
 

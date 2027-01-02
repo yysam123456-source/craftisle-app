@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface GiscusCommentsProps {
   term?: string;
@@ -15,6 +17,7 @@ interface GiscusCommentsProps {
  */
 export function GiscusComments({ term }: GiscusCommentsProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname() || "/";
 
   const repo = process.env.NEXT_PUBLIC_GISCUS_REPO;
   const repoId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
@@ -53,11 +56,26 @@ export function GiscusComments({ term }: GiscusCommentsProps) {
   }, [repo, repoId, categoryId, term, category]);
 
   if (!repo || !repoId || !categoryId) {
+    // B4（2027-01-03）：Giscus App 未安装前不再显示「not yet configured」占位，
+    // 改为反馈引导卡：指向 /contact?topic=article-feedback（带当前页）与 /directory/submit。
+    const href = `/contact?topic=article-feedback&page=${encodeURIComponent(pathname)}`;
     return (
       <div className="mt-12 pt-8 border-t">
-        <p className="text-sm text-muted-foreground text-center">
-          Comments are not yet configured. Set Giscus environment variables to enable.
-        </p>
+        <div className="rounded-xl border bg-muted/30 px-5 py-4">
+          <p className="text-sm font-medium">Found a problem or a better way?</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Tell us and we will fix it — or{" "}
+            <Link href="/directory/submit" className="underline underline-offset-2">
+              submit a tool
+            </Link>{" "}
+            we should list.
+          </p>
+          <p className="mt-2 text-sm">
+            <Link href={href} className="font-medium underline underline-offset-2">
+              Send feedback on this page →
+            </Link>
+          </p>
+        </div>
       </div>
     );
   }

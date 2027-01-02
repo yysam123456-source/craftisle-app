@@ -275,11 +275,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "For multi-page prototypes, design systems, and real-time collaboration, Figma is unmatched. Use the online tools for isolated asset edits and conversions.",
         ],
       },
+      {
+        heading: "Who should switch — and who should stay",
+        paragraphs: [
+          "Teams that mainly need design files, components and hand-off can move to a free alternative without losing much. Teams that rely on Figma-only plugins, live multiplayer workshops or a large shared community file library should weigh the migration cost before leaving.",
+        ],
+      },
     ],
     faq: [
       { q: "Can I edit SVGs online for free?", a: "Yes. The SVG editor opens, edits, and exports vector files directly in your browser." },
       { q: "Do I need to install anything?", a: "No. Everything runs in the browser; there is nothing to download." },
       { q: "Is it a full Figma replacement?", a: "No. It covers quick asset edits and conversions, not full prototype or collaboration workflows." },
+      { q: "Do I have to start over if I move off Figma?", a: "Not necessarily. You can export frames as SVG or PDF, or use each alternative's own import path. Expect to re-check auto layout and prototyping links rather than getting a pixel-perfect copy." },
     ],
     internalLinks: [L.svgEditor, L.tools, L.directory, L.jsonFormatter],
   },
@@ -315,11 +322,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "Not sure a task is worth a paid app? Do it free here first. If it becomes daily work, then evaluate dedicated software with real evidence of need.",
         ],
       },
+      {
+        heading: "How to judge a free alternative before switching",
+        paragraphs: [
+          "Check three things: whether it opens the files you already have, whether the features you use daily exist in the free tier, and how the project is funded. A tool that is free because it is open source tends to stay free; one that is free as a trial usually does not.",
+        ],
+      },
     ],
     faq: [
       { q: "Are these alternatives really free?", a: "Yes. Core features are free with no account and no hidden paywalls." },
       { q: "How are they different from open source?", a: "Many are open in spirit (client-side, standard formats), though the term here simply means 'free to use, no install'." },
       { q: "Is the quality lower?", a: "For focused utilities, a dedicated tool often beats a bloated paid suite on speed and clarity." },
+      { q: "Are free alternatives really free?", a: "The open-source tools listed here are free to download and use, including commercially. Some freemium products also appear, and those are labelled with the limits of their free plan." },
     ],
     internalLinks: [L.tools, L.directory, L.passwordGen, L.jsonFormatter],
   },
@@ -395,11 +409,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "Requiring signup to use a utility is a red flag. Every tool here works the moment you open it, which is the only acceptable bar for a simple utility.",
         ],
       },
+      {
+        heading: "How this list is chosen",
+        paragraphs: [
+          "Tools are included when they solve a real task, work without a sign-up wall, and are either open source or have a genuinely usable free tier. Sponsored placements are labelled, and a listing never depends on paying us.",
+        ],
+      },
     ],
     faq: [
       { q: "How are tools selected?", a: "By usefulness, speed, and lack of friction — each must stand on its own without pushing a paid upgrade." },
       { q: "Are they really ad-free?", a: "The catalog is kept ad-light so pages stay fast and uncluttered." },
       { q: "Do I need an account?", a: "Never. Open and use any tool immediately." },
+      { q: "How often is the list updated?", a: "The directory is reviewed continuously. Entries are re-checked for dead links and changed pricing, and tools that stop being usable for free are removed or re-labelled." },
     ],
     internalLinks: [L.tools, L.directory, L.svgEditor, L.jsonToCsv],
   },
@@ -435,11 +456,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "No install means no system changes and no trace left in a programs folder. For public or loaner devices, that is a meaningful safety and hygiene win.",
         ],
       },
+      {
+        heading: "What runs in the browser versus what still needs an install",
+        paragraphs: [
+          "Formatters, converters, image editors, PDF utilities and text tools can all run locally in a browser tab. Heavy video rendering, system-wide shortcuts and background syncing still belong to installed applications.",
+        ],
+      },
     ],
     faq: [
       { q: "Do browser tools need internet?", a: "They load from the web, but many process data locally once open, so your input stays on the device." },
       { q: "Will they work offline?", a: "Once loaded, client-side tools can often keep working without a connection." },
       { q: "Are they slower than native apps?", a: "For focused utilities, the difference is negligible, and you save the install and update time entirely." },
+      { q: "Do browser-based tools work offline?", a: "Once a tool page has loaded, most of our client-side tools keep working even if the connection drops, because the processing happens inside the tab. Anything that needs a server, such as fetching a URL, will need the network." },
     ],
     internalLinks: [L.tools, L.directory, L.jsonFormatter, L.passwordGen],
   },
@@ -557,11 +585,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "Extraction runs on your device, so the pages you pull never touch a server. Sensitive documents stay with you.",
         ],
       },
+      {
+        heading: "When splitting a PDF is the right move",
+        paragraphs: [
+          "Splitting makes sense whenever one document serves two audiences: a full report you send to a client, versus the single page a colleague needs. It is also the fastest way to pull a signed page out of a long bundle before sharing the rest.",
+        ],
+      },
     ],
     faq: [
       { q: "Is splitting PDFs free?", a: "Yes, with no signup and no watermarks." },
       { q: "Can I extract non-consecutive pages?", a: "Yes. Specify individual pages or ranges; each becomes its own file." },
       { q: "Are files uploaded to a server?", a: "No. Splitting happens client-side in your browser." },
+      { q: "Can I split a PDF into more than two files?", a: "Yes. Each page range you specify becomes its own file, so you can create as many outputs as you need in one pass and download them separately." },
     ],
     internalLinks: [L.pdfTools, L.tools, L.directory],
   },
@@ -698,11 +733,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "Rotation runs locally, so the document's contents are never sent to a server — useful for anything confidential.",
         ],
       },
+      {
+        heading: "Fixing sideways scans and upside-down pages",
+        paragraphs: [
+          "Scanned pages often come out rotated because the feeder pulled them at an angle or the scan app guessed the orientation wrong. Rotating the pages saves the recipient from tilting their head, and it keeps printed copies readable.",
+        ],
+      },
     ],
     faq: [
       { q: "Can I rotate just some pages?", a: "Yes. Select individual pages or ranges rather than the whole file." },
       { q: "Is it free?", a: "Yes, no signup and no watermarks." },
       { q: "Are files uploaded?", a: "No. Rotation happens client-side in your browser." },
+      { q: "Does rotating a PDF reduce its quality?", a: "No. Rotation only changes the viewing angle stored on each page. The text, vector graphics and images inside are left untouched, so nothing is re-compressed or blurred." },
     ],
     internalLinks: [L.pdfTools, L.tools, L.directory],
   },
@@ -738,11 +780,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "Watermarking runs locally, so the document content is not uploaded — important when the file itself is sensitive.",
         ],
       },
+      {
+        heading: "Watermarking drafts before you share them",
+        paragraphs: [
+          "A light watermark such as DRAFT or CONFIDENTIAL makes it obvious that a file is not the final version, which matters when proposals or unpublished designs travel by email. It also discourages casual forwarding of work in progress.",
+        ],
+      },
     ],
     faq: [
       { q: "Can I choose the watermark text?", a: "Yes. Type any text and position it as you like." },
       { q: "Is it free?", a: "Yes, no signup and no added branding from us." },
       { q: "Are files uploaded?", a: "No. Watermarking happens client-side in your browser." },
+      { q: "Can I choose where the watermark appears?", a: "Yes. Pick the text, then set the position, size and opacity. Because the watermark is drawn onto the page in your browser, you can preview the result before saving anything." },
     ],
     internalLinks: [L.pdfTools, L.tools, L.directory],
   },
@@ -778,11 +827,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "Editing runs client-side, so the content of personal or business PDFs is not sent to a server.",
         ],
       },
+      {
+        heading: "What you can edit without installing anything",
+        paragraphs: [
+          "An online PDF editor covers the small fixes that come up every day: rearranging or deleting pages, rotating a scan, adding text or a watermark, and combining files. Those tasks do not need a full desktop publishing suite.",
+        ],
+      },
     ],
     faq: [
       { q: "Can I fill PDF forms online?", a: "Yes. Open the form, fill the fields, and save the completed file." },
       { q: "Is the editor free?", a: "Yes, no signup and no watermarks on output." },
       { q: "Are files uploaded?", a: "No. Editing happens in your browser on your device." },
+      { q: "Are my edits uploaded to a server?", a: "No. The editing runs inside your browser using local processing, so the document you open stays on your device and is never sent to our servers." },
     ],
     internalLinks: [L.pdfTools, L.tools, L.directory],
   },
@@ -818,11 +874,18 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "No signup walls and no watermarks on your output. The tools exist to be used, not to funnel you into a paid plan.",
         ],
       },
+      {
+        heading: "Which PDF jobs are actually free here",
+        paragraphs: [
+          "Every tool in this collection — merge, split, compress, rotate, watermark and unlock — is free to use without an account. There is no trial timer and no export paywall; the only limits come from your own device memory on very large files.",
+        ],
+      },
     ],
     faq: [
       { q: "Which PDF tools are free?", a: "Merging, splitting, compressing, converting, rotating, watermarking, and editing are all free with no account." },
       { q: "Are files uploaded?", a: "No. Processing happens in your browser on your device." },
       { q: "Is there a watermark?", a: "No watermarks are added by Craftisle to your output." },
+      { q: "Is there a file-size limit?", a: "There is no fixed limit imposed by us. Very large PDFs depend on how much memory your browser has, so a file of several hundred megabytes may be slower on a phone than on a laptop." },
     ],
     internalLinks: [L.pdfTools, L.tools, L.directory],
   },
@@ -858,12 +921,19 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
           "Unlocking runs locally, so the document content is not sent anywhere — appropriate for personal or business files.",
         ],
       },
+      {
+        heading: "When unlocking works — and when it does not",
+        paragraphs: [
+          "Unlocking removes the restrictions that block printing, copying or editing a PDF you already own. It cannot recover a password you have lost, because the tool has to prove the document can be opened before it can strip any restriction.",
+        ],
+      },
     ],
     faq: [
       { q: "Can it remove a password I know?", a: "Yes. If you have the permissions password, the tool lifts the restrictions on your device." },
       { q: "Is it free?", a: "Yes, no signup required." },
       { q: "Are files uploaded?", a: "No. Unlocking happens client-side in your browser." },
       { q: "Can it crack unknown passwords?", a: "No. It only removes restrictions when you supply the correct password." },
+      { q: "I forgot the password — can this tool recover it?", a: "No. The tool only works on PDFs you can already open. If the open password is lost, the file cannot be decrypted by us or by any legitimate tool." },
     ],
     internalLinks: [L.pdfTools, L.tools, L.directory],
   },

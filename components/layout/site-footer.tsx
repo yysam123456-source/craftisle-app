@@ -83,6 +83,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             <Link href="/privacy" className="transition-colors hover:text-primary">Privacy</Link>
             <Link href="/terms" className="transition-colors hover:text-primary">Terms</Link>
             <Link href="/sitemap.xml" className="transition-colors hover:text-primary">Sitemap</Link>
+            <a href="/feed.xml" className="transition-colors hover:text-primary">RSS feed</a>
           </div>
           <a
             href="https://fazier.com/launches/indexguard-lite"

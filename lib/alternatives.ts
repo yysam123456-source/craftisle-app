@@ -1624,6 +1624,8 @@ export const ALTERNATIVES_MAP: Record<string, AlternativeEntry> = {
       { question: "Is there a free alternative to Perplexity AI?", answer: "Yes. Phind is completely free with unlimited usage for developers. You.com also offers a generous free tier with web search. Both are viable free alternatives to Perplexity AI." },
       { question: "Which Perplexity AI alternative has the largest context window?", answer: "You.com and Claude both offer large context windows (200K+ tokens) that exceed Perplexity's free tier. They're great for analyzing long documents." },
       { question: "Can I self-host an AI search engine like Perplexity?", answer: "Yes. Several open-source projects (SearXNG + LLM) let you self-host your own AI search engine. It's free and private after initial setup." },
+      { question: "Does Perplexity AI have a free plan?", answer: "Yes, but the free tier applies daily limits on Pro searches, and Perplexity Pro costs $20/month with access to GPT-4 and Claude 3 models. Heavy users usually hit those daily limits within a morning of research, which is why unlimited free alternatives are popular." },
+      { question: "Can AI search alternatives work offline?", answer: "Most need a connection because they query a model or the web. Self-hosted setups such as SearXNG paired with a local LLM can run on your own machine, which helps when connectivity is unreliable. Phind and You.com still require the network." },
     ],
   },
   // ============================================================
@@ -1817,6 +1819,11 @@ export const ALTERNATIVES_MAP: Record<string, AlternativeEntry> = {
       { question: "Is there a free alternative to Roam Research?", answer: "Yes. Obsidian is 100% free for personal use and has bi-directional links. Logseq is 100% free and open-source. Both are viable free alternatives to Roam." },
       { question: "Which Roam alternative has the best bi-directional links?", answer: "Obsidian and Logseq both have excellent bi-directional links. Obsidian's graph view is more polished. Logseq's outliner-style is closer to Roam's interface." },
       { question: "Can I migrate my Roam notes to Obsidian?", answer: "Yes. Export your Roam graph as Markdown (Roam Settings → Export All), then open the folder in Obsidian. All [[page references]] will work automatically." },
+      { question: "How much does Roam Research cost?", answer: "Roam Research is sold as a paid subscription for its knowledge-graph workspace rather than a one-time purchase. That recurring fee is the main reason people look for a free alternative: Obsidian is free for personal use and Logseq is free and open source, so both remove the subscription entirely." },
+      { question: "Does Obsidian or Logseq work offline?", answer: "Yes. Both store notes as local files: Obsidian keeps a folder of Markdown files on your device and Logseq keeps its graph locally too. You can read, write and search without an internet connection, then sync later through the storage you choose." },
+      { question: "Which Roam alternative is better for long-term notes?", answer: "Obsidian is the safer bet for a long-lived knowledge base because notes stay as plain Markdown files any editor can open. Logseq is closer to Roam's daily-notes and outliner workflow, so it feels familiar from the first day of migration." },
+      { question: "What happens to my Roam graph if I stop paying?", answer: "Export your Roam graph as Markdown or JSON before cancelling, then open that folder in Obsidian or import it into Logseq. Exporting first matters: losing workspace access without a backup is the most common regret when leaving a subscription tool." },
+      { question: "Can I use Roam alternatives for commercial work?", answer: "Obsidian's personal-use licence is free while commercial use needs a paid licence; Logseq is open source and free for any use. Check the licence page before putting client notes in whichever tool you pick." },
     ],
   },
   // ===========================================================
@@ -1926,6 +1933,8 @@ export const ALTERNATIVES_MAP: Record<string, AlternativeEntry> = {
       { question: "Is there a free alternative to Todoist?", answer: "Yes. TickTick has a generous free tier with calendar view and Pomodoro. Any.do is also free with meeting scheduling. Microsoft To Do is 100% free." },
       { question: "Which Todoist alternative has the best free tier?", answer: "TickTick has the most generous free tier — calendar view, Pomodoro timer, and habit tracker are all included for free." },
       { question: "Can I migrate my Todoist tasks to another app?", answer: "Yes. Export your Todoist projects as a backup (Settings → Backups), then import into TickTick or Any.do. Both support Todoist import." },
+      { question: "How much does Todoist cost?", answer: "Todoist has a free plan with a limited number of active projects, and Pro is a monthly subscription. Microsoft To Do is free, TickTick's free tier includes calendar view and Pomodoro, and Any.do has a free tier — enough for most personal task lists." },
+      { question: "What should I check before leaving Todoist?", answer: "Check that recurring tasks, labels and reminders come across: export a backup from Todoist settings first, import into TickTick or Any.do, then spot-check a few recurring items before deleting the original project." },
     ],
   },
   // ===========================================================
@@ -2020,6 +2029,9 @@ export const ALTERNATIVES_MAP: Record<string, AlternativeEntry> = {
       { question: "Is there a free alternative to Any.do?", answer: "Yes. TickTick has a generous free tier with calendar view and Pomodoro. Microsoft To Do is 100% free. Superlist has a free tier with AI features." },
       { question: "Which Any.do alternative has the best free tier?", answer: "Microsoft To Do is 100% free with no paywall. TickTick has the most generous free tier — calendar view, Pomodoro timer, and habit tracker are all included for free." },
       { question: "Can I migrate my Any.do tasks to TickTick?", answer: "Yes. Export your Any.do tasks as CSV (Any.do Settings → Export), then import into TickTick (TickTick Settings → Import). Most task managers support CSV import/export." },
+      { question: "How much does Any.do cost?", answer: "Any.do has a free tier plus a paid Premium subscription for features such as unlimited collaboration and advanced reminders. Microsoft To Do is completely free and TickTick's free tier includes calendar and Pomodoro, so the paid tier is optional for most individuals." },
+      { question: "Does Any.do have a desktop app?", answer: "Any.do is mainly mobile-first (Android and iOS) with a web app; desktop coverage is thinner than the native apps. If you mostly work on a laptop, Microsoft To Do or TickTick give a fuller desktop experience." },
+      { question: "Can I import my Any.do tasks into another app?", answer: "Yes — export your tasks from Any.do, then import the file into TickTick or reassign them in Microsoft To Do. Check that due dates and reminders survived the import before removing the old lists." },
     ],
   },
   // ============================================================
@@ -2196,6 +2208,13 @@ export const ALTERNATIVES_MAP: Record<string, AlternativeEntry> = {
       { question: "Is there a completely free alternative to Adobe XD?", answer: "Yes. Figma has a generous free tier. Penpot is 100% free and open-source. Both are viable free alternatives to Adobe XD." },
       { question: "Which Adobe XD alternative has the best free tier?", answer: "Figma has the most generous free tier (3 projects, unlimited collaborators). Penpot is 100% free with no limits." },
       { question: "Can I migrate my Adobe XD files to Figma?", answer: "Yes. Export your Adobe XD files as SVG or PDF, then import into Figma (drag and drop). You'll need to rebuild prototypes, but the design assets transfer easily." },
+      { question: "How much does Adobe XD cost?", answer: "Adobe XD is sold through Adobe's subscription pricing rather than as a one-time purchase. That recurring cost is the main reason teams look for free alternatives: Figma has a free tier and Penpot is open source and free without seat limits." },
+      { question: "Do I have to learn a new workflow when moving from Adobe XD?", answer: "Mostly yes, briefly. Frames, components and prototyping exist in both Figma and Penpot but live in different menus, so expect a day or two to feel at home; matching shortcuts takes longer." },
+      { question: "Does Figma or Penpot run in a browser?", answer: "Both do. Figma runs in the browser with desktop apps as wrappers, and Penpot is browser-first and can be self-hosted if you want design files on your own server." },
+      { question: "Is Penpot a true free alternative to Adobe XD?", answer: "Yes for most design work: components, layouts and prototypes are included with no seat limit. Its plugin ecosystem is smaller than Figma's, so check whether the plugins you rely on in XD have an equivalent." },
+      { question: "Which tool should a team pick for client handoff?", answer: "Figma for the widest ecosystem and developer handoff tooling; Penpot when the team wants open-source control or self-hosting. Exporting XD assets as SVG keeps them usable in either." },
+      { question: "Can I open Adobe XD files in Figma or Penpot?", answer: "Not natively. Export artboards and assets from Adobe XD as SVG, PDF or PNG, then import those files into Figma or Penpot. Layouts and colours transfer cleanly, while prototypes and interactive links have to be rebuilt in the new tool." },
+      { question: "Is there a free Adobe XD alternative that works offline?", answer: "Figma and Penpot are both browser-first, so they expect a connection for real-time editing and saving; Figma's desktop app caches recent files for short offline periods. For a fully local workflow, export finished assets and keep them in a local design library." },
     ],
   },
 

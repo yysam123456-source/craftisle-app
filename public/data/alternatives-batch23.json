@@ -70,10 +70,12 @@
       ],
       "tips": [
         "Obsidian Free is sufficient for most users",
-        "Logseq is completely open-source"
+        "Logseq is completely open-source",
+        "Export your Obsidian Premium projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Obsidian Free is sufficient for most users. Logseq is the best open-source alternative with sync.",
+    "verdict": "Obsidian Free is sufficient for most users. Logseq is the best open-source alternative with sync. Compared with Obsidian Premium (Sync $8/month; Publish $20/month; Catalyst $25 one-time), the shortlist above covers 3 options: Obsidian Free, Logseq (open-source), Notion Free. Start with Obsidian Free, and keep Obsidian Premium only if a feature you use daily has no equivalent. If none of these fit, revisit Obsidian Premium later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Obsidian Free enough?",
@@ -82,6 +84,50 @@
       {
         "question": "Can I sync Obsidian for free?",
         "answer": "Use third-party sync tools like Syncthing or iCloud/Dropbox to sync your Obsidian vault for free."
+      },
+      {
+        "question": "How much does Obsidian Premium cost, and what do the free alternatives cost?",
+        "answer": "Obsidian Premium is priced at Sync $8/month; Publish $20/month; Catalyst $25 one-time. The alternatives compared on this page are different: Obsidian Free — Free; Logseq (open-source) — Free; Sync $4/month; Notion Free — Free; Paid from $10/month. For most people the annual saving is the main reason to look at a Obsidian Premium alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Obsidian Premium?",
+        "answer": "Obsidian Free is the first pick because Free version with local storage and core plugins. If that does not fit, Logseq (open-source) is the next option: Free open-source outliner with sync. Notion Free is worth a look when Free tier with sync and collaboration. All three are listed as alternatives to Obsidian Premium so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Obsidian Premium alternatives open source?",
+        "answer": "Yes — Logseq (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Obsidian Premium entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Obsidian Premium alternative has the most features?",
+        "answer": "Obsidian Free carries the longest feature list (Free forever, Local storage, Core plugins). That makes it the closest replacement for Obsidian Premium if you use several advanced features. If you only need the basics, a lighter option such as Notion Free is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Obsidian Premium?",
+        "answer": "The recurring complaints about Obsidian Premium are: Sync and publish require paid plan ($10/month or $100/year); Free version has no sync (Must pay for cross-device sync); Publish feature requires paid plan (Cannot publish sites without payment). Each of those is a reason the alternatives above exist — for example Obsidian Free removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Obsidian Premium to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Export Obsidian vault (Markdown files) → Import into Logseq or Notion → Set up sync in new tool → Test collaboration features → Cancel Obsidian Premium. Budget an afternoon if you have a large Obsidian Premium library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Obsidian Premium?",
+        "answer": "Keep these in mind: Obsidian Free is sufficient for most users; Logseq is completely open-source; Export your Obsidian Premium projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Obsidian Premium files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Obsidian Premium alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Logseq (open-source)) are usable commercially under their licences. Freemium products such as Obsidian Free, Notion Free may limit commercial features on the free tier, so check the licence page before you replace Obsidian Premium on paid client work."
+      },
+      {
+        "question": "Will my existing Obsidian Premium files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Obsidian Premium exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Obsidian Premium alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Obsidian Free is the simplest to standardise on, and because Obsidian Premium costs Sync $8/month; Publish $20/month; Catalyst $25 one-time, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Obsidian Premium alternative?",
+        "answer": "Start with Obsidian Free: install or open it, import one real Obsidian Premium project, and finish the task you would normally do in Obsidian Premium. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Note-taking with sync and publish at $10/month",
@@ -90,7 +136,9 @@
     "whySwitch": [
       "Free version available",
       "Open-source alternative (Logseq)",
-      "Third-party sync options"
+      "Third-party sync options",
+      "No licence fee compared with Obsidian Premium (Sync $8/month; Publish $20/month; Catalyst $25 one-time)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "obsidian premium alternative",
@@ -170,10 +218,12 @@
       ],
       "tips": [
         "Logseq is completely free and open-source",
-        "Obsidian Free is great for local storage"
+        "Obsidian Free is great for local storage",
+        "Export your Logseq projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Logseq is already free and open-source. Obsidian Free is a great alternative with better UI.",
+    "verdict": "Logseq is already free and open-source. Obsidian Free is a great alternative with better UI. Compared with Logseq (Free; Sync $4/month), the shortlist above covers 3 options: Obsidian Free, Notion Free, Roam Research. Start with Obsidian Free, and keep Logseq only if a feature you use daily has no equivalent. If none of these fit, revisit Logseq later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Logseq completely free?",
@@ -182,6 +232,50 @@
       {
         "question": "Can I use Logseq without sync?",
         "answer": "Yes, you can use Logseq completely offline. Sync is only needed for cross-device access."
+      },
+      {
+        "question": "How much does Logseq cost, and what do the free alternatives cost?",
+        "answer": "Logseq is priced at Free; Sync $4/month. The alternatives compared on this page are different: Obsidian Free — Free; Premium $10/month; Notion Free — Free; Paid from $10/month; Roam Research — $15/month. For most people the annual saving is the main reason to look at a Logseq alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Logseq?",
+        "answer": "Obsidian Free is the first pick because Free note-taking with local storage. If that does not fit, Notion Free is the next option: Free tier with outliner-like databases. Roam Research is worth a look when Similar outliner with bi-directional links. All three are listed as alternatives to Logseq so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Logseq alternatives open source?",
+        "answer": "None of the Logseq alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Logseq entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Logseq alternative has the most features?",
+        "answer": "Obsidian Free carries the longest feature list (Free, Local storage, Plugins). That makes it the closest replacement for Logseq if you use several advanced features. If you only need the basics, a lighter option such as Roam Research is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Logseq?",
+        "answer": "The recurring complaints about Logseq are: Sync requires paid plan ($4/month for sync); Less polished UI than competitors (UI feels clunky); Learning curve for outliner newbies (Takes time to master outliner workflow). Each of those is a reason the alternatives above exist — for example Obsidian Free removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Logseq to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Export Logseq pages (Markdown) → Import into Obsidian or Notion → Set up new workflow → Test daily notes and outlines → Decide if sync is needed. Budget an afternoon if you have a large Logseq library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Logseq?",
+        "answer": "Keep these in mind: Logseq is completely free and open-source; Obsidian Free is great for local storage; Export your Logseq projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Logseq files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Logseq alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Obsidian Free, Notion Free, Roam Research may limit commercial features on the free tier, so check the licence page before you replace Logseq on paid client work."
+      },
+      {
+        "question": "Will my existing Logseq files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Logseq exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Logseq alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Obsidian Free is the simplest to standardise on, and because Logseq costs Free; Sync $4/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Logseq alternative?",
+        "answer": "Start with Obsidian Free: install or open it, import one real Logseq project, and finish the task you would normally do in Logseq. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Open-source outliner with optional sync at $4/month",
@@ -190,7 +284,9 @@
     "whySwitch": [
       "Completely free and open-source",
       "Better UI (Obsidian)",
-      "No sync cost (local-only)"
+      "No sync cost (local-only)",
+      "No licence fee compared with Logseq (Free; Sync $4/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "logseq alternative",

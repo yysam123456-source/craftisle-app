@@ -32,7 +32,9 @@
       "Pay $0 instead of $99",
       "Get better plugin ecosystem with VS Code",
       "Use a free, open-source text editor with Atom (discontinued but still usable)",
-      "Get better integration with development tools in VS Code"
+      "Get better integration with development tools in VS Code",
+      "No licence fee compared with Sublime Text (Free evaluation (unlimited); $99 one-time license)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -132,7 +134,9 @@
       "tips": [
         "VS Code is the best free alternative for most users",
         "Vim is best if you want modal editing and lightweight",
-        "Notepad++ is best for Windows users who want lightweight editor"
+        "Notepad++ is best for Windows users who want lightweight editor",
+        "Export your Sublime Text projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -154,9 +158,54 @@
       {
         "question": "Can I migrate my Sublime Text plugins to VS Code?",
         "answer": "You can't directly migrate plugins, but VS Code has equivalent plugins for most Sublime Text plugins."
+      },
+      {
+        "question": "How much does Sublime Text cost, and what do the free alternatives cost?",
+        "answer": "Sublime Text is priced at Free evaluation (unlimited); $99 one-time license. The alternatives compared on this page are different: VS Code — free; Vim — free; Notepad++ — free. For most people the annual saving is the main reason to look at a Sublime Text alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Sublime Text?",
+        "answer": "VS Code is the first pick because 100% free and open-source text editor with massive plugin ecosystem. If that does not fit, Vim is the next option: 100% free and open-source, modal text editor. Notepad++ is worth a look when 100% free and open-source text editor for Windows. All three are listed as alternatives to Sublime Text so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Sublime Text alternatives open source?",
+        "answer": "Yes — VS Code, Vim, Notepad++ are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Sublime Text entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Sublime Text alternative has the most features?",
+        "answer": "VS Code carries the longest feature list (100% free and open-source, Massive plugin ecosystem, Cross-platform, Built-in Git support, Debugger). That makes it the closest replacement for Sublime Text if you use several advanced features. If you only need the basics, a lighter option such as Notepad++ is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Sublime Text?",
+        "answer": "The recurring complaints about Sublime Text are: $99 one-time license (after evaluation) (Users pay $99 for a text editor); Free evaluation has nag screen (Users get annoyed by nag screen); Limited built-in features compared to IDEs (Users need to install many plugins); No free, open-source version (Users who want 100% free can't use it). Each of those is a reason the alternatives above exist — for example VS Code removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Sublime Text to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Download VS Code (free and open-source) → Export your Sublime Text settings (if needed) → Import settings into VS Code (or start fresh) → Install plugins in VS Code to match your Sublime Text setup → Buy Sublime Text license only if you prefer it over VS Code. Budget an afternoon if you have a large Sublime Text library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Sublime Text?",
+        "answer": "Keep these in mind: VS Code is the best free alternative for most users; Vim is best if you want modal editing and lightweight; Notepad++ is best for Windows users who want lightweight editor; Export your Sublime Text projects to an open format before cancelling. Exporting your existing Sublime Text files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Sublime Text alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (VS Code, Vim, Notepad++) are usable commercially under their licences. Freemium products such as the remaining options may limit commercial features on the free tier, so check the licence page before you replace Sublime Text on paid client work."
+      },
+      {
+        "question": "Will my existing Sublime Text files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Sublime Text exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Sublime Text alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. VS Code is the simplest to standardise on, and because Sublime Text costs Free evaluation (unlimited); $99 one-time license, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Sublime Text alternative?",
+        "answer": "Start with VS Code: install or open it, import one real Sublime Text project, and finish the task you would normally do in Sublime Text. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "Sublime Text is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Sublime Text in 2026."
+    "description": "Sublime Text is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to Sublime Text in 2026.",
+    "verdict": "Compared with Sublime Text (Free evaluation (unlimited); $99 one-time license), the shortlist above covers 3 options: VS Code, Vim, Notepad++. Start with VS Code, and keep Sublime Text only if a feature you use daily has no equivalent. If none of these fit, revisit Sublime Text later — but check the pricing first."
   },
   {
     "paidTool": "JetBrains IntelliJ IDEA",

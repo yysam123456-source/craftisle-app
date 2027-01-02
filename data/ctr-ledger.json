@@ -1,0 +1,49 @@
+{
+  "updatedAt": "2027-01-03",
+  "window": "2026-11-20..2026-12-28",
+  "baseline": {
+    "clicks": 356,
+    "impressions": 50567,
+    "ctr": 0.0070,
+    "source": "GSC (sc-domain:craftisle.com) · 监控工作台 views/traffic.json totals"
+  },
+  "method": "基线 = 全站 28 天 CTR（GSC）。0 点击页只按 GSC 查询维度实测归因，分三类：query-pollution（拼词/无关长尾）、rank-too-low（平均位次 > 30）、intent-mismatch（词面与搜索词不一致）。每条必须写：证据查询、动作、复核日期、状态。复核只看该页 CTR 是否离开 0 与曝光结构是否变化，不看单条排名波动。",
+  "entries": [
+    {
+      "page": "/blog/review/plausible-analytics",
+      "impressions": 15992,
+      "clicks": 0,
+      "position": 7.5,
+      "diagnosis": "query-pollution",
+      "detail": "GSC 查询维度（2000 条上限内）：1928 条以 'review' 结尾、1984 条以 'plausible' 开头（如 plausible attendance review / plausible inventory review / laughable analytics review），移动端 99%（9067/9150）。真实意图词 'plausible analytics' 仅 65 曝光 / P26.8。前一轮（2026-12-18）已改标题加 Pricing & Privacy 限定、正文加 'This review covers Plausible Analytics…' 澄清段。",
+      "action": "本轮不再二次改标题（避免归因混淆）；观察至 2027-01-20。若拼词仍占 >80% 曝光，考虑 noindex 或并入 alternative 页。",
+      "owner": "B6",
+      "status": "monitoring",
+      "recheck_at": "2027-01-20"
+    },
+    {
+      "page": "/directory/alternatives/microsoft-project",
+      "impressions": 919,
+      "clicks": 0,
+      "position": 36.1,
+      "diagnosis": "rank-too-low",
+      "detail": "GSC 查询维度：'alternative ms project' 20 曝光 / P51.5，'alternative to ms project' 19 / P48.7，'alternative microsoft project' 14 / P45。全部在第 5 页，0 点击是排名结构问题，不是标题/意图问题。",
+      "action": "不改标题；进 B5 选题队列提升内链权重。",
+      "owner": "B5/B6",
+      "status": "backlog",
+      "recheck_at": "2027-02-03"
+    },
+    {
+      "page": "/directory/alternatives/kubernetes-managed",
+      "impressions": 895,
+      "clicks": 0,
+      "position": 6.9,
+      "diagnosis": "intent-mismatch",
+      "detail": "GSC 查询维度：'cheap kubernetes hosting' 492 曝光 / P6.5，'cheap kubernetes hosting service' 204 曝光 / P5.8（合计 78% 曝光）；原标题是 'kubernetes alternative — Best Free … 2026'，词面与搜索词不一致。",
+      "action": "已改写 title/description 为 'Cheap Kubernetes Hosting: Free & Low-Cost…'（TITLE_OVERRIDES，B6 提交）。",
+      "owner": "B6",
+      "status": "shipped",
+      "recheck_at": "2027-01-20"
+    }
+  ]
+}

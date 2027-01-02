@@ -83,10 +83,12 @@
       ],
       "tips": [
         "Kanopy is free with a library card — check your local library",
-        "Many PBS shows are free on PBS.org or the PBS app"
+        "Many PBS shows are free on PBS.org or the PBS app",
+        "Export your Amazon Prime Video projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Tubi and Plex offer free streaming. Kanopy is an amazing free resource with a library card. For paid, Hulu has better TV selection.",
+    "verdict": "Tubi and Plex offer free streaming. Kanopy is an amazing free resource with a library card. For paid, Hulu has better TV selection. Compared with Amazon Prime Video (Standalone $8.99/month; Included with Prime $14.99/month or $139/year), the shortlist above covers 4 options: Tubi, Plex, Hulu, Kanopy (free with library card). Start with Tubi, and keep Amazon Prime Video only if a feature you use daily has no equivalent. If none of these fit, revisit Amazon Prime Video later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is there a free legal way to watch Prime Video content?",
@@ -95,6 +97,50 @@
       {
         "question": "Can I watch Prime Video offline?",
         "answer": "Prime Video allows downloads on mobile apps. For a free offline option, download videos from Tubi or Plex (select titles) for offline viewing."
+      },
+      {
+        "question": "How much does Amazon Prime Video cost, and what do the free alternatives cost?",
+        "answer": "Amazon Prime Video is priced at Standalone $8.99/month; Included with Prime $14.99/month or $139/year. The alternatives compared on this page are different: Tubi — Free (ad-supported); Plex — Free; Plex Pass $4.99/month; Hulu — With ads $7.99/month; No ads $17.99/month; Kanopy (free with library card) — Free with library card. For most people the annual saving is the main reason to look at a Amazon Prime Video alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Amazon Prime Video?",
+        "answer": "Tubi is the first pick because Completely free streaming with 40,000+ movies and TV shows. If that does not fit, Plex is the next option: Free ad-supported movies/TV plus personal media server. Hulu is worth a look when More affordable alternative with live TV options. All three are listed as alternatives to Amazon Prime Video so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Amazon Prime Video alternatives open source?",
+        "answer": "None of the Amazon Prime Video alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Amazon Prime Video entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Amazon Prime Video alternative has the most features?",
+        "answer": "Tubi carries the longest feature list (40,000+ titles, No subscription, Available on all devices). That makes it the closest replacement for Amazon Prime Video if you use several advanced features. If you only need the basics, a lighter option such as Kanopy (free with library card) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Amazon Prime Video?",
+        "answer": "The recurring complaints about Amazon Prime Video are: Included in Prime but still $8.99 standalone ($8.99-14.99/month); Content rotates and leaves the platform (Favorite shows/movies disappear unexpectedly); Additional fee for some content (Prime Video Channels) (Costs add up with add-on subscriptions). Each of those is a reason the alternatives above exist — for example Tubi removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Amazon Prime Video to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Browse free alternatives (Tubi, Plex, Kanopy) → Check JustWatch.com for where your favorite shows stream → Consider antenna TV for local channels → Set up Plex or Kodi for personal media → Cancel Prime Video when ready. Budget an afternoon if you have a large Amazon Prime Video library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Amazon Prime Video?",
+        "answer": "Keep these in mind: Kanopy is free with a library card — check your local library; Many PBS shows are free on PBS.org or the PBS app; Export your Amazon Prime Video projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Amazon Prime Video files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Amazon Prime Video alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Tubi, Plex, Hulu, Kanopy (free with library card) may limit commercial features on the free tier, so check the licence page before you replace Amazon Prime Video on paid client work."
+      },
+      {
+        "question": "Will my existing Amazon Prime Video files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Amazon Prime Video exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Amazon Prime Video alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Tubi is the simplest to standardise on, and because Amazon Prime Video costs Standalone $8.99/month; Included with Prime $14.99/month or $139/year, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Amazon Prime Video alternative?",
+        "answer": "Start with Tubi: install or open it, import one real Amazon Prime Video project, and finish the task you would normally do in Amazon Prime Video. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Popular streaming included with Amazon Prime",
@@ -103,7 +149,9 @@
     "whySwitch": [
       "Free ad-supported alternatives",
       "Library card streaming (Kanopy)",
-      "Lower-cost niche services"
+      "Lower-cost niche services",
+      "No licence fee compared with Amazon Prime Video (Standalone $8.99/month; Included with Prime $14.99/month or $139/year)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "amazon prime video alternative",
@@ -196,10 +244,12 @@
       ],
       "tips": [
         "Some Apple TV+ shows are available on other platforms",
-        "Family Sharing allows up to 6 people to share one subscription"
+        "Family Sharing allows up to 6 people to share one subscription",
+        "Export your Apple TV+ projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Tubi and Plex offer free streaming. Netflix and Max have much larger catalogs for similar pricing.",
+    "verdict": "Tubi and Plex offer free streaming. Netflix and Max have much larger catalogs for similar pricing. Compared with Apple TV+ ($9.99/month; Free trial available), the shortlist above covers 4 options: Tubi, Plex, Netflix, HBO Max (now Max). Start with Tubi, and keep Apple TV+ only if a feature you use daily has no equivalent. If none of these fit, revisit Apple TV+ later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Apple TV+ worth it for the price?",
@@ -208,6 +258,50 @@
       {
         "question": "Can I watch Apple TV+ for free?",
         "answer": "Apple sometimes offers free trials. Some Apple devices include free Apple TV+ for a period. Also check if your cable/satellite provider includes it."
+      },
+      {
+        "question": "How much does Apple TV+ cost, and what do the free alternatives cost?",
+        "answer": "Apple TV+ is priced at $9.99/month; Free trial available. The alternatives compared on this page are different: Tubi — Free (ad-supported); Plex — Free; Plex Pass $4.99/month; Netflix — With ads $6.99/month; Standard $15.49/month; HBO Max (now Max) — With ads $9.99/month; Ad-free $15.99/month. For most people the annual saving is the main reason to look at a Apple TV+ alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Apple TV+?",
+        "answer": "Tubi is the first pick because Completely free with 40,000+ movies and TV shows. If that does not fit, Plex is the next option: Free movies/TV with personal media server. Netflix is worth a look when Much larger catalog with original and licensed content. All three are listed as alternatives to Apple TV+ so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Apple TV+ alternatives open source?",
+        "answer": "None of the Apple TV+ alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Apple TV+ entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Apple TV+ alternative has the most features?",
+        "answer": "Tubi carries the longest feature list (40,000+ titles, No subscription, All devices). That makes it the closest replacement for Apple TV+ if you use several advanced features. If you only need the basics, a lighter option such as HBO Max (now Max) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Apple TV+?",
+        "answer": "The recurring complaints about Apple TV+ are: Small catalog compared to Netflix/Prime (Limited content variety); Monthly subscription cost ($9.99/month); Must have Apple device or Apple TV app (Less accessible on non-Apple platforms). Each of those is a reason the alternatives above exist — for example Tubi removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Apple TV+ to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Browse free alternatives (Tubi, Plex) → Check JustWatch.com for Apple TV+ shows on other platforms → Consider antenna TV for local channels → Download favorite Apple TV+ shows before cancellation → Cancel Apple TV+ subscription. Budget an afternoon if you have a large Apple TV+ library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Apple TV+?",
+        "answer": "Keep these in mind: Some Apple TV+ shows are available on other platforms; Family Sharing allows up to 6 people to share one subscription; Export your Apple TV+ projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Apple TV+ files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Apple TV+ alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Tubi, Plex, Netflix, HBO Max (now Max) may limit commercial features on the free tier, so check the licence page before you replace Apple TV+ on paid client work."
+      },
+      {
+        "question": "Will my existing Apple TV+ files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Apple TV+ exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Apple TV+ alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Tubi is the simplest to standardise on, and because Apple TV+ costs $9.99/month; Free trial available, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Apple TV+ alternative?",
+        "answer": "Start with Tubi: install or open it, import one real Apple TV+ project, and finish the task you would normally do in Apple TV+. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Apple's original content streaming at $9.99/month",
@@ -216,7 +310,9 @@
     "whySwitch": [
       "Free ad-supported alternatives",
       "Larger catalogs elsewhere",
-      "Free trials of other services"
+      "Free trials of other services",
+      "No licence fee compared with Apple TV+ ($9.99/month; Free trial available)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "apple tv plus alternative",
@@ -309,10 +405,12 @@
       ],
       "tips": [
         "Hulu + Disney+ + ESPN+ bundle is a good deal if you want multiple services",
-        "Many TV network websites offer free episodes with ads"
+        "Many TV network websites offer free episodes with ads",
+        "Export your Hulu projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Tubi and Plex offer free streaming. Netflix has a larger catalog. Disney+ bundle is good value if you want multiple services.",
+    "verdict": "Tubi and Plex offer free streaming. Netflix has a larger catalog. Disney+ bundle is good value if you want multiple services. Compared with Hulu (With ads $7.99/month; No ads $17.99/month; Live TV $76.99+/month), the shortlist above covers 4 options: Tubi, Plex, Netflix, Disney+. Start with Tubi, and keep Hulu only if a feature you use daily has no equivalent. If none of these fit, revisit Hulu later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Hulu worth it for the price?",
@@ -321,6 +419,50 @@
       {
         "question": "Can I watch Hulu for free?",
         "answer": "Hulu offers a limited free tier with ads. Some TV network websites offer free episodes with ads, and Tubi/Plex offer free movies/TV."
+      },
+      {
+        "question": "How much does Hulu cost, and what do the free alternatives cost?",
+        "answer": "Hulu is priced at With ads $7.99/month; No ads $17.99/month; Live TV $76.99+/month. The alternatives compared on this page are different: Tubi — Free (ad-supported); Plex — Free; Plex Pass $4.99/month; Netflix — With ads $6.99/month; Standard $15.49/month; Disney+ — Basic $7.99/month; Premium $13.99/month. For most people the annual saving is the main reason to look at a Hulu alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Hulu?",
+        "answer": "Tubi is the first pick because Completely free with 40,000+ movies and TV shows. If that does not fit, Plex is the next option: Free movies/TV with personal media server. Netflix is worth a look when Larger catalog with original and licensed content. All three are listed as alternatives to Hulu so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Hulu alternatives open source?",
+        "answer": "None of the Hulu alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Hulu entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Hulu alternative has the most features?",
+        "answer": "Tubi carries the longest feature list (40,000+ titles, No subscription, All devices). That makes it the closest replacement for Hulu if you use several advanced features. If you only need the basics, a lighter option such as Disney+ is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Hulu?",
+        "answer": "The recurring complaints about Hulu are: Monthly subscription cost ($7.99-17.99/month); Ads on lower tier (Must pay $17.99/month for no ads); Content still less than Netflix/Prime (May need multiple subscriptions). Each of those is a reason the alternatives above exist — for example Tubi removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Hulu to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Browse free alternatives (Tubi, Plex) → Check JustWatch.com for Hulu shows on other platforms → Consider antenna TV for local channels → Set up Plex or Kodi for personal media → Cancel Hulu subscription. Budget an afternoon if you have a large Hulu library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Hulu?",
+        "answer": "Keep these in mind: Hulu + Disney+ + ESPN+ bundle is a good deal if you want multiple services; Many TV network websites offer free episodes with ads; Export your Hulu projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Hulu files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Hulu alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Tubi, Plex, Netflix, Disney+ may limit commercial features on the free tier, so check the licence page before you replace Hulu on paid client work."
+      },
+      {
+        "question": "Will my existing Hulu files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Hulu exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Hulu alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Tubi is the simplest to standardise on, and because Hulu costs With ads $7.99/month; No ads $17.99/month; Live TV $76.99+/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Hulu alternative?",
+        "answer": "Start with Tubi: install or open it, import one real Hulu project, and finish the task you would normally do in Hulu. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Next-day TV episodes and originals at $7.99-17.99/month",
@@ -329,7 +471,9 @@
     "whySwitch": [
       "Free ad-supported alternatives",
       "Larger catalogs elsewhere",
-      "Bundle deals with other services"
+      "Bundle deals with other services",
+      "No licence fee compared with Hulu (With ads $7.99/month; No ads $17.99/month; Live TV $76.99+/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "hulu alternative",
@@ -422,10 +566,12 @@
       ],
       "tips": [
         "Windows Defender is surprisingly good in 2024 — most users don't need paid antivirus",
-        "Run Malwarebytes free as a second opinion scanner"
+        "Run Malwarebytes free as a second opinion scanner",
+        "Export your Bitdefender projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Windows Defender (free, built-in) is sufficient for most users. Malwarebytes free is excellent as a second-opinion scanner.",
+    "verdict": "Windows Defender (free, built-in) is sufficient for most users. Malwarebytes free is excellent as a second-opinion scanner. Compared with Bitdefender (Antivirus Plus $29.99/year; Internet Security $39.99/year; Total Security $89.99/year), the shortlist above covers 4 options: Windows Defender (built-in), ClamAV (open-source), Malwarebytes, Sophos Home. Start with Windows Defender (built-in), and keep Bitdefender only if a feature you use daily has no equivalent. If none of these fit, revisit Bitdefender later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Windows Defender enough to protect my PC?",
@@ -434,6 +580,50 @@
       {
         "question": "Do I need antivirus on Mac?",
         "answer": "Macs are less targeted but not immune. Malwarebytes free or ClamAV are good free options for Mac."
+      },
+      {
+        "question": "How much does Bitdefender cost, and what do the free alternatives cost?",
+        "answer": "Bitdefender is priced at Antivirus Plus $29.99/year; Internet Security $39.99/year; Total Security $89.99/year. The alternatives compared on this page are different: Windows Defender (built-in) — Free with Windows; ClamAV (open-source) — Free; Malwarebytes — Free; Premium $44.99/year; Sophos Home — Free; Premium $42/year. For most people the annual saving is the main reason to look at a Bitdefender alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Bitdefender?",
+        "answer": "Windows Defender (built-in) is the first pick because Free built-in antivirus for Windows 10/11, surprisingly effective. If that does not fit, ClamAV (open-source) is the next option: Free open-source antivirus for advanced users. Malwarebytes is worth a look when Excellent at removing existing malware, free version available. All three are listed as alternatives to Bitdefender so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Bitdefender alternatives open source?",
+        "answer": "Yes — ClamAV (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Bitdefender entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Bitdefender alternative has the most features?",
+        "answer": "Windows Defender (built-in) carries the longest feature list (Free built-in, Low system impact, Real-time protection). That makes it the closest replacement for Bitdefender if you use several advanced features. If you only need the basics, a lighter option such as Sophos Home is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Bitdefender?",
+        "answer": "The recurring complaints about Bitdefender are: Annual subscription cost ($29.99-89.99/year); Auto-renewal at higher price (Forget to cancel and get charged full price); Some features require higher tiers (VPN, password manager cost extra). Each of those is a reason the alternatives above exist — for example Windows Defender (built-in) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Bitdefender to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Uninstall Bitdefender → Enable Windows Defender (automatic on Windows) → Install Malwarebytes free for on-demand scans → Test system performance → Cancel Bitdefender auto-renewal. Budget an afternoon if you have a large Bitdefender library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Bitdefender?",
+        "answer": "Keep these in mind: Windows Defender is surprisingly good in 2024 — most users don't need paid antivirus; Run Malwarebytes free as a second opinion scanner; Export your Bitdefender projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Bitdefender files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Bitdefender alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (ClamAV (open-source)) are usable commercially under their licences. Freemium products such as Windows Defender (built-in), Malwarebytes, Sophos Home may limit commercial features on the free tier, so check the licence page before you replace Bitdefender on paid client work."
+      },
+      {
+        "question": "Will my existing Bitdefender files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Bitdefender exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Bitdefender alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Windows Defender (built-in) is the simplest to standardise on, and because Bitdefender costs Antivirus Plus $29.99/year; Internet Security $39.99/year; Total Security $89.99/year, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Bitdefender alternative?",
+        "answer": "Start with Windows Defender (built-in): install or open it, import one real Bitdefender project, and finish the task you would normally do in Bitdefender. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Popular antivirus at $29.99-89.99/year",
@@ -442,7 +632,9 @@
     "whySwitch": [
       "Free built-in antivirus (Windows Defender)",
       "Open-source alternative (ClamAV)",
-      "Free second-opinion scanner (Malwarebytes)"
+      "Free second-opinion scanner (Malwarebytes)",
+      "No licence fee compared with Bitdefender (Antivirus Plus $29.99/year; Internet Security $39.99/year; Total Security $89.99/year)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "bitdefender alternative",
@@ -535,10 +727,12 @@
       ],
       "tips": [
         "McAfee is notorious for being hard to uninstall — use their MCPR tool",
-        "Windows Defender is sufficient for most users"
+        "Windows Defender is sufficient for most users",
+        "Export your McAfee projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Windows Defender (free, built-in) is sufficient for most users. Use McAfee's MCPR tool to completely remove it from your system.",
+    "verdict": "Windows Defender (free, built-in) is sufficient for most users. Use McAfee's MCPR tool to completely remove it from your system. Compared with McAfee (Antivirus $39.99/year; Total Protection $119.99/year), the shortlist above covers 4 options: Windows Defender (built-in), Malwarebytes, ClamAV (open-source), Sophos Home. Start with Windows Defender (built-in), and keep McAfee only if a feature you use daily has no equivalent. If none of these fit, revisit McAfee later — but check the pricing first.",
     "faqs": [
       {
         "question": "How do I completely remove McAfee from my PC?",
@@ -547,6 +741,50 @@
       {
         "question": "Is it safe to uninstall McAfee?",
         "answer": "Yes, as long as you have another antivirus enabled (Windows Defender enables automatically when you uninstall third-party antivirus)."
+      },
+      {
+        "question": "How much does McAfee cost, and what do the free alternatives cost?",
+        "answer": "McAfee is priced at Antivirus $39.99/year; Total Protection $119.99/year. The alternatives compared on this page are different: Windows Defender (built-in) — Free with Windows; Malwarebytes — Free; Premium $44.99/year; ClamAV (open-source) — Free; Sophos Home — Free; Premium $42/year. For most people the annual saving is the main reason to look at a McAfee alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to McAfee?",
+        "answer": "Windows Defender (built-in) is the first pick because Free built-in antivirus for Windows 10/11, lightweight and effective. If that does not fit, Malwarebytes is the next option: Lightweight, excellent malware removal, free version available. ClamAV (open-source) is worth a look when Free open-source antivirus for advanced users. All three are listed as alternatives to McAfee so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any McAfee alternatives open source?",
+        "answer": "Yes — ClamAV (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of McAfee entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which McAfee alternative has the most features?",
+        "answer": "Windows Defender (built-in) carries the longest feature list (Free built-in, Low system impact, Real-time protection). That makes it the closest replacement for McAfee if you use several advanced features. If you only need the basics, a lighter option such as Sophos Home is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about McAfee?",
+        "answer": "The recurring complaints about McAfee are: Annual subscription cost ($39.99-119.99/year); Often bundled with new PCs (bloatware) (Users want to remove it but find it hard to uninstall); Heavy system impact (Slows down older computers significantly). Each of those is a reason the alternatives above exist — for example Windows Defender (built-in) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from McAfee to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Use McAfee's official removal tool (MCPR) → Enable Windows Defender → Install Malwarebytes free for on-demand scans → Remove auto-renewal from McAfee account → Verify system performance improved. Budget an afternoon if you have a large McAfee library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off McAfee?",
+        "answer": "Keep these in mind: McAfee is notorious for being hard to uninstall — use their MCPR tool; Windows Defender is sufficient for most users; Export your McAfee projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing McAfee files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free McAfee alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (ClamAV (open-source)) are usable commercially under their licences. Freemium products such as Windows Defender (built-in), Malwarebytes, Sophos Home may limit commercial features on the free tier, so check the licence page before you replace McAfee on paid client work."
+      },
+      {
+        "question": "Will my existing McAfee files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format McAfee exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which McAfee alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Windows Defender (built-in) is the simplest to standardise on, and because McAfee costs Antivirus $39.99/year; Total Protection $119.99/year, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a McAfee alternative?",
+        "answer": "Start with Windows Defender (built-in): install or open it, import one real McAfee project, and finish the task you would normally do in McAfee. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Well-known antivirus often bundled with new PCs",
@@ -555,7 +793,9 @@
     "whySwitch": [
       "Free built-in antivirus (Windows Defender)",
       "Lighter system impact",
-      "No bloatware"
+      "No bloatware",
+      "No licence fee compared with McAfee (Antivirus $39.99/year; Total Protection $119.99/year)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "mcafee alternative",

@@ -6,8 +6,11 @@
  */
 export const BADGE_IMG_URL = "https://craftisle.com/badges/listed-on-craftisle.svg";
 
+/** B9（2027-01-03）：徽章链接带 utm，点击才能归因到 badge 渠道（第一方 pageview 已采集 us/um）。 */
+export const BADGE_UTM = "utm_source=directory_badge&utm_medium=badge";
+
 export function badgeLinkFor(resourceSlug: string): string {
-  return `https://craftisle.com/directory/resource/${resourceSlug}`;
+  return `https://craftisle.com/directory/resource/${resourceSlug}?${BADGE_UTM}`;
 }
 
 export function badgeHtml(linkUrl: string): string {

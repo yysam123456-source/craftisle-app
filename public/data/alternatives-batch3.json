@@ -670,7 +670,9 @@
       "Pay $0 instead of $3,995/year",
       "Get cross-platform support (Mac, Windows, Linux) with open-source CAD tools",
       "Use a more affordable CAD tool with Shapr3D ($29/month for iPad)",
-      "Get better value with Onshape (free plan available)"
+      "Get better value with Onshape (free plan available)",
+      "No licence fee compared with SolidWorks ($3,995/year (subscription only, commercial license))",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -771,7 +773,9 @@
       "tips": [
         "FreeCAD is best for mechanical engineers who want a free, open-source 3D CAD modeler",
         "Onshape is best for teams who want web-based, collaborative 3D CAD",
-        "Shapr3D is best for product designers who want an intuitive, affordable 3D CAD tool"
+        "Shapr3D is best for product designers who want an intuitive, affordable 3D CAD tool",
+        "Export your SolidWorks projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -793,9 +797,54 @@
       {
         "question": "Can I open my SolidWorks files in FreeCAD?",
         "answer": "Yes. Export your SolidWorks models as STEP or STL files, then import into FreeCAD."
+      },
+      {
+        "question": "How much does SolidWorks cost, and what do the free alternatives cost?",
+        "answer": "SolidWorks is priced at $3,995/year (subscription only, commercial license). The alternatives compared on this page are different: FreeCAD — free; Onshape — free; Shapr3D — paid. For most people the annual saving is the main reason to look at a SolidWorks alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to SolidWorks?",
+        "answer": "FreeCAD is the first pick because 100% free and open-source parametric 3D CAD modeler for mechanical engineering. If that does not fit, Onshape is the next option: Free plan available, web-based 3D CAD with real-time collaboration. Shapr3D is worth a look when $29/month for iPad, intuitive 3D modeling with Apple Pencil. All three are listed as alternatives to SolidWorks so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any SolidWorks alternatives open source?",
+        "answer": "Yes — FreeCAD are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of SolidWorks entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which SolidWorks alternative has the most features?",
+        "answer": "FreeCAD carries the longest feature list (100% free and open-source, Parametric 3D modeling, Mechanical engineering workbenches, Cross-platform, Python scripting). That makes it the closest replacement for SolidWorks if you use several advanced features. If you only need the basics, a lighter option such as Shapr3D is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about SolidWorks?",
+        "answer": "The recurring complaints about SolidWorks are: Very expensive at $3,995/year (Businesses pay $3,995/year per user for CAD software); Subscription-only — no lifetime license (Users must pay forever to keep using it); Steep learning curve (New users take months to master); Windows-only — no Mac or Linux support (Mac/Linux users can't use it natively). Each of those is a reason the alternatives above exist — for example FreeCAD removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from SolidWorks to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Download FreeCAD (free and open-source) → Export your SolidWorks models as STEP or STL files → Import STEP/STL files into FreeCAD → Use Onshape for web-based, collaborative 3D CAD → Cancel SolidWorks subscription after confirming the alternative meets your needs. Budget an afternoon if you have a large SolidWorks library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off SolidWorks?",
+        "answer": "Keep these in mind: FreeCAD is best for mechanical engineers who want a free, open-source 3D CAD modeler; Onshape is best for teams who want web-based, collaborative 3D CAD; Shapr3D is best for product designers who want an intuitive, affordable 3D CAD tool; Export your SolidWorks projects to an open format before cancelling. Exporting your existing SolidWorks files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free SolidWorks alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (FreeCAD) are usable commercially under their licences. Freemium products such as Onshape, Shapr3D may limit commercial features on the free tier, so check the licence page before you replace SolidWorks on paid client work."
+      },
+      {
+        "question": "Will my existing SolidWorks files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format SolidWorks exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which SolidWorks alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. FreeCAD is the simplest to standardise on, and because SolidWorks costs $3,995/year (subscription only, commercial license), moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a SolidWorks alternative?",
+        "answer": "Start with FreeCAD: install or open it, import one real SolidWorks project, and finish the task you would normally do in SolidWorks. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "SolidWorks is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to SolidWorks in 2026."
+    "description": "SolidWorks is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to SolidWorks in 2026.",
+    "verdict": "Compared with SolidWorks ($3,995/year (subscription only, commercial license)), the shortlist above covers 3 options: FreeCAD, Onshape, Shapr3D. Start with FreeCAD, and keep SolidWorks only if a feature you use daily has no equivalent. If none of these fit, revisit SolidWorks later — but check the pricing first."
   },
   {
     "paidTool": "MATLAB",
@@ -830,7 +879,9 @@
       "Pay $0 instead of $2,150/year",
       "Get better open-source integration with Python ecosystem",
       "Use a free, open-source alternative with GNU Octave (MATLAB-compatible)",
-      "Get better performance for large-scale computing with Python"
+      "Get better performance for large-scale computing with Python",
+      "No licence fee compared with MATLAB ($2,150/year for individual license (standard))",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -932,7 +983,9 @@
       "tips": [
         "Python is best for most users — large community and ecosystem",
         "GNU Octave is best if you want MATLAB-compatible syntax",
-        "Julia is best for high-performance numerical computing"
+        "Julia is best for high-performance numerical computing",
+        "Export your MATLAB projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
     "seoKeywords": [
@@ -954,9 +1007,54 @@
       {
         "question": "Can I run my MATLAB scripts in Python?",
         "answer": "You'll need to rewrite your scripts in Python. GNU Octave can run some MATLAB scripts with minimal changes."
+      },
+      {
+        "question": "How much does MATLAB cost, and what do the free alternatives cost?",
+        "answer": "MATLAB is priced at $2,150/year for individual license (standard). The alternatives compared on this page are different: Python (NumPy, SciPy, Matplotlib) — free; GNU Octave — free; Julia — free. For most people the annual saving is the main reason to look at a MATLAB alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to MATLAB?",
+        "answer": "Python (NumPy, SciPy, Matplotlib) is the first pick because 100% free and open-source programming language with powerful numerical computing libraries. If that does not fit, GNU Octave is the next option: 100% free and open-source, MATLAB-compatible numerical computing environment. Julia is worth a look when 100% free and open-source, high-performance programming language for numerical computing. All three are listed as alternatives to MATLAB so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any MATLAB alternatives open source?",
+        "answer": "Yes — Python (NumPy, SciPy, Matplotlib), GNU Octave, Julia are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of MATLAB entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which MATLAB alternative has the most features?",
+        "answer": "Python (NumPy, SciPy, Matplotlib) carries the longest feature list (100% free and open-source, Powerful numerical computing libraries, Cross-platform, Large community, Great for machine learning). That makes it the closest replacement for MATLAB if you use several advanced features. If you only need the basics, a lighter option such as Julia is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about MATLAB?",
+        "answer": "The recurring complaints about MATLAB are: Very expensive at $2,150/year for individual license (Users pay $2,150/year for numerical computing software); No free tier for individual users (Students and hobbyists can't afford it); Proprietary language — hard to switch once you learn it (Users get locked into MATLAB ecosystem); Resource-heavy — requires powerful hardware (Users need to upgrade their computers). Each of those is a reason the alternatives above exist — for example Python (NumPy, SciPy, Matplotlib) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from MATLAB to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: Install Python (free) and NumPy/SciPy/Matplotlib (free) → Learn Python syntax (similar to MATLAB but not identical) → Use GNU Octave for MATLAB-compatible syntax → Migrate your MATLAB scripts to Python or Octave → Cancel MATLAB license after confirming the alternative meets your needs. Budget an afternoon if you have a large MATLAB library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off MATLAB?",
+        "answer": "Keep these in mind: Python is best for most users — large community and ecosystem; GNU Octave is best if you want MATLAB-compatible syntax; Julia is best for high-performance numerical computing; Export your MATLAB projects to an open format before cancelling. Exporting your existing MATLAB files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free MATLAB alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Python (NumPy, SciPy, Matplotlib), GNU Octave, Julia) are usable commercially under their licences. Freemium products such as the remaining options may limit commercial features on the free tier, so check the licence page before you replace MATLAB on paid client work."
+      },
+      {
+        "question": "Will my existing MATLAB files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format MATLAB exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which MATLAB alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Python (NumPy, SciPy, Matplotlib) is the simplest to standardise on, and because MATLAB costs $2,150/year for individual license (standard), moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a MATLAB alternative?",
+        "answer": "Start with Python (NumPy, SciPy, Matplotlib): install or open it, import one real MATLAB project, and finish the task you would normally do in MATLAB. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
-    "description": "MATLAB is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to MATLAB in 2026."
+    "description": "MATLAB is a paid tool that many users are looking to replace with free or cheaper alternatives. This page curates the best alternatives to MATLAB in 2026.",
+    "verdict": "Compared with MATLAB ($2,150/year for individual license (standard)), the shortlist above covers 3 options: Python (NumPy, SciPy, Matplotlib), GNU Octave, Julia. Start with Python (NumPy, SciPy, Matplotlib), and keep MATLAB only if a feature you use daily has no equivalent. If none of these fit, revisit MATLAB later — but check the pricing first."
   },
   {
     "paidTool": "Microsoft Office (Microsoft 365)",

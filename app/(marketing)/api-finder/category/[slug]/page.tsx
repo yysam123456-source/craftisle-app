@@ -7,6 +7,7 @@ import { buildBreadcrumbJsonLd, visibleCrumbs, type Crumb } from "@/lib/breadcru
 
 import { getAllCategories, getResourcesByCategory, type Resource } from "@/lib/fmhy-data";
 import { constructMetadata } from "@/lib/utils";
+import { getApiCategoryIndexInfo } from "@/lib/api-finder-index";
 
 /**
  * /api-finder/category/[slug] —— Public APIs 的 51 个分类表格页（2026-12-27 新建）
@@ -61,11 +62,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `Free ${cat.name} APIs — ${items.length} Public APIs`;
   const description = `${items.length} free ${cat.name.toLowerCase()} APIs with auth type, HTTPS and CORS support listed side by side. ${noAuth} need no API key. Sorted in one table, no sign-up.`;
 
-  return constructMetadata({
+  const meta = constructMetadata({
     title,
     description,
     canonical: `${BASE_URL}/api-finder/category/${slug}`,
   });
+  // B7：G2（provider < 5 或描述合计 < 120 词）标 noindex,follow —— 页面仍可访问、仍传递内链权重，
+  // 但不进索引也不进 sitemap；判定逻辑单一事实源在 lib/api-finder-index.ts。
+  const info = getApiCategoryIndexInfo(slug);
+  if (info && !info.indexable) {
+    return { ...meta, robots: { index: false, follow: true } };
+  }
+  return meta;
 }
 
 export default async function ApiCategoryPage({ params }: PageProps) {
@@ -202,6 +210,18 @@ export default async function ApiCategoryPage({ params }: PageProps) {
             </tbody>
           </table>
         </div>
+
+        {(() => {
+          const info = getApiCategoryIndexInfo(slug);
+          if (info && info.indexable) return null;
+          return (
+            <p className="mt-6 text-sm">
+              <Link href="/api-finder" className="font-medium text-primary underline underline-offset-2">
+                Browse all API categories →
+              </Link>
+            </p>
+          );
+        })()}
 
         <p className="mt-3 text-xs text-muted-foreground">
           数据与{" "}

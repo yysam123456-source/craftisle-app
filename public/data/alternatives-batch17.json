@@ -82,10 +82,12 @@
       ],
       "tips": [
         "Peacock Free has a surprising amount of free content",
-        "Paramount+ shows often move to Netflix after exclusivity period"
+        "Paramount+ shows often move to Netflix after exclusivity period",
+        "Export your Paramount+ projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Tubi and Plex offer free streaming. Peacock Free is a good no-cost alternative with NBC content.",
+    "verdict": "Tubi and Plex offer free streaming. Peacock Free is a good no-cost alternative with NBC content. Compared with Paramount+ (Essential $5.99/month; Premium $11.99/month), the shortlist above covers 4 options: Tubi, Plex, Netflix, Peacock. Start with Tubi, and keep Paramount+ only if a feature you use daily has no equivalent. If none of these fit, revisit Paramount+ later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Paramount+ worth it for Star Trek?",
@@ -94,6 +96,50 @@
       {
         "question": "Can I watch Paramount+ for free?",
         "answer": "Paramount+ offers a limited free tier. Also check Tubi and Plex for Paramount movies/TV."
+      },
+      {
+        "question": "How much does Paramount+ cost, and what do the free alternatives cost?",
+        "answer": "Paramount+ is priced at Essential $5.99/month; Premium $11.99/month. The alternatives compared on this page are different: Tubi — Free (ad-supported); Plex — Free; Plex Pass $4.99/month; Netflix — With ads $6.99/month; Standard $15.49/month; Peacock — Free; Premium $5.99/month. For most people the annual saving is the main reason to look at a Paramount+ alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Paramount+?",
+        "answer": "Tubi is the first pick because Completely free with 40,000+ movies and TV shows. If that does not fit, Plex is the next option: Free ad-supported movies/TV plus personal media server. Netflix is worth a look when Larger catalog with original content. All three are listed as alternatives to Paramount+ so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Paramount+ alternatives open source?",
+        "answer": "None of the Paramount+ alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Paramount+ entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Paramount+ alternative has the most features?",
+        "answer": "Tubi carries the longest feature list (40,000+ titles, No subscription, All devices). That makes it the closest replacement for Paramount+ if you use several advanced features. If you only need the basics, a lighter option such as Peacock is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Paramount+?",
+        "answer": "The recurring complaints about Paramount+ are: Monthly subscription cost ($5.99-11.99/month); Smaller catalog than Netflix/Prime (May need multiple services); Content overlaps with other services (Paying for duplicate content). Each of those is a reason the alternatives above exist — for example Tubi removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Paramount+ to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Browse free alternatives (Tubi, Plex, Peacock Free) → Check JustWatch.com for Paramount+ shows on other platforms → Consider antenna TV for local channels → Cancel Paramount+ when ready. Budget an afternoon if you have a large Paramount+ library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Paramount+?",
+        "answer": "Keep these in mind: Peacock Free has a surprising amount of free content; Paramount+ shows often move to Netflix after exclusivity period; Export your Paramount+ projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Paramount+ files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Paramount+ alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Tubi, Plex, Netflix, Peacock may limit commercial features on the free tier, so check the licence page before you replace Paramount+ on paid client work."
+      },
+      {
+        "question": "Will my existing Paramount+ files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Paramount+ exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Paramount+ alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Tubi is the simplest to standardise on, and because Paramount+ costs Essential $5.99/month; Premium $11.99/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Paramount+ alternative?",
+        "answer": "Start with Tubi: install or open it, import one real Paramount+ project, and finish the task you would normally do in Paramount+. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "CBS/Paramount streaming at $5.99-11.99/month",
@@ -102,7 +148,9 @@
     "whySwitch": [
       "Free ad-supported alternatives",
       "Smaller catalog elsewhere",
-      "Rent/buy only what you watch"
+      "Rent/buy only what you watch",
+      "No licence fee compared with Paramount+ (Essential $5.99/month; Premium $11.99/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "paramount plus alternative",
@@ -194,10 +242,12 @@
       ],
       "tips": [
         "Peacock Free has some NBC episodes for free",
-        "Many NBC shows are free on NBC.com with ads"
+        "Many NBC shows are free on NBC.com with ads",
+        "Export your Peacock projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Tubi and Plex offer free streaming. Peacock Free has limited but real free content.",
+    "verdict": "Tubi and Plex offer free streaming. Peacock Free has limited but real free content. Compared with Peacock (Free limited tier; Premium $5.99/month; Premium Plus $11.99/month), the shortlist above covers 4 options: Tubi, Plex, Netflix, Hulu. Start with Tubi, and keep Peacock only if a feature you use daily has no equivalent. If none of these fit, revisit Peacock later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Peacock Free really free?",
@@ -206,6 +256,50 @@
       {
         "question": "Can I watch NBC shows for free?",
         "answer": "Yes, many NBC shows are available on NBC.com for free with ads. Also check Peacock Free tier."
+      },
+      {
+        "question": "How much does Peacock cost, and what do the free alternatives cost?",
+        "answer": "Peacock is priced at Free limited tier; Premium $5.99/month; Premium Plus $11.99/month. The alternatives compared on this page are different: Tubi — Free (ad-supported); Plex — Free; Plex Pass $4.99/month; Netflix — With ads $6.99/month; Standard $15.49/month; Hulu — With ads $7.99/month; No ads $17.99/month. For most people the annual saving is the main reason to look at a Peacock alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Peacock?",
+        "answer": "Tubi is the first pick because Completely free with 40,000+ movies and TV shows. If that does not fit, Plex is the next option: Free ad-supported movies/TV plus personal media server. Netflix is worth a look when Larger catalog with original content. All three are listed as alternatives to Peacock so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Peacock alternatives open source?",
+        "answer": "None of the Peacock alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Peacock entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Peacock alternative has the most features?",
+        "answer": "Tubi carries the longest feature list (40,000+ titles, No subscription, All devices). That makes it the closest replacement for Peacock if you use several advanced features. If you only need the basics, a lighter option such as Hulu is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Peacock?",
+        "answer": "The recurring complaints about Peacock are: Free tier very limited (Must pay for meaningful access); Monthly subscription cost ($5.99-11.99/month); Content still less than Netflix (May need multiple subscriptions). Each of those is a reason the alternatives above exist — for example Tubi removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Peacock to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Browse free alternatives (Tubi, Plex, Peacock Free) → Check JustWatch.com for Peacock shows on other platforms → Consider antenna TV for local channels → Cancel Peacock Premium when ready. Budget an afternoon if you have a large Peacock library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Peacock?",
+        "answer": "Keep these in mind: Peacock Free has some NBC episodes for free; Many NBC shows are free on NBC.com with ads; Export your Peacock projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Peacock files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Peacock alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Tubi, Plex, Netflix, Hulu may limit commercial features on the free tier, so check the licence page before you replace Peacock on paid client work."
+      },
+      {
+        "question": "Will my existing Peacock files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Peacock exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Peacock alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Tubi is the simplest to standardise on, and because Peacock costs Free limited tier; Premium $5.99/month; Premium Plus $11.99/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Peacock alternative?",
+        "answer": "Start with Tubi: install or open it, import one real Peacock project, and finish the task you would normally do in Peacock. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "NBC/Universal streaming with limited free tier",
@@ -214,7 +308,9 @@
     "whySwitch": [
       "Free tier available",
       "Free ad-supported alternatives",
-      "Better catalogs elsewhere"
+      "Better catalogs elsewhere",
+      "No licence fee compared with Peacock (Free limited tier; Premium $5.99/month; Premium Plus $11.99/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "peacock alternative",
@@ -306,10 +402,12 @@
       ],
       "tips": [
         "Max shows often move to other platforms after exclusivity",
-        "Library cards often include free streaming (Kanopy, Hoopla)"
+        "Library cards often include free streaming (Kanopy, Hoopla)",
+        "Export your Max (HBO) projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Tubi and Plex offer free streaming. Netflix has a larger catalog for similar pricing.",
+    "verdict": "Tubi and Plex offer free streaming. Netflix has a larger catalog for similar pricing. Compared with Max (HBO) (With ads $9.99/month; Ad-free $15.99/month; Ultimate $20.99/month), the shortlist above covers 4 options: Tubi, Plex, Netflix, Disney+. Start with Tubi, and keep Max (HBO) only if a feature you use daily has no equivalent. If none of these fit, revisit Max (HBO) later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Max worth it for HBO shows?",
@@ -318,6 +416,50 @@
       {
         "question": "Can I watch Max for free?",
         "answer": "Max does not have a free tier. Check Tubi, Plex, or your library card (Kanopy) for Max content."
+      },
+      {
+        "question": "How much does Max (HBO) cost, and what do the free alternatives cost?",
+        "answer": "Max (HBO) is priced at With ads $9.99/month; Ad-free $15.99/month; Ultimate $20.99/month. The alternatives compared on this page are different: Tubi — Free (ad-supported); Plex — Free; Plex Pass $4.99/month; Netflix — With ads $6.99/month; Standard $15.49/month; Disney+ — Basic $7.99/month; Premium $13.99/month. For most people the annual saving is the main reason to look at a Max (HBO) alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Max (HBO)?",
+        "answer": "Tubi is the first pick because Completely free with 40,000+ movies and TV shows. If that does not fit, Plex is the next option: Free ad-supported movies/TV plus personal media server. Netflix is worth a look when Larger catalog with original content. All three are listed as alternatives to Max (HBO) so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Max (HBO) alternatives open source?",
+        "answer": "None of the Max (HBO) alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Max (HBO) entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Max (HBO) alternative has the most features?",
+        "answer": "Tubi carries the longest feature list (40,000+ titles, No subscription, All devices). That makes it the closest replacement for Max (HBO) if you use several advanced features. If you only need the basics, a lighter option such as Disney+ is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Max (HBO)?",
+        "answer": "The recurring complaints about Max (HBO) are: Monthly subscription cost ($9.99-20.99/month); Content still less than Netflix (May need multiple subscriptions); Price increases over time (Launched cheaper, now more expensive). Each of those is a reason the alternatives above exist — for example Tubi removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Max (HBO) to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Browse free alternatives (Tubi, Plex) → Check JustWatch.com for Max shows on other platforms → Consider antenna TV for local channels → Cancel Max when ready. Budget an afternoon if you have a large Max (HBO) library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Max (HBO)?",
+        "answer": "Keep these in mind: Max shows often move to other platforms after exclusivity; Library cards often include free streaming (Kanopy, Hoopla); Export your Max (HBO) projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Max (HBO) files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Max (HBO) alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Tubi, Plex, Netflix, Disney+ may limit commercial features on the free tier, so check the licence page before you replace Max (HBO) on paid client work."
+      },
+      {
+        "question": "Will my existing Max (HBO) files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Max (HBO) exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Max (HBO) alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Tubi is the simplest to standardise on, and because Max (HBO) costs With ads $9.99/month; Ad-free $15.99/month; Ultimate $20.99/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Max (HBO) alternative?",
+        "answer": "Start with Tubi: install or open it, import one real Max (HBO) project, and finish the task you would normally do in Max (HBO). If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "HBO/Warner Bros. streaming at $9.99-20.99/month",
@@ -326,7 +468,9 @@
     "whySwitch": [
       "Free ad-supported alternatives",
       "Better catalog elsewhere",
-      "Rent/buy only what you watch"
+      "Rent/buy only what you watch",
+      "No licence fee compared with Max (HBO) (With ads $9.99/month; Ad-free $15.99/month; Ultimate $20.99/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "max hbo alternative",

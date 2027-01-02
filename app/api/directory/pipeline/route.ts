@@ -1,6 +1,6 @@
 import { NextResponse } from "../../../../lib/api-compat";
 import { readEnv } from "../../../../lib/runtime-env";
-import { runPipelineAll, confirmPublish, pipelineStatus } from "../../../../lib/directory-pipeline";
+import { runPipelineAll, confirmPublish, pipelineStatus, pipelineSnapshot } from "../../../../lib/directory-pipeline";
 
 /**
  * 目录自动流水线接口（2027-01-02）
@@ -56,6 +56,10 @@ export async function POST(req: Request) {
     }
     if (action === "status") {
       return NextResponse.json(await pipelineStatus());
+    }
+    if (action === "snapshot") {
+      // B3：无 PII 的精简快照，供 workflow 写进 data/directory-pipeline-status.json
+      return NextResponse.json(await pipelineSnapshot());
     }
     return NextResponse.json({ ok: false, error: "unknown_action" }, { status: 400 });
   } catch (err) {

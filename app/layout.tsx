@@ -94,8 +94,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
             gtag( / googletagmanager / google-analytics 请求均为 0，三条 preconnect
             纯属移动端首屏白建 3 次 DNS+TCP+TLS，直接与主资源抢带宽。
             只保留真正会被请求的 API 域。 */}
-        <link rel="preconnect" href="https://api.craftisle.com" />
-        <link rel="dns-prefetch" href="https://api.craftisle.com" />
+        {/* B10（2027-01-03）：移除历史遗留 API 域名的两条死 preconnect / dns-prefetch（无服务、全站无请求）。 */}
+        <link rel="alternate" type="application/rss+xml" title="Craftisle Blog RSS" href="/feed.xml" />
         {/* Google Search Console site verification — replace with your actual verification code */}
         {process.env.NEXT_PUBLIC_GSC_VERIFICATION && (
           <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GSC_VERIFICATION} />

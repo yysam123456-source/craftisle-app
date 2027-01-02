@@ -70,10 +70,12 @@
       ],
       "tips": [
         "Figma can directly import Sketch files",
-        "Penpot is completely free and open-source"
+        "Penpot is completely free and open-source",
+        "Export your Sketch projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Figma is the best alternative with free tier and excellent collaboration. Penpot is the best free open-source option.",
+    "verdict": "Figma is the best alternative with free tier and excellent collaboration. Penpot is the best free open-source option. Compared with Sketch ($99 one-time), the shortlist above covers 3 options: Figma (free tier), Penpot (open-source), Lunacy (free). Start with Figma (free tier), and keep Sketch only if a feature you use daily has no equivalent. If none of these fit, revisit Sketch later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Figma open Sketch files?",
@@ -82,6 +84,50 @@
       {
         "question": "Is there a free Sketch alternative for Windows?",
         "answer": "Yes, Figma (free tier) and Penpot (open-source) both run on Windows."
+      },
+      {
+        "question": "How much does Sketch cost, and what do the free alternatives cost?",
+        "answer": "Sketch is priced at $99 one-time. The alternatives compared on this page are different: Figma (free tier) — Free; Paid from $12/month; Penpot (open-source) — Free; Self-hosted option; Lunacy (free) — Free; Pro $9.99/month. For most people the annual saving is the main reason to look at a Sketch alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Sketch?",
+        "answer": "Figma (free tier) is the first pick because Free tier with excellent collaboration features. If that does not fit, Penpot (open-source) is the next option: Free open-source UI/UX design tool. Lunacy (free) is worth a look when Free design tool with built-in asset library. All three are listed as alternatives to Sketch so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Sketch alternatives open source?",
+        "answer": "Yes — Penpot (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Sketch entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Sketch alternative has the most features?",
+        "answer": "Figma (free tier) carries the longest feature list (Free tier, Real-time collaboration, Cross-platform). That makes it the closest replacement for Sketch if you use several advanced features. If you only need the basics, a lighter option such as Lunacy (free) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Sketch?",
+        "answer": "The recurring complaints about Sketch are: Mac-only (No Windows or Linux support); One-time cost still required ($99 upfront); Less widely used than Figma (Harder to collaborate with teams using Figma). Each of those is a reason the alternatives above exist — for example Figma (free tier) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Sketch to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Download Figma or Penpot → Export Sketch files (.sketch) → Import into new tool (Figma can open Sketch files) → Adjust designs as needed → Collaborate with team on new platform. Budget an afternoon if you have a large Sketch library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Sketch?",
+        "answer": "Keep these in mind: Figma can directly import Sketch files; Penpot is completely free and open-source; Export your Sketch projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Sketch files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Sketch alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Penpot (open-source)) are usable commercially under their licences. Freemium products such as Figma (free tier), Lunacy (free) may limit commercial features on the free tier, so check the licence page before you replace Sketch on paid client work."
+      },
+      {
+        "question": "Will my existing Sketch files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Sketch exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Sketch alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Figma (free tier) is the simplest to standardise on, and because Sketch costs $99 one-time, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Sketch alternative?",
+        "answer": "Start with Figma (free tier): install or open it, import one real Sketch project, and finish the task you would normally do in Sketch. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Mac-only UI/UX design tool at $99 one-time",
@@ -90,7 +136,9 @@
     "whySwitch": [
       "Cross-platform support",
       "Free open-source option (Penpot)",
-      "Better collaboration (Figma)"
+      "Better collaboration (Figma)",
+      "No licence fee compared with Sketch ($99 one-time)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "sketch alternative",
@@ -170,10 +218,12 @@
       ],
       "tips": [
         "Figma has excellent prototyping features in free tier",
-        "Origami Studio is free but Mac-only"
+        "Origami Studio is free but Mac-only",
+        "Export your Framer projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Figma is the best alternative with free tier and better collaboration. Origami Studio is great for advanced prototyping on Mac.",
+    "verdict": "Figma is the best alternative with free tier and better collaboration. Origami Studio is great for advanced prototyping on Mac. Compared with Framer (Basic $15/month; Pro $25/month), the shortlist above covers 3 options: Figma (free tier), Penpot (open-source), Origami Studio (free). Start with Figma (free tier), and keep Framer only if a feature you use daily has no equivalent. If none of these fit, revisit Framer later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I open Framer files in Figma?",
@@ -182,6 +232,50 @@
       {
         "question": "Is Framer worth it for simple prototyping?",
         "answer": "For simple prototyping, Figma free tier is sufficient. Framer is better for advanced animations and code components."
+      },
+      {
+        "question": "How much does Framer cost, and what do the free alternatives cost?",
+        "answer": "Framer is priced at Basic $15/month; Pro $25/month. The alternatives compared on this page are different: Figma (free tier) — Free; Paid from $12/month; Penpot (open-source) — Free; Self-hosted option; Origami Studio (free) — Free. For most people the annual saving is the main reason to look at a Framer alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Framer?",
+        "answer": "Figma (free tier) is the first pick because Free tier with prototyping features. If that does not fit, Penpot (open-source) is the next option: Free open-source UI/UX design tool with prototyping. Origami Studio (free) is worth a look when Free prototyping tool from Facebook. All three are listed as alternatives to Framer so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Framer alternatives open source?",
+        "answer": "Yes — Penpot (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Framer entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Framer alternative has the most features?",
+        "answer": "Figma (free tier) carries the longest feature list (Free tier, Prototyping, Cross-platform). That makes it the closest replacement for Framer if you use several advanced features. If you only need the basics, a lighter option such as Origami Studio (free) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Framer?",
+        "answer": "The recurring complaints about Framer are: Monthly subscription cost ($15-25/month); Learning curve for advanced features (Takes time to master animations); Less community resources than Figma (Fewer tutorials and plugins). Each of those is a reason the alternatives above exist — for example Figma (free tier) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Framer to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Download Figma → Export Framer prototypes → Rebuild prototypes in Figma (may need manual work) → Learn Figma prototyping features → Test interactions. Budget an afternoon if you have a large Framer library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Framer?",
+        "answer": "Keep these in mind: Figma has excellent prototyping features in free tier; Origami Studio is free but Mac-only; Export your Framer projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Framer files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Framer alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Penpot (open-source)) are usable commercially under their licences. Freemium products such as Figma (free tier), Origami Studio (free) may limit commercial features on the free tier, so check the licence page before you replace Framer on paid client work."
+      },
+      {
+        "question": "Will my existing Framer files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Framer exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Framer alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Figma (free tier) is the simplest to standardise on, and because Framer costs Basic $15/month; Pro $25/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Framer alternative?",
+        "answer": "Start with Figma (free tier): install or open it, import one real Framer project, and finish the task you would normally do in Framer. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Web-based design and prototyping at $15-25/month",
@@ -190,7 +284,9 @@
     "whySwitch": [
       "Free tier available (Figma)",
       "Free prototyping tool (Origami)",
-      "No subscription needed for simple prototypes"
+      "No subscription needed for simple prototypes",
+      "No licence fee compared with Framer (Basic $15/month; Pro $25/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "framer alternative",
@@ -270,10 +366,12 @@
       ],
       "tips": [
         "Figma has most features needed for prototyping",
-        "Balsamiq is great for quick wireframes"
+        "Balsamiq is great for quick wireframes",
+        "Export your Axure RP projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Figma is the best alternative with free tier and better collaboration. Balsamiq is great for quick wireframes with one-time purchase.",
+    "verdict": "Figma is the best alternative with free tier and better collaboration. Balsamiq is great for quick wireframes with one-time purchase. Compared with Axure RP (Pro $29/month; Enterprise $49/month), the shortlist above covers 3 options: Figma (free tier), Balsamiq (one-time), Miro (free tier). Start with Figma (free tier), and keep Axure RP only if a feature you use daily has no equivalent. If none of these fit, revisit Axure RP later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I open Axure RP files in Figma?",
@@ -282,6 +380,50 @@
       {
         "question": "Is Axure RP worth it for complex prototyping?",
         "answer": "For complex prototyping with conditional logic, Axure is still powerful. But Figma covers 90% of use cases."
+      },
+      {
+        "question": "How much does Axure RP cost, and what do the free alternatives cost?",
+        "answer": "Axure RP is priced at Pro $29/month; Enterprise $49/month. The alternatives compared on this page are different: Figma (free tier) — Free; Paid from $12/month; Balsamiq (one-time) — $89 one-time; Miro (free tier) — Free; Paid from $8/month. For most people the annual saving is the main reason to look at a Axure RP alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Axure RP?",
+        "answer": "Figma (free tier) is the first pick because Free tier with prototyping and documentation features. If that does not fit, Balsamiq (one-time) is the next option: One-time purchase wireframing tool. Miro (free tier) is worth a look when Free tier with wireframing and flowcharts. All three are listed as alternatives to Axure RP so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Axure RP alternatives open source?",
+        "answer": "None of the Axure RP alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Axure RP entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Axure RP alternative has the most features?",
+        "answer": "Figma (free tier) carries the longest feature list (Free tier, Prototyping, Documentation). That makes it the closest replacement for Axure RP if you use several advanced features. If you only need the basics, a lighter option such as Miro (free tier) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Axure RP?",
+        "answer": "The recurring complaints about Axure RP are: High monthly cost ($29-49/month); Steep learning curve (Takes significant time to master); Less modern UI than competitors (Feels outdated compared to Figma). Each of those is a reason the alternatives above exist — for example Figma (free tier) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Axure RP to a free alternative?",
+        "answer": "Difficulty is rated Hard. A workable sequence is: Download Figma → Export Axure RP prototypes (HTML/PDF) → Rebuild prototypes in Figma → Learn Figma prototyping and documentation features → Test interactions. Budget an afternoon if you have a large Axure RP library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Axure RP?",
+        "answer": "Keep these in mind: Figma has most features needed for prototyping; Balsamiq is great for quick wireframes; Export your Axure RP projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Axure RP files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Axure RP alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Figma (free tier), Balsamiq (one-time), Miro (free tier) may limit commercial features on the free tier, so check the licence page before you replace Axure RP on paid client work."
+      },
+      {
+        "question": "Will my existing Axure RP files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Axure RP exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Axure RP alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Figma (free tier) is the simplest to standardise on, and because Axure RP costs Pro $29/month; Enterprise $49/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Axure RP alternative?",
+        "answer": "Start with Figma (free tier): install or open it, import one real Axure RP project, and finish the task you would normally do in Axure RP. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Professional prototyping and documentation at $29-49/month",
@@ -290,7 +432,9 @@
     "whySwitch": [
       "Free tier available (Figma)",
       "One-time purchase option (Balsamiq)",
-      "No subscription needed for simple wireframes"
+      "No subscription needed for simple wireframes",
+      "No licence fee compared with Axure RP (Pro $29/month; Enterprise $49/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "axure rp alternative",
@@ -370,10 +514,12 @@
       ],
       "tips": [
         "Figma can import some Marvel files",
-        "Penpot is completely free and open-source"
+        "Penpot is completely free and open-source",
+        "Export your Marvel projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Figma is the best alternative with free tier and excellent collaboration. Penpot is the best free open-source option.",
+    "verdict": "Figma is the best alternative with free tier and excellent collaboration. Penpot is the best free open-source option. Compared with Marvel (Pro $12/month; Team $32/month), the shortlist above covers 3 options: Figma (free tier), Penpot (open-source), Miro (free tier). Start with Figma (free tier), and keep Marvel only if a feature you use daily has no equivalent. If none of these fit, revisit Marvel later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I open Marvel files in Figma?",
@@ -382,6 +528,50 @@
       {
         "question": "Is Marvel worth it for simple prototyping?",
         "answer": "For simple prototyping, Figma free tier is sufficient. Marvel is better for quick prototypes but lacks advanced features."
+      },
+      {
+        "question": "How much does Marvel cost, and what do the free alternatives cost?",
+        "answer": "Marvel is priced at Pro $12/month; Team $32/month. The alternatives compared on this page are different: Figma (free tier) — Free; Paid from $12/month; Penpot (open-source) — Free; Self-hosted option; Miro (free tier) — Free; Paid from $8/month. For most people the annual saving is the main reason to look at a Marvel alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Marvel?",
+        "answer": "Figma (free tier) is the first pick because Free tier with excellent collaboration and prototyping. If that does not fit, Penpot (open-source) is the next option: Free open-source UI/UX design tool. Miro (free tier) is worth a look when Free tier with wireframing and flowcharts. All three are listed as alternatives to Marvel so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Marvel alternatives open source?",
+        "answer": "Yes — Penpot (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Marvel entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Marvel alternative has the most features?",
+        "answer": "Figma (free tier) carries the longest feature list (Free tier, Real-time collaboration, Prototyping). That makes it the closest replacement for Marvel if you use several advanced features. If you only need the basics, a lighter option such as Miro (free tier) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Marvel?",
+        "answer": "The recurring complaints about Marvel are: Monthly subscription cost ($12-32/month); Less powerful than Figma (Fewer advanced features); No free tier for teams (Must pay for collaboration). Each of those is a reason the alternatives above exist — for example Figma (free tier) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Marvel to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Download Figma or Penpot → Export Marvel prototypes → Rebuild prototypes in new tool → Learn new interface and shortcuts → Test interactions. Budget an afternoon if you have a large Marvel library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Marvel?",
+        "answer": "Keep these in mind: Figma can import some Marvel files; Penpot is completely free and open-source; Export your Marvel projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Marvel files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Marvel alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Penpot (open-source)) are usable commercially under their licences. Freemium products such as Figma (free tier), Miro (free tier) may limit commercial features on the free tier, so check the licence page before you replace Marvel on paid client work."
+      },
+      {
+        "question": "Will my existing Marvel files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Marvel exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Marvel alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Figma (free tier) is the simplest to standardise on, and because Marvel costs Pro $12/month; Team $32/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Marvel alternative?",
+        "answer": "Start with Figma (free tier): install or open it, import one real Marvel project, and finish the task you would normally do in Marvel. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Web-based design and prototyping at $12-32/month",
@@ -390,7 +580,9 @@
     "whySwitch": [
       "Free tier available (Figma)",
       "Free open-source option (Penpot)",
-      "No subscription needed for simple prototypes"
+      "No subscription needed for simple prototypes",
+      "No licence fee compared with Marvel (Pro $12/month; Team $32/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "marvel alternative",
@@ -470,10 +662,12 @@
       ],
       "tips": [
         "Figma has most features needed for prototyping",
-        "Balsamiq is great for quick wireframes"
+        "Balsamiq is great for quick wireframes",
+        "Export your Justinmind projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Figma is the best alternative with free tier and excellent collaboration. Balsamiq is great for quick wireframes with one-time purchase.",
+    "verdict": "Figma is the best alternative with free tier and excellent collaboration. Balsamiq is great for quick wireframes with one-time purchase. Compared with Justinmind (Basic $9/month; Pro $19/month), the shortlist above covers 3 options: Figma (free tier), Penpot (open-source), Balsamiq (one-time). Start with Figma (free tier), and keep Justinmind only if a feature you use daily has no equivalent. If none of these fit, revisit Justinmind later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I open Justinmind files in Figma?",
@@ -482,6 +676,50 @@
       {
         "question": "Is Justinmind worth it for simple prototyping?",
         "answer": "For simple prototyping, Figma free tier is sufficient. Justinmind is better for quick prototypes but lacks advanced features."
+      },
+      {
+        "question": "How much does Justinmind cost, and what do the free alternatives cost?",
+        "answer": "Justinmind is priced at Basic $9/month; Pro $19/month. The alternatives compared on this page are different: Figma (free tier) — Free; Paid from $12/month; Penpot (open-source) — Free; Self-hosted option; Balsamiq (one-time) — $89 one-time. For most people the annual saving is the main reason to look at a Justinmind alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Justinmind?",
+        "answer": "Figma (free tier) is the first pick because Free tier with excellent collaboration and prototyping. If that does not fit, Penpot (open-source) is the next option: Free open-source UI/UX design tool. Balsamiq (one-time) is worth a look when One-time purchase wireframing tool. All three are listed as alternatives to Justinmind so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Justinmind alternatives open source?",
+        "answer": "Yes — Penpot (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Justinmind entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Justinmind alternative has the most features?",
+        "answer": "Figma (free tier) carries the longest feature list (Free tier, Real-time collaboration, Prototyping). That makes it the closest replacement for Justinmind if you use several advanced features. If you only need the basics, a lighter option such as Balsamiq (one-time) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Justinmind?",
+        "answer": "The recurring complaints about Justinmind are: Monthly subscription cost ($9-19/month); Less popular than Figma (Fewer tutorials and community resources); No free tier for teams (Must pay for collaboration). Each of those is a reason the alternatives above exist — for example Figma (free tier) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Justinmind to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Download Figma or Penpot → Export Justinmind prototypes → Rebuild prototypes in new tool → Learn new interface and shortcuts → Test interactions. Budget an afternoon if you have a large Justinmind library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Justinmind?",
+        "answer": "Keep these in mind: Figma has most features needed for prototyping; Balsamiq is great for quick wireframes; Export your Justinmind projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Justinmind files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Justinmind alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Penpot (open-source)) are usable commercially under their licences. Freemium products such as Figma (free tier), Balsamiq (one-time) may limit commercial features on the free tier, so check the licence page before you replace Justinmind on paid client work."
+      },
+      {
+        "question": "Will my existing Justinmind files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Justinmind exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Justinmind alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Figma (free tier) is the simplest to standardise on, and because Justinmind costs Basic $9/month; Pro $19/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Justinmind alternative?",
+        "answer": "Start with Figma (free tier): install or open it, import one real Justinmind project, and finish the task you would normally do in Justinmind. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Prototyping tool at $9-19/month",
@@ -490,7 +728,9 @@
     "whySwitch": [
       "Free tier available (Figma)",
       "One-time purchase option (Balsamiq)",
-      "Free open-source option (Penpot)"
+      "Free open-source option (Penpot)",
+      "No licence fee compared with Justinmind (Basic $9/month; Pro $19/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "justinmind alternative",

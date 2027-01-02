@@ -83,10 +83,12 @@
       ],
       "tips": [
         "NewPipe is Android-only; iOS users can try uYou+ (sideload)",
-        "Grayjay supports multiple platforms including YouTube"
+        "Grayjay supports multiple platforms including YouTube",
+        "Export your YouTube Premium projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "NewPipe (Android) and Invidious (web) are the best free alternatives. For a paid but privacy-focused option, Grayjay is excellent.",
+    "verdict": "NewPipe (Android) and Invidious (web) are the best free alternatives. For a paid but privacy-focused option, Grayjay is excellent. Compared with YouTube Premium (Individual $13.99/month; Family $22.99/month; Student $7.99/month), the shortlist above covers 4 options: YouTube Free (with ads), NewPipe (Android), Invidious, Vimeo. Start with YouTube Free (with ads), and keep YouTube Premium only if a feature you use daily has no equivalent. If none of these fit, revisit YouTube Premium later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is using NewPipe legal?",
@@ -95,6 +97,50 @@
       {
         "question": "Can I transfer my YouTube subscriptions?",
         "answer": "Yes, use Google Takeout to export your YouTube subscriptions, then import the CSV into NewPipe or Invidious."
+      },
+      {
+        "question": "How much does YouTube Premium cost, and what do the free alternatives cost?",
+        "answer": "YouTube Premium is priced at Individual $13.99/month; Family $22.99/month; Student $7.99/month. The alternatives compared on this page are different: YouTube Free (with ads) — Free with ads; NewPipe (Android) — Free; Invidious — Free; Vimeo — Free basic; Paid from $7/month. For most people the annual saving is the main reason to look at a YouTube Premium alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to YouTube Premium?",
+        "answer": "YouTube Free (with ads) is the first pick because Core YouTube is free, just with ads — many users tolerate ads to avoid paying. If that does not fit, NewPipe (Android) is the next option: Open-source YouTube client with no ads, background play, and downloads. Invidious is worth a look when Privacy-focused web frontend for YouTube, no tracking or ads. All three are listed as alternatives to YouTube Premium so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any YouTube Premium alternatives open source?",
+        "answer": "Yes — NewPipe (Android), Invidious are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of YouTube Premium entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which YouTube Premium alternative has the most features?",
+        "answer": "YouTube Free (with ads) carries the longest feature list (Free access, Vast catalog, User uploads). That makes it the closest replacement for YouTube Premium if you use several advanced features. If you only need the basics, a lighter option such as Vimeo is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about YouTube Premium?",
+        "answer": "The recurring complaints about YouTube Premium are: Monthly subscription cost ($13.99/month ongoing); No option to buy individual episodes/movies (Must pay monthly even if only watching occasionally); Content still geo-restricted (VPN often needed for full catalog access). Each of those is a reason the alternatives above exist — for example YouTube Free (with ads) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from YouTube Premium to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Install NewPipe or Grayjay on Android → Export subscriptions using Google Takeout → Import subscriptions to NewPipe → Set up Invidious as default YouTube frontend in browser → Download favorite videos for offline viewing. Budget an afternoon if you have a large YouTube Premium library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off YouTube Premium?",
+        "answer": "Keep these in mind: NewPipe is Android-only; iOS users can try uYou+ (sideload); Grayjay supports multiple platforms including YouTube; Export your YouTube Premium projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing YouTube Premium files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free YouTube Premium alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (NewPipe (Android), Invidious) are usable commercially under their licences. Freemium products such as YouTube Free (with ads), Vimeo may limit commercial features on the free tier, so check the licence page before you replace YouTube Premium on paid client work."
+      },
+      {
+        "question": "Will my existing YouTube Premium files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format YouTube Premium exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which YouTube Premium alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. YouTube Free (with ads) is the simplest to standardise on, and because YouTube Premium costs Individual $13.99/month; Family $22.99/month; Student $7.99/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a YouTube Premium alternative?",
+        "answer": "Start with YouTube Free (with ads): install or open it, import one real YouTube Premium project, and finish the task you would normally do in YouTube Premium. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Ad-free YouTube with offline downloads, $13.99/month",
@@ -103,7 +149,9 @@
     "whySwitch": [
       "Save $168/year",
       "Open-source privacy alternatives",
-      "Own your video library"
+      "Own your video library",
+      "No licence fee compared with YouTube Premium (Individual $13.99/month; Family $22.99/month; Student $7.99/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "youtube premium alternative",
@@ -196,10 +244,12 @@
       ],
       "tips": [
         "JustWatch.com shows where movies/TV shows are streaming",
-        "Library cards often include free streaming (Kanopy, Hoopla)"
+        "Library cards often include free streaming (Kanopy, Hoopla)",
+        "Export your Disney+ projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Tubi and Plex offer free streaming with surprisingly good catalogs. For paid alternatives, Max (HBO) has a more diverse content library.",
+    "verdict": "Tubi and Plex offer free streaming with surprisingly good catalogs. For paid alternatives, Max (HBO) has a more diverse content library. Compared with Disney+ (Basic $7.99/month; Premium $13.99/month), the shortlist above covers 4 options: Tubi, Plex, HBO Max (now Max), Amazon Prime Video. Start with Tubi, and keep Disney+ only if a feature you use daily has no equivalent. If none of these fit, revisit Disney+ later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is Disney+ worth it if I only watch Marvel movies?",
@@ -208,6 +258,50 @@
       {
         "question": "Can I watch Disney+ content offline for free?",
         "answer": "Not legally for free. You can download with the Disney+ app if you have a subscription, or buy digital copies of specific movies."
+      },
+      {
+        "question": "How much does Disney+ cost, and what do the free alternatives cost?",
+        "answer": "Disney+ is priced at Basic $7.99/month; Premium $13.99/month. The alternatives compared on this page are different: Tubi — Free (ad-supported); Plex — Free; Plex Pass $4.99/month; HBO Max (now Max) — Ad-free $15.99/month; Amazon Prime Video — Included with Prime $14.99/month or $139/year. For most people the annual saving is the main reason to look at a Disney+ alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Disney+?",
+        "answer": "Tubi is the first pick because Completely free streaming with 40,000+ movies and TV shows. If that does not fit, Plex is the next option: Free ad-supported movies/TV plus personal media server. HBO Max (now Max) is worth a look when More diverse catalog with HBO, Warner Bros., DC, and Discovery content. All three are listed as alternatives to Disney+ so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Disney+ alternatives open source?",
+        "answer": "None of the Disney+ alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Disney+ entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Disney+ alternative has the most features?",
+        "answer": "Tubi carries the longest feature list (40,000+ titles, No subscription, Available on all devices). That makes it the closest replacement for Disney+ if you use several advanced features. If you only need the basics, a lighter option such as Amazon Prime Video is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Disney+?",
+        "answer": "The recurring complaints about Disney+ are: Limited catalog compared to Netflix/Prime (May need multiple subscriptions for variety); Price increases over time ($7.99/month at launch, now up to $13.99/month); No offline downloads on all devices (Downloads limited on some smart TVs and streaming devices). Each of those is a reason the alternatives above exist — for example Tubi removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Disney+ to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Browse free alternatives (Tubi, Plex, Freevee) for similar content → Check if desired shows are on other platforms (JustWatch.com) → Consider sharing Prime Video with family (up to 3 devices) → Download favorite Disney+ shows before cancellation → Cancel Disney+ subscription. Budget an afternoon if you have a large Disney+ library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Disney+?",
+        "answer": "Keep these in mind: JustWatch.com shows where movies/TV shows are streaming; Library cards often include free streaming (Kanopy, Hoopla); Export your Disney+ projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Disney+ files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Disney+ alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Tubi, Plex, HBO Max (now Max), Amazon Prime Video may limit commercial features on the free tier, so check the licence page before you replace Disney+ on paid client work."
+      },
+      {
+        "question": "Will my existing Disney+ files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Disney+ exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Disney+ alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Tubi is the simplest to standardise on, and because Disney+ costs Basic $7.99/month; Premium $13.99/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Disney+ alternative?",
+        "answer": "Start with Tubi: install or open it, import one real Disney+ project, and finish the task you would normally do in Disney+. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Disney/Marvel/Star Wars streaming, $7.99-13.99/month",
@@ -216,7 +310,9 @@
     "whySwitch": [
       "Free ad-supported alternatives",
       "More diverse catalogs elsewhere",
-      "Rent/buy only what you watch"
+      "Rent/buy only what you watch",
+      "No licence fee compared with Disney+ (Basic $7.99/month; Premium $13.99/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "disney plus alternative",
@@ -536,10 +632,12 @@
       ],
       "tips": [
         "ClickUp has a Wrike import tool",
-        "Start with a small team pilot before full migration"
+        "Start with a small team pilot before full migration",
+        "Export your Wrike projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "ClickUp is the best free alternative with the most generous free tier. OpenProject is best for teams wanting self-hosted, open-source control.",
+    "verdict": "ClickUp is the best free alternative with the most generous free tier. OpenProject is best for teams wanting self-hosted, open-source control. Compared with Wrike (Free (5 users); Team $9.80/user/month; Business $24.80/user/month), the shortlist above covers 4 options: ClickUp, Trello, OpenProject, Taiga. Start with ClickUp, and keep Wrike only if a feature you use daily has no equivalent. If none of these fit, revisit Wrike later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I import my Wrike projects into ClickUp?",
@@ -548,6 +646,50 @@
       {
         "question": "Is OpenProject really free?",
         "answer": "OpenProject is free if you self-host. The cloud-hosted version starts at €6.25/user/month. Self-hosting gives you complete data control."
+      },
+      {
+        "question": "How much does Wrike cost, and what do the free alternatives cost?",
+        "answer": "Wrike is priced at Free (5 users); Team $9.80/user/month; Business $24.80/user/month. The alternatives compared on this page are different: ClickUp — Free; Paid from $7/month; Trello — Free; Paid from $5/user/month; OpenProject — Free self-hosted; Cloud from €6.25/user/month; Taiga — Free self-hosted; Cloud from $5/user/month. For most people the annual saving is the main reason to look at a Wrike alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Wrike?",
+        "answer": "ClickUp is the first pick because Generous free forever tier with docs, goals, and unlimited users. If that does not fit, Trello is the next option: Simple kanban boards, free tier with unlimited personal boards. OpenProject is worth a look when Open-source project management with self-hosted option. All three are listed as alternatives to Wrike so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Wrike alternatives open source?",
+        "answer": "Yes — OpenProject, Taiga are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Wrike entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Wrike alternative has the most features?",
+        "answer": "ClickUp carries the longest feature list (Free forever, Docs & goals, Unlimited users). That makes it the closest replacement for Wrike if you use several advanced features. If you only need the basics, a lighter option such as Taiga is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Wrike?",
+        "answer": "The recurring complaints about Wrike are: Free tier limited to 5 users (Growing teams must upgrade quickly); Expensive per-user pricing ($9.80-24.80/user/month adds up fast); Complex interface with steep learning curve (Team adoption can be slow). Each of those is a reason the alternatives above exist — for example ClickUp removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Wrike to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Export Wrike projects and tasks (CSV export) → Import data into ClickUp or Trello → Set up workspace structure in new tool → Invite team members to new platform → Train team on new workflow. Budget an afternoon if you have a large Wrike library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Wrike?",
+        "answer": "Keep these in mind: ClickUp has a Wrike import tool; Start with a small team pilot before full migration; Export your Wrike projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Wrike files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Wrike alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (OpenProject, Taiga) are usable commercially under their licences. Freemium products such as ClickUp, Trello may limit commercial features on the free tier, so check the licence page before you replace Wrike on paid client work."
+      },
+      {
+        "question": "Will my existing Wrike files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Wrike exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Wrike alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. ClickUp is the simplest to standardise on, and because Wrike costs Free (5 users); Team $9.80/user/month; Business $24.80/user/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Wrike alternative?",
+        "answer": "Start with ClickUp: install or open it, import one real Wrike project, and finish the task you would normally do in Wrike. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Project management with limited free tier and $9.80+/user/month pricing",
@@ -556,7 +698,9 @@
     "whySwitch": [
       "Free forever tier (ClickUp)",
       "Open-source self-hosted (OpenProject)",
-      "No per-user fees"
+      "No per-user fees",
+      "No licence fee compared with Wrike (Free (5 users); Team $9.80/user/month; Business $24.80/user/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "wrike alternative",

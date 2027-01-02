@@ -70,10 +70,12 @@
       ],
       "tips": [
         "Scribus has a learning curve but is completely free",
-        "Canva is great for simple publishing needs"
+        "Canva is great for simple publishing needs",
+        "Export your Affinity Publisher projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Scribus is the best free alternative. Canva is great for simple publishing needs without learning complex software.",
+    "verdict": "Scribus is the best free alternative. Canva is great for simple publishing needs without learning complex software. Compared with Affinity Publisher ($69.99 one-time), the shortlist above covers 3 options: Scribus (open-source), Inkscape + extensions, Canva (free tier). Start with Scribus (open-source), and keep Affinity Publisher only if a feature you use daily has no equivalent. If none of these fit, revisit Affinity Publisher later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Scribus open Affinity Publisher files?",
@@ -86,6 +88,46 @@
       {
         "question": "What is the best free alternative to Affinity Publisher?",
         "answer": "Scribus is the closest free equivalent for page layout: master pages, CMYK colour, PDF/X export and long documents are all supported, which is what most Affinity Publisher users actually need. The trade-offs are real — the interface is less polished, font handling is fussier, and it cannot open .afpub files, so export a PDF from Affinity Publisher first. For brochures, flyers and social formats where print production is not the point, Canva's free tier is faster; Inkscape plus extensions is only worth it when the layout is illustration-heavy."
+      },
+      {
+        "question": "How much does Affinity Publisher cost, and what do the free alternatives cost?",
+        "answer": "Affinity Publisher is priced at $69.99 one-time. The alternatives compared on this page are different: Scribus (open-source) — Free; Inkscape + extensions — Free; Canva (free tier) — Free; Paid from $14.99/month. For most people the annual saving is the main reason to look at a Affinity Publisher alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "Are any Affinity Publisher alternatives open source?",
+        "answer": "Yes — Scribus (open-source), Inkscape + extensions are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Affinity Publisher entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Affinity Publisher alternative has the most features?",
+        "answer": "Scribus (open-source) carries the longest feature list (Open-source, Professional publishing, Cross-platform). That makes it the closest replacement for Affinity Publisher if you use several advanced features. If you only need the basics, a lighter option such as Canva (free tier) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Affinity Publisher?",
+        "answer": "The recurring complaints about Affinity Publisher are: One-time cost still required ($69.99 upfront); Less third-party plugin support than InDesign (Some workflows may need adaptation); Smaller community than Adobe (Fewer tutorials and resources). Each of those is a reason the alternatives above exist — for example Scribus (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Affinity Publisher to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Download Scribus → Export Affinity Publisher files (PDF/IDML if available) → Rebuild layouts in Scribus (may need manual adjustment) → Learn Scribus interface and shortcuts → Test print/output quality. Budget an afternoon if you have a large Affinity Publisher library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Affinity Publisher?",
+        "answer": "Keep these in mind: Scribus has a learning curve but is completely free; Canva is great for simple publishing needs; Export your Affinity Publisher projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Affinity Publisher files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Affinity Publisher alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Scribus (open-source), Inkscape + extensions) are usable commercially under their licences. Freemium products such as Canva (free tier) may limit commercial features on the free tier, so check the licence page before you replace Affinity Publisher on paid client work."
+      },
+      {
+        "question": "Will my existing Affinity Publisher files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Affinity Publisher exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Affinity Publisher alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Scribus (open-source) is the simplest to standardise on, and because Affinity Publisher costs $69.99 one-time, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Affinity Publisher alternative?",
+        "answer": "Start with Scribus (open-source): install or open it, import one real Affinity Publisher project, and finish the task you would normally do in Affinity Publisher. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "One-time purchase desktop publishing at $69.99",
@@ -94,7 +136,9 @@
     "whySwitch": [
       "Free open-source alternative (Scribus)",
       "Web-based free option (Canva)",
-      "No cost desktop publishing"
+      "No cost desktop publishing",
+      "No licence fee compared with Affinity Publisher ($69.99 one-time)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "affinity publisher alternative",
@@ -174,10 +218,12 @@
       ],
       "tips": [
         "Krita is completely free and open-source",
-        "MediBang Paint is great for comic creation"
+        "MediBang Paint is great for comic creation",
+        "Export your Rebelle projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Krita is the best free alternative with realistic brushes. MediBang Paint is excellent for comic creators.",
+    "verdict": "Krita is the best free alternative with realistic brushes. MediBang Paint is excellent for comic creators. Compared with Rebelle ($89.99 one-time), the shortlist above covers 3 options: Krita (open-source), MediBang Paint (free), FireAlpaca (free). Start with Krita (open-source), and keep Rebelle only if a feature you use daily has no equivalent. If none of these fit, revisit Rebelle later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Krita open Rebelle files?",
@@ -186,6 +232,50 @@
       {
         "question": "Is there a free Rebelle alternative for comic creation?",
         "answer": "Yes, MediBang Paint is free and specifically designed for comic creation."
+      },
+      {
+        "question": "How much does Rebelle cost, and what do the free alternatives cost?",
+        "answer": "Rebelle is priced at $89.99 one-time. The alternatives compared on this page are different: Krita (open-source) — Free; MediBang Paint (free) — Free; Pro $9.99/month; FireAlpaca (free) — Free. For most people the annual saving is the main reason to look at a Rebelle alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Rebelle?",
+        "answer": "Krita (open-source) is the first pick because Free open-source painting software with realistic brushes. If that does not fit, MediBang Paint (free) is the next option: Free painting software with cloud storage. FireAlpaca (free) is worth a look when Free painting software with simple interface. All three are listed as alternatives to Rebelle so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Rebelle alternatives open source?",
+        "answer": "Yes — Krita (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Rebelle entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Rebelle alternative has the most features?",
+        "answer": "Krita (open-source) carries the longest feature list (Open-source, Realistic brushes, Free). That makes it the closest replacement for Rebelle if you use several advanced features. If you only need the basics, a lighter option such as FireAlpaca (free) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Rebelle?",
+        "answer": "The recurring complaints about Rebelle are: One-time cost required ($89.99 upfront); Windows/Mac only (No iPad or Android version); Learning curve for beginners (Takes time to master realistic painting). Each of those is a reason the alternatives above exist — for example Krita (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Rebelle to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Download Krita or MediBang Paint → Export Rebelle files (PSD format if available) → Import PSD into new software → Adjust brush settings and canvas texture → Test your common painting workflows. Budget an afternoon if you have a large Rebelle library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Rebelle?",
+        "answer": "Keep these in mind: Krita is completely free and open-source; MediBang Paint is great for comic creation; Export your Rebelle projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Rebelle files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Rebelle alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Krita (open-source)) are usable commercially under their licences. Freemium products such as MediBang Paint (free), FireAlpaca (free) may limit commercial features on the free tier, so check the licence page before you replace Rebelle on paid client work."
+      },
+      {
+        "question": "Will my existing Rebelle files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Rebelle exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Rebelle alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Krita (open-source) is the simplest to standardise on, and because Rebelle costs $89.99 one-time, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Rebelle alternative?",
+        "answer": "Start with Krita (open-source): install or open it, import one real Rebelle project, and finish the task you would normally do in Rebelle. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Realistic painting software at $89.99 one-time",
@@ -194,7 +284,9 @@
     "whySwitch": [
       "Free open-source alternative (Krita)",
       "Free comic creation tools",
-      "No cost painting software"
+      "No cost painting software",
+      "No licence fee compared with Rebelle ($89.99 one-time)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "rebelle alternative",
@@ -274,10 +366,12 @@
       ],
       "tips": [
         "OpenToonz is used by Studio Ghibli — professional-grade",
-        "Krita is great for simple 2D animation"
+        "Krita is great for simple 2D animation",
+        "Export your TVPaint projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "OpenToonz is the best free professional alternative. Krita is great for simpler 2D animation projects.",
+    "verdict": "OpenToonz is the best free professional alternative. Krita is great for simpler 2D animation projects. Compared with TVPaint (Standard $500; Pro $1000+), the shortlist above covers 3 options: OpenToonz (open-source), Krita (free animation), Blender (free 2D animation). Start with OpenToonz (open-source), and keep TVPaint only if a feature you use daily has no equivalent. If none of these fit, revisit TVPaint later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can OpenToonz open TVPaint files?",
@@ -286,6 +380,50 @@
       {
         "question": "Is Blender good for 2D animation?",
         "answer": "Yes, Blender's Grease Pencil tool is excellent for 2D animation and integrates with 3D."
+      },
+      {
+        "question": "How much does TVPaint cost, and what do the free alternatives cost?",
+        "answer": "TVPaint is priced at Standard $500; Pro $1000+. The alternatives compared on this page are different: OpenToonz (open-source) — Free; Krita (free animation) — Free; Blender (free 2D animation) — Free. For most people the annual saving is the main reason to look at a TVPaint alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to TVPaint?",
+        "answer": "OpenToonz (open-source) is the first pick because Free open-source 2D animation software used by Studio Ghibli. If that does not fit, Krita (free animation) is the next option: Free animation with timeline and onion skinning. Blender (free 2D animation) is worth a look when Free 2D animation with Grease Pencil. All three are listed as alternatives to TVPaint so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any TVPaint alternatives open source?",
+        "answer": "Yes — OpenToonz (open-source), Krita (free animation), Blender (free 2D animation) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of TVPaint entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which TVPaint alternative has the most features?",
+        "answer": "OpenToonz (open-source) carries the longest feature list (Open-source, Professional features, Used by Ghibli). That makes it the closest replacement for TVPaint if you use several advanced features. If you only need the basics, a lighter option such as Blender (free 2D animation) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about TVPaint?",
+        "answer": "The recurring complaints about TVPaint are: High one-time cost ($500+ for the full version); Steep learning curve (Takes significant time to master); No free trial (only demo) (Must buy before fully testing). Each of those is a reason the alternatives above exist — for example OpenToonz (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from TVPaint to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Download OpenToonz or Krita → Export TVPaint projects (image sequences) → Import image sequences into new software → Rebuild animation timelines → Learn new interface and shortcuts. Budget an afternoon if you have a large TVPaint library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off TVPaint?",
+        "answer": "Keep these in mind: OpenToonz is used by Studio Ghibli — professional-grade; Krita is great for simple 2D animation; Export your TVPaint projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing TVPaint files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free TVPaint alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (OpenToonz (open-source), Krita (free animation), Blender (free 2D animation)) are usable commercially under their licences. Freemium products such as the remaining options may limit commercial features on the free tier, so check the licence page before you replace TVPaint on paid client work."
+      },
+      {
+        "question": "Will my existing TVPaint files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format TVPaint exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which TVPaint alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. OpenToonz (open-source) is the simplest to standardise on, and because TVPaint costs Standard $500; Pro $1000+, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a TVPaint alternative?",
+        "answer": "Start with OpenToonz (open-source): install or open it, import one real TVPaint project, and finish the task you would normally do in TVPaint. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Professional 2D animation at $500+ one-time",
@@ -294,7 +432,9 @@
     "whySwitch": [
       "Free professional alternative (OpenToonz)",
       "Free open-source option (Krita)",
-      "No cost 2D animation"
+      "No cost 2D animation",
+      "No licence fee compared with TVPaint (Standard $500; Pro $1000+)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "tvpaint alternative",
@@ -374,10 +514,12 @@
       ],
       "tips": [
         "Blender is completely free and industry-recognized",
-        "Houdini Apprentice is free for learning but watermarks output"
+        "Houdini Apprentice is free for learning but watermarks output",
+        "Export your Cinema 4D projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Blender is the best free alternative. It's industry-recognized and completely free.",
+    "verdict": "Blender is the best free alternative. It's industry-recognized and completely free. Compared with Cinema 4D (Subscription from $60/month; One-time $995), the shortlist above covers 3 options: Blender (open-source), Houdini Apprentice (free), Wings 3D (open-source). Start with Blender (open-source), and keep Cinema 4D only if a feature you use daily has no equivalent. If none of these fit, revisit Cinema 4D later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Blender open Cinema 4D files?",
@@ -386,6 +528,50 @@
       {
         "question": "Is Blender as good as Cinema 4D?",
         "answer": "Blender is excellent and completely free. It has a steeper learning curve but is industry-recognized."
+      },
+      {
+        "question": "How much does Cinema 4D cost, and what do the free alternatives cost?",
+        "answer": "Cinema 4D is priced at Subscription from $60/month; One-time $995. The alternatives compared on this page are different: Blender (open-source) — Free; Houdini Apprentice (free) — Free for learning; Paid from $269/year; Wings 3D (open-source) — Free. For most people the annual saving is the main reason to look at a Cinema 4D alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Cinema 4D?",
+        "answer": "Blender (open-source) is the first pick because Completely free and open-source 3D modeling, animation, and rendering. If that does not fit, Houdini Apprentice (free) is the next option: Free version of Houdini for learning (watermarked output). Wings 3D (open-source) is worth a look when Free open-source 3D modeling with simple interface. All three are listed as alternatives to Cinema 4D so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Cinema 4D alternatives open source?",
+        "answer": "Yes — Blender (open-source), Wings 3D (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Cinema 4D entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Cinema 4D alternative has the most features?",
+        "answer": "Blender (open-source) carries the longest feature list (Open-source, Full 3D pipeline, Free). That makes it the closest replacement for Cinema 4D if you use several advanced features. If you only need the basics, a lighter option such as Wings 3D (open-source) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Cinema 4D?",
+        "answer": "The recurring complaints about Cinema 4D are: High monthly or one-time cost ($60+/month or $995 one-time); Less industry-standard than Maya/Blender (Fewer job opportunities requiring Cinema 4D); Steep learning curve (Takes significant time to master). Each of those is a reason the alternatives above exist — for example Blender (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Cinema 4D to a free alternative?",
+        "answer": "Difficulty is rated Hard. A workable sequence is: Download Blender → Export Cinema 4D projects (FBX/OBJ) → Import models into Blender → Rebuild scenes and animations (may need manual reconstruction) → Learn Blender interface and shortcuts (very different from Cinema 4D). Budget an afternoon if you have a large Cinema 4D library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Cinema 4D?",
+        "answer": "Keep these in mind: Blender is completely free and industry-recognized; Houdini Apprentice is free for learning but watermarks output; Export your Cinema 4D projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Cinema 4D files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Cinema 4D alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Blender (open-source), Wings 3D (open-source)) are usable commercially under their licences. Freemium products such as Houdini Apprentice (free) may limit commercial features on the free tier, so check the licence page before you replace Cinema 4D on paid client work."
+      },
+      {
+        "question": "Will my existing Cinema 4D files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Cinema 4D exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Cinema 4D alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Blender (open-source) is the simplest to standardise on, and because Cinema 4D costs Subscription from $60/month; One-time $995, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Cinema 4D alternative?",
+        "answer": "Start with Blender (open-source): install or open it, import one real Cinema 4D project, and finish the task you would normally do in Cinema 4D. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Professional 3D modeling at $60+/month or $995 one-time",
@@ -394,7 +580,9 @@
     "whySwitch": [
       "Free open-source alternative (Blender)",
       "Free learning version (Houdini)",
-      "No cost 3D modeling"
+      "No cost 3D modeling",
+      "No licence fee compared with Cinema 4D (Subscription from $60/month; One-time $995)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "cinema 4d alternative",
@@ -474,10 +662,12 @@
       ],
       "tips": [
         "Blender is completely free and industry-recognized",
-        "Houdini is best for procedural effects"
+        "Houdini is best for procedural effects",
+        "Export your Maya projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Blender is the best free alternative. It's industry-recognized and completely free.",
+    "verdict": "Blender is the best free alternative. It's industry-recognized and completely free. Compared with Maya ($225/month (Autodesk subscription)), the shortlist above covers 3 options: Blender (open-source), Houdini Apprentice (free), 3ds Max (Autodesk subscription). Start with Blender (open-source), and keep Maya only if a feature you use daily has no equivalent. If none of these fit, revisit Maya later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Blender open Maya files?",
@@ -486,6 +676,50 @@
       {
         "question": "Is Blender as good as Maya?",
         "answer": "Blender is excellent and completely free. For high-end VFX, Houdini is industry-standard, but Blender covers 95% of use cases."
+      },
+      {
+        "question": "How much does Maya cost, and what do the free alternatives cost?",
+        "answer": "Maya is priced at $225/month (Autodesk subscription). The alternatives compared on this page are different: Blender (open-source) — Free; Houdini Apprentice (free) — Free for learning; Paid from $269/year; 3ds Max (Autodesk subscription) — $225/month. For most people the annual saving is the main reason to look at a Maya alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Maya?",
+        "answer": "Blender (open-source) is the first pick because Completely free and open-source 3D modeling, animation, and rendering. If that does not fit, Houdini Apprentice (free) is the next option: Free version of Houdini for learning (watermarked output). 3ds Max (Autodesk subscription) is worth a look when Alternative Autodesk 3D software at $225/month. All three are listed as alternatives to Maya so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Maya alternatives open source?",
+        "answer": "Yes — Blender (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Maya entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Maya alternative has the most features?",
+        "answer": "Blender (open-source) carries the longest feature list (Open-source, Full 3D pipeline, Free). That makes it the closest replacement for Maya if you use several advanced features. If you only need the basics, a lighter option such as 3ds Max (Autodesk subscription) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Maya?",
+        "answer": "The recurring complaints about Maya are: Very expensive monthly cost ($225/month); Industry-standard but overkill for beginners (Too complex for simple projects); Steep learning curve (Takes significant time to master). Each of those is a reason the alternatives above exist — for example Blender (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Maya to a free alternative?",
+        "answer": "Difficulty is rated Hard. A workable sequence is: Download Blender → Export Maya projects (FBX/OBJ) → Import models into Blender → Rebuild scenes and animations (may need manual reconstruction) → Learn Blender interface and shortcuts (very different from Maya). Budget an afternoon if you have a large Maya library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Maya?",
+        "answer": "Keep these in mind: Blender is completely free and industry-recognized; Houdini is best for procedural effects; Export your Maya projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Maya files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Maya alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Blender (open-source)) are usable commercially under their licences. Freemium products such as Houdini Apprentice (free), 3ds Max (Autodesk subscription) may limit commercial features on the free tier, so check the licence page before you replace Maya on paid client work."
+      },
+      {
+        "question": "Will my existing Maya files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Maya exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Maya alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Blender (open-source) is the simplest to standardise on, and because Maya costs $225/month (Autodesk subscription), moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Maya alternative?",
+        "answer": "Start with Blender (open-source): install or open it, import one real Maya project, and finish the task you would normally do in Maya. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Industry-standard 3D modeling at $225/month",
@@ -494,7 +728,9 @@
     "whySwitch": [
       "Free open-source alternative (Blender)",
       "Free learning version (Houdini)",
-      "No cost 3D modeling"
+      "No cost 3D modeling",
+      "No licence fee compared with Maya ($225/month (Autodesk subscription))",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "maya alternative",
@@ -574,10 +810,12 @@
       ],
       "tips": [
         "Blender sculpting is completely free",
-        "Sculptris is great for beginners"
+        "Sculptris is great for beginners",
+        "Export your ZBrush projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Blender is the best free alternative. Its sculpting tools are excellent and completely free.",
+    "verdict": "Blender is the best free alternative. Its sculpting tools are excellent and completely free. Compared with ZBrush ($895 one-time), the shortlist above covers 3 options: Blender (open-source sculpting), Sculptris (free), Mudbox (Autodesk subscription). Start with Blender (open-source sculpting), and keep ZBrush only if a feature you use daily has no equivalent. If none of these fit, revisit ZBrush later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Blender open ZBrush files?",
@@ -586,6 +824,50 @@
       {
         "question": "Is Blender sculpting as good as ZBrush?",
         "answer": "Blender sculpting is excellent and completely free. ZBrush has more advanced features, but Blender covers 90% of use cases."
+      },
+      {
+        "question": "How much does ZBrush cost, and what do the free alternatives cost?",
+        "answer": "ZBrush is priced at $895 one-time. The alternatives compared on this page are different: Blender (open-source sculpting) — Free; Sculptris (free) — Free; Mudbox (Autodesk subscription) — $10/month (indie). For most people the annual saving is the main reason to look at a ZBrush alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to ZBrush?",
+        "answer": "Blender (open-source sculpting) is the first pick because Free sculpting with Dynotopo and Multiresolution. If that does not fit, Sculptris (free) is the next option: Free entry-level sculpting software from Pixologic. Mudbox (Autodesk subscription) is worth a look when Autodesk sculpting software at $10/month (indie license). All three are listed as alternatives to ZBrush so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any ZBrush alternatives open source?",
+        "answer": "Yes — Blender (open-source sculpting) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of ZBrush entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which ZBrush alternative has the most features?",
+        "answer": "Blender (open-source sculpting) carries the longest feature list (Open-source, Sculpting tools, Free). That makes it the closest replacement for ZBrush if you use several advanced features. If you only need the basics, a lighter option such as Mudbox (Autodesk subscription) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about ZBrush?",
+        "answer": "The recurring complaints about ZBrush are: High one-time cost ($895 upfront); Steep learning curve (Takes significant time to master); Windows/Mac only (No Linux or mobile version). Each of those is a reason the alternatives above exist — for example Blender (open-source sculpting) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from ZBrush to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Download Blender → Export ZBrush projects (OBJ/FBX) → Import models into Blender → Learn Blender sculpting tools (Dynotopo, Multiresolution) → Test your common sculpting workflows. Budget an afternoon if you have a large ZBrush library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off ZBrush?",
+        "answer": "Keep these in mind: Blender sculpting is completely free; Sculptris is great for beginners; Export your ZBrush projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing ZBrush files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free ZBrush alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Blender (open-source sculpting)) are usable commercially under their licences. Freemium products such as Sculptris (free), Mudbox (Autodesk subscription) may limit commercial features on the free tier, so check the licence page before you replace ZBrush on paid client work."
+      },
+      {
+        "question": "Will my existing ZBrush files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format ZBrush exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which ZBrush alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Blender (open-source sculpting) is the simplest to standardise on, and because ZBrush costs $895 one-time, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a ZBrush alternative?",
+        "answer": "Start with Blender (open-source sculpting): install or open it, import one real ZBrush project, and finish the task you would normally do in ZBrush. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Industry-standard digital sculpting at $895 one-time",
@@ -594,7 +876,9 @@
     "whySwitch": [
       "Free open-source alternative (Blender)",
       "Free entry-level option (Sculptris)",
-      "No cost digital sculpting"
+      "No cost digital sculpting",
+      "No licence fee compared with ZBrush ($895 one-time)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "zbrush alternative",
@@ -674,10 +958,12 @@
       ],
       "tips": [
         "Blender Cycles is completely free and produces excellent results",
-        "LuxCoreRender is great for physically based rendering"
+        "LuxCoreRender is great for physically based rendering",
+        "Export your KeyShot projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Blender Cycles is the best free alternative. It produces excellent results and is completely free.",
+    "verdict": "Blender Cycles is the best free alternative. It produces excellent results and is completely free. Compared with KeyShot ($995/year), the shortlist above covers 3 options: Blender Cycles (open-source), LuxCoreRender (open-source), POV-Ray (open-source). Start with Blender Cycles (open-source), and keep KeyShot only if a feature you use daily has no equivalent. If none of these fit, revisit KeyShot later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Blender Cycles match KeyShot quality?",
@@ -686,6 +972,50 @@
       {
         "question": "Is there a free real-time render alternative?",
         "answer": "Yes, Blender Eevee is a free real-time render that can produce results similar to KeyShot in real-time."
+      },
+      {
+        "question": "How much does KeyShot cost, and what do the free alternatives cost?",
+        "answer": "KeyShot is priced at $995/year. The alternatives compared on this page are different: Blender Cycles (open-source) — Free; LuxCoreRender (open-source) — Free; POV-Ray (open-source) — Free. For most people the annual saving is the main reason to look at a KeyShot alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to KeyShot?",
+        "answer": "Blender Cycles (open-source) is the first pick because Free path-traced render built into Blender. If that does not fit, LuxCoreRender (open-source) is the next option: Free open-source physically based render. POV-Ray (open-source) is worth a look when Free open-source ray tracing render. All three are listed as alternatives to KeyShot so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any KeyShot alternatives open source?",
+        "answer": "Yes — Blender Cycles (open-source), LuxCoreRender (open-source), POV-Ray (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of KeyShot entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which KeyShot alternative has the most features?",
+        "answer": "Blender Cycles (open-source) carries the longest feature list (Open-source, Path tracing, Free). That makes it the closest replacement for KeyShot if you use several advanced features. If you only need the basics, a lighter option such as POV-Ray (open-source) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about KeyShot?",
+        "answer": "The recurring complaints about KeyShot are: Annual subscription cost ($995/year); Easy to use but limited advanced features (May need more advanced render for complex scenes); No Linux version (Limited to Windows/Mac). Each of those is a reason the alternatives above exist — for example Blender Cycles (open-source) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from KeyShot to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Download Blender (includes Cycles render) → Export KeyShot scenes (BXS/OBJ) → Import models into Blender → Set up Cycles render settings → Test render quality and speed. Budget an afternoon if you have a large KeyShot library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off KeyShot?",
+        "answer": "Keep these in mind: Blender Cycles is completely free and produces excellent results; LuxCoreRender is great for physically based rendering; Export your KeyShot projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing KeyShot files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free KeyShot alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Blender Cycles (open-source), LuxCoreRender (open-source), POV-Ray (open-source)) are usable commercially under their licences. Freemium products such as the remaining options may limit commercial features on the free tier, so check the licence page before you replace KeyShot on paid client work."
+      },
+      {
+        "question": "Will my existing KeyShot files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format KeyShot exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which KeyShot alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Blender Cycles (open-source) is the simplest to standardise on, and because KeyShot costs $995/year, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a KeyShot alternative?",
+        "answer": "Start with Blender Cycles (open-source): install or open it, import one real KeyShot project, and finish the task you would normally do in KeyShot. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Real-time ray tracing render at $995/year",
@@ -694,7 +1024,9 @@
     "whySwitch": [
       "Free open-source alternative (Blender Cycles)",
       "Free real-time render (Blender Eevee)",
-      "No cost rendering"
+      "No cost rendering",
+      "No licence fee compared with KeyShot ($995/year)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "keyshot alternative",
@@ -774,10 +1106,12 @@
       ],
       "tips": [
         "Blender texture painting is completely free",
-        "ArmorPaint is a free open-source alternative to Substance Painter"
+        "ArmorPaint is a free open-source alternative to Substance Painter",
+        "Export your Mari projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
       ]
     },
-    "verdict": "Blender is the best free alternative. ArmorPaint is a great free alternative to Substance Painter.",
+    "verdict": "Blender is the best free alternative. ArmorPaint is a great free alternative to Substance Painter. Compared with Mari ($1,790/year (Foundry subscription)), the shortlist above covers 3 options: Blender (open-source texture painting), Substance Painter (subscription), ArmorPaint (open-source). Start with Blender (open-source texture painting), and keep Mari only if a feature you use daily has no equivalent. If none of these fit, revisit Mari later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can Blender open Mari files?",
@@ -786,6 +1120,50 @@
       {
         "question": "Is ArmorPaint as good as Substance Painter?",
         "answer": "ArmorPaint is good and free (open-source). Substance Painter has more advanced features but requires subscription."
+      },
+      {
+        "question": "How much does Mari cost, and what do the free alternatives cost?",
+        "answer": "Mari is priced at $1,790/year (Foundry subscription). The alternatives compared on this page are different: Blender (open-source texture painting) — Free; Substance Painter (subscription) — $21.99/month (Adobe subscription); ArmorPaint (open-source) — Free (open-source); $49 one-time (paid version). For most people the annual saving is the main reason to look at a Mari alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Mari?",
+        "answer": "Blender (open-source texture painting) is the first pick because Free texture painting with UV editing and painting. If that does not fit, Substance Painter (subscription) is the next option: Industry-standard texture painting at $21.99/month. ArmorPaint (open-source) is worth a look when Free open-source texture painting (similar to Substance Painter). All three are listed as alternatives to Mari so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Mari alternatives open source?",
+        "answer": "Yes — Blender (open-source texture painting), ArmorPaint (open-source) are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Mari entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Mari alternative has the most features?",
+        "answer": "Blender (open-source texture painting) carries the longest feature list (Open-source, Texture painting, UV editing). That makes it the closest replacement for Mari if you use several advanced features. If you only need the basics, a lighter option such as ArmorPaint (open-source) is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Mari?",
+        "answer": "The recurring complaints about Mari are: Very expensive annual cost ($1,790/year); Industry-standard but overkill for small projects (Too complex for simple texture painting); Steep learning curve (Takes significant time to master). Each of those is a reason the alternatives above exist — for example Blender (open-source texture painting) removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Mari to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Download Blender → Export Mari projects (OBJ/FBX with texture maps) → Import models into Blender → Re-paint textures in Blender or Substance Painter → Test texture quality and workflow. Budget an afternoon if you have a large Mari library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Mari?",
+        "answer": "Keep these in mind: Blender texture painting is completely free; ArmorPaint is a free open-source alternative to Substance Painter; Export your Mari projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Mari files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Mari alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Blender (open-source texture painting), ArmorPaint (open-source)) are usable commercially under their licences. Freemium products such as Substance Painter (subscription) may limit commercial features on the free tier, so check the licence page before you replace Mari on paid client work."
+      },
+      {
+        "question": "Will my existing Mari files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Mari exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Mari alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Blender (open-source texture painting) is the simplest to standardise on, and because Mari costs $1,790/year (Foundry subscription), moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Mari alternative?",
+        "answer": "Start with Blender (open-source texture painting): install or open it, import one real Mari project, and finish the task you would normally do in Mari. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "tagline": "Professional 3D texture painting at $1,790/year",
@@ -794,7 +1172,9 @@
     "whySwitch": [
       "Free open-source alternative (Blender)",
       "Free Substance Painter alternative (ArmorPaint)",
-      "No cost texture painting"
+      "No cost texture painting",
+      "No licence fee compared with Mari ($1,790/year (Foundry subscription))",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "seoKeywords": [
       "mari alternative",

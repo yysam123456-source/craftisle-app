@@ -87,7 +87,55 @@ function collectContentSeoUrls() {
   return urls;
 }
 
+/** B7（2027-01-03）：sitemap 里被标 noindex 的 G2 分类页不能提交（规则同 lib/api-finder-index.ts）。 */
+function g2CategoryUrls() {
+  const out = new Set();
+  try {
+    const d = readJsonSafe(join(ROOT, "public", "data", "public-apis-resources.json"));
+    if (!d || !Array.isArray(d.resources)) return out;
+    const cnt = new Map();
+    const words = new Map();
+    for (const r of d.resources) {
+      const c = r.category || "";
+      cnt.set(c, (cnt.get(c) || 0) + 1);
+      const w = String(r.description || "").trim().split(/\s+/).filter(Boolean).length;
+      words.set(c, (words.get(c) || 0) + w);
+    }
+    for (const [c, n] of cnt) {
+      const w = words.get(c) || 0;
+      if (!(n >= 5 && w >= 120)) out.add(`https://${HOST}/api-finder/category/${c}`);
+    }
+  } catch { /* 数据缺失时不做额外排除，交给 sitemap 本身 */ }
+  return out;
+}
+
+/** B7：线上 sitemap 差集 —— 只提交「在 sitemap 里但从未提交过」的 URL，单次上限 INDEXNOW_MAX（默认 200）。 */
+async function collectSitemapDiff() {
+  const res = await fetch(`https://${HOST}/sitemap.xml`, {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; craftisle-indexnow/1.0)" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`sitemap HTTP ${res.status}`);
+  const xml = await res.text();
+  const locs = [...xml.matchAll(/<loc>([^<\s]+)<\/loc>/g)].map((m) => m[1].trim());
+  const g2 = g2CategoryUrls();
+  const eligible = [...new Set(locs)].filter((u) => u.startsWith(`https://${HOST}/`) && !g2.has(u));
+  let logged = new Set();
+  try {
+    if (existsSync(LOG)) {
+      for (const e of JSON.parse(readFileSync(LOG, "utf-8"))) {
+        if (e && e.url && (e.status === 200 || e.status === 202)) logged.add(e.url);
+      }
+    }
+  } catch { logged = new Set(); }
+  const fresh = eligible.filter((u) => !logged.has(u)).sort();
+  const cap = Number(process.env.INDEXNOW_MAX ?? 200);
+  console.log(`[indexnow] sitemap 共 ${locs.length} 条，已提交 ${logged.size} 条，新 URL ${fresh.length} 条，本次提交 ${Math.min(fresh.length, cap)} 条`);
+  return fresh.slice(0, cap);
+}
+
 function collectUrls() {
+  if (SITEMAP_DIFF) return []; // 异步版本在下面单独取（顶层 await）
   if (ONLY_CONTENT_SEO) return collectContentSeoUrls();
   const explicit = process.env.INDEXNOW_URLS;
   if (explicit) {
@@ -104,8 +152,18 @@ function collectUrls() {
     .map(([url]) => url);
 }
 
-const urlList = [...new Set(collectUrls())].sort();
-const scope = ONLY_CONTENT_SEO ? "内容 SEO 纳管页" : `最近 ${DAYS} 天真实改动`;
+const SITEMAP_DIFF = process.argv.includes("--sitemap-diff");
+let diffUrls = [];
+if (SITEMAP_DIFF) {
+  try { diffUrls = await collectSitemapDiff(); }
+  catch (e) { console.error("[indexnow] sitemap-diff 失败:", String(e).slice(0, 200)); process.exit(0); }
+}
+const urlList = [...new Set(SITEMAP_DIFF ? diffUrls : collectUrls())].sort();
+if (SITEMAP_DIFF && urlList.length === 0) {
+  console.log("[indexnow] 新 URL = 0，无需提交");
+  process.exit(0);
+}
+const scope = SITEMAP_DIFF ? "sitemap 新 URL 差集" : ONLY_CONTENT_SEO ? "内容 SEO 纳管页" : `最近 ${DAYS} 天真实改动`;
 console.log(`[indexnow] ${APPLY ? "APPLY" : "dryRun"} · ${scope} ${urlList.length} 条 URL`);
 for (const u of urlList.slice(0, 10)) console.log(`  ${u}`);
 if (urlList.length > 10) console.log(`  … 其余 ${urlList.length - 10} 条`);

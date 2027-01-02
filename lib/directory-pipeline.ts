@@ -224,6 +224,9 @@ export function prefilterSubmission(i: PrefilterInput): PrefilterResult {
   if (name.length < 2) {
     return { ok: false, code: "bad_name", reason: "The tool name is too short." };
   }
+  if (((i.description || "").trim()).length < 20) {
+    return { ok: false, code: "bad_description", reason: "The description is too short (minimum 20 characters)." };
+  }
   if (SPAM_RE.test(`${name} ${i.description || ""}`)) {
     return { ok: false, code: "spam", reason: "The submission matches our spam filter." };
   }
@@ -988,6 +991,76 @@ export async function pipelineStatus(): Promise<Record<string, unknown>> {
       ...r,
       // 邮箱脱敏：只露前 2 位与域名
       email: maskEmail(String(r.email || "")),
+    })),
+  };
+}
+
+/**
+ * 管道快照（B3，2027-01-03）：给工作台/仓库看的精简状态，**不含邮箱、不含 URL**。
+ * 由 .github/workflows/directory-pipeline.yml 每轮写到 data/directory-pipeline-status.json，
+ * 工作台 kernel/directory_pipeline.py 直接读 raw 文件，不再依赖本地持有 CRON_SECRET。
+ */
+export interface PipelineSnapshot {
+  updatedAt: string;
+  counts: {
+    pending: number;
+    publish_pending: number;
+    published: number;
+    rejected: number;
+    recheck_warn: number;
+    remove_pending: number;
+  };
+  outbox: { queued: number; sent_today: number };
+  recent: Array<{ id: string; name: string; status: string; updatedAt: string }>;
+}
+
+export async function pipelineSnapshot(): Promise<PipelineSnapshot> {
+  await ensurePipelineTables();
+  const stageRows = await prisma.$queryRawUnsafe<Array<{ stage: string; n: number }>>(
+    `SELECT stage, count(*)::int AS n FROM submission_pipeline GROUP BY stage`,
+  );
+  const stages: Record<string, number> = Object.fromEntries((stageRows || []).map((r) => [r.stage, r.n]));
+  const rejRows = await prisma.$queryRawUnsafe<Array<{ n: number }>>(
+    `SELECT count(*)::int AS n FROM submission_pipeline WHERE decision = 'rejected' AND stage NOT IN ('publish_pending','published','recheck_warn')`,
+  );
+  const openRows = await prisma.$queryRawUnsafe<Array<{ n: number }>>(
+    `SELECT count(*)::int AS n
+       FROM directory_submission s
+       LEFT JOIN submission_meta m ON m.submission_id = s.id
+       LEFT JOIN submission_pipeline p ON p.submission_id = s.id
+      WHERE COALESCE(NULLIF(m.status, ''), NULLIF(s.status, ''), 'pending') IN ('pending', 'received', 'triaged')
+        AND (p.submission_id IS NULL OR p.stage = 'new')`,
+  );
+  const outRows = await prisma.$queryRawUnsafe<Array<{ queued: number; sent_today: number }>>(
+    `SELECT
+        count(*) FILTER (WHERE status = 'queued')::int AS queued,
+        count(*) FILTER (WHERE status = 'sent' AND sent_at >= date_trunc('day', now()))::int AS sent_today
+       FROM mail_outbox`,
+  );
+  const recent = await prisma.$queryRawUnsafe<Array<{ id: string; name: string; stage: string; updated_at: Date }>>(
+    `SELECT p.submission_id AS id, COALESCE(s.name, '') AS name, p.stage, p.updated_at
+       FROM submission_pipeline p
+       LEFT JOIN directory_submission s ON s.id = p.submission_id
+      ORDER BY p.updated_at DESC
+      LIMIT 10`,
+  );
+  return {
+    updatedAt: new Date().toISOString(),
+    counts: {
+      pending: openRows?.[0]?.n ?? 0,
+      publish_pending: stages.publish_pending || 0,
+      published: stages.published || 0,
+      rejected: rejRows?.[0]?.n ?? 0,
+      recheck_warn: stages.recheck_warn || 0,
+      remove_pending: stages.remove_pending || 0,
+    },
+    outbox: { queued: outRows?.[0]?.queued ?? 0, sent_today: outRows?.[0]?.sent_today ?? 0 },
+    // 只给 id/name/status/时间；邮箱与 URL 一律不进快照
+    recent: (recent || []).map((r) => ({
+      id: String(r.id || ""),
+      name: String(r.name || ""),
+      status: String(r.stage || ""),
+      updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : "",
     })),
   };
 }

@@ -203,7 +203,9 @@
       "Get unlimited file attachments for free",
       "Access timeline and Gantt views missing from Trello free",
       "Save $60/year per user with free alternatives",
-      "Get more powerful automation and integration for free"
+      "Get more powerful automation and integration for free",
+      "No licence fee compared with Trello (Free tier: unlimited personal boards, 10MB attachment limit; Standard $5/user/month; Premium $10/user/month)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -319,8 +321,55 @@
       {
         "question": "Which free Trello alternative has the best Kanban implementation?",
         "answer": "Wekan is a pure Kanban tool that closely mirrors Trello's simplicity while adding features like Markdown support and multi-language support. It's fully open-source and self-hosted."
+      },
+      {
+        "question": "How much does Trello cost, and what do the free alternatives cost?",
+        "answer": "Trello is priced at Free tier: unlimited personal boards, 10MB attachment limit; Standard $5/user/month; Premium $10/user/month. The alternatives compared on this page are different: Notion — free; Taiga — free; ClickUp — free. For most people the annual saving is the main reason to look at a Trello alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "Are any Trello alternatives open source?",
+        "answer": "Yes — Taiga are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Trello entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Trello alternative has the most features?",
+        "answer": "Notion carries the longest feature list (Kanban boards + database views, Rich text docs and wikis, Templates gallery, Real-time collaboration, Web clipper). That makes it the closest replacement for Trello if you use several advanced features. If you only need the basics, a lighter option such as ClickUp is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Trello?",
+        "answer": "The recurring complaints about Trello are: Free tier limits file attachments to 10MB (Cannot share large design files or videos); Limited automation on free tier (Butler) (Manual work for repetitive tasks); Kanban-only view is limiting for complex projects (Need timeline/Gantt views for project planning); Paid plans are per-user monthly (Costs add up for large teams). Each of those is a reason the alternatives above exist — for example Notion removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Trello to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: . Budget an afternoon if you have a large Trello library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Trello?",
+        "answer": "Keep these in mind: Export your Trello projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Trello files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Trello alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Taiga) are usable commercially under their licences. Freemium products such as Notion, ClickUp may limit commercial features on the free tier, so check the licence page before you replace Trello on paid client work."
+      },
+      {
+        "question": "Will my existing Trello files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Trello exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Trello alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Notion is the simplest to standardise on, and because Trello costs Free tier: unlimited personal boards, 10MB attachment limit; Standard $5/user/month; Premium $10/user/month, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Trello alternative?",
+        "answer": "Start with Notion: install or open it, import one real Trello project, and finish the task you would normally do in Trello. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
-    ]
+    ],
+    "verdict": "Compared with Trello (Free tier: unlimited personal boards, 10MB attachment limit; Standard $5/user/month; Premium $10/user/month), the shortlist above covers 3 options: Notion, Taiga, ClickUp. Start with Notion, and keep Trello only if a feature you use daily has no equivalent. If none of these fit, revisit Trello later — but check the pricing first.",
+    "migrationGuide": {
+      "tips": [
+        "Export your Trello projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    }
   },
   {
     "paidTool": "Hootsuite",
@@ -350,7 +399,9 @@
       "Save $1,188/year by switching to a free alternative",
       "Get more social accounts on free plans",
       "Access better analytics without enterprise pricing",
-      "Schedule unlimited posts for free"
+      "Schedule unlimited posts for free",
+      "No licence fee compared with Hootsuite (Professional $99/month (1 user, 10 social accounts); Team $249/month (3 users); Business custom pricing)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ],
     "alternatives": [
       {
@@ -465,8 +516,55 @@
       {
         "question": "Is there an open-source alternative to Hootsuite?",
         "answer": "Yes, Friends don't let friends use vendor lock-in. Open-source options include Pterotype (for Mastodon/Fediverse) and various self-hosted solutions, though the ecosystem is still maturing compared to commercial tools."
+      },
+      {
+        "question": "How much does Hootsuite cost, and what do the free alternatives cost?",
+        "answer": "Hootsuite is priced at Professional $99/month (1 user, 10 social accounts); Team $249/month (3 users); Business custom pricing. The alternatives compared on this page are different: Buffer — free; Later — free; Publer — free. For most people the annual saving is the main reason to look at a Hootsuite alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "Are any Hootsuite alternatives open source?",
+        "answer": "None of the Hootsuite alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Hootsuite entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Hootsuite alternative has the most features?",
+        "answer": "Buffer carries the longest feature list (Post scheduling queue, Link shortening, Basic analytics, Mobile apps, Browser extension). That makes it the closest replacement for Hootsuite if you use several advanced features. If you only need the basics, a lighter option such as Publer is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Hootsuite?",
+        "answer": "The recurring complaints about Hootsuite are: Very expensive starting at $99/month (Prohibitive for small businesses and solopreneurs); Free plan is extremely limited (2 social accounts, 5 scheduled posts) (Essentially unusable for free); Analytics are basic unless you pay for expensive plans (Need to use separate analytics tools); Bulk scheduling requires expensive plans (Time-consuming to schedule posts individually). Each of those is a reason the alternatives above exist — for example Buffer removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Hootsuite to a free alternative?",
+        "answer": "Difficulty is rated Moderate. A workable sequence is: . Budget an afternoon if you have a large Hootsuite library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Hootsuite?",
+        "answer": "Keep these in mind: Export your Hootsuite projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Hootsuite files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Hootsuite alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Buffer, Later, Publer may limit commercial features on the free tier, so check the licence page before you replace Hootsuite on paid client work."
+      },
+      {
+        "question": "Will my existing Hootsuite files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Hootsuite exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Hootsuite alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Buffer is the simplest to standardise on, and because Hootsuite costs Professional $99/month (1 user, 10 social accounts); Team $249/month (3 users); Business custom pricing, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Hootsuite alternative?",
+        "answer": "Start with Buffer: install or open it, import one real Hootsuite project, and finish the task you would normally do in Hootsuite. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
-    ]
+    ],
+    "verdict": "Compared with Hootsuite (Professional $99/month (1 user, 10 social accounts); Team $249/month (3 users); Business custom pricing), the shortlist above covers 3 options: Buffer, Later, Publer. Start with Buffer, and keep Hootsuite only if a feature you use daily has no equivalent. If none of these fit, revisit Hootsuite later — but check the pricing first.",
+    "migrationGuide": {
+      "tips": [
+        "Export your Hootsuite projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    }
   },
   {
     "paidTool": "Shopify",

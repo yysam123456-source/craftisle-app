@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "../../../../lib/api-compat";
 import { prisma } from "../../../../lib/db";
 import { insertDirectorySubmission, ensureDirectorySubmissionTable } from "../../../../lib/directory-submission";
 import { ensureSubmissionMetaTable } from "../../../../lib/directory-submission";
+import { getSiteConfigNumber } from "../../../../lib/site-config";
 
 /**
  * POST /api/directory/submit
@@ -22,6 +23,19 @@ export async function POST(req: NextRequest) {
     if (!name || !url) {
       return NextResponse.json(
         { error: "Resource name and URL are required." },
+        { status: 400 },
+      );
+    }
+
+    // B9（2027-01-03）：最短长度（与目录运营规格 docs/directory-ops-spec.md 一致）
+    const nameStr = String(name).trim();
+    const descStr = String(description || "").trim();
+    if (nameStr.length < 2) {
+      return NextResponse.json({ error: "The tool name is too short (minimum 2 characters).", code: "bad_name" }, { status: 400 });
+    }
+    if (descStr.length < 20) {
+      return NextResponse.json(
+        { error: "Please describe the tool in at least 20 characters.", code: "bad_description" },
         { status: 400 },
       );
     }
@@ -64,6 +78,31 @@ export async function POST(req: NextRequest) {
       }
     } catch (dedupeErr) {
       console.warn("Submission dedupe check skipped:", dedupeErr);
+    }
+
+    // B9（2027-01-03）：同一提交邮箱 24h 内最多提交 N 次（site_config.dir_max_per_email_day，默认 2）。
+    // 超限直接 429 + code=rate_limited，不落库、不占审核队列；阈值可经 site-config-sync 调，不写死。
+    const emailStr = String(email || "").trim().toLowerCase();
+    if (emailStr) {
+      try {
+        const maxPerDay = Math.max(1, Math.round(await getSiteConfigNumber("dir_max_per_email_day", 2)));
+        const recent = await prisma.$queryRawUnsafe<Array<{ n: number }>>(
+          `SELECT count(*)::int AS n FROM directory_submission
+            WHERE lower(email) = $1 AND submitted_at >= now() - interval '24 hours'`,
+          emailStr,
+        );
+        if ((recent?.[0]?.n ?? 0) >= maxPerDay) {
+          return NextResponse.json(
+            {
+              error: `This email already submitted ${maxPerDay} tools in the last 24 hours. Please try again tomorrow.`,
+              code: "rate_limited",
+            },
+            { status: 429 },
+          );
+        }
+      } catch (rlErr) {
+        console.warn("Submission rate-limit check skipped:", rlErr);
+      }
     }
 
     // 2027-01-01：此前这里自己造了一个 id 返回，但 insertDirectorySubmission 内部

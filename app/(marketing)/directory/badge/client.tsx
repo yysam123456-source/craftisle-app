@@ -53,7 +53,8 @@ export default function BadgePage() {
       <h1 className="text-3xl font-bold mb-2">Craftisle Badge</h1>
       <p className="text-gray-600 mb-8">
         If your open-source project is listed on Craftisle, show it off!
-        Add this badge to your README or website.
+        Add this badge to your README or website. The badge link carries
+        {" "}<code>utm_source=directory_badge&amp;utm_medium=badge</code>, so clicks that come from your badge are attributed to the badge channel (and never affect your listing or score).
       </p>
 
       {/* 预览 */}

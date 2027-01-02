@@ -1,7 +1,7 @@
 import decisions from "../data/submission-decisions.json";
 import { buildSubmissionReply, SubmissionDecision, ReplyReport } from "./submission-replies";
 import { queueMail } from "./mail-outbox";
-import { badgeHtml, badgeMarkdown } from "./badge-embed";
+import { badgeHtml, badgeMarkdown, BADGE_UTM } from "./badge-embed";
 import listings from "../data/new-listings.json";
 
 /**
@@ -54,7 +54,9 @@ export async function sendDecisionReply(
     const entry = ((listings as { listings?: Array<{ id: string; url: string }> }).listings || []).find(
       (l) => normalizeUrl(l.url) === normalizeUrl(url),
     );
-    const link = entry ? `https://craftisle.com/directory/curated#${entry.id}` : "https://craftisle.com/directory/badge";
+    const link = entry
+      ? `https://craftisle.com/directory/curated?${BADGE_UTM}#${entry.id}`
+      : `https://craftisle.com/directory/badge?${BADGE_UTM}`;
     body +=
       `\n\n---\n\nYour "Featured on Craftisle" badge (copy-paste, works on any site):\n\n` +
       `HTML:\n${badgeHtml(link)}\n\n` +

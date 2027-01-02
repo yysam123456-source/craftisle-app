@@ -194,8 +194,16 @@
       }
     ],
     "migrationDifficulty": "Easy",
-    "migrationGuide": "Use Trello's export to JSON, then import into Notion or Asana. Both have Trello import tools. For ClickUp, use their Trello importer.",
-    "verdict": "Notion is best for all-in-one workspace needs. Asana is best for structured project management. ClickUp is best for feature-rich free tier.",
+    "migrationGuide": {
+      "steps": [
+        "Use Trello's export to JSON, then import into Notion or Asana. Both have Trello import tools. For ClickUp, use their Trello importer."
+      ],
+      "tips": [
+        "Export your Trello projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "Notion is best for all-in-one workspace needs. Asana is best for structured project management. ClickUp is best for feature-rich free tier. Compared with Trello (paid), the shortlist above covers 3 options: Notion, Asana, ClickUp. Start with Notion, and keep Trello only if a feature you use daily has no equivalent. If none of these fit, revisit Trello later — but check the pricing first.",
     "faqs": [
       {
         "question": "Does Notion have Kanban boards?",
@@ -204,12 +212,58 @@
       {
         "question": "Is Asana free like Trello?",
         "answer": "Asana is free for up to 15 users with unlimited tasks and projects. Trello's free tier limits to 10 boards."
+      },
+      {
+        "question": "How much does Trello cost, and what do the free alternatives cost?",
+        "answer": "Trello is priced at a paid subscription or licence. The alternatives compared on this page are different: Notion — Free for personal; Team $10/month; Asana — Free for up to 15 users; paid from $10.99/user/month; ClickUp — Free; paid from $7/month. For most people the annual saving is the main reason to look at a Trello alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Trello?",
+        "answer": "Notion is the first pick because All-in-one workspace with Kanban boards, docs, and databases. More flexible than Trello.. If that does not fit, Asana is the next option: Purpose-built for project management, better timeline and task dependency features. ClickUp is worth a look when Feature-rich free tier, includes docs, goals, and time tracking. All three are listed as alternatives to Trello so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Trello alternatives open source?",
+        "answer": "None of the Trello alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Trello entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Trello alternative has the most features?",
+        "answer": "Notion carries the longest feature list (Kanban boards, Databases, Wikis). That makes it the closest replacement for Trello if you use several advanced features. If you only need the basics, a lighter option such as ClickUp is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Trello?",
+        "answer": "The recurring complaints about Trello are: Free tier limits to 10 boards per workspace; Power-Ups (integrations) are limited in free tier; Lacks advanced project management features (Gantt, time tracking); Can get cluttered with large projects. Each of those is a reason the alternatives above exist — for example Notion removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Trello to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Use Trello's export to JSON, then import into Notion or Asana. Both have Trello import tools. For ClickUp, use their Trello importer. Budget an afternoon if you have a large Trello library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Trello?",
+        "answer": "Keep these in mind: Export your Trello projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Trello files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Trello alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Notion, Asana, ClickUp may limit commercial features on the free tier, so check the licence page before you replace Trello on paid client work."
+      },
+      {
+        "question": "Will my existing Trello files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Trello exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Trello alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Notion is the simplest to standardise on, and because Trello costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Trello alternative?",
+        "answer": "Start with Notion: install or open it, import one real Trello project, and finish the task you would normally do in Trello. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to Trello",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with Trello (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {
@@ -407,8 +461,16 @@
       }
     ],
     "migrationDifficulty": "Hard",
-    "migrationGuide": "Use Oracle's export tools (exp/expdp) to extract data as SQL or CSV. Then import into PostgreSQL using tools like Ora2Pg (free, open-source). For large migrations, consider a professional migration service.",
-    "verdict": "PostgreSQL is the best open-source alternative with the most Oracle-compatible features. MySQL is simpler for web applications. RDS is best if you want a managed service.",
+    "migrationGuide": {
+      "steps": [
+        "Use Oracle's export tools (exp/expdp) to extract data as SQL or CSV. Then import into PostgreSQL using tools like Ora2Pg (free, open-source). For large migrations, consider a professional migration service."
+      ],
+      "tips": [
+        "Export your Oracle Database projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "PostgreSQL is the best open-source alternative with the most Oracle-compatible features. MySQL is simpler for web applications. RDS is best if you want a managed service. Compared with Oracle Database (paid), the shortlist above covers 3 options: PostgreSQL, MySQL, Amazon RDS. Start with PostgreSQL, and keep Oracle Database only if a feature you use daily has no equivalent. If none of these fit, revisit Oracle Database later — but check the pricing first.",
     "faqs": [
       {
         "question": "Is PostgreSQL compatible with Oracle SQL?",
@@ -417,12 +479,58 @@
       {
         "question": "Can I run Oracle and PostgreSQL in parallel during migration?",
         "answer": "Yes, many organizations run both in parallel and gradually migrate users and applications."
+      },
+      {
+        "question": "How much does Oracle Database cost, and what do the free alternatives cost?",
+        "answer": "Oracle Database is priced at a paid subscription or licence. The alternatives compared on this page are different: PostgreSQL — Free (open source); MySQL — Free (open source; Enterprise paid); Amazon RDS — Pay-as-you-go; from $0.017/hour. For most people the annual saving is the main reason to look at a Oracle Database alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Oracle Database?",
+        "answer": "PostgreSQL is the first pick because Free, open-source, enterprise-grade, most Oracle features available. If that does not fit, MySQL is the next option: Popular open-source database, easier to set up than Oracle, good for web apps. Amazon RDS is worth a look when Managed database service, supports PostgreSQL, MySQL, Oracle, and more. All three are listed as alternatives to Oracle Database so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Oracle Database alternatives open source?",
+        "answer": "Yes — PostgreSQL, MySQL are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Oracle Database entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Oracle Database alternative has the most features?",
+        "answer": "PostgreSQL carries the longest feature list (ACID compliance, Extensions, JSON support). That makes it the closest replacement for Oracle Database if you use several advanced features. If you only need the basics, a lighter option such as Amazon RDS is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Oracle Database?",
+        "answer": "The recurring complaints about Oracle Database are: Extremely expensive licensing costs; Complex administration and maintenance; Vendor lock-in with proprietary features; Expensive support contracts. Each of those is a reason the alternatives above exist — for example PostgreSQL removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Oracle Database to a free alternative?",
+        "answer": "Difficulty is rated Hard. A workable sequence is: Use Oracle's export tools (exp/expdp) to extract data as SQL or CSV. Then import into PostgreSQL using tools like Ora2Pg (free, open-source). For large migrations, consider a professional migration service. Budget an afternoon if you have a large Oracle Database library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Oracle Database?",
+        "answer": "Keep these in mind: Export your Oracle Database projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Oracle Database files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Oracle Database alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (PostgreSQL, MySQL) are usable commercially under their licences. Freemium products such as Amazon RDS may limit commercial features on the free tier, so check the licence page before you replace Oracle Database on paid client work."
+      },
+      {
+        "question": "Will my existing Oracle Database files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Oracle Database exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Oracle Database alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. PostgreSQL is the simplest to standardise on, and because Oracle Database costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Oracle Database alternative?",
+        "answer": "Start with PostgreSQL: install or open it, import one real Oracle Database project, and finish the task you would normally do in Oracle Database. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to Oracle Database",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with Oracle Database (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {
@@ -478,8 +586,16 @@
       }
     ],
     "migrationDifficulty": "Hard",
-    "migrationGuide": "ERP migration is a major project. Start with a requirements audit. Use SAP's export tools to extract data. Work with implementation partners for the target ERP. Plan for 6-18 months for a full migration.",
-    "verdict": "Oracle ERP Cloud is the closest direct competitor. Microsoft Dynamics is better for mid-market. Odoo is best for smaller companies wanting open-source flexibility.",
+    "migrationGuide": {
+      "steps": [
+        "ERP migration is a major project. Start with a requirements audit. Use SAP's export tools to extract data. Work with implementation partners for the target ERP. Plan for 6-18 months for a full migration."
+      ],
+      "tips": [
+        "Export your SAP projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "Oracle ERP Cloud is the closest direct competitor. Microsoft Dynamics is better for mid-market. Odoo is best for smaller companies wanting open-source flexibility. Compared with SAP (paid), the shortlist above covers 3 options: Oracle ERP Cloud, Microsoft Dynamics 365, Odoo. Start with Oracle ERP Cloud, and keep SAP only if a feature you use daily has no equivalent. If none of these fit, revisit SAP later — but check the pricing first.",
     "faqs": [
       {
         "question": "How long does an SAP to Oracle ERP migration take?",
@@ -488,12 +604,58 @@
       {
         "question": "Is Odoo a viable alternative to SAP for large enterprises?",
         "answer": "Odoo is growing in enterprise capabilities but is traditionally stronger in SMB. Large enterprises may find Oracle or Microsoft more proven at scale."
+      },
+      {
+        "question": "How much does SAP cost, and what do the free alternatives cost?",
+        "answer": "SAP is priced at a paid subscription or licence. The alternatives compared on this page are different: Oracle ERP Cloud — Contact for pricing; Microsoft Dynamics 365 — From $180/user/month; Odoo — Free (Community); Enterprise from $24.90/user/month. For most people the annual saving is the main reason to look at a SAP alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to SAP?",
+        "answer": "Oracle ERP Cloud is the first pick because Direct competitor to SAP, cloud-native, broad ERP functionality. If that does not fit, Microsoft Dynamics 365 is the next option: More user-friendly than SAP, integrates with Microsoft 365, modular pricing. Odoo is worth a look when Open-source ERP, modular, more affordable, easier to customize. All three are listed as alternatives to SAP so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any SAP alternatives open source?",
+        "answer": "Yes — Odoo are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of SAP entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which SAP alternative has the most features?",
+        "answer": "Oracle ERP Cloud carries the longest feature list (Financials, Procurement, Project management). That makes it the closest replacement for SAP if you use several advanced features. If you only need the basics, a lighter option such as Odoo is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about SAP?",
+        "answer": "The recurring complaints about SAP are: Extremely expensive to license and implement; Long and complex implementation projects (months to years); Requires specialized consultants and training; Rigid and difficult to customize. Each of those is a reason the alternatives above exist — for example Oracle ERP Cloud removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from SAP to a free alternative?",
+        "answer": "Difficulty is rated Hard. A workable sequence is: ERP migration is a major project. Start with a requirements audit. Use SAP's export tools to extract data. Work with implementation partners for the target ERP. Plan for 6-18 months for a full migration. Budget an afternoon if you have a large SAP library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off SAP?",
+        "answer": "Keep these in mind: Export your SAP projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing SAP files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free SAP alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Odoo) are usable commercially under their licences. Freemium products such as Oracle ERP Cloud, Microsoft Dynamics 365 may limit commercial features on the free tier, so check the licence page before you replace SAP on paid client work."
+      },
+      {
+        "question": "Will my existing SAP files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format SAP exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which SAP alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Oracle ERP Cloud is the simplest to standardise on, and because SAP costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a SAP alternative?",
+        "answer": "Start with Oracle ERP Cloud: install or open it, import one real SAP project, and finish the task you would normally do in SAP. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to SAP",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with SAP (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {
@@ -620,8 +782,16 @@
       }
     ],
     "migrationDifficulty": "Medium",
-    "migrationGuide": "Use Jira's CSV export to export issues. Import CSV into Linear, Asana, or ClickUp. All three have Jira import tools. For attachments, download from Jira and re-upload.",
-    "verdict": "Linear is best for engineering teams wanting speed. Asana is best for non-technical teams. ClickUp is best for all-in-one project management.",
+    "migrationGuide": {
+      "steps": [
+        "Use Jira's CSV export to export issues. Import CSV into Linear, Asana, or ClickUp. All three have Jira import tools. For attachments, download from Jira and re-upload."
+      ],
+      "tips": [
+        "Export your Jira projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "Linear is best for engineering teams wanting speed. Asana is best for non-technical teams. ClickUp is best for all-in-one project management. Compared with Jira (paid), the shortlist above covers 3 options: Linear, Asana, ClickUp. Start with Linear, and keep Jira only if a feature you use daily has no equivalent. If none of these fit, revisit Jira later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I import Jira issues into Linear?",
@@ -630,12 +800,58 @@
       {
         "question": "Is Linear free like Jira's free tier?",
         "answer": "Linear is free for up to 250 issues and 10MB file storage. Jira is free for up to 10 users."
+      },
+      {
+        "question": "How much does Jira cost, and what do the free alternatives cost?",
+        "answer": "Jira is priced at a paid subscription or licence. The alternatives compared on this page are different: Linear — Free for up to 250 issues; paid from $8/user/month; Asana — Free for up to 15 users; paid from $10.99/user/month; ClickUp — Free; paid from $7/month. For most people the annual saving is the main reason to look at a Jira alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Jira?",
+        "answer": "Linear is the first pick because Fast, modern UI, keyboard-centric, designed for high-performance teams. If that does not fit, Asana is the next option: Easier to use than Jira, good for cross-functional teams, free tier. ClickUp is worth a look when Feature-rich free tier, includes docs, goals, time tracking, and custom fields. All three are listed as alternatives to Jira so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Jira alternatives open source?",
+        "answer": "None of the Jira alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of Jira entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Jira alternative has the most features?",
+        "answer": "Linear carries the longest feature list (Fast performance, Keyboard shortcuts, Cycles and roadmaps). That makes it the closest replacement for Jira if you use several advanced features. If you only need the basics, a lighter option such as ClickUp is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Jira?",
+        "answer": "The recurring complaints about Jira are: Complex and overwhelming interface; Expensive for small teams ($7.75/user/month); Slow performance with large instances; Overkill for simple task tracking. Each of those is a reason the alternatives above exist — for example Linear removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Jira to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Use Jira's CSV export to export issues. Import CSV into Linear, Asana, or ClickUp. All three have Jira import tools. For attachments, download from Jira and re-upload. Budget an afternoon if you have a large Jira library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Jira?",
+        "answer": "Keep these in mind: Export your Jira projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Jira files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Jira alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Linear, Asana, ClickUp may limit commercial features on the free tier, so check the licence page before you replace Jira on paid client work."
+      },
+      {
+        "question": "Will my existing Jira files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Jira exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Jira alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Linear is the simplest to standardise on, and because Jira costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Jira alternative?",
+        "answer": "Start with Linear: install or open it, import one real Jira project, and finish the task you would normally do in Jira. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to Jira",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with Jira (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {
@@ -691,8 +907,16 @@
       }
     ],
     "migrationDifficulty": "Medium",
-    "migrationGuide": "Export Confluence pages as HTML or PDF. For Notion, manually copy-paste or use Confluence-to-Notion migration tools. For GitBook, convert to Markdown. For BookStack, use its HTML importer.",
-    "verdict": "Notion is best for all-in-one workspace. GitBook is best for technical docs. BookStack is best for self-hosted control.",
+    "migrationGuide": {
+      "steps": [
+        "Export Confluence pages as HTML or PDF. For Notion, manually copy-paste or use Confluence-to-Notion migration tools. For GitBook, convert to Markdown. For BookStack, use its HTML importer."
+      ],
+      "tips": [
+        "Export your Confluence projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "Notion is best for all-in-one workspace. GitBook is best for technical docs. BookStack is best for self-hosted control. Compared with Confluence (paid), the shortlist above covers 3 options: Notion, GitBook, BookStack. Start with Notion, and keep Confluence only if a feature you use daily has no equivalent. If none of these fit, revisit Confluence later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I migrate Confluence to Notion automatically?",
@@ -701,12 +925,58 @@
       {
         "question": "Is BookStack really free?",
         "answer": "Yes, BookStack is open-source and free. You just need to host it yourself (LAMP stack)."
+      },
+      {
+        "question": "How much does Confluence cost, and what do the free alternatives cost?",
+        "answer": "Confluence is priced at a paid subscription or licence. The alternatives compared on this page are different: Notion — Free for personal; Team $10/month; GitBook — Free for open source; paid from $6.90/user/month; BookStack — Free (open source). For most people the annual saving is the main reason to look at a Confluence alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Confluence?",
+        "answer": "Notion is the first pick because More flexible than Confluence, supports databases, better editor, generous free tier. If that does not fit, GitBook is the next option: Designed for technical documentation, Markdown-based, beautiful output. BookStack is worth a look when Free, open-source, self-hostable, simple and intuitive. All three are listed as alternatives to Confluence so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Confluence alternatives open source?",
+        "answer": "Yes — BookStack are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Confluence entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Confluence alternative has the most features?",
+        "answer": "Notion carries the longest feature list (Databases, AI assistant, Templates). That makes it the closest replacement for Confluence if you use several advanced features. If you only need the basics, a lighter option such as BookStack is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Confluence?",
+        "answer": "The recurring complaints about Confluence are: Expensive when combined with Jira ($6.05/user/month); Search functionality is limited; Can become disorganized without strict governance;  editor has a learning curve. Each of those is a reason the alternatives above exist — for example Notion removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Confluence to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Export Confluence pages as HTML or PDF. For Notion, manually copy-paste or use Confluence-to-Notion migration tools. For GitBook, convert to Markdown. For BookStack, use its HTML importer. Budget an afternoon if you have a large Confluence library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Confluence?",
+        "answer": "Keep these in mind: Export your Confluence projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Confluence files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Confluence alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (BookStack) are usable commercially under their licences. Freemium products such as Notion, GitBook may limit commercial features on the free tier, so check the licence page before you replace Confluence on paid client work."
+      },
+      {
+        "question": "Will my existing Confluence files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Confluence exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Confluence alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Notion is the simplest to standardise on, and because Confluence costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Confluence alternative?",
+        "answer": "Start with Notion: install or open it, import one real Confluence project, and finish the task you would normally do in Confluence. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to Confluence",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with Confluence (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {
@@ -762,8 +1032,16 @@
       }
     ],
     "migrationDifficulty": "Easy",
-    "migrationGuide": "Use git clone --mirror to clone all repos. Then push to the new remote. Update CI/CD pipelines. For issues and PRs, use migration tools like gitlab-migrate or GitHub Importer.",
-    "verdict": "GitHub is best for open-source and community. GitLab is best for all-in-one DevOps. Codeberg is best for free, open-source, non-profit hosting.",
+    "migrationGuide": {
+      "steps": [
+        "Use git clone --mirror to clone all repos. Then push to the new remote. Update CI/CD pipelines. For issues and PRs, use migration tools like gitlab-migrate or GitHub Importer."
+      ],
+      "tips": [
+        "Export your Bitbucket projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "GitHub is best for open-source and community. GitLab is best for all-in-one DevOps. Codeberg is best for free, open-source, non-profit hosting. Compared with Bitbucket (paid), the shortlist above covers 3 options: GitHub, GitLab, Codeberg. Start with GitHub, and keep Bitbucket only if a feature you use daily has no equivalent. If none of these fit, revisit Bitbucket later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I migrate Bitbucket issues to GitHub?",
@@ -772,12 +1050,58 @@
       {
         "question": "Does GitLab have built-in CI/CD like Bitbucket Pipelines?",
         "answer": "Yes, GitLab CI/CD is built-in and more powerful than Bitbucket Pipelines."
+      },
+      {
+        "question": "How much does Bitbucket cost, and what do the free alternatives cost?",
+        "answer": "Bitbucket is priced at a paid subscription or licence. The alternatives compared on this page are different: GitHub — Free; Team $4/user/month; GitLab — Free; Premium $19/user/month; Codeberg — Free (donation-based). For most people the annual saving is the main reason to look at a Bitbucket alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to Bitbucket?",
+        "answer": "GitHub is the first pick because Largest developer community, excellent integrations, free private repos. If that does not fit, GitLab is the next option: More complete DevOps platform, generous free tier, self-hostable. Codeberg is worth a look when Free, open-source, non-profit, community-driven Git hosting. All three are listed as alternatives to Bitbucket so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any Bitbucket alternatives open source?",
+        "answer": "Yes — GitLab, Codeberg are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of Bitbucket entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which Bitbucket alternative has the most features?",
+        "answer": "GitHub carries the longest feature list (Pull requests, Actions CI/CD, Packages). That makes it the closest replacement for Bitbucket if you use several advanced features. If you only need the basics, a lighter option such as Codeberg is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about Bitbucket?",
+        "answer": "The recurring complaints about Bitbucket are: Free tier limits to 5 users; UI is less polished than GitHub or GitLab; Limited integrations compared to GitHub; Tied to Atlassian ecosystem. Each of those is a reason the alternatives above exist — for example GitHub removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from Bitbucket to a free alternative?",
+        "answer": "Difficulty is rated Easy. A workable sequence is: Use git clone --mirror to clone all repos. Then push to the new remote. Update CI/CD pipelines. For issues and PRs, use migration tools like gitlab-migrate or GitHub Importer. Budget an afternoon if you have a large Bitbucket library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off Bitbucket?",
+        "answer": "Keep these in mind: Export your Bitbucket projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing Bitbucket files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free Bitbucket alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (GitLab, Codeberg) are usable commercially under their licences. Freemium products such as GitHub may limit commercial features on the free tier, so check the licence page before you replace Bitbucket on paid client work."
+      },
+      {
+        "question": "Will my existing Bitbucket files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format Bitbucket exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which Bitbucket alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. GitHub is the simplest to standardise on, and because Bitbucket costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a Bitbucket alternative?",
+        "answer": "Start with GitHub: install or open it, import one real Bitbucket project, and finish the task you would normally do in Bitbucket. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to Bitbucket",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with Bitbucket (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {
@@ -833,8 +1157,16 @@
       }
     ],
     "migrationDifficulty": "Medium",
-    "migrationGuide": "Export employee data from BambooHR as CSV. Import into Gusto, Rippling, or Zenefits. Work with the new provider's onboarding team for a smooth transition.",
-    "verdict": "Gusto is best for small businesses wanting simple payroll + HR. Rippling is best for companies wanting HR + IT automation. Zenefits is best for all-in-one HR.",
+    "migrationGuide": {
+      "steps": [
+        "Export employee data from BambooHR as CSV. Import into Gusto, Rippling, or Zenefits. Work with the new provider's onboarding team for a smooth transition."
+      ],
+      "tips": [
+        "Export your BambooHR projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "Gusto is best for small businesses wanting simple payroll + HR. Rippling is best for companies wanting HR + IT automation. Zenefits is best for all-in-one HR. Compared with BambooHR (paid), the shortlist above covers 3 options: Gusto, Rippling, Zenefits. Start with Gusto, and keep BambooHR only if a feature you use daily has no equivalent. If none of these fit, revisit BambooHR later — but check the pricing first.",
     "faqs": [
       {
         "question": "How much does Gusto cost vs BambooHR?",
@@ -843,12 +1175,58 @@
       {
         "question": "Can I migrate employee data from BambooHR to Gusto?",
         "answer": "Yes, export employee data as CSV from BambooHR, then import into Gusto during onboarding."
+      },
+      {
+        "question": "How much does BambooHR cost, and what do the free alternatives cost?",
+        "answer": "BambooHR is priced at a paid subscription or licence. The alternatives compared on this page are different: Gusto — From $40/month + $6/employee/month; Rippling — Contact for pricing; Zenefits — From $8/employee/month. For most people the annual saving is the main reason to look at a BambooHR alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to BambooHR?",
+        "answer": "Gusto is the first pick because More affordable, excellent payroll, great for small businesses. If that does not fit, Rippling is the next option: Modern HR + IT in one platform, automated onboarding, device management. Zenefits is worth a look when All-in-one HR platform, payroll, benefits, and compliance. All three are listed as alternatives to BambooHR so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any BambooHR alternatives open source?",
+        "answer": "None of the BambooHR alternatives listed here is open source; they are free or freemium products. Open-source options remove the licence cost of BambooHR entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which BambooHR alternative has the most features?",
+        "answer": "Gusto carries the longest feature list (Payroll, Benefits, HR tools). That makes it the closest replacement for BambooHR if you use several advanced features. If you only need the basics, a lighter option such as Zenefits is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about BambooHR?",
+        "answer": "The recurring complaints about BambooHR are: Expensive for small businesses; Limited customization options; Performance management module is basic; No free tier. Each of those is a reason the alternatives above exist — for example Gusto removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from BambooHR to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Export employee data from BambooHR as CSV. Import into Gusto, Rippling, or Zenefits. Work with the new provider's onboarding team for a smooth transition. Budget an afternoon if you have a large BambooHR library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off BambooHR?",
+        "answer": "Keep these in mind: Export your BambooHR projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing BambooHR files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free BambooHR alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (where available) are usable commercially under their licences. Freemium products such as Gusto, Rippling, Zenefits may limit commercial features on the free tier, so check the licence page before you replace BambooHR on paid client work."
+      },
+      {
+        "question": "Will my existing BambooHR files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format BambooHR exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which BambooHR alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Gusto is the simplest to standardise on, and because BambooHR costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a BambooHR alternative?",
+        "answer": "Start with Gusto: install or open it, import one real BambooHR project, and finish the task you would normally do in BambooHR. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to BambooHR",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with BambooHR (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {
@@ -975,8 +1353,16 @@
       }
     ],
     "migrationDifficulty": "Medium",
-    "migrationGuide": "Use the WordPress export tool to export content as XML. Import into Ghost (has WordPress importer). For Webflow or Squarespace, rebuild content or use migration plugins like CMS2CMS.",
-    "verdict": "Webflow is best for designers wanting visual control. Ghost is best for content creators and newsletters. Squarespace is best for simple, beautiful sites.",
+    "migrationGuide": {
+      "steps": [
+        "Use the WordPress export tool to export content as XML. Import into Ghost (has WordPress importer). For Webflow or Squarespace, rebuild content or use migration plugins like CMS2CMS."
+      ],
+      "tips": [
+        "Export your WordPress projects to an open format before cancelling",
+        "Run one real project end to end before switching your team"
+      ]
+    },
+    "verdict": "Webflow is best for designers wanting visual control. Ghost is best for content creators and newsletters. Squarespace is best for simple, beautiful sites. Compared with WordPress (paid), the shortlist above covers 3 options: Webflow, Ghost, Squarespace. Start with Webflow, and keep WordPress only if a feature you use daily has no equivalent. If none of these fit, revisit WordPress later — but check the pricing first.",
     "faqs": [
       {
         "question": "Can I migrate WordPress to Webflow automatically?",
@@ -985,12 +1371,58 @@
       {
         "question": "Is Ghost free like WordPress?",
         "answer": "Ghost is open-source and free if you self-host. The hosted version (ghost.org) starts at $9/month."
+      },
+      {
+        "question": "How much does WordPress cost, and what do the free alternatives cost?",
+        "answer": "WordPress is priced at a paid subscription or licence. The alternatives compared on this page are different: Webflow — Free; paid from $14/month; Ghost — Free (self-hosted); from $9/month (hosted); Squarespace — From $16/month. For most people the annual saving is the main reason to look at a WordPress alternative, and the trade-off is a short learning curve rather than a missing feature."
+      },
+      {
+        "question": "What is the best free alternative to WordPress?",
+        "answer": "Webflow is the first pick because Visual web design tool, no coding needed, built-in hosting, CMS functionality. If that does not fit, Ghost is the next option: Modern publishing platform, focused on content creators, fast and lightweight. Squarespace is worth a look when All-in-one website builder, beautiful templates, no coding required. All three are listed as alternatives to WordPress so you can compare features, pricing and migration effort side by side."
+      },
+      {
+        "question": "Are any WordPress alternatives open source?",
+        "answer": "Yes — Ghost are open source, so you can inspect the code, self-host them and use them without a per-seat fee. Open-source options remove the licence cost of WordPress entirely, while freemium alternatives may charge for extra seats or storage."
+      },
+      {
+        "question": "Which WordPress alternative has the most features?",
+        "answer": "Webflow carries the longest feature list (Visual designer, CMS, Hosting included). That makes it the closest replacement for WordPress if you use several advanced features. If you only need the basics, a lighter option such as Squarespace is quicker to learn."
+      },
+      {
+        "question": "What do users usually dislike about WordPress?",
+        "answer": "The recurring complaints about WordPress are: Security vulnerabilities if not maintained; Plugin conflicts can break sites; Performance issues with too many plugins; Requires regular updates and maintenance. Each of those is a reason the alternatives above exist — for example Webflow removes the licence cost, and most listed replacements run on Windows, macOS, Linux or in a browser."
+      },
+      {
+        "question": "Is it hard to switch from WordPress to a free alternative?",
+        "answer": "Difficulty is rated Medium. A workable sequence is: Use the WordPress export tool to export content as XML. Import into Ghost (has WordPress importer). For Webflow or Squarespace, rebuild content or use migration plugins like CMS2CMS. Budget an afternoon if you have a large WordPress library; a single project usually moves in under an hour."
+      },
+      {
+        "question": "What are the gotchas when moving off WordPress?",
+        "answer": "Keep these in mind: Export your WordPress projects to an open format before cancelling; Run one real project end to end before switching your team. Exporting your existing WordPress files before cancelling is the step people forget, so do that first."
+      },
+      {
+        "question": "Can I use a free WordPress alternative for commercial work?",
+        "answer": "In most cases yes. Open-source alternatives (Ghost) are usable commercially under their licences. Freemium products such as Webflow, Squarespace may limit commercial features on the free tier, so check the licence page before you replace WordPress on paid client work."
+      },
+      {
+        "question": "Will my existing WordPress files still open?",
+        "answer": "Not always directly. Check whether the alternative imports the format WordPress exports; the migration guide above lists the export-and-import route. When a native format cannot be opened, exporting to a common format first (PDF, SVG, PNG or CSV depending on the file type) avoids redoing the work by hand."
+      },
+      {
+        "question": "Which WordPress alternative is best for a small team?",
+        "answer": "For teams the deciding factors are shared access and per-seat cost. Webflow is the simplest to standardise on, and because WordPress costs a paid subscription or licence, moving a small team to a free or open-source option is the largest saving on this page. Pilot with one project before switching everyone."
+      },
+      {
+        "question": "What is the fastest way to try a WordPress alternative?",
+        "answer": "Start with Webflow: install or open it, import one real WordPress project, and finish the task you would normally do in WordPress. If the result matches what you expect, keep going; if not, try the second option on the list before changing your whole workflow."
       }
     ],
     "whySwitch": [
       "Save money by switching to a free alternative to WordPress",
       "Get more features with open-source alternatives",
-      "Avoid vendor lock-in and own your data"
+      "Avoid vendor lock-in and own your data",
+      "No licence fee compared with WordPress (paid)",
+      "Runs on Windows, macOS, Linux or in a browser"
     ]
   },
   {

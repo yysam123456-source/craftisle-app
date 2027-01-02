@@ -78,6 +78,29 @@ jobs:
               print('  recheck detail:', d)
           PY
 
+      - name: ①b 管道快照（B3 · 无 PII）
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -uo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          code=$(curl -sS -m 90 --retry 2 --retry-delay 5 -A "$UA" -X POST \
+            -H "Content-Type: application/json" -d '{"action":"snapshot"}' \
+            -o snapshot.json -w "%{http_code}" \
+            "https://${SITE_HOST}/api/directory/pipeline?secret=${CRON_SECRET}") || code=000
+          echo "snapshot http_status=${code}"
+          if [ "${code}" = "200" ]; then
+            python3 - <<'PY'
+          import json
+          d = json.load(open('snapshot.json'))
+          out = {k: d.get(k) for k in ('updatedAt', 'counts', 'outbox', 'recent')}
+          json.dump(out, open('data/directory-pipeline-status.json', 'w'), ensure_ascii=False, indent=1)
+          print('snapshot written:', out.get('counts'), out.get('outbox'))
+          PY
+          else
+            echo "::warning::快照接口未返回 200（不阻断主流程）"; head -c 300 snapshot.json || true
+          fi
+
       - name: ② 合并进 data/new-listings.json
         id: apply
         run: |
@@ -85,16 +108,16 @@ jobs:
           python3 .github/scripts/directory_publish.py run.json out
           echo "changed=$(cat out/changed)" >> "$GITHUB_OUTPUT"
 
-      - name: ③ 提交并推送到部署分支
+      - name: ③ 提交并推送到部署分支（发布队列 + 管道快照合并为一次提交）
         id: commit
-        if: steps.apply.outputs.changed == '1'
         run: |
           set -euo pipefail
           git config user.name "craftisle-pipeline-bot"
           git config user.email "craftisle-pipeline-bot@users.noreply.github.com"
           git add data/new-listings.json
+          [ -f data/directory-pipeline-status.json ] && git add data/directory-pipeline-status.json || true
           if git diff --cached --quiet; then echo "no diff"; exit 0; fi
-          git commit -m "chore(directory): auto-publish listings"
+          git commit -m "chore(directory): auto-publish listings + pipeline snapshot"
           git push origin "HEAD:${DATA_BRANCH}"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 

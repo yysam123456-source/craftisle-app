@@ -196,6 +196,16 @@ jobs:
           echo "── seo:indexnow --apply ──"
           npm run seo:indexnow -- --apply || echo "::warning::IndexNow 提交失败（辅助通道，不阻断）"
 
+      # B7（2027-01-03）：sitemap 差集自动提交 —— 每天对比线上 sitemap 与 data/indexnow_log.json，
+      # 只提交「在 sitemap 但从未成功提交过」的新 URL（单次上限 200，排除 noindex 的 G2 分类页）。
+      # 幂等：已提交过的 URL 不再重复提交。不阻断。
+      - name: IndexNow 新 URL 自动提交（sitemap 差集）
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          echo "── seo:indexnow --sitemap-diff --apply ──"
+          npm run seo:indexnow -- --sitemap-diff --apply || echo "::warning::IndexNow 差集提交失败（不阻断）"
+
       # 提交记录回写仓库，供监控侧读 data/indexnow_log.json 做收录延迟归因。
       # 仅在文件有变化时提交；与 daily sync 并发推送用 pull --rebase 兜底。
       - name: 回写 IndexNow 提交记录

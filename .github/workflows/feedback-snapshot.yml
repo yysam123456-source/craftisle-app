@@ -1,0 +1,72 @@
+name: Feedback Snapshot (反馈汇总 · 每日快照)
+
+# B3（2027-01-03）：把 /api/feedback/summary 的输出写进仓库，工作台 kernel/feedback_view.py
+# 直接读 raw 文件 —— 本地不需要持有 CRON_SECRET。
+# 输出不含邮箱 / UA / 路径；只有计数、tool_id、截断后的 message 与需求 query。
+# 只在内容真的变化时提交（updatedAt 单独变化不算），避免每天无意义触发 Pages 构建。
+
+on:
+  schedule:
+    - cron: '30 7 * * *' # 每天 07:30 UTC（北京 15:30）
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feedback-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出主分支
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 拉取反馈汇总并写入 data/feedback-summary.json
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET}" ]; then echo "::error::缺少仓库 secret CRON_SECRET"; exit 1; fi
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          code=$(curl -sS -m 90 --retry 2 --retry-delay 5 -A "$UA" -o feedback.json -w "%{http_code}" \
+            "https://craftisle.com/api/feedback/summary?secret=${CRON_SECRET}") || code=000
+          echo "summary http_status=${code}"
+          if [ "${code}" != "200" ]; then head -c 300 feedback.json || true; echo; echo "::error::feedback summary 拉取失败"; exit 1; fi
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open('feedback.json'))
+          out = {k: d.get(k) for k in ('updatedAt', 'counts', 'topErrorTools', 'recentErrors', 'recentRequests')}
+          path = 'data/feedback-summary.json'
+          old = None
+          if os.path.exists(path):
+              try: old = json.load(open(path))
+              except Exception: old = None
+          def core(x):
+              if not isinstance(x, dict): return None
+              return {k: x.get(k) for k in ('counts', 'topErrorTools', 'recentErrors', 'recentRequests')}
+          if core(old) == core(out):
+              print('feedback snapshot unchanged:', out.get('counts'))
+          else:
+              json.dump(out, open(path, 'w'), ensure_ascii=False, indent=1)
+              print('feedback summary written:', out.get('counts'))
+          PY
+
+      - name: 提交（仅内容变化时）
+        run: |
+          set -euo pipefail
+          [ -f data/feedback-summary.json ] || { echo "no snapshot file"; exit 0; }
+          git config user.name "craftisle-pipeline-bot"
+          git config user.email "craftisle-pipeline-bot@users.noreply.github.com"
+          git add data/feedback-summary.json
+          if git diff --cached --quiet; then echo "no diff"; exit 0; fi
+          git commit -m "chore(data): feedback summary snapshot"
+          for i in 1 2 3; do
+            git -c rebase.autoStash=true pull --rebase origin main && git push origin HEAD:main && break
+            echo "push 冲突，重试 $i"; sleep 5
+          done
