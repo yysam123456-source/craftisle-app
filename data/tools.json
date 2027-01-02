@@ -504,7 +504,7 @@
    "json diff",
    "json difference"
   ],
-  "description": "Compare two JSON objects and find differences between them.",
+  "description": "Compare two JSON objects and see where they differ. Paste both documents, run the comparison and review the differences as readable text or as structured JSON, with nested objects and arrays checked recursively. A quick way to confirm an API response still matches a fixture, or to see what changed between two versions of a config file — both inputs are parsed locally in your browser.",
   "howToUse": [
    {
     "heading": "Enter JSON",
@@ -531,6 +531,14 @@
    {
     "q": "Do the two JSON objects I compare get uploaded?",
     "a": "No. Both are parsed and diffed locally in your browser; nothing is sent to a server."
+   },
+   {
+    "q": "When should I use the JSON output instead of text?",
+    "a": "Text output is for reading: it highlights what differs in plain language. JSON output returns the differences in a structured form for pasting into a script, a test report or a bug ticket."
+   },
+   {
+    "q": "Can I check an API response against a saved fixture?",
+    "a": "Yes. Paste the saved fixture on one side and the new response on the other; any added, removed or changed fields show up in the result. Both are parsed in your browser, so nothing is uploaded."
    }
   ],
   "relatedTools": [
@@ -1185,7 +1193,7 @@
    "roman numeral calculator online free",
    "year to roman numeral online free"
   ],
-  "description": "Convert Arabic numbers (1-3999) to Roman numerals and Roman numerals back to numbers. Useful for clocks, book chapters, movie copyright years, and monuments.",
+  "description": "Convert numbers to Roman numerals and Roman numerals back to numbers. Arabic values from 1 to 3999 are turned into standard subtractive notation (IV, IX, XL, XC, CD, CM), and a numeral like MMXXVI is read back as 2026. Handy for book chapters, clock faces, film credits and monument dates.",
   "howToUse": [
    {
     "heading": "Enter a value",
@@ -1226,6 +1234,14 @@
    {
     "q": "Does it run locally?",
     "a": "Yes. All conversion happens in your browser."
+   },
+   {
+    "q": "Why is zero or a number above 3999 not supported?",
+    "a": "The Roman numeral system has no symbol for zero, and standard notation only runs from 1 (I) to 3999 (MMMCMXCIX). Larger values would need the overline notation that is rarely used today."
+   },
+   {
+    "q": "How are 4 and 9 written?",
+    "a": "With subtractive notation: 4 is IV rather than IIII, and 9 is IX rather than VIIII. The same rule gives XL for 40, XC for 90, CD for 400 and CM for 900, and the converter applies it automatically."
    }
   ],
   "relatedTools": [
@@ -3134,7 +3150,7 @@
    "string reverse tool free",
    "text reverser online"
   ],
-  "description": "Reverse text strings or process each line independently. Options to remove empty lines and trim whitespace. Useful for debugging encoded strings, creating mirrored text effects, and data transformation.",
+  "description": "Reverse text either as a whole block or one line at a time. Paste your input, choose whether to reverse each line independently, remove empty lines or trim whitespace, and the result appears separately so the original stays untouched. Useful for debugging encoded strings, checking for hidden trailing characters and creating mirrored text effects.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -3171,6 +3187,14 @@
    {
     "q": "Can I reverse only specific lines?",
     "a": "Use the multi-line mode to reverse each line independently, then manually edit the result."
+   },
+   {
+    "q": "What is the difference between reversing everything and reversing each line?",
+    "a": "Reversing the whole block also reverses the order of the lines themselves. Reversing each line keeps every line in its original position and only flips the characters inside it."
+   },
+   {
+    "q": "Why would I reverse a string?",
+    "a": "A common debugging trick: reversing a value can reveal a hidden character or a reversed encoding that is hard to spot left-to-right. It is also the quickest way to make mirrored text for a design."
    }
   ],
   "relatedTools": [
@@ -3572,7 +3596,7 @@
    "palindrome tool free",
    "word palindrome tester"
   ],
-  "description": "Check if words are palindromes — words that read the same forwards and backwards (e.g. 'aba', 'racecar'). Results are returned as 'true' or 'false' for each word, joined by the separator.",
+  "description": "Check whether each word in your text reads the same forwards and backwards. Paste a list, pick the separator (space, comma or a custom regex), and the tool returns true or false for every word in order — with case ignored, so 'Aba' and 'aba' both pass. Words like level, madam and racecar are the classic examples.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3609,6 +3633,14 @@
    {
     "q": "Does case matter?",
     "a": "No. The check is case-insensitive. 'Aba' and 'aba' are both palindromes."
+   },
+   {
+    "q": "Can I test a phrase like 'A man, a plan, a canal: Panama'?",
+    "a": "This checker tests individual words, not whole phrases. In that sentence no single word is a palindrome, so every word would come back false. To test a phrase, strip the spaces and punctuation first and run the joined string as one word."
+   },
+   {
+    "q": "How do I check a comma-separated list of words?",
+    "a": "Set the separator to comma, paste the list, and the output gives one true or false result per word in the same order — handy for quickly filtering a word list."
    }
   ],
   "relatedTools": [
@@ -30009,7 +30041,7 @@
    "repeat text lines",
    "line duplication"
   ],
-  "description": "Duplicate lines in text N times. Supports two modes: concatenate (Original + Copy + Copy) or interleave (Original, Copy, Original, Copy). Option to reverse copies. Useful for creating repeated content, test data, and text patterns.",
+  "description": "Repeat every line of your text a chosen number of times. In Concatenate mode the copies follow the original as a block; in Interleave mode each original line is followed immediately by its copies, alternating. You can also reverse the copies. Handy for building test data, repeated template blocks or mirrored patterns.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -30054,6 +30086,14 @@
    {
     "q": "Can I reverse the copies?",
     "a": "Yes. Enable 'Reverse copies' to reverse the order of duplicated lines."
+   },
+   {
+    "q": "What does setting the number of copies to 3 do?",
+    "a": "Each line ends up once as the original plus three copies. With a single line hello, Concatenate mode returns hello four times in total — one original and three duplicates."
+   },
+   {
+    "q": "When would I use Reverse copies?",
+    "a": "It appends the copies in reverse line order, which is useful for symmetric patterns such as a forward list followed by its backward copy. The original lines keep their order either way."
    }
   ],
   "relatedTools": [
@@ -30615,7 +30655,7 @@
    "line truncation",
    "text truncation"
   ],
-  "description": "Truncate lines in text. Keep first N lines or remove first N lines. Useful for extracting headers, removing introductions, and processing text in batches. Optionally preserve or remove empty lines.",
+  "description": "Cut a block of text down by line count: keep only the first N lines, or throw away the first N lines and keep the rest. You can choose whether blank lines are preserved or removed before counting, which makes it easy to strip a header, drop a pasted preamble or grab just the first lines of a log.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -30656,6 +30696,14 @@
    {
     "q": "What does 'Remove first N lines' mean?",
     "a": "The first N lines are removed. The rest are kept."
+   },
+   {
+    "q": "How do I remove a header row from copied data?",
+    "a": "Choose Remove first N lines and set N to 1 — the first line is dropped and everything below it is kept intact. For a multi-line header or preamble, set N to however many lines it spans."
+   },
+   {
+    "q": "How do empty lines affect the count?",
+    "a": "With blank lines preserved they count toward N as ordinary lines. With blank lines removed they are ignored, so Keep first 10 lines gives you ten lines that actually contain text."
    }
   ],
   "relatedTools": [
@@ -30875,7 +30923,7 @@
    "rotate csv",
    "csv transpose online"
   ],
-  "description": "Transpose CSV data (swap rows and columns). Useful for reformatting data, pivoting tables, and preparing data for different analysis tools. Supports custom delimiter.",
+  "description": "Flip a CSV table on its diagonal — rows become columns and columns become rows. Paste the data, choose the delimiter (comma, semicolon, tab or pipe) and the transposed table appears ready to copy or download. Useful for pivoting data, turning a long list of months or categories into column headings, or reshaping a spreadsheet export.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -30920,6 +30968,14 @@
    {
     "q": "Does transposing a CSV upload it?",
     "a": "No. The transpose happens client-side and the data is never transmitted."
+   },
+   {
+    "q": "How do I turn a long list of categories into column headings?",
+    "a": "Paste the single-column list with its header and transpose it. The original first column becomes the first row, so each value sits across the top as its own column heading."
+   },
+   {
+    "q": "Which delimiters are supported?",
+    "a": "Comma, semicolon, tab and pipe. Pick the one your file actually uses — semicolon is common in European spreadsheet exports and tab in clipboard copies from Excel."
    }
   ],
   "relatedTools": [
@@ -31274,7 +31330,7 @@
    "reorder csv columns",
    "csv swap columns online"
   ],
-  "description": "Swap two columns in CSV data by their 1-based indexes. Useful for reordering columns, data transformation, and preparing CSV for export.",
+  "description": "Swap any two columns of a CSV file by position. Paste the CSV, pick the delimiter, enter the two column numbers (counting from 1), and the tool exchanges them across every row — header included — then lets you copy the result or download it as a .csv file. Rows that do not have enough columns are left unchanged.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -31319,6 +31375,14 @@
    {
     "q": "Is my CSV sent anywhere when reordering columns?",
     "a": "No. The reordering happens client-side."
+   },
+   {
+    "q": "How do I swap the first and last column of a five-column file?",
+    "a": "Enter 1 as the first column index and 5 as the second. The first and fifth values are exchanged on every row, while columns 2, 3 and 4 stay where they are."
+   },
+   {
+    "q": "Does the header row get swapped too?",
+    "a": "Yes. The swap is applied to every row, so the header cells move with their columns and keep matching the data underneath them."
    }
   ],
   "relatedTools": [
@@ -31404,7 +31468,7 @@
    "group list items",
    "split list into chunks"
   ],
-  "description": "Group list items into chunks of specified size. Supports custom item separator, group separator, left/right wrapping, and padding for non-full groups. Useful for formatting data, creating batches, and restructuring lists.",
+  "description": "Split a list into fixed-size groups. Paste items separated by a character, set the group size, and the tool chunks them in order — with optional separators between items and between groups, left/right wrapping around each item, and padding for a final group that is not full. Good for batch lists, lottery tickets, seating rows and fixed-width layouts.",
   "howToUse": [
    {
     "heading": "Paste list",
@@ -31445,6 +31509,14 @@
    {
     "q": "What is 'Pad Non-Full Groups'?",
     "a": "If enabled, the last group is padded with a padding character to make it full size."
+   },
+   {
+    "q": "How do I split 100 items into groups of 10?",
+    "a": "Set the item separator to whatever separates the input items (comma, semicolon or space) and the group size to 10. The output contains ten groups of ten items each, in the original order."
+   },
+   {
+    "q": "What are left and right wrapping for?",
+    "a": "They add a fixed string before and after every item — for example a double quote on both sides, or an opening bracket on the left and a closing bracket on the right — so each item comes out wrapped in the same characters."
    }
   ],
   "relatedTools": [
@@ -31465,7 +31537,7 @@
    "text diff",
    "compare text online"
   ],
-  "description": "Compare two texts and show differences. Supports word-level and character-level comparison. Useful for tracking changes, reviewing edits, and identifying modifications.",
+  "description": "Compare two versions of a text and see exactly what changed. Paste the original and the modified copy, pick word-level comparison for prose or character-level for code and short strings, and the differences are listed with + for additions, − for removals and unchanged text left plain. The diff is computed locally, so neither text is uploaded.",
   "howToUse": [
    {
     "heading": "Paste original text",
@@ -31514,6 +31586,14 @@
    {
     "q": "Does comparing two texts upload them?",
     "a": "No. The diff is computed client-side and nothing is transmitted."
+   },
+   {
+    "q": "What do the + and − marks mean?",
+    "a": "+ marks text that appears in the modified version but not the original, and − marks text that was in the original but has been removed. Everything else is unchanged and shown without a mark."
+   },
+   {
+    "q": "Which comparison mode should I use for code?",
+    "a": "Character-level comparison, because a single changed bracket, quote or letter matters in code. Word-level is easier to read when you are reviewing edits to an article, email or document."
    }
   ],
   "relatedTools": [
@@ -31825,7 +31905,7 @@
    "replace text",
    "text replace online"
   ],
-  "description": "Find and replace text in a string. Supports case-sensitive and case-insensitive modes. Useful for text editing, data cleaning, and string manipulation.",
+  "description": "Find a literal string in your text and replace every occurrence with something else. Flip Case sensitive on or off depending on whether Cat and cat should count as the same match, then copy the updated text — for cleaning up a list, renaming a term throughout a draft or fixing a repeated typo in one pass.",
   "howToUse": [
    {
     "heading": "Paste text",
@@ -31870,6 +31950,14 @@
    {
     "q": "Is my text sent to a server for replacement?",
     "a": "No. Find-and-replace runs locally in your browser."
+   },
+   {
+    "q": "What happens if my search text appears inside a longer word?",
+    "a": "Literal replacement matches wherever the text appears, including inside words. Replacing cat with dog turns category into dogegory — add surrounding spaces or punctuation to the search text when you only want whole-word matches."
+   },
+   {
+    "q": "Can I delete text by replacing it with nothing?",
+    "a": "Yes. Leave the replacement field empty and every match of the search text is removed from the result. The original text stays in the input box, so you can adjust and run it again."
    }
   ],
   "relatedTools": [
@@ -33331,7 +33419,7 @@
    "one time password generator free",
    "free totp tool browser"
   ],
-  "description": "Compute TOTP (RFC 6238) and HOTP (RFC 4226) one-time passwords from a Base32 secret, with digits, period, and algorithm options.",
+  "description": "Compute a six-digit one-time password from a Base32 secret using TOTP (RFC 6238, time-based) or HOTP (RFC 4226, counter-based). Digits, time period and hash algorithm (SHA-1, SHA-256, SHA-512) can be adjusted to match your app's setup, and the TOTP code refreshes with each time step. Calculation runs locally with the Web Crypto API — the secret never leaves the tab.",
   "howToUse": [
    {
     "heading": "Enter the secret",
@@ -33372,6 +33460,14 @@
    {
     "q": "Why does my code differ from my app?",
     "a": "Check that the secret, digits, period, and algorithm match your app's setup."
+   },
+   {
+    "q": "Where do I find the Base32 secret?",
+    "a": "During two-factor setup the service shows a QR code plus a manual setup key — a string of letters and digits like JBSWY3DPEHPK3PXP. That key is the Base32 secret to paste here; it is different from a backup code or an API key."
+   },
+   {
+    "q": "Why does the code not match my authenticator app?",
+    "a": "Compare the four settings: the secret itself, the number of digits (usually 6), the time period (usually 30 seconds) and the algorithm (usually SHA-1). A mismatch in any one of them produces a different code, and TOTP codes also change every period."
    }
   ],
   "relatedTools": [
