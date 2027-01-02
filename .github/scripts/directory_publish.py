@@ -41,7 +41,7 @@ CATEGORY_MAP = {
     "Other": "Other",
 }
 
-# 每个提交分类对应的「站内最接近替代工具」（必须存在于 data/tools.json，否则回退 json-formatter）
+# 每个提交分类对应的「站内最接近替代工具」（必须在 data/tools.json 里；不在表里的类目 = 不挂替代工具，别硬塞）
 ALT_TOOL_BY_CATEGORY = {
     "AI Tools": "free-ai-api-finder",
     "Development Tools": "json-formatter",
@@ -53,9 +53,7 @@ ALT_TOOL_BY_CATEGORY = {
     "Communication": "text-translator",
     "File Storage": "ics-csv-converter",
     "Self-Hosted": "json-formatter",
-    "Other": "json-formatter",
 }
-FALLBACK_ALT = "json-formatter"
 
 
 def host_of(url: str) -> str:
@@ -140,22 +138,31 @@ def main():
         used_ids.add(lid)
 
         desc = re.sub(r"\s+", " ", (p.get("description") or "")).strip()
-        alt = ALT_TOOL_BY_CATEGORY.get(raw_cat) or FALLBACK_ALT
-        if alt not in tools:
-            alt = FALLBACK_ALT if FALLBACK_ALT in tools else sorted(tools.keys())[0]
-        alt_name = tools.get(alt, {}).get("title", alt)
+        # 替代工具：只给「类目有对应且真的存在」的站内工具；Other/未映射类目不硬塞不相关的
+        alt = ALT_TOOL_BY_CATEGORY.get(raw_cat) or ""
+        if alt and alt not in tools:
+            alt = ""
+        alt_name = tools.get(alt, {}).get("title", alt) if alt else ""
 
+        # tagline：优先用投稿人自己的描述（20-200 字原样）；太长取首句；空才退回模板
         if 20 <= len(desc) <= 200:
             tagline = desc
+        elif desc:
+            first = re.split(r"(?<=[.!?。！？])\s+", desc)[0].strip()
+            core = first if len(first) >= 24 else desc
+            tagline = core[:180].rstrip() + ("…" if len(core) > 180 else "")
         else:
-            tagline = f"Free web tool accepted into the Craftisle directory after passing the automated IndexGuard check ({score:.1f}/100)."
+            tagline = f"Free online tool added after automated IndexGuard checks ({score:.1f}/100)."
 
         editor_note = (
             f"{desc + ' ' if desc else ''}"
             f"Auto-checked on {today} with IndexGuard: readiness score {score:.1f}/100"
-            f"{f' (grade {grade})' if grade else ''} — {passed} checks passed, {failed} issues found. "
-            f"Free to try in the browser; no Craftisle account needed. "
-            f"Closest Craftisle alternative: {alt_name}."
+            f"{f' (grade {grade})' if grade else ''} — {passed} checks passed, {failed} issues found."
+            + (
+                f" Closest Craftisle alternative: {alt_name}."
+                if alt_name
+                else " No close Craftisle equivalent yet — browse the tool directory for similar utilities."
+            )
         )
 
         listing = {
@@ -165,9 +172,10 @@ def main():
             "category": category,
             "tagline": tagline[:220],
             "editorNote": editor_note[:900],
-            "altTool": alt,
             "addedAt": today,
         }
+        if alt:
+            listing["altTool"] = alt
         listings.append(listing)
         if host:
             used_hosts.add(host)

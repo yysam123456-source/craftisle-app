@@ -18,7 +18,7 @@ export interface NewListing {
   category: string;
   tagline: string;
   editorNote: string;
-  altTool: string;
+  altTool?: string;
   addedAt: string;
 }
 
@@ -56,7 +56,7 @@ export function NewListings({ limit = 5 }: { limit?: number }) {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((l) => {
-            const alt = getToolMeta(l.altTool);
+            const alt = l.altTool ? getToolMeta(l.altTool) : null;
             return (
               <article key={l.id} className="flex h-full flex-col rounded-xl border border-border/70 bg-card p-5">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -75,9 +75,11 @@ export function NewListings({ limit = 5 }: { limit?: number }) {
                 </h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">{l.tagline}</p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed">{l.editorNote}</p>
-                <Link href={`/tools/${l.altTool}`} className="mt-3 inline-flex text-xs font-medium text-sky-600 hover:underline">
-                  Closest Craftisle tool: {alt.title} →
-                </Link>
+                {l.altTool && alt ? (
+                  <Link href={`/tools/${l.altTool}`} className="mt-3 inline-flex text-xs font-medium text-sky-600 hover:underline">
+                    Closest Craftisle tool: {alt.title} →
+                  </Link>
+                ) : null}
               </article>
             );
           })}

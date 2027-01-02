@@ -22,7 +22,7 @@ interface Listing {
   category: string;
   tagline: string;
   editorNote: string;
-  altTool: string;
+  altTool?: string;
 }
 
 function allIssues(): Issue[] {
@@ -85,9 +85,11 @@ export default async function NewsletterIssuePage({ params }: { params: Promise<
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">{l.tagline}</p>
               <p className="mt-2 text-sm leading-relaxed">{l.editorNote}</p>
-              <Link href={`/tools/${l.altTool}`} className="mt-2 inline-block text-xs font-medium text-sky-600 hover:underline">
-                Closest Craftisle tool: {getToolMeta(l.altTool).title} →
-              </Link>
+              {l.altTool ? (
+                <Link href={`/tools/${l.altTool}`} className="mt-2 inline-block text-xs font-medium text-sky-600 hover:underline">
+                  Closest Craftisle tool: {getToolMeta(l.altTool).title} →
+                </Link>
+              ) : null}
             </li>
           ))}
         </ul>
