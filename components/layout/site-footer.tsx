@@ -5,7 +5,6 @@ import { footerLinks, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "@/components/layout/mode-toggle";
 
-import { NewsletterForm } from "../forms/newsletter-form";
 import { Icons } from "../shared/icons";
 
 export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
@@ -19,14 +18,14 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
         <div className="absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-violet-500/3 blur-[100px]" />
       </div>
 
-      <div className="container relative z-10 mx-auto grid max-w-6xl grid-cols-2 gap-10 px-4 py-16 sm:px-6 lg:px-8 md:grid-cols-6">
+      <div className="container relative z-10 mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-16 sm:px-6 lg:px-8 md:grid-cols-4 lg:grid-cols-5">
         {/* Brand 列 */}
-        <div className="col-span-2 md:col-span-2">
+        <div className="col-span-2">
           <Link href="/" className="mb-4 inline-flex items-center gap-2">
             <Icons.logo className="h-7 w-auto" />
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground/80 max-w-xs">
-            Discover 16,000+ curated free & open-source tools across 200+ categories. 100% free, no signup required.
+            600+ free browser tools and a hand-reviewed directory of free web tools. No sign-up, files stay on your device.
           </p>
           {/* Social Icons */}
           <div className="mt-5 flex items-center gap-2">
@@ -72,16 +71,6 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
           </div>
         ))}
 
-        {/* Newsletter */}
-        <div className="col-span-2 md:col-span-2">
-          <h4 className="mb-3 text-sm font-bold tracking-wide text-foreground">
-            Stay Updated
-          </h4>
-          <p className="mb-3 text-sm leading-relaxed text-muted-foreground/80">
-            Get weekly updates on new free tools & open-source projects.
-          </p>
-          <NewsletterForm />
-        </div>
       </div>
 
       {/* Bottom Bar */}

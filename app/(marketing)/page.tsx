@@ -25,11 +25,13 @@ import path from "path";
 import { RandomRecommendations } from "@/components/home/random-recommendations";
 import { FeaturedTools } from "@/components/home/featured-tools";
 import { FeaturedSites } from "@/components/home/featured-sites";
+import { NewListings } from "@/components/directory/new-listings";
 import { getResolvedMetaAsync } from "@/lib/seo/page-meta";
 import { UniversalDrop } from "@/components/tools/UniversalDrop";
 import { buildInputTypeIndex } from "@/lib/tool-input-index";
 import { buildToolTitles } from "@/lib/tool-slim";
 import { toolMeta } from "@/lib/tools";
+import { categoryHrefForName, categorySlugForName, hasContentPage } from "@/lib/fmhy-data";
 
 // ── 静态数据（build 时读取）────────────────────────────
 interface CategoryInfo {
@@ -240,78 +242,94 @@ export default function IndexPage() {
         />
 
       {/* ═══ Hero 区（浅色系） ═══════════════════════════════ */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/40 py-20 sm:py-28 lg:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/40 py-10 sm:py-12 lg:py-14">
         {/* 装饰性浮动圆点 */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute left-[10%] top-[15%] h-72 w-72 rounded-full bg-blue-200/20 blur-3xl animate-pulse" />
-          <div className="absolute right-[15%] top-[25%] h-96 w-96 rounded-full bg-violet-200/20 blur-3xl animate-pulse [animation-delay:2s]" />
-          <div className="absolute bottom-[10%] left-[20%] h-64 w-64 rounded-full bg-cyan-200/20 blur-3xl animate-pulse [animation-delay:4s]" />
-          <div className="absolute right-[30%] bottom-[20%] h-48 w-48 rounded-full bg-pink-200/15 blur-3xl animate-pulse [animation-delay:3s]" />
-          {/* 散落小点 */}
-          {[...Array(12)].map((_, i) => (
+          <div className="absolute left-[10%] top-[15%] h-72 w-72 rounded-full bg-blue-200/20 blur-3xl" />
+          <div className="absolute right-[15%] top-[25%] h-96 w-96 rounded-full bg-violet-200/20 blur-3xl" />
+          <div className="absolute bottom-[10%] left-[20%] h-64 w-64 rounded-full bg-cyan-200/20 blur-3xl" />
+          <div className="absolute right-[30%] bottom-[20%] h-48 w-48 rounded-full bg-pink-200/15 blur-3xl" />
+          {/* 散落小点 —— 2026-12-28：改用固定序列。
+              原来在这里直接调 Math.random()，服务端与客户端各算一次，
+              hydration 时 DOM 属性不一致，React 会重渲染这块子树，
+              白白推迟首屏最大元素的 LCP 记录。 */}
+          {[
+            { x: 12, y: 18, s: 5, d: 4.2, delay: 0.4 },
+            { x: 28, y: 64, s: 4, d: 5.1, delay: 1.2 },
+            { x: 41, y: 32, s: 6, d: 3.6, delay: 2.4 },
+            { x: 55, y: 78, s: 3, d: 5.8, delay: 0.9 },
+            { x: 63, y: 21, s: 5, d: 4.6, delay: 3.1 },
+            { x: 71, y: 55, s: 4, d: 6.3, delay: 1.7 },
+            { x: 82, y: 33, s: 6, d: 3.9, delay: 2.8 },
+            { x: 88, y: 71, s: 3, d: 5.4, delay: 0.2 },
+            { x: 19, y: 82, s: 4, d: 4.9, delay: 3.6 },
+            { x: 47, y: 12, s: 3, d: 6.1, delay: 1.4 },
+            { x: 34, y: 91, s: 5, d: 3.4, delay: 2.1 },
+            { x: 76, y: 88, s: 4, d: 5.7, delay: 4.3 },
+          ].map((dot, i) => (
             <div
               key={i}
               className="absolute rounded-full opacity-40"
               style={{
-                width: `${Math.random() * 6 + 3}px`,
-                height: `${Math.random() * 6 + 3}px`,
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                width: `${dot.s}px`,
+                height: `${dot.s}px`,
+                left: `${dot.x}%`,
+                top: `${dot.y}%`,
                 background: ["#93c5fd", "#c4b5fd", "#67e8f9", "#f9a8d4", "#a78bfa"][i % 5],
-                animation: `float ${3 + Math.random() * 4}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 5}s`,
+                animation: `float ${dot.d}s ease-in-out infinite`,
+                animationDelay: `${dot.delay}s`,
               }}
             />
           ))}
         </div>
 
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl text-center animate-fade-in-up">
+          <div className="mx-auto max-w-4xl text-center animate-rise">
             {/* 标签 */}
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2 text-sm font-medium text-emerald-700">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2 text-sm font-medium text-emerald-700">
               <Sparkles className="h-4 w-4" />
               100% Free &amp; Open-Source
               <Zap className="h-3.5 w-3.5" />
             </div>
 
             {/* 主标题 */}
-            <h1 className="text-4xl font-extrabold tracking-tight text-slate-800 sm:text-5xl lg:text-7xl">
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-800 sm:text-4xl lg:text-5xl">
               Find the best{" "}
-              <AnimatedGradientText className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-7xl">
+              <AnimatedGradientText className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
                 free tools
               </AnimatedGradientText>{" "}
               for any task
             </h1>
 
             {/* 副标题 */}
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-500 sm:text-xl">
-              Search 16,000+ curated tools across 200+ categories.
-              Always free, no signup required.
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
+              600+ free online tools that run right in your browser — plus a hand-picked directory of
+              16,000+ open-source and free resources. No signup, no install.
             </p>
 
             {/* 统计数字 */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-sm text-slate-500">
               <span className="inline-flex items-center gap-1.5">
-                <Package className="h-4 w-4 text-amber-500" /> 16,000+ tools
+                <Package className="h-4 w-4 text-amber-500" /> 600+ browser tools
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <FolderOpen className="h-4 w-4 text-blue-500" /> 200+ categories
+                <FolderOpen className="h-4 w-4 text-blue-500" /> 16,000+ directory resources
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <RefreshCw className="h-4 w-4 text-green-500" /> Updated weekly
+                <RefreshCw className="h-4 w-4 text-green-500" /> No signup required
               </span>
             </div>
 
             {/* 搜索框 */}
-            <div className="mx-auto mt-10 max-w-2xl">
-              <form action="/directory/search" method="GET" className="group relative">
+            <div className="mx-auto mt-6 max-w-2xl">
+              <form action="/tools" method="GET" className="group relative">
                 <div className="relative flex gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm shadow-slate-200/50 transition-shadow group-focus-within:ring-2 group-focus-within:ring-blue-400/20 group-focus-within:border-blue-300 group-focus-within:shadow-md">
                   <div className="relative flex-1">
                     <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-blue-500" />
                     <input
                       type="text"
                       name="q"
-                      placeholder='Search resources by name, description, or URL...'
+                      placeholder="Search tools — e.g. compress image to 100kb, json format…"
                       className="w-full rounded-xl bg-transparent py-3.5 pl-11 pr-4 text-sm text-slate-800 outline-none placeholder:text-slate-400"
                     />
                   </div>
@@ -325,29 +343,35 @@ export default function IndexPage() {
                 </div>
               </form>
 
-              {/* Hot searches — 浅色可见 */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+              {/* Hot searches — 按「任务」给词，点了直接落到 /tools?q= 的检索结果 */}
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
                 <TrendingUp className="h-3.5 w-3.5" />
                 <span>Popular:</span>
-                {["AI Tools", "Development", "Design", "Privacy", "Learning", "DevOps"].map((term) => (
+                {["Compress image", "Convert image", "JSON formatter", "Base64", "QR code", "Regex"].map((term) => (
                   <Link
                     key={term}
-                    href={`/directory/search?q=${encodeURIComponent(term.toLowerCase())}`}
+                    href={`/tools?q=${encodeURIComponent(term.toLowerCase())}`}
                     className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-600 shadow-xs transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
                   >
                     {term}
                   </Link>
                 ))}
               </div>
+              <p className="mt-2 text-xs text-slate-500">
+                Looking for software &amp; open-source projects?{" "}
+                <Link href="/directory/search" className="font-medium text-blue-600 hover:underline">
+                  Search the 16,000+ directory →
+                </Link>
+              </p>
             </div>
 
             {/* Universal Drop — 拖文件直接找工具（JellyKit 核心交互对齐） */}
-            <div className="mx-auto mt-10 max-w-2xl">
+            <div className="mx-auto mt-6 max-w-2xl">
               <UniversalDrop toolTitles={buildToolTitles(Object.keys(toolMeta))} inputTypeIndex={buildInputTypeIndex()} />
             </div>
 
             {/* 快速入口标签 */}
-            <div className="mx-auto mt-10 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-2.5">
               {[
                 { label: "AI Tools", href: "/directory/best/artificial-intelligence", icon: Bot, color: "bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100" },
                 { label: "Adblock", href: "/directory/best/adblock", icon: Shield, color: "bg-red-50 text-red-600 border-red-200 hover:bg-red-100" },
@@ -382,15 +406,18 @@ export default function IndexPage() {
       </section>
       )}
 
-      {/* ── 板块 1：子站入口（最上方，紧跟 Hero）──────── */}
+      {/* ── 板块 1：站内工具（紧跟 Hero —— 用户来这里是先干活，先给能直接用的工具）── */}
+      <div>
+        <FeaturedTools />
+      </div>
+
+      {/* ── 板块 2：子站入口（工具箱之后，给需要更完整套件的用户）── */}
       <div>
         <FeaturedSites />
       </div>
 
-      {/* ── 板块 2：站内工具（子站下方）────────────────── */}
-      <div>
-        <FeaturedTools />
-      </div>
+      {/* ── 板块 3：新收录（人工过审的第三方工具，带编辑点评）── */}
+      <NewListings limit={5} />
 
       {/* ── 广告：站内工具与分类之间（仅生产环境）────────── */}
       {process.env.NODE_ENV === "production" && (
@@ -404,21 +431,21 @@ export default function IndexPage() {
       )}
 
       {/* ═══ 板块：Browse by Category ══════════════════════ */}
-      <section className="relative border-t border-border/40 py-16 bg-slate-50/50">
+      <section className="relative border-t border-border/40 py-10 bg-slate-50/50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* 标题区 */}
-          <div className="mb-14 flex items-end justify-between">
+          <div className="mb-7 flex items-end justify-between">
             <div>
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/15 bg-emerald-500/5 px-4 py-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
                 Browse &amp; Discover
               </div>
-              <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
                 Browse by{" "}
                 <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
                   Category
                 </span>
               </h2>
-              <p className="mt-3 text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Top categories by resource count
               </p>
             </div>
@@ -437,7 +464,7 @@ export default function IndexPage() {
               return (
                 <Link
                   key={cat.name}
-                  href={`/directory/${encodeURIComponent(cat.name)}`}
+                  href={`/directory/${categorySlugForName(cat.name) ?? encodeURIComponent(cat.name)}`}
                   className="group"
                 >
                   <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/70 shadow-lg shadow-black/5 backdrop-blur-xl transition-all duration-500 ease-out dark:border-white/10 dark:bg-white/[0.04] dark:shadow-black/20 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-black/10 dark:group-hover:shadow-black/30 group-hover:border-white/30">
@@ -497,28 +524,28 @@ export default function IndexPage() {
 
       {/* ═══ 板块：Trending This Week ═════════════════════ */}
       {trendingResources.length > 0 && (
-        <section className="relative border-t border-border/40 py-16 bg-slate-50/50">
+        <section className="relative border-t border-border/40 py-10 bg-slate-50/50">
           <div className="pointer-events-none absolute inset-0 -z-10">
             <div className="absolute left-1/2 top-0 h-[350px] w-[350px] -translate-x-1/2 rounded-full bg-orange-200/20 blur-[100px]" />
           </div>
           <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-14 flex items-end justify-between">
+            <div className="mb-7 flex items-end justify-between">
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-500/15 bg-orange-500/5 px-4 py-1.5 text-sm font-medium text-orange-600 dark:text-orange-400">
                   <TrendingUp className="h-4 w-4" />
                   Hot Right Now
                 </div>
-                <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
                   Trending This{" "}
                   <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
                     Week
                   </span>
                 </h2>
-                <p className="mt-3 text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground">
                   Most popular resources this week
                 </p>
               </div>
-              <Link href="/directory/trending">
+              <Link href="/directory">
                 <Button variant="ghost" className="hidden sm:inline-flex group">
                   View All{" "}
                   <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -530,7 +557,8 @@ export default function IndexPage() {
               {trendingResources.map((res) => (
                 <a
                   key={res.id}
-                  href={`/directory/resource/${encodeURIComponent(res.id)}`}
+                  href={hasContentPage(res.id) ? `/directory/resource/${encodeURIComponent(res.id)}` : (res.url || "/directory")}
+                  {...(hasContentPage(res.id) ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })}
                   className="group block"
                 >
                   <GlassCard className="h-full overflow-hidden border-2 border-transparent bg-card/80 backdrop-blur-sm transition-all duration-300 hover:border-orange-500/20 hover:shadow-xl hover:shadow-orange-500/5 hover:-translate-y-0.5">
@@ -559,7 +587,7 @@ export default function IndexPage() {
 
             {/* 移动端 View All */}
             <div className="mt-8 text-center sm:hidden">
-              <Link href="/directory/trending">
+              <Link href="/directory">
                 <Button variant="outline" size="sm">
                   View All Trending <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Button>
@@ -574,20 +602,20 @@ export default function IndexPage() {
       </div>
 
       {/* ═══ SEO 内容块 ══════════════════════════════════ */}
-      <section className="border-t border-border/40 py-16 bg-slate-50/50">
+      <section className="border-t border-border/40 py-10 bg-slate-50/50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/15 bg-indigo-500/5 px-4 py-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400">
               About Us
             </div>
-            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               What is{" "}
               <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
                 Craftisle
               </span>
               ?
             </h2>
-            <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground">
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
                 Craftisle is a free software directory with{" "}
                 <strong className="text-foreground">16,000+ open-source and free tools</strong>.
@@ -613,7 +641,7 @@ export default function IndexPage() {
                 {topCategories.slice(0, 10).map((cat) => (
                   <Link
                     key={cat.name}
-                    href={`/directory/${encodeURIComponent(cat.name)}`}
+                    href={categoryHrefForName(cat.name)}
                   >
                     <Badge
                       variant="secondary"

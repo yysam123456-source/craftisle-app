@@ -1,9 +1,8 @@
-import { headers } from "next/headers";
 import Stripe from "stripe";
 
-import { env } from "@/env.mjs";
-import { prisma } from "@/lib/db";
-import { stripe } from "@/lib/stripe";
+import { env } from "../../../../env.mjs";
+import { prisma } from "../../../../lib/db";
+import { stripe } from "../../../../lib/stripe";
 
 export async function POST(req: Request) {
   if (!env.STRIPE_WEBHOOK_SECRET) {
@@ -11,7 +10,9 @@ export async function POST(req: Request) {
   }
 
   const body = await req.text();
-  const signature = (await headers()).get("Stripe-Signature") as string;
+  // 原来用 next/headers 的 headers() 隐式拿请求头，Workers 里没有这个隐式上下文，
+  // 而且 route handler 本来就持有 req，直接读即可。
+  const signature = req.headers.get("Stripe-Signature") as string;
 
   let event: Stripe.Event;
 

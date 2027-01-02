@@ -1,0 +1,133 @@
+{
+  "updatedAt": "2027-01-02",
+  "listings": [
+    {
+      "id": "drawmini",
+      "name": "DrawMini",
+      "url": "https://drawmini.com/",
+      "category": "Design",
+      "tagline": "A free MS Paint-style editor in the browser, with drawing lessons and printable worksheets.",
+      "editorNote": "Made for pupils who learned Paint at school on Windows and now sit at a Mac, Chromebook or Linux laptop. No account, no install, no ads. It is a teaching tool rather than an image editor — if you need layers or filters, use our AI Image Editor instead.",
+      "altTool": "ai-image-editor",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "winharbor",
+      "name": "WinHarbor",
+      "url": "https://winharbor.hikariserver.com/en",
+      "category": "Linux",
+      "tagline": "Open Windows-only files on Linux with a sensible default app, instead of hunting through menus.",
+      "editorNote": "For Linux users who keep bumping into .docx, .psd or other Windows-first formats and want one place to pick the right opening app. MIT-licensed, free, actively developed. Not for you if you already configured file associations by hand — File Viewer covers the quick one-off look instead.",
+      "altTool": "file-viewer",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "text-match-cut",
+      "name": "Text Match Cut",
+      "url": "https://text-match-cut.org/",
+      "category": "Video",
+      "tagline": "Make newspaper- and magazine-style text match cut videos in the browser.",
+      "editorNote": "A one-trick tool for the text match cut trend: type two lines, get a clip where the words land on the beat. Runs in the browser with no sign-up. It will not replace a real editor — for subtitles on existing footage, use Burn Subtitles Into Video.",
+      "altTool": "burn-subtitles-into-video",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "makeanimage-comparison",
+      "name": "MakeAnImage — AI model comparison",
+      "url": "https://makeanimage.com/ai-model-comparison",
+      "category": "Design",
+      "tagline": "28 visual tests across 11 AI image model versions, side by side, without an account.",
+      "editorNote": "Useful when you are choosing an image model and want to see how they actually differ on text rendering, hands and lighting rather than reading benchmark tables. No payment or login to view. It is a reference, not a generator — Craftisle does not run a model comparison of its own; Free AI API Finder is the closest thing we have.",
+      "altTool": "free-ai-api-finder",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "excel-to-ics",
+      "name": "Excel to ICS (AZQUANAX)",
+      "url": "https://azquanax.com/lab/excel-to-ics/",
+      "category": "Productivity",
+      "tagline": "Turn a spreadsheet roster or timetable into calendar (.ics) events.",
+      "editorNote": "Built for shift rosters and class timetables: copy the date and title columns and get an .ics file your calendar can import. Handles overnight shifts. Free. If your calendar data is already in CSV, our own ICS CSV Converter does the same job without leaving the site.",
+      "altTool": "ics-csv-converter",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "bulk-slug-generator",
+      "name": "Bulk Slug Generator (BL Marketing)",
+      "url": "https://blmarketing.com.ar/en/tools/bulk-slug-generator/",
+      "category": "Developer Tools",
+      "tagline": "Paste many titles at once and get clean URL slugs back.",
+      "editorNote": "For people migrating a blog or a product list who need slugs for dozens of titles in one pass. Free and browser-based. For a single slug with custom options, our own Slug Generator is faster to reach.",
+      "altTool": "slug-generator",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "neomundi-evidence-verify",
+      "name": "NeoMundi Evidence Verify",
+      "url": "https://pypi.org/project/neomundi-evidence-verify/",
+      "category": "Developer Tools",
+      "tagline": "An Apache-2.0 command-line tool that checks NeoMundi AI evidence archives locally.",
+      "editorNote": "Only relevant if you handle NeoMundi AI evidence archives and need to confirm integrity and signatures offline. Installs from PyPI, needs no account. It is a narrow developer utility — for checking detached signatures on ordinary files, OpenPGP Signature Verifier is the closer fit.",
+      "altTool": "openpgp-signature-verifier",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "orkas",
+      "name": "Orkas",
+      "url": "https://orkas.ai/?source=dir_craftisle",
+      "category": "AI Tools",
+      "tagline": "Orkas is an open-source desktop workspace for macOS and Windows.",
+      "editorNote": "Orkas is an open-source desktop workspace for macOS and Windows. Give Commander a project brief and source files, then coordinate specialist agents to turn them into an editable report or presentation. Project files stay local by default, and you can configure a supported model provider or use Orkas-managed models. Auto-checked on 2027-01-02 with IndexGuard: readiness score 83.3/100 (grade A) — 22 checks passed, 7 issues found. Closest Craftisle alternative: Free AI API Finder.",
+      "altTool": "free-ai-api-finder",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "blipshot",
+      "name": "Blipshot",
+      "url": "https://blipshot.com/",
+      "category": "Design",
+      "tagline": "Free, browser-based image tools for preparing screenshots and photos before sharing.",
+      "editorNote": "Free, browser-based image tools for preparing screenshots and photos before sharing. Redact sensitive text, build 3D device mockups, stitch long screenshots, compress images or remove location metadata. Files stay on the device and no sign-up is required. Auto-checked on 2027-01-02 with IndexGuard: readiness score 93.6/100 (grade A) — 27 checks passed, 2 issues found. Closest Craftisle alternative: AI Image Editor.",
+      "altTool": "ai-image-editor",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "caffeine-half-life-calculator-intake",
+      "name": "Caffeine Half-Life Calculator & Intake Tracker",
+      "url": "https://caffeinecalculator.top/",
+      "category": "Other",
+      "tagline": "Free browser tool to log coffee, tea, or energy drinks and visualize estimated caffeine remaining over time.",
+      "editorNote": "Free browser tool to log coffee, tea, or energy drinks and visualize estimated caffeine remaining over time. Users can compare adjustable half-life scenarios; guest entries stay in the browser. Results are estimates, not medical advice. Auto-checked on 2027-01-02 with IndexGuard: readiness score 83.8/100 (grade A) — 24 checks passed, 5 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "roastrecount-eight-bag-packing-chall",
+      "name": "RoastRecount – Eight-Bag Packing Challenge",
+      "url": "https://roastrecount.swiss-craft.ch/",
+      "category": "Productivity",
+      "tagline": "Eight coffee bags. Two wrong labels. The totals still match. Compare two sample orders, pick the labels to pull and reveal the answer. This training exercise is free, with no signu…",
+      "editorNote": "Eight coffee bags. Two wrong labels. The totals still match. Compare two sample orders, pick the labels to pull and reveal the answer. This training exercise is free, with no signup or uploads. Using RoastRecount for live orders requires a subscription or a beta invitation. Auto-checked on 2027-01-02 with IndexGuard: readiness score 91.6/100 (grade A) — 26 checks passed, 3 issues found. Closest Craftisle alternative: Weekly Schedule.",
+      "addedAt": "2027-01-02",
+      "altTool": "printable-weekly-schedule"
+    },
+    {
+      "id": "listing",
+      "name": "安捷代儲｜原神與手遊儲值試算",
+      "url": "https://anjiego.tw/top-up",
+      "category": "Other",
+      "tagline": "Need 1,280 Genesis Crystals in Genshin Impact and already have 300?",
+      "editorNote": "Need 1,280 Genesis Crystals in Genshin Impact and already have 300? Our free Traditional Chinese calculator at 安捷代儲 shows a gap of 980 and compares packs in TWD. Prices fluctuate. Bonuses are excluded. No login required. Auto-checked on 2027-01-02 with IndexGuard: readiness score 93.6/100 (grade A) — 27 checks passed, 2 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "weyoung-maker-tools",
+      "name": "WEYOUNG Maker Tools",
+      "url": "https://tools.weyoungmedia.com/",
+      "category": "Productivity",
+      "tagline": "Free browser tools for small shops and market sellers.",
+      "editorNote": "Free browser tools for small shops and market sellers. Make printable labels, check how a discount changes profit, or work out how many items will cover a market stall. These tools need no sign-up. An optional AI photo feature has a separate allowance of five free generations per verified account. Auto-checked on 2027-01-02 with IndexGuard: readiness score 85.8/100 (grade A) — 25 checks passed, 4 issues found. Closest Craftisle alternative: Weekly Schedule.",
+      "addedAt": "2027-01-02",
+      "altTool": "printable-weekly-schedule"
+    }
+  ]
+}

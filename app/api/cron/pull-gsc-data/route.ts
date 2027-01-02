@@ -11,21 +11,25 @@
  *  - 运行前自愈合重复告警，避免历史重复累积
  */
 
-import { NextResponse } from "next/server";
+import { NextResponse } from "../../../../lib/api-compat";
 import { PrismaClient, Prisma } from "@prisma/client";
-import { fetchGscData, fetchGscPerformance, classifyQueryType } from "@/lib/seo/gsc-client";
-import { computeCompetitorCoverage, CompetitorCoverageRow } from "@/lib/seo/competitors";
-import { SITES, resolveSiteSlug } from "@/lib/seo/sites";
-import { bulkUpsert } from "@/lib/seo/bulk-write";
+import { fetchGscData, fetchGscPerformance, classifyQueryType } from "../../../../lib/seo/gsc-client";
+import { computeCompetitorCoverage, CompetitorCoverageRow } from "../../../../lib/seo/competitors";
+import { SITES, resolveSiteSlug } from "../../../../lib/seo/sites";
+import { bulkUpsert } from "../../../../lib/seo/bulk-write";
+import { prisma } from "../../../../lib/db";
+import { readEnv } from "../../../../lib/runtime-env";
 
-const prisma = new PrismaClient();
-const CRON_SECRET = process.env.CRON_SECRET || "";
+function cronSecret(): string {
+  // Workers 运行时机密挂在 env 绑定上，不在 process.env 里，必须走 readEnv
+  return readEnv("CRON_SECRET") || "";
+}
 const PIPELINE_KEY = "gsc_pull";
 
 function isAuthorized(request: Request): boolean {
   const { searchParams } = new URL(request.url);
   const secret = searchParams.get("secret");
-  if (CRON_SECRET && secret === CRON_SECRET) return true;
+  if (cronSecret() && secret === cronSecret()) return true;
   return false;
 }
 

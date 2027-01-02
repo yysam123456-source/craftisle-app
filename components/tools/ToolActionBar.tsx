@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { Heart, Share2, Maximize2, Minimize2 } from "lucide-react";
+import { Star, Share2, Maximize2, Minimize2, Check } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
+import { trackEvent } from "@/lib/ga-events";
+import { trackClientEvent } from "@/lib/client-track";
 
 interface ToolActionBarProps {
   toolId: string;
@@ -35,8 +36,10 @@ export function ToolActionBar({ toolId }: ToolActionBarProps) {
   }, []);
 
   const toggleFav = useCallback(() => {
+    trackEvent(isFav ? "save_remove" : "save_collect", { tool_id: toolId });
+    trackClientEvent(isFav ? "save_remove" : "save_collect", { toolId });
     toggle(toolId);
-  }, [toggle, toolId]);
+  }, [toggle, toolId, isFav]);
 
   const handleShare = useCallback(async () => {
     const url = window.location.href;
@@ -62,42 +65,43 @@ export function ToolActionBar({ toolId }: ToolActionBarProps) {
   }, []);
 
   return (
-    <div className="flex items-center justify-center gap-3 py-4">
-      <Button
-        variant="outline"
-        size="icon"
-        className="rounded-full h-10 w-10"
+    <div
+      className="flex items-center gap-1 rounded-full border bg-background/95 px-2 py-1.5 shadow-lg shadow-black/5 backdrop-blur"
+      role="toolbar"
+      aria-label="Tool actions"
+    >
+      <button
+        type="button"
         onClick={toggleFav}
-        title={isFav ? "Remove from favorites" : "Add to favorites"}
+        aria-pressed={isFav}
+        aria-label={isFav ? "Remove from favorites" : "Save to favorites"}
+        className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors ${
+          isFav
+            ? "bg-amber-50 text-amber-700 hover:bg-amber-100"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+        }`}
       >
-        <Heart
-          className={`h-4 w-4 transition-colors ${
-            isFav ? "fill-red-500 text-red-500" : "text-muted-foreground"
-          }`}
-        />
-      </Button>
-      <Button
-        variant="outline"
-        size="icon"
-        className="rounded-full h-10 w-10"
+        <Star className={`h-4 w-4 ${isFav ? "fill-amber-400 text-amber-400" : ""}`} />
+        {isFav ? "Saved" : "Save"}
+      </button>
+      <button
+        type="button"
         onClick={handleShare}
-        title="Share this tool"
+        className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        aria-label="Share this tool"
       >
-        <Share2 className="h-4 w-4 text-muted-foreground" />
-      </Button>
-      <Button
-        variant="outline"
-        size="icon"
-        className="rounded-full h-10 w-10"
+        <Share2 className="h-4 w-4" />
+        Share
+      </button>
+      <button
+        type="button"
         onClick={toggleFullscreen}
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
         title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
       >
-        {isFullscreen ? (
-          <Minimize2 className="h-4 w-4 text-muted-foreground" />
-        ) : (
-          <Maximize2 className="h-4 w-4 text-muted-foreground" />
-        )}
-      </Button>
+        {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+      </button>
     </div>
   );
 }

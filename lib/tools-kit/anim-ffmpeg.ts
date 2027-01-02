@@ -141,7 +141,7 @@ export async function convertAnimated(input: ConvertAnimatedInput): Promise<Tool
   });
 
   try {
-    const { ffmpegRun } = await import("@/lib/engines/ffmpeg");
+    const { ffmpegRun } = await import("../engines/ffmpeg");
 
     if (from === "frames") {
       // The frame sequence is written as fr0000.png … so the image2 demuxer can

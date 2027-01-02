@@ -117,7 +117,14 @@ export function NavBar({ scroll = false }: NavBarProps) {
 
           {session ? (
             <Link
-              href={session.user.role === "ADMIN" ? "/admin" : "/dashboard"}
+              // 2027-01-02：静态站没有 /dashboard（被 build-static 排除），登录后落到 /my（我的 Craftisle）。
+              href={
+                process.env.NEXT_PUBLIC_STATIC_EXPORT === "1"
+                  ? "/my"
+                  : session.user.role === "ADMIN"
+                    ? "/admin"
+                    : "/dashboard"
+              }
               className="hidden md:block"
             >
               <Button
@@ -125,10 +132,10 @@ export function NavBar({ scroll = false }: NavBarProps) {
                 variant="default"
                 size="sm"
               >
-                <span>Dashboard</span>
+                <span>{process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? "My Craftisle" : "Dashboard"}</span>
               </Button>
             </Link>
-          ) : status === "unauthenticated" ? (
+          ) : status === "unauthenticated" && process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? (
             <Button
               className="hidden gap-2 px-5 md:flex rounded-full bg-gradient-to-r from-primary to-primary/80 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
               variant="default"
@@ -139,6 +146,39 @@ export function NavBar({ scroll = false }: NavBarProps) {
               <span>Sign In</span>
               <Icons.arrowRight className="size-3.5" />
             </Button>
+          ) : process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? (
+            // 🔴 2026-12-30：静态导出（站点无登录服务，status 永为 unauthenticated）
+            //   时右侧原本直接落进 Skeleton 分支，导致导航右上角常驻一个
+            //   112×36 的空圆角块（用户截图里那块无内容的浅色占位）。
+            //   改为真实可用的站内搜索入口：填掉空块，同时多一条进搜索页的路径。
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                className="flex gap-2 rounded-full px-3 md:px-4"
+                variant="outline"
+                size="sm"
+                rounded="full"
+                aria-label="Search tools (Command K)"
+                onClick={() => window.dispatchEvent(new CustomEvent("craftisle:open-palette"))}
+              >
+                <Icons.search className="size-4" />
+                <span className="hidden md:inline">Search tools</span>
+                <kbd className="hidden rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-normal text-muted-foreground lg:inline">
+                  ⌘K
+                </kbd>
+              </Button>
+              {/* 2027-01-02：/login 已静态化，桌面导航补回登录入口（此前静态站只有搜索按钮，
+                  用户找不到登录 → /my /favorites 同步都用不了）。 */}
+              <Link href="/login?from=/my" className="hidden md:block">
+                <Button
+                  className="gap-2 rounded-full bg-gradient-to-r from-primary to-primary/80 px-5 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
+                  variant="default"
+                  size="sm"
+                >
+                  <span>Sign in</span>
+                </Button>
+              </Link>
+            </div>
           ) : (
             <Skeleton className="hidden h-9 w-28 rounded-full lg:flex" />
           )}

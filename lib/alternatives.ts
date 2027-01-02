@@ -63,6 +63,12 @@ export interface AlternativeEntry {
    */
   seoTitleOverride?: string;
   /**
+   * 可选：手写覆盖 meta description。
+   * 默认模板为「Looking for ${primaryKw}? We've curated N free options…」，
+   * 对搜索意图不只是「找免费替代」的页面（如 "alternatives to intellij"）改写更自然。
+   */
+  seoDescriptionOverride?: string;
+  /**
    * 可选：手写覆盖 H1。
    * 默认拼接为 `${paidTool} Alternatives — ${seoKeywords[0]}`，
    * 对 "Microsoft Project Alternatives — ms project alternative" 这类

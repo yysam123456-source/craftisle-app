@@ -24,9 +24,13 @@ const MAX_CACHE_SIZE = 100;
 function getCacheKey(
   query: string,
   sourceFilter?: string | null,
-  categoryFilter?: string | null
+  categoryFilter?: string | null,
+  resourceCount = 0
 ): string {
-  return `${query}|${sourceFilter || ""}|${categoryFilter || ""}`;
+  // 🔴 2026-12-27：键里必须带语料规模。搜索页分 4 批异步加载数据源，
+  //    只用 q|source|category 做键的话，第 1 批数据到达时算出的「命中 3 条」
+  //    会一直被复用，后面 1.9 万条到达也返回同样 3 条 —— 表现为「搜得到但结果永远是那几个」。
+  return `${query}|${sourceFilter || ""}|${categoryFilter || ""}|${resourceCount}`;
 }
 
 export function clearSearchCache() {
@@ -168,7 +172,7 @@ export function searchResources(
   const { limit = 200, sourceFilter, categoryFilter } = options;
 
   // 检查缓存
-  const cacheKey = getCacheKey(q, sourceFilter, categoryFilter);
+  const cacheKey = getCacheKey(q, sourceFilter, categoryFilter, resources.length);
   const cached = searchCache.get(cacheKey);
   if (cached) {
     return cached.slice(0, limit);
@@ -217,7 +221,8 @@ export function searchResources(
     .sort((a, b) => b._score - a._score);
 
   // 存入缓存
-  searchCache.set(cacheKey, results);
+  // 空结果不缓存：语料还在加载时算出的「没搜到」不应被记住
+  if (results.length > 0) searchCache.set(cacheKey, results);
   if (searchCache.size > MAX_CACHE_SIZE) {
     // 删除最旧的条目（LRU）
     const firstKey = searchCache.keys().next().value;

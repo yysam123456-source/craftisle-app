@@ -53,13 +53,12 @@ export function TextToolLayout({
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold mb-2">{title}</h1>
-        {description && (
-          <p className="text-gray-600 dark:text-gray-400">{description}</p>
-        )}
-      </div>
+      {/* 2027-01-01：原这里再渲染一遍 title + description 的头部，
+          与工具页模板（ToolDetailLayout）的 H1 重复 ⇒ 一页两个 H1、标题出现两次。
+          标题与一句话说明统一由页面模板给，工具本体只留交互区。 */}
+      {(title || description) && (
+        <span className="sr-only">{title}{description ? ` — ${description}` : ""}</span>
+      )}
 
       {/* Options */}
       {options && (

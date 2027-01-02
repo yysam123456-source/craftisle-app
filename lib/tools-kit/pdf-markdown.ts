@@ -10,7 +10,7 @@
  * Shares line grouping with pdf-tables.ts so both tools see identical rows.
  */
 
-import { loadPdfjs, type PdfjsTextItem } from "@/lib/pdf-workbench";
+import { loadPdfjs, type PdfjsTextItem } from "../pdf-workbench";
 import { groupBlocksIntoLines, linesToTable, type PdfLine, type PdfTextBlock } from "./pdf-tables";
 import { fail, ok, type ToolOutcome } from "./types";
 

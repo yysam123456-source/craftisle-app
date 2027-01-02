@@ -19,7 +19,7 @@ Here's how to handle them with Craftisle and pdfcraft.
 2. Choose compression level: "Medium" keeps text readable; "High" is fine for images-only PDFs.
 3. Download. A 30MB scanned PDF typically compresses to 4-8MB at Medium.
 
-If that's still too large, use [PDF Split](/tools/pdf-split) to break it into 5MB chunks and send them in separate emails.
+If that's still too large, use [PDF Split](/tools/pdf-tools) to break it into 5MB chunks and send them in separate emails.
 
 ## Workflow 2: Extract pages as images
 
@@ -48,7 +48,7 @@ Total time: under 30 seconds. No Adobe Acrobat required.
 **Problem**: You scanned 10 pages as individual TIFF files. You need one PDF.
 
 **Solution**:
-1. Convert each TIFF to PDF using [Image Converter](/tools/image-converter-to-pdf) (batch mode coming soon — for now, one at a time).
+1. Convert each TIFF to PDF using [Image Converter](/tools/image-to-pdf) (batch mode coming soon — for now, one at a time).
 2. Use pdfcraft's Merge tool to combine all PDFs.
 3. OCR the result if needed (pdfcraft's OCR uses Tesseract.js).
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { abcLength, clefFromKey, durationCode, parseAbc, parseMusicXml, scoreBeats, systems } from "@/lib/tools-kit/notation";
+import { abcLength, clefFromKey, durationCode, parseAbc, parseMusicXml, scoreBeats, systems } from "../notation";
 
 const ABC = `X:1
 T:Test Tune

@@ -14,10 +14,25 @@ import {
   Sparkles,
   Gamepad2,
   Code2,
+  ShieldCheck,
 } from "lucide-react";
 
 // ── 子站数据（详细说明）────────────────────────────
 const SUB_SITES = [
+  {
+    title: "IndexGuard",
+    slogan: "Page not indexed, blank, slow or rejected? Find out why in 2 minutes",
+    desc: "Find out in two minutes why a page is not indexed, blank, slow or rejected — 7 layers, 56 specific checks with measured evidence, threshold, fix steps and re-test method. Full-site scans up to 50,000 pages, cloud monitors and teams. No download needed.",
+    href: "https://indexguard.craftisle.com",
+    icon: ShieldCheck,
+    gradient: "from-sky-500 to-indigo-500",
+    gradientFrom: "#0ea5e9",
+    gradientTo: "#6366f1",
+    bgLight: "bg-sky-50 dark:bg-sky-950/30",
+    features: ["56 specific checks", "7-layer diagnosis", "Up to 50k pages per site"],
+    users: "Web app · no download",
+    featured: true,
+  },
   {
     title: "PDF Tools",
     slogan: "All-in-one PDF toolkit",
@@ -121,7 +136,7 @@ const SUB_SITES = [
 // ── 组件 ────────────────────────────────────────────
 export function FeaturedSites() {
   return (
-    <section className="relative overflow-hidden border-t border-border/40 py-16 lg:py-20">
+    <section className="relative overflow-hidden border-t border-border/40 py-10 lg:py-12">
       {/* 背景装饰 — 多层渐变光斑 */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-20 top-1/4 h-[500px] w-[500px] rounded-full bg-violet-500/8 blur-[120px]" />
@@ -141,19 +156,19 @@ export function FeaturedSites() {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         {/* 标题区 */}
-        <div className="mb-12 text-center animate-fade-in-up stagger-1">
+        <div className="mb-7 text-center animate-fade-in-up stagger-1">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-gradient-to-r from-violet-500/10 to-purple-500/10 px-5 py-2 text-sm font-semibold text-violet-600 dark:text-violet-400 backdrop-blur-sm">
             <Sparkles className="h-4 w-4" />
             Our Free Sub-Sites
             <Sparkles className="h-3.5 w-3.5 opacity-60" />
           </div>
-          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             More Free Tools{" "}
             <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
               &amp; Services
             </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
             Explore our specialized sub-sites — each focused on a specific task, all free, no signup.
           </p>
         </div>
@@ -275,7 +290,7 @@ export function FeaturedSites() {
         </div>
 
         {/* 底部提示 */}
-        <p className="mt-12 text-center text-sm text-muted-foreground/50">
+        <p className="mt-8 text-center text-sm text-muted-foreground/50">
           All sub-sites are free, open-source, and privacy-friendly. No signup required.
         </p>
       </div>

@@ -49,7 +49,7 @@ export default function HowToIndexPage() {
           How-to Guides: Free Online Tools
         </h1>
         <p className="text-lg text-muted-foreground">
-          Step-by-step tutorials for 60+ free online tools. Learn how to use each tool
+          Step-by-step tutorials for 600 free online tools. Learn how to use each tool
           with screenshots, use cases, and FAQ.
         </p>
       </header>
@@ -62,23 +62,22 @@ export default function HowToIndexPage() {
         return (
           <section key={catKey} className="mb-10">
             <h2 className="text-xl font-semibold mb-4">{catLabel}</h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {/* 2026-12-27 减重：这页原本是 600 张带描述和外框的卡片，
+                单页 HTML 1.4MB（843KB 还是 RSC 脚本数据），首屏要等脚本才画得出来。
+                改成纯文字链：内链一条不少（SEO 要的是链接，不是卡片），
+                但每条省掉描述、图标底和外框，实测降到原来的四成左右。 */}
+            <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
               {tools.map((tool) => (
-                <Link
-                  key={tool.id}
-                  href={`/blog/how-to/${tool.id}`}
-                  className="block rounded-xl border bg-card p-4 hover:shadow-md transition"
-                >
-                  <div className="text-2xl mb-2">{tool.icon}</div>
-                  <h3 className="font-semibold text-sm">
+                <li key={tool.id}>
+                  <Link
+                    href={`/blog/how-to/${tool.id}`}
+                    className="block truncate rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
                     How to Use {tool.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                    {tool.desc}
-                  </p>
-                </Link>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         );
       })}

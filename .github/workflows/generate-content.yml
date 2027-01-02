@@ -67,5 +67,5 @@ jobs:
           git config user.email "bot@craftisle.com"
           git add public/data/generated-content/ || true
           git add .contentlayer/ || true
-          git diff --staged --quiet || (git commit -m "chore(content): weekly auto-generate ($(date +'%Y-%m-%d'))" && git push origin main)
+          git diff --staged --quiet || (git commit -m "chore(content): weekly auto-generate ($(date +'%Y-%m-%d'))" && git push origin HEAD:main HEAD:feat/cf-pages-static)
         continue-on-error: true

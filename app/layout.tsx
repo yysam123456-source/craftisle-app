@@ -85,19 +85,32 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {/* Preconnect critical domains for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+        {/* 2026-12-29：删掉 fonts.googleapis.com / fonts.gstatic.com 两条 preconnect。
+            字体全部走 assets/fonts 的 next/font/local（自托管），全站没有任何
+            Google Fonts 请求，这两条只会让浏览器在首屏白建两个 TLS 连接。 */}
+        {/* 2026-12-29 二次清理：站点未配置 GA4（NEXT_PUBLIC_GA_MEASUREMENT_ID 为空），
+            广告 client id 仍是占位符 ca-pub-XXXXXXXXXX，实测首页 HTML 里
+            gtag( / googletagmanager / google-analytics 请求均为 0，三条 preconnect
+            纯属移动端首屏白建 3 次 DNS+TCP+TLS，直接与主资源抢带宽。
+            只保留真正会被请求的 API 域。 */}
+        <link rel="preconnect" href="https://api.craftisle.com" />
         <link rel="dns-prefetch" href="https://api.craftisle.com" />
         {/* Google Search Console site verification — replace with your actual verification code */}
         {process.env.NEXT_PUBLIC_GSC_VERIFICATION && (
           <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GSC_VERIFICATION} />
         )}
-        {/* Monetag site verification */}
+        {/* Google AdSense：站点验证 meta + 广告脚本静态注入。
+            AdSense 审核要求 adbygoogle.js 出现在每个页面 head 中，且爬虫必须能读到；
+            动态注入（AdSenseLoader）在审核期不够稳，这里改成静态输出。
+            publisher ID 见 public/ads.txt（pub-7190208279679974）。 */}
+        {/* Monetag site verification（仅站点校验标记，不加载任何脚本；广告开关一律走中心配置 ads-config.json） */}
         <meta name="monetag" content="95c89403a193eef38bbc05e97d7c067c" />
-        {/* Google AdSense script is loaded dynamically by AdSenseLoader component */}
+        <meta name="google-adsense-account" content="ca-pub-7190208279679974" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7190208279679974"
+          crossOrigin="anonymous"
+        />
       </head>
       <body
         className={cn(

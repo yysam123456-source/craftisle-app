@@ -7,9 +7,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://craftisle.com/indexguard-lite" },
 };
 
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "IndexGuard Lite",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any (browser userscript)",
+  url: "https://craftisle.com/indexguard-lite",
+  installUrl: "https://greasyfork.org/en/scripts/613776",
+  description:
+    "One-click on-page index, SEO and technical audit userscript: 56 rules, editable thresholds, evidence and fix hints, running locally in the browser.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
 export default function IndexGuardLitePage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <Link href="/" className="hover:text-primary">Home</Link>
         <span>/</span>
@@ -21,7 +35,8 @@ export default function IndexGuardLitePage() {
         One-click on-page index, SEO and technical audit for any web page. <strong>56 universal rules</strong>, <strong>43 editable thresholds</strong>, an A–D score and a three-state directory admission verdict (ADMIT / REVIEW / REJECT) — all running locally in your browser. No account, no upload, no tracking.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <a className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90" href="https://greasyfork.org/en/scripts/613776" target="_blank" rel="noopener noreferrer">Install from GreasyFork</a>
+        <a className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90" href="https://indexguard.craftisle.com" target="_blank" rel="noopener noreferrer">Open IndexGuard (web app)</a>
+        <a className="rounded-lg border px-5 py-3 font-medium hover:bg-muted" href="https://greasyfork.org/en/scripts/613776" target="_blank" rel="noopener noreferrer">Install from GreasyFork</a>
         <a className="rounded-lg border px-5 py-3 font-medium hover:bg-muted" href="https://github.com/yysam123456-source/indexguard" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
       </div>
       <div className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -37,6 +52,15 @@ export default function IndexGuardLitePage() {
           <li>Open any page, click the IndexGuard bubble and run the scan.</li>
           <li>Review the rules and evidence, tweak thresholds if needed, and copy the JSON report.</li>
         </ol>
+      </div>
+      <div className="mt-12 rounded-2xl border p-6">
+        <h2 className="text-xl font-semibold">Need a full-site answer? Use the IndexGuard web app</h2>
+        <p className="mt-2 text-muted-foreground">
+          Lite checks one page in your tab. The hosted IndexGuard workbench runs the full 7-layer, 56-check diagnosis with measured evidence, fix steps and a re-test method, G-DIR directory admission checks, full-site scans up to 50,000 pages, plus cloud monitors and teams. No client download.
+        </p>
+        <a href="https://indexguard.craftisle.com" className="mt-4 inline-flex rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90">
+          Open indexguard.craftisle.com
+        </a>
       </div>
       <p className="mt-8 text-sm text-muted-foreground">Lite is a single-page quick check. The wider IndexGuard toolkit also includes a CLI, batch site scans, a Chrome/Edge extension and a desktop edition.</p>
     </div>

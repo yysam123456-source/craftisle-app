@@ -1,6 +1,7 @@
 import { getAllCategories, getAllResources, getRichInfoResourceIds } from "@/lib/fmhy-data";
 import { toolMeta } from "@/lib/tools";
 import { siteConfig } from "@/config/site";
+import taskPagesData from "@/data/task-pages.json";
 
 const baseUrl = siteConfig.url || "https://craftisle.com";
 
@@ -47,9 +48,26 @@ export async function GET() {
   lines.push(`- [Search](${baseUrl}/directory/search): Search for specific tools`);
   lines.push(`- [Blog](${baseUrl}/blog): Articles and tutorials about free tools`);
   lines.push(`- [Guides](${baseUrl}/guides): Step-by-step guides for using free tools`);
+  lines.push(`- [Things you can do](${baseUrl}/use): ${(taskPagesData as { tasks?: unknown[] }).tasks?.length ?? 0} common tasks, each with a one-line answer and the tool that does it`);
+  lines.push(`- [Compare](${baseUrl}/compare): Honest comparisons against popular tool sites (what each does, and what Craftisle does differently)`);
+  lines.push(`- [New in the directory](${baseUrl}/directory/new): Recently accepted listings with an editor's note`);
+  lines.push(`- [Submit a tool](${baseUrl}/directory/submit): Free listing submission (human reviewed)`);
+  lines.push(`- [Newsletter](${baseUrl}/newsletter): Weekly issue archive`);
   lines.push(`- [About](${baseUrl}/about): About Craftisle`);
   lines.push(`- [Craftisle vs Craft Island](${baseUrl}/about/craftisle-vs-craft-island): Brand clarification (we are a tools site, not a game)`);
   lines.push("");
+
+  // Task pages（2027-01-02）：/use/<slug> 每页是一个真实用户任务问句 + 一句话答案 + 对应工具，
+  // 是 AI 引擎最容易被引用的「问题→答案→工具」结构，所以直接给全表。
+  const tasks = ((taskPagesData as { tasks?: Array<{ slug: string; query: string; answer: string; tools: string[] }> }).tasks || []);
+  if (tasks.length > 0) {
+    lines.push("## Task pages (question -> answer -> tool)");
+    lines.push("");
+    for (const t of tasks) {
+      lines.push(`- [${t.query}](${baseUrl}/use/${t.slug}): ${t.answer} Tools: ${t.tools.map((id) => `${baseUrl}/tools/${id}`).join(", ")}`);
+    }
+    lines.push("");
+  }
 
   // Sub-sites（2026-11-02 新增）：AI 引擎对「同一发布方 + 多个独立站点」的实体理解
   // 长期是空白，问到 Craftisle 时容易只看到一个站。这里给一份真实存在的站群索引，

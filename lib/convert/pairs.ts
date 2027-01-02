@@ -28,6 +28,8 @@ export interface ConvertPair {
   to: OutputFormat;
   /** 完整词，如 "PNG to JPG" —— 用于 title/H1，长尾短语必须显式出现 */
   phrase: string;
+  /** 可选：页面 H1 覆盖（默认 `${phrase} Converter`）。用于把 「combine X to PDF」这类真实搜索意图写进 H1 */
+  h1?: string;
   title: string;
   description: string;
   /** 正文段落（≥2 段，手写，禁批量生成） */
@@ -102,7 +104,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "bmp",
     to: "png",
     phrase: "BMP to PNG",
-    title: "BMP to PNG Converter — Convert BMP to PNG Online Free",
+    title: "BMP to PNG Converter — Free Online Tool",
     description:
       "Convert BMP to PNG in your browser. Free, no signup, no upload — the bitmap is decoded and re-encoded on your own device.",
     intro: [
@@ -172,7 +174,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "png",
     to: "jpg",
     phrase: "PNG to JPG",
-    title: "PNG to JPG Converter — Convert PNG to JPEG Online Free",
+    title: "PNG to JPG Converter — Free Online Tool",
     description:
       "Convert PNG to JPG (JPEG) in your browser. Free, no signup, no upload — the file never leaves your device. Keeps quality high while cutting file size.",
     intro: [
@@ -258,7 +260,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "jpeg",
     to: "png",
     phrase: "JPG to PNG",
-    title: "JPG to PNG Converter — Convert JPEG to PNG Online Free",
+    title: "JPG to PNG Converter — Free Online Tool",
     description:
       "Convert JPG to PNG in your browser with full privacy — no upload, no signup. Useful when you need a transparent-capable format or a lossless copy of an image.",
     intro: [
@@ -322,7 +324,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "pdf",
     to: "jpg",
     phrase: "PDF to JPG",
-    title: "PDF to JPG Converter — Turn PDF Pages into JPG Online Free",
+    title: "PDF to JPG Converter — Free Online Tool",
     description:
       "Convert PDF pages to JPG images in your browser, one file per page. Free, private, nothing uploaded. Password-protected PDFs are not supported.",
     intro: [
@@ -399,9 +401,10 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "png",
     to: "pdf",
     phrase: "PNG to PDF",
-    title: "PNG to PDF Converter — Combine PNG Images into a PDF Online Free",
+    h1: "PNG to PDF — Combine Images into One PDF",
+    title: "Combine PNG to PDF — Free Online Converter",
     description:
-      "Turn PNG images into one PDF in your browser, one image per page. Free, private, nothing uploaded. No account, no watermark.",
+      "Combine PNG images into one PDF in your browser, one image per page. Free, private, nothing uploaded. No account, no watermark.",
     intro: [
       "A PNG will not open in most PDF readers, so anything that has to arrive as a PDF — a form attachment, an invoice bundle, a folder of receipts — usually ends up needing a detour through another format first. That detour is where quality quietly drops: converting PNG to JPG and then to PDF throws away the transparency and sharp edges that made you pick PNG in the first place.",
       "This converter skips that step. Each PNG is embedded into the PDF as-is with pdf-lib and placed on a page sized to its own pixel dimensions, so the aspect ratio is preserved exactly and nothing is cropped or stretched. Select several images at once and they become pages 1, 2, 3 in the order your file picker returns them. Everything happens in this tab: there is no upload, no account and no watermark.",
@@ -489,9 +492,10 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "jpeg",
     to: "pdf",
     phrase: "JPG to PDF",
-    title: "JPG to PDF Converter — Combine JPG Images into a PDF Online Free",
+    h1: "JPG to PDF — Combine Images into One PDF",
+    title: "Combine JPG to PDF — Free Online Converter",
     description:
-      "Turn JPG images into a single PDF in your browser, one image per page. Free, private, nothing uploaded. No account, no watermark.",
+      "Combine JPG images into one PDF in your browser, one image per page. Free, private, nothing uploaded. No account, no watermark.",
     intro: [
       "Almost every device that can take a photo can make a PDF already — but the result is often a single enormous page, scanned at photo resolution, when what you actually wanted was one clean page per image. Putting JPGs into a PDF yourself gives you control over that: the order you select is the page order, and each page keeps the image's own proportions.",
       "This converter builds the PDF locally with pdf-lib. Each JPG is embedded into the document and placed on a page sized to match it, so nothing is cropped or stretched. You can select several images at once and they become pages 1, 2, 3 in the order shown. There is no account, no watermark and no upload — the document is assembled in your browser's memory and handed straight back to you.",
@@ -566,7 +570,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "gif",
     to: "webp",
     phrase: "GIF to WebP",
-    title: "GIF to WebP Converter — Shrink GIF to WebP Online Free",
+    title: "GIF to WebP Converter — Free Online Tool",
     description:
       "Convert GIF to WebP in your browser and cut the file size substantially. Free, private, nothing uploaded. First frame only — animation is not preserved.",
     intro: [
@@ -627,7 +631,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "png",
     to: "webp",
     phrase: "PNG to WebP",
-    title: "PNG to WebP Converter — Shrink PNG to WebP Online Free",
+    title: "PNG to WebP Converter — Free Online Tool",
     description:
       "Convert PNG to WebP in your browser and cut file size by about 30% while keeping transparency. Free, private, and nothing is uploaded.",
     intro: [
@@ -681,7 +685,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "webp",
     to: "jpg",
     phrase: "WebP to JPG",
-    title: "WebP to JPG Converter — Convert WebP to JPEG Online Free",
+    title: "WebP to JPG Converter — Free Online Tool",
     description:
       "Convert WebP to JPG (JPEG) in your browser — no upload, no signup. Makes WebP images compatible with apps and platforms that still reject WebP files.",
     intro: [
@@ -745,7 +749,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "webp",
     to: "png",
     phrase: "WebP to PNG",
-    title: "WebP to PNG Converter — Convert WebP to PNG Online Free",
+    title: "WebP to PNG Converter — Free Online Tool",
     description:
       "Convert WebP to PNG in your browser with transparency intact. Free, private and entirely local — your images are never uploaded.",
     intro: [
@@ -800,7 +804,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "svg",
     to: "png",
     phrase: "SVG to PNG",
-    title: "SVG to PNG Converter — Transparent, High Quality, Online Free",
+    title: "SVG to PNG Converter — Transparent & Free",
     description:
       "Rasterise SVG to PNG at 1x, 2x or 4x in your browser — transparent background, high quality output. Free, no upload, no signup.",
     intro: [
@@ -870,7 +874,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "avif",
     to: "jpg",
     phrase: "AVIF to JPG",
-    title: "AVIF to JPG Converter — Convert AVIF to JPEG Online Free",
+    title: "AVIF to JPG Converter — Free Online Tool",
     description:
       "Convert AVIF images to JPG (JPEG) in your browser. Free and private — the file is never uploaded. Supports batch conversion.",
     intro: [
@@ -935,7 +939,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "heic",
     to: "jpg",
     phrase: "HEIC to JPG",
-    title: "HEIC to JPG Converter — Convert HEIC to JPEG Online Free",
+    title: "HEIC to JPG Converter — Free Online Tool",
     description:
       "Convert HEIC to JPG (JPEG) in your browser, privately. Free, no signup, no upload — iPhone photos are decoded on your own device and never leave it.",
     intro: [
@@ -1011,7 +1015,7 @@ export const CONVERT_PAIRS: ConvertPair[] = [
     from: "heic",
     to: "png",
     phrase: "HEIC to PNG",
-    title: "HEIC to PNG Converter — Convert HEIC to PNG Online Free",
+    title: "HEIC to PNG Converter — Free Online Tool",
     description:
       "Convert HEIC to PNG in your browser with full privacy. Free, no upload, no signup — the iPhone photo is decoded on your device and never sent anywhere.",
     intro: [

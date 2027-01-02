@@ -3,10 +3,9 @@
  * 返回 SEO 概览数据：总量、周环比、趋势方向，以及数据管道健康状态。
  */
 
-import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { NextResponse } from "../../../../lib/api-compat";
+import { prisma } from "../../../../lib/db";
 
-const prisma = new PrismaClient();
 
 export async function GET() {
   try {

@@ -11,7 +11,7 @@
  *      不存在的条目自动跳过 —— 杜绝 404；将来条目改名，链接自动降级而不是烂掉。
  */
 
-import { toSlug, getAllAlternativeSlugs } from "@/lib/alternatives";
+import { toSlug, getAllAlternativeSlugs } from "../alternatives";
 import type { LandingLink } from "./landing-pages";
 
 /** 付费工具名（保持与 alternatives 条目一致的写法）→ 所属 B1 分类键 */

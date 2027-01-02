@@ -1,10 +1,6 @@
-# ads.txt for craftisle.com
-# ---------------------------------------------------------------------------
-# This file authorizes digital sellers of this site's ad inventory (IAB spec).
-#
-# ACTION REQUIRED AFTER GOOGLE ADSENSE APPROVAL:
-#   1. Find your publisher ID in AdSense (Account > Settings, format: pub-XXXXXXXXXXXXXXXX).
-#   2. Uncomment the line below and replace pub-0000000000000000 with your real ID.
-#   3. Redeploy. Google will detect the authorized seller within ~24h.
-#
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# ads.txt - craftisle.com
+# Google AdSense publisher ID: pub-7190208279679974
+# Do not remove this file: required for AdSense verification and seller authorization.
+# f08c47fec0942fa0 is Google's IAB Tech Lab TAG-ID (fixed value).
+
+google.com, pub-7190208279679974, DIRECT, f08c47fec0942fa0

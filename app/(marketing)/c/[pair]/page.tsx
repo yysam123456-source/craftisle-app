@@ -36,6 +36,7 @@ export async function generateMetadata({
       title: clipTitleSubject(pair.title),
       description: pair.description,
       url: `${baseUrl}/c/${pair.slug}`,
+      images: ["https://craftisle.com/og-image.png"],
     },
   };
 }
@@ -116,7 +117,7 @@ export default async function ConvertPage({
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto">
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-                {pair.phrase} Converter
+                {pair.h1 ?? `${pair.phrase} Converter`}
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
                 Convert {inputMeta.label} to {outputMeta.label} without uploading anything. Runs

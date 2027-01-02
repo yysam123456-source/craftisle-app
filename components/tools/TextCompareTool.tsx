@@ -54,7 +54,7 @@ export default function TextCompareTool() {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold mb-2">Text Compare</h1>
+        <h2 className="text-3xl font-bold mb-2">Text Compare</h2>
         <p className="text-gray-600 dark:text-gray-400">Compare two texts and show differences</p>
       </div>
 

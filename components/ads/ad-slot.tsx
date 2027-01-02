@@ -1,48 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
-interface AdSlotProps {
-  /** AdSense 广告单元 ID */
-  slot: string;
-  /** 广告格式：横幅/矩形/自适应 */
-  format?: "auto" | "rectangle" | "horizontal" | "vertical";
-  /** 是否全宽 */
-  fullWidth?: boolean;
-}
+import { AdSlot as AdSlotBase } from "./AdSlot";
 
 /**
- * AdSense 广告位组件
+ * 旧版 AdSense 广告位（/directory/* 布局在用，属性名是 slot/format/fullWidth）。
  *
- * 开发环境：显示占位符
- * 生产环境：加载 AdSense 广告
- *
- * 上线前替换：
- * 1. 在 <head> 中加入 AdSense JS
- * 2. 将 data-ad-slot 替换为真实 slot ID
+ * 🔴 2026-12-30：生产环境不再直接输出裸 <ins class="adsbygoogle">。
+ * 那个写法绕过了广告开关中心，AdSense 未填充时它就是一个空块；directory 布局的
+ * 顶部/底部两处因此长期留白。现在统一委托给 components/ads/AdSlot：
+ * 同一个中心开关（按 hostname 解析）+ 同一套 data-ad-status="filled" 判定
+ * （未填充零高度），配置取不到时 fail-closed 不渲染。
  */
+type Format = "auto" | "rectangle" | "horizontal" | "vertical";
+
+const SIZE_MAP: Record<Format, "responsive" | "rectangle" | "leaderboard" | "halfpage"> = {
+  auto: "responsive",
+  rectangle: "rectangle",
+  horizontal: "leaderboard",
+  vertical: "halfpage",
+};
+
 export default function AdSlot({
   slot,
   format = "auto",
   fullWidth = false,
-}: AdSlotProps) {
-  const insRef = useRef<HTMLModElement>(null);
-
-  useEffect(() => {
-    // 生产环境 + 已加载 AdSense SDK → 触发广告渲染
-    if (
-      process.env.NODE_ENV === "production" &&
-      (window as any).adsbygoogle
-    ) {
-      try {
-        ((window as any).adsbygoogle as any[]).push();
-      } catch { /* silent */ }
-    }
-  }, []);
-
-  // 开发/预览环境：显示占位符
+}: {
+  /** AdSense 广告单元 ID */
+  slot: string;
+  format?: Format;
+  fullWidth?: boolean;
+}) {
   if (process.env.NODE_ENV !== "production") {
-    const dims: Record<string, string> = {
+    const dims: Record<Format, string> = {
       auto: "w-full h-24",
       rectangle: "w-72 h-60",
       horizontal: "w-full h-20",
@@ -57,16 +46,12 @@ export default function AdSlot({
     );
   }
 
-  // 生产环境：渲染 AdSense 广告
   return (
-    <ins
-      ref={insRef}
-      className="adsbygoogle"
-      style={{ display: "block" }}
-      data-ad-client="ca-pub-xxxxxxxxxxxxxxxx"
-      data-ad-slot={slot}
-      data-ad-format={format}
-      data-full-width-responsive={fullWidth ? "true" : "false"}
+    <AdSlotBase
+      slotId={slot}
+      size={SIZE_MAP[format] || "responsive"}
+      className={fullWidth ? "mx-auto" : ""}
+      label={slot}
     />
   );
 }

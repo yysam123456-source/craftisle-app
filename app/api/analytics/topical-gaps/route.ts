@@ -16,12 +16,12 @@
  * 性能：模块级内存缓存 6 小时，避免每次看板加载都打 GSC / 探针配额。
  */
 
-import { NextResponse } from "next/server";
-import { fetchGscPerformance, isGscConfigured } from "@/lib/seo/gsc-client";
-import { analyzeTopicalGaps, summarizeGaps, roadmapByTier, detectCannibalization, QueryPageRow } from "@/lib/seo/topical-gaps";
-import { runTechnicalProbe } from "@/lib/seo/technical-probe";
-import { runContentAudit } from "@/lib/seo/content-audit";
-import { computeCompetitorGaps, fetchCompetitorData } from "@/lib/seo/competitor-gap";
+import { NextResponse } from "../../../../lib/api-compat";
+import { fetchGscPerformance, isGscConfigured } from "../../../../lib/seo/gsc-client";
+import { analyzeTopicalGaps, summarizeGaps, roadmapByTier, detectCannibalization, QueryPageRow } from "../../../../lib/seo/topical-gaps";
+import { runTechnicalProbe } from "../../../../lib/seo/technical-probe";
+import { runContentAudit } from "../../../../lib/seo/content-audit";
+import { computeCompetitorGaps, fetchCompetitorData } from "../../../../lib/seo/competitor-gap";
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 小时
 

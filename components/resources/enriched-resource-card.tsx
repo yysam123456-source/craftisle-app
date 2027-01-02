@@ -249,12 +249,23 @@ export function EnrichedResourceCard({ resource, showCategory = true, variant = 
                   isLarge ? "text-lg" : "text-base"
                 }`}
               >
-                <Link
-                  href={`/directory/resource/${resource.id}`}
-                  className="hover:text-primary hover:underline decoration-primary/50 underline-offset-2 transition-colors"
-                >
-                  {resource.name}
-                </Link>
+                {(resource as any)._hasRichInfo ? (
+                  <Link
+                    href={`/directory/resource/${resource.id}`}
+                    className="hover:text-primary hover:underline decoration-primary/50 underline-offset-2 transition-colors"
+                  >
+                    {resource.name}
+                  </Link>
+                ) : (
+                  <a
+                    href={resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="hover:text-primary hover:underline decoration-primary/50 underline-offset-2 transition-colors"
+                  >
+                    {resource.name}
+                  </a>
+                )}
               </GlassCardTitle>
               <div className="flex items-center flex-shrink-0 gap-0.5 mt-0.5">
                 <StarButtonWrapper resourceId={resource.id} />

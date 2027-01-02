@@ -16,18 +16,18 @@
  * 鉴权：GROWTH_AUTOTUNE token 或 ?secret=<CRON_SECRET>。
  */
 
-import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
-import { fetchGscPerformance, isGscConfigured } from "@/lib/seo/gsc-client";
-import { analyzeTopicalGaps, QueryPageRow } from "@/lib/seo/topical-gaps";
+import { NextRequest, NextResponse } from "../../../../lib/api-compat";
+import { revalidatePath } from "../../../../lib/api-compat";
+import { fetchGscPerformance, isGscConfigured } from "../../../../lib/seo/gsc-client";
+import { analyzeTopicalGaps, QueryPageRow } from "../../../../lib/seo/topical-gaps";
 import {
   buildOptimizationPlan,
   buildOverridesFromEdits,
   PROTECTED_ROUTES,
-} from "@/lib/seo/optimizer";
-import { PAGE_META_BASE, PageMeta } from "@/lib/seo/page-meta";
-import { saveOverrides, deleteOverrides } from "@/lib/seo/page-meta-db";
-import { toolMeta } from "@/lib/tools";
+} from "../../../../lib/seo/optimizer";
+import { PAGE_META_BASE, PageMeta } from "../../../../lib/seo/page-meta";
+import { saveOverrides, deleteOverrides } from "../../../../lib/seo/page-meta-db";
+import { toolMeta } from "../../../../lib/tools";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -74,7 +74,7 @@ async function diagnoseOverrides() {
       //      改用 information_schema（SQL 标准视图，类型安全）。
       tableMeta: await (async () => {
         try {
-          const { prisma } = await import("@/lib/db");
+          const { prisma } = await import("../../../../lib/db");
           const rows = (await prisma.$queryRawUnsafe<Array<{
             table_schema: string | null;
             table_name: string | null;
@@ -110,7 +110,7 @@ async function diagnoseOverrides() {
       // 直查 SQL，绕开缓存 —— 缓存可能是旧的
       sqlRows: await (async () => {
         try {
-          const { prisma } = await import("@/lib/db");
+          const { prisma } = await import("../../../../lib/db");
           const rows = (await prisma.$queryRawUnsafe(
             "SELECT route, title FROM page_meta_override LIMIT 10"
           )) as Array<{ route: string; title: string | null }>;
@@ -137,7 +137,7 @@ async function revalidateOverrideRoutes(): Promise<{ revalidated: string[]; erro
   const revalidated: string[] = [];
   const errors: any[] = [];
   try {
-    const { prisma } = await import("@/lib/db");
+    const { prisma } = await import("../../../../lib/db");
     const rows = (await prisma.$queryRawUnsafe<Array<{ route: string }>>(
       "SELECT route FROM page_meta_override"
     )) as Array<{ route: string }>;
@@ -230,7 +230,7 @@ export async function POST(req: NextRequest) {
     if (routes.length === 0) {
       return NextResponse.json({ ok: false, error: "delete 数组为空或格式非法（只接受 / 开头的路由）" }, { status: 400 });
     }
-    const { deleteOverrides } = await import("@/lib/seo/page-meta-db");
+    const { deleteOverrides } = await import("../../../../lib/seo/page-meta-db");
     const deleted = await deleteOverrides(routes);
     const revalidated: string[] = [];
     for (const r of routes) {
@@ -426,8 +426,8 @@ async function handleGet(req: NextRequest) {
     const probeDesc =
       "Turn any text into a smooth handwriting animation right in your browser. Choose a font, set the speed, and export a video — no sign-up, nothing uploaded.";
     try {
-      const { saveOverrides, deleteOverrides } = await import("@/lib/seo/page-meta-db");
-      const { prisma } = await import("@/lib/db");
+      const { saveOverrides, deleteOverrides } = await import("../../../../lib/seo/page-meta-db");
+      const { prisma } = await import("../../../../lib/db");
       const beforeRows = (await prisma.$queryRawUnsafe<
         Array<{ route: string; title: string | null; description: string | null; provenance: string; last_optimized: Date | null }>
       >(

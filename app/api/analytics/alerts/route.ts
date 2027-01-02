@@ -4,10 +4,9 @@
  * POST /api/analytics/alerts — 标记告警为已处理
  */
 
-import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { NextResponse } from "../../../../lib/api-compat";
+import { prisma } from "../../../../lib/db";
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   try {

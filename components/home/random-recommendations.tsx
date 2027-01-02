@@ -33,27 +33,47 @@ function isGarbageResource(res: Resource): boolean {
 export function RandomRecommendations() {
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState(true);
+  // 池子只拉一次，之后「换一批」在本地洗牌，不再发请求
+  const [pool, setPool] = useState<Resource[] | null>(null);
+
+  async function loadPool(): Promise<Resource[]> {
+    if (pool) return pool;
+    // 2026-12-27：原来调 /api/random-resources，那个接口读 6.5MB 全量 JSON，
+    // 迁到 Cloudflare Workers 后没有文件系统，改为构建期生成的精简池
+    // （scripts/build-random-pool.mjs → /data/random-pool.json，3000 条 / gzip ~130KB）。
+    const res = await fetch("/data/random-pool.json");
+    const data = await res.json();
+    const cleaned = (Array.isArray(data) ? data : []).filter(
+      (r: Resource) => !isGarbageResource(r)
+    );
+    setPool(cleaned);
+    return cleaned;
+  }
+
+  function pick(poolData: Resource[]) {
+    const seen = new Set<string>();
+    const picked: Resource[] = [];
+    const shuffled = [...poolData];
+    // Fisher–Yates，避免 sort(random) 的分布偏差
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    for (const r of shuffled) {
+      if (seen.has(r.id)) continue;
+      seen.add(r.id);
+      picked.push(r);
+      if (picked.length >= 6) break;
+    }
+    return picked;
+  }
 
   async function fetchRandom() {
     setLoading(true);
     try {
-      const res = await fetch("/api/random-resources?count=8");
-      const data = await res.json();
-      // 过滤垃圾数据 + 去重
-      let filtered = (data.resources || []).filter(
-        (r: Resource) => !isGarbageResource(r)
-      );
-      // 按 ID 去重
-      const seen = new Set<string>();
-      filtered = filtered.filter((r: Resource) => {
-        if (seen.has(r.id)) return false;
-        seen.add(r.id);
-        return true;
-      });
-      // 只取前 6 个
-      setResources(filtered.slice(0, 6));
+      setResources(pick(await loadPool()));
     } catch (err) {
-      console.error("Failed to fetch random resources:", err);
+      console.error("Failed to load random resource pool:", err);
     } finally {
       setLoading(false);
     }
@@ -65,15 +85,15 @@ export function RandomRecommendations() {
 
   if (loading) {
     return (
-      <section className="border-t border-border/40 py-16">
+      <section className="border-t border-border/40 py-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex items-center justify-between">
+          <div className="mb-7 flex items-center justify-between">
             <div>
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/15 bg-amber-500/5 px-4 py-1.5 text-sm font-medium text-amber-600 dark:text-amber-400">
                 <Lightbulb className="h-4 w-4" />
                 Discover More
               </div>
-              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
                 You Might{" "}
                 <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
                   Also Like
@@ -111,7 +131,7 @@ export function RandomRecommendations() {
               Discover More
               <Sparkles className="h-3.5 w-3.5 opacity-60" />
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
               You Might{" "}
               <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 bg-clip-text text-transparent">
                 Also Like
@@ -135,7 +155,7 @@ export function RandomRecommendations() {
         {/* 推荐卡片网格 */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {resources.map((res, idx) => (
-            <Link key={res.id} href={`/directory/resource/${res.id}`} className="group block">
+            <Link key={res.id} href={(res as any)._hasRichInfo ? `/directory/resource/${res.id}` : res.url} {...((res as any)._hasRichInfo ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })} className="group block">
               {/* 玻璃拟态卡片 */}
               <div className="relative h-full overflow-hidden rounded-xl border border-white/15 bg-white/[0.65] shadow-md shadow-black/[0.03] backdrop-blur-lg transition-all duration-500 ease-out dark:border-white/8 dark:bg-white/[0.03] dark:shadow-black/10 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/8 dark:group-hover:shadow-black/20 group-hover:border-white/25 dark:group-hover:border-white/12">
                 {/* Hover 微光晕 */}

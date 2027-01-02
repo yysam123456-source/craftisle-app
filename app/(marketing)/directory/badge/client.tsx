@@ -6,22 +6,10 @@ import {
 } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
+import { badgeHtml, badgeMarkdown, badgeLinkFor } from "@/lib/badge-embed";
 
-const BADGE_HTML = (
-  resourceSlug: string,
-  resourceName: string,
-) => `<a href="https://craftisle.com/directory/resource/${resourceSlug}" target="_blank" rel="nofollow ugc">
-  <img
-    src="https://craftisle.com/badges/listed-on-craftisle.svg"
-    alt="Listed on Craftisle"
-    style="height: 32px;"
-  />
-</a>`;
-
-const BADGE_MARKDOWN = (
-  resourceSlug: string,
-  resourceName: string,
-) => `[![Listed on Craftisle](https://craftisle.com/badges/listed-on-craftisle.svg)](https://craftisle.com/directory/resource/${resourceSlug})`;
+const htmlCodeFor = (resourceSlug: string) => badgeHtml(badgeLinkFor(resourceSlug));
+const mdCodeFor = (resourceSlug: string) => badgeMarkdown(badgeLinkFor(resourceSlug));
 
 export default function BadgePage() {
   const [copiedHtml, setCopiedHtml] = useState(false);
@@ -29,8 +17,8 @@ export default function BadgePage() {
   const [resourceName, setResourceName] = useState("");
   const [resourceSlug, setResourceSlug] = useState("");
 
-  const htmlCode = BADGE_HTML(resourceSlug, resourceName);
-  const mdCode = BADGE_MARKDOWN(resourceSlug, resourceName);
+  const htmlCode = htmlCodeFor(resourceSlug);
+  const mdCode = mdCodeFor(resourceSlug);
 
   async function copyToClipboard(text: string, type: "html" | "md") {
     try {
@@ -65,7 +53,7 @@ export default function BadgePage() {
       <h1 className="text-3xl font-bold mb-2">Craftisle Badge</h1>
       <p className="text-gray-600 mb-8">
         If your open-source project is listed on Craftisle, show it off!
-        Add this badge to your READM or website.
+        Add this badge to your README or website.
       </p>
 
       {/* 预览 */}

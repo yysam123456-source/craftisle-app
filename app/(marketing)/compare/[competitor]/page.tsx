@@ -3,50 +3,12 @@ import { toolMeta, CATEGORIES, type ToolMeta } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, ArrowLeft, Check, X } from "lucide-react";
 import { DynamicFAQ } from "@/components/shared/DynamicFAQ";
-
-// Competitor data: which Craftisle tools compete with which competitor
-const COMPETITOR_MAP: Record<string, { name: string; url: string; tools: string[]; description: string }> = {
-  "smallpdf": {
-    name: "Smallpdf",
-    url: "https://smallpdf.com",
-    tools: ["pdf-merger", "pdf-splitter", "pdf-compressor", "image-to-pdf", "pdf-to-image"],
-    description: "Smallpdf is a popular PDF tool suite with Freemium model and file size limits on free tier.",
-  },
-  "ilovepdf": {
-    name: "iLovePDF",
-    url: "https://www.ilovepdf.com",
-    tools: ["pdf-merger", "pdf-splitter", "pdf-compressor", "image-to-pdf", "pdf-to-image"],
-    description: "iLovePDF offers PDF tools with a clean interface, but requires signup for batch processing.",
-  },
-  "jsonformatter": {
-    name: "JSONFormatter.org",
-    url: "https://jsonformatter.org",
-    tools: ["json-formatter"],
-    description: "JSONFormatter.org is a dedicated JSON tool, but shows ads and has no related dev tools.",
-  },
-  "regex101": {
-    name: "Regex101",
-    url: "https://regex101.com",
-    tools: ["regex"],
-    description: "Regex101 is a powerful regex tester, but requires account to save patterns.",
-  },
-  "qrcode-generator": {
-    name: "QR Code Generator (the-qrcode-generator.com)",
-    url: "https://www.the-qrcode-generator.com",
-    tools: ["qrcode"],
-    description: "Many QR code sites add watermarks or limit customization. Craftisle offers full customization free.",
-  },
-  "base64encode": {
-    name: "Base64Encode.org",
-    url: "https://base64encode.org",
-    tools: ["base64"],
-    description: "Base64Encode.org is simple but has no file upload support. Craftisle supports drag-and-drop files.",
-  },
-};
+import { COMPETITOR_MAP } from "@/lib/seo/compare-competitors";
 
 interface Props {
   params: Promise<{ competitor: string }>;
@@ -79,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "website",
       locale: "en_US",
+      images: ["https://craftisle.com/og-image.png"],
     },
     alternates: { canonical: url },
   };
@@ -249,7 +212,7 @@ export default async function ComparePage({ params }: Props) {
             {matchedTools.map(({ id, meta }) => (
               <div key={id} className="rounded-xl border bg-card p-5 space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">{meta.icon}</span>
+                  <ToolIcon toolId={id} category={meta.category} size="sm" />
                   <h3 className="font-semibold">{meta.title}</h3>
                 </div>
                 <p className="text-sm text-muted-foreground">{meta.desc}</p>

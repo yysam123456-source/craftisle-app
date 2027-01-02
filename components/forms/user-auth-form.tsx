@@ -20,6 +20,12 @@ interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
 
 type FormData = z.infer<typeof userAuthSchema>;
 
+/** 只接受站内相对路径，避免 ?from=https://evil 这种开放重定向。 */
+function safeCallback(from: string | null | undefined): string {
+  if (from && from.startsWith("/") && !from.startsWith("//")) return from;
+  return "/my";
+}
+
 export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
   const {
     register,
@@ -39,7 +45,7 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
       email: data.email.toLowerCase(),
       password: "demo",
       redirect: true,
-      callbackUrl: searchParams?.get("from") || "/dashboard",
+      callbackUrl: safeCallback(searchParams?.get("from")),
     });
 
     setIsLoading(false);
@@ -97,7 +103,7 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
         onClick={() => {
           setIsGoogleLoading(true);
           signIn("google", {
-            callbackUrl: searchParams?.get("from") || "/dashboard",
+            callbackUrl: safeCallback(searchParams?.get("from")),
           });
         }}
         disabled={isGoogleLoading || isLoading}

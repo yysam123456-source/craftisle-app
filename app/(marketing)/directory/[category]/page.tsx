@@ -9,8 +9,9 @@ import { getAllCategories, getResourcesByCategory } from "@/lib/fmhy-data";
 import { getAllAlternativeSlugs, getAlternativeReverseIndex, toSlug } from "@/lib/alternatives";
 import { getDomainForCategory } from "@/lib/category-domains";
 import { formatCategoryName } from "@/lib/unified-categories";
-import { buildBreadcrumbJsonLd, directoryCrumbs } from "@/lib/breadcrumb-schema";
-import { ChevronRight, Home } from "lucide-react";
+import { buildBreadcrumbJsonLd, directoryCrumbs, visibleCrumbs } from "@/lib/breadcrumb-schema";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
+import { ChevronRight } from "lucide-react";
 
 interface Category {
   id: string;
@@ -252,10 +253,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   };
 
   // BreadcrumbList 与下方可见面包屑一致：Home / Directory / Category
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  const CRUMBS = [
     ...directoryCrumbs(),
     { name: displayName, path: `/directory/${category}` },
-  ]);
+  ];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(CRUMBS);
 
   // ItemList 与 ResourcesClient 实际渲染的资源清单一一对应（此前只有 CollectionPage.numberOfItems 计数）
   const itemListJsonLd = {
@@ -290,18 +292,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav aria-label="breadcrumb" className="flex items-center gap-1 text-sm text-muted-foreground mb-6">
-            <Link href="/" className="hover:text-foreground flex items-center gap-1">
-              <Home className="h-4 w-4" /> Home
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link href="/directory" className="hover:text-foreground">
-              Directory
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-foreground font-medium">{displayName}</span>
-          </nav>
+          <Breadcrumbs items={visibleCrumbs(CRUMBS)} />
 
           {/* Category Header */}
           <div className="mb-8">
@@ -377,10 +368,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 ))}
               </div>
               <Link
-                href="/directory/compare"
+                href="/directory/alternatives"
                 className="inline-block mt-4 text-sm text-primary hover:underline"
               >
-                Browse all comparisons →
+                Browse all alternatives →
               </Link>
             </div>
           ) : null}

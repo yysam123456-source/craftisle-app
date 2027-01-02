@@ -52,7 +52,7 @@ export default function ImageBeautifyScreenshotsTool() {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Beautify Screenshots</h1>
+      <h2 className="text-3xl font-bold mb-6">Beautify Screenshots</h2>
       
       <div className="mb-6">
         <Label htmlFor="image-upload">Upload Image</Label>

@@ -21,7 +21,9 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { RequestToolForm } from "@/components/feedback/RequestToolForm";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
 import { STARTER_INTENTS, buildIntentIndex, matchTools } from "@/lib/tool-intent";
@@ -223,6 +225,13 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  /** 导航条上的搜索按钮 / 空结果页的「想要新工具」都通过这个事件打开面板。 */
+  useEffect(() => {
+    const openPalette = () => setOpen(true);
+    window.addEventListener("craftisle:open-palette", openPalette);
+    return () => window.removeEventListener("craftisle:open-palette", openPalette);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     setRecent(readRecent());
@@ -310,9 +319,12 @@ export function CommandPalette() {
                   </button>
                 ))}
               </div>
-              <a href="/tools" className="mt-3 inline-block text-xs text-blue-600 underline">
-                Or browse all tools by category →
-              </a>
+              <div className="mt-3 space-y-2">
+                <RequestToolForm source="palette" prefill={query.trim()} compact />
+                <a href="/tools" className="inline-block text-xs text-blue-600 underline">
+                  Or browse all tools by category →
+                </a>
+              </div>
             </div>
           ) : (
             <ul>
@@ -365,9 +377,7 @@ export function CommandPalette() {
                       position === active ? "bg-slate-50" : ""
                     }`}
                   >
-                    <span className="text-lg" aria-hidden>
-                      {row.icon}
-                    </span>
+                    <ToolIcon toolId={row.id} category={row.category} size="xs" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-slate-900">{row.title}</span>
                       <span className="block truncate text-xs text-slate-500">{row.desc}</span>

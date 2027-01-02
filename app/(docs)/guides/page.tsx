@@ -21,8 +21,32 @@ export default function GuidesPage() {
       return compareDesc(new Date(a.date), new Date(b.date));
     });
 
+  // 2026-12-28：补 CollectionPage + ItemList，与可见指南列表同源（此前该页 0 个 ld+json）
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Craftisle Guides",
+    description:
+      "Practical guides for using Craftisle's free online tools — image editing, PDF processing, file conversion, and more.",
+    url: "https://craftisle.com/guides",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: guides.length,
+      itemListElement: guides.slice(0, 50).map((guide, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: guide.title,
+        url: `https://craftisle.com${guide.slug}`,
+      })),
+    },
+  };
+
   return (
     <MaxWidthWrapper className="py-6 lg:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <DocsPageHeader
         heading="Guides"
         text="Step-by-step guides to help you get the most out of Craftisle tools."

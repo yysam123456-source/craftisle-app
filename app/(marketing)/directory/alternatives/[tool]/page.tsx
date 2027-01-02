@@ -1,3 +1,4 @@
+import { hasContentPage } from "@/lib/fmhy-data";
 import { clipTitleSubject } from "@/lib/seo/title";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -107,8 +108,10 @@ function buildNaturalH1(entry: AlternativeEntry): string {
 export const revalidate = 86400; // ISR: 24小时重新生成
 
 export async function generateStaticParams() {
-  // 只预生成前10个最受欢迎的替代方案页面
-  return getAllAlternativeSlugs().slice(0, 10).map((slug) => ({ tool: slug }));
+  // 静态导出必须与 sitemap 完全一致：sitemap 收录 getAllAlternativeSlugs() 全量（约 147 个），
+  // 此前这里只预生成前 10 个，导致其余 137 个在 Cloudflare Pages 上返回 404
+  // （sitemap 里挂着 404 是 AdSense 审核的硬伤）。页面产物 5 个文件/页，增量完全在 2 万上限内。
+  return getAllAlternativeSlugs().map((slug) => ({ tool: slug }));
 }
 
 export async function generateMetadata({
@@ -126,7 +129,9 @@ export async function generateMetadata({
   const title = clipTitleSubject(
     entry.seoTitleOverride || `${primaryKw} — Best Free ${entry.paidTool} Alternatives in 2026`,
   );
-  const description = `Looking for ${primaryKw}? We've curated ${entry.alternatives.length} free options that can replace ${entry.paidTool} — no subscription required. Compare features, pricing & migration difficulty.`;
+  const description =
+    entry.seoDescriptionOverride ||
+    `Looking for ${primaryKw}? We've curated ${entry.alternatives.length} free options that can replace ${entry.paidTool} — no subscription required. Compare features, pricing & migration difficulty.`;
 
   return constructMetadata({
     title,
@@ -191,7 +196,10 @@ export default async function AlternativesPage({
       "@type": "ListItem",
       position: i + 1,
       name: alt.name,
-      url: alt.resourceId ? `${baseUrl}/directory/resource/${alt.resourceId}` : alt.url,
+      url:
+        alt.resourceId && hasContentPage(alt.resourceId)
+          ? `${baseUrl}/directory/resource/${alt.resourceId}`
+          : (alt.url || `/directory/search?q=${encodeURIComponent(alt.name)}`),
       description: alt.reason,
     })),
   };
@@ -628,27 +636,10 @@ export default async function AlternativesPage({
                     </Link>
                   ))}
               </div>
-              {/* 2026-12-21 GSC 内链修复：/directory/compare/*（718 条）此前只能靠
-                  sitemap 被发现（实测本页 0 条 compare 入链）。这里把当前工具的每个
-                  候选替代品直接链到对应的 A vs B 对比页，给 compare 簇补上真实入链。 */}
-              {entry.alternatives.length > 0 ? (
-                <div className="mt-10">
-                  <h2 className="text-xl font-bold mb-4">
-                    {entry.paidTool} vs Each Alternative
-                  </h2>
-                  <div className="flex flex-wrap gap-2">
-                    {entry.alternatives.map((alt) => (
-                      <Link
-                        key={`cmp-${toSlug(alt.name)}`}
-                        href={`/directory/compare/${tool}/${toSlug(alt.name)}`}
-                        className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
-                      >
-                        {entry.paidTool} vs {alt.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+              {/* 2026-12-27：原「{paidTool} vs Each Alternative」chips 已移除。
+                  它把每个替代品链到 /directory/compare/{tool}/{alt}，而那批组合页
+                  已全部 308 回本页 —— 等于一屏自链。对比信息本页上方的 Detailed
+                  Comparison Table 已经用一张表覆盖全部替代品，这里不再重复。 */}
 
               <div className="mt-6 text-center">
                 <Link href="/directory">
@@ -717,7 +708,7 @@ function AlternativeCard({
           </div>
           <div className="flex gap-2 flex-shrink-0">
             {alt.resourceId && (
-              <Link href={`/directory/resource/${alt.resourceId}`}>
+              <Link href={hasContentPage(alt.resourceId) ? `/directory/resource/${alt.resourceId}` : (alt.url || "#")}>
                 <Button variant="outline" size="sm">Details</Button>
               </Link>
             )}

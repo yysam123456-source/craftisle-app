@@ -10,7 +10,7 @@
  * merge silently mixes up values.
  */
 
-import { parseCsv, stringifyCsv, type CsvData } from "@/lib/csv-studio";
+import { parseCsv, stringifyCsv, type CsvData } from "../csv-studio";
 import { fail, ok, type ToolOutcome } from "./types";
 
 export interface CsvSource {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { RequestToolForm } from "@/components/feedback/RequestToolForm";
 import { Button } from "@/components/ui/button";
 import {
   GlassCard,
@@ -12,6 +13,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
+import { toolStyleOf, type ToolStyle } from "@/lib/tool-style";
 import {
   Search, X, Star, ArrowRight,
   FileText, Image, ImageIcon, Palette, Cpu, Shield, Code, Type, Layers,
@@ -78,6 +80,10 @@ export function ToolsClient({
   const [activeInputType, setActiveInputType] = useState<InputType | null>(null);
   const [localOnly, setLocalOnly] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>("Recommended");
+  // 首屏只渲染固定数量的卡片：599 张全量 SSR 会让 /tools 的 HTML 涨到 2.5 MB，
+  // 移动端首屏要十几秒。全量内链由 /categories/* 与各工具页 relatedTools 承担，
+  // 这里只在「用户主动展开 / 检索 / 筛选」时才渲染剩余部分。
+  const [showAll, setShowAll] = useState(false);
   const { favorites, toggle, isFavorited } = useFavorites();
   const { recent } = useRecentlyUsed();
 
@@ -89,7 +95,11 @@ export function ToolsClient({
    */
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const q = new URLSearchParams(window.location.search).get("category");
+    const sp = new URLSearchParams(window.location.search);
+    // ?q=：从首页搜索框 / 404 / 外链进来的检索词直接填进搜索框（之前只有 ?category= 生效）
+    const query = sp.get("q");
+    if (query) setSearch(query);
+    const q = sp.get("category");
     if (!q) return;
     const allowed = new Set(
       Object.values(slimTools)
@@ -280,8 +290,10 @@ export function ToolsClient({
     "pdf-workbench":       { from: "#dc2626", to: "#ea580c", icon: FileText },
   };
 
-  function getToolStyle(toolId: string) {
-    return TOOL_STYLE_MAP[toolId] || { from: "#6366f1", to: "#a855f7", icon: Cpu };
+  function getToolStyle(toolId: string, category?: string): ToolStyle {
+    // 手工表优先（个别工具需要点名），其余按「分类色系 + slug 关键词」生成，
+    // 覆盖 toolMeta 全量 —— 改造前 446 个工具共用同一个紫色 Cpu 图标。
+    return toolStyleOf(toolId, category, TOOL_STYLE_MAP as Record<string, ToolStyle>);
   }
 
   /**
@@ -381,6 +393,12 @@ export function ToolsClient({
       });
   }, [toolDirs, intentIndex, search, activeCategory, showFavoritesOnly, activeInputType, localOnly, isFavorited, sortMode, recent]);
 
+  const INITIAL_GRID = 96;
+  // 有检索或筛选时直接给全量：用户已经表达了明确意图，不该再让他多点一次。
+  const isFiltering =
+    Boolean(search) || Boolean(activeCategory) || showFavoritesOnly || Boolean(activeInputType) || localOnly;
+  const visible = showAll || isFiltering ? filtered : filtered.slice(0, INITIAL_GRID);
+
   const categoryCounts: Record<string, number> = {};
   const inputTypeCounts: Partial<Record<InputType, number>> = {};
   let localToolsCount = 0;
@@ -399,21 +417,51 @@ export function ToolsClient({
   return (
     <div>
       {/* Page Header */}
-      <section className="border-b bg-muted/30 py-12">
+      <section className="border-b bg-muted/30 py-7">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
-            <Badge variant="secondary" className="mb-4">
+            <Badge variant="secondary" className="mb-2">
               🛠️ Tools
             </Badge>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
               Free Online Tools
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              {toolDirs.length}+ free online tools, no download required.
+            <p className="mt-2 text-base text-muted-foreground">
+              {toolDirs.length}+ free online tools, no download required — works in your browser.
             </p>
           </div>
         </div>
       </section>
+
+      {/* 继续上次：最近打开过的工具（只存 id，不存文件） */}
+      {recent.length > 0 && (
+        <section className="border-b bg-background">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto py-2.5 text-sm">
+              <Clock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Continue where you left off
+              </span>
+              {recent.slice(0, 6).map((id) => {
+                const meta = slimTools[id];
+                if (!meta) return null;
+                return (
+                  <Link
+                    key={id}
+                    href={`/tools/${id}`}
+                    className="shrink-0 rounded-full border bg-card px-3 py-1 text-xs font-medium transition-colors hover:border-primary/40 hover:bg-muted/50"
+                  >
+                    {meta.title}
+                  </Link>
+                );
+              })}
+              <Link href="/recent" className="shrink-0 text-xs text-primary hover:underline">
+                See all →
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Search + Filter */}
       <section className="py-8 border-b">
@@ -567,7 +615,7 @@ export function ToolsClient({
       </section>
 
       {/* Tools Grid */}
-      <section className="py-16">
+      <section className="py-8">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <h2 className="text-2xl font-bold">
@@ -581,24 +629,62 @@ export function ToolsClient({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="text-center py-16 text-muted-foreground">
-              <p className="text-lg">No tools found.</p>
-              <Button
-                variant="link"
-                onClick={() => {
-                  setSearch("");
-                  setActiveCategory(null);
-                }}
-              >
-                Clear filters
-              </Button>
+            <div className="rounded-2xl border border-dashed px-6 py-12 text-center">
+              <p className="text-base font-medium text-foreground">
+                {search ? <>No tools match “{search}”.</> : "No tools match these filters."}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Try a simpler phrase, or jump straight to one of these common tasks:
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {["Compress image", "JSON formatter", "Base64", "QR code", "Convert image", "Regex"].map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => {
+                      setSearch(term);
+                      setActiveCategory(null);
+                      setShowFavoritesOnly(false);
+                    }}
+                    className="rounded-full border bg-card px-3 py-1.5 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-muted/50"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setSearch("");
+                    setActiveCategory(null);
+                    setShowFavoritesOnly(false);
+                    setActiveInputType(null);
+                    setLocalOnly(false);
+                  }}
+                >
+                  Clear search &amp; filters
+                </Button>
+                <Link
+                  href={`/contact?topic=tool-request&tool=${encodeURIComponent(search || "")}`}
+                  className="font-medium text-primary hover:underline"
+                >
+                  Tell us what tool you need →
+                </Link>
+              </div>
+              {search && (
+                <div className="mx-auto mt-5 max-w-xl">
+                  <RequestToolForm source="tools" prefill={search} compact />
+                </div>
+              )}
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((dirName) => {
+              {visible.map((dirName) => {
                 const meta = slimTools[dirName];
                 if (!meta) return null;
-                const grad = getToolStyle(dirName);
+                const grad = getToolStyle(dirName, meta.category);
                 const ToolIcon = grad.icon;
 
                 return (
@@ -694,6 +780,28 @@ export function ToolsClient({
                   </GlassCard>
                 );
               })}
+            </div>
+          )}
+
+          {/* 首屏只渲染 INITIAL_GRID 张卡；这里给出显式展开入口，避免用户以为只有这些 */}
+          {!isFiltering && !showAll && filtered.length > INITIAL_GRID && (
+            <div className="mt-10 text-center">
+              <Button
+                variant="outline"
+                size="lg"
+                className="rounded-xl px-6 font-semibold"
+                onClick={() => setShowAll(true)}
+              >
+                Show all {filtered.length} tools
+                <ArrowDownUp className="ml-2 h-4 w-4" />
+              </Button>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Showing {INITIAL_GRID} of {filtered.length} — or{" "}
+                <Link href="/categories/utility" className="text-primary underline underline-offset-2">
+                  browse by category
+                </Link>{" "}
+                to narrow it down.
+              </p>
             </div>
           )}
         </div>

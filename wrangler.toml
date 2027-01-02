@@ -1,0 +1,22 @@
+# Cloudflare Pages 项目配置
+#
+# 这份文件只负责「Pages Functions 的运行时」，不接管构建流程：构建命令（npm ci && npm run build:static）与输出目录（out）
+# 仍由 dashboard 管理。
+#
+# 为什么必须有 nodejs_compat：
+#   Prisma / @neondatabase/serverless 依赖 node:buffer、node:crypto 等 Node 内建模块，
+#   Workers 默认不提供，缺了这个标志会在 bundle 阶段或运行期直接崩。
+#
+# 为什么写 name：Pages 用 name 匹配项目，写错会导致 functions 部署到不存在的项目。
+name = "craftisle-git"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-27"
+compatibility_flags = ["nodejs_compat"]
+
+# ── 关于打包别名（重要）───────────────────────────────────────
+# app/api/**/route.ts 原本用 Next 的 @/ 别名。曾经想用下面的 [alias] 映射，
+# 本地 `wrangler pages functions build` 确实认，但**云端 Pages 构建会直接拒绝**：
+#   Configuration file for Pages projects does not support "alias"
+# 校验不过就连 build 阶段都进不去（实测部署 9df4f157 build failure）。
+# 所以最终方案是把 app/api 与 lib 下的 @/ 引用全部改写成相对路径（53 个文件），
+# 别名依赖归零 —— 这也是为什么这些文件里看起来是 ../../ 这种长路径。

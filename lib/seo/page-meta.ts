@@ -65,7 +65,7 @@ export const PAGE_META_BASE: Record<string, PageMeta> = {
     route: "/",
     title: "16,000+ Free Tools & Open Source",
     description:
-      "Browse 16,000+ free & open-source tools across 200+ categories. Find the best free alternatives to paid software, compare options, and use 100+ online tools — no signup, ever.",
+      "Browse 16,000+ free & open-source tools in 200+ categories — find free alternatives to paid software and 100+ online tools. No signup, ever.",
     provenance: "verified",
     lastOptimized: "2026-08-19",
   },

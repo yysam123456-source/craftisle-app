@@ -4,7 +4,7 @@
  * the whole `toolMeta` record (≈500 KB of FAQ/prose) into their bundle.
  *
  * `lib/tools.ts` re-exports all three symbols, so every existing
- * `import { CATEGORIES } from "@/lib/tools"` keeps working unchanged.
+ * `import { CATEGORIES } from "./tools"` keeps working unchanged.
  */
 
 export const CATEGORIES = {

@@ -1,9 +1,12 @@
 import { clipTitleSubject } from "@/lib/seo/title";
+import { clampMetaDescription } from "@/lib/utils";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { generatedContentMap } from "@/lib/generated-content-map";
+import { getGeneratedContentByName, getGeneratedContentById, namesMatch } from "@/lib/generated-content-index";
 import { getToolMatches } from "@/lib/software-tool-map";
 import { getAlternativeBySlug, getAlternativeReverseIndex, toSlug } from "@/lib/alternatives";
 import type { Metadata } from "next";
@@ -52,7 +55,7 @@ function generateBreadcrumbJsonLd(resource: Resource, baseUrl: string) {
         "@type": "ListItem",
         "position": 3,
         "name": resource.categoryName || "Tools",
-        "item": `${baseUrl}/directory/${resource.category || ""}`
+        "item": `${baseUrl}${resourceCategoryHref(resource.category || "")}`
       },
       {
         "@type": "ListItem",
@@ -94,7 +97,9 @@ import {
   generateAdvantages,
   findSimilarResources,
   generateUsageTips,
+  hasContentPage,
 } from "@/lib/fmhy-data";
+import { resourceCategoryHref } from "@/lib/selfhosted-catalog";
 import { Share2, Twitter, MessageSquare } from "lucide-react";
 
 // Helper: get contextual icon for advantage text
@@ -119,9 +124,24 @@ const baseUrl = "https://craftisle.com";
 export const revalidate = 21600; // 6小时 ISR
 export const dynamicParams = true;
 export async function generateStaticParams() {
-  // 按综合评分取 TOP 50 预渲染（覆盖首页各板块展示的资源）
-  const top = getHotResourcesByScore(50);
-  return top.map((r) => ({ id: r.id }));
+  // 2026-12-27：转 Cloudflare Pages 静态托管，免费层 20,000 文件/站点是硬上限。
+  //
+  // 关键事实（实测）：19,591 个资源里有 18,709 个是「纯跳板页」——本文件第 333 行的
+  // `if (!richInfoIds.has(id) && !handwritten) redirect(resource.url)` 会直接把构建
+  // 结果变成跳转壳，既不承载正文、也不承载 SEO 价值（GSC 中资源页仅 7 个有曝光、0 点击）。
+  // 因此静态站只预渲染「真正有内容」的 882 个（richInfoInfo ∪ 手写），
+  // 跳板页不预渲染，避免用空壳白占数千个文件配额。
+  //
+  // STATIC_RESOURCE_LIMIT>0 时在内容页集合上再做上限截断（用于压构建时长/文件数）。
+  const richIds = getRichInfoResourceIds();
+  const withContent = getAllResources().filter(
+    (r) => richIds.has(r.id) || isHandwrittenResource(r.id),
+  );
+  const limit = Number(process.env.STATIC_RESOURCE_LIMIT || 0);
+  const picked = limit > 0 ? withContent.slice(0, limit) : withContent;
+  if (picked.length > 0) return picked.map((r) => ({ id: r.id }));
+  // 兜底：内容页集合为空时保持原行为（TOP 50）
+  return getHotResourcesByScore(50).map((r) => ({ id: r.id }));
 }
 
 // ── Metadata ────────────────────────────────────────────
@@ -137,11 +157,14 @@ export async function generateMetadata({
   const title = `${resource.name} Review — Free ${resource.categoryName || "Online"} Tool`;
     const cleanDesc = cleanDescription(resource.description);
   const generatedContent = loadGeneratedContent(id);
-  const description = generatedContent?.introduction
-    ? generatedContent.introduction.slice(0, 155) + "..."
-    : resource.description?.length > 155
-      ? resource.description.slice(0, 152) + "..."
-      : resource.description || `${resource.name} is a free ${resource.categoryName || "online"} resource listed in the Craftisle directory.`;
+  // 2026-12-28：原来用 slice(0,155)+"..." 硬切，会切断单词、且 21 个页面仍超 170 字符。
+  // 统一走 clampMetaDescription（句号优先、词边界退让），控制到 158 字符内。
+  const description = clampMetaDescription(
+    generatedContent?.introduction
+      ? generatedContent.introduction
+      : resource.description ||
+          `${resource.name} is a free ${resource.categoryName || "online"} resource listed in the Craftisle directory.`,
+  );
 
   const canonicalUrl = `${baseUrl}/directory/resource/${resource.id}`;
 
@@ -182,6 +205,7 @@ export async function generateMetadata({
       title: clipTitleSubject(generatedContent ? `${resource.name} — In-Depth Review` : title),
       description,
       siteName: "Craftisle",
+      images: ["https://craftisle.com/og-image.png"],
     },
     twitter: {
       card: "summary",
@@ -276,10 +300,13 @@ interface GeneratedContent {
 }
 
 function loadGeneratedContent(resourceId: string, resourceName?: string): GeneratedContent | null {
-  // Use import map (bundled at build time) instead of readFileSync
-  // readFileSync fails on Vercel serverless for deeply nested public/ files
-  const direct = generatedContentMap[resourceId];
-  if (direct) return direct;
+  // 查找顺序（2026-12-27 修正）：
+  //   1) 按产品名 —— fmhy 数据同步会让 id 漂移，实测有 9 条内容因此渲染到了
+  //      错误的产品页（Google AI Studio 页显示 DeepSeek 的介绍）。名称不漂移。
+  //   2) 按 {source}--{name-slug} —— 其他数据源的键本来就是按名生成的，稳定。
+  //   3) 按 id 兜底 —— 仅在名称对不上时使用（如产品改名）。
+  const byName = getGeneratedContentByName(resourceName);
+  if (byName) return byName;
 
   if (resourceName) {
     const slug = resourceName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -289,6 +316,8 @@ function loadGeneratedContent(resourceId: string, resourceName?: string): Genera
     if (ffd) return ffd;
   }
 
+  const byId = getGeneratedContentById(resourceId);
+  if (byId && namesMatch(byId.name, resourceName)) return byId;
   return null;
 }
 
@@ -394,7 +423,7 @@ export default async function ResourceDetailPage({
         "@type": "ListItem",
         position: 3,
         name: resource.categoryName || "Category",
-        item: `${baseUrl}/directory/${resource.category}`,
+        item: `${baseUrl}${resourceCategoryHref(resource.category)}`,
       },
       {
         "@type": "ListItem",
@@ -448,7 +477,7 @@ export default async function ResourceDetailPage({
               </Link>
               <span>/</span>
               <Link
-                href={`/directory/${resource.category}`}
+                href={resourceCategoryHref(resource.category)}
                 className="hover:text-foreground transition-colors"
               >
                 {resource.categoryIcon} {resource.categoryName}
@@ -467,7 +496,7 @@ export default async function ResourceDetailPage({
             <div className="max-w-4xl mx-auto">
               {/* Back link */}
               <Link
-                href={`/directory/${resource.category}`}
+                href={resourceCategoryHref(resource.category)}
                 className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -496,12 +525,12 @@ export default async function ResourceDetailPage({
                     <div>
                       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl flex items-center gap-3 flex-wrap">
                         {resource.name}
-                        <Badge variant="outline" className={`text-xs font-mono ${resourceScore >= 80 ? 'text-green-600 border-green-300' : resourceScore >= 60 ? 'text-yellow-600 border-yellow-300' : 'text-gray-600 border-gray-300'}`}>
-                          Score: {resourceScore}/100
-                        </Badge>
                       </h1>
-                                            {/* Score breakdown — mini progress bars */}
-                                            <ScoreBreakdown resource={resource} />
+                      {/* 2026-12-27：移除 H1 里的「Score: N/100」徽章与细分评分条。
+                          那是启发式算法给的内部质量分，实测大量资源只有 10 分上下，
+                          把低分直接摆在标题上既不自证也无助于用户决策，还会给搜索引擎
+                          一个「这页自己都说内容不行」的信号。评分改为只做内部治理门槛
+                          （见 getRichInfoResourceIds 的充实度判定），不再对外展示。 */}
                       <p className="mt-1 text-muted-foreground text-sm">{hostname}</p>
                       {/* User Rating */}
                       <StarRating resourceId={resource.id} size="sm" />
@@ -660,7 +689,7 @@ export default async function ResourceDetailPage({
                       {altEntry.alternatives.slice(0, 10).map((alt) => (
                         <Link
                           key={`cmp-${toSlug(alt.name)}`}
-                          href={`/directory/compare/${toSlug(resource.name)}/${toSlug(alt.name)}`}
+                          href={`/directory/alternatives/${toSlug(resource.name)}`}
                           className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
                         >
                           {resource.name} vs {alt.name}
@@ -698,7 +727,7 @@ export default async function ResourceDetailPage({
                     {listedAsAlternativeFor.slice(0, 12).map((p) => (
                       <Link
                         key={`revcmp-${p.paidSlug}`}
-                        href={`/directory/compare/${p.paidSlug}/${selfSlug}`}
+                        href={`/directory/alternatives/${p.paidSlug}`}
                         className="rounded-full border bg-card px-3 py-1.5 text-xs hover:border-primary hover:shadow-sm transition-colors"
                       >
                         {p.paidName} vs {resource.name}
@@ -908,27 +937,11 @@ export default async function ResourceDetailPage({
                 ) : null;
               })()}
 
-              {/* "How Does It Compare?" section */}
-              {(() => {
-                // Find related compare pages
-                const compareUrl = `/directory/compare/${resource.id.split("-")[0]}`;
-                return (
-                  <div className="mt-6 p-5 bg-blue-50/50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800 animate-fade-up">
-                    <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                      <ArrowRight className="h-5 w-5 text-blue-600" />
-                      How Does It Compare?
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      View detailed comparison of {resource.name} vs other popular tools
-                    </p>
-                    <Link href={`/directory/compare/${resource.category.toLowerCase()}/${resource.id.split("-")[0]}`}>
-                      <Button variant="outline" size="sm" className="gap-2">
-                        View Comparison <ArrowRight className="h-3.5 w-3.5" />
-                      </Button>
-                    </Link>
-                  </div>
-                );
-              })()}
+              {/* 2026-12-27：原「How Does It Compare?」卡片已移除。
+                  它拼的 URL 是 `/directory/compare/{category}/{id 前缀}`（例如
+                  /directory/compare/artificial-intelligence/artificial），从来就不对应
+                  任何真实对比页 —— 一直是个 404 内链。compare 组合页收敛后更无从指向，
+                  且 mutate 目标只有 alternatives/{paidTool}，与本页语义不符。 */}
 
               {/* "Similar Tools" section */}
               {(() => {
@@ -941,7 +954,12 @@ export default async function ResourceDetailPage({
                     </h3>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {similar.map((r) => (
-                        <Link key={r.id} href={`/directory/resource/${r.id}`} className="group">
+                        <Link
+                          key={r.id}
+                          href={hasContentPage(r.id) ? `/directory/resource/${r.id}` : (r.url || "/directory")}
+                          {...(hasContentPage(r.id) ? {} : { target: "_blank", rel: "noopener noreferrer nofollow" })}
+                          className="group"
+                        >
                           <div className="p-4 rounded-lg border bg-muted/30 hover:border-primary/40 hover:shadow-sm transition-all">
                             <div className="flex items-center justify-between mb-2">
                               <h4 className="font-medium text-sm group-hover:text-primary transition-colors">
@@ -991,7 +1009,7 @@ export default async function ResourceDetailPage({
                           href={`/tools/${m.slug}`}
                           className="flex items-center gap-3 rounded-lg border bg-card p-3 text-sm hover:shadow-sm"
                         >
-                          <span className="text-xl">{m.icon}</span>
+                          <ToolIcon toolId={m.slug} category={m.category} size="sm" />
                           <span className="min-w-0">
                             <span className="block font-medium hover:underline">{m.title}</span>
                             <span className="block truncate text-xs text-muted-foreground">{m.desc}</span>
@@ -1044,13 +1062,13 @@ export default async function ResourceDetailPage({
                     <ExternalLink className="h-4 w-4" />
                   </Button>
                 </a>
-                <Link href={`/directory/compare/${resource.category.toLowerCase()}/${resource.id.split("-")[0]}`}>
+                <Link href="/directory/alternatives">
                   <Button variant="outline" size="lg" className="gap-2">
                     <ArrowRight className="h-4 w-4" />
-                    Compare
+                    See Alternatives
                   </Button>
                 </Link>
-                <Link href={`/directory/${resource.category}`}>
+                <Link href={resourceCategoryHref(resource.category)}>
                   <Button variant="outline" size="lg" className="gap-2">
                     <BookOpen className="h-4 w-4" />
                     More {resource.categoryName} Tools
@@ -1106,7 +1124,7 @@ export default async function ResourceDetailPage({
                   </GlassCardHeader>
                   <GlassCardContent>
                     <Link
-                      href={`/directory/${resource.category}`}
+                      href={resourceCategoryHref(resource.category)}
                       className="font-medium hover:text-primary transition-colors"
                     >
                       {resource.categoryIcon} {resource.categoryName}
@@ -1245,7 +1263,7 @@ export default async function ResourceDetailPage({
                   ))}
                 </div>
                 <div className="mt-8 text-center">
-                  <Link href={`/directory/${resource.category}`}>
+                  <Link href={resourceCategoryHref(resource.category)}>
                     <Button variant="outline">
                       View All {resource.categoryName} Tools →
                     </Button>

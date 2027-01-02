@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { categoryHrefForName } from "@/lib/fmhy-data";
 import {
   GlassCard,
   GlassCardContent
@@ -10,6 +11,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/utils";
 import { getAllCategories, getStats, getAllResources } from "@/lib/fmhy-data";
+import { getPublishedEntries } from "@/lib/selfhosted-catalog";
 import giveawaysJson from "@/public/data/radar/giveaways.json";
 import { activeGiveaways, type GiveawayFile } from "@/lib/giveaways";
 import { getToolMatches } from "@/lib/software-tool-map";
@@ -61,6 +63,9 @@ function loadHomeBlocks() {
 
 export default async function ResourcesPage() {
   const categories = getAllCategories();
+  // 2026-12-28：self-hosted 目录（21 个厚分类 / 580+ 开源项目）的入口数据
+  const selfhostedEntries = getPublishedEntries();
+  const selfhostedTotal = selfhostedEntries.reduce((sum, e) => sum + e.count, 0);
   const stats = getStats();
   const totalCount = stats.total || 16000;
 
@@ -88,7 +93,7 @@ export default async function ResourcesPage() {
         "@type": "ListItem",
         position: index + 1,
         name: cat.name,
-        url: `https://craftisle.com/directory/${encodeURIComponent(cat.name)}`,
+        url: `https://craftisle.com${categoryHrefForName(cat.name)}`,
         description: `${cat.count} resources`,
       })),
     },
@@ -220,6 +225,26 @@ export default async function ResourcesPage() {
         </div>
       </section>
 
+      {/* ===== 1.5 Self-hosted 目录入口（2026-12-28）===== */}
+      {selfhostedTotal > 0 ? (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-8">
+          <Link
+            href="/directory/self-hosted"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/30 px-5 py-4 transition-colors hover:border-primary"
+          >
+            <span className="text-sm">
+              <span className="font-semibold">Self-hosted catalog</span>
+              <span className="text-muted-foreground">
+                {" "}
+                — {selfhostedTotal} open-source apps in {selfhostedEntries.length} categories you can run on your own
+                hardware
+              </span>
+            </span>
+            <span className="text-sm font-medium text-primary">Browse →</span>
+          </Link>
+        </section>
+      ) : null}
+
       {/* ===== 2. Top Categories ===== */}
       <TopCategories />
 
@@ -278,7 +303,7 @@ export default async function ResourcesPage() {
           <div className="grid sm:grid-cols-3 gap-5">
             {/* GlassCard 1: Tool Comparisons — 数据驱动 */}
             <Link
-              href={comparisonsBlock ? "/directory/compare" : "/directory/compare"}
+              href="/directory/alternatives"
               className="no-underline group"
             >
               <GlassCard className="hover:border-primary/50 hover:shadow-md transition-all h-full">

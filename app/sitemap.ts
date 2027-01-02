@@ -1,14 +1,19 @@
 import { MetadataRoute } from "next";
-import { toolMeta } from "@/lib/tools";
+import { CATEGORY_MERGED_SLUGS } from "@/lib/seo/landing-pages";
+import { toolMeta, CATEGORY_LIST } from "@/lib/tools";
 import { getAllCategories, getAllResources, getHandwrittenResourceIds, isHandwrittenResource } from "@/lib/fmhy-data";
 import { getAllAlternativeSlugs, getCombinedMap, toSlug, type AlternativeEntry } from "@/lib/alternatives";
 import { DOMAINS } from "@/lib/unified-categories";
 import { BLOG_CATEGORIES } from "@/config/blog";
+import { LANDING_PAGES } from "@/lib/seo/landing-pages";
+import { COMPETITOR_MAP } from "@/lib/seo/compare-competitors";
+import taskPagesData from "@/data/task-pages.json";
 import { allPosts, allGuides } from "contentlayer/generated";
 import { CONVERT_PAIRS } from "@/lib/convert/pairs";
 import { STANDALONE_TOOL_PATHS } from "@/lib/tool-seo";
 import { INPUT_TYPES } from "@/lib/tool-input-types";
 import { eligibleIds } from "@/lib/content-seo/eligibility";
+import { getPublishedSlugs } from "@/lib/selfhosted-catalog";
 import { CONTENT_ROUTES } from "@/lib/content-seo/config";
 import { listTranslationLangs } from "@/lib/content-seo/loaders";
 import { readFileSync, readdirSync, existsSync } from "fs";
@@ -67,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { url: `${baseUrl}/`, priority: 1.0, changeFreq: "daily" as const },
     { url: `${baseUrl}/tools`, priority: 0.8, changeFreq: "weekly" as const },
+    { url: `${baseUrl}/categories`, priority: 0.7, changeFreq: "weekly" as const },
     { url: `${baseUrl}/presets`, priority: 0.7, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-image-tools`, priority: 0.8, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-dev-tools`, priority: 0.8, changeFreq: "weekly" as const },
@@ -86,6 +92,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 实测 sitemap.xml 里这 3 条 URL 各出现 2 次。故删除。
     { url: `${baseUrl}/about/craftisle-vs-craft-island`, priority: 0.7, changeFreq: "monthly" as const },
     { url: `${baseUrl}/directory`, priority: 0.7, changeFreq: "weekly" as const },
+    // 2026-12-28: self-hosted 目录（1 个索引 + 21 个厚分类页）。
+    // 只收「资源 ≥16 且有手写导语」的分类；更低门槛的子分类继续留在 /directory 总索引里，
+    // 不提交进 sitemap —— 薄页进 sitemap 只会制造「已抓取-尚未编入索引」。
+    { url: `${baseUrl}/directory/self-hosted`, priority: 0.7, changeFreq: "weekly" as const },
+    ...getPublishedSlugs().map((slug) => ({
+      url: `${baseUrl}/directory/self-hosted/${slug}`,
+      priority: 0.65,
+      changeFreq: "weekly" as const,
+    })),
     // 🔴 2026-12-22：/directory/best/* 此前完全不在 sitemap —— `audit:sitemap-coverage`
     // 长期挂 1 条红灯：4 个页面合计 165 次真实曝光（46/46/41/32 imp）却只能靠外链被动被发现。
     // 只收这 4 个「已有真实曝光」的基址，不做全量收：
@@ -149,29 +164,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 此前只遍历手写 ALTERNATIVES_MAP，导致 ~125 个已渲染页面从未进入 sitemap。
   // 同时它的 toSlug() 与路由 getAlternativeBySlug() 的匹配规则一致，
   // 旧的 tool.toLowerCase().replace(/\s+/g,"-") 对含特殊字符的名称会算出不一致的 slug。
-  const alternativePages = getAllAlternativeSlugs().map((slug) => ({
+  const alternativePages: MetadataRoute.Sitemap = getAllAlternativeSlugs().map((slug) => ({
     url: `${baseUrl}/directory/alternatives/${encodeURIComponent(slug)}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
+  // 2026-12-27：alternatives 枢纽页（148 个付费工具的 A–Z 索引）。
+  // compare 收敛后这一簇的父节点，此前没有入口页，只能靠 sitemap 发现。
+  alternativePages.push({
+    url: `${baseUrl}/directory/alternatives`,
+    changeFrequency: "weekly" as const,
+    priority: 0.75,
+  });
 
-  // 🔴 2026-12-16: 对比页（/directory/compare/[a]/[b]）此前完全不在 sitemap。
-  //    generateStaticParams 生成 ~600 个真实对比页，GSC 实测 11 页有曝光（125 imp），
-  //    其中 google gemini vs chatgpt / google meet cost vs zoom 等是「有曝光零点击」
-  //    高意图词 —— 页面存在、有内容，但搜索引擎无法从 sitemap 发现/更新。
-  //    与 generateStaticParams 用完全相同的 getCombinedMap + toSlug 保证 URL 一致。
-  const compareMap = getCombinedMap();
+  // 🔴 2026-12-27: 对比组合页（/directory/compare/[a]/[b]）移出 sitemap。
+  //
+  // 12-16 时把它们加进来，是因为「页面存在、有内容，但搜索引擎发现不了」。
+  // 但后续实测推翻了那个判断：
+  //   - 同一付费工具下的多个组合页共享 60~80% 文字（组内 3-gram Jaccard
+  //     final-cut-pro 0.643 / framer 0.783），共享的是 Why-Switching、
+  //     Pain-Points、Side-by-Side 这几段只跟付费工具有关的内容；
+  //   - 718 个组合页占 sitemap 39.7%，只有 71 个曾有过曝光（3136 次）、点击 0；
+  //   - 这正是 Google 规模化内容政策点名的「拼贴内容」形态。
+  //
+  // 现在这些 URL 全部 308 到 /directory/alternatives/{paidTool}（见 public/_redirects），
+  // 由那一页用一张表横向对比该付费工具的全部替代品。sitemap 只留 alternatives，
+  // 不再收录会跳转的 URL —— sitemap 里出现 3xx 本身就是质量信号问题。
   const comparePages: MetadataRoute.Sitemap = [];
-  for (const entry of Object.values(compareMap) as AlternativeEntry[]) {
-    for (const alt of entry.alternatives || []) {
-      comparePages.push({
-        url: `${baseUrl}/directory/compare/${toSlug(entry.paidTool)}/${toSlug(alt.name)}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.5,
-      });
-    }
-  }
-  console.log(`[sitemap] compare pages: ${comparePages.length}`);
+  console.log(`[sitemap] compare pages: 0（已收敛到 alternatives）`);
 
   // ★ 新增：MDX 博客文章
   const mdxBlogPages = allPosts.map((post) => ({
@@ -218,8 +238,57 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // ★ 工具使用教程页（/blog/how-to/<tool>）—— 覆盖 toolMeta 全量 600 个工具，
+  //   与 generateStaticParams 同源，一一对应不会出现 404。实测中位 2954 字符、
+  //   最薄 1927 字符，全部为实内容（step-by-step + 用例 + FAQ），非模板空壳。
+  //   此前整簇未进 sitemap，等于 600 个长尾页对搜索引擎不可见。
+  // 2027-01-02：media-downloader 已改 noindex（AdSense 版权风险 + 0 曝光），不进 sitemap。
+  const NOINDEX_TOOL_IDS = new Set(["media-downloader"]);
+  const howToPages: MetadataRoute.Sitemap = Object.keys(toolMeta)
+    .filter((tool) => !NOINDEX_TOOL_IDS.has(tool))
+    .map((tool) => ({
+    url: `${baseUrl}/blog/how-to/${tool}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  // ★ 工具分类页（/categories/<key>）—— 13 个类目页此前完全不在 sitemap 里，
+  //   而它们是「按用途浏览」的唯一落点（/tools 是巨型索引）。0 工具的类目不收录，
+  //   与 generateStaticParams 的过滤口径一致。
+  const toolCategoryPages: MetadataRoute.Sitemap = CATEGORY_LIST.filter(({ label }) =>
+    Object.values(toolMeta).some((m) => m.category === label),
+  ).map(({ key }) => ({
+    url: `${baseUrl}/categories/${key}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  // ★ SEO 落地页（/l/<slug>）—— 站内只有 /tools 底部一列入口，此前同样不在 sitemap。
+  // 与 /categories/<key> 同义的 11 个落地页已 301 到分类页，不能再进 sitemap
+  // （否则等于让 Google 反复抓 301 浪费预算）。
+  const seoLandingPages: MetadataRoute.Sitemap = Object.keys(LANDING_PAGES)
+    .filter((slug) => !CATEGORY_MERGED_SLUGS.includes(slug))
+    .map((slug) => ({
+    url: `${baseUrl}/l/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  // 2027-01-01（v2 P2-3）：任务词页 /use/<slug>（50 个）与竞品对比页 /compare/<slug>（20 个）
+  const taskPages: MetadataRoute.Sitemap = (taskPagesData.tasks || []).map((t) => ({
+    url: `${baseUrl}/use/${t.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.65,
+  }));
+  const competitorComparePages: MetadataRoute.Sitemap = Object.keys(COMPETITOR_MAP).map((slug) => ({
+    url: `${baseUrl}/compare/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const otherPages = [
     { url: `${baseUrl}/compare`, priority: 0.6, changeFreq: "monthly" as const },
+    { url: `${baseUrl}/use`, priority: 0.6, changeFreq: "monthly" as const },
   ].map((r) => ({
     url: r.url,
     changeFrequency: r.changeFreq,
@@ -245,20 +314,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // 🔴 2026-12-27：工具页权重从 0.6/monthly 提到 0.8/weekly。
+  //
+  // 定位调整后（方案 A：以原创工具站为主身份），/tools 才是主站的核心资产：
+  // 600 个工具页全部带 howToUse / faq / useCases / relatedTools，是本站唯一
+  // 「原创、可回访、不依赖上游数据」的内容；而 directory 降级为补充资源库。
+  // 此前给工具页 0.6、给 compare 组合页 0.5，等于把最强的资产和最强的负资产
+  // 摆在同一个权重档位上，与产品定位正好相反。
   const toolPages = Object.keys(toolMeta)
-    .filter((id) => !standaloneIds.has(id))
+    .filter((id) => !standaloneIds.has(id) && !NOINDEX_TOOL_IDS.has(id))
     .map((id) => ({
       url: `${baseUrl}/tools/${id}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
     }));
 
-  // ★ T1 主题权威落地页（craftisle 侧）
-  // 2026-12-21 GSC 修复：/l/* 的 canonical 指向 pdf.craftisle.com/tools/*（有意把
-  // 关键词权重合并到独立站），所以这些 URL 在 Google 眼里是「备用网页」——
-  // 事实也如此：审计实测 /l/merge-pdf 等 6 条 canonical 全部外指，GSC 报
-  // 「备用网页（有适当的规范标记）」54 条。既然自身不参与索引，就不该再进 sitemap。
-  const landingPages: Array<{ url: string; changeFrequency: "weekly"; priority: number }> = [];
+  // 2026-12-29：原先这里有一个恒为空的 landingPages 数组，注释说「/l/* 的 canonical
+  // 外指 pdfcraft，所以不进 sitemap」——但 /l/* 其实一直由上面的 seoLandingPages
+  // 收录，两处注释与代码互相矛盾（等于不停把「备用网页」提交给 Google）。
+  // canonical 已改为自指（见 app/(workbench)/l/[slug]/page.tsx），矛盾自然消失，
+  // 空数组一并删除，避免后人再被误导。
 
   // ★ 多语种资源详情页（**只收录磁盘上真实存在翻译文件的语言**）
   //
@@ -317,6 +392,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
+  // ★ 2026-12-27：Public APIs 的 51 个分类表格页（/api-finder/category/<slug>）。
+  //   此前 1,544 条 API 只靠 6 条 URL 承载 —— 数据全在 JSON 里，搜索引擎看不到。
+  //   但不为单条 API 建详情页：这批 description 中位长度 42 个字符，单条撑不起
+  //   一页，硬拆就是刚砍掉的那 1,416 个资源页（上游一句话 + 模板 = 规模化薄内容）。
+  //   改为每个分类一页、一页一张对比表（认证方式 / HTTPS / CORS），
+  //   一个页面同时服务多条 API 的检索需求，且表格是上游 README 没有的形态。
+  const apiCategoryPages: MetadataRoute.Sitemap = (getAllCategories("public-apis") ?? [])
+    .filter((c) => typeof c.slug === "string" && c.slug.startsWith("pa-"))
+    .map((c) => ({
+      url: `${baseUrl}/api-finder/category/${c.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.65,
+    }));
+
   // ★ 2026-12-18（T5）：多语言试点页，只枚举磁盘上真实存在的人工审校文件。
   //   self-canonical + en/zh-CN alternates；无真实 lastmod 源，故不输出 lastModified。
   const translatedFinderPages = listTranslationLangs().map((lang) => {
@@ -345,18 +434,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...multiLangPages,
     ...alternativePages,
     ...comparePages,
+    ...taskPages,
+    ...competitorComparePages,
     ...mdxBlogPages,
     ...blogCategoryPages,
     ...guidePages,
     ...reviewPages,
     ...toolBlogPages,
+    ...howToPages,
+    ...toolCategoryPages,
+    ...seoLandingPages,
     providerHubPage,
     ...providerDetailPages,
+    ...apiCategoryPages,
     ...translatedFinderPages,
     ...otherPages,
     ...toolPages,
     ...standaloneToolPages,
-    ...landingPages,
     ...convertPairPages,
   ];
   const seen = new Set<string>();

@@ -13,7 +13,7 @@
  */
 
 import { fail, ok, type ToolOutcome } from "./types";
-import { inferSchema, type JsonSchemaNode } from "@/lib/json-studio";
+import { inferSchema, type JsonSchemaNode } from "../json-studio";
 
 export interface ZodGenOptions {
   /** Root type / schema name (must be a valid identifier). */

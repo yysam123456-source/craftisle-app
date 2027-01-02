@@ -10,7 +10,7 @@ export function DecisionGuide() {
     {
       question: "I need an AI coding assistant",
       options: [
-        { text: "I want GitHub integration", href: "/directory/compare/github-copilot/continue-dev", cta: "Compare Copilot vs Continue" },
+        { text: "I want GitHub integration", href: "/directory/alternatives/github-copilot", cta: "See Copilot alternatives" },
         { text: "I'm looking for a free option", href: "/directory/resource/artificial-intelligence-0001", cta: "Try ChatGPT" },
         { text: "I need local/private AI", href: "/directory/best/artificial-intelligence", cta: "View Private AI Tools" },
       ],

@@ -8,11 +8,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 
 import { CONTENT_ROUTES } from "@/lib/content-seo/config";
 import { listTranslationLangs, loadTranslation } from "@/lib/content-seo/loaders";
-import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb-schema";
+import { buildBreadcrumbJsonLd, visibleCrumbs, type Crumb } from "@/lib/breadcrumb-schema";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { constructMetadata } from "@/lib/utils";
 
 interface PageProps {
@@ -50,6 +50,13 @@ export default async function TranslatedFinderPage({ params }: PageProps) {
   if (!translation) notFound();
 
   const selfUrl = `${SITE}${CONTENT_ROUTES.translated(lang)}`;
+  const CRUMBS: Crumb[] = [
+    { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
+    { name: "API Finder", path: CONTENT_ROUTES.finder },
+    { name: translation.h2[0], path: CONTENT_ROUTES.translated(lang) },
+  ];
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -70,24 +77,14 @@ export default async function TranslatedFinderPage({ params }: PageProps) {
         acceptedAnswer: { "@type": "Answer", text: item.a },
       })),
     },
-    buildBreadcrumbJsonLd([
-      { name: "Home", path: "/" },
-      { name: "API Finder", path: CONTENT_ROUTES.finder },
-      { name: translation.h2[0], path: CONTENT_ROUTES.translated(lang) },
-    ]),
+    buildBreadcrumbJsonLd(CRUMBS),
   ];
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="mx-auto max-w-3xl space-y-8 px-4 py-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <Link href={CONTENT_ROUTES.finder} className="hover:text-foreground">API Finder</Link>
-          <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          <span className="font-medium text-foreground">{lang}</span>
-        </nav>
+        <Breadcrumbs items={visibleCrumbs(CRUMBS)} />
 
         <header className="space-y-3">
           <h1 className="text-2xl font-bold">{translation.title}</h1>

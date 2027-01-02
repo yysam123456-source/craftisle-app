@@ -5,7 +5,7 @@
  * Popular 是数据（按 toolMeta.stars 自动排）。两者互不覆盖。
  * 只维护 Featured，Popular 由 stars 自动算。
  */
-import { CATEGORIES } from "@/lib/tools";
+import { CATEGORIES } from "./tools";
 
 export const FEATURED_BY_KEY: Record<string, string[]> = {
   [CATEGORIES.encryption]: ["hash", "jwt", "password-generator"],

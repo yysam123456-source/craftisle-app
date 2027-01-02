@@ -94,7 +94,10 @@
     --chart-5: 210 40% 76%;             /* 浅蓝 */
   }
   .theme {
-    --animate-bg-position: bg-position 3s infinite alternate;
+    /* 2026-12-28：原为 `3s infinite alternate`。h1 内嵌该动画导致 Chrome 把首屏
+       最大文本块视为「持续变化」而推迟 LCP（实测首页移动端 LCP 9.4s、FCP 1.2s）。
+       改为有限次、结束后停在最终态：视觉仍是「渐变入场流动」，但不再无限重绘。 */
+    --animate-bg-position: bg-position 3s ease-in-out 3 alternate forwards;
   }
 }
 
@@ -222,6 +225,23 @@
 .animate-fade-in     { animation: fade-in 0.5s ease-out both; }
 .animate-scale-in    { animation: scale-in 0.5s ease-out both; }
 
+/* 首屏专用入场：只位移、不透明过渡。
+   原因（2026-12-29）：fade-in-up 的 0% 是 opacity:0，配合 fill-mode both
+   会让元素在动画启动前完全不可见；Hero 的 h1 正是 LCP 元素，等于把
+   LCP 推迟到动画结束（移动端主线程忙时会到数秒）。rise 不做透明度，
+   首帧即可绘制，动画只负责"从下方滑入"的观感。 */
+@keyframes rise {
+  0%   { transform: translateY(24px); }
+  100% { transform: translateY(0); }
+}
+.animate-rise { animation: rise 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise, .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
+    animation: none !important;
+  }
+}
+
 /*  stagger 延迟（给子元素用） */
 .stagger-1 { animation-delay: 0.1s; }
 .stagger-2 { animation-delay: 0.2s; }
@@ -232,3 +252,14 @@
 
 /* scroll-margin 给锚点跳转用 */
 .scroll-mt { scroll-margin-top: 80px; }
+/* 2026-12-29：首页 H1 渐变流动文字的动画基准。
+   放全局（不在 @layer 内）以免被 v3 的 content 扫描漏掉；
+   与 components/animata/text/animated-gradient-text.tsx 的内联样式配套。 */
+@keyframes craftisle-bg-slide {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}

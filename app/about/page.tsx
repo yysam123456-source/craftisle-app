@@ -16,8 +16,23 @@ export const metadata = constructMetadata({
 });
 
 export default function AboutPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: 'About Craftisle',
+    description: 'Learn about Craftisle — a free online tools platform built for creators and developers.',
+    url: 'https://craftisle.com/about',
+    isPartOf: { "@type": "WebSite", name: "Craftisle", url: "https://craftisle.com" },
+    inLanguage: "en",
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <main className="flex-1">
         <div className="container mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
           {/* Page header */}

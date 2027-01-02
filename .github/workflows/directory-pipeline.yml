@@ -8,7 +8,7 @@ name: Directory Pipeline (投稿自动审核 · 自动上线 · 30 天复验)
 #          → 通过 = stage publish_pending；不通过 = 落库 rejected + 回信（带报告）
 #        · 到点（30 天）的已上线条目自动复验：正常推后 30 天；掉分预警 14 天后再看；死链/P0 失败 = remove_pending
 #   ② 把 publish 队列合并进 data/new-listings.json（幂等；remove 队列对应删除）
-#   ③ commit + push 到部署分支 feat/cf-pages-static → Cloudflare Pages 自动构建
+#   ③ commit + push 到 main 与部署分支 feat/cf-pages-static → Cloudflare Pages 自动构建
 #   ④ 等 Cloudflare Pages 构建 check-run 成功
 #   ⑤ POST {action:"confirm"} → 站点落 published 状态、算下一个 recheck_at、发通过回信（徽章+评分报告）
 #
@@ -35,7 +35,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DATA_BRANCH: feat/cf-pages-static
+  DATA_BRANCH: main
+  DEPLOY_BRANCH: feat/cf-pages-static
   SITE_HOST: craftisle.com
 
 jobs:
@@ -95,7 +96,7 @@ jobs:
           git add data/new-listings.json
           if git diff --cached --quiet; then echo "no diff"; exit 0; fi
           git commit -m "chore(directory): auto-publish listings"
-          git push origin "HEAD:${DATA_BRANCH}"
+          git push origin "HEAD:${DATA_BRANCH}" "HEAD:${DEPLOY_BRANCH}"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: ④ 等 Cloudflare Pages 构建完成

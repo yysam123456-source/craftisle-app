@@ -22,7 +22,7 @@ const SCENARIO_ENTRIES = [
   {
     icon: Bot, title: "Find AI Assistant",
     description: "ChatGPT, Claude, Gemini - which one fits you?",
-    href: "/directory/compare/chatgpt/claude",
+    href: "/directory/alternatives/chatgpt",
     cta: "View Comparison", gradientFrom: "#3b82f6", gradientTo: "#8b5cf6",
   },
   {
@@ -68,7 +68,7 @@ const SCENARIO_ENTRIES = [
   {
     icon: DollarSign, title: "Find Free Alternatives",
     description: "Free alternatives to popular paid tools",
-    href: "/directory/compare",
+    href: "/directory/alternatives",
     cta: "View Free Tools", gradientFrom: "#10b981", gradientTo: "#059669",
   },
   {

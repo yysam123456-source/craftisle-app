@@ -232,7 +232,7 @@ export default function HtmlVisualEditorTool() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">HTML Visual Editor</h1>
+          <h2 className="text-2xl font-bold tracking-tight">HTML Visual Editor</h2>
           <p className="text-muted-foreground text-sm mt-1">
             100% browser-based. Upload or paste HTML, edit visually, export clean HTML.
           </p>

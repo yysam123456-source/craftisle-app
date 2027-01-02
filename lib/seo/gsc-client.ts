@@ -62,7 +62,7 @@ export async function getAccessToken(): Promise<string> {
   })).toString("base64url");
 
   // Node.js 原生 crypto 签名（避免额外依赖）
-  const { createSign } = await import("crypto");
+  const { createSign } = await import("node:crypto");
   const sign = createSign("RSA-SHA256");
   sign.update(`${header}.${claim}`);
   const signature = sign.sign(PRIVATE_KEY, "base64url");

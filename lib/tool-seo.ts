@@ -13,9 +13,9 @@
  *   为此把「URL + 面包屑由调用方给、其余字段从 toolMeta 派生」的公共部分抽成
  *   buildAppJsonLd()，buildToolJsonLd() 退化为薄封装（对外签名与 4 级面包屑不变）。
  */
-import type { ToolMeta } from "@/lib/tools";
-import { CATEGORY_LIST } from "@/lib/tools";
-import { buildBreadcrumbJsonLd } from "@/lib/breadcrumb-schema";
+import type { ToolMeta } from "./tools";
+import { CATEGORY_LIST } from "./tools";
+import { buildBreadcrumbJsonLd } from "./breadcrumb-schema";
 
 const SITE = "https://craftisle.com";
 
@@ -103,18 +103,17 @@ export function buildAppJsonLd(opts: BuildAppJsonLdOptions): Record<string, unkn
     breadcrumb: buildBreadcrumbJsonLd(breadcrumb),
   };
 
-  if (meta.faq && meta.faq.length > 0) {
-    jsonLd.mainEntity = {
-      "@type": "FAQPage",
-      mainEntity: meta.faq.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    };
-  }
+  // 🔴 2026-12-27：移除原先挂在 jsonLd.mainEntity 上的 FAQPage。
+  //    SoftwareApplication 没有 mainEntity 这个属性，把一个 FAQPage 实体塞进去
+  //    属于非标准用法，Search Console 会判「不适用于此项目的结构化数据」。
+  //    而 FAQPage 本来就由 components/tools/ToolDetailLayout.tsx 输出为独立块，
+  //    这里那份是重复的 —— 删掉不影响可见内容，也不减少一份有效结构化数据。
+  //    （Google 2023-08 起已把 FAQ 富结果限制在政府/医疗类站点，本站拿到富结果的
+  //     概率本就接近 0；保留独立 FAQPage 只为让页面结构可被机器理解，不指望它。）
 
   if (meta.howToUse && meta.howToUse.length > 0) {
+    // tutorial 是 SoftwareApplication 的合法属性（Schema.org 定义），
+    // 保留嵌套形态：HowTo 独立成块在 Google 侧已无富结果收益，嵌套反而语义更准。
     jsonLd.tutorial = {
       "@type": "HowTo",
       name: `How to Use ${meta.title}`,
@@ -148,7 +147,9 @@ export function buildToolJsonLd(toolId: string, meta: ToolMeta): Record<string, 
       { name: "Tools", path: "/tools" },
       {
         name: meta.category,
-        path: categorySlug === "other" ? "/tools?category=other" : `/l/${categorySlug}-tools`,
+        // 2026-12-27：与可见面包屑、侧栏同源。此前这里指 /l/<key>-tools，
+        // 那批页已 301 到 /categories/<key>，schema 里不该再写跳转地址。
+        path: categorySlug === "other" ? "/tools?category=other" : `/categories/${categorySlug}`,
       },
       { name: meta.title, path: `/tools/${toolId}` },
     ],

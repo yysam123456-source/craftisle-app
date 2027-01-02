@@ -5,6 +5,7 @@
  */
 import { readFileSync } from "fs";
 import { join } from "path";
+import { getGeneratedContentByName, getGeneratedContentById, namesMatch } from "./generated-content-index";
 
 // ── Review lookup (lazy-loaded) ────────────────────
 
@@ -163,9 +164,16 @@ function loadSourceResources(source: string): Resource[] {
     const seen = new Set<string>();
     const resources: Resource[] = [];
     for (const r of (data.resources || [])) {
-      if (!seen.has(r.id)) {
-        seen.add(r.id);
-        resources.push({ ...r, source, hasReview: hasReviewFor(r) });
+      // 🔴 2026-12-27：数据源里可能有整批条目没有 id（awesome-selfhosted 1,211 条
+      //    只有 26 条带 id，其余是 scrape 时漏赋的裸条目）。原先直接拿 r.id 去重，
+      //    undefined 与 undefined 相等 ⇒ 第 2 条起全部被判重复丢弃，
+      //    1,185 条资源在站内「存在但不可见」：搜不到、目录不列、分类不统计。
+      //    这里按全站统一规则补出 id：{source}--{name 的 slug}，与 reviews 的
+      //    `awesome-selfhosted--changedetection-io` 完全一致，保证旧链接不错位。
+      const rid = r.id || `${source}--${slugifyName(r.name || "")}`;
+      if (!seen.has(rid)) {
+        seen.add(rid);
+        resources.push({ ...r, id: rid, source, hasReview: hasReviewFor({ ...r, id: rid }) });
       }
     }
     _cachedBySource[source] = resources;
@@ -174,6 +182,14 @@ function loadSourceResources(source: string): Resource[] {
     console.error(`[fmhy-data] ❌ 无法加载数据源 "${source}"：${(e as Error).message}`);
     return [];
   }
+}
+
+/** 与 lib/alternatives.ts 的 toSlug 保持同一套字符处理，避免同一个资源出现两个 id */
+function slugifyName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function loadFmhyCategories(): Category[] {
@@ -264,20 +280,56 @@ export function getResourceById(id: string): Resource | null {
 /** 获取某分类下的资源 */
 export function getResourcesByCategory(categoryId: string): Resource[] {
   // 判断来源：ffd-/pa-/sh- 前缀，fmhy 没有前缀
+  let list: Resource[];
   if (categoryId.startsWith("ffd-")) {
-    return loadSourceResources("free-for-dev").filter((r) => r.category === categoryId);
+    list = loadSourceResources("free-for-dev").filter((r) => r.category === categoryId);
+  } else if (categoryId.startsWith("pa-")) {
+    list = loadSourceResources("public-apis").filter((r) => r.category === categoryId);
+  } else if (categoryId.startsWith("sh-")) {
+    list = loadSourceResources("awesome-selfhosted").filter((r) => r.category === categoryId);
+  } else {
+    // FMHY: 从原始数据结构中获取
+    list = loadSourceResources("fmhy").filter((r) => r.category === categoryId);
   }
-  if (categoryId.startsWith("pa-")) {
-    return loadSourceResources("public-apis").filter((r) => r.category === categoryId);
-  }
-  if (categoryId.startsWith("sh-")) {
-    return loadSourceResources("awesome-selfhosted").filter((r) => r.category === categoryId);
-  }
-  // FMHY: 从原始数据结构中获取
-  return loadSourceResources("fmhy").filter((r) => r.category === categoryId);
+  // 2026-12-27：卡片是客户端组件，拿不到服务端的 hasContentPage，只能靠
+  // _hasRichInfo 这个布尔标记决定「内链到详情页」还是「外链到官网」。
+  // 之前这里不标记，ResourceCard 就回退到旧启发式 hasRichInfo(resource)，
+  // 把没有详情页的资源也渲染成内链 —— 分类页因此吐出 22 个 404。
+  return enrichResourcesWithRichInfo(list);
 }
 
 /** 获取所有分类（可指定来源） */
+/**
+ * 目录分类「显示名 → 路由 id」。
+ * 2026-12-27：/directory/resource/[id] 多处以 `href={`/directory/${resource.category}`}`
+ * 直接拼**显示名**（"Software"、"Feed Readers"，含空格与大写），
+ * 而 /directory/[category] 的 generateStaticParams 用的是 cat.id（连字符形式），
+ * 于是产出约 50 个 /directory/<Name> 死链。本函数为唯一换算口径。
+ */
+export function categorySlugForName(name: string): string | undefined {
+  if (!name) return undefined;
+  const all = getAllCategories();
+  const hit =
+    all.find((c) => c.name === name) ||
+    all.find((c) => c.name.toLowerCase() === name.toLowerCase()) ||
+    all.find((c) => c.id.toLowerCase() === name.toLowerCase());
+  return hit?.id;
+}
+
+/**
+ * 目录分类链接的唯一出口（2026-12-27）。
+ *
+ * `categorySlugForName` 只解决「显示名 → id」；但目录里还有一整套
+ * awesome-selfhosted 子分类（Software / Feed Readers / Analytics / Web Servers…），
+ * 它们在 /directory/[category] 里没有落地页（那个路由只枚举 fmhy 的 117 个类目）。
+ * 直接拼 `/directory/Software` 就是 404 —— 本轮扫出的 100+ 处死链正是这么来的。
+ * 现在没有落地页就回落 /directory，链接永远可达。
+ */
+export function categoryHrefForName(name: string): string {
+  const id = categorySlugForName(name);
+  return id ? `/directory/${id}` : "/directory";
+}
+
 export function getAllCategories(source?: string): Category[] {
   if (source) return loadSourceCategories(source);
   if (_cachedCategories) return _cachedCategories;
@@ -348,44 +400,52 @@ let _richInfoIdsCache: Set<string> | null = null;
 
 export function getRichInfoResourceIds(): Set<string> {
   if (_richInfoIdsCache) return _richInfoIdsCache;
+  return buildRichInfoResourceIds();
+}
 
+/**
+ * 内容页判定（2026-12-27 重做）
+ *
+ * 旧实现是四条纯启发式规则，全部只看「上游 description 有多长 + 有没有 GitHub stars」。
+ * 问题有两个：
+ *
+ * 1. **判定不稳定**。同一套规则在 12-26 返回 796 个 id，数据同步一次后返回 1,354 个
+ *    —— 上游多抓几百条带 stars 的描述，内容页就翻一倍，构建时长随之失控。
+ * 2. **门槛低于真实价值**。`desc.length > 50 && hasStars` 这种条件，放到页面上就是
+ *    「一句上游描述 + 模板拼的 features」，正是 Google 规模化内容政策里点名的
+ *    「爬取 Feed 生成大量网页」与「拼贴内容」。这些页既拿不到排名，还会拉低整站质量分。
+ *
+ * 新规则只有一条主线：**这一页有没有只属于它自己的信息**。
+ *   - 有手写评测 / 有 review / 有脚本生成的深度内容 → 留
+ *   - 三者都没有，只有一句上游描述 → 必须同时满足「描述够长」且「有可验证的活跃度」
+ *     才留，否则不生成页面（URL 走外链跳板，不占索引也不占构建）
+ */
+function buildRichInfoResourceIds(): Set<string> {
   const all = getAllResources();
   const set = new Set<string>();
 
-  // 高质量门槛：只选择有实质内容的资源（质量优先，避免垃圾页面）
   for (const r of all) {
-    const desc = (r.description || "").trim();
-    const hasReview = hasReviewFor(r);
-    const hasStars = !!(r.githubStars && r.githubStars > 0);
-    const hasGoodStars = !!(r.githubStars && r.githubStars > 10);
-    
-    // 规则1：有 AI review（最高质量）
-    if (hasReview) {
+    // 有独立深度内容 —— 留。这是唯一一类「即使没有任何搜索流量，这一页也值得存在」的资源：
+    // 手写评测、社区 review、脚本生成的深度介绍，三者至少有一样。
+    if (hasReviewFor(r) || isHandwrittenResource(r.id) || hasDeepGeneratedContent(r)) {
       set.add(r.id);
-      continue;
     }
-    
-    // 规则2：有详细描述且有一定 GitHub Stars（确保资源真实有价值）
-    if (desc.length > 100 && hasGoodStars) {
-      set.add(r.id);
-      continue;
-    }
-    
-    // 规则3：有描述且有 GitHub Stars（低门槛，但需要有 stars 证明价值）
-    if (desc.length > 50 && hasStars) {
-      set.add(r.id);
-      continue;
-    }
-    
-    // 规则4：开源项目且有详细描述（无 stars 但开源，可能有价值）
-    if (desc.length > 150 && r.isOpenSource) {
-      set.add(r.id);
-      continue;
-    }
+
+    // 其余资源（只有上游一句 description）不生成详情页。
+    // 它们的 URL 由 resource/[id]/page.tsx 的 redirect 直接跳官方站，
+    // 既不占索引、不占构建预算，也不会被判定为规模化薄内容。
+    // 实测这部分原本有 1,270 页，GSC 里资源页总曝光仅 39 次、点击 0。
   }
 
   _richInfoIdsCache = set;
   return set;
+}
+
+/** 该资源是否有脚本生成的深度内容（按名匹配，免疫 id 漂移） */
+function hasDeepGeneratedContent(r: { id: string; name: string }): boolean {
+  if (getGeneratedContentByName(r.name)) return true;
+  const byId = getGeneratedContentById(r.id);
+  return !!(byId && namesMatch(byId.name, r.name));
 }
 
 export function isRichInfoResource(id: string): boolean {
@@ -415,13 +475,48 @@ export function isHandwrittenResource(id: string): boolean {
 }
 
 /**
+ * 该资源是否真的有一张可访问的详情页。
+ *
+ * 2026-12-27：静态化后这个判断成了硬约束——`resource/[id]/page.tsx` 的
+ * generateStaticParams 只预渲染 `getRichInfoResourceIds() ∪ 手写资源`（882 个），
+ * 其余 18,709 个在构建期 `redirect(resource.url)` 到外部站点，静态产物里根本不存在。
+ * 之前各卡片组件用「描述长度 / 有 stars」这类启发式判断决定要不要内链，结果
+ * 187 个页面里产生了 1,236 个指向空 URL 的内链（AdSense 审核会算作低质信号）。
+ * 统一改用本函数后，内链一定会命中真实页面，否则直接外链到资源站点。
+ */
+/**
+ * 资源是否**真的**有静态详情页。
+ *
+ * 2026-12-27：此前这里只查 `richInfoIds ∪ handwritten`，而 /directory/resource/[id]
+ * 的 generateStaticParams 是先取 `getAllResources()` 再按同一条件过滤。两套口径的差集
+ * （实测 22 个：gaming-07416 / linux-09502 / downloading-03749 …，都属于
+ * awesome-selfhosted 那套子目录）被判成"有内容页"→ 卡片给内链，但页面根本没导出，
+ * 于是分类页和 best 页吐出 22 个 404。现在改成与 generateStaticParams 完全同源。
+ */
+let _staticContentIds: Set<string> | null = null;
+function staticContentIds(): Set<string> {
+  if (_staticContentIds) return _staticContentIds;
+  const rich = getRichInfoResourceIds();
+  const ids = new Set<string>();
+  for (const r of getAllResources()) {
+    if (rich.has(r.id) || isHandwrittenResource(r.id)) ids.add(r.id);
+  }
+  _staticContentIds = ids;
+  return ids;
+}
+
+export function hasContentPage(id: string): boolean {
+  return staticContentIds().has(id);
+}
+
+/**
  * 服务端辅助：给资源列表中的每个资源设置 _hasRichInfo 标志
  * 供服务端组件（editor-picks.tsx、quick-rankings.tsx 等）在传递资源给 ResourceCard 前调用
  */
 export function enrichResourcesWithRichInfo(resources: Resource[]): Resource[] {
   const richSet = getRichInfoResourceIds();
   for (const r of resources) {
-    (r as any)._hasRichInfo = richSet.has(r.id);
+    (r as any)._hasRichInfo = hasContentPage(r.id);
   }
   return resources;
 }
@@ -447,7 +542,7 @@ export function getEditorsPicks(): Resource[] {
     const cat = r.category || 'other';
     if ((categoryCount[cat] || 0) >= 2) continue;
     categoryCount[cat] = (categoryCount[cat] || 0) + 1;
-    (r as any)._hasRichInfo = getRichInfoResourceIds().has(r.id);
+    (r as any)._hasRichInfo = hasContentPage(r.id);
     picks.push(r);
   }
 
@@ -465,7 +560,7 @@ export function getEditorsPicks(): Resource[] {
 
   // 设置 _hasRichInfo 标志（供客户端 ResourceCard 使用）
   const richSet = getRichInfoResourceIds();
-  for (const r of picks) (r as any)._hasRichInfo = richSet.has(r.id);
+  for (const r of picks) (r as any)._hasRichInfo = hasContentPage(r.id);
   return picks;
 }
 

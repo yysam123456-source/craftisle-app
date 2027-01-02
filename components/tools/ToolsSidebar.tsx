@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Wrench,
   Sparkles,
+  BookmarkCheck,
 } from "lucide-react";
 import { CATEGORY_LIST } from "@/lib/tool-categories";
 import { cn } from "@/lib/utils";
@@ -55,6 +56,7 @@ export function ToolsSidebar() {
     { href: "/presets", label: "Presets", icon: Sparkles },
     { href: "/favorites", label: "Favorites", icon: Star },
     { href: "/recent", label: "Recently used", icon: Clock },
+    { href: "/my", label: "My toolkit", icon: BookmarkCheck },
     { href: "/tools/settings", label: "Settings", icon: Settings },
     { href: "/privacy", label: "Privacy", icon: ShieldCheck },
   ];
@@ -108,7 +110,7 @@ export function ToolsSidebar() {
             <p className="px-2.5 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Categories
             </p>
-            {CATEGORY_LIST.map(({ key, label }) => (
+            {CATEGORY_LIST.filter(({ key }) => key !== "other").map(({ key, label }) => (
               <Link
                 key={key}
                 href={`/categories/${key}`}

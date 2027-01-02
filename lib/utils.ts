@@ -1,21 +1,50 @@
-import { clipTitleSubject } from "@/lib/seo/title";
+import { clipTitleSubject } from "./seo/title";
 import { Metadata } from "next";
 import { clsx, type ClassValue } from "clsx";
 import ms from "ms";
 import { twMerge } from "tailwind-merge";
 
-import { env } from "@/env.mjs";
-import { siteConfig } from "@/config/site";
+import { env } from "../env.mjs";
+import { siteConfig } from "../config/site";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+/**
+ * meta description 长度治理（2026-12-28）
+ *
+ * 全站页面审计：210 个 Apex 页面的 description 超出 170 字符（最长 429），
+ * 集中在 /directory 族（alternatives 87 页、resource 21 页、category 若干）。
+ * 超出后在搜索结果里会被 Google 自行截断到 ~155–160 字符，且截断点不可控，
+ * 经常把「no subscription required」这类转化话术切掉。
+ *
+ * 这里统一在词边界上收到 158 字符以内；能整句收尾就整句收尾（>=100 字符的句号）。
+ */
+export function clampMetaDescription(input: string, max = 158): string {
+  const text = (input || "").replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+
+  const slice = text.slice(0, max);
+  // 优先整句收尾
+  const sentenceEnd = Math.max(
+    slice.lastIndexOf(". "),
+    slice.lastIndexOf("! "),
+    slice.lastIndexOf("? "),
+  );
+  if (sentenceEnd >= 100) return slice.slice(0, sentenceEnd + 1).trim();
+
+  // 否则退到词边界
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace > max * 0.6 ? slice.slice(0, lastSpace) : slice;
+  return cut.replace(/[\s,;:–—-]+$/, "").trim();
 }
 
 export function constructMetadata({
   title = siteConfig.name,
   description = siteConfig.description,
   image = siteConfig.ogImage,
-  icons = "/favicon.ico",
+  icons = "/favicon.png",
   noIndex = false,
   keywords: customKeywords,
   authors: customAuthors,
@@ -64,10 +93,13 @@ export function constructMetadata({
     canonical ?? (path ? `${siteConfig.url.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}` : undefined);
 
   const seoTitle = clipTitleSubject(title);
+  // 2026-12-28：统一把 description 收到 158 字符以内（词/句边界），
+  // 覆盖 og / twitter / meta 三处输出，一次治理 210 个超长页。
+  const seoDescription = clampMetaDescription(description);
 
   return {
     title: seoTitle,
-    description,
+    description: seoDescription,
     keywords: customKeywords || defaultKeywords,
     authors: customAuthors || [
       {
@@ -88,14 +120,14 @@ export function constructMetadata({
       locale: locale ?? "en_US",
       url: canonicalUrl ?? siteConfig.url,
       title: seoTitle,
-      description,
+      description: seoDescription,
       siteName: siteConfig.name,
       images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: seoTitle,
-      description,
+      description: seoDescription,
       images: [image],
       creator: "@craftisle",
     },

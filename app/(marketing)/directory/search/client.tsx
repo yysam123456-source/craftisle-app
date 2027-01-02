@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback, Suspense, useRef } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ResourceCard } from "@/components/resources/resource-card";
@@ -222,8 +223,25 @@ function SearchResultsContent() {
             }
             const data = await res.json();
 
+            // 🔴 2026-12-27：简化索引由 scripts/build-search-index.mjs 生成，
+            //    是扁平数组 [{id,name,url,description,category,source,...}]。
+            //    旧解析只认 {categories:{...}} 与 {resources:[...]} 两种嵌套形态，
+            //    数组进来两个分支都不命中，allRes 保持为空 —— 于是即便索引文件
+            //    齐备，搜索仍然一条结果都没有。这里必须优先吃数组形态。
+            if (Array.isArray(data)) {
+              const catSeen = new Set<string>();
+              for (const r of data) {
+                if (!r || !r.id || !r.name || !r.url) continue;
+                allRes.push(r as Resource);
+                const cid = (r as any).category;
+                if (cid && !catSeen.has(cid)) {
+                  catSeen.add(cid);
+                  allCats.push({ id: cid, name: cid, icon: undefined } as CategoryMeta);
+                }
+              }
+            }
             // FMHY uses nested {categories: {id: {resources: [...]}}} structure
-            if (src === "fmhy" && data.categories) {
+            else if (src === "fmhy" && data.categories) {
               for (const [catId, catData] of Object.entries(data.categories) as [string, any][]) {
                 for (const r of (catData.resources || [])) {
                   allRes.push({ ...r, source: src });
@@ -279,9 +297,86 @@ function SearchResultsContent() {
     loadAllData();
   }, []);
 
-  // 搜索结果（调用服务端 API）
-  const [apiResults, setApiResults] = useState<ScoredResource[]>([]);
-  const results = apiResults;  // 别名
+  // ── 搜索结果：纯客户端计算 ─────────────────────────────────────
+  // 🔴 2026-12-27：原实现是 `const results = apiResults`，数据来自 /api/search。
+  //    但静态导出时 build-static.mjs 会把 app/api 整个移走，线上该接口 404，
+  //    于是「页面能打开、输入任何词都没结果」。此前的注释写着「已改为客户端完成」
+  //    但代码从未跟上，这条注释骗了后来的人两个月。
+  //    现在直接在当前已加载的 allResources（约 2 万条简化数据）上检索，
+  //    与 API 版本共用同一套 lib/search-utils 评分逻辑，排序口径保持一致。
+  const results = useMemo<ScoredResource[]>(() => {
+    if (!query.trim()) return [];
+    if (allResources.length === 0) return [];
+
+    let scored = searchResources(allResources as any, query, {
+      limit: 500,
+      sourceFilter: sourceFilter || null,
+      categoryFilter: categoryFilter || null,
+    });
+
+    // GitHub 数据过滤
+    if (githubFilter === "hasgithub") {
+      scored = scored.filter((r) => r.githubStars && r.githubStars > 0);
+    } else if (githubFilter === "nogithub") {
+      scored = scored.filter((r) => !r.githubStars || r.githubStars === 0);
+    }
+
+    // 开源过滤
+    if (openSourceFilter === "opensource") {
+      scored = scored.filter((r) => r.isOpenSource === true);
+    } else if (openSourceFilter === "commercial") {
+      scored = scored.filter((r) => r.isOpenSource !== true);
+    }
+
+    // 更新频率过滤
+    if (updateFrequencyFilter !== "all") {
+      scored = scored.filter((r) => {
+        if (!r.githubLastUpdated || typeof r.githubLastUpdated !== "string") return false;
+        const lastUpdated = new Date(r.githubLastUpdated);
+        const daysSince = Math.floor((Date.now() - lastUpdated.getTime()) / (1000 * 60 * 60 * 24));
+        if (updateFrequencyFilter === "recent") return daysSince <= 30;
+        if (updateFrequencyFilter === "active") return daysSince <= 90;
+        if (updateFrequencyFilter === "maintained") return daysSince <= 365;
+        return true;
+      });
+    }
+
+    // 标签过滤
+    if (selectedTags.length > 0) {
+      scored = scored.filter((r) => {
+        const tags = r.tags;
+        return Array.isArray(tags) && selectedTags.some((tag) => tags.includes(tag));
+      });
+    }
+
+    // 最终排序（relevance 已由 searchResources 按 _score 降序给出）
+    if (sortBy === "stars") {
+      scored = [...scored].sort((a, b) => (b.githubStars || 0) - (a.githubStars || 0));
+    } else if (sortBy === "name") {
+      scored = [...scored].sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    return scored;
+  }, [
+    query,
+    allResources,
+    sourceFilter,
+    categoryFilter,
+    githubFilter,
+    openSourceFilter,
+    updateFrequencyFilter,
+    selectedTags,
+    sortBy,
+  ]);
+
+  // 有关键词但语料还没加载完时，展示加载态；语料到位后立即结束
+  useEffect(() => {
+    if (!query.trim()) {
+      setLoading(false);
+      return;
+    }
+    setLoading(allResources.length === 0);
+  }, [query, allResources.length]);
 
   // Extract top tags from **search results only** (not all resources)
   const topTags = useMemo(() => {
@@ -311,78 +406,6 @@ function SearchResultsContent() {
       .filter(tag => !tag.startsWith("Auth:") && tag !== "No Auth" && tag.length < 30);
   }, [results]);
 
-  useEffect(() => {
-    if (!query.trim()) {
-      setApiResults([]);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
-    const params = new URLSearchParams({ q: query });
-    if (sourceFilter) params.set("source", sourceFilter);
-    if (categoryFilter) params.set("category", categoryFilter);
-    params.set("limit", "500");
-
-    fetch(`/api/search?${params}`)
-      .then(res => res.json())
-      .then(data => {
-        if (data.results) {
-          let scored: ScoredResource[] = data.results;
-
-          // GitHub 数据过滤
-          if (githubFilter === "hasgithub") {
-            scored = scored.filter(r => r.githubStars && r.githubStars > 0);
-          } else if (githubFilter === "nogithub") {
-            scored = scored.filter(r => !r.githubStars || r.githubStars === 0);
-          }
-
-          // 开源过滤
-          if (openSourceFilter === "opensource") {
-            scored = scored.filter(r => r.isOpenSource === true);
-          } else if (openSourceFilter === "commercial") {
-            scored = scored.filter(r => r.isOpenSource !== true);
-          }
-
-          // 更新频率过滤
-          if (updateFrequencyFilter !== "all") {
-            scored = scored.filter(r => {
-              if (!r.githubLastUpdated || typeof r.githubLastUpdated !== "string") return false;
-              const lastUpdated = new Date(r.githubLastUpdated);
-              const daysSince = Math.floor((Date.now() - lastUpdated.getTime()) / (1000 * 60 * 60 * 24));
-              if (updateFrequencyFilter === "recent") return daysSince <= 30;
-              if (updateFrequencyFilter === "active") return daysSince <= 90;
-              if (updateFrequencyFilter === "maintained") return daysSince <= 365;
-              return true;
-            });
-          }
-
-          // 标签过滤
-          if (selectedTags.length > 0) {
-            scored = scored.filter(r => {
-              const tags = r.tags;
-              return tags && Array.isArray(tags) && selectedTags.some(tag => tags.includes(tag));
-            });
-          }
-
-          // 最终排序
-          if (sortBy === "stars") {
-            scored.sort((a, b) => (b.githubStars || 0) - (a.githubStars || 0));
-          } else if (sortBy === "name") {
-            scored.sort((a, b) => a.name.localeCompare(b.name));
-          }
-          // relevance: API 已按 score 排好序
-
-          setApiResults(scored);
-        }
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error("Search API error:", err);
-        setApiResults([]);
-        setLoading(false);
-      });
-  }, [query, sourceFilter, categoryFilter, githubFilter, openSourceFilter, updateFrequencyFilter, selectedTags, sortBy]);
 
   // Count by source
   const sourceCounts = useMemo(() => {
@@ -745,6 +768,14 @@ function SearchResultsContent() {
                   ))}
                 </div>
               </div>
+
+              {/* 需求收集：找不到就把需求告诉我们（进需求库，不让人卡死） */}
+              <p className="mx-auto mb-6 max-w-md text-sm text-muted-foreground">
+                Can&apos;t find the right tool?{" "}
+                <Link href="/contact?topic=tool-request" className="font-medium text-primary hover:underline">
+                  Tell us what you need →
+                </Link>
+              </p>
 
               {/* 浏览建议 */}
               <div className="flex gap-3 justify-center">

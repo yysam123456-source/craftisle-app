@@ -9,7 +9,7 @@
  *
  * 懒加载：只有真正用到该格式的用户才付 6.9MB 下载成本。
  */
-import type { EngineId } from "@/lib/capabilities/types";
+import type { EngineId } from "../capabilities/types";
 
 export interface ConvertInput {
   file: File;

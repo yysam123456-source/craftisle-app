@@ -1,8 +1,10 @@
 import { clipTitleSubject } from "@/lib/seo/title";
+import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
 import { getToolMeta, toolMeta, CATEGORIES, type ToolMeta } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "@/components/tools/ToolIcon";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, ArrowLeft } from "lucide-react";
@@ -37,8 +39,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "article",
       locale: "en_US",
+      images: ["https://craftisle.com/og-image.png"],
     },
     alternates: { canonical: url },
+    // 2027-01-02：media-downloader 已 noindex（AdSense 版权风险），配套教程页同步 noindex。
+    ...(tool === "media-downloader" ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -68,15 +73,14 @@ export default async function HowToPage({ params }: Props) {
       />
 
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-6">
-        <Link href="/" className="hover:text-foreground">Home</Link>
-        <ChevronRight className="h-3 w-3" />
-        <Link href="/blog" className="hover:text-foreground">Blog</Link>
-        <ChevronRight className="h-3 w-3" />
-        <Link href="/blog/how-to" className="hover:text-foreground">How-to Guides</Link>
-        <ChevronRight className="h-3 w-3" />
-        <span className="text-foreground font-medium">{meta.title}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Tools", href: "/tools" },
+          { label: meta.title, href: `/tools/${tool}` },
+          { label: "How-to" },
+        ]}
+      />
 
       <Link
         href="/blog/how-to"
@@ -96,7 +100,7 @@ export default async function HowToPage({ params }: Props) {
           Follow our step-by-step guide below.
         </p>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span>{meta.icon}</span>
+          <ToolIcon toolId={tool} category={meta.category} size="xs" variant="plain" />
           <span>Free Online Tool</span>
           <span>·</span>
           <span>Updated: June 2026</span>
@@ -189,17 +193,26 @@ export default async function HowToPage({ params }: Props) {
           <h2 className="text-xl font-semibold">Related Tools</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             {meta.relatedTools
-              .map((id: string) => toolMeta[id])
-              .filter(Boolean)
-              .map((m: ToolMeta) => (
-                <Link
-                  key={m.title}
-                  href={`/blog/how-to/${Object.keys(toolMeta).find(k => toolMeta[k] === m)}`}
-                  className="block rounded-xl border bg-card p-3 hover:shadow-md transition text-sm"
-                >
-                  <span>{m.icon}</span> {m.title}
-                </Link>
-              ))}
+              .filter((id: string) => Boolean(toolMeta[id]))
+              .map((id: string) => {
+                const m: ToolMeta = toolMeta[id];
+                return (
+                  <Link
+                    key={id}
+                    href={`/blog/how-to/${id}`}
+                    className="block rounded-xl border bg-card p-3 hover:shadow-md transition text-sm"
+                  >
+                    <ToolIcon
+                      toolId={id}
+                      category={m.category}
+                      size="xs"
+                      variant="plain"
+                      className="mr-1.5 align-[-2px]"
+                    />
+                    {m.title}
+                  </Link>
+                );
+              })}
           </div>
         </section>
       )}

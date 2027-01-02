@@ -3,9 +3,9 @@
  * Uses loose typing for Prisma/Stripe result shapes that vary across SDK versions.
  * Enable strict mode when upstream types stabilize.
  */
-import { pricingData } from "@/config/subscriptions";
-import { prisma } from "@/lib/db";
-import { stripe } from "@/lib/stripe";
+import { pricingData } from "../config/subscriptions";
+import { prisma } from "./db";
+import { stripe } from "./stripe";
 import { UserSubscriptionPlan } from "types";
 
 export async function getUserSubscriptionPlan(

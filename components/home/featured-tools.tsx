@@ -94,7 +94,7 @@ const BUILT_IN_TOOLS = [
 // ── 组件 ─────────────────────────────────────────────
 export function FeaturedTools() {
   return (
-    <section className="relative overflow-hidden border-t border-border/40 py-16 lg:py-20">
+    <section className="relative overflow-hidden border-t border-border/40 py-10 lg:py-12">
       {/* 背景装饰 — 多层渐变光斑 */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-20 top-1/3 h-[500px] w-[500px] rounded-full bg-blue-500/8 blur-[120px]" />
@@ -114,19 +114,19 @@ export function FeaturedTools() {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         {/* 标题区 */}
-        <div className="mb-12 text-center animate-fade-in-up stagger-1">
+        <div className="mb-7 text-center animate-fade-in-up stagger-1">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 px-5 py-2 text-sm font-semibold text-blue-600 dark:text-blue-400 backdrop-blur-sm">
             <Wrench className="h-4 w-4" />
             Built-in Online Tools
             <Sparkles className="h-3.5 w-3.5 opacity-60" />
           </div>
-          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             Free Online{" "}
             <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500 bg-clip-text text-transparent">
               Utilities
             </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
             No installation. No signup. Open your browser and start — completely free.
           </p>
         </div>
@@ -222,7 +222,7 @@ export function FeaturedTools() {
         </div>
 
         {/* 底部提示 */}
-        <p className="mt-12 text-center text-sm text-muted-foreground/50">
+        <p className="mt-8 text-center text-sm text-muted-foreground/50">
           More tools being added regularly — check back often!
         </p>
       </div>

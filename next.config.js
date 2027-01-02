@@ -2,6 +2,13 @@ const { withContentlayer } = require("next-contentlayer2");
 // Bundle analyzer: lazy-load to avoid missing module error
 // const withBundleAnalyzer = require("@next/bundle-analyzer");
 
+// 🔴 2026-12-27：净额超限后 Netlify 暂停全站（300 credits/月，3 天烧 320），
+// 转 Cloudflare Pages 静态托管。Workers Free 的 CPU 上限是 10ms/请求，
+// 官方文档明确点名 SSR 属 10–20ms 负载 ⇒ 公共页必须构建期预渲染成纯静态，
+// 走 Static Assets（不计 CPU、不计请求、带宽无限）。
+// EXPORT_STATIC=1 时切换为静态导出；默认仍为 standalone，不影响本地开发与 Workers 构建。
+const STATIC_EXPORT = process.env.EXPORT_STATIC === "1";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -47,12 +54,28 @@ const nextConfig = {
   // Disable the Next.js Dev Tools panel (bottom-left overlay in dev mode)
   devIndicators: false,
 
+  // 2027-01-02：静态导出下 __next.*.txt 分段预取片段被 build-static 的 trimSegmentPrefetch 裁掉（CF Pages 20000 文件上限），
+  // 但 <Link> 默认 prefetch 仍会请求 /route/__next._tree.txt → 线上 404 → 控制台红字（R-RUN-007）。
+  // 这里把 next/link 换成不预取的包装（点击跳转仍走 RSC 文本载荷）。
+  webpack(config) {
+    const path = require("path");
+    config.resolve = config.resolve || {};
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      "next/link$": path.resolve(__dirname, "components/link-no-prefetch.tsx"),
+    };
+    return config;
+  },
+
   // Turbopack: enabled (default in Next.js 16)
   // Previously disabled due to GitHub#57709 false-positive "duplicate key" warning
   // Root cause was fixed: deduplicated generateStaticParams in best/[slug]/page.tsx
   turbopack: {},
 
   images: {
+    // 静态导出（output:'export'）没有图片优化服务器，必须关闭优化直接输出原图。
+    // Cloudflare Pages 带宽不计费，原图直出可接受。
+    unoptimized: STATIC_EXPORT,
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
@@ -93,6 +116,8 @@ const nextConfig = {
   // 各自把同一个组件注册到不同 slug，且都未做跨线去重。
   // 处置：保留完整度更高的一方（A 线 port 系列，17 组全胜），另一方 301 到保留方。
   async redirects() {
+    // output:'export' 不支持 redirects，静态导出时交给 Cloudflare 的 _redirects 文件
+    if (STATIC_EXPORT) return [];
     return [
     { source: "/tools/string-quote", destination: "/tools/quote", permanent: true },
     { source: "/tools/string-palindrome", destination: "/tools/palindrome", permanent: true },
@@ -174,7 +199,8 @@ const nextConfig = {
   compress: true,
 
   // Standalone output for smaller deployment size (reduces node_modules)
-  output: 'standalone',
+  // EXPORT_STATIC=1 时为静态站点导出（Cloudflare Pages），否则维持原 standalone。
+  output: STATIC_EXPORT ? 'export' : 'standalone',
 
   // Incremental Static Regeneration (ISR) global config
   // Individual pages can override with their own revalidate
@@ -210,6 +236,8 @@ const nextConfig = {
   // 全站开启会拦截 AdSense(pagead2.googlesyndication.com) 与 Monetag(n6wxm.com)，
   // 所以严格限定到 /tools/universal-converter 单页；该页不渲染广告组件。
   async headers() {
+    // output:'export' 不支持 headers，静态导出时交给 Cloudflare 的 _headers 文件
+    if (STATIC_EXPORT) return [];
     return [
       // V-01 (2026-12-21): sitemap / robots 是动态生成的，默认每次都回源。
       // Googlebot + 各家 AI 爬虫会反复抓，实测两者都是 x-vercel-cache MISS。

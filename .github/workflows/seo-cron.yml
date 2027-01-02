@@ -7,9 +7,10 @@ name: SEO Cron (每日数据管道与门禁)
 #      这些是纯仓库内检查，与托管平台无关。
 #   ② **数据采集触发**：打自己站点的 /api/cron/* 拉 GSC、拉热词、生成简报。
 #
-# ── 2026-12-24 迁移：Vercel → Netlify ──────────────────────────────
-# 原动机是补 Vercel Hobby cron 的两条硬限制（每 cron 每天最多一次、±59 分钟不准）。
-# 现主站已迁至 Netlify，Vercel 三项目已删除，因此：
+# ── 迁移史：Vercel → Netlify → Cloudflare Pages ────────────────────
+# 2026-12-24 从 Vercel 迁到 Netlify（补 Hobby cron 的两条硬限制）；
+# 2026-12-27 Netlify 免费 300 credits/月耗尽，全站 503，迁至 Cloudflare Pages。
+# Vercel 三项目与 Netlify 站点均已下线，本 workflow 只对 craftisle.com 生效。
 #   · vercel.json 的 crons 已成死配置（已移除），其职能由本 workflow 承接，
 #     包括原先只在 vercel.json 里跑的 auto-optimize（周一）。
 #   · HOSTS 不再打 *.vercel.app（那些别名随项目删除已返回 402）。
@@ -17,10 +18,9 @@ name: SEO Cron (每日数据管道与门禁)
 # ── 为什么现在可以直接打 craftisle.com ────────────────────────────
 # 2026-09-22 曾有实测：GitHub 运行器请求 https://craftisle.com/api/cron/* 被
 # Cloudflare 机器人防护 403，故当时改打 *.vercel.app 绕开 CF。
-# 2026-12-24 起 craftisle.com 的 DNS 已改为指向 Netlify 且**不经过 CF 代理**
-# （A 记录 proxied=false），该 403 前提已消失，可直接打自定义域。
-# 仍保留 craftisle-app.netlify.app 作为兜底：自定义域证书续期/边缘传播期间
-# 出现过 curl 60（SNI 证书不匹配）导致全站 000，兜底域名可让管道继续跑。
+# 2026-12-27 起 craftisle.com 由 Cloudflare Pages 承载（CNAME → craftisle-git.pages.dev，
+# proxied=true），运行器请求需带浏览器 UA，否则会被 CF 的机器人防护拦下。
+# 2026-12-27：主站迁至 Cloudflare Pages，上面这条 netlify 兜底已随站点下线移除。
 #
 # ── 维护提醒 ──────────────────────────────────────────────────────
 # GitHub 会在仓库连续 60 天无提交后停用定时 workflow；
@@ -48,7 +48,9 @@ jobs:
       contents: write
 
     env:
-      HOSTS: "craftisle.com craftisle-app.netlify.app"
+      # 2026-12-27：Netlify 站点已下线，兜底域名 craftisle-app.netlify.app 移除。
+      # 主站现由 Cloudflare Pages（craftisle-git）承载，直接打自定义域。
+      HOSTS: "craftisle.com"
 
     steps:
       # 🔴🔴 2026-10-20（DEBT-27）：**必须先 checkout + 装依赖，再跑任何 npm step。**
@@ -218,7 +220,7 @@ jobs:
           #    生成 eca71c1 却没推上去）。autoStash 让 rebase 自动暂存再恢复。
           for i in 1 2 3; do
             git -c rebase.autoStash=true pull --rebase origin main \
-              && git push origin main && break
+              && git push origin HEAD:main HEAD:feat/cf-pages-static && break
             echo "push 冲突，重试 $i"
             sleep 5
           done
@@ -259,6 +261,11 @@ jobs:
             echo "::warning::verify:tools 未通过 —— 线上页面可能有问题，查上方明细（站点不可达也会触发）"
           fi
 
+      # ✅ 2026-12-27：/api/cron/* 三个端点已随「私有功能上 Workers」那一批重建完成
+      #    （Cloudflare Pages Functions，复用原 route.ts 实现），这里恢复真实触发。
+      #    鉴权：CRON_SECRET 同时存在于本仓库 secret 与 Workers 机密（同名同值）。
+      #    Pages 不支持 Cron Triggers，所以调度器就是本 workflow —— 它不在功能链路上，
+      #    只是外部按点的那个手，端点本身才是真正干活的。
       - name: 触发 pull-gsc-data（每天）
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}

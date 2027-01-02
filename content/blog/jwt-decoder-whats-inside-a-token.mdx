@@ -1,5 +1,5 @@
 ---
-title: "JWT Decoder: What's Inside a Token and What's Not Secret (2026)"
+title: "JWT Decoder: What's Inside a Token — Explained"
 description: "Decode JSON Web Tokens free in your browser. Understand the header.payload.signature structure, why the payload is readable by anyone, and what signature verification actually requires."
 date: "2026-09-18"
 authors:
@@ -16,7 +16,7 @@ keyTakeaways:
   - "Pasting a token into a decoder means handling a live credential — which is why decoding here happens entirely in your browser."
 ---
 
-# JWT Decoder: What's Inside a Token and What's Not Secret (2026)
+## JWT Decoder: What's Inside a Token and What's Not Secret (2026)
 
 A JSON Web Token looks like an opaque string, which leads people to assume it is encrypted. It is not. **Every claim inside a JWT is readable by anyone who holds it** — the format is designed for integrity, not secrecy, and the difference matters enormously for what you put in one.
 

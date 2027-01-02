@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-30T00:00:00.000Z",
+  "killSwitch": false,
+  "defaults": {
+    "monetag": false,
+    "adsense": false,
+    "adsenseLoader": true
+  },
+  "sites": {
+    "craftisle.com": {
+      "monetag": false,
+      "adsense": false,
+      "adsenseLoader": true
+    },
+    "*.craftisle.com": {
+      "monetag": false,
+      "adsense": false,
+      "adsenseLoader": true
+    }
+  },
+  "note": "同源兜底快照：仅在中心仓库 raw 与 CDN 都不可达时使用。日常改开关请改 craftisle-configs/configs/ads-config.json，不要改这个文件（改它需要重新构建）。"
+}

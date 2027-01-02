@@ -46,6 +46,8 @@ export interface RelatedToolCard {
   title: string;
   desc: string;
   icon: string;
+  /** 分类 label —— 供 ToolIcon 取色系（emoji 已不再用于界面）。 */
+  category: string;
 }
 
 /** Project one tool id into a SlimTool (undefined when the id is unknown). */
@@ -96,7 +98,7 @@ export function relatedToolCards(toolId: string, limit = 8): RelatedToolCard[] {
   for (const id of ids) {
     const entry = toolMeta[id];
     if (!entry) continue;
-    cards.push({ id, title: entry.title, desc: entry.desc, icon: entry.icon });
+    cards.push({ id, title: entry.title, desc: entry.desc, icon: entry.icon, category: entry.category });
   }
   return cards;
 }

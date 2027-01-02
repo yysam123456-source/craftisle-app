@@ -10,7 +10,7 @@
  *   useIncomingFile(loadDocument);   // loadDocument(file?: File) => void | Promise<void>
  */
 import { useEffect, useRef } from "react";
-import { useFileStoreSafe } from "@/lib/file-store/context";
+import { useFileStoreSafe } from "./context";
 
 /**
  * 把 File 包装成 input change 事件，供那些 handler 签名为

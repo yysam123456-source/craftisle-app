@@ -1,0 +1,103 @@
+# Cloudflare Pages 响应头（output:'export' 下 next.config.js 的 headers() 不会生效）
+#
+# 说明：Cloudflare 会把多个匹配块的同名头以逗号拼接，所以这里只对确实需要
+#       覆盖的方向设置，避免与平台默认头产生重复 Cache-Control。
+#       ⇒ 带 Cache-Control 的规则必须按路径族互斥，绝不与 /_next/static/* 重叠。
+
+# ── 构建产物带内容哈希，可长期强缓存 ─────────────────────────────
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_static/*
+  Cache-Control: public, max-age=2592000
+
+# ── 2026-12-28：公开 HTML 页加边缘缓存（s-maxage） ────────────────
+# 背景：迁移前实测 2,467 页全部 cache-control: public, max-age=0, must-revalidate，
+#       无 s-maxage ⇒ Cloudflare 边缘不缓存。
+# 2026-12-28 二次修正：CF 的 /path/* 通配不覆盖 /path 本身，故目录根页必须
+#       单独列一条精确路径，否则 /、/directory、/presets 这类根页拿不到 s-maxage。
+# 排除项（不加缓存）：/api/*、/favorites、/private/*、/dashboard/*、/admin/*、
+#   /login、/register、/tools/settings —— 这些带登录态或每次要新数据。
+
+/
+  Cache-Control: public, max-age=0, s-maxage=1800, stale-while-revalidate=86400
+/api-finder
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/api-finder/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/tools
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/tools/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/directory
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/directory/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/categories
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/categories/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/category
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/category/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/blog
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/blog/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/compare
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/compare/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/alternatives
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/alternatives/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/best
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/best/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/guides
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/guides/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/resources
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/resources/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/templates
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/templates/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/presets
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/presets/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/about
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/about/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/l
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/l/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/c
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/c/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/contact
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/privacy
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/terms
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/cookie-policy
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+/disclaimer
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+
+# ── 安全与基础头（全站，不含 Cache-Control，避免与上面拼接） ──────
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-DNS-Prefetch-Control: on

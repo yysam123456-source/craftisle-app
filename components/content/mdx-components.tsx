@@ -12,8 +12,16 @@ import { Callout } from "@/components/shared/callout";
 import { CopyButton } from "@/components/shared/copy-button";
 
 const components = {
+  /**
+   * 2026-12-29：MDX 里的 `# 标题` 降级渲染为 <h2>。
+   * 正文首行普遍写成 `# <文章标题>`，而页面模板本身已经输出 <h1>{post.title}</h1>，
+   * 两处一叠就是每页两个 H1（体检口径：blog 39 页、站内合计 111 页重复 H1，
+   * 其中多数是同一句话出现两次）。H1 是页面主题的唯一最强信号，
+   * 重复等于让搜索引擎在“两篇同题文章”之间二选一。
+   * 视觉不降级：沿用原来的 h1 字号与间距，只换语义标签。
+   */
   h1: ({ className, ...props }) => (
-    <h1
+    <h2
       className={cn(
         "mt-2 scroll-m-20 text-4xl font-bold tracking-tight",
         className,

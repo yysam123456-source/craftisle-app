@@ -1,6 +1,4 @@
-import "server-only";
-
-import { prisma } from "@/lib/db";
+import { prisma } from "./db";
 
 /**
  * 目录资源提交落库（2026-12-21）
@@ -34,7 +32,7 @@ export interface DirectorySubmissionInput {
 
 let tableReady = false;
 
-async function ensureTable(): Promise<void> {
+export async function ensureDirectorySubmissionTable(): Promise<void> {
   if (tableReady) return;
   await prisma.$executeRawUnsafe(`
     CREATE TABLE IF NOT EXISTS directory_submission (
@@ -55,7 +53,7 @@ async function ensureTable(): Promise<void> {
 export async function insertDirectorySubmission(
   input: DirectorySubmissionInput,
 ): Promise<string> {
-  await ensureTable();
+  await ensureDirectorySubmissionTable();
   const id = `subm_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   await prisma.$executeRawUnsafe(
     `INSERT INTO directory_submission
@@ -74,9 +72,90 @@ export async function insertDirectorySubmission(
 
 /** 仅管理侧使用；不要挂到公开 API，避免泄露提交者邮箱。 */
 export async function countDirectorySubmissions(): Promise<number> {
-  await ensureTable();
+  await ensureDirectorySubmissionTable();
   const rows = await prisma.$queryRawUnsafe<Array<{ n: bigint }>>(
     `SELECT count(*)::bigint AS n FROM directory_submission WHERE status = 'pending'`,
   );
   return Number(rows?.[0]?.n ?? 0);
+}
+
+export const SUBMISSION_STATUSES = [
+  "pending",
+  "triaged",
+  "needs_info",
+  "accepted",
+  "rejected",
+  "published",
+  // 2027-01-02：上线后 30 天复验的两种后续状态
+  "recheck_warn",
+  "delisted",
+] as const;
+export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
+
+/**
+ * 投稿审核附注表（2027-01-01）
+ *
+ * 为什么另起一张表而不是给 directory_submission 加列：
+ *   Cloudflare 运行时的数据库角色对既有表没有 ALTER 权限（实测 ALTER TABLE
+ *   直接报错并让 /api/directory/submit 全线 503）；但 CREATE TABLE IF NOT EXISTS
+ *   是通的（newsletter_subscriber / tool_kit / client_event 都是这么建的）。
+ *   所以状态机的「给投稿者看的一句话 / 回信时间」放在这张新表里，原表一个字段都不动。
+ */
+export async function ensureSubmissionMetaTable(): Promise<void> {
+  await prisma.$executeRawUnsafe(`
+    CREATE TABLE IF NOT EXISTS submission_meta (
+      submission_id text PRIMARY KEY,
+      status        text NOT NULL DEFAULT '',
+      note          text NOT NULL DEFAULT '',
+      replied_at    timestamptz,
+      updated_at    timestamptz NOT NULL DEFAULT now()
+    )
+  `);
+}
+
+export interface SubmissionMetaRow {
+  status: string;
+  note: string;
+  repliedAt: Date | null;
+}
+
+export async function getSubmissionMeta(id: string): Promise<SubmissionMetaRow | null> {
+  await ensureSubmissionMetaTable();
+  const rows = await prisma.$queryRawUnsafe<Array<{ status: string; note: string; replied_at: Date | null }>>(
+    `SELECT status, note, replied_at FROM submission_meta WHERE submission_id = $1 LIMIT 1`,
+    id,
+  );
+  const r = rows?.[0];
+  return r ? { status: r.status || "", note: r.note || "", repliedAt: r.replied_at ?? null } : null;
+}
+
+/** 更新投稿状态 + 给投稿者看的说明（管理侧 / 决策覆盖层用）。 */
+export async function setSubmissionStatus(id: string, status: string, note = ""): Promise<boolean> {
+  await ensureSubmissionMetaTable();
+  if (!(SUBMISSION_STATUSES as readonly string[]).includes(status)) {
+    throw new Error(`invalid status: ${status}`);
+  }
+  await prisma.$executeRawUnsafe(
+    `INSERT INTO submission_meta (submission_id, status, note, updated_at)
+     VALUES ($1, $2, $3, now())
+     ON CONFLICT (submission_id) DO UPDATE SET status = $2, note = $3, updated_at = now()`,
+    id,
+    status,
+    note.slice(0, 500),
+  );
+  return true;
+}
+
+/** 占位「已回信」——只有第一次（replied_at IS NULL）返回 true，保证回信只进 outbox 一次。 */
+export async function claimReplySlot(id: string): Promise<boolean> {
+  await ensureSubmissionMetaTable();
+  await prisma.$executeRawUnsafe(
+    `INSERT INTO submission_meta (submission_id, updated_at) VALUES ($1, now()) ON CONFLICT (submission_id) DO NOTHING`,
+    id,
+  );
+  const rows = await prisma.$queryRawUnsafe<Array<{ submission_id: string }>>(
+    `UPDATE submission_meta SET replied_at = now() WHERE submission_id = $1 AND replied_at IS NULL RETURNING submission_id`,
+    id,
+  );
+  return !!rows?.length;
 }

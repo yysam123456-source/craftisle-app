@@ -6,13 +6,15 @@
  *
  * 匹配按小写名称精确匹配 + 关键词兜底，避免误伤。
  */
-import { toolMeta } from "@/lib/tools";
+import { toolMeta } from "./tools";
 
 export interface SoftwareToolMatch {
   slug: string;
   title: string;
   desc: string;
   icon: string;
+  /** 分类 label —— 供 ToolIcon 取色系。 */
+  category: string;
 }
 
 /** 软件名（小写）→ 推荐的 Craftisle 工具 slug。 */
@@ -76,5 +78,6 @@ export function getToolMatches(softwareName: string): SoftwareToolMatch[] {
       title: toolMeta[slug].title,
       desc: toolMeta[slug].desc,
       icon: toolMeta[slug].icon,
+      category: toolMeta[slug].category,
     }));
 }
