@@ -54,7 +54,7 @@ export async function sendDecisionReply(
     const entry = ((listings as { listings?: Array<{ id: string; url: string }> }).listings || []).find(
       (l) => normalizeUrl(l.url) === normalizeUrl(url),
     );
-    const link = entry ? `https://craftisle.com/directory/new#${entry.id}` : "https://craftisle.com/directory/badge";
+    const link = entry ? `https://craftisle.com/directory/curated#${entry.id}` : "https://craftisle.com/directory/badge";
     body +=
       `\n\n---\n\nYour "Featured on Craftisle" badge (copy-paste, works on any site):\n\n` +
       `HTML:\n${badgeHtml(link)}\n\n` +

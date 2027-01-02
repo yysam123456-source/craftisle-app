@@ -98,20 +98,6 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
               className="opacity-80 transition-opacity hover:opacity-100"
             />
           </a>
-          <a
-            href="https://www.swaplink.run"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center"
-          >
-            <img
-              src="https://www.swaplink.run/badge/badge_dark.svg"
-              alt="Listed on SwapLink"
-              width={120}
-              height={32}
-              className="opacity-70 transition-opacity hover:opacity-100"
-            />
-          </a>
         </div>
       </div>
     </footer>

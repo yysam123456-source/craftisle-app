@@ -732,7 +732,7 @@ export async function confirmPublish(
     const score = row.score != null ? Number(String(row.score)) : null;
     const note =
       `Accepted — IndexGuard ${score != null ? score.toFixed(1) : "-"}/100 (grade ${row.grade || "-"}). ` +
-      `Live at https://craftisle.com/directory/new#${listingId}. Re-checked automatically every ${recheckDays} days.`;
+      `Live at https://craftisle.com/directory/curated#${listingId}. Re-checked automatically every ${recheckDays} days.`;
     await prisma.$executeRawUnsafe(
       `UPDATE submission_pipeline
           SET stage='published', decision='accepted', listing_id=$2, listing_url=$3,

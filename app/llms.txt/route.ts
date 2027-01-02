@@ -50,7 +50,7 @@ export async function GET() {
   lines.push(`- [Guides](${baseUrl}/guides): Step-by-step guides for using free tools`);
   lines.push(`- [Things you can do](${baseUrl}/use): ${(taskPagesData as { tasks?: unknown[] }).tasks?.length ?? 0} common tasks, each with a one-line answer and the tool that does it`);
   lines.push(`- [Compare](${baseUrl}/compare): Honest comparisons against popular tool sites (what each does, and what Craftisle does differently)`);
-  lines.push(`- [New in the directory](${baseUrl}/directory/new): Recently accepted listings with an editor's note`);
+  lines.push(`- [Curated tools](${baseUrl}/directory/curated): Hand-checked listings with screenshot, pricing, editor's note and closest Craftisle alternative`);
   lines.push(`- [Submit a tool](${baseUrl}/directory/submit): Free listing submission (human reviewed)`);
   lines.push(`- [Newsletter](${baseUrl}/newsletter): Weekly issue archive`);
   lines.push(`- [About](${baseUrl}/about): About Craftisle`);

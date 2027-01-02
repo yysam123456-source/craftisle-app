@@ -56,9 +56,11 @@ export function NavBar({ scroll = false }: NavBarProps) {
 
           {links && links.length > 0 ? (
             <nav className="hidden md:flex items-center gap-1">
-              {links.map((item, index) => (
+              {links.map((item, index) => {
+                const isDirectory = item.title === "Directory";
+                const linkEl = (
                 <Link
-                  key={index}
+                  key={isDirectory ? undefined : index}
                   href={item.disabled ? "#" : item.href}
                   prefetch={true}
                   // 🔴 2026-12-17：仅补 a11y 语义（读屏/键盘可感知「当前页」），
@@ -82,7 +84,21 @@ export function NavBar({ scroll = false }: NavBarProps) {
                     }`}
                   />
                 </Link>
-              ))}
+                );
+                if (!isDirectory) return linkEl;
+                return (
+                  <div key={index} className="relative group/dir">
+                    {linkEl}
+                    <div className="invisible opacity-0 translate-y-1 group-hover/dir:visible group-hover/dir:opacity-100 group-hover/dir:translate-y-0 focus-within:visible focus-within:opacity-100 absolute left-0 top-full pt-1 transition-all duration-150 z-50">
+                      <div className="min-w-[200px] rounded-xl border border-border/60 bg-background/95 p-1.5 shadow-lg backdrop-blur">
+                        <Link href="/directory" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Browse directory</Link>
+                        <Link href="/directory/curated" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Curated tools</Link>
+                        <Link href="/directory/submit" className="block rounded-lg px-3 py-2 text-sm hover:bg-muted/60">Submit a tool</Link>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </nav>
           ) : null}
         </div>

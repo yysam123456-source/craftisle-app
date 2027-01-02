@@ -25,6 +25,7 @@
 # ── 2027-01-02：付费相关页面全部隐藏（站内无值得付费的内容，支付链路代码保留但无入口）──
 /pricing /tools 301
 /promote /directory/submit 301
+/directory/new /directory/curated 301
 /directory/paid-inclusion /directory/submit 301
 /tools/string-quote /tools/quote 301
 /tools/string-palindrome /tools/palindrome 301

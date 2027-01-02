@@ -20,6 +20,12 @@ export interface NewListing {
   editorNote: string;
   altTool?: string;
   addedAt: string;
+  icon?: string;
+  screenshot?: string;
+  tags?: string[];
+  pricing?: string;
+  signupRequired?: boolean;
+  browserOnly?: boolean;
 }
 
 export function getNewListings(): NewListing[] {
@@ -37,20 +43,18 @@ export function NewListings({ limit = 5 }: { limit?: number }) {
         <div className="mb-7 flex items-end justify-between gap-4">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-500/15 bg-sky-500/5 px-4 py-1.5 text-sm font-medium text-sky-600 dark:text-sky-400">
-              <BadgeCheck className="h-3.5 w-3.5" /> Fresh listings
+              <BadgeCheck className="h-3.5 w-3.5" /> Curated by editors
             </div>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              New in the{" "}
-              <span className="bg-gradient-to-r from-sky-600 to-indigo-500 bg-clip-text text-transparent">Directory</span>
+              Curated{" "}
+              <span className="bg-gradient-to-r from-sky-600 to-indigo-500 bg-clip-text text-transparent">Tools</span>
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Hand-checked free tools we added this week — each with a note on who it is for.
+              Hand-checked third-party tools — each with a note on who it is for, who should skip it, and the closest Craftisle alternative.
             </p>
           </div>
-          <Link href="/directory/new" className="shrink-0">
-            <span className="hidden items-center text-sm font-medium text-sky-600 hover:underline sm:inline-flex">
-              All new listings <ArrowRight className="ml-1.5 h-4 w-4" />
-            </span>
+          <Link href="/directory/curated" className="shrink-0 inline-flex items-center text-sm font-medium text-sky-600 hover:underline">
+            All curated tools <ArrowRight className="ml-1.5 h-4 w-4" />
           </Link>
         </div>
 

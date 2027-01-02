@@ -9,7 +9,18 @@
       "tagline": "A free MS Paint-style editor in the browser, with drawing lessons and printable worksheets.",
       "editorNote": "Made for pupils who learned Paint at school on Windows and now sit at a Mac, Chromebook or Linux laptop. No account, no install, no ads. It is a teaching tool rather than an image editor — if you need layers or filters, use our AI Image Editor instead.",
       "altTool": "ai-image-editor",
-      "addedAt": "2027-01-01"
+      "addedAt": "2027-01-01",
+      "icon": "https://drawmini.com/favicon.ico",
+      "screenshot": "https://drawmini.com/assets/shots/og.png",
+      "tags": [
+        "Drawing",
+        "Education",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "winharbor",
@@ -19,7 +30,18 @@
       "tagline": "Open Windows-only files on Linux with a sensible default app, instead of hunting through menus.",
       "editorNote": "For Linux users who keep bumping into .docx, .psd or other Windows-first formats and want one place to pick the right opening app. MIT-licensed, free, actively developed. Not for you if you already configured file associations by hand — File Viewer covers the quick one-off look instead.",
       "altTool": "file-viewer",
-      "addedAt": "2027-01-01"
+      "addedAt": "2027-01-01",
+      "icon": "https://winharbor.hikariserver.com/assets/icon.svg",
+      "screenshot": "https://winharbor.hikariserver.com/assets/share-en.jpg",
+      "tags": [
+        "Linux",
+        "File compatibility",
+        "Open source"
+      ],
+      "pricing": "Open source",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "text-match-cut",
@@ -29,7 +51,18 @@
       "tagline": "Make newspaper- and magazine-style text match cut videos in the browser.",
       "editorNote": "A one-trick tool for the text match cut trend: type two lines, get a clip where the words land on the beat. Runs in the browser with no sign-up. It will not replace a real editor — for subtitles on existing footage, use Burn Subtitles Into Video.",
       "altTool": "burn-subtitles-into-video",
-      "addedAt": "2027-01-01"
+      "addedAt": "2027-01-01",
+      "icon": "https://text-match-cut.org/apple-touch-icon.png",
+      "screenshot": "https://text-match-cut.org/og.png",
+      "tags": [
+        "Video",
+        "Editing",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "makeanimage-comparison",
@@ -39,7 +72,18 @@
       "tagline": "28 visual tests across 11 AI image model versions, side by side, without an account.",
       "editorNote": "Useful when you are choosing an image model and want to see how they actually differ on text rendering, hands and lighting rather than reading benchmark tables. No payment or login to view. It is a reference, not a generator — Craftisle does not run a model comparison of its own; Free AI API Finder is the closest thing we have.",
       "altTool": "free-ai-api-finder",
-      "addedAt": "2027-01-01"
+      "addedAt": "2027-01-01",
+      "icon": "https://makeanimage.com/icon.svg",
+      "screenshot": "https://makeanimage.com/compare/bottle-label-gpt-image-2.webp",
+      "tags": [
+        "AI images",
+        "Benchmark",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "excel-to-ics",
@@ -49,7 +93,18 @@
       "tagline": "Turn a spreadsheet roster or timetable into calendar (.ics) events.",
       "editorNote": "Built for shift rosters and class timetables: copy the date and title columns and get an .ics file your calendar can import. Handles overnight shifts. Free. If your calendar data is already in CSV, our own ICS CSV Converter does the same job without leaving the site.",
       "altTool": "ics-csv-converter",
-      "addedAt": "2027-01-01"
+      "addedAt": "2027-01-01",
+      "icon": "https://azquanax.com/favicon.ico",
+      "screenshot": "https://azquanax.com/cards/excel-to-ics.jpg",
+      "tags": [
+        "Calendar",
+        "Spreadsheet",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "bulk-slug-generator",
@@ -59,7 +114,18 @@
       "tagline": "Paste many titles at once and get clean URL slugs back.",
       "editorNote": "For people migrating a blog or a product list who need slugs for dozens of titles in one pass. Free and browser-based. For a single slug with custom options, our own Slug Generator is faster to reach.",
       "altTool": "slug-generator",
-      "addedAt": "2027-01-01"
+      "addedAt": "2027-01-01",
+      "icon": "https://blmarketing.com.ar/assets/monograma.svg",
+      "screenshot": "https://blmarketing.com.ar/assets/social-en.jpg",
+      "tags": [
+        "SEO",
+        "URL",
+        "Batch"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "neomundi-evidence-verify",
@@ -69,7 +135,18 @@
       "tagline": "An Apache-2.0 command-line tool that checks NeoMundi AI evidence archives locally.",
       "editorNote": "Only relevant if you handle NeoMundi AI evidence archives and need to confirm integrity and signatures offline. Installs from PyPI, needs no account. It is a narrow developer utility — for checking detached signatures on ordinary files, OpenPGP Signature Verifier is the closer fit.",
       "altTool": "openpgp-signature-verifier",
-      "addedAt": "2027-01-01"
+      "addedAt": "2027-01-01",
+      "icon": "https://www.google.com/s2/favicons?domain=pypi.org&sz=128",
+      "screenshot": "https://www.google.com/s2/favicons?domain=pypi.org&sz=128",
+      "tags": [
+        "CLI",
+        "Security",
+        "Open source"
+      ],
+      "pricing": "Open source",
+      "signupRequired": false,
+      "browserOnly": false,
+      "screenshotIsOg": false
     },
     {
       "id": "orkas",
@@ -79,7 +156,18 @@
       "tagline": "Orkas is an open-source desktop workspace for macOS and Windows.",
       "editorNote": "Orkas is an open-source desktop workspace for macOS and Windows. Give Commander a project brief and source files, then coordinate specialist agents to turn them into an editable report or presentation. Project files stay local by default, and you can configure a supported model provider or use Orkas-managed models. Auto-checked on 2027-01-02 with IndexGuard: readiness score 83.3/100 (grade A) — 22 checks passed, 7 issues found. Closest Craftisle alternative: Free AI API Finder.",
       "altTool": "free-ai-api-finder",
-      "addedAt": "2027-01-02"
+      "addedAt": "2027-01-02",
+      "icon": "https://orkas.ai/res/orkas.png",
+      "screenshot": "https://orkas.ai/res/og.jpg",
+      "tags": [
+        "Desktop",
+        "AI workspace",
+        "Open source"
+      ],
+      "pricing": "Open source",
+      "signupRequired": false,
+      "browserOnly": false,
+      "screenshotIsOg": true
     },
     {
       "id": "blipshot",
@@ -89,7 +177,18 @@
       "tagline": "Free, browser-based image tools for preparing screenshots and photos before sharing.",
       "editorNote": "Free, browser-based image tools for preparing screenshots and photos before sharing. Redact sensitive text, build 3D device mockups, stitch long screenshots, compress images or remove location metadata. Files stay on the device and no sign-up is required. Auto-checked on 2027-01-02 with IndexGuard: readiness score 93.6/100 (grade A) — 27 checks passed, 2 issues found. Closest Craftisle alternative: AI Image Editor.",
       "altTool": "ai-image-editor",
-      "addedAt": "2027-01-02"
+      "addedAt": "2027-01-02",
+      "icon": "https://blipshot.com/icon.svg",
+      "screenshot": "https://blipshot.com/share.png",
+      "tags": [
+        "Images",
+        "Screenshots",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "caffeine-half-life-calculator-intake",
@@ -98,7 +197,18 @@
       "category": "Other",
       "tagline": "Free browser tool to log coffee, tea, or energy drinks and visualize estimated caffeine remaining over time.",
       "editorNote": "Free browser tool to log coffee, tea, or energy drinks and visualize estimated caffeine remaining over time. Users can compare adjustable half-life scenarios; guest entries stay in the browser. Results are estimates, not medical advice. Auto-checked on 2027-01-02 with IndexGuard: readiness score 83.8/100 (grade A) — 24 checks passed, 5 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
-      "addedAt": "2027-01-02"
+      "addedAt": "2027-01-02",
+      "icon": "https://caffeinecalculator.top/logo.png",
+      "screenshot": "https://www.caffeinecalculator.top/logo_long.png",
+      "tags": [
+        "Health",
+        "Calculator",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": true
     },
     {
       "id": "roastrecount-eight-bag-packing-chall",
@@ -108,7 +218,18 @@
       "tagline": "Eight coffee bags. Two wrong labels. The totals still match. Compare two sample orders, pick the labels to pull and reveal the answer. This training exercise is free, with no signu…",
       "editorNote": "Eight coffee bags. Two wrong labels. The totals still match. Compare two sample orders, pick the labels to pull and reveal the answer. This training exercise is free, with no signup or uploads. Using RoastRecount for live orders requires a subscription or a beta invitation. Auto-checked on 2027-01-02 with IndexGuard: readiness score 91.6/100 (grade A) — 26 checks passed, 3 issues found. Closest Craftisle alternative: Weekly Schedule.",
       "addedAt": "2027-01-02",
-      "altTool": "printable-weekly-schedule"
+      "altTool": "printable-weekly-schedule",
+      "icon": "https://www.google.com/s2/favicons?domain=roastrecount.swiss-craft.ch&sz=128",
+      "screenshot": "https://www.google.com/s2/favicons?domain=roastrecount.swiss-craft.ch&sz=128",
+      "tags": [
+        "Puzzle",
+        "Samples",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": false
     },
     {
       "id": "listing",
@@ -117,7 +238,18 @@
       "category": "Other",
       "tagline": "Need 1,280 Genesis Crystals in Genshin Impact and already have 300?",
       "editorNote": "Need 1,280 Genesis Crystals in Genshin Impact and already have 300? Our free Traditional Chinese calculator at 安捷代儲 shows a gap of 980 and compares packs in TWD. Prices fluctuate. Bonuses are excluded. No login required. Auto-checked on 2027-01-02 with IndexGuard: readiness score 93.6/100 (grade A) — 27 checks passed, 2 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
-      "addedAt": "2027-01-02"
+      "addedAt": "2027-01-02",
+      "icon": "https://www.google.com/s2/favicons?domain=anjiego.tw&sz=128",
+      "screenshot": "https://www.google.com/s2/favicons?domain=anjiego.tw&sz=128",
+      "tags": [
+        "Games",
+        "Calculator",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": false
     },
     {
       "id": "weyoung-maker-tools",
@@ -127,7 +259,18 @@
       "tagline": "Free browser tools for small shops and market sellers.",
       "editorNote": "Free browser tools for small shops and market sellers. Make printable labels, check how a discount changes profit, or work out how many items will cover a market stall. These tools need no sign-up. An optional AI photo feature has a separate allowance of five free generations per verified account. Auto-checked on 2027-01-02 with IndexGuard: readiness score 85.8/100 (grade A) — 25 checks passed, 4 issues found. Closest Craftisle alternative: Weekly Schedule.",
       "addedAt": "2027-01-02",
-      "altTool": "printable-weekly-schedule"
+      "altTool": "printable-weekly-schedule",
+      "icon": "https://www.google.com/s2/favicons?domain=tools.weyoungmedia.com&sz=128",
+      "screenshot": "https://www.google.com/s2/favicons?domain=tools.weyoungmedia.com&sz=128",
+      "tags": [
+        "Small business",
+        "Shop tools",
+        "No signup"
+      ],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true,
+      "screenshotIsOg": false
     },
     {
       "id": "gotochat-com",
@@ -137,7 +280,14 @@
       "tagline": "Free Telegram guides and a searchable bot directory.",
       "editorNote": "Free Telegram guides and a searchable bot directory. Features • Step-by-step Telegram guides with screenshots • Bot search by name, username or task • Bot profiles with feature lists and launch links What you can do • Find a bot for your group or channel • Check where Telegram sent your login code • Enable comments on channel posts • Run a poll in a group • Create a bot with BotFather Auto-checked on 2027-01-02 with IndexGuard: diagnosis REVIEW — no blocking (P0) findings; 1 risk note(s), 0 blocking finding(s); rule coverage 67% (14 browser-runtime checks not measured by the server scan); 26 checks passed, 2 findings. Closest Craftisle alternative: Text Translator.",
       "addedAt": "2027-01-02",
-      "altTool": "text-translator"
+      "altTool": "text-translator",
+      "icon": "https://www.google.com/s2/favicons?domain=go-to-chat.com&sz=128",
+      "screenshot": "https://www.google.com/s2/favicons?domain=go-to-chat.com&sz=128",
+      "screenshotIsOg": false,
+      "tags": [],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true
     },
     {
       "id": "gotochat-ru",
@@ -147,7 +297,14 @@
       "tagline": "GoToChat.ru is a Russian-language guide to Telegram.",
       "editorNote": "GoToChat.ru is a Russian-language guide to Telegram. Features • Illustrated guides to accounts, groups and channels • A searchable directory of Telegram bots • Bot descriptions and direct links to Telegram What it helps you do • Choose a bot for a group or channel • Resolve issues with login codes • Enable comments and create polls • Register a bot through BotFather Auto-checked on 2027-01-02 with IndexGuard: diagnosis REVIEW — no blocking (P0) findings; 1 risk note(s), 0 blocking finding(s); rule coverage 67% (14 browser-runtime checks not measured by the server scan); 26 checks passed, 2 findings. Closest Craftisle alternative: Text Translator.",
       "addedAt": "2027-01-02",
-      "altTool": "text-translator"
+      "altTool": "text-translator",
+      "icon": "https://go-to-chat.ru/favicon.png",
+      "screenshot": "https://go-to-chat.ru/_astro/favicon-source.DBZcBuyE_Xs0BC.png",
+      "screenshotIsOg": true,
+      "tags": [],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true
     },
     {
       "id": "viberank-free-launch-planner",
@@ -157,7 +314,14 @@
       "tagline": "We built this free planner for indie app founders.",
       "editorNote": "We built this free planner for indie app founders. Compare launch platforms by wait time and backlink requirements, then share a shortlist with your team. The planner is free to use. VibeRank also offers optional paid sponsorships separately. Auto-checked on 2027-01-02 with IndexGuard: diagnosis REVIEW — no blocking (P0) findings; 1 risk note(s), 0 blocking finding(s); rule coverage 67% (14 browser-runtime checks not measured by the server scan); 24 checks passed, 4 findings. Closest Craftisle alternative: Weekly Schedule.",
       "addedAt": "2027-01-02",
-      "altTool": "printable-weekly-schedule"
+      "altTool": "printable-weekly-schedule",
+      "icon": "https://viberank.dev/favicon.png",
+      "screenshot": "https://viberank.dev/og-default.jpg",
+      "screenshotIsOg": true,
+      "tags": [],
+      "pricing": "Free",
+      "signupRequired": false,
+      "browserOnly": true
     }
   ]
 }

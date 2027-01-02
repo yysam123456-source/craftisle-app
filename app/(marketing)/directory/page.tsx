@@ -15,6 +15,7 @@ import { getPublishedEntries } from "@/lib/selfhosted-catalog";
 import giveawaysJson from "@/public/data/radar/giveaways.json";
 import { activeGiveaways, type GiveawayFile } from "@/lib/giveaways";
 import { getToolMatches } from "@/lib/software-tool-map";
+import { getNewListings } from "@/components/directory/new-listings";
 import { TopCategories } from "@/components/directory/home/top-categories";
 import { SocialProof } from "@/components/directory/home/social-proof";
 import { DynamicHomeBlocks } from "@/components/directory/home/dynamic-blocks";
@@ -62,6 +63,7 @@ function loadHomeBlocks() {
 }
 
 export default async function ResourcesPage() {
+  const newListingsCount = getNewListings().length;
   const categories = getAllCategories();
   // 2026-12-28：self-hosted 目录（21 个厚分类 / 580+ 开源项目）的入口数据
   const selfhostedEntries = getPublishedEntries();
@@ -223,6 +225,22 @@ export default async function ResourcesPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ===== 1.2 Directory tabs: Browse / Curated / Submit (2027-01-02) ===== */}
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <nav aria-label="Directory sections" className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="rounded-full bg-primary px-4 py-1.5 font-medium text-primary-foreground">Browse directory</span>
+          <Link href="/directory/curated" className="rounded-full border border-border px-4 py-1.5 font-medium hover:border-primary">
+            Curated tools · {newListingsCount}
+          </Link>
+          <Link href="/directory/submit" className="rounded-full border border-border px-4 py-1.5 font-medium hover:border-primary">
+            Submit a tool
+          </Link>
+          <Link href="/directory/self-hosted" className="rounded-full border border-border px-4 py-1.5 font-medium hover:border-primary">
+            Self-hosted
+          </Link>
+        </nav>
       </section>
 
       {/* ===== 1.5 Self-hosted 目录入口（2026-12-28）===== */}
