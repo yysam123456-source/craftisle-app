@@ -2673,7 +2673,7 @@
    "generate multiple uuids online free",
    "uuid generator with hyphens free"
   ],
-  "description": "Generate RFC-4122 compliant UUIDs (v4, random) in bulk. Features multiple output formats (with/without hyphens, uppercase/lowercase), and batch generation (up to 100 at once). Uses cryptographic randomness. Essential for database primary keys, distributed system IDs, and API resource identifiers.",
+  "description": "Generate universally unique identifiers in the RFC 4122 v4 format, in batches of up to 100 at a time. Toggle hyphens on or off and choose uppercase or lowercase hex digits, then copy individual IDs or all of them. The randomness comes from the browser's cryptographic generator, making these suitable for database primary keys, distributed system IDs and API resource identifiers.",
   "howToUse": [
    {
     "heading": "Choose UUID version",
@@ -2718,6 +2718,14 @@
    {
     "q": "Is this compliant with RFC 4122?",
     "a": "Yes. UUIDs generated follow RFC 4122 v4 format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx where y is 8, 9, a, or b."
+   },
+   {
+    "q": "Can I generate UUIDs without hyphens?",
+    "a": "Yes. Toggle the hyphens option off and every ID is output as a continuous string of 32 hex characters. Uppercase or lowercase is a separate toggle, so you can match the format your database or API expects."
+   },
+   {
+    "q": "Are these UUIDs safe to use as database primary keys?",
+    "a": "Yes. UUID v4 carries 122 random bits, so a collision is effectively impossible at any realistic data volume, and the values are generated with cryptographic randomness rather than Math.random()."
    }
   ],
   "guideSlug": "uuid-generator",
@@ -3208,7 +3216,7 @@
    "diff checker online free no signup",
    "online file diff tool free browser"
   ],
-  "description": "Compare two texts side-by-side and highlight differences with color-coding. Supports word-level and character-level diff, inline and side-by-side views, and diff export. Essential for code reviews, document version comparison, and debugging configuration changes.",
+  "description": "Compare two texts side by side and see exactly where they differ, with colour-coded highlights. Paste the original on the left and the modified version on the right, switch between side-by-side and inline views, and choose word-level or character-level comparison. Ignore whitespace to focus on real edits, then export the diff as a patch file or copy the summary. The comparison runs in your browser.",
   "howToUse": [
    {
     "heading": "Paste original text",
@@ -3257,6 +3265,14 @@
    {
     "q": "Are the documents I compare uploaded?",
     "a": "No. The comparison runs in your browser, so both versions stay on your machine — useful when comparing proprietary code."
+   },
+   {
+    "q": "How do I ignore indentation and whitespace changes when comparing code?",
+    "a": "Turn on Ignore whitespace. Lines that differ only in spaces, tabs or line endings are then treated as unchanged, so the diff highlights only edits that actually change the content."
+   },
+   {
+    "q": "Can I download the result as a patch file?",
+    "a": "Yes. Use Export diff to download the differences as a patch file, or copy the diff summary — handy for attaching to a code review or a bug report."
    }
   ],
   "guideSlug": "diff-checker",
@@ -3526,10 +3542,6 @@
    {
     "q": "Can I generate several slugs at once?",
     "a": "Yes — the tool processes multiple lines at once, producing one slug per line."
-   },
-   {
-    "q": "Does it handle non-English characters?",
-    "a": "Yes. Accented letters are converted to their ASCII equivalents (é→e, ü→u, ñ→n) before slugs are built."
    },
    {
     "q": "How do I make a slug for a title like '10 Tips & Tricks'?",
@@ -4131,7 +4143,7 @@
    "split string by delimiter online",
    "text chunk splitter free"
   ],
-  "description": "Split text by separator, regex, fixed length, or into a specific number of chunks. Supports custom output separator. Essential for text processing, data parsing, and string manipulation.",
+  "description": "Split text into parts in four ways: by a delimiter, by a regular expression, by fixed length, or into a set number of roughly equal chunks. Choose what separates the parts in the output and optionally wrap each chunk with a prefix and suffix — for parsing fixed-width data, turning a sentence into words, or grouping a long string into fixed-size blocks.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -4180,6 +4192,14 @@
    {
     "q": "Can I rejoin the parts with a different separator?",
     "a": "Yes — set the output separator and the split parts are joined with it in the result."
+   },
+   {
+    "q": "How do I split a string into chunks of two characters?",
+    "a": "Choose fixed-length mode and set the length to 2. Every pair of characters becomes its own part, and the final chunk may be shorter if the text has an odd number of characters."
+   },
+   {
+    "q": "How do I split on commas but display the parts on separate lines?",
+    "a": "Choose the comma delimiter as the split point and set the output separator to a newline. Each part is then listed on its own line in the result."
    }
   ],
   "relatedTools": [
@@ -4557,7 +4577,7 @@
    "audio reverser",
    "reverse sound effect"
   ],
-  "description": "Reversal is a pure index operation: sample zero becomes sample n-1. No resampling, no filtering, no level change, so a reversed file measures identically to the original in every respect except direction.It is a real tool, not only an effect. Reversing a speech clip makes hidden crosstalk audible, reversing a reverb tail gives the swell used in trailers, and reversing a melody shows whether a motif is a palindrome.Lossy sources stay lossy: the decoder reconstructs an approximation of the original waveform, and reversing that approximation does not recover anything. Output is WAV to avoid a second generation of MP3 artefacts.",
+  "description": "Reverse an audio file by playing its samples backwards — a pure index flip that changes no pitch, level or timing. Drop in any format the browser can decode, check the duration and sample rate, then preview or download the result as a 16-bit WAV. Useful for creating the reverb-swell sound used in trailers, checking whether a melody is a palindrome, or bringing hidden crosstalk in a speech clip to the surface. The file is decoded and reversed in this tab.",
   "howToUse": [
    {
     "heading": "Drop the file",
@@ -4606,6 +4626,14 @@
    {
     "q": "Is my file uploaded?",
     "a": "No. It is decoded and reversed in this tab."
+   },
+   {
+    "q": "What is reversing audio useful for?",
+    "a": "Besides the familiar reverse-reverb swell in trailers, reversing a speech recording can make hidden crosstalk easier to hear, and reversing a melody shows at a glance whether the motif reads the same backwards. It is a genuine editing step, not just an effect."
+   },
+   {
+    "q": "Does reversing change the volume, pitch or speed?",
+    "a": "No. Reversal only changes the order of the samples — the highest index becomes the first — with no resampling, filtering or level change, so everything except direction measures exactly as it did in the original."
    }
   ],
   "relatedTools": [
@@ -23884,7 +23912,7 @@
    "online IP math calculator free tool",
    "free network tools browser based"
   ],
-  "description": "Calculate IPv4 and IPv6 subnet information: network address, broadcast address, CIDR notation, wildcard mask, and usable host range. Supports CIDR notation (192.168.1.0/24) and subnet mask input. Essential for network engineers, DevOps, and cloud infrastructure planning.",
+  "description": "Calculate subnet details for an IPv4 or IPv6 address: network address, broadcast address, CIDR notation, wildcard mask, subnet mask and usable host range. Enter an address with a CIDR suffix such as 192.168.1.0/24, or type a subnet mask instead, and the values appear ready to copy individually or as a full subnet report.",
   "howToUse": [
    {
     "heading": "Enter IP and subnet",
@@ -23925,6 +23953,14 @@
    {
     "q": "Does this support IPv6?",
     "a": "Yes. Enter an IPv6 address with CIDR suffix (e.g., 2001:db8::/32). IPv6 subnetting works differently from IPv4 — typically /64 for LAN segments."
+   },
+   {
+    "q": "How many usable hosts does a /24 subnet have?",
+    "a": "254. The /24 gives 256 addresses, minus the network address (all host bits 0) and the broadcast address (all host bits 1), leaving 254 assignable to hosts."
+   },
+   {
+    "q": "Can I enter a subnet mask instead of a CIDR prefix?",
+    "a": "Yes. The calculator accepts either notation — type 192.168.1.0/24 or give the mask as 255.255.255.0 — and converts it to the equivalent CIDR prefix and the rest of the subnet details."
    }
   ],
   "relatedTools": [
@@ -24024,7 +24060,7 @@
    "online device detector from UA free",
    "free web developer user agent tool"
   ],
-  "description": "Parse User-Agent strings to detect browser, operating system, device type, and rendering engine. Useful for debugging analytics discrepancies, implementing device-specific logic, and understanding your site's traffic. Also includes a UA string generator for testing.",
+  "description": "Parse a User-Agent string to see which browser, operating system, device type and rendering engine it claims to be. Paste a UA string from server logs or browser dev tools, or use the built-in generator to produce realistic strings for different browsers and devices so you can test how your site responds. Useful for debugging analytics discrepancies and device-specific logic.",
   "howToUse": [
    {
     "heading": "Paste a User-Agent string",
@@ -24065,6 +24101,14 @@
    {
     "q": "Is this tool affiliated with any browser vendor?",
     "a": "No. This is an independent utility. UA parsing is based on the public UA string specification."
+   },
+   {
+    "q": "How do I find my browser's User-Agent string?",
+    "a": "Open the browser's developer tools, go to the Network tab and select any request — the User-Agent appears under Request Headers. Copy that line into the parser here to see how the string is broken down."
+   },
+   {
+    "q": "Can I use the generator to test responsive behaviour?",
+    "a": "Yes. Generate a User-Agent string for a specific browser or device and send it with your test requests to see how your server or site reacts — remembering that UA strings are only a hint about the client, not proof."
    }
   ],
   "relatedTools": [
@@ -24387,7 +24431,7 @@
    "free browser based pomodoro tool",
    "work break timer online free tool"
   ],
-  "description": "Implement the Pomodoro Technique with a customizable timer: 25 minutes focused work, 5 minutes short break, 15 minutes long break after 4 cycles. Tracks completed pomodoros, sends desktop notifications, and works offline. Boost your productivity with structured work intervals.",
+  "description": "Run the Pomodoro Technique with a timer: 25 minutes of focused work, a 5-minute short break, and a longer 15-minute break after every four cycles. Adjust the work and break lengths in settings, see how many pomodoros you have completed, and get a desktop notification when a session ends. Once loaded it runs entirely in your browser and works offline.",
   "howToUse": [
    {
     "heading": "Start a Pomodoro",
@@ -24432,6 +24476,14 @@
    {
     "q": "Does it work offline?",
     "a": "Yes. The timer is entirely client-side and works offline once loaded."
+   },
+   {
+    "q": "How do I get notified when a work session ends?",
+    "a": "Allow notifications when the browser asks, and the timer sends a desktop notification when the 25 minutes are up — useful when you are working in another window and not watching the countdown."
+   },
+   {
+    "q": "How many pomodoros should I aim for in a day?",
+    "a": "The method suggests aiming for around eight focused sessions a day, with short breaks between them and a longer break after every four. The timer counts completed pomodoros so you can track progress."
    }
   ],
   "relatedTools": [
@@ -30132,7 +30184,7 @@
    "json csv converter",
    "export json to csv"
   ],
-  "description": "Convert JSON data to CSV (Comma-Separated Values) format. Supports JSON arrays of objects (most common format). Custom delimiter support (comma, semicolon, tab, pipe). Handles string escaping for values containing delimiters or quotes.",
+  "description": "Convert a JSON array of objects into CSV, with the unique keys in the data becoming the header row. Paste the JSON, choose the delimiter — comma, semicolon, tab or pipe — and the CSV appears ready to copy or download as a .csv file. Values containing delimiters or quotes are wrapped and escaped per the CSV standard, and the conversion runs in your browser.",
   "howToUse": [
    {
     "heading": "Paste JSON data",
@@ -30181,6 +30233,14 @@
    {
     "q": "Does converting JSON to CSV upload my data?",
     "a": "No. The conversion is client-side, so the data remains on your device."
+   },
+   {
+    "q": "Why does a nested field come out as [object Object]?",
+    "a": "The converter writes plain values, so a nested object is stringified rather than expanded into columns. Flatten nested fields first — for example turn address.city into its own top-level key — and each part becomes a column of its own."
+   },
+   {
+    "q": "Which delimiter should I choose for Excel in European locales?",
+    "a": "Pick semicolon. In many locales where the comma is used as the decimal separator, spreadsheet software expects semicolon-delimited files, while comma remains the default for most English-language tools."
    }
   ],
   "relatedTools": [
@@ -30765,7 +30825,7 @@
    "line rotation",
    "cyclic permutation"
   ],
-  "description": "Rotate a list cyclically: the first N lines move to the end. Rotate by 1 to shift a queue by one item, or by any number up to the line count — useful for cycling through items, round-robin lists and circular references.",
+  "description": "Rotate a list cyclically: the first N lines move to the end, shifting the rest up. Use a rotate value of 1 to advance a queue by one item, or any number up to the line count; rotation wraps around, so rotating by the full line count returns the original order. Useful for round-robin lists, rotating schedules and circular references.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -30814,6 +30874,14 @@
    {
     "q": "How do I rotate the other direction?",
     "a": "Rotate by (number of lines minus N) — moving the last N lines to the top is the same as rotating forward by the rest."
+   },
+   {
+    "q": "What happens to blank lines when I rotate?",
+    "a": "With Preserve empty lines on, blank lines count as lines and move around with everything else. With it off, the blank lines are dropped before the rotation, so the resulting list has no gaps."
+   },
+   {
+    "q": "What is rotating lines useful for?",
+    "a": "Shifting a queue or work rota by one position each day, cycling through a round-robin list of names, or moving a few lines from the top of a list to the bottom without cut-and-paste."
    }
   ],
   "relatedTools": [
@@ -33336,7 +33404,7 @@
    "free gitignore generator browser",
    "custom gitignore online free"
   ],
-  "description": "Generate a .gitignore by combining ready-made templates — Node, Python, Java, Go, Rust, React/Next, macOS, Windows, Linux, IDE, logs and env/secrets — with your own rules. Copy or download the result; nothing is written to your machine.",
+  "description": "Build a .gitignore file by picking ready-made templates — Node, Python, Java, Go, Rust, React/Next, macOS, Windows, Linux, IDE, Logs and Env/Secrets — and adding your own rules. Templates are combined with comments so the file stays readable, then copy or download it. Nothing is written to your machine or repository until you choose to save it.",
   "howToUse": [
    {
     "heading": "Select templates",
@@ -33385,6 +33453,14 @@
    {
     "q": "Should the .gitignore file be committed?",
     "a": "Yes — committing it keeps the whole team ignoring the same files instead of each person keeping a private list."
+   },
+   {
+    "q": "How do I ignore node_modules and .env files?",
+    "a": "Select the Node template for node_modules and the Env/Secrets template for environment files such as .env. Their rules are added to the output together, so one generated file covers both."
+   },
+   {
+    "q": "Can I add my own ignore patterns?",
+    "a": "Yes. Add your custom rules in the text area, one pattern per line — they are appended to the selected templates exactly as written, so anything Git already understands works here too."
    }
   ],
   "relatedTools": [
@@ -33410,7 +33486,7 @@
    "http response codes free tool",
    "http status code search online"
   ],
-  "description": "Look up HTTP response codes from 1xx to 5xx with their names and a plain-English explanation of when each one applies. Search by number, name or meaning — a quick reference for debugging requests, writing API docs or preparing for an interview.",
+  "description": "Look up HTTP response codes from 1xx to 5xx with their names and a plain-English explanation of when each one applies. Search by number, name or meaning, or scroll the list — a quick reference for debugging failed requests, writing API docs and checking which code to return for a given situation.",
   "howToUse": [
    {
     "heading": "Search or browse",
@@ -33455,6 +33531,14 @@
    {
     "q": "Which code should an API return for bad input?",
     "a": "400 for malformed requests, 422 for well-formed but semantically invalid input; reserve 500 for server bugs."
+   },
+   {
+    "q": "What does a 429 response mean?",
+    "a": "429 Too Many Requests: the client has sent more requests than the server allows in a given time window. The response usually includes a Retry-After header telling the client how long to wait before trying again."
+   },
+   {
+    "q": "What is the difference between 301 and 302?",
+    "a": "301 is a permanent redirect — the resource has moved for good and caches and search engines should update. 302 is temporary: the same URL keeps being used, and the method may be changed by older clients (307 and 308 were added to preserve the method)."
    }
   ],
   "relatedTools": [
@@ -33935,7 +34019,7 @@
    "free hmac tool browser",
    "hmac calculator online free"
   ],
-  "description": "Compute an HMAC signature for a message with a shared secret using SHA-1, SHA-256, SHA-384 or SHA-512, and get the result in hex or Base64. Signing happens through the browser's Web Crypto API, so the secret key never leaves the page — safe for testing webhook signatures and AWS-style request signing.",
+  "description": "Compute an HMAC signature for a message using a shared secret and SHA-1, SHA-256, SHA-384 or SHA-512, returned in both hexadecimal and Base64. Signing uses the browser's Web Crypto API, so the secret key never leaves the page. Handy for testing webhook signatures, API request signing and any case where both sides share a secret key to authenticate a payload.",
   "howToUse": [
    {
     "heading": "Enter a message",
@@ -33984,6 +34068,14 @@
    {
     "q": "Which hash should I pick?",
     "a": "SHA-256 is the usual default; keep SHA-1 only for legacy systems that still require it."
+   },
+   {
+    "q": "How do I verify a webhook signature?",
+    "a": "Compute the HMAC of the raw request body with the shared secret, using the same algorithm the sender uses, then compare your result with the signature header in hex or Base64. Compare with a constant-time function on the server so the check does not leak timing information."
+   },
+   {
+    "q": "Should I hash the message before computing the HMAC?",
+    "a": "No. HMAC takes the message and the secret key directly — passing a pre-hashed value would change the input and produce a different signature from the one the other side expects."
    }
   ],
   "relatedTools": [
