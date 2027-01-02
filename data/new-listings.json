@@ -128,6 +128,36 @@
       "editorNote": "Free browser tools for small shops and market sellers. Make printable labels, check how a discount changes profit, or work out how many items will cover a market stall. These tools need no sign-up. An optional AI photo feature has a separate allowance of five free generations per verified account. Auto-checked on 2027-01-02 with IndexGuard: readiness score 85.8/100 (grade A) — 25 checks passed, 4 issues found. Closest Craftisle alternative: Weekly Schedule.",
       "addedAt": "2027-01-02",
       "altTool": "printable-weekly-schedule"
+    },
+    {
+      "id": "gotochat-com",
+      "name": "GoToChat.com",
+      "url": "https://go-to-chat.com/",
+      "category": "Communication",
+      "tagline": "Free Telegram guides and a searchable bot directory.",
+      "editorNote": "Free Telegram guides and a searchable bot directory. Features • Step-by-step Telegram guides with screenshots • Bot search by name, username or task • Bot profiles with feature lists and launch links What you can do • Find a bot for your group or channel • Check where Telegram sent your login code • Enable comments on channel posts • Run a poll in a group • Create a bot with BotFather Auto-checked on 2027-01-02 with IndexGuard: diagnosis REVIEW — no blocking (P0) findings; 1 risk note(s), 0 blocking finding(s); rule coverage 67% (14 browser-runtime checks not measured by the server scan); 26 checks passed, 2 findings. Closest Craftisle alternative: Text Translator.",
+      "addedAt": "2027-01-02",
+      "altTool": "text-translator"
+    },
+    {
+      "id": "gotochat-ru",
+      "name": "GoToChat.ru",
+      "url": "https://go-to-chat.ru/",
+      "category": "Communication",
+      "tagline": "GoToChat.ru is a Russian-language guide to Telegram.",
+      "editorNote": "GoToChat.ru is a Russian-language guide to Telegram. Features • Illustrated guides to accounts, groups and channels • A searchable directory of Telegram bots • Bot descriptions and direct links to Telegram What it helps you do • Choose a bot for a group or channel • Resolve issues with login codes • Enable comments and create polls • Register a bot through BotFather Auto-checked on 2027-01-02 with IndexGuard: diagnosis REVIEW — no blocking (P0) findings; 1 risk note(s), 0 blocking finding(s); rule coverage 67% (14 browser-runtime checks not measured by the server scan); 26 checks passed, 2 findings. Closest Craftisle alternative: Text Translator.",
+      "addedAt": "2027-01-02",
+      "altTool": "text-translator"
+    },
+    {
+      "id": "viberank-free-launch-planner",
+      "name": "VibeRank Free Launch Planner",
+      "url": "https://viberank.dev/launch-platforms?utm_source=craftisle&utm_medium=referral&utm_campaign=launch_plan_20261222",
+      "category": "Productivity",
+      "tagline": "We built this free planner for indie app founders.",
+      "editorNote": "We built this free planner for indie app founders. Compare launch platforms by wait time and backlink requirements, then share a shortlist with your team. The planner is free to use. VibeRank also offers optional paid sponsorships separately. Auto-checked on 2027-01-02 with IndexGuard: diagnosis REVIEW — no blocking (P0) findings; 1 risk note(s), 0 blocking finding(s); rule coverage 67% (14 browser-runtime checks not measured by the server scan); 24 checks passed, 4 findings. Closest Craftisle alternative: Weekly Schedule.",
+      "addedAt": "2027-01-02",
+      "altTool": "printable-weekly-schedule"
     }
   ]
 }
