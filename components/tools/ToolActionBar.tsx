@@ -5,7 +5,6 @@ import { Star, Share2, Maximize2, Minimize2, Check } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
 import { trackEvent } from "@/lib/ga-events";
-import { trackClientEvent } from "@/lib/client-track";
 
 interface ToolActionBarProps {
   toolId: string;
@@ -36,8 +35,8 @@ export function ToolActionBar({ toolId }: ToolActionBarProps) {
   }, []);
 
   const toggleFav = useCallback(() => {
+    // B2：只走 trackEvent 一条路（自动转发第一方），避免双计
     trackEvent(isFav ? "save_remove" : "save_collect", { tool_id: toolId });
-    trackClientEvent(isFav ? "save_remove" : "save_collect", { toolId });
     toggle(toolId);
   }, [toggle, toolId, isFav]);
 

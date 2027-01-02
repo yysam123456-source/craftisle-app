@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ThumbsUp, ThumbsDown, Check } from "lucide-react";
 import { trackEvent } from "@/lib/ga-events";
-import { trackClientEvent } from "@/lib/client-track";
 import { ToolProblemForm } from "@/components/feedback/ToolProblemForm";
 
 /**
@@ -17,15 +16,14 @@ export function ToolFeedbackBar({ toolId }: { toolId: string }) {
   const [vote, setVote] = useState<"up" | "down" | null>(null);
 
   useEffect(() => {
+    // B2：只走 trackEvent 一条路（它已转发到第一方 client-track），避免与 client_event 双计
     trackEvent("tool_view", { tool_id: toolId });
-    trackClientEvent("tool_view", { toolId });
   }, [toolId]);
 
   const voteWith = (value: "up" | "down") => {
     setVote(value);
     try {
       trackEvent("tool_rating", { tool_id: toolId, rating: value });
-      trackClientEvent("tool_rating", { toolId, props: { rating: value } });
     } catch {
       /* analytics is best-effort */
     }
