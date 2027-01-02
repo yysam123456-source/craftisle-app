@@ -76,6 +76,12 @@ export async function syncFavoritesWithServer(): Promise<FavoritesSyncState> {
       return "error";
     }
     const data = await res.json().catch(() => ({}));
+    // 2027-01-02：接口对匿名访客返回 200 { authenticated: false }，避免控制台 401 红条
+    if (data && data.authenticated === false) {
+      serverSync = false;
+      setSyncState("guest");
+      return "guest";
+    }
     const serverIds: string[] = Array.isArray(data.items) ? data.items : [];
     const alreadySynced = localStorage.getItem(SYNCED_FLAG) === "1";
     let finalIds: string[];

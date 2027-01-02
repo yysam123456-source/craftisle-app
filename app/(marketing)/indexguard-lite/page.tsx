@@ -7,9 +7,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://craftisle.com/indexguard-lite" },
 };
 
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "IndexGuard Lite",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any (browser userscript)",
+  url: "https://craftisle.com/indexguard-lite",
+  installUrl: "https://greasyfork.org/en/scripts/613776",
+  description:
+    "One-click on-page index, SEO and technical audit userscript: 56 rules, editable thresholds, evidence and fix hints, running locally in the browser.",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
 export default function IndexGuardLitePage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <Link href="/" className="hover:text-primary">Home</Link>
         <span>/</span>

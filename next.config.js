@@ -54,6 +54,19 @@ const nextConfig = {
   // Disable the Next.js Dev Tools panel (bottom-left overlay in dev mode)
   devIndicators: false,
 
+  // 2027-01-02：静态导出下 __next.*.txt 分段预取片段被 build-static 的 trimSegmentPrefetch 裁掉（CF Pages 20000 文件上限），
+  // 但 <Link> 默认 prefetch 仍会请求 /route/__next._tree.txt → 线上 404 → 控制台红字（R-RUN-007）。
+  // 这里把 next/link 换成不预取的包装（点击跳转仍走 RSC 文本载荷）。
+  webpack(config) {
+    const path = require("path");
+    config.resolve = config.resolve || {};
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      "next/link$": path.resolve(__dirname, "components/link-no-prefetch.tsx"),
+    };
+    return config;
+  },
+
   // Turbopack: enabled (default in Next.js 16)
   // Previously disabled due to GitHub#57709 false-positive "duplicate key" warning
   // Root cause was fixed: deduplicated generateStaticParams in best/[slug]/page.tsx
