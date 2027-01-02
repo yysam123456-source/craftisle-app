@@ -31,10 +31,10 @@ export default function RegisterPage() {
           <div className="flex flex-col space-y-2 text-center">
             <Icons.logo className="mx-auto size-6" />
             <h1 className="text-2xl font-semibold tracking-tight">
-              Create an account
+              Create your account
             </h1>
             <p className="text-sm text-muted-foreground">
-              Enter your email below to create your account
+              Signing up uses your Google account.
             </p>
           </div>
           <Suspense>

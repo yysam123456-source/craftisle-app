@@ -2,23 +2,15 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
-import { useForm } from "react-hook-form";
-import * as z from "zod";
 
 import { cn } from "@/lib/utils";
-import { userAuthSchema } from "@/lib/validations/auth";
 import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Icons } from "@/components/shared/icons";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: string;
 }
-
-type FormData = z.infer<typeof userAuthSchema>;
 
 /** 只接受站内相对路径，避免 ?from=https://evil 这种开放重定向。 */
 function safeCallback(from: string | null | undefined): string {
@@ -26,79 +18,25 @@ function safeCallback(from: string | null | undefined): string {
   return "/my";
 }
 
+/**
+ * 2027-01-02（B1 账号安全）：删除邮箱免密登录表单。
+ *
+ * 旧实现 `signIn("credentials", { email, password: "demo" })` 后端只认邮箱、不校验密码，
+ * 任何邮箱都能拿到会话（实测 authtest-probe@example.invalid 可登录）——
+ * 收藏同步、账号资料都建立在这个口子上，不能再用。
+ * 现在只剩 Google OAuth 一个入口（provider 已在 auth.ts 里删掉 Credentials）。
+ */
 export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<FormData>({
-    resolver: zodResolver(userAuthSchema),
-  });
-  const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const [isGoogleLoading, setIsGoogleLoading] = React.useState<boolean>(false);
   const searchParams = useSearchParams();
 
-  async function onSubmit(data: FormData) {
-    setIsLoading(true);
-
-    const signInResult = await signIn("credentials", {
-      email: data.email.toLowerCase(),
-      password: "demo",
-      redirect: true,
-      callbackUrl: safeCallback(searchParams?.get("from")),
-    });
-
-    setIsLoading(false);
-  }
-
   return (
-    <div className={cn("grid gap-6", className)} {...props}>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="grid gap-2">
-          <div className="grid gap-1">
-            <Label className="sr-only" htmlFor="email">
-              Email
-            </Label>
-            <Input
-              id="email"
-              placeholder="name@example.com"
-              type="email"
-              autoCapitalize="none"
-              autoComplete="email"
-              autoCorrect="off"
-              disabled={isLoading || isGoogleLoading}
-              {...register("email")}
-            />
-            {errors?.email && (
-              <p className="px-1 text-xs text-red-600">
-                {errors.email.message}
-              </p>
-            )}
-          </div>
-          <button className={cn(buttonVariants())} disabled={isLoading}>
-            {isLoading && (
-              <Icons.spinner className="mr-2 size-4 animate-spin" />
-            )}
-            {type === "register" ? "Sign Up with Email" : "Sign In with Email"}
-          </button>
-        </div>
-      </form>
-
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-background px-2 text-muted-foreground">
-            Or continue with
-          </span>
-        </div>
-      </div>
-
+    <div className={cn("grid gap-4", className)} {...props}>
       <button
+        type="button"
         className={cn(
-          buttonVariants({ variant: "outline" }),
-          "inline-flex items-center justify-center"
+          buttonVariants({ variant: "default" }),
+          "inline-flex w-full items-center justify-center",
         )}
         onClick={() => {
           setIsGoogleLoading(true);
@@ -106,15 +44,20 @@ export function UserAuthForm({ className, type, ...props }: UserAuthFormProps) {
             callbackUrl: safeCallback(searchParams?.get("from")),
           });
         }}
-        disabled={isGoogleLoading || isLoading}
+        disabled={isGoogleLoading}
       >
         {isGoogleLoading ? (
           <Icons.spinner className="mr-2 size-4 animate-spin" />
         ) : (
           <Icons.google className="mr-2 size-4" />
         )}
-        Google
+        Continue with Google
       </button>
+      <p className="text-center text-xs text-muted-foreground">
+        {type === "register"
+          ? "Signing up uses your Google account — no password to remember."
+          : "No account needed to use any tool. Signing in only syncs favourites across devices."}
+      </p>
     </div>
   );
 }

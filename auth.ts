@@ -1,6 +1,5 @@
 import NextAuth from "next-auth"
 import Google from "next-auth/providers/google"
-import Credentials from "next-auth/providers/credentials"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/db"
 import { getUserById } from "@/lib/user"
@@ -88,34 +87,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
       allowDangerousEmailAccountLinking: true,
-    }),
-    Credentials({
-      name: "credentials",
-      credentials: {
-        email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" },
-      },
-      async authorize(credentials) {
-        if (!credentials?.email) return null
-        const email = credentials.email as string
-        if (!hasValidDb) {
-          // No DB available — return local user (JWT mode)
-          return { id: "local-" + email, email, name: email.split("@")[0] }
-        }
-        try {
-          let user = await prisma.user.findUnique({ where: { email } })
-          if (!user) {
-            user = await prisma.user.create({
-              data: { email, name: email.split("@")[0] },
-            })
-          }
-          return { id: user.id, email: user.email, name: user.name, image: user.image }
-        } catch (e) {
-          if (process.env.NODE_ENV !== "production") console.error("Credentials authorize error:", e)
-          return { id: "local-" + email, email, name: email.split("@")[0] }
-        }
-      },
-    }),
+    })
   ],
   // Only attach PrismaAdapter when we have a verified working database URL.
   // This prevents NextAuth's _getSession from crashing on every page load.
