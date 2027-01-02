@@ -241,7 +241,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   //   与 generateStaticParams 同源，一一对应不会出现 404。实测中位 2954 字符、
   //   最薄 1927 字符，全部为实内容（step-by-step + 用例 + FAQ），非模板空壳。
   //   此前整簇未进 sitemap，等于 600 个长尾页对搜索引擎不可见。
-  const howToPages: MetadataRoute.Sitemap = Object.keys(toolMeta).map((tool) => ({
+  // 2027-01-02：media-downloader 已改 noindex（AdSense 版权风险 + 0 曝光），不进 sitemap。
+  const NOINDEX_TOOL_IDS = new Set(["media-downloader"]);
+  const howToPages: MetadataRoute.Sitemap = Object.keys(toolMeta)
+    .filter((tool) => !NOINDEX_TOOL_IDS.has(tool))
+    .map((tool) => ({
     url: `${baseUrl}/blog/how-to/${tool}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,
@@ -317,8 +321,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 「原创、可回访、不依赖上游数据」的内容；而 directory 降级为补充资源库。
   // 此前给工具页 0.6、给 compare 组合页 0.5，等于把最强的资产和最强的负资产
   // 摆在同一个权重档位上，与产品定位正好相反。
-  // 2027-01-02：media-downloader 已改 noindex（AdSense 版权风险 + 0 曝光），不进 sitemap。
-  const NOINDEX_TOOL_IDS = new Set(["media-downloader"]);
   const toolPages = Object.keys(toolMeta)
     .filter((id) => !standaloneIds.has(id) && !NOINDEX_TOOL_IDS.has(id))
     .map((id) => ({

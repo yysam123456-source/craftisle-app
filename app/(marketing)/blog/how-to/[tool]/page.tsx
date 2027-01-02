@@ -42,6 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: ["https://craftisle.com/og-image.png"],
     },
     alternates: { canonical: url },
+    // 2027-01-02：media-downloader 已 noindex（AdSense 版权风险），配套教程页同步 noindex。
+    ...(tool === "media-downloader" ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
