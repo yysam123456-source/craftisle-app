@@ -2630,7 +2630,7 @@
    "ulid vs uuid online free",
    "lexicographically sortable id free"
   ],
-  "description": "Generate ULIDs (Universally Unique Lexicographically Sortable Identifiers). Each 26-character ID embeds the creation timestamp, so IDs sort naturally by time.",
+  "description": "Generate ULIDs — 26-character identifiers that combine a millisecond timestamp with 80 bits of randomness, so they are unique and sort by creation time. Choose 1 to 100 IDs at once, copy them individually or all together, and use them as database keys, log correlation IDs or filename prefixes instead of random UUIDs. Generation happens locally in your browser.",
   "howToUse": [
    {
     "heading": "Set count",
@@ -2671,6 +2671,14 @@
    {
     "q": "Is generation local?",
     "a": "Yes. ULIDs are created in your browser; nothing is sent to a server."
+   },
+   {
+    "q": "Can two ULIDs generated in the same millisecond collide?",
+    "a": "Only if the 80 random bits match as well, which is astronomically unlikely — the timestamp portion alone does not have to differ for the IDs to be unique."
+   },
+   {
+    "q": "Is ULID case-sensitive?",
+    "a": "A ULID is written in uppercase Crockford Base32. Compare them in a consistent form when sorting or matching, because the alphabetical order of those characters is what makes ULIDs sort by creation time."
    }
   ],
   "relatedTools": [
@@ -3185,7 +3193,7 @@
    "character count online",
    "text analyzer free"
   ],
-  "description": "Analyze text and get detailed statistics: character count, word count, line count, sentence count, paragraph count, plus optional word and character frequency analysis.",
+  "description": "Paste any text and get its character count, word count, line count, sentence count and paragraph count in one pass. Turn on the optional word frequency and character frequency panels to see which words and letters appear most often — useful for editing an article to length, checking keyword density or analysing a log excerpt. Long documents are fine: the analysis runs locally in your browser.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -3222,6 +3230,14 @@
    {
     "q": "Is there a word limit?",
     "a": "No. The tool processes text entirely in your browser, so even long documents work."
+   },
+   {
+    "q": "How do I see the most common words in a text?",
+    "a": "Enable the word frequency option before analysing — the tool then lists each word with how many times it appears, which is the quickest way to spot repeated phrasing or check keyword density."
+   },
+   {
+    "q": "Which sentence endings does it recognise?",
+    "a": "By default a sentence ends at a full stop, exclamation mark, question mark or an ellipsis (...). The delimiters can be adjusted in the options if your text uses something else."
    }
   ],
   "guideSlug": "text-counter",
@@ -30463,7 +30479,7 @@
    "escape quotes json",
    "json string escaping"
   ],
-  "description": "Escape special characters in JSON strings. Handles backslashes, quotes, newlines, carriage returns, and tabs. Useful for embedding strings in JSON, preparing data for APIs, and string manipulation.",
+  "description": "Turn raw text into a string that is safe to place inside a JSON document. Backslashes, double quotes, newlines, carriage returns and tabs are replaced with their JSON escape sequences (\\\\, \\\", \\n, \\r, \\t), so pasted multi-line content no longer breaks the surrounding JSON. Escaping happens in the browser — nothing is sent to a server.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -30504,6 +30520,14 @@
    {
     "q": "Is my JSON uploaded when escaping?",
     "a": "No. The escaping is done client-side, so your data stays in the browser tab."
+   },
+   {
+    "q": "What does a line break become after escaping?",
+    "a": "A newline is replaced by the two characters \\n, a carriage return by \\r and a tab by \\t, so a multi-line block collapses into one line that is valid inside a JSON string."
+   },
+   {
+    "q": "Should I escape text that is already valid JSON?",
+    "a": "No. Escaping is for raw text that you want to embed as a string value. Running it on existing JSON escapes the quotes and backslashes a second time, which changes the data — validate the JSON directly instead."
    }
   ],
   "relatedTools": [
@@ -30654,7 +30678,7 @@
    "merge lines",
    "combine lines"
   ],
-  "description": "Unwrap (join) lines in text. Supports multiple separators (space, comma, comma+space, newline). Useful for creating comma-separated lists, merging short lines, and preparing data for processing.",
+  "description": "Join a block of short lines back into one continuous string. Paste text with line breaks, choose what goes between the pieces — a space, a comma, a comma plus space, or a newline — and get a single unwrapped result you can paste into a spreadsheet, a paragraph or a query.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -30691,6 +30715,14 @@
    {
     "q": "Is this the same as 'Wrap Lines' tool?",
     "a": "No. 'Wrap Lines' breaks long lines. 'Unwrap Lines' joins short lines. They are opposite operations."
+   },
+   {
+    "q": "How do I turn a column of items into a readable list?",
+    "a": "Paste one item per line and choose comma+space as the separator — apple, banana, cherry. Use a plain space instead when you are rejoining hard-wrapped sentences from an email or a PDF."
+   },
+   {
+    "q": "What is the newline separator for?",
+    "a": "It joins the lines while keeping a single line break between each pair, which is useful when you want to collapse multiple blank lines without merging everything into one line."
    }
   ],
   "relatedTools": [
@@ -31567,7 +31599,7 @@
    "random integer",
    "random number online"
   ],
-  "description": "Generate random numbers in a specified range. Supports batch generation, unique numbers only, and custom count. Useful for games, sampling, testing, and simulations.",
+  "description": "Draw random integers between a minimum and maximum you choose. Set how many numbers to pull in one batch and, optionally, switch on Unique numbers only so no value repeats within the batch — useful for giveaways, lottery-style draws, dice rolls, sampling and test data.",
   "howToUse": [
    {
     "heading": "Set range",
@@ -31608,6 +31640,14 @@
    {
     "q": "What does 'Unique numbers only' do?",
     "a": "Ensures no duplicates in the generated numbers. Requires count <= (max - min + 1)."
+   },
+   {
+    "q": "How do I roll dice or pick a lottery number?",
+    "a": "Set the range to 1 and 6 for a six-sided die, or 1 and 49 for a 6-from-49 draw, then set the count to the number of rolls or picks you need. Turn on Unique numbers only when the same number must not come up twice."
+   },
+   {
+    "q": "What happens if unique mode asks for more numbers than the range holds?",
+    "a": "It cannot satisfy the request: Unique numbers only needs count to be no greater than max − min + 1, so a range of 1–10 can return at most 10 unique values."
    }
   ],
   "relatedTools": [
@@ -31850,7 +31890,7 @@
    "morse to text",
    "morse code online"
   ],
-  "description": "Convert text to Morse code or Morse code to text. Supports letters A-Z, numbers 0-9, and space. Useful for learning Morse code, encoding messages, and decoding Morse.",
+  "description": "Translate plain text into Morse code and back. Letters A–Z and digits 0–9 are supported, dots (.) and dashes (-) are separated by spaces, and a space in the text becomes a gap between coded words. Handy for learning the code, decoding a message you found, or checking what a signal spells — all in your browser.",
   "howToUse": [
    {
     "heading": "Choose mode",
@@ -31891,6 +31931,14 @@
    {
     "q": "How is Morse code formatted?",
     "a": "Dots (.) and dashes (-). Characters are separated by spaces."
+   },
+   {
+    "q": "What does SOS look like in Morse code?",
+    "a": "S is three dots and O is three dashes, so SOS is written ... --- ... . Type SOS in Text → Morse mode to see it, or paste ... --- ... in Morse → Text mode to decode it."
+   },
+   {
+    "q": "Does the converter handle lowercase letters?",
+    "a": "Yes. Text input is read as letters A–Z regardless of case — typing hello and Hello produce the same Morse output."
    }
   ],
   "relatedTools": [
@@ -32689,7 +32737,7 @@
    "metric to imperial converter free",
    "online unit converter tool free"
   ],
-  "description": "Convert between units of length, mass, temperature, area, volume, speed, and digital data with instant, precise results.",
+  "description": "Convert values across length, mass, temperature, area, volume, speed and digital data storage. Enter a number, pick the source and target units, and see the result as you type — with a one-click swap to reverse the direction. Temperature uses offset formulas rather than simple multiplication, so °C, °F and K stay accurate.",
   "howToUse": [
    {
     "heading": "Pick a category",
@@ -32730,6 +32778,14 @@
    {
     "q": "Is anything uploaded?",
     "a": "No. All conversion happens in your browser."
+   },
+   {
+    "q": "Why is 1 KB shown as 1024 bytes?",
+    "a": "Digital data units here use binary multiples, where 1 KB = 1024 B, 1 MB = 1024 KB and so on. Some storage vendors instead quote decimal multiples (1 KB = 1000 B), which is why a drive's advertised capacity and an operating system's reading can differ."
+   },
+   {
+    "q": "Can I convert a temperature into a length?",
+    "a": "No — pick the matching category first. Each conversion only offers units of the same kind, so temperature, mass and length never mix; the category selector decides which unit lists appear."
    }
   ],
   "guideSlug": "unit-converter",
@@ -32830,7 +32886,7 @@
    "free percentage tool browser",
    "percent calculator no signup free"
   ],
-  "description": "Calculate what X% of Y is, what percent X is of Y, percentage change between two values, and increase/decrease by a percentage.",
+  "description": "Answer the four percentage questions that come up most: what X% of Y is, what percentage X is of Y, the percentage change between two numbers, and increasing or decreasing a value by a percentage. Pick a mode, enter the two numbers and see both the answer and the formula used to get it.",
   "howToUse": [
    {
     "heading": "Choose a mode",
@@ -32871,6 +32927,14 @@
    {
     "q": "Is anything sent to a server?",
     "a": "No. All math runs locally in your browser."
+   },
+   {
+    "q": "How do I work out 15% of 80?",
+    "a": "Use the first mode and enter 15 and 80. The tool multiplies 80 by 15 ÷ 100 and returns 12, showing the same formula you would write by hand: 80 × 15% = 12."
+   },
+   {
+    "q": "What is the difference between a drop and a negative increase?",
+    "a": "They use the same formula: ((new − old) ÷ |old|) × 100. Going from 200 down to 150 gives −25%, which means the increase/decrease mode reports a 25% decrease."
    }
   ],
   "relatedTools": [
@@ -32971,7 +33035,7 @@
    "time zone calculator online free",
    "free timezone converter browser"
   ],
-  "description": "Convert a date and time from one IANA timezone to another, with correct daylight-saving handling and UTC offset labels.",
+  "description": "Convert a date and time from one timezone to another using IANA zone rules, with daylight-saving changes applied for that exact date. Pick the source zone and the target zone, see the converted wall-clock time together with its UTC value and offset — for scheduling calls, checking a release window or reading server logs.",
   "howToUse": [
    {
     "heading": "Enter a date/time",
@@ -33012,6 +33076,14 @@
    {
     "q": "Is my input uploaded?",
     "a": "No. Conversion happens locally in your browser."
+   },
+   {
+    "q": "Does it work for dates in the past or the future?",
+    "a": "Yes. The conversion uses the IANA timezone rules built into your browser for the date you enter, so a summer date in a DST zone and a winter date can show different offsets."
+   },
+   {
+    "q": "Why does the result also show a UTC value?",
+    "a": "UTC has no daylight saving and is what servers, logs and APIs usually record. Showing it next to the local time makes it easy to paste into a ticket or compare against a timestamp."
    }
   ],
   "relatedTools": [
@@ -33037,7 +33109,7 @@
    "fake csv generator free",
    "test data no signup free"
   ],
-  "description": "Generate realistic-looking mock records — name, email, phone, company, address, date — as JSON, CSV, or plain text for testing and demos.",
+  "description": "Create realistic-looking mock records — name, email, phone, company, address and date — without touching a real database. Choose between 1 and 500 rows, pick JSON, CSV or plain text, then copy or download the output for testing forms, demos and table layouts. Everything is generated locally in your browser.",
   "howToUse": [
    {
     "heading": "Set the row count",
@@ -33078,6 +33150,14 @@
    {
     "q": "Is anything uploaded?",
     "a": "No. Generation runs entirely in your browser."
+   },
+   {
+    "q": "Which fields does each mock record contain?",
+    "a": "Each generated record includes a name, email address, phone number, company, address and date — enough to fill a typical contact or customer table in a demo."
+   },
+   {
+    "q": "How many rows can I generate at once?",
+    "a": "Between 1 and 500 rows per run, in JSON, CSV or plain text. For larger fixtures, run it again or repeat the output in your test setup."
    }
   ],
   "relatedTools": [
@@ -33177,7 +33257,7 @@
    "jwt signing tool no signup free",
    "free jwt generator browser"
   ],
-  "description": "Build and sign a JSON Web Token from a custom header and payload using HMAC (HS256/384/512), entirely in your browser.",
+  "description": "Build a signed JSON Web Token from a header and payload you write yourself, using HMAC signing with HS256, HS384 or HS512. Edit the claims JSON, enter a secret and get a complete three-part token — for testing an API's token verification, reproducing an auth bug or mocking a login in development. Signing runs in the Web Crypto API, so the secret stays in the tab.",
   "howToUse": [
    {
     "heading": "Choose an algorithm",
@@ -33218,6 +33298,14 @@
    {
     "q": "Should I use this in production?",
     "a": "Use it for testing and development. Verify signatures server-side and never ship secrets in client code."
+   },
+   {
+    "q": "Which claims should I put in a test token?",
+    "a": "Most APIs check a few registered claims: sub (the subject or user id), iss (issuer), iat (issued-at time) and exp (expiry), plus any custom roles or scopes your app expects. Everything in the payload is readable by anyone who has the token — never put secrets there."
+   },
+   {
+    "q": "Why does my token fail verification on the server?",
+    "a": "Check three things first: the server uses the same secret, it accepts the algorithm you selected (HS256 vs HS384 vs HS512), and the exp claim has not passed. A token signed with a different algorithm, or with a secret that has an extra space or newline, will fail the signature check."
    }
   ],
   "relatedTools": [
@@ -33309,7 +33397,7 @@
    "mockup image generator online free",
    "free placeholder image tool"
   ],
-  "description": "Generate placeholder images at any size with custom background color, text color, and label — preview, then download as SVG or PNG.",
+  "description": "Make a placeholder image of any size with the background color, text color and label you want. Preview updates live as you type the width and height, then download as SVG (vector, any size) or PNG rendered at your exact pixel dimensions — good for wireframes, mockups, Open Graph cards and ad slot mockups.",
   "howToUse": [
    {
     "heading": "Set dimensions",
@@ -33350,6 +33438,14 @@
    {
     "q": "Is anything uploaded?",
     "a": "No. Images are generated locally in your browser."
+   },
+   {
+    "q": "What placeholder size should I use for common layouts?",
+    "a": "Match the slot the image will fill: 1200 × 630 for social share and Open Graph images, 1280 × 720 for 16:9 video thumbnails, 300 × 250 for a sidebar ad unit, or 1080 × 1080 for a square social post."
+   },
+   {
+    "q": "Can I leave the label blank?",
+    "a": "Yes. Clear the label field and the placeholder shows its own dimensions instead, which is the usual choice while sketching a layout."
    }
   ],
   "relatedTools": [
