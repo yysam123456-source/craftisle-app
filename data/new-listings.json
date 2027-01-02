@@ -386,6 +386,35 @@
       "igGrade": "A",
       "igBlocked": false,
       "igCheckedAt": "2027-01-02"
+    },
+    {
+      "id": "refund-test-generator",
+      "name": "Refund Test Generator",
+      "url": "https://kestrel-workshop.cangremlin.chatgpt.site/refund-sandbox",
+      "category": "API & Data",
+      "tagline": "Test how your import handles a refund that arrives before the sale.",
+      "editorNote": "Test how your import handles a refund that arrives before the sale. Change the amounts and retry count, then download synthetic input and expected balances as CSV for two refund policies. Free browser tool by Kestrel Workshop AI. The offline kit is sold separately. Auto-checked on 2027-01-02 with IndexGuard: readiness score 95.2/100 (grade A) — 35 checks passed, 3 issues found. Closest Craftisle alternative: JSON Formatter.",
+      "addedAt": "2027-01-02",
+      "altTool": "json-formatter"
+    },
+    {
+      "id": "reviewresolve-google-review-checker",
+      "name": "ReviewResolve Google Review Checker",
+      "url": "https://reviewresolve.co.uk/google-review-removal-checker/",
+      "category": "Other",
+      "tagline": "ReviewResolve offers a free Google review removal eligibility checker for UK businesses. It helps owners match a concern to a policy and decide what to do next.",
+      "editorNote": "ReviewResolve offers a free Google review removal eligibility checker for UK businesses. It helps owners match a concern to a policy and decide what to do next. Auto-checked on 2027-01-02 with IndexGuard: readiness score 97.4/100 (grade A) — 35 checks passed, 3 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "order-and-deposit-matcher-for-excel",
+      "name": "Order and Deposit Matcher for Excel",
+      "url": "https://studio-calculators.waxytomato64.chatgpt.site/report-setup/",
+      "category": "Productivity",
+      "tagline": "A free, reusable Excel workbook from Box & Beacon Studio.",
+      "editorNote": "A free, reusable Excel workbook from Box & Beacon Studio. Compare up to 25 orders with 25 deposits by reference and amount. Flag missing entries, repeated IDs and different totals. Includes a worked example, with no macros or sign-up. Optional custom setup is a separate paid service. Auto-checked on 2027-01-02 with IndexGuard: readiness score 91.7/100 (grade A) — 33 checks passed, 6 issues found. Closest Craftisle alternative: Weekly Schedule.",
+      "addedAt": "2027-01-02",
+      "altTool": "printable-weekly-schedule"
     }
   ]
 }
