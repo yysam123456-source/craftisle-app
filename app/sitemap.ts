@@ -72,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { url: `${baseUrl}/`, priority: 1.0, changeFreq: "daily" as const },
     { url: `${baseUrl}/tools`, priority: 0.8, changeFreq: "weekly" as const },
+    { url: `${baseUrl}/categories`, priority: 0.7, changeFreq: "weekly" as const },
     { url: `${baseUrl}/presets`, priority: 0.7, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-image-tools`, priority: 0.8, changeFreq: "weekly" as const },
     { url: `${baseUrl}/tools/craftisle-dev-tools`, priority: 0.8, changeFreq: "weekly" as const },
@@ -288,7 +289,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const otherPages = [
     { url: `${baseUrl}/compare`, priority: 0.6, changeFreq: "monthly" as const },
     { url: `${baseUrl}/use`, priority: 0.6, changeFreq: "monthly" as const },
-    { url: `${baseUrl}/pricing`, priority: 0.5, changeFreq: "monthly" as const },
   ].map((r) => ({
     url: r.url,
     changeFrequency: r.changeFreq,

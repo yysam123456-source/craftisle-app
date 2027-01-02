@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import issuesData from "@/data/newsletter-issues.json";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
 
 interface Issue {
   slug: string;
@@ -28,16 +27,8 @@ export default function NewsletterArchivePage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-bold tracking-tight">Craftisle Weekly</h1>
       <p className="mt-2 text-muted-foreground">
-        One short email a week: new hand-checked tools, one practical tip, and a note on what we accepted or turned down.
-        No spam, unsubscribe in one click.
+        The weekly email is paused — no new issues are being sent right now. Past issues stay online as a read-only archive.
       </p>
-
-      <div className="mt-6 rounded-xl border bg-card p-5">
-        <p className="text-sm font-medium">Get the next issue by email</p>
-        <div className="mt-3">
-          <NewsletterForm source="newsletter-archive" />
-        </div>
-      </div>
 
       <h2 className="mt-10 text-lg font-semibold">Past issues</h2>
       <ul className="mt-4 space-y-4">

@@ -1,8 +1,6 @@
-import Link from "next/link";
 import * as React from "react";
 
 import { CustomerPortalButton } from "@/components/forms/customer-portal-button";
-import { buttonVariants } from "@/components/ui/button";
 import {
   GlassCard,
   GlassCardContent,
@@ -11,7 +9,7 @@ import {
   GlassCardHeader,
   GlassCardTitle
 } from "@/components/ui/glass-card";
-import { cn, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import { UserSubscriptionPlan } from "types";
 
 interface BillingInfoProps extends React.HTMLAttributes<HTMLFormElement> {
@@ -50,9 +48,9 @@ export function BillingInfo({ userSubscriptionPlan }: BillingInfoProps) {
         {isPaid && stripeCustomerId ? (
           <CustomerPortalButton userStripeId={stripeCustomerId} />
         ) : (
-          <Link href="/pricing" className={cn(buttonVariants())}>
-            Choose a plan
-          </Link>
+          <p className="text-sm text-muted-foreground">
+            All tools are free to use right now. No paid plan is offered.
+          </p>
         )}
       </GlassCardFooter>
     </GlassCard>

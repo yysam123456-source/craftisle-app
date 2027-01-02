@@ -53,7 +53,6 @@ export async function GET() {
   lines.push(`- [New in the directory](${baseUrl}/directory/new): Recently accepted listings with an editor's note`);
   lines.push(`- [Submit a tool](${baseUrl}/directory/submit): Free listing submission (human reviewed)`);
   lines.push(`- [Newsletter](${baseUrl}/newsletter): Weekly issue archive`);
-  lines.push(`- [Pricing](${baseUrl}/pricing): Everything is free; the planned Pro tier is waitlist-only`);
   lines.push(`- [About](${baseUrl}/about): About Craftisle`);
   lines.push(`- [Craftisle vs Craft Island](${baseUrl}/about/craftisle-vs-craft-island): Brand clarification (we are a tools site, not a game)`);
   lines.push("");

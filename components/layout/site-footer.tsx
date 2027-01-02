@@ -5,7 +5,6 @@ import { footerLinks, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "@/components/layout/mode-toggle";
 
-import { NewsletterForm } from "../forms/newsletter-form";
 import { Icons } from "../shared/icons";
 
 export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
@@ -19,7 +18,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
         <div className="absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-violet-500/3 blur-[100px]" />
       </div>
 
-      <div className="container relative z-10 mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-16 sm:px-6 lg:px-8 md:grid-cols-4 lg:grid-cols-7">
+      <div className="container relative z-10 mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-16 sm:px-6 lg:px-8 md:grid-cols-4 lg:grid-cols-5">
         {/* Brand 列 */}
         <div className="col-span-2">
           <Link href="/" className="mb-4 inline-flex items-center gap-2">
@@ -72,19 +71,6 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
           </div>
         ))}
 
-        {/* Newsletter */}
-        <div className="col-span-2">
-          <h4 className="mb-3 text-sm font-bold tracking-wide text-foreground">
-            Stay Updated
-          </h4>
-          <p className="mb-3 text-sm leading-relaxed text-muted-foreground/80">
-            Get weekly updates on new free tools & open-source projects.
-          </p>
-          <NewsletterForm />
-          <Link href="/newsletter" className="mt-2 inline-block text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
-            Past issues →
-          </Link>
-        </div>
       </div>
 
       {/* Bottom Bar */}

@@ -22,6 +22,10 @@
 #   不支持域名级规则（www → 非 www 走 Cloudflare 后台的 Redirect Rules）。
 
 # ── 同功能双实现收敛（DEBT-01，17 组）────────────────────────────
+# ── 2027-01-02：付费相关页面全部隐藏（站内无值得付费的内容，支付链路代码保留但无入口）──
+/pricing /tools 301
+/promote /directory/submit 301
+/directory/paid-inclusion /directory/submit 301
 /tools/string-quote /tools/quote 301
 /tools/string-palindrome /tools/palindrome 301
 /tools/string-remove-duplicates /tools/remove-duplicate-lines 301

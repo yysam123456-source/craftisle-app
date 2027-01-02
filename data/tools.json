@@ -4571,6 +4571,18 @@
    {
     "q": "Is the file uploaded?",
     "a": "No, decoding and mixing happen on this device."
+   },
+   {
+    "q": "Will the mono file be quieter than the stereo one?",
+    "a": "Averaging keeps the level for content that differs between channels, while anything identical in both channels ends up about 6 dB lower, which is why stereo-sounding sources can feel softer in mono."
+   },
+   {
+    "q": "Which files can I drop in?",
+    "a": "MP3, WAV, M4A, OGG and FLAC are accepted. The output is always 16-bit mono WAV at the original sample rate, ready for any encoder if you need a smaller MP3 afterwards."
+   },
+   {
+    "q": "Why warn about inverted channels?",
+    "a": "If the two channels are polarity-inverted, averaging cancels them into near silence. The peak check flags a close-to-inverted pair before export so a mis-wired cable or flipped plugin can be fixed first."
    }
   ],
   "relatedTools": [
@@ -7197,6 +7209,18 @@
    {
     "q": "Is the canvas saved?",
     "a": "No, the points are only in the page."
+   },
+   {
+    "q": "How accurate is the result?",
+    "a": "Clicks are rounded to whole grid units and the angle comes from the arccosine of the normalised dot product, printed to two decimals. Picking arm points far from the vertex keeps that rounding error small."
+   },
+   {
+    "q": "What is the supplement for?",
+    "a": "The page also prints 180 degrees minus the measured angle, so a right-angle check or a straight-line split can be read without doing the subtraction yourself."
+   },
+   {
+    "q": "Do I have to start over for each angle in a corner?",
+    "a": "No. After the first three clicks the vertex stays fixed and each further click only moves the second arm, so a fan of angles around one point can be measured in sequence."
    }
   ],
   "relatedTools": [
@@ -7480,6 +7504,18 @@
    {
     "q": "Does rent count?",
     "a": "Yes as housing when assessing a new mortgage."
+   },
+   {
+    "q": "How much more payment can I take on?",
+    "a": "Read the payment room: it states the monthly amount left before the 36 and 43 percent lines, which is the figure to hold against a proposed loan or rent payment."
+   },
+   {
+    "q": "Is this the same check an underwriter runs?",
+    "a": "The ratio arithmetic is the same, but lenders also weigh credit history, savings and income stability. Treat the comfortable, tight or stretched band as planning guidance rather than an approval."
+   },
+   {
+    "q": "What is included in the money left each month?",
+    "a": "Gross income minus the housing payment and the other monthly debt payments you entered. Utilities, food and other living costs are not subtracted here, so it is not a full budget."
    }
   ],
   "relatedTools": [
@@ -7906,6 +7942,18 @@
    {
     "q": "Does it need permission?",
     "a": "Audio starts on the click that arms the alarm."
+   },
+   {
+    "q": "What does ticking weekdays do?",
+    "a": "It makes the alarm repeat on the days you tick at the same time. Leave every weekday unticked for a daily alarm, or tick Monday to Friday for a desk reminder on workdays only."
+   },
+   {
+    "q": "What happens if the time I pick has already passed today?",
+    "a": "The countdown targets the next matching instant, so a 7:00 alarm set at 9:00 in the evening is scheduled for tomorrow morning rather than firing immediately."
+   },
+   {
+    "q": "Why did the tone arrive late?",
+    "a": "Browsers throttle timers in background or suspended tabs. Keep this tab open and audible so the countdown reaches zero on time."
    }
   ],
   "relatedTools": [
@@ -8127,6 +8175,18 @@
    {
     "q": "Is the roster saved?",
     "a": "No, copy the CSV to keep it."
+   },
+   {
+    "q": "How do I set a four-on four-off rota?",
+    "a": "Write the pattern as four working labels then four off days, for example A,A,A,A,O,O,O,O. Give the first date the pattern starts and a roster length up to a year."
+   },
+   {
+    "q": "Can I show only my own days?",
+    "a": "Yes. The filter narrows the roster to one shift label, so you can scan your own dates without reading the whole table. Weekends stay dimmed in the full view."
+   },
+   {
+    "q": "What happens if the rotation starts on a different day?",
+    "a": "Change the anchor date and every date is recalculated from the new start day, which also shifts the phase for a second person sharing the same rota."
    }
   ],
   "relatedTools": [
@@ -8198,6 +8258,18 @@
    {
     "q": "Is the data saved?",
     "a": "No, it lives in the page."
+   },
+   {
+    "q": "What if one person paid but was not in the sharing list?",
+    "a": "They are still credited with the amount they paid. If someone missing from the member list took part in the trip, add them first so their share is counted properly."
+   },
+   {
+    "q": "Can an expense be split unequally?",
+    "a": "Not by custom weights: each expense is divided equally among the people you tick for it. Leave out anyone who did not share that expense and add them to the ones they did."
+   },
+   {
+    "q": "How does it clear the group in so few transfers?",
+    "a": "It matches the largest debtor to the largest creditor repeatedly until every balance is zero, so people settle with one or two payments instead of paying each other back pair by pair."
    }
   ],
   "relatedTools": [
@@ -8269,6 +8341,18 @@
    {
     "q": "Are fees modelled?",
     "a": "No, only interest."
+   },
+   {
+    "q": "What does rolling freed minimums forward mean?",
+    "a": "When a debt is cleared, its minimum payment is added to the extra paid on the next target. Total monthly outlay stays the same while the focus moves down the list."
+   },
+   {
+    "q": "Are the two strategies compared fairly?",
+    "a": "Yes. Avalanche and snowball run on the same balances, rates, minimums and extra payment, so the months to debt-free and total interest are directly comparable, and both are shown against a minimums-only baseline."
+   },
+   {
+    "q": "What if I cannot afford any extra?",
+    "a": "The simulation still runs with minimums only; with no extra the order matters far less, and the baseline column shows what the current payments cost in total interest."
    }
   ],
   "relatedTools": [
@@ -8845,6 +8929,18 @@
    {
     "q": "Is anything uploaded?",
     "a": "No, everything stays in the page."
+   },
+   {
+    "q": "What does the leftover figure include?",
+    "a": "Money left is take-home income minus needs, wants and savings. Savings is its own bucket rather than spending, so a transfer to savings does not make the month look cheaper than it is."
+   },
+   {
+    "q": "Can I use it for an irregular-income month?",
+    "a": "Yes — enter what you actually take home that month. It is a one-month plan rather than a ledger, so it does not track spending that varies week to week."
+   },
+   {
+    "q": "Why does a plan that adds up still look tight?",
+    "a": "Because the split can be healthy on paper while the wants bucket eats the margin. Reading the bar and percentages by bucket shows which one to trim; reclassifying rent as a want only hides the problem."
    }
   ],
   "relatedTools": [
@@ -9058,6 +9154,18 @@
    {
     "q": "Is it currency specific?",
     "a": "No, any currency works; no symbols are assumed."
+   },
+   {
+    "q": "Can book value fall below salvage?",
+    "a": "No. Every method stops depreciating once the book value reaches salvage, so the closing balance in the table never drops below the figure you entered."
+   },
+   {
+    "q": "Which method gives the largest first-year expense?",
+    "a": "Double declining, when salvage is well below cost: it applies twice the straight-line rate to the opening book value. Sum-of-years sits between it and straight line, which spreads the same base evenly."
+   },
+   {
+    "q": "How do I read the table?",
+    "a": "Each row is one full year with that year's expense and the closing book value; the expenses add up to cost minus salvage in all three methods, so only the timing differs."
    }
   ],
   "relatedTools": [
@@ -9129,6 +9237,18 @@
    {
     "q": "Is my tariff uploaded?",
     "a": "No, it stays in the browser."
+   },
+   {
+    "q": "How is the cost worked out?",
+    "a": "Watts times hours per day divided by 1000 gives daily kWh; multiply by your tariff for the daily cost, and the page projects a month at 30.44 days and a year at 365."
+   },
+   {
+    "q": "Why might my real bill be lower than this estimate?",
+    "a": "The estimate assumes the appliance draws its rated power the whole time it is on. Fridges cycle, laptops idle far below their charger's rating and heaters switch off on a thermostat, so only a meter reading shows the real figure."
+   },
+   {
+    "q": "How do I use it to compare appliances?",
+    "a": "The comparison strip runs the same hours and tariff across five common appliances, so you can see the order of magnitude before typing your own wattage."
    }
   ],
   "relatedTools": [
@@ -33832,7 +33952,7 @@
    "color accessibility checker free",
    "text contrast checker online"
   ],
-  "description": "Check the WCAG contrast ratio between a text color and a background color and see at a glance whether it passes AA and AAA for normal and large text. Ratios are computed from relative luminance using the WCAG 2.x formula, right in your browser.",
+  "description": "<p>Check the WCAG contrast ratio between a text color and a background color and see at a glance whether it passes AA and AAA for normal and large text. Ratios are computed from relative luminance using the WCAG 2.x formula, right in your browser.</p><p>Enter the foreground and background colors as hex values, and the ratio, the pass/fail badges and a live text preview update as you adjust them. Normal body text needs 4.5:1 for AA and 7:1 for AAA, while large text only needs 3:1 and 4.5:1, so one pair can fail one level and still pass the other.</p><p>The calculation is entirely local: nothing you type is uploaded, and the page makes no request to check a palette.</p>",
   "howToUse": [
    {
     "heading": "Pick colors",
@@ -33881,6 +34001,18 @@
    {
     "q": "Is contrast only about text?",
     "a": "Text is the main case, but WCAG 1.4.11 also asks for at least 3:1 between UI components such as buttons, inputs and icons and their surroundings."
+   },
+   {
+    "q": "Why does a colour pass for large text but fail normal text?",
+    "a": "The thresholds differ. Large text, meaning 18pt regular or about 18.66px bold, needs 3:1 for AA; normal body text needs 4.5:1 for AA and 7:1 for AAA."
+   },
+   {
+    "q": "What should I change when a pair fails?",
+    "a": "Darken the text or lighten the background until the ratio clears the threshold it needs. A darker or lighter variant of the same hue usually keeps the brand recognisable while moving the ratio enough."
+   },
+   {
+    "q": "Are the colours sent anywhere?",
+    "a": "No. Luminance and ratio are calculated in the browser from the two hex values you enter, so no palette is uploaded."
    }
   ],
   "relatedTools": [
@@ -46872,6 +47004,18 @@
    {
     "q": "Is my list uploaded?",
     "a": "No. Storage and rendering happen locally in your browser."
+   },
+   {
+    "q": "What does the downloaded file look like?",
+    "a": "Plain text, one task per line, with finished items marked [x] at the start. That is the same format the box accepts, so a downloaded list can be pasted straight back in later."
+   },
+   {
+    "q": "What happens if I clear my browser data?",
+    "a": "The list lives in localStorage for this site only, so clearing site data or using a private window loses it. Download the .txt if you want a copy that survives."
+   },
+   {
+    "q": "Does the progress bar count ticked items?",
+    "a": "Yes. The bar reflects the share of lines marked done and updates as you tick a box or edit the text, so a long list shows how far through you are at a glance."
    }
   ],
   "relatedTools": [

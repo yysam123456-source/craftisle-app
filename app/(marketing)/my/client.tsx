@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Clock, FileText, Star } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useRecentlyUsed } from "@/hooks/use-recently-used";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
 
 interface Submission {
   id: string;
@@ -203,13 +202,6 @@ export function MyClient() {
           </p>
         </Section>
 
-        <section className="rounded-2xl border bg-card p-5">
-          <h2 className="text-base font-semibold">Email updates</h2>
-          <p className="mt-1 text-sm text-muted-foreground">One short email when there are genuinely new tools. No spam, unsubscribe anytime.</p>
-          <div className="mt-3">
-            <NewsletterForm source="my" />
-          </div>
-        </section>
       </div>
     </div>
   );

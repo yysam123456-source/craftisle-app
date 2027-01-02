@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import issuesData from "@/data/newsletter-issues.json";
 import listingsData from "@/data/new-listings.json";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { getToolMeta } from "@/lib/tools";
 
 interface Issue {
@@ -103,13 +102,6 @@ export default async function NewsletterIssuePage({ params }: { params: Promise<
         <h2 className="text-lg font-semibold">{issue.editorial.title}</h2>
         <p className="mt-2 text-sm leading-relaxed">{issue.editorial.body}</p>
       </section>
-
-      <div className="mt-8 rounded-xl border bg-card p-5">
-        <p className="text-sm font-medium">Get the next issue by email</p>
-        <div className="mt-3">
-          <NewsletterForm source={`newsletter-${issue.slug}`} />
-        </div>
-      </div>
 
       <nav className="mt-10 flex justify-between text-sm">
         <span>{older ? <Link href={`/newsletter/${older.slug}`} className="text-sky-600 hover:underline">← Issue #{older.issueNo}</Link> : null}</span>

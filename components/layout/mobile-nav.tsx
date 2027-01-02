@@ -59,9 +59,6 @@ export function NavMobile() {
   const moreLinks = [
     { title: "Favorites", href: "/favorites" },
     { title: "Recently used", href: "/recent" },
-    { title: "Pricing", href: "/pricing" },
-    { title: "Promote a tool", href: "/promote" },
-    { title: "Newsletter", href: "/newsletter" },
     { title: "IndexGuard", href: "/indexguard-lite" },
   ];
 
