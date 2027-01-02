@@ -415,6 +415,24 @@
       "editorNote": "A free, reusable Excel workbook from Box & Beacon Studio. Compare up to 25 orders with 25 deposits by reference and amount. Flag missing entries, repeated IDs and different totals. Includes a worked example, with no macros or sign-up. Optional custom setup is a separate paid service. Auto-checked on 2027-01-02 with IndexGuard: readiness score 91.7/100 (grade A) — 33 checks passed, 6 issues found. Closest Craftisle alternative: Weekly Schedule.",
       "addedAt": "2027-01-02",
       "altTool": "printable-weekly-schedule"
+    },
+    {
+      "id": "shuto-edenfall-webgl-2-check",
+      "name": "Shuto Edenfall WebGL 2 Check",
+      "url": "https://shutoedenfall.org/webgl-fix",
+      "category": "Other",
+      "tagline": "A free diagnostic for anyone who sees a black screen or stuttering in Shuto Edenfall.",
+      "editorNote": "A free diagnostic for anyone who sees a black screen or stuttering in Shuto Edenfall. Check WebGL 2 support, see which graphics renderer the browser exposes and run a short frame timing test. The guide explains how to distinguish missing browser support from lag and which graphics setting to try first. Results stay in the tab. No account or download is needed. Auto-checked on 2027-01-02 with IndexGuard: readiness score 92.3/100 (grade A) — 35 checks passed, 3 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "remodelerintro-remodeling-bid-calcul",
+      "name": "RemodelerIntro Remodeling Bid Calculator",
+      "url": "https://remodeling.serviceintro.com/remodeling/compare-estimates?utm_source=craftisle&utm_medium=referral&utm_campaign=bc_remodel_compare",
+      "category": "Other",
+      "tagline": "Compare two kitchen, bathroom or basement estimates side by side.",
+      "editorNote": "Compare two kitchen, bathroom or basement estimates side by side. Add missing work and material allowances to see which bid costs less for the same scope. Print the comparison for free without signing up. Battle Creek area homeowners can also request a callback. ServiceIntro may earn a referral fee. Auto-checked on 2027-01-02 with IndexGuard: readiness score 93.6/100 (grade A) — 35 checks passed, 4 issues found. No close Craftisle equivalent yet — browse the tool directory for similar utilities.",
+      "addedAt": "2027-01-02"
     }
   ]
 }
