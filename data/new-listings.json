@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "listings": [
     {
       "id": "drawmini",
@@ -70,6 +70,36 @@
       "editorNote": "Only relevant if you handle NeoMundi AI evidence archives and need to confirm integrity and signatures offline. Installs from PyPI, needs no account. It is a narrow developer utility — for checking detached signatures on ordinary files, OpenPGP Signature Verifier is the closer fit.",
       "altTool": "openpgp-signature-verifier",
       "addedAt": "2027-01-01"
+    },
+    {
+      "id": "orkas",
+      "name": "Orkas",
+      "url": "https://orkas.ai/?source=dir_craftisle",
+      "category": "AI Tools",
+      "tagline": "Free web tool accepted into the Craftisle directory after passing the automated IndexGuard check (83.3/100).",
+      "editorNote": "Orkas is an open-source desktop workspace for macOS and Windows. Give Commander a project brief and source files, then coordinate specialist agents to turn them into an editable report or presentation. Project files stay local by default, and you can configure a supported model provider or use Orkas-managed models. Auto-checked on 2027-01-02 with IndexGuard: readiness score 83.3/100 (grade A) — 22 checks passed, 7 issues found. Free to try in the browser; no Craftisle account needed. Closest Craftisle alternative: Free AI API Finder.",
+      "altTool": "free-ai-api-finder",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "blipshot",
+      "name": "Blipshot",
+      "url": "https://blipshot.com/",
+      "category": "Design",
+      "tagline": "Free web tool accepted into the Craftisle directory after passing the automated IndexGuard check (93.6/100).",
+      "editorNote": "Free, browser-based image tools for preparing screenshots and photos before sharing. Redact sensitive text, build 3D device mockups, stitch long screenshots, compress images or remove location metadata. Files stay on the device and no sign-up is required. Auto-checked on 2027-01-02 with IndexGuard: readiness score 93.6/100 (grade A) — 27 checks passed, 2 issues found. Free to try in the browser; no Craftisle account needed. Closest Craftisle alternative: AI Image Editor.",
+      "altTool": "ai-image-editor",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "caffeine-half-life-calculator-intake",
+      "name": "Caffeine Half-Life Calculator & Intake Tracker",
+      "url": "https://caffeinecalculator.top/",
+      "category": "Other",
+      "tagline": "Free web tool accepted into the Craftisle directory after passing the automated IndexGuard check (83.8/100).",
+      "editorNote": "Free browser tool to log coffee, tea, or energy drinks and visualize estimated caffeine remaining over time. Users can compare adjustable half-life scenarios; guest entries stay in the browser. Results are estimates, not medical advice. Auto-checked on 2027-01-02 with IndexGuard: readiness score 83.8/100 (grade A) — 24 checks passed, 5 issues found. Free to try in the browser; no Craftisle account needed. Closest Craftisle alternative: JSON Formatter.",
+      "altTool": "json-formatter",
+      "addedAt": "2027-01-02"
     }
   ]
 }
