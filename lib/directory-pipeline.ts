@@ -245,8 +245,8 @@ export function prefilterSubmission(i: PrefilterInput): PrefilterResult {
 // ── 扫描结论策略 ───────────────────────────────────────────
 
 export interface ScanPolicy {
-  decision: "accepted" | "rejected";
-  score: number;
+  decision: "accepted" | "rejected" | "needs_review";
+  score: number | null;
   grade: string;
   reason: string;
   issueNames: string[];
@@ -259,19 +259,66 @@ function findCheck(scan: IgScanResult, id: string): boolean {
 /**
  * 目录自己的准入标准（在 IndexGuard 报告之上）：
  *   一票否决：主链接不可用（G-DIR-00a）、非全站 HTTPS / 混合内容（G-DIR-03）、
- *             report.vetoed（任何 P0 规则失败，如 noindex / robots 全站封锁）。
- *   分数线：score >= minScore（默认 65 = grade B）。
+ *             以及 diagnosis.blockers（任何非试点 P0 规则失败，如 noindex / robots 全站封锁）。
+ *   2027-01-02 起改为诊断口径：不再用分数卡线（覆盖率不足 100% 时 IndexGuard 也不出分），
+ *   通过条件 = 已测范围内没有 P0 阻断项；minScore 仅作为无 diagnosis 字段时的旧口径兜底。
  * 注：IndexGuard 的 G-DIR-02「iframe 不可嵌入」是游戏目录标准，工具目录不适用，忽略。
  */
 export function decideFromScan(scan: IgScanResult, minScore: number): ScanPolicy {
-  const score = Number(scan.score ?? 0);
+  const diag = scan.diagnosis;
   const grade = scan.grade || "";
   const issues = scan.issues || [];
-  const p0 = issues.filter((x) => x.severity === "P0" && !x.pilot);
   const issueNames = issues.map((x) => x.name);
   const blockers: string[] = [];
   if (findCheck(scan, "G-DIR-00a")) blockers.push("main URL is unreachable (dead link or non-200 response)");
   if (findCheck(scan, "G-DIR-03")) blockers.push("site is not fully HTTPS or loads mixed content");
+
+  // 诊断口径（2027-01-02）：IndexGuard 是诊断器，不是打分器。
+  // 通过条件 = 已测范围内没有 P0 阻断项；分数只在覆盖率 100% 时作为参考，不再用分数线卡人。
+  if (diag) {
+    // 站点拦截了自动访问（403 / Cloudflare 挑战页 / 探测不可达）：不能判拒，也不能自动通过 → 进人工复核队列
+    if (diag.blocked && diag.blocked.detected) {
+      return {
+        decision: "needs_review",
+        score: null,
+        grade,
+        reason:
+          `IndexGuard could not verify the page automatically: ${diag.blocked.reason || "the site blocked the automated scan"}. ` +
+          `It stays in the manual review queue — no action needed from the submitter unless we ask.`,
+        issueNames: [],
+      };
+    }
+    const diagBlockers = (diag.blockers || []).filter((b) => b && b.ruleId);
+    if (diagBlockers.length) blockers.push(`must-pass check failed: ${diagBlockers.slice(0, 3).map((x) => x.name).join(", ")}`);
+    if (blockers.length) {
+      return {
+        decision: "rejected",
+        score: diag.score,
+        grade,
+        reason: `Blocking issue: ${blockers.join("; ")}.`,
+        issueNames,
+      };
+    }
+    const cov = diag.coverage || { evaluated: 0, applicable: 0, pct: 0 };
+    const risks = diag.risks || [];
+    const riskNote = risks.length
+      ? `${risks.length} risk finding(s): ${risks.slice(0, 3).map((x) => x.name).join("; ")}`
+      : "no risk findings in the measured scope";
+    const un = diag.unmeasured?.count ?? 0;
+    return {
+      decision: "accepted",
+      score: diag.score,
+      grade,
+      reason:
+        `IndexGuard diagnosis: ${diag.verdict} — no blocking (P0) findings; ${riskNote}; ` +
+        `coverage ${cov.pct}% (${cov.evaluated}/${cov.applicable} applicable rules, ${un} unmeasured)` +
+        (diag.score != null ? `; reference score ${diag.score}/100` : "") + ".",
+      issueNames,
+    };
+  }
+
+  const score = Number(scan.score ?? 0);
+  const p0 = issues.filter((x) => x.severity === "P0" && !x.pilot);
   if (scan.vetoed && p0.length) blockers.push(`must-pass check failed: ${p0.map((x) => x.name).join(", ")}`);
   else if (scan.vetoed) blockers.push("a must-pass (P0) check failed");
 
@@ -329,11 +376,17 @@ function topIssuesText(scan: IgScanResult): string {
 
 function reportOf(scan: IgScanResult | null, shareUrl: string) {
   if (!scan) return shareUrl ? { url: shareUrl } : undefined;
+  const d = scan.diagnosis;
   return {
     score: typeof scan.score === "number" ? scan.score : undefined,
     grade: scan.grade,
     url: shareUrl || scan.reportUrl || undefined,
     issues: (scan.issues || []).slice(0, 4).map((x) => x.name),
+    verdict: d?.verdict,
+    blockers: d?.counts?.blockers,
+    risks: d?.counts?.risks,
+    coveragePct: d?.coverage?.pct,
+    unmeasured: d?.unmeasured?.count,
   };
 }
 
@@ -356,12 +409,13 @@ export interface PublishQueueItem {
   host: string;
   category: string;
   description: string;
-  score: number;
+  score: number | null;
   grade: string;
   passed: number;
   failed: number;
   reportUrl: string;
   scannedAt: string;
+  diagnosis?: { verdict: string; blockers: number; risks: number; advisories: number; coveragePct: number; unmeasured: number };
 }
 
 export interface TriageResult {
@@ -373,7 +427,7 @@ export interface TriageResult {
   manual: number;
   retryLater: number;
   publish: PublishQueueItem[];
-  details: Array<{ id: string; name: string; outcome: string; score?: number; grade?: string; reason?: string }>;
+  details: Array<{ id: string; name: string; outcome: string; score?: number | null; grade?: string; reason?: string }>;
 }
 
 async function rejectSubmission(
@@ -521,6 +575,27 @@ export async function runTriage(limit = 3): Promise<TriageResult> {
 
     const pol = decideFromScan(scan, minScore);
     const shareUrl = scan.reportUrl || "";
+    if (pol.decision === "needs_review") {
+      await upsertPipeline(c.id, {
+        url_norm: normalizeUrl(c.url),
+        email_norm: email.toLowerCase(),
+        stage: "needs_review",
+        decision: "needs_review",
+        reason: pol.reason.slice(0, 480),
+        score: null,
+        grade: pol.grade,
+        vetoed: false,
+        share_url: shareUrl,
+        scan_id: scan.scanId || "",
+        scan_attempts: attempts,
+        passed_cnt: Number(scan.passed ?? 0),
+        failed_cnt: Number(scan.failed ?? 0),
+        top_issues: topIssuesText(scan),
+        last_error: "blocked_by_site",
+      });
+      result.details.push({ id: c.id, name: c.name, outcome: "needs_review", reason: pol.reason });
+      continue;
+    }
     if (pol.decision === "accepted") {
       await upsertPipeline(c.id, {
         url_norm: normalizeUrl(c.url),
@@ -554,6 +629,16 @@ export async function runTriage(limit = 3): Promise<TriageResult> {
         failed: Number(scan.failed ?? 0),
         reportUrl: shareUrl,
         scannedAt: new Date().toISOString(),
+        diagnosis: scan.diagnosis
+          ? {
+              verdict: scan.diagnosis.verdict,
+              blockers: scan.diagnosis.counts?.blockers ?? 0,
+              risks: scan.diagnosis.counts?.risks ?? 0,
+              advisories: scan.diagnosis.counts?.advisories ?? 0,
+              coveragePct: scan.diagnosis.coverage?.pct ?? 0,
+              unmeasured: scan.diagnosis.unmeasured?.count ?? 0,
+            }
+          : undefined,
       });
       result.details.push({ id: c.id, name: c.name, outcome: "accepted", score: pol.score, grade: pol.grade, reason: pol.reason });
     } else {
@@ -759,13 +844,18 @@ export async function runRechecks(limit = 2): Promise<RecheckResult> {
       continue;
     }
 
-    const newScore = Number(scan.score ?? 0);
+    const diag = scan.diagnosis;
+    const hasRealScore = typeof scan.score === "number";
+    // 诊断口径下匿名静态扫描不再给分：没有分数时用诊断严重级折算一个稳定分档（REJECT=0 / REVIEW=70 / PASS=100），
+    // 只用于记录与阈值比较；同时只有真分数才做「掉分」告警，避免口径切换造成误报。
+    const severityScore = diag ? (diag.verdict === "REJECT" ? 0 : diag.verdict === "PASS" ? 100 : 70) : 0;
+    const newScore = hasRealScore ? Number(scan.score) : severityScore;
     const baseScore = r.recheck_score != null ? Number(String(r.recheck_score)) : r.score != null ? Number(String(r.score)) : newScore;
     const delta = Math.round((newScore - baseScore) * 10) / 10;
     const shareUrl = scan.reportUrl || r.share_url || "";
     const dead = findCheck(scan, "G-DIR-00a") || findCheck(scan, "G-DIR-03");
     const p0 = (scan.issues || []).filter((x) => x.severity === "P0" && !x.pilot);
-    const mustFail = dead || scan.vetoed;
+    const mustFail = dead || (diag ? diag.verdict === "REJECT" : scan.vetoed);
     const issueNames = (scan.issues || []).slice(0, 4).map((x) => x.name);
 
     if (mustFail) {
@@ -789,7 +879,7 @@ export async function runRechecks(limit = 2): Promise<RecheckResult> {
       continue;
     }
 
-    if (delta <= -warnDrop) {
+    if (hasRealScore && delta <= -warnDrop) {
       const wasWarn = r.stage === "recheck_warn";
       const note = `Score dropped ${Math.abs(delta).toFixed(1)} points since the last check (${baseScore.toFixed(1)} → ${newScore.toFixed(1)}).`;
       await prisma.$executeRawUnsafe(
@@ -810,7 +900,17 @@ export async function runRechecks(limit = 2): Promise<RecheckResult> {
           name: r.name,
           url: target,
           note,
-          report: { score: newScore, grade: scan.grade, url: shareUrl, issues: issueNames },
+          report: {
+            score: hasRealScore ? newScore : undefined,
+            grade: scan.grade,
+            url: shareUrl,
+            issues: issueNames,
+            verdict: diag?.verdict,
+            blockers: diag?.counts?.blockers,
+            risks: diag?.counts?.risks,
+            coveragePct: diag?.coverage?.pct,
+            unmeasured: diag?.unmeasured?.count,
+          },
         });
         await queueMail({ to: r.email, subject, body, kind: "submission-recheck-warn" }).catch(() => {});
       }

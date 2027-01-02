@@ -23,6 +23,35 @@ export interface IgAdmissionCheck {
   note?: string;
 }
 
+export interface IgDiagnosisFinding {
+  ruleId: string;
+  name: string;
+  severity: string;
+  layer?: string;
+  pilot?: boolean;
+  fix?: string[];
+  verify?: string;
+}
+
+export interface IgDiagnosis {
+  verdict: "PASS" | "REVIEW" | "REJECT" | string;
+  blocked?: { detected: boolean; status?: number; kind?: string; reason?: string };
+  reasons: Array<{ code: string; text: string }>;
+  blockers: IgDiagnosisFinding[];
+  risks: IgDiagnosisFinding[];
+  advisories: IgDiagnosisFinding[];
+  counts: { blockers: number; risks: number; advisories: number };
+  unmeasured: {
+    count: number;
+    needsBrowser: number;
+    items: Array<{ ruleId: string; name: string; why: string; needs?: string }>;
+  };
+  coverage: { evaluated: number; applicable: number; totalRules: number; notApplicable: number; pct: number; full: boolean };
+  score: number | null;
+  scoreWithheld: boolean;
+  scoreNote?: string;
+}
+
 export interface IgScanResult {
   ok: boolean;
   error?: string;
@@ -45,6 +74,9 @@ export interface IgScanResult {
   byDimension?: Record<string, number | null>;
   issues?: Array<{ ruleId: string; name: string; severity: string; layer?: string; pilot?: boolean }>;
   admissionChecks?: IgAdmissionCheck[];
+  /** 2027-01-02 起的诊断口径：硬门槛结论 + P0–P3 发现项 + 覆盖率；覆盖率不足 100% 时 score 为空 */
+  diagnosis?: IgDiagnosis;
+  diagVerdict?: string;
   durationMs?: number;
   reportUrl?: string;
 }
@@ -91,7 +123,7 @@ export async function indexguardScan(url: string, pageType: "tool" | "website" =
         finalUrl: summary.finalUrl || url,
         host: summary.host || "",
         title: data.diagnostics?.title || "",
-        score: typeof report.score === "number" ? report.score : Number(summary.score),
+        score: typeof report.score === "number" ? report.score : typeof summary.score === "number" ? summary.score : undefined,
         grade: report.grade || summary.grade || "",
         verdict: report.admission?.verdict || summary.verdict || "",
         vetoed: !!report.vetoed,
@@ -114,6 +146,23 @@ export async function indexguardScan(url: string, pageType: "tool" | "website" =
           status: c.status,
           note: c.note,
         })),
+        diagnosis: report.diagnosis
+          ? {
+              verdict: report.diagnosis.verdict,
+              blocked: report.diagnosis.blocked,
+              reasons: report.diagnosis.reasons || [],
+              blockers: report.diagnosis.blockers || [],
+              risks: report.diagnosis.risks || [],
+              advisories: report.diagnosis.advisories || [],
+              counts: report.diagnosis.counts || { blockers: 0, risks: 0, advisories: 0 },
+              unmeasured: report.diagnosis.unmeasured || { count: 0, needsBrowser: 0, items: [] },
+              coverage: report.diagnosis.coverage || { evaluated: 0, applicable: 0, totalRules: 0, notApplicable: 0, pct: 0, full: false },
+              score: typeof report.diagnosis.score === "number" ? report.diagnosis.score : null,
+              scoreWithheld: !!report.diagnosis.scoreWithheld,
+              scoreNote: report.diagnosis.scoreNote,
+            }
+          : undefined,
+        diagVerdict: report.diagnosis?.verdict || undefined,
         durationMs: summary.durationMs,
       };
       // 建公开分享页（失败不影响审核结论）

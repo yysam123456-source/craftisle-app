@@ -114,10 +114,17 @@ def main():
         name = (p.get("name") or "").strip() or host or "Unnamed tool"
         raw_cat = (p.get("category") or "Other").strip()
         category = CATEGORY_MAP.get(raw_cat, raw_cat or "Other")
-        score = float(p.get("score") or 0)
+        score = p.get("score")
+        score = float(score) if isinstance(score, (int, float)) else None
         grade = p.get("grade") or ""
         passed = int(p.get("passed") or 0)
         failed = int(p.get("failed") or 0)
+        diag = p.get("diagnosis") or {}
+        diag_verdict = (diag.get("verdict") or "").strip()
+        diag_risks = int(diag.get("risks") or 0)
+        diag_blockers = int(diag.get("blockers") or 0)
+        diag_cov = diag.get("coveragePct")
+        diag_un = int(diag.get("unmeasured") or 0)
 
         existing = None
         if host:
@@ -152,12 +159,21 @@ def main():
             core = first if len(first) >= 24 else desc
             tagline = core[:180].rstrip() + ("…" if len(core) > 180 else "")
         else:
-            tagline = f"Free online tool added after automated IndexGuard checks ({score:.1f}/100)."
+            tagline = "Free online tool added after automated IndexGuard checks."
 
+        if score is not None:
+            check_line = f"readiness score {score:.1f}/100{f' (grade {grade})' if grade else ''} — {passed} checks passed, {failed} issues found."
+        else:
+            verdict_txt = {"PASS": "no blocking or risk findings", "REVIEW": "no blocking (P0) findings", "REJECT": "blocking findings present"}.get(diag_verdict, "diagnostic report ready")
+            check_line = (
+                f"diagnosis {diag_verdict or 'REVIEW'} — {verdict_txt}; {diag_risks} risk note(s), {diag_blockers} blocking finding(s)"
+                + (f"; rule coverage {diag_cov}%" if diag_cov is not None else "")
+                + (f" ({diag_un} browser-runtime checks not measured by the server scan)" if diag_un else "")
+                + f"; {passed} checks passed, {failed} findings."
+            )
         editor_note = (
             f"{desc + ' ' if desc else ''}"
-            f"Auto-checked on {today} with IndexGuard: readiness score {score:.1f}/100"
-            f"{f' (grade {grade})' if grade else ''} — {passed} checks passed, {failed} issues found."
+            f"Auto-checked on {today} with IndexGuard: {check_line}"
             + (
                 f" Closest Craftisle alternative: {alt_name}."
                 if alt_name

@@ -10,6 +10,12 @@ export interface ReplyReport {
   grade?: string;
   url?: string;
   issues?: string[];
+  /** IndexGuard 诊断口径（2027-01-02）：硬门槛结论 + 覆盖率；score 只在覆盖率 100% 时才有 */
+  verdict?: string;
+  blockers?: number;
+  risks?: number;
+  coveragePct?: number;
+  unmeasured?: number;
 }
 
 export interface ReplyInput {
@@ -20,14 +26,23 @@ export interface ReplyInput {
 }
 
 function reportLine(report?: ReplyReport): string {
-  if (!report || (report.score == null && !report.url)) return "";
+  if (!report) return "";
+  if (report.verdict == null && report.score == null && !report.url) return "";
   const parts: string[] = [];
-  if (report.score != null) {
-    parts.push(`IndexGuard score: ${report.score}/100${report.grade ? ` (grade ${report.grade})` : ""}`);
+  if (report.verdict) {
+    const label = report.verdict === "REJECT" ? "blocking issue found" : report.verdict === "PASS" ? "passed" : "no blocking issue";
+    parts.push(`IndexGuard diagnosis: ${report.verdict} (${label})`);
   }
+  if (report.blockers != null && report.blockers > 0) parts.push(`${report.blockers} blocking finding(s)`);
+  if (report.risks != null) parts.push(`${report.risks} risk finding(s)`);
+  if (report.coveragePct != null) parts.push(`${report.coveragePct}% rule coverage in the automated scan`);
+  if (report.score != null) parts.push(`reference score ${report.score}/100${report.grade ? ` (grade ${report.grade})` : ""}`);
   let s = parts.length ? `\nAutomated check — ${parts.join(", ")}.` : "";
   if (report.issues?.length) {
-    s += `\nFailing checks: ${report.issues.slice(0, 4).join("; ")}.`;
+    s += `\nFindings: ${report.issues.slice(0, 4).join("; ")}.`;
+  }
+  if (report.unmeasured != null && report.unmeasured > 0 && report.coveragePct != null && report.coveragePct < 100) {
+    s += `\n${report.unmeasured} browser-runtime checks were not measured by the server-side scan.`;
   }
   if (report.url) {
     s += `\nFull report (shareable): ${report.url}`;
@@ -51,7 +66,7 @@ export function buildSubmissionReply(decision: SubmissionDecision, input: ReplyI
         reportLine(report) +
         `\n\nWhat happens next:\n` +
         `- Your listing goes live with the next site build (usually within the hour of this email). The live link and a ready-to-paste "Featured on Craftisle" badge code are below.\n` +
-        `- We re-scan every listed tool every 30 days with IndexGuard. If your page stops loading or drops sharply in score, we will email you before anything is removed.\n` +
+        `- We re-scan every listed tool every 30 days with IndexGuard. If your page stops loading or starts failing a blocking check, we will email you before anything is removed.\n` +
         `- Listed tools are free to submit and free to keep listed. If you want us to point visitors to a closer match of yours, just reply.\n` +
         (note ? `- Editor note: ${note}\n` : "") +
         tail,
@@ -91,9 +106,9 @@ export function buildRecheckReply(kind: "warn" | "delisted", input: ReplyInput):
     "\n\n—\nCraftisle Directory · auto-checked + editor-read free tools\nhttps://craftisle.com/directory";
   if (kind === "warn") {
     return {
-      subject: `Heads-up: ${name} scored lower on its 30-day re-check`,
+      subject: `Heads-up: ${name} needs attention on its 30-day re-check`,
       body:
-        `Hi,\n\nYour listing ${name} (${url}) is still live on Craftisle, but our scheduled IndexGuard re-check scored it noticeably lower than at listing time.\n\n` +
+        `Hi,\n\nYour listing ${name} (${url}) is still live on Craftisle, but our scheduled IndexGuard re-check found a regression since it was listed.\n\n` +
         (note ? `${note}\n` : "") +
         reportLine(report) +
         IG_PROMO +
