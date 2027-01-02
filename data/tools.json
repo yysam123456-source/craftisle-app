@@ -1113,7 +1113,7 @@
    "base58 vs base64 encoder online",
    "base58 encode string online free"
   ],
-  "description": "Encode or decode data using Base58 — the encoding used in Bitcoin addresses and IPFS hashes. Base58 excludes confusing characters (0, O, I, l) to make manual transcription safer.",
+  "description": "Encode text or hex data into Base58 and decode Base58 back. The alphabet leaves out the look-alike characters 0, O, I and l and uses no padding, which is why Base58 is the encoding behind Bitcoin addresses and IPFS hashes — it survives being read aloud, copied by hand or typed from a screen. Encoding and decoding happen in your browser.",
   "howToUse": [
    {
     "heading": "Enter your data",
@@ -1158,6 +1158,14 @@
    {
     "q": "Is the string I encode uploaded?",
     "a": "No. Base58 encoding and decoding run in your browser; the input never leaves your device."
+   },
+   {
+    "q": "Which characters does Base58 use?",
+    "a": "58 alphanumeric characters with the ambiguous ones removed: 123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz. It excludes 0, O, I and l so they cannot be confused with each other when transcribed."
+   },
+   {
+    "q": "Why does Base58 skip 0, O, I and l?",
+    "a": "Those four characters look too much alike in many fonts. Dropping them and avoiding +, / and = padding makes a Base58 string harder to mistype, which matters for addresses and hashes people copy by hand."
    }
   ],
   "relatedTools": [
@@ -2852,7 +2860,7 @@
    "pixel image generator online free",
    "online image pixel editor free tool"
   ],
-  "description": "Convert any image into pixel art style with customizable pixel size, color palette reduction, and dithering options. Create retro-style graphics, game sprites, and social media avatars. Download as PNG with transparent background support.",
+  "description": "Convert a photo or graphic into pixel art. Upload an image, set the pixel block size — larger blocks give chunkier pixels, smaller ones stay closer to the original — and optionally limit the palette to 8, 16, 32 or 64 colours for an authentic retro look, with optional dithering. The preview updates as you adjust, then download the result as a PNG; processing runs in your browser using Canvas.",
   "howToUse": [
    {
     "heading": "Upload an image",
@@ -2897,6 +2905,14 @@
    {
     "q": "Is my image data private?",
     "a": "Yes. All processing happens in your browser using Canvas API."
+   },
+   {
+    "q": "How do I make a 64×64 pixel avatar from a 512×512 image?",
+    "a": "Set the pixel block size to 8: 512 ÷ 8 = 64, so the output is 64×64 pixels. Limit colours to 16 or fewer if you want the classic sprite look."
+   },
+   {
+    "q": "How does pixel size affect the result?",
+    "a": "It sets the width and height of each pixel block. A bigger block turns more of the image into fewer, larger squares — coarser and more retro; a smaller block keeps more detail and looks closer to the original photo."
    }
   ],
   "relatedTools": [
@@ -3984,7 +4000,7 @@
    "caesar cipher online free",
    "text rotation tool"
   ],
-  "description": "Rotate characters in text by N positions left or right. Like a Caesar cipher but for arbitrary rotation amounts. Multi-line mode rotates each line independently.",
+  "description": "Rotate the characters of a string by a chosen number of positions to the left or right. Choose the step and direction and the text is shifted positionally — characters that move off one end reappear at the other — and in multi-line mode each line is rotated on its own. Useful for exploring simple ciphers, moving a prefix to the end, or checking how a value wraps around.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -4029,6 +4045,14 @@
    {
     "q": "How do I reverse a rotation?",
     "a": "Rotate in the opposite direction by the same step: a left rotation by N is undone by rotating right by N."
+   },
+   {
+    "q": "Does multi-line mode change the order of the lines?",
+    "a": "No. Each line is rotated independently and stays in its original position in the output, which lets you rotate a batch of strings in one go."
+   },
+   {
+    "q": "What happens if I rotate by more positions than the text is long?",
+    "a": "The rotation wraps around: shifting by the length of the text (or a multiple of it) returns the original string. A step larger than the length behaves like the remainder after dividing by the length."
    }
   ],
   "relatedTools": [
@@ -24231,7 +24255,7 @@
    "online stopwatch browser",
    "Craftisle stopwatch"
   ],
-  "description": "A precise stopwatch with start, pause, lap, and reset functions. Features millisecond precision, lap history, and fullscreen mode. Uses performance.now() for high-precision timing. Essential for sports timing, experiments, and productivity tracking.",
+  "description": "A precise stopwatch with start, pause, lap and reset. It times with performance.now() and shows the display as HH:MM:SS.mmm, while a Web Worker keeps the count accurate even when you switch tabs, and up to 99 lap splits can be recorded in one session without stopping the main timer. Use fullscreen for a big display — good for sports timing, experiments, cooking and productivity sprints.",
   "howToUse": [
    {
     "heading": "Click Start",
@@ -24272,6 +24296,14 @@
    {
     "q": "Is there a limit to lap history?",
     "a": "Up to 99 laps can be recorded in a single session. Older laps scroll off the top."
+   },
+   {
+    "q": "How do I record lap splits in a race or training set?",
+    "a": "Press Start, then click Lap at each split. Each lap is stored in the history with its own time while the main timer keeps running, so you can review the splits afterwards."
+   },
+   {
+    "q": "What does the time display show?",
+    "a": "Hours, minutes and seconds followed by three digits of milliseconds — for example 00:05:32.418. The underlying timer reads performance.now(), so the millisecond digits are meaningful rather than rounded."
    }
   ],
   "relatedTools": [
@@ -24774,7 +24806,7 @@
    "transparent image",
    "adjust transparency"
   ],
-  "description": "Adjust image opacity in the browser — apply one level to the whole image (solid mode) or fade it gradually with a linear or radial gradient. Useful for tiling backgrounds under text, layering assets and making faded proofs. Nothing is uploaded; the edited image is downloaded straight from your tab.",
+  "description": "Change an image's opacity in your browser. Apply one level to the whole picture in solid mode, or fade it gradually with a linear or radial gradient. Useful for tiling backgrounds under text, layering assets in a mockup and making faded proofs — the file never leaves your device; the edited image is downloaded straight from the tab.",
   "howToUse": [
    {
     "heading": "Upload Image",
@@ -24805,6 +24837,14 @@
    {
     "q": "How does gradient mode work?",
     "a": "Gradient mode ramps the opacity across the image instead of applying one level everywhere — linear or radial, depending on the mode you pick."
+   },
+   {
+    "q": "How do I fade an image so text reads clearly over it?",
+    "a": "Upload the image, lower the opacity in solid mode (around 0.2–0.4 usually keeps text legible), or pick gradient mode so the fade is gradual across the picture. In solid mode 0 is fully transparent and 1 leaves the image untouched."
+   },
+   {
+    "q": "Do I lose the original image?",
+    "a": "No. The edit is applied in your browser to a copy of the pixels and the result is downloaded as a new file, so your original stays as it was."
    }
   ],
   "relatedTools": [
@@ -27457,7 +27497,7 @@
    "free browser based screenshot enhancer",
    "device frame screenshot online free tool"
   ],
-  "description": "Transform raw screenshots into polished marketing assets. Add padding, rounded corners, drop shadow, browser window frame, and gradient background. Essential for product hunt launches, documentation, and sales decks. Make your app screenshots look professional with one click.",
+  "description": "Turn a raw screenshot into a polished visual: add padding, rounded corners, a drop shadow, a macOS-style browser window frame and a gradient background. Pick a preset — Browser Window, Phone Frame, Drop Shadow, Gradient Background or Minimal — then fine-tune padding, corner radius, shadow intensity and the gradient, and download as PNG with a transparent or solid background. Good for Product Hunt launches, documentation and sales decks; the processed image is deleted after processing.",
   "howToUse": [
    {
     "heading": "Upload a screenshot",
@@ -27502,6 +27542,14 @@
    {
     "q": "Is my screenshot data private?",
     "a": "Images are processed server-side and deleted after processing. Not stored permanently."
+   },
+   {
+    "q": "Which preset works best for a launch or landing page hero?",
+    "a": "The Browser Window preset with a Gradient Background and a soft drop shadow reads as a real product shot — the title-bar dots frame the screenshot and the shadow lifts it off the background."
+   },
+   {
+    "q": "How do I use the result in a blog post or docs page?",
+    "a": "Export PNG with a transparent background if the page has its own background colour, or choose the solid/gradient background when the image will be viewed on its own."
    }
   ],
   "relatedTools": [
@@ -28611,7 +28659,7 @@
    "timestamp converter online",
    "epoch converter"
   ],
-  "description": "Convert between Unix timestamps (seconds since Jan 1, 1970) and human-readable dates. Supports both directions: Unix→Date and Date→Unix. Choose UTC or local time output. Essential for developers working with APIs, databases, and logging systems.",
+  "description": "Convert between Unix timestamps and human-readable dates, in both directions. Paste timestamps — one per line — to see them as dates, or enter dates in YYYY-MM-DD HH:mm:ss form to get their Unix seconds, and choose UTC or local time for the output. Essential when reading APIs, database rows and log lines where time is stored as seconds since 1 January 1970.",
   "howToUse": [
    {
     "heading": "Choose conversion mode",
@@ -28656,6 +28704,14 @@
    {
     "q": "What time zone is used?",
     "a": "You can choose UTC or local time. UTC is the standard for Unix timestamps."
+   },
+   {
+    "q": "How do I read a 10-digit timestamp like 1700000000?",
+    "a": "Ten digits are seconds. 1700000000 converts to 2023-11-14 22:13:20 UTC — enter it in Unix → Date mode with UTC selected and the readable date is displayed, along with the local-time equivalent."
+   },
+   {
+    "q": "What about a 13-digit number such as 1700000000000?",
+    "a": "That is a millisecond timestamp, which is what JavaScript's Date.now() produces. Divide by 1000 first to get 1700000000 seconds, then convert; this tool expects seconds."
    }
   ],
   "relatedTools": [
@@ -28678,7 +28734,7 @@
    "discord date format",
    "discord embed timestamp"
   ],
-  "description": "Generate Discord timestamp strings from dates. Discord uses a special format (<t:unix:format>) to display timestamps that automatically adjust to each user's local time zone. Supports all 7 Discord timestamp formats: short time, long time, short date, long date, short datetime, long datetime, and relative time.",
+  "description": "Turn dates into Discord timestamp strings. Enter one or more dates in YYYY-MM-DD HH:mm:ss format, pick one of the seven Discord formats — short time, long time, short date, long date, short date/time, long date/time or relative — and copy the <t:unix:format> string. When pasted into a message, embed or webhook, Discord renders it in each viewer's own local time zone.",
   "howToUse": [
    {
     "heading": "Enter dates",
@@ -28723,6 +28779,14 @@
    {
     "q": "Where do I use these timestamps?",
     "a": "In any Discord message, embed, or webhook. Discord automatically renders them as formatted timestamps."
+   },
+   {
+    "q": "How do I make Discord show a time in every reader's local zone?",
+    "a": "Paste the generated string such as <t:1700000000:F> into your message. Discord converts the Unix seconds itself and displays the formatted time in whatever time zone each member has configured."
+   },
+   {
+    "q": "What are the seven format codes?",
+    "a": "t is short time, T is long time, d is short date, D is long date, f is short date and time, F is long date and time, and R is relative time such as \"2 hours ago\". Pick the one that matches how precise you want the display."
    }
   ],
   "relatedTools": [
@@ -29166,7 +29230,7 @@
    "lines that appear once",
    "text deduplication"
   ],
-  "description": "Extract lines that appear exactly once in a text. Lines that appear multiple times are excluded. Useful for finding singletons in data, identifying unique entries, and cleaning lists. Supports case-sensitive and case-insensitive comparison.",
+  "description": "Pull out the lines that appear exactly once in a block of text — anything that shows up twice or more is excluded. Paste your list, choose whether comparison is case-sensitive, and get the singletons back in their original order; turn on Count only when you just want to know how many there are. Handy for spotting one-off entries in data, auditing lists and finding unmatched items.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -29207,6 +29271,14 @@
    {
     "q": "Does it preserve original order?",
     "a": "Yes. Unique lines are returned in the order they first appeared in the input."
+   },
+   {
+    "q": "How do I find the values that appear only once in a list?",
+    "a": "Paste the list with one value per line and click Find Unique. Any line that appears exactly one time is kept, while lines repeated two or more times are left out, and the result stays in the order they first appeared."
+   },
+   {
+    "q": "What does Count only show?",
+    "a": "It returns just the number of unique lines instead of listing them, which is a quick way to measure how many singletons a list contains before deciding whether to inspect them."
    }
   ],
   "relatedTools": [
@@ -30684,7 +30756,7 @@
    "text wrapping",
    "join lines"
   ],
-  "description": "Wrap long lines at specified width or unwrap (join) short lines. Useful for formatting text, preparing email text, and processing data. Custom separator support for unwrapping.",
+  "description": "Wrap long lines of text at a width you choose, or unwrap short lines back into a paragraph. In wrap mode the tool breaks at the nearest space to the column width and only cuts mid-word when no space is available; in unwrap mode it replaces line breaks with the separator you pick. The characters themselves are never altered — for plain-text email, code comments and data files.",
   "howToUse": [
    {
     "heading": "Choose mode",
@@ -30729,6 +30801,14 @@
    {
     "q": "What width should I use?",
     "a": "72 characters is the classic width for plain-text email; code comments and data files are usually wrapped at 80 or 100."
+   },
+   {
+    "q": "How do I unwrap hard-wrapped lines back into one paragraph?",
+    "a": "Switch to Unwrap mode and choose space as the separator. Every line break is replaced with a space, so the broken lines flow back together into a single paragraph."
+   },
+   {
+    "q": "Can I wrap text to a fixed column such as 80 characters?",
+    "a": "Yes — set the width to 80. Lines are broken at the nearest space before or at that width so no line exceeds it unless a single word is longer than 80 characters, in which case it is cut at the width."
    }
   ],
   "relatedTools": [
@@ -32046,7 +32126,7 @@
    "math sequence",
    "generate sequence"
   ],
-  "description": "Generate the first n terms of an arithmetic sequence from a start value and a common difference — 2, 5, 8, 11 with start 2 and difference 3. Change the start or difference to build examples for teaching, pattern puzzles or test fixtures, then copy the list.",
+  "description": "Generate the first n terms of an arithmetic sequence from a starting value and a common difference — start 2 with difference 3 gives 2, 5, 8, 11 and so on. Negative starts and negative differences are fine, and a difference of 0 gives a constant sequence. Change the inputs to build classroom examples, pattern puzzles or test fixtures, then copy the list.",
   "howToUse": [
    {
     "heading": "Set parameters",
@@ -32091,6 +32171,14 @@
    {
     "q": "What happens with a common difference of 0?",
     "a": "Every term equals the start value, so the sequence is constant."
+   },
+   {
+    "q": "How do I generate multiples of 5?",
+    "a": "Set the start value to 0 (or 5 for positive multiples only) and the common difference to 5. The terms come out 0, 5, 10, 15 and so on, as many as the count you entered."
+   },
+   {
+    "q": "What is the nth term of the sequence I generated?",
+    "a": "The formula is start + (n − 1) × difference. For start 2 and difference 3 the 10th term is 2 + 9 × 3 = 29; change the numbers and the same rule works for any step."
    }
   ],
   "relatedTools": [
@@ -33521,7 +33609,7 @@
    "background gradient generator free",
    "css linear gradient maker online"
   ],
-  "description": "Build a CSS linear or radial gradient visually: add color stops, set their positions and angle, watch the preview update live, then copy a standard background declaration into your stylesheet.",
+  "description": "Build a CSS gradient visually: pick linear (with an angle) or radial, add and position colour stops, and watch the preview update as you go. When it looks right, copy the plain background declaration — an ordinary linear-gradient(...) or radial-gradient(...) — into your stylesheet. The gradient is built locally in your browser and nothing is uploaded.",
   "howToUse": [
    {
     "heading": "Pick a type",
@@ -33570,6 +33658,14 @@
    {
     "q": "Does it use standard CSS syntax?",
     "a": "Yes — ordinary linear-gradient(...) or radial-gradient(...) declarations that every modern browser supports."
+   },
+   {
+    "q": "How do I make a hard stripe instead of a smooth fade?",
+    "a": "Put two colour stops at the same position — for example one colour at 50% and the next colour also at 50%. The gradient then jumps between them instantly, giving a crisp stripe rather than a blend."
+   },
+   {
+    "q": "Which angle should I use for a diagonal gradient?",
+    "a": "An angle of 135deg runs from the top-left corner toward the bottom-right, which is the classic diagonal. 90deg goes left to right and 180deg top to bottom if you want horizontal or vertical."
    }
   ],
   "relatedTools": [
