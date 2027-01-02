@@ -442,7 +442,7 @@
    "json minifier",
    "remove whitespace"
   ],
-  "description": "Remove whitespace from JSON to make it compact.",
+  "description": "Strip every unnecessary space, tab and line break out of JSON so it is as small as possible, while keeping the data exactly the same. Paste JSON, click Minify and copy the compact single-line result — useful for embedding a payload in a config value, trimming a response before sharing a log or shaving bytes off a transferred file. The input is validated first, so malformed JSON is rejected instead of silently altered.",
   "howToUse": [
    {
     "heading": "Enter JSON",
@@ -469,6 +469,14 @@
    {
     "q": "Is it safe to paste JSON with API keys in it?",
     "a": "Yes. Minifying runs in your browser, so the JSON — including anything sensitive in it — is never transmitted."
+   },
+   {
+    "q": "Does minifying change the data?",
+    "a": "No. Minifying only removes whitespace between tokens — keys, values, strings, numbers, booleans and null are untouched, and the object is identical when parsed again. It never reorders keys or rounds numbers."
+   },
+   {
+    "q": "What happens if my JSON has a syntax error?",
+    "a": "The input must be valid JSON before it can be minified, so a missing comma, quote or bracket is rejected and nothing is output. Fix the reported syntax problem (or run it through a JSON validator first) and try again."
    }
   ],
   "relatedTools": [
@@ -2369,7 +2377,7 @@
    "random id generator online free",
    "random string generator browser based"
   ],
-  "description": "Generate cryptographically secure random strings for passwords, API keys, tokens, and test data. Customize length, character set (uppercase, lowercase, digits, symbols), and quantity. Uses the browser's Crypto.getRandomValues() API for true randomness.",
+  "description": "Generate cryptographically secure random strings from the browser's Crypto.getRandomValues() API — suitable for passwords, API keys, bearer tokens and test fixtures. Choose the length (up to 512 characters), how many strings to create (up to 100 at a time), and which character sets to include: uppercase, lowercase, digits and symbols. Copy one string or all of them.",
   "howToUse": [
    {
     "heading": "Set length and count",
@@ -2410,6 +2418,14 @@
    {
     "q": "What is the maximum length?",
     "a": "Up to 512 characters per string. Generate up to 100 strings at once."
+   },
+   {
+    "q": "Which character sets should I include for an API key?",
+    "a": "For a key that goes in an HTTP header or URL, lowercase and uppercase letters plus digits are the safest choice because symbols such as +, / or = can need extra encoding. Include symbols for human passwords where they add strength."
+   },
+   {
+    "q": "Is the output safe to use as a real secret?",
+    "a": "The randomness comes from the browser's cryptographic generator, so the characters are unpredictable. What matters then is how you store and transmit the string — keep secrets out of source code and treat generated values like any other credential."
    }
   ],
   "relatedTools": [
@@ -2937,7 +2953,7 @@
    "text cleaner online free tool",
    "online text beautifier free tool"
   ],
-  "description": "Format and transform text with 20+ operations: word count, character count, line sorting, deduplication, whitespace cleanup, find-and-replace, and more. Essential for writers, editors, and developers cleaning up text data.",
+  "description": "A single text toolbox with more than 20 transforms. Paste your text, pick an operation and apply it: word and character counts, sorting lines, removing duplicates, trimming whitespace, find-and-replace with regular expressions, and more. Everything runs in your browser, so drafts and data stay on your device — useful for writers tidying copy and developers cleaning up pasted output.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -2978,6 +2994,14 @@
    {
     "q": "Is my text data private?",
     "a": "Yes. All processing happens in your browser."
+   },
+   {
+    "q": "What can find-and-replace do with regular expressions?",
+    "a": "With regex enabled, the pattern can match classes of text — for example digits, repeated spaces or a specific word boundary — instead of one exact string. That lets you restructure dates, strip a prefix from every line or collapse runs of whitespace in one pass."
+   },
+   {
+    "q": "What should I do with a very large text file?",
+    "a": "Processing is limited by browser memory rather than a fixed word cap. For documents over roughly 100K words, split the text into sections, run each through the formatter and join the results."
    }
   ],
   "relatedTools": [
@@ -3352,7 +3376,7 @@
    "ROT13 decoder online",
    "substitution cipher free"
   ],
-  "description": "Apply the ROT13 cipher — a simple substitution cipher that replaces each letter with the 13th letter after it in the alphabet. ROT13 is its own inverse, so applying it twice restores the original text.",
+  "description": "Encode or decode text with ROT13, the substitution cipher that shifts every letter 13 places along the alphabet. Letters wrap around from Z to A, and because 13 is half of 26 the operation is its own inverse — pressing the button twice gives back the original. Digits, spaces and punctuation stay untouched. It hides text from a casual glance, such as puzzle answers or spoilers, but is not encryption.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3385,6 +3409,14 @@
    {
     "q": "Why is ROT13 its own inverse?",
     "a": "Because there are 26 letters in the English alphabet. Rotating by 13 twice gives 26, which wraps around to the original letter."
+   },
+   {
+    "q": "Can I use ROT13 to protect passwords or secrets?",
+    "a": "No. ROT13 is a fixed substitution with no key — anyone who knows the cipher (everyone does) can decode it instantly. It is for hiding a puzzle answer, a spoiler or a joke at a glance, never for protecting data; use an encryption tool for that."
+   },
+   {
+    "q": "Are numbers and symbols changed?",
+    "a": "No. Only the 26 English letters are rotated. Digits, spaces and punctuation pass through unchanged, which is why ROT13 works fine on mixed text."
    }
   ],
   "relatedTools": [
@@ -3470,7 +3502,7 @@
    "text quoting tool free",
    "CSV quoting tool"
   ],
-  "description": "Add custom quotation marks to text lines. Supports multi-line processing, empty line handling, and double-quote mode. Useful for formatting code strings, CSV fields, and text data.",
+  "description": "Wrap every line of text in quotation marks. Paste one item per line, choose the left and right characters — straight double quotes by default, or anything you like such as single quotes, « », or a bracket pair — and click Apply. In double quote mode lines that are already wrapped are not quoted a second time. A quick way to turn a list into quoted strings for code, CSV fields or shell arguments.",
   "howToUse": [
    {
     "heading": "Enter text",
@@ -3507,6 +3539,14 @@
    {
     "q": "Can I use custom quote characters?",
     "a": "Yes. You can set any character as left/right quote, e.g. « and » for French quotes."
+   },
+   {
+    "q": "How do I quote a list for CSV or SQL?",
+    "a": "Put each value on its own line, then set the quote characters to whichever pair you need — double quotes for most CSV dialects, single quotes for SQL strings — and the output gives one quoted value per line."
+   },
+   {
+    "q": "What happens to blank lines?",
+    "a": "Empty lines can be kept or skipped, which matters if the list has blank separators from a copy-paste. Handling them lets you keep the spacing or clean the list at the same time."
    }
   ],
   "relatedTools": [
@@ -3745,7 +3785,7 @@
    "text deduplication tool free",
    "remove duplicates from text online"
   ],
-  "description": "Remove duplicate lines from text with multiple modes: remove all duplicates (keep first occurrence), remove only consecutive duplicates, or keep only unique lines. Also supports sorting, trimming, and empty line handling.",
+  "description": "Clean a list by removing duplicate lines. Three modes cover the common cases: keep the first occurrence of each line, collapse only consecutive repeats (good for logs), or keep only lines that appear exactly once. Combine that with sorting, trimming whitespace and blank-line handling so near-duplicates are matched too, then copy the cleaned text.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -3786,6 +3826,14 @@
    {
     "q": "Does trimming affect duplicate detection?",
     "a": "Yes. When 'Trim lines' is enabled, '  hello  ' and 'hello' are treated as duplicates because both trim to 'hello'."
+   },
+   {
+    "q": "Which mode keeps one copy of each repeated line?",
+    "a": "The remove-all-duplicates mode keeps the first occurrence and drops later ones, so a list of three repeated emails becomes one. Unique-only is different: it keeps lines that appear exactly once and deletes every line that was repeated."
+   },
+   {
+    "q": "Will sorting change which copy is kept?",
+    "a": "Sorting groups identical lines next to each other, which makes the result tidy and predictable. Trimming whitespace before comparing also treats lines that differ only by leading or trailing spaces as duplicates."
    }
   ],
   "relatedTools": [
@@ -24670,7 +24718,7 @@
    "divide image",
    "image grid"
   ],
-  "description": "Split an image into multiple tiles of specified size.",
+  "description": "Cut one image into a grid of smaller tiles. Upload the picture, enter the width and height you want each tile to be in pixels, and the tool slices it into separate PNG files you can download one by one. Edge tiles are resized to fit the pixels that remain, so nothing is lost at the right and bottom edges. Handy for slicing a sprite sheet, a long screenshot or a map into pieces for web or print.",
   "howToUse": [
    {
     "heading": "Upload Image",
@@ -24697,6 +24745,14 @@
    {
     "q": "Do I need to upload an image to split it?",
     "a": "No. The split runs in your browser, so the image stays on your device throughout."
+   },
+   {
+    "q": "What size should I set for tile dimensions?",
+    "a": "Set the width and height in pixels for each finished tile, for example 512 × 512 for a square grid or 1080 × 1080 for social posts. The image is divided across and down so every tile matches the size you entered, and partial tiles on the edge are resized to fit."
+   },
+   {
+    "q": "Can I split a transparent PNG without losing transparency?",
+    "a": "Yes. Tiles are saved as PNG, which keeps transparency and avoids the compression artifacts JPEG would add to fine detail or text."
    }
   ],
   "relatedTools": [
@@ -30182,7 +30238,7 @@
    "invert lines",
    "reverse list order"
   ],
-  "description": "Reverse the order of lines in text. Useful for reversing lists, inverting order of items, and processing data in reverse. Optionally preserve or remove empty lines.",
+  "description": "Flip the order of lines in a block of text — the last line becomes the first and the first becomes the last. Paste your list, decide whether blank lines are preserved or removed, and the reversed text appears ready to copy or download. Only the line order changes: the characters inside each line stay exactly as they were.",
   "howToUse": [
    {
     "heading": "Paste your text",
@@ -30223,6 +30279,14 @@
    {
     "q": "Can I reverse part of a list?",
     "a": "Yes. Select the lines you want to reverse and paste them separately."
+   },
+   {
+    "q": "How is this different from the Reverse Text tool?",
+    "a": "Reverse Lines reorders whole lines and leaves the text on each line untouched. Reverse Text flips the characters themselves — use that one when you want abba from abba read backwards rather than a reordered list."
+   },
+   {
+    "q": "What happens to blank lines when I reverse?",
+    "a": "With Preserve empty lines on, blank lines stay in the sequence and move with everything else. With it off, the blank lines are dropped before the order is reversed, so the result has no gaps."
    }
   ],
   "relatedTools": [
@@ -30793,7 +30857,7 @@
    "csv yaml converter",
    "export csv to yaml"
   ],
-  "description": "Convert CSV (Comma-Separated Values) data to YAML format. Supports custom indent size. Useful for configuration files, data serialization, and Kubernetes manifests.",
+  "description": "Turn CSV data into YAML. Paste a table whose first row is the header, choose two- or four-space indentation, and the converter produces a YAML array of objects — one object per row, with each key taken from the header row. Ready to copy or download as a .yaml file, for config files, fixtures or list data.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -30838,6 +30902,14 @@
    {
     "q": "Is my CSV uploaded?",
     "a": "No. The conversion happens locally in the browser."
+   },
+   {
+    "q": "What does the generated YAML look like?",
+    "a": "It is an array of objects. Each CSV row becomes one list item whose keys are the column headers and whose values are the cell contents, so a file with name and email columns yields a list of name/email entries."
+   },
+   {
+    "q": "Which indent size should I pick?",
+    "a": "Two spaces is the most common YAML style and works everywhere. Choose four spaces if your project's existing YAML files use that, so the new file matches the formatting of its neighbours."
    }
   ],
   "relatedTools": [
@@ -31200,7 +31272,7 @@
    "csv empty values",
    "validate csv integrity"
   ],
-  "description": "Find rows with missing columns or empty values in CSV data. Useful for data validation, data cleaning, and ensuring CSV integrity before import.",
+  "description": "Check CSV data for rows that would break an import: rows with fewer columns than the widest row, and cells that are empty. Paste your CSV (with a header row), choose the separator and whether empty values count, and the tool lists every problem row with a limit on how many issues to show. A fast pre-flight check before loading a file into a database or spreadsheet.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -31245,6 +31317,14 @@
    {
     "q": "Is the CSV I check uploaded?",
     "a": "No. The check runs in your browser, so the rows never leave your device."
+   },
+   {
+    "q": "How do I know which column is missing a value?",
+    "a": "Issues are reported per row, naming the missing column count or the empty cells found. Compare the flagged row against the header row above it to see which fields are blank or short."
+   },
+   {
+    "q": "Why does a row show as missing columns?",
+    "a": "Because it has fewer fields than the widest row in the file — usually a stray comma inside an unquoted value or a dropped field. Find that line and add the missing value or quote the field that contains a comma."
    }
   ],
   "relatedTools": [
@@ -31403,7 +31483,7 @@
    "csv transpose",
    "convert csv rows to columns"
   ],
-  "description": "Convert CSV rows to columns (transpose). Supports custom separator, empty value filling, and comment line removal. Useful for data transformation, reshaping CSV data, and preparing for analysis.",
+  "description": "Transpose CSV so that each row becomes a column and each column becomes a row. Paste your data, pick the separator, and choose whether short rows are padded with empty values, whether comments are removed and which filler character to use. The reshaped table is ready to copy or download as a .csv file — handy for turning a vertical list of records into a horizontal header layout.",
   "howToUse": [
    {
     "heading": "Paste CSV data",
@@ -31448,6 +31528,14 @@
    {
     "q": "Is my CSV uploaded?",
     "a": "No. The transformation runs in your browser — nothing leaves your device."
+   },
+   {
+    "q": "When should I turn on Fill With Empty Values?",
+    "a": "When rows have different numbers of fields. Incomplete rows are padded with empty fields (or your custom filler) so every row has the same column count and the transposed table stays aligned."
+   },
+   {
+    "q": "How do comment lines work?",
+    "a": "Any line that starts with the comment character you choose is treated as a note and dropped before the conversion, so notes at the top of a CSV never end up as data columns."
    }
   ],
   "relatedTools": [
@@ -31843,7 +31931,7 @@
    "password security checker online free",
    "password strength meter online free"
   ],
-  "description": "Estimate your password's strength from length and character variety (entropy in bits). See exactly which criteria are met and how hard the password is to crack.",
+  "description": "See how strong a password really is. Type a password and the checker estimates its strength from length and character variety, reports the entropy in bits, and lists which criteria it meets — lowercase, uppercase, digits and symbols. Nothing is sent anywhere; the check runs in your browser so you can test real passwords safely. Use it to decide whether a password is long and varied enough before you rely on it.",
   "howToUse": [
    {
     "heading": "Type a password",
@@ -31884,6 +31972,14 @@
    {
     "q": "Is this a password generator?",
     "a": "No. It only checks strength. Use the Password Generator tool to create strong passwords."
+   },
+   {
+    "q": "How long should a password be to score well?",
+    "a": "Length matters most — adding characters increases entropy more than adding one more symbol type. A long passphrase of several unrelated words mixed with digits and a symbol scores far higher than a short password with every character type crammed in."
+   },
+   {
+    "q": "Why does entropy matter for cracking time?",
+    "a": "Entropy in bits measures how many guesses an attacker would need on average. Each extra bit doubles the work, so 60 bits already takes a serious effort and 80+ bits is out of reach for practical brute-force attacks."
    }
   ],
   "relatedTools": [
